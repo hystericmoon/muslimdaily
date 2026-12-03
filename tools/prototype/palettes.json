@@ -1,5 +1,5 @@
 {
- "intro": "Four new palettes, each with a light and a dark theme and six time-of-day tints for Today, plus the current teal for comparison. Each one is drawn from a reference listed on its card. No source gave hex values, so every colour is my own reading of the reference. A script checks every text pair at 4.5:1 and every edge, line and the gold dot at 3:1, in both themes and on all six tints. These four would replace today's eight palettes. Tap \"Show on the phones\" to see a palette on every screen below, or use the Palette control.",
+ "intro": "Six new palettes, each with a light and a dark theme and six time-of-day tints for Today, plus the current teal for comparison. Each one is drawn from a reference listed on its card. No source gave hex values, so every colour is my own reading of the reference. A script checks every text pair at 4.5:1 and every edge, line and the gold dot at 3:1, in both themes and on all six tints. The palette you choose (or a short set of them) would replace today's eight palettes. Tap \"Show on the phones\" to see a palette on every screen below, or use the Palette control.",
  "palettes": [
   {
    "id": "teal",
@@ -412,6 +412,159 @@
     }
    },
    "default": false
+  },
+  {
+   "id": "terakota",
+   "name": "Terakota",
+   "idea": "From the article's Industrial Earth palette, without the neon: terracotta for actions, ink blue for text, olive for information, clay-white ground. Its terracotta is darkened from #E2725B, since white on the original is only 3.1:1. Warm and grounded, but red-orange buttons read louder than the others.",
+   "refs": [
+    {
+     "t": "Trending colour palettes for apps 2026 (InspoAI)",
+     "url": "https://www.inspoai.io/blogs/trending-color-palettes-for-apps-2026",
+     "n": "Industrial Earth: Terra Cotta #E2725B, Olive #6B8E23, Ink Blue #191970; neon lime and yellow dropped"
+    },
+    {
+     "t": "WCAG 2.2 contrast minimum",
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+    }
+   ],
+   "light": {
+    "bg": "#F7F1EA",
+    "s1": "#FFFBF7",
+    "s2": "#EFE6DC",
+    "s3": "#E4D8CB",
+    "ink": "#1B1D3A",
+    "ink2": "#4F5068",
+    "ink3": "#676880",
+    "line": "#DFD3C5",
+    "outline": "#857A72",
+    "pr": "#93391F",
+    "onpr": "#FFFFFF",
+    "prc": "#F6DCD2",
+    "onprc": "#5A1F10",
+    "gold": "#9A7414",
+    "goldtx": "#6C5110",
+    "warnc": "#F3E1C6",
+    "onwarn": "#5C3200",
+    "warnln": "#DDB98C",
+    "tert": "#E3E8D2",
+    "ontert": "#34421A",
+    "phase": {
+     "dawn": "#DADDEC",
+     "morning": "#F2E4CA",
+     "noon": "#E5E9D6",
+     "after": "#F1DCC4",
+     "dusk": "#EFD0C4",
+     "night": "#DBD9EA"
+    }
+   },
+   "dark": {
+    "bg": "#141211",
+    "s1": "#1C1918",
+    "s2": "#24201F",
+    "s3": "#2F2A28",
+    "ink": "#EFE8E2",
+    "ink2": "#C7BCB4",
+    "ink3": "#A69B93",
+    "line": "#35302D",
+    "outline": "#998D85",
+    "pr": "#FFB59E",
+    "onpr": "#5A1C0C",
+    "prc": "#6B2C1C",
+    "onprc": "#FFDBCF",
+    "gold": "#D4AC40",
+    "goldtx": "#E8C86E",
+    "warnc": "#3C2A14",
+    "onwarn": "#F0CB8C",
+    "warnln": "#6E5028",
+    "tert": "#2C3519",
+    "ontert": "#D9E6BC",
+    "phase": {
+     "dawn": "#1C2033",
+     "morning": "#2E2516",
+     "noon": "#222716",
+     "after": "#33240F",
+     "dusk": "#3A1F18",
+     "night": "#1B1A33"
+    }
+   }
+  },
+  {
+   "id": "teduh",
+   "name": "Teduh",
+   "idea": "From the article's Digital Wellness palette, made for mindfulness apps: deepened sage for actions, charcoal text, warm beige ground, lavender for information and the night tint, rose for dusk. The softest of all, close to Calm-style apps. The original sage is too light for buttons, so it is deepened.",
+   "refs": [
+    {
+     "t": "Trending colour palettes for apps 2026 (InspoAI)",
+     "url": "https://www.inspoai.io/blogs/trending-color-palettes-for-apps-2026",
+     "n": "Digital Wellness: Lavender Mist #E6E6FA, Sage #B2BEB5, Warm Beige #F5F5DC, Rose Gold #B76E79, Charcoal #36454F"
+    },
+    {
+     "t": "Android color guidance",
+     "url": "https://developer.android.com/design/ui/mobile/guides/styles/color",
+     "n": "lots of calm surface, vibrant colour only for key actions"
+    }
+   ],
+   "light": {
+    "bg": "#F6F4EC",
+    "s1": "#FFFEFA",
+    "s2": "#EEEDE3",
+    "s3": "#E2E2D6",
+    "ink": "#2A3439",
+    "ink2": "#56636A",
+    "ink3": "#6A767C",
+    "line": "#DDDCCF",
+    "outline": "#7E8882",
+    "pr": "#425F4D",
+    "onpr": "#FFFFFF",
+    "prc": "#D9E6DC",
+    "onprc": "#233A2C",
+    "gold": "#9A7716",
+    "goldtx": "#6E5410",
+    "warnc": "#F6E3C6",
+    "onwarn": "#5C3A00",
+    "warnln": "#DDBD86",
+    "tert": "#E6E6FA",
+    "ontert": "#3E3A6B",
+    "phase": {
+     "dawn": "#DEE1F0",
+     "morning": "#F1EAD3",
+     "noon": "#DEE8DF",
+     "after": "#F0E3CC",
+     "dusk": "#EDDAD9",
+     "night": "#E1DFF2"
+    }
+   },
+   "dark": {
+    "bg": "#121514",
+    "s1": "#1A1D1C",
+    "s2": "#212524",
+    "s3": "#2B302E",
+    "ink": "#E8EAE6",
+    "ink2": "#BAC2BD",
+    "ink3": "#99A29D",
+    "line": "#2D3331",
+    "outline": "#8B9590",
+    "pr": "#A9CDB4",
+    "onpr": "#17321F",
+    "prc": "#2E4A37",
+    "onprc": "#C7E9D0",
+    "gold": "#D0AA3C",
+    "goldtx": "#E6C86A",
+    "warnc": "#3A2C12",
+    "onwarn": "#F2CD82",
+    "warnln": "#6A5022",
+    "tert": "#2E2C4A",
+    "ontert": "#E2DFFF",
+    "phase": {
+     "dawn": "#1E2236",
+     "morning": "#2A2717",
+     "noon": "#18291F",
+     "after": "#30260F",
+     "dusk": "#34212A",
+     "night": "#201E3A"
+    }
+   }
   }
  ]
 }
