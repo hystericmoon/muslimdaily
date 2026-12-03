@@ -1,13 +1,25 @@
 package id.haho.muslimdaily.feature.memorize
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.key
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import id.haho.muslimdaily.core.designsystem.component.ArabicText
+import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -29,7 +41,7 @@ import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.core.model.Dua
 import id.haho.muslimdaily.data.content.ContentRepository
 import id.haho.muslimdaily.data.settings.SettingsRepository
-import id.haho.muslimdaily.feature.duas.components.DuaCard
+import id.haho.muslimdaily.feature.duas.components.DuaTranslations
 import id.haho.muslimdaily.feature.duas.components.ReadingPrefs
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -115,14 +127,51 @@ fun MemorizePickerContent(
                     item(key = "h:" + group.label) {
                         Text(
                             group.label,
-                            style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.padding(top = HahoTheme.spacing.md).semantics { heading() },
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.padding(start = HahoTheme.spacing.xs, top = HahoTheme.spacing.md).semantics { heading() },
                         )
                     }
                 }
-                items(group.duas, key = { group.label + it.id }) { dua -> DuaCard(dua, prefs, onClick = { onPick(dua.id) }, modifier = Modifier.animateItem()) }
+                item(key = "g:" + group.label) {
+                    Surface(
+                        shape = MaterialTheme.shapes.large,
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                        modifier = Modifier.fillMaxWidth().animateItem(),
+                    ) {
+                        Column {
+                            group.duas.forEachIndexed { i, dua ->
+                                key(dua.id) {
+                                    if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                                    PickerRow(dua, prefs) { onPick(dua.id) }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
+    }
+}
+
+/** One dua to pick: the Arabic's first lines and the translation, one tap, one TalkBack stop. */
+@Composable
+private fun PickerRow(dua: Dua, prefs: ReadingPrefs, onClick: () -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .clickable(role = Role.Button, onClickLabel = stringResource(R.string.dua_open), onClick = onClick)
+            .padding(start = HahoTheme.spacing.lg, end = HahoTheme.spacing.md, top = HahoTheme.spacing.md, bottom = HahoTheme.spacing.md),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(
+            Modifier.weight(1f).padding(end = HahoTheme.spacing.md).semantics(mergeDescendants = true) {},
+            verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs),
+        ) {
+            ArabicText(dua.arabic, style = AdwamTheme.arabic.body(dua.isQuran), maxLines = 2, clampToWords = true)
+            DuaTranslations(dua, prefs, maxLines = 2)
+        }
+        Icon(painterResource(R.drawable.ic_chevron_right), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

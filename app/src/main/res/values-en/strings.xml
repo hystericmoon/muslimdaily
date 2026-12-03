@@ -484,10 +484,6 @@
         <item quantity="one">Comes back in %d day</item>
         <item quantity="other">Comes back in %d days</item>
     </plurals>
-    <plurals name="memorize_next_in_days_short">
-        <item quantity="one">%d day</item>
-        <item quantity="other">%d days</item>
-    </plurals>
     <string name="memorize_suggested_rating">Suggested: %s</string>
     <string name="memorize_scheduled">Review on %s</string>
     <string name="memorize_memorized">Memorized</string>
@@ -516,13 +512,12 @@
         <item quantity="other">%d duas due for review</item>
     </plurals>
     <string name="memorize_review_start">Start review</string>
+    <string name="memorize_review_on">review %1$s</string>
+    <string name="memorize_tag_learning">Learning</string>
+    <string name="memorize_tag_new">Not started</string>
     <string name="memorize_open">Open memorization</string>
     <string name="memorize_due_badge">Due for review</string>
-    <string name="memorize_continue">Continue</string>
-    <string name="memorize_start_title">Start</string>
     <string name="memorize_start_learning">Start learning</string>
-    <string name="memorize_state_learning">Learning · next review %1$s</string>
-    <string name="memorize_state_memorized">Memorized · next review %1$s</string>
     <string name="memorize_removed">Removed from My memorization</string>
     <string name="memorize_remove_menu">Remove from My memorization</string>
     <string name="memorize_pick_title">Choose a dua to memorize</string>

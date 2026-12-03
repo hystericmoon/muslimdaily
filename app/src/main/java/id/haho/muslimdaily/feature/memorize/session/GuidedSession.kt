@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.memorize.session
 
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -38,11 +39,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.heightIn
-import id.haho.design.component.InfoNote
 import id.haho.design.glass.GlassButton
 import id.haho.design.glass.GlassCard
 import id.haho.design.glass.GlassIconButton
-import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.theme.AdwamDimens
@@ -74,15 +73,15 @@ internal fun ColumnScope.GuidedSession(state: MemorizeUiState, actions: Memorize
     ) {
         when (step) {
             GuidedStep.LISTEN -> {
-                InfoNote(stringResource(R.string.memorize_hint_listen))
+                HintLine(R.string.memorize_hint_listen)
                 ListenStep(state)
             }
             GuidedStep.REPEAT -> {
-                InfoNote(stringResource(R.string.memorize_hint_build))
+                HintLine(R.string.memorize_hint_build)
                 BuildStep(state)
             }
             GuidedStep.GAPS -> {
-                InfoNote(stringResource(R.string.memorize_hint_recall))
+                HintLine(R.string.memorize_hint_recall)
                 RecallStep(state, talkBack, meaning)
             }
             GuidedStep.TEST -> TestStep(state, actions, meaning)
@@ -104,12 +103,19 @@ internal fun ColumnScope.GuidedSession(state: MemorizeUiState, actions: Memorize
             state.rated != null -> Unit
             !state.testRevealed -> GuidedDock(dockMax) {
                 GlassButton(onClick = actions.onRevealTest, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.memorize_reveal_text))
+                    Icon(painterResource(R.drawable.ic_visibility), null, Modifier.size(HahoTheme.dimens.smallIcon))
+                    Text(stringResource(R.string.memorize_reveal_text), Modifier.padding(start = HahoTheme.spacing.sm))
                 }
             }
             else -> GuidedDock(dockMax) { RatingButtons(state, actions) }
         }
     }
+}
+
+/** The step's one-line instruction, plain text under the step bar as in the prototype. */
+@Composable
+private fun HintLine(@StringRes res: Int) {
+    Text(stringResource(res), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 /** "Step 2 of 4 · Repeat after it", announced on each change; the bars are decorative. */
@@ -139,7 +145,11 @@ private fun GuidedProgress(step: GuidedStep) {
                         .weight(1f)
                         .height(4.dp)
                         .background(
-                            if (s.ordinal <= step.ordinal) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest,
+                            when {
+                                s == step -> HahoTheme.wasl.gold
+                                s.ordinal < step.ordinal -> MaterialTheme.colorScheme.primary
+                                else -> MaterialTheme.colorScheme.surfaceContainerHighest
+                            },
                             CircleShape,
                         ),
                 )
@@ -280,20 +290,11 @@ private fun TestStep(state: MemorizeUiState, actions: MemorizeActions, meaning: 
 private fun RatingButtons(state: MemorizeUiState, actions: MemorizeActions) {
     val current = state.review?.state
     val today = LocalDate.now()
-    listOf(Rating.AGAIN, Rating.HARD, Rating.EASY).forEach { rating ->
+    // Only marked words count as evidence; with none marked, nothing is suggested (as in Advanced).
+    val markable = Recall.recallable(state.words).size
+    val suggested = if (state.missedWords.isEmpty()) null else Leitner.suggestedRating(state.missedWords.size, markable)
+    RATING_ORDER.forEach { rating ->
         val days = Leitner.INTERVALS[Leitner.rate(current, rating, today).box - 1]
-        val content: @Composable () -> Unit = {
-            Column(Modifier.padding(vertical = HahoTheme.spacing.xs), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(stringResource(rating.labelRes()), style = MaterialTheme.typography.titleSmall)
-                // Every rating says when the dua comes back; "Practise now" is offered on the result after Not yet.
-                Text(
-                    pluralStringResource(R.plurals.memorize_next_in_days, days, days),
-                    style = MaterialTheme.typography.bodySmall,
-                    textAlign = TextAlign.Center,
-                )
-            }
-        }
-        GlassOutlinedButton(onClick = { actions.onRate(rating) }, modifier = Modifier.fillMaxWidth()) { content() }
+        RatingCard(rating, days, rating == suggested, onClick = { actions.onRate(rating) })
     }
 }
-

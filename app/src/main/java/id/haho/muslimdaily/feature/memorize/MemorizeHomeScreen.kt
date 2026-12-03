@@ -2,12 +2,15 @@ package id.haho.muslimdaily.feature.memorize
 
 import androidx.compose.foundation.layout.Box
 import id.haho.design.glass.enterReveal
-import id.haho.design.glass.Glass
 import id.haho.design.glass.GlassBottomSheet
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import id.haho.design.glass.GlassExtendedFab
-import id.haho.design.glass.GlassButton
-import id.haho.design.glass.GlassCard
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.ui.graphics.Color
+import id.haho.muslimdaily.core.designsystem.component.ArabicText
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -151,13 +154,6 @@ fun MemorizeHomeRoute(
         title = stringResource(R.string.nav_memorize),
         snackbarHostState = snackbar,
         actions = { SettingsGearButton(onOpenSettings) },
-        floatingActionButton = {
-            GlassExtendedFab(
-                onClick = onPick,
-                icon = { Icon(painterResource(R.drawable.ic_add), null) },
-                text = { Text(stringResource(R.string.memorize_add)) },
-            )
-        },
     ) {
         state?.let {
             MemorizeHomeContent(
@@ -177,6 +173,7 @@ fun MemorizeHomeRoute(
                     }
                 },
                 onOpen = onOpen,
+                onPick = onPick,
                 onStart = { id, review, mode ->
                     when (mode) {
                         StartMode.LISTEN -> onListenOnly(id)
@@ -193,6 +190,7 @@ fun MemorizeHomeContent(
     state: MemorizeHomeState,
     onRemove: (String) -> Unit = {},
     onStart: (String, Boolean, StartMode) -> Unit = { _, _, _ -> },
+    onPick: () -> Unit = {},
     onOpen: (String, Boolean) -> Unit,
 ) {
     // A row opens a sheet to pick how to start (and to remove); the top card opens the remembered mode.
@@ -223,17 +221,21 @@ fun MemorizeHomeContent(
             item(key = "header") {
                 Text(
                     stringResource(R.string.memorize_my_hifz),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(top = HahoTheme.spacing.md).semantics { heading() },
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(start = HahoTheme.spacing.xs, top = HahoTheme.spacing.md).semantics { heading() },
                 )
             }
             item(key = "rows") {
-                GlassCard(shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
+                Surface(
+                    shape = MaterialTheme.shapes.large,
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
                     Column {
                         state.sorted.forEachIndexed { i, entry ->
                             key(entry.item.duaId) {
-                                if (i > 0) HorizontalDivider(Modifier.padding(start = HahoTheme.spacing.lg + StatusDot + HahoTheme.spacing.md))
+                                if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                                 HifzRow(entry) { sheetFor = entry }
                             }
                         }
@@ -241,50 +243,76 @@ fun MemorizeHomeContent(
                 }
             }
         }
+        item(key = "add") {
+            OutlinedButton(
+                onClick = onPick,
+                border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) {
+                Icon(painterResource(R.drawable.ic_add), null, Modifier.size(HahoTheme.dimens.smallIcon))
+                Text(stringResource(R.string.memorize_add), Modifier.padding(start = HahoTheme.spacing.sm))
+            }
+        }
         item(key = "note") { InfoNote(stringResource(R.string.memorize_no_streaks)) }
     }
 }
 
+/** The review card: solid primary, the next dua named, one button that starts it. */
 @Composable
 private fun ContinueCard(state: MemorizeHomeState, onOpen: (String, Boolean) -> Unit) {
     val next = state.next
-    GlassCard(
+    val scheme = MaterialTheme.colorScheme
+    Surface(
         shape = MaterialTheme.shapes.extraLarge,
-        color = Glass.colors.tinted,
-        contentColor = Glass.colors.onTinted,
+        color = scheme.primary,
+        contentColor = scheme.onPrimary,
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Column(Modifier.padding(HahoTheme.dimens.cardPadding), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+        Column(Modifier.padding(HahoTheme.dimens.cardPadding), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs)) {
+            Text(stringResource(R.string.memorize_review_title), style = MaterialTheme.typography.labelLarge, modifier = Modifier.semantics { heading() })
             if (next == null) {
-                Text(stringResource(R.string.memorize_review_title), style = MaterialTheme.typography.labelLarge, modifier = Modifier.semantics { heading() })
                 Text(stringResource(R.string.memorize_review_none), style = MaterialTheme.typography.titleLarge)
             } else {
-                Text(stringResource(if (next.due) R.string.memorize_continue else R.string.memorize_start_title), style = MaterialTheme.typography.labelLarge, modifier = Modifier.semantics { heading() })
                 Column(Modifier.semantics(mergeDescendants = true) {}) {
-                    Text(next.eventLabel, style = MaterialTheme.typography.titleLarge)
                     val due = state.dueEntries.size
                     Text(
                         if (next.due) pluralStringResource(R.plurals.memorize_review_due, due, due) else stringResource(R.string.memorize_not_started),
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MaterialTheme.typography.titleLarge,
                     )
+                    Text(next.eventLabel, style = MaterialTheme.typography.bodyMedium)
                 }
-                GlassButton(onClick = { onOpen(next.dua.id, next.due) }) {
-                    Text(stringResource(if (next.due) R.string.memorize_review_start else R.string.memorize_start_learning))
+                Surface(
+                    onClick = { onOpen(next.dua.id, next.due) },
+                    shape = CircleShape,
+                    color = scheme.onPrimary,
+                    contentColor = scheme.primary,
+                    modifier = Modifier.padding(top = HahoTheme.spacing.md).heightIn(min = 48.dp),
+                ) {
+                    Row(
+                        Modifier.padding(horizontal = 22.dp, vertical = HahoTheme.spacing.sm),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
+                    ) {
+                        Icon(painterResource(R.drawable.ic_play_arrow), null, Modifier.size(HahoTheme.dimens.smallIcon))
+                        Text(
+                            stringResource(if (next.due) R.string.memorize_review_start else R.string.memorize_start_learning),
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                    }
                 }
             }
         }
     }
 }
 
-private val StatusDot = 32.dp
-
 /**
- * One dua: its state as an icon and in words, so nothing rests on colour alone. The row is one
- * tap to the start sheet (the chevron says so); removing lives there, behind a confirmation.
+ * One dua: its name, the Arabic's first line, and a status tag (icon and words, so nothing rests on
+ * colour alone) with the next review date. The row is one tap to the start sheet (the chevron says
+ * so); removing lives there. One TalkBack stop: name, status, date.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun HifzRow(entry: HifzEntry, onClick: () -> Unit) {
-    val status = statusText(entry)
     Row(
         Modifier
             .fillMaxWidth()
@@ -293,27 +321,63 @@ private fun HifzRow(entry: HifzEntry, onClick: () -> Unit) {
             .padding(start = HahoTheme.spacing.lg, end = HahoTheme.spacing.md, top = HahoTheme.spacing.sm, bottom = HahoTheme.spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        val (container, content, icon) = when (entry.status) {
-            HifzStatus.DUE -> Triple(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.onPrimary, R.drawable.ic_event_repeat)
-            HifzStatus.LEARNING -> Triple(MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer, R.drawable.ic_schedule)
-            HifzStatus.NOT_STARTED -> Triple(MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurfaceVariant, R.drawable.ic_record_voice_over)
-            HifzStatus.MEMORIZED -> Triple(AdwamTheme.colors.completeFill, AdwamTheme.colors.onCompleteFill, R.drawable.ic_check)
-        }
-        Surface(shape = CircleShape, color = container, contentColor = content, modifier = Modifier.size(StatusDot)) {
-            Box(contentAlignment = Alignment.Center) { Icon(painterResource(icon), null, Modifier.size(HahoTheme.dimens.smallIcon)) }
-        }
         Column(
             Modifier
                 .weight(1f)
-                .padding(horizontal = HahoTheme.spacing.md)
+                .padding(end = HahoTheme.spacing.md)
                 .semantics(mergeDescendants = true) {},
         ) {
             Text(entry.eventLabel, style = MaterialTheme.typography.titleSmall)
-            Text(status, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            ArabicText(
+                entry.dua.arabic,
+                style = AdwamTheme.arabic.arabicSmall,
+                maxLines = 1,
+                clampToWords = true,
+            )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
+                verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs),
+                itemVerticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(top = HahoTheme.spacing.xs),
+            ) {
+                StatusTag(entry.status)
+                if (entry.status == HifzStatus.LEARNING || entry.status == HifzStatus.MEMORIZED) {
+                    Text(
+                        stringResource(R.string.memorize_review_on, formatDayMonth(entry.item.state.due)),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
         }
         Icon(painterResource(R.drawable.ic_chevron_right), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
+
+/** The prototype's tag: a pill with an icon and the status in words. Colours are palette pairs. */
+@Composable
+private fun StatusTag(status: HifzStatus) {
+    val scheme = MaterialTheme.colorScheme
+    val wasl = HahoTheme.wasl
+    val tag = when (status) {
+        HifzStatus.DUE -> Tag(wasl.warnContainer, wasl.onWarnContainer, R.drawable.ic_event_repeat, R.string.memorize_due_badge)
+        HifzStatus.LEARNING -> Tag(scheme.tertiaryContainer, scheme.onTertiaryContainer, R.drawable.ic_schedule, R.string.memorize_tag_learning)
+        HifzStatus.MEMORIZED -> Tag(scheme.primaryContainer, scheme.onPrimaryContainer, R.drawable.ic_verified, R.string.memorize_memorized)
+        HifzStatus.NOT_STARTED -> Tag(scheme.surfaceContainerHigh, scheme.onSurface, R.drawable.ic_record_voice_over, R.string.memorize_tag_new)
+    }
+    Surface(shape = CircleShape, color = tag.container, contentColor = tag.content) {
+        Row(
+            Modifier.padding(horizontal = 9.dp, vertical = 3.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Icon(painterResource(tag.icon), null, Modifier.size(15.dp))
+            Text(stringResource(tag.label), style = MaterialTheme.typography.labelMedium)
+        }
+    }
+}
+
+private class Tag(val container: Color, val content: Color, @DrawableRes val icon: Int, @StringRes val label: Int)
 
 /** Starting a dua: pick how to learn it, or remove it. Each choice is one 48 dp+ row with what it gives. */
 @Composable
@@ -360,10 +424,3 @@ private fun ModeRow(@StringRes title: Int, @StringRes body: Int, onClick: () -> 
     }
 }
 
-@Composable
-private fun statusText(entry: HifzEntry): String = when (entry.status) {
-    HifzStatus.DUE -> stringResource(R.string.memorize_due_badge)
-    HifzStatus.NOT_STARTED -> stringResource(R.string.memorize_not_started)
-    HifzStatus.LEARNING -> stringResource(R.string.memorize_state_learning, formatDayMonth(entry.item.state.due))
-    HifzStatus.MEMORIZED -> stringResource(R.string.memorize_state_memorized, formatDayMonth(entry.item.state.due))
-}
