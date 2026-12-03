@@ -25,6 +25,7 @@ ICONS = [
     "event_repeat", "location_off", "travel_explore", "format_list_numbered",
     "directions_walk", "near_me", "explore", "calendar_month", "share", "backup", "settings_backup_restore", "dark_mode", "restaurant", "bug_report", "edit_note",
     "notifications_off", "event", "music_note", "psychology", "keyboard_arrow_up", "undo", "home", "work", "delete", "touch_app",
+    "all_inclusive", "auto_stories", "family_restroom", "groups", "light_mode", "local_florist",
 ]
 FILLED = ["wb_twilight", "menu_book", "record_voice_over", "bookmark_added", "explore"]
 MIRRORED = {"chevron_right", "chevron_left", "skip_next", "skip_previous", "ios_share"}

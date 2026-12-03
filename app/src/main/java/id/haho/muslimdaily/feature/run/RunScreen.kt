@@ -3,7 +3,6 @@ package id.haho.muslimdaily.feature.run
 import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.glass.GlassButton
 import id.haho.muslimdaily.core.ui.formatLongDate
-import id.haho.design.glass.GlassCard
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -29,12 +28,21 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import id.haho.muslimdaily.feature.duas.components.CountBadge
+import id.haho.muslimdaily.feature.duas.components.SourceRow
+import id.haho.muslimdaily.feature.duas.components.WaslCard
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -300,25 +308,48 @@ private fun MarkRow(state: RunUiState, page: Int, actions: RunActions, onPreviou
             else -> stringResource(R.string.run_tap_read)
         }
         val mainState = if (done) stringResource(R.string.run_done) else countText ?: stringResource(R.string.run_not_read)
-        RoundControl(
+        // One wide pill, like the Wasl reading mode: a ring that fills for a counted dua, a check for a read one.
+        Surface(
             onClick = if (!counted && done) actions.onUndo else actions.onTap,
             enabled = !(counted && done),
-            size = MARK_MAIN,
-            description = mainDescription,
-            container = if (done) colors.completeFill else Color.Transparent,
-            content = if (done) colors.onCompleteFill else MaterialTheme.colorScheme.primary,
-            border = if (done) null else BorderStroke(MARK_BORDER, MaterialTheme.colorScheme.primary),
+            shape = CircleShape,
+            color = if (done) colors.completeFill else MaterialTheme.colorScheme.primary,
+            contentColor = if (done) colors.onCompleteFill else MaterialTheme.colorScheme.onPrimary,
             // A completed count keeps its gold: only the tap is switched off.
-            dimWhenDisabled = false,
-            modifier = Modifier.markPulse(mark).semantics {
-                stateDescription = mainState
-                liveRegion = LiveRegionMode.Polite
-            },
+            modifier = Modifier
+                .weight(1f)
+                .markPulse(mark)
+                .semantics {
+                    contentDescription = mainDescription
+                    stateDescription = mainState
+                    liveRegion = LiveRegionMode.Polite
+                },
         ) {
-            if (counted && !done) {
-                Text(stringResource(R.string.run_count_short, count, item.target ?: 0), style = MaterialTheme.typography.labelLarge)
-            } else {
-                DrawnCheck(progress = { mark.drawProgress })
+            Row(
+                Modifier.heightIn(min = MARK_MAIN).padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.sm),
+                horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md, Alignment.CenterHorizontally),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (counted && !done) {
+                    val track = LocalContentColor.current
+                    val progress = if ((item.target ?: 0) > 0) count / (item.target ?: 1).toFloat() else 0f
+                    Canvas(Modifier.size(24.dp)) {
+                        val stroke = 3.dp.toPx()
+                        drawArc(track.copy(alpha = 0.3f), 0f, 360f, false, style = Stroke(stroke), size = size.copy(size.width - stroke, size.height - stroke), topLeft = Offset(stroke / 2, stroke / 2))
+                        drawArc(track, -90f, 360f * progress.coerceIn(0f, 1f), false, style = Stroke(stroke, cap = StrokeCap.Round), size = size.copy(size.width - stroke, size.height - stroke), topLeft = Offset(stroke / 2, stroke / 2))
+                    }
+                } else {
+                    DrawnCheck(progress = { mark.drawProgress })
+                }
+                // The words and the count are separate texts, merged into the pill's one TalkBack stop.
+                Text(
+                    if (counted && done) stringResource(R.string.run_done) else mainDescription,
+                    style = MaterialTheme.typography.titleMedium,
+                    textAlign = TextAlign.Center,
+                )
+                if (counted && !done) {
+                    Text(stringResource(R.string.run_count_short, count, item.target ?: 0), style = MaterialTheme.typography.titleMedium)
+                }
             }
         }
         RoundControl(onClick = onNext, size = MARK_SIDE, description = stringResource(R.string.run_next_dua)) {
@@ -358,7 +389,7 @@ private fun RoundControl(
 }
 
 private val MARK_SIDE = 48.dp
-private val MARK_MAIN = 60.dp
+private val MARK_MAIN = 64.dp
 private val MARK_GAP = 6.dp
 private val MARK_BORDER = 1.5.dp
 
@@ -390,8 +421,8 @@ private fun RunTopBar(state: RunUiState, pager: PagerState, actions: RunActions,
             IconButton(onClick = actions.onClose) {
                 Icon(painterResource(R.drawable.ic_close), stringResource(R.string.action_close))
             }
-            Column(Modifier.weight(1f)) {
-                Text(state.eventLabel, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(state.eventLabel, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
                 Text(
                     if (pager.currentPage < state.items.size) {
                         stringResource(R.string.run_position, pager.currentPage + 1, state.items.size)
@@ -400,6 +431,7 @@ private fun RunTopBar(state: RunUiState, pager: PagerState, actions: RunActions,
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
                 )
             }
             IconButton(onClick = onReading) {
@@ -443,10 +475,35 @@ private fun RunTopBar(state: RunUiState, pager: PagerState, actions: RunActions,
                 }
             }
         }
-        LinearProgressIndicator(
-            progress = { if (state.items.isEmpty()) 0f else state.done / state.items.size.toFloat() },
-            modifier = Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm),
-        )
+        RunProgressLine(state, pager.currentPage, Modifier.padding(horizontal = HahoTheme.dimens.screenGutter + HahoTheme.spacing.sm, vertical = HahoTheme.spacing.sm))
+    }
+}
+
+/**
+ * The Wasl "wasl line": a hairline through the whole reading with one tick per dua (tinted once read) and a gold dot on
+ * the dua being read. Decorative; the position is spoken by the title.
+ */
+@Composable
+private fun RunProgressLine(state: RunUiState, current: Int, modifier: Modifier = Modifier) {
+    val n = state.items.size
+    if (n == 0) return
+    val base = MaterialTheme.colorScheme.surfaceContainerHighest
+    val tick = MaterialTheme.colorScheme.outline
+    val read = MaterialTheme.colorScheme.primary
+    val gold = AdwamTheme.colors.completeFill
+    val doneFlags = List(n) { state.isDone(it) }
+    Canvas(modifier.fillMaxWidth().height(20.dp).clearAndSetSemantics { }) {
+        val y = size.height / 2
+        val line = 2.dp.toPx()
+        val x = { i: Int -> size.width * (i + 0.5f) / n }
+        val at = x(current.coerceIn(0, n - 1))
+        val end = if (current >= n) size.width else at
+        drawLine(base, Offset(0f, y), Offset(size.width, y), line, StrokeCap.Round)
+        drawLine(read, Offset(0f, y), Offset(end, y), line, StrokeCap.Round)
+        for (i in 0 until n) {
+            drawLine(if (doneFlags[i]) read else tick, Offset(x(i), y - 4.dp.toPx()), Offset(x(i), y + 4.dp.toPx()), 2.dp.toPx(), StrokeCap.Round)
+        }
+        if (current < n) drawCircle(gold, 6.dp.toPx(), Offset(at, y))
     }
 }
 
@@ -470,8 +527,7 @@ private fun RunCard(state: RunUiState, page: Int, actions: RunActions) {
     // so both stay in view (audit M3).
     val pinRecall = LocalDensity.current.fontScale >= LARGE_TEXT_SCALE && !state.isHidden(page) && state.asksRecall(page)
 
-    GlassCard(
-        shape = MaterialTheme.shapes.extraLarge,
+    WaslCard(
         modifier = Modifier
             .fillMaxSize()
             .padding(vertical = HahoTheme.spacing.sm)
@@ -486,6 +542,7 @@ private fun RunCard(state: RunUiState, page: Int, actions: RunActions) {
                 Modifier.weight(1f).then(follow.viewportModifier).verticalScroll(scroll),
                 verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.lg),
             ) {
+                if (!state.isHidden(page)) dua.count?.let { CountBadge(it) }
                 if (state.isHidden(page)) {
                     FromMemoryPanel(onReveal = { actions.onReveal(page) })
                     // The meaning stays as the cue; transliteration would give the Arabic away.
@@ -516,6 +573,7 @@ private fun RunCard(state: RunUiState, page: Int, actions: RunActions) {
                         )
                     }
                     DuaTranslations(dua, state.prefs)
+                    SourceRow(dua)
                 }
             }
             if (pinRecall) {

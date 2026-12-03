@@ -1,6 +1,16 @@
 package id.haho.muslimdaily.feature.duas.detail
 
-import id.haho.design.glass.GlassCard
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.Surface
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.text.style.TextAlign
+import id.haho.muslimdaily.feature.duas.components.WaslCard
+import id.haho.muslimdaily.feature.duas.components.SourceRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Box
@@ -8,7 +18,6 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import id.haho.muslimdaily.core.designsystem.component.GlassBarHost
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,7 +36,6 @@ import id.haho.muslimdaily.feature.settings.ReadingSheet
 import id.haho.muslimdaily.data.note.NoteRepository
 import id.haho.muslimdaily.data.settings.TranslationMode
 import id.haho.design.glass.GlassAlertDialog
-import id.haho.design.glass.Glass
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
@@ -65,14 +73,10 @@ import id.haho.muslimdaily.feature.duas.components.CountBadge
 import id.haho.muslimdaily.feature.duas.components.DuaTranslations
 import id.haho.muslimdaily.feature.duas.components.PhraseLines
 import id.haho.muslimdaily.feature.duas.components.PlayerBar
-import id.haho.muslimdaily.feature.duas.components.DuaToggleHint
-import id.haho.muslimdaily.feature.duas.components.HifzToggle
-import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarResult
 import id.haho.muslimdaily.feature.duas.components.ReadingPrefs
-import id.haho.muslimdaily.feature.duas.components.SourceChip
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.launch
@@ -94,6 +98,8 @@ data class DuaDetailActions(
     val onSetInRoutine: (routineId: String, included: Boolean) -> Unit = { _, _ -> },
     val onNewRoutine: () -> Unit = {},
     val onDismissToggleHint: () -> Unit = {},
+    val onShare: () -> Unit = {},
+    val onReport: () -> Unit = {},
 )
 
 @Composable
@@ -107,6 +113,13 @@ fun DuaDetailRoute(
     val scope = rememberCoroutineScope()
     val s = state
     val title = s?.event?.label.orEmpty()
+    // The source line on the share card: references, then the grading.
+    val shareSource = s?.let { d ->
+        buildString {
+            append(d.dua.sources.joinToString("; ") { sourceLabel(it) })
+            if (d.dua.grading != null) append(" · ").append(gradeLabel(d.dua))
+        }
+    }.orEmpty()
     // A clip that can't be played says so; the snackbar sits above the player and is announced.
     val snackbar = remember { SnackbarHostState() }
     val failedMessage = stringResource(R.string.audio_failed)
@@ -143,18 +156,6 @@ fun DuaDetailRoute(
             // Reading display: layout, phrase fill, translation and text size, adjusted in place.
             IconButton(onClick = { readingSheet = true }) {
                 Icon(painterResource(R.drawable.ic_text_fields), stringResource(R.string.dua_reading_settings))
-            }
-            if (s != null) {
-                val source = buildString {
-                    append(s.dua.sources.joinToString("; ") { sourceLabel(it) })
-                    if (s.dua.grading != null) append(" · ").append(gradeLabel(s.dua))
-                }
-                IconButton(onClick = { scope.launch { DuaShareCard.share(context, s.dua, title, source, viewModel.palette(), viewModel.arabicFont()) } }) {
-                    Icon(painterResource(R.drawable.ic_share), stringResource(R.string.share_dua))
-                }
-            }
-            IconButton(onClick = { scope.launch { reportError(context, viewModel.duaId, viewModel.contentVersion()) } }) {
-                Icon(painterResource(R.drawable.ic_flag), stringResource(R.string.settings_report))
             }
         },
     ) {
@@ -194,6 +195,8 @@ fun DuaDetailRoute(
                             onSetInRoutine = viewModel::setInRoutine,
                             onNewRoutine = { onNewRoutine(s.dua.id) },
                             onDismissToggleHint = viewModel::dismissToggleHint,
+                            onShare = { scope.launch { DuaShareCard.share(context, s.dua, title, shareSource, viewModel.palette(), viewModel.arabicFont()) } },
+                            onReport = { scope.launch { reportError(context, viewModel.duaId, viewModel.contentVersion()) } },
                         ),
                         bottomPadding = barHeight,
                     )
@@ -217,8 +220,9 @@ fun DuaDetailContent(state: DuaDetailState, actions: DuaDetailActions, fullEntry
             .padding(bottom = HahoTheme.spacing.xxl + bottomPadding),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.lg),
     ) {
-        GlassCard(shape = MaterialTheme.shapes.extraLarge) {
-            Column(Modifier.padding(HahoTheme.spacing.xl)) {
+        WaslCard {
+            Column(Modifier.padding(HahoTheme.spacing.xl), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+                dua.count?.let { CountBadge(it) }
                 PhraseLines(
                     text = dua.arabic,
                     phrases = dua.phrases,
@@ -232,51 +236,18 @@ fun DuaDetailContent(state: DuaDetailState, actions: DuaDetailActions, fullEntry
             }
         }
         if (dua.audio != null && dua.hasUnheardPhrases) InfoNote(stringResource(R.string.dua_unheard_note), icon = R.drawable.ic_volume_off)
-        val chips: @Composable (Modifier) -> Unit = { chipModifier ->
-            FlowRow(
-                modifier = chipModifier,
-                horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
-                verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
-            ) {
-                dua.count?.let { CountBadge(it, Modifier.align(Alignment.CenterVertically)) }
-                SourceChip(dua)
-            }
-        }
-        // Two toggles, as on the occasion page: in the Memorize tab, and in a routine.
-        val toggles: @Composable () -> Unit = {
-            if (dua.isRecitable) {
-                HifzToggle(state.inHifz, actions.onToggleHifz)
-                val saved = state.routines.any { dua.id in it.duaIds }
-                val savedLabel = stringResource(if (saved) R.string.bookmark_state_saved else R.string.bookmark_state_not_saved)
-                IconToggleButton(
-                    checked = saved,
-                    onCheckedChange = { routineSheet = true },
-                    modifier = Modifier.semantics { stateDescription = savedLabel },
-                ) {
-                    Icon(
-                        painterResource(if (saved) R.drawable.ic_bookmark_added_fill else R.drawable.ic_bookmark_add),
-                        contentDescription = stringResource(R.string.bookmark_label),
-                        tint = if (saved) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-        }
-        // At large text the toggles drop below the chips, so the source label (the Quran verse range)
-        // gets the whole width instead of being squeezed by two 48 dp buttons (audit M9).
-        if (LocalDensity.current.fontScale > STACK_FONT_SCALE) {
-            Column(verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs)) {
-                chips(Modifier.fillMaxWidth())
-                if (dua.isRecitable) Row(horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs)) { toggles() }
-            }
-        } else {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs)) {
-                chips(Modifier.weight(1f))
-                toggles()
-            }
-        }
-        if (state.showToggleHint && dua.isRecitable) DuaToggleHint(actions.onDismissToggleHint)
         if (!dua.isRecitable) InfoNote(stringResource(R.string.dua_reading_card), icon = R.drawable.ic_menu_book)
         DuaTranslations(dua, state.prefs)
+        SourceRow(dua)
+        DuaActions(
+            recitable = dua.isRecitable,
+            inHifz = state.inHifz,
+            saved = state.routines.any { dua.id in it.duaIds },
+            onToggleHifz = actions.onToggleHifz,
+            onSave = { routineSheet = true },
+            onShare = actions.onShare,
+            onReport = actions.onReport,
+        )
         if (dua.footnote.isNotBlank()) Footnote(dua)
         if (dua.arabicFull.isNotBlank()) FullEntry(dua, state.prefs, fullEntryOpen)
         NoteCard(state.note, actions.onSaveNote)
@@ -295,6 +266,83 @@ fun DuaDetailContent(state: DuaDetailState, actions: DuaDetailActions, fullEntry
             }
         }
         if (dua.audio == null) InfoNote(stringResource(R.string.dua_no_audio), icon = R.drawable.ic_volume_off)
+    }
+}
+
+/**
+ * The four actions under the source, each an icon over a short word: memorise, save to a routine,
+ * share, report. A hadith that is only read keeps just share and report. At large text they
+ * go two by two so the words are not cut.
+ */
+@Composable
+private fun DuaActions(
+    recitable: Boolean,
+    inHifz: Boolean,
+    saved: Boolean,
+    onToggleHifz: () -> Unit,
+    onSave: () -> Unit,
+    onShare: () -> Unit,
+    onReport: () -> Unit,
+) {
+    val memorizeLabel = stringResource(if (inHifz) R.string.dua_action_memorized else R.string.dua_action_memorize)
+    val memorizeState = stringResource(if (inHifz) R.string.memorize_state_in else R.string.memorize_state_not_in)
+    val saveLabel = stringResource(if (saved) R.string.dua_action_saved else R.string.dua_action_save)
+    val saveState = stringResource(if (saved) R.string.bookmark_state_saved else R.string.bookmark_state_not_saved)
+    val shareLabel = stringResource(R.string.dua_action_share)
+    val reportLabel = stringResource(R.string.dua_action_report)
+    val items = buildList {
+        if (recitable) {
+            add(ActionSpec(if (inHifz) R.drawable.ic_record_voice_over_fill else R.drawable.ic_record_voice_over, memorizeLabel, inHifz, memorizeState, onToggleHifz))
+            add(ActionSpec(if (saved) R.drawable.ic_bookmark_added_fill else R.drawable.ic_bookmark_add, saveLabel, saved, saveState, onSave))
+        }
+        add(ActionSpec(R.drawable.ic_share, shareLabel, null, null, onShare))
+        add(ActionSpec(R.drawable.ic_flag, reportLabel, null, null, onReport))
+    }
+    val perRow = if (LocalDensity.current.fontScale > STACK_FONT_SCALE) 2 else 4
+    Column(verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+        items.chunked(perRow).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+                row.forEach { a -> ActionTile(a.icon, a.label, Modifier.weight(1f), a.selected, a.state, a.onClick) }
+                // A short last row keeps the tiles the same width.
+                repeat(perRow - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
+    }
+}
+
+private class ActionSpec(
+    @androidx.annotation.DrawableRes val icon: Int,
+    val label: String,
+    val selected: Boolean?,
+    val state: String?,
+    val onClick: () -> Unit,
+)
+
+@Composable
+private fun ActionTile(
+    @androidx.annotation.DrawableRes icon: Int,
+    label: String,
+    modifier: Modifier = Modifier,
+    selected: Boolean? = null,
+    stateText: String? = null,
+    onClick: () -> Unit,
+) {
+    val on = selected == true
+    Surface(
+        onClick = onClick,
+        shape = MaterialTheme.shapes.medium,
+        color = if (on) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = if (on) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+        modifier = modifier.semantics { role = Role.Button; if (stateText != null) stateDescription = stateText },
+    ) {
+        Column(
+            Modifier.heightIn(min = 68.dp).padding(horizontal = HahoTheme.spacing.xs, vertical = HahoTheme.spacing.sm),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs, Alignment.CenterVertically),
+        ) {
+            Icon(painterResource(icon), null, tint = if (on) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary)
+            Text(label, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
+        }
     }
 }
 
@@ -327,7 +375,7 @@ private fun FullEntry(dua: Dua, prefs: ReadingPrefs, initiallyOpen: Boolean) {
             Text(stringResource(if (open) R.string.dua_full_entry_hide else R.string.dua_full_entry_show))
         }
         if (open) {
-            GlassCard(shape = MaterialTheme.shapes.large) {
+            WaslCard {
                 Column(Modifier.padding(HahoTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
                     Text(
                         stringResource(R.string.dua_full_entry_title),
@@ -369,11 +417,20 @@ private fun FullEntry(dua: Dua, prefs: ReadingPrefs, initiallyOpen: Boolean) {
 @Composable
 private fun NoteCard(note: String?, onSave: (String) -> Unit) {
     var editing by remember { mutableStateOf(false) }
-    GlassCard(
-        shape = MaterialTheme.shapes.large,
-        color = Glass.colors.clear,
+    val dash = MaterialTheme.colorScheme.outline
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = Color.Transparent,
         onClick = { editing = true },
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .drawBehind {
+                drawRoundRect(
+                    dash,
+                    cornerRadius = CornerRadius(16.dp.toPx()),
+                    style = Stroke(1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f))),
+                )
+            },
     ) {
         Row(Modifier.padding(HahoTheme.spacing.lg), verticalAlignment = Alignment.Top) {
             Icon(painterResource(R.drawable.ic_edit_note), null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(HahoTheme.dimens.icon))

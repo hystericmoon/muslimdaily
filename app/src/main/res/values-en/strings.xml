@@ -23,7 +23,6 @@
     <string name="action_cancel">Cancel</string>
     <string name="action_save">Save</string>
     <string name="action_done">Done</string>
-    <string name="action_search">Search</string>
     <string name="action_clear">Clear</string>
     <string name="action_start">Start</string>
     <string name="action_resume">Resume</string>
@@ -1387,4 +1386,10 @@
     <string name="dhikr_target_value">Target %1$d</string>
     <string name="dhikr_target_title">Target</string>
     <string name="dhikr_target_hint">Number (empty: no target)</string>
+    <string name="dua_action_memorize">Memorize</string>
+    <string name="dua_action_memorized">In Memorize</string>
+    <string name="dua_action_save">Save</string>
+    <string name="dua_action_saved">Saved</string>
+    <string name="dua_action_share">Share</string>
+    <string name="dua_action_report">Report</string>
 </resources>

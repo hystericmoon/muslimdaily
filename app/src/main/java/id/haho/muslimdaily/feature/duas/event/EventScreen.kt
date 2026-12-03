@@ -64,6 +64,7 @@ import id.haho.design.component.InfoNote
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.domain.myset.ResolvedItem
 import id.haho.muslimdaily.domain.myset.SetItem
+import id.haho.muslimdaily.feature.duas.components.CountBadge
 import id.haho.muslimdaily.feature.duas.components.DuaCard
 import id.haho.muslimdaily.feature.duas.components.DuaToggleHint
 import id.haho.muslimdaily.feature.duas.components.HifzToggle
@@ -268,6 +269,7 @@ private fun ItemHeader(
                 )
             }
         }
+        resolved.form.count?.let { CountBadge(it) }
         val item = resolved.item
         if (item is SetItem.Variants) {
             Text(

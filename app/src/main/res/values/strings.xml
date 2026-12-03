@@ -22,7 +22,6 @@
     <string name="action_cancel">Batal</string>
     <string name="action_save">Simpan</string>
     <string name="action_done">Selesai</string>
-    <string name="action_search">Cari</string>
     <string name="action_clear">Hapus</string>
     <string name="action_start">Mulai</string>
     <string name="action_resume">Lanjutkan</string>
@@ -1368,4 +1367,10 @@
     <string name="dhikr_target_value">Target %1$d</string>
     <string name="dhikr_target_title">Target</string>
     <string name="dhikr_target_hint">Jumlah (kosong: tanpa target)</string>
+    <string name="dua_action_memorize">Hafalkan</string>
+    <string name="dua_action_memorized">Di hafalan</string>
+    <string name="dua_action_save">Simpan</string>
+    <string name="dua_action_saved">Tersimpan</string>
+    <string name="dua_action_share">Bagikan</string>
+    <string name="dua_action_report">Laporkan</string>
 </resources>
