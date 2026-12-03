@@ -30,7 +30,13 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import java.time.LocalDate
 import java.time.LocalDateTime
+import id.haho.muslimdaily.domain.fasting.FastingCalendar
+import id.haho.muslimdaily.domain.fasting.IslamicDates
+import id.haho.muslimdaily.feature.tools.ToolsActions
+import id.haho.muslimdaily.feature.tools.ToolsScreen
+import id.haho.muslimdaily.feature.tools.ToolsUiState
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -226,4 +232,21 @@ class RoutineScreenshotTest {
     @Test
     @Config(qualifiers = "id-w400dp-h860dp-xhdpi")
     fun dhikrTargetReached() = captureVariants("194-dhikr-target-reached") { DhikrContent(DhikrState(33, 33, true), {}, {}, {}, {}) }
+
+    /** The Alat tab; the 200% variant of the same shot checks the cards grow without clipping. */
+    @Test
+    @Config(qualifiers = "id-w400dp-h1100dp-xhdpi")
+    fun toolsTab() = captureVariants("206-tools") {
+        val today = LocalDate.of(2026, 10, 21)
+        ToolsScreen(
+            ToolsUiState(
+                today = today,
+                place = "Jakarta",
+                qiblaBearing = 295,
+                tomorrowFasts = FastingCalendar.day(today.plusDays(1), 0).sunnah(),
+                islamicDates = IslamicDates.upcoming(today, 0, limit = 3),
+            ),
+            ToolsActions(),
+        )
+    }
 }

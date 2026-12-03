@@ -98,6 +98,7 @@ import id.haho.muslimdaily.data.routine.Routine
 import id.haho.muslimdaily.feature.routines.RoutinesCard
 import id.haho.design.component.EmptyState
 import id.haho.muslimdaily.core.designsystem.component.bidiIsolate
+import id.haho.muslimdaily.core.designsystem.component.SettingsGearButton
 import id.haho.design.component.InfoNote
 import id.haho.design.component.SectionHeader
 import id.haho.design.theme.HahoTheme
@@ -130,6 +131,7 @@ data class TodayActions(
     val onStartRoutine: (Routine) -> Unit = {},
     val onAllowExactAlarms: () -> Unit = {},
     val onDismissWidgetAlarms: () -> Unit = {},
+    val onOpenSettings: () -> Unit = {},
 )
 
 @Composable
@@ -144,6 +146,7 @@ fun TodayRoute(
     onOpenTimetable: () -> Unit = {},
     onOpenDhikr: () -> Unit = {},
     onStartRun: (String) -> Unit = {},
+    onOpenSettings: () -> Unit = {},
     viewModel: TodayViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -206,6 +209,7 @@ fun TodayRoute(
             onOpenFasting = onOpenFasting,
             onOpenTimetable = onOpenTimetable,
             onOpenDhikr = onOpenDhikr,
+            onOpenSettings = onOpenSettings,
             onAnswerHijri = viewModel::answerHijri,
             onStartRoutine = { onStartRun(it.runKey) },
             onAllowExactAlarms = {
@@ -267,6 +271,11 @@ private fun NoLocation(actions: TodayActions, routines: List<Routine>) {
         Modifier.widthIn(max = HahoTheme.dimens.maxContentWidth).fillMaxSize().statusBarsPadding(),
         contentPadding = PaddingValues(bottom = HahoTheme.spacing.xxl),
     ) {
+        item(key = "settings") {
+            Row(Modifier.fillMaxWidth().padding(end = HahoTheme.spacing.xs), horizontalArrangement = Arrangement.End) {
+                SettingsGearButton(actions.onOpenSettings)
+            }
+        }
         item(key = "location") {
             EmptyState(
                 icon = R.drawable.ic_location_on,
@@ -458,16 +467,21 @@ private fun Header(data: TodayData, actions: TodayActions, headerFocus: FocusReq
             bottom = HahoTheme.spacing.md,
         ),
     ) {
-        Text(
-            formatDayMonth(data.date),
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.focusRequester(headerFocus).focusable().semantics { heading() },
-        )
-        Text(
-            hijriLabel(data.hijri),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    formatDayMonth(data.date),
+                    style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.focusRequester(headerFocus).focusable().semantics { heading() },
+                )
+                Text(
+                    hijriLabel(data.hijri),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            SettingsGearButton(actions.onOpenSettings)
+        }
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
             modifier = Modifier.padding(top = HahoTheme.spacing.sm),

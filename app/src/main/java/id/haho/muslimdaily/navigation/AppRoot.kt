@@ -93,6 +93,11 @@ fun AppRoot(
 
     val motion = HahoTheme.motion
     val onSelect: (TopLevelDestination) -> Unit = { target ->
+        // Settings opened from a gear sits on top of the tab it came from: close it first, so it
+        // is not saved with that tab and restored with it later.
+        if (destination?.hierarchy?.any { it.hasRoute(SettingsGraph::class) } == true) {
+            navController.popBackStack<SettingsGraph>(inclusive = true)
+        }
         navController.navigate(target.graph) {
             popUpTo(navController.graph.findStartDestination().id) { saveState = true }
             launchSingleTop = true

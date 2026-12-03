@@ -440,7 +440,7 @@ private fun DayDetails(day: FastDay, modifier: Modifier = Modifier) {
 
 /** A named Islamic date: its name, the date in both calendars, and how far away it is. */
 @Composable
-private fun IslamicDateRow(day: IslamicDay, today: LocalDate) {
+internal fun IslamicDateRow(day: IslamicDay, today: LocalDate) {
     val away = ChronoUnit.DAYS.between(today, day.date).toInt()
     Row(
         Modifier.fillMaxWidth().padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.md).semantics(mergeDescendants = true) {},

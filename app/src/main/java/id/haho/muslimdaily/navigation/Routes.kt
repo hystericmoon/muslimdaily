@@ -9,17 +9,21 @@ import kotlinx.serialization.Serializable
 @Serializable data object TodayGraph
 @Serializable data object DuasGraph
 @Serializable data object MemorizeGraph
+@Serializable data object ToolsGraph
 @Serializable data object SettingsGraph
 
 // Today
 @Serializable data object TodayRoute
+// Tools (the Alat tab root; the tool screens below are pushed from it and from Today)
+@Serializable data object ToolsRoute
+@Serializable data object ToolsLocationRoute
 @Serializable data object MosquesRoute
 @Serializable data object QiblaRoute
 @Serializable data object FastingRoute
 @Serializable data object TimetableRoute
 @Serializable data object DhikrRoute
 // The location and prayer-calculation screens opened from Today stay in Today's tab, so the
-// bottom bar (and TalkBack) doesn't jump to Settings.
+// bottom bar (and TalkBack) doesn't jump to another tab.
 @Serializable data object TodayLocationRoute
 @Serializable data object TodayPrayerSettingsRoute
 
@@ -64,5 +68,5 @@ enum class TopLevelDestination(
     TODAY(TodayGraph, R.string.nav_today, R.drawable.ic_wb_twilight, R.drawable.ic_wb_twilight_fill),
     DUAS(DuasGraph, R.string.nav_duas, R.drawable.ic_menu_book, R.drawable.ic_menu_book_fill),
     MEMORIZE(MemorizeGraph, R.string.nav_memorize, R.drawable.ic_record_voice_over, R.drawable.ic_record_voice_over_fill),
-    SETTINGS(SettingsGraph, R.string.nav_settings, R.drawable.ic_settings, R.drawable.ic_settings_fill),
+    TOOLS(ToolsGraph, R.string.nav_tools, R.drawable.ic_explore, R.drawable.ic_explore_fill),
 }

@@ -47,6 +47,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import id.haho.muslimdaily.core.designsystem.component.SettingsGearButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -159,6 +160,7 @@ fun DuaLibraryRoute(
     onRoutine: (String?, String?) -> Unit = { _, _ -> },
     /** The routine editor for a new routine that starts with this dua (from a bookmark). */
     onNewRoutineWith: (String) -> Unit = {},
+    onOpenSettings: () -> Unit = {},
     viewModel: DuaLibraryViewModel = hiltViewModel(),
 ) {
     val categories by viewModel.categories.collectAsStateWithLifecycle()
@@ -179,6 +181,7 @@ fun DuaLibraryRoute(
                     IconButton(onClick = onSearch) {
                         Icon(painterResource(R.drawable.ic_search), stringResource(R.string.action_search))
                     }
+                    SettingsGearButton(onOpenSettings)
                 },
             ) {
                 val c = categories

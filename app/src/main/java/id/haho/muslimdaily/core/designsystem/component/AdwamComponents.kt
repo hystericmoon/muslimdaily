@@ -1,6 +1,9 @@
 package id.haho.muslimdaily.core.designsystem.component
 
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.Dp
 import id.haho.design.component.CheckRow
@@ -77,5 +80,13 @@ fun TierBadge(tier: Tier, modifier: Modifier = Modifier) {
             content = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = modifier,
         )
+    }
+}
+
+/** The gear in the title bar of each tab root; it opens Settings. IconButton is a 48 dp target. */
+@Composable
+fun SettingsGearButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    IconButton(onClick = onClick, modifier = modifier) {
+        Icon(painterResource(R.drawable.ic_settings), stringResource(R.string.nav_settings))
     }
 }

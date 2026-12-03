@@ -41,11 +41,11 @@ data class SettingsDestinations(
 )
 
 @Composable
-fun SettingsHomeRoute(destinations: SettingsDestinations, viewModel: SettingsViewModel = hiltViewModel()) {
+fun SettingsHomeRoute(destinations: SettingsDestinations, onBack: (() -> Unit)? = null, viewModel: SettingsViewModel = hiltViewModel()) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val version by viewModel.contentVersion.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    AdwamScreen(title = stringResource(R.string.nav_settings)) {
+    AdwamScreen(title = stringResource(R.string.nav_settings), onBack = onBack) {
         settings?.let {
             SettingsHomeContent(it, destinations.copy(onReportError = { reportError(context, null, version) }), viewModel::update)
         }

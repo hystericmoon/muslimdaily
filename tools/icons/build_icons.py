@@ -26,7 +26,7 @@ ICONS = [
     "directions_walk", "near_me", "explore", "calendar_month", "share", "backup", "settings_backup_restore", "dark_mode", "restaurant", "bug_report", "edit_note",
     "notifications_off", "event", "music_note", "psychology", "keyboard_arrow_up", "undo", "home", "work", "delete", "touch_app",
 ]
-FILLED = ["wb_twilight", "menu_book", "record_voice_over", "settings", "bookmark_added"]
+FILLED = ["wb_twilight", "menu_book", "record_voice_over", "bookmark_added", "explore"]
 MIRRORED = {"chevron_right", "chevron_left", "skip_next", "skip_previous", "ios_share"}
 
 TEMPLATE = """<?xml version="1.0" encoding="utf-8"?>

@@ -7,6 +7,11 @@
     <string name="nav_duas">Doa</string>
     <string name="nav_memorize">Hafalan</string>
     <string name="nav_settings">Pengaturan</string>
+    <string name="nav_tools">Alat</string>
+    <string name="tools_place">Untuk %s</string>
+    <string name="tools_qibla_status">%d° dari utara</string>
+    <string name="tools_mosque_status">Dalam 5\u00A0km, offline</string>
+    <string name="tools_fasting_tomorrow">Besok: %s</string>
     <plurals name="review_due_badge">
         <item quantity="other">%d doa perlu diulang</item>
     </plurals>
