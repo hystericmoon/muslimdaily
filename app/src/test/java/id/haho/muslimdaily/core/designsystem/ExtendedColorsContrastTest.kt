@@ -98,7 +98,7 @@ class ExtendedColorsContrastTest {
     /** The values of docs/accent.md, one palette per row (spot check; the generator is tools/accent_palette.py). */
     @Test fun accentKeepsItsValues() {
         val tealLight = extendedColors(HahoPalette.TEAL, dark = false)
-        assertEquals(Color(0xFF6D54A8), tealLight.accent)
+        assertEquals(Color(0xFF6951A1), tealLight.accent)
         assertEquals(Color(0xFFE6E0FE), tealLight.accentContainer)
         val peachDark = extendedColors(HahoPalette.PEACH, dark = true)
         assertEquals(Color(0xFFA5C2FF), peachDark.accent)

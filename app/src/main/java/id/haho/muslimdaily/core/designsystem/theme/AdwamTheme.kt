@@ -129,9 +129,9 @@ private class AccentSet(accent: Long, onAccent: Long, container: Long, onContain
 
 private fun accentSet(palette: HahoPalette, dark: Boolean): AccentSet = when (palette) {
     HahoPalette.TEAL ->
-        if (dark) AccentSet(0xFFC7B6FE, 0xFF000000, 0xFF352E4A, 0xFFC5BBE6) else AccentSet(0xFF6D54A8, 0xFFFFFFFF, 0xFFE6E0FE, 0xFF4D4468)
+        if (dark) AccentSet(0xFFC7B6FE, 0xFF000000, 0xFF352E4A, 0xFFC5BBE6) else AccentSet(0xFF6951A1, 0xFFFFFFFF, 0xFFE6E0FE, 0xFF4D4468)
     HahoPalette.NAVY ->
-        if (dark) AccentSet(0xFFA2CE72, 0xFF000000, 0xFF2A381C, 0xFFB4C9A1) else AccentSet(0xFF476E04, 0xFFFFFFFF, 0xFFDBEBCC, 0xFF3E502C)
+        if (dark) AccentSet(0xFFA2CE72, 0xFF000000, 0xFF2A381C, 0xFFB4C9A1) else AccentSet(0xFF436704, 0xFFFFFFFF, 0xFFDBEBCC, 0xFF3E502C)
     HahoPalette.FOREST ->
         if (dark) AccentSet(0xFFF0A8F4, 0xFF000000, 0xFF402A41, 0xFFD7B6D8) else AccentSet(0xFF8C4A90, 0xFFFFFFFF, 0xFFF5DBF5, 0xFF5B3F5C)
     HahoPalette.SLATE ->
@@ -143,7 +143,7 @@ private fun accentSet(palette: HahoPalette, dark: Boolean): AccentSet = when (pa
     HahoPalette.LAVENDER ->
         if (dark) AccentSet(0xFF5ED8A9, 0xFF000000, 0xFF163B2C, 0xFF9DCEB7) else AccentSet(0xFF047252, 0xFFFFFFFF, 0xFFCAEFDD, 0xFF255341)
     HahoPalette.PEACH ->
-        if (dark) AccentSet(0xFFA5C2FF, 0xFF000000, 0xFF26324D, 0xFFAEC1E9) else AccentSet(0xFF3F60AE, 0xFFFFFFFF, 0xFFD9E5FE, 0xFF39486A)
+        if (dark) AccentSet(0xFFA5C2FF, 0xFF000000, 0xFF26324D, 0xFFAEC1E9) else AccentSet(0xFF3C5BA5, 0xFFFFFFFF, 0xFFD9E5FE, 0xFF39486A)
 }
 
 /**

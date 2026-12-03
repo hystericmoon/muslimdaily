@@ -1,5 +1,7 @@
 # Colour tokens
 
+The Wasl palettes (1.26.0) are generated from `tools/prototype/palettes.json` (`slots[].after`) by `design/tools/color/palettes_to_kotlin.py`; Wasl-only roles (gold, forbidden-time band, time-of-day tints) are `HahoTheme.wasl`.
+
 The palettes live in the `:design` module (its `design/tools/color/generate_scheme.mjs` and
 `design/design-tokens.md` are the source; the values below are unchanged). The gold rows are
 Adwam's own (`ExtendedColors`) and are checked by `ExtendedColorsContrastTest`. Each palette starts from a seed colour (tonal

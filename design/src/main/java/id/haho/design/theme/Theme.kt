@@ -92,12 +92,20 @@ fun HahoTheme(
     val reading = remember(typography, readingScale) { typography.scaled(readingScale) }
     val glassColors = remember(colorScheme, dark, glass) { glassColors(colorScheme, dark, glass) }
     val overlays = remember { OverlayState() }
+    val wasl = remember(palette, dark, colorScheme, seedColor, dynamicColor) {
+        if (seedColor == null && !(dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)) {
+            paletteAccents(palette, dark)
+        } else {
+            waslColorsFor(colorScheme, dark)
+        }
+    }
 
     CompositionLocalProvider(
         LocalGlass provides glassColors,
         LocalOverlayState provides overlays,
         LocalReadingTypography provides reading,
         LocalIsDark provides dark,
+        LocalWaslColors provides wasl,
         LocalStatusColors provides statusColors(dark),
         LocalMotion provides Motion(reduced = reduceMotion),
         LocalSpacing provides Spacing(),
@@ -130,6 +138,9 @@ object HahoTheme {
         @Composable @ReadOnlyComposable get() = LocalMotion.current
     val isDark: Boolean
         @Composable @ReadOnlyComposable get() = LocalIsDark.current
+    /** Wasl gold, forbidden-time warning and the time-of-day tints. */
+    val wasl: WaslColors
+        @Composable @ReadOnlyComposable get() = LocalWaslColors.current
     /** Success and warning colours; danger is `colorScheme.error`. */
     val status: StatusColors
         @Composable @ReadOnlyComposable get() = LocalStatusColors.current
