@@ -17,6 +17,6 @@ class PaletteScreenshotTest {
 
     @Test
     fun todayPalettes() = capturePalettes("70-palette-today") {
-        TodayScreen(TodayPreviewData.ready(), TodayActions(), initiallyExpanded = setOf("FAJR"))
+        TodayScreen(TodayPreviewData.ready(), TodayActions())
     }
 }

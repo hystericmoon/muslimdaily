@@ -99,7 +99,7 @@ class PromoEnglishScreenshotTest {
     @Test
     @Config(qualifiers = "en-w400dp-h2400dp-xhdpi")
     fun todayMorning() = captureVariants("154-today-morning-en") {
-        TodayScreen(TodayPreviewData.ready(), TodayActions(), initiallyExpanded = setOf("FAJR", "DHUHR"))
+        TodayScreen(TodayPreviewData.ready(), TodayActions())
     }
 
     @Test
@@ -117,7 +117,7 @@ class PromoEnglishScreenshotTest {
     @Test
     @Config(qualifiers = "en-w1280dp-h800dp-xhdpi")
     fun todayTablet() = captureVariants("157-today-tablet-en") {
-        TodayScreen(TodayPreviewData.ready(), TodayActions(), initiallyExpanded = setOf("FAJR", "DHUHR"))
+        TodayScreen(TodayPreviewData.ready(), TodayActions())
     }
 
     @Test

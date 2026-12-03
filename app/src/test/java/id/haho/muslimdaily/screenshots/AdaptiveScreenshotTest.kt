@@ -48,13 +48,13 @@ class AdaptiveScreenshotTest {
     @Test
     @Config(qualifiers = "id-w1280dp-h800dp-xhdpi")
     fun todayTablet() = captureVariants("102-today-tablet") {
-        TodayScreen(TodayPreviewData.ready(), TodayActions(), initiallyExpanded = setOf("FAJR", "DHUHR"))
+        TodayScreen(TodayPreviewData.ready(), TodayActions())
     }
 
     @Test
     @Config(qualifiers = "en-w400dp-h2400dp-xhdpi")
     fun todayEnglish() = captureVariants("103-today-english") {
-        TodayScreen(TodayPreviewData.ready(), TodayActions(), initiallyExpanded = setOf("FAJR"))
+        TodayScreen(TodayPreviewData.ready(), TodayActions())
     }
 
     @Test

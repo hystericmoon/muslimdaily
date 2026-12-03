@@ -12,6 +12,7 @@ import id.haho.muslimdaily.data.routine.RoutineRepository
 import id.haho.muslimdaily.data.routine.Routine
 import id.haho.muslimdaily.data.location.LocationRepository
 import id.haho.muslimdaily.data.run.RunSessionRepository
+import id.haho.muslimdaily.data.settings.SettingsEditor
 import id.haho.muslimdaily.data.settings.SettingsRepository
 import id.haho.muslimdaily.domain.prayer.PrayerCalculator
 import id.haho.muslimdaily.notifications.ReminderScheduler
@@ -145,6 +146,11 @@ class TodayViewModel @Inject constructor(
                 hijriConfirmedFor = check.key
             }
         }
+    }
+
+    /** The per-prayer sheet's reminder, iqamah and offset edits: the same settings as under Pengaturan. */
+    fun updateSettings(block: SettingsEditor.() -> Unit) {
+        viewModelScope.launch { settingsRepository.update(block) }
     }
 
     fun setTravelMode(enabled: Boolean) {

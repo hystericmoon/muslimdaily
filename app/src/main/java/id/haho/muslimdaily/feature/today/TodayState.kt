@@ -7,7 +7,10 @@ import id.haho.muslimdaily.core.model.PrayerTimeSlot
 import id.haho.muslimdaily.core.model.Rawatib
 import id.haho.muslimdaily.data.settings.AppSettings
 import id.haho.muslimdaily.data.settings.AsrMethod
+import id.haho.muslimdaily.data.settings.AdhanMode
 import id.haho.muslimdaily.data.settings.CalcMethod
+import id.haho.muslimdaily.data.settings.PrayerOffsets
+import id.haho.design.theme.DayPhase
 import id.haho.muslimdaily.domain.prayer.HijriCalendar
 import id.haho.muslimdaily.domain.prayer.HijriDate
 import id.haho.muslimdaily.domain.prayer.PrayerCalculator
@@ -58,7 +61,56 @@ data class TodayData(
     val hijriCheck: HijriCheck? = null,
     /** The last third of the night that is running or next: last night's after midnight, tonight's otherwise. */
     val lastThird: LastThird? = null,
+    /** The part of the day, for the hero's tint. */
+    val phase: DayPhase = DayPhase.NIGHT,
+    /** Where the gold dot sits on the five-prayer day line. */
+    val dayLine: DayLine = DayLine(0f, 0, false),
+    /** All of today's windows (the timeline lists forbidden times and Dhuha whether or not they are running). */
+    val windows: List<TimeWindow> = emptyList(),
+    val isFriday: Boolean = false,
+    /** The user's settings the per-prayer sheet edits in place. */
+    val adhanModes: Map<Prayer, AdhanMode> = emptyMap(),
+    val offsets: PrayerOffsets = PrayerOffsets(),
+    val iqamahMinutes: Map<Prayer, Int> = emptyMap(),
 )
+
+/**
+ * The Wasl day line: the five prayers as nodes 0..4. [position] is the gold dot's place in node
+ * units: between the previous and the next prayer, a little before node 0 while the night runs to
+ * Subuh, and a little past node 4 after Isya. [nextIndex] is the node of the next prayer.
+ * [allPassed] is after Isya, when the next prayer is tomorrow's Subuh.
+ */
+data class DayLine(val position: Float, val nextIndex: Int, val allPassed: Boolean) {
+    companion object {
+        /** [prayers]: today's Subuh, Dzuhur, Ashar, Maghrib, Isya; [lastThirdStart] opens the stretch before Subuh. */
+        fun of(now: Instant, prayers: List<Instant>, nextFajr: Instant, lastThirdStart: Instant): DayLine {
+            fun frac(from: Instant, to: Instant): Float {
+                val span = Duration.between(from, to).toMillis()
+                if (span <= 0) return 1f
+                return (Duration.between(from, now).toMillis().toFloat() / span).coerceIn(0f, 1f)
+            }
+            val idx = prayers.indexOfFirst { it.isAfter(now) }
+            return when {
+                idx < 0 -> DayLine(4f + frac(prayers[4], nextFajr) * 0.9f, 0, true)
+                idx == 0 -> DayLine(-0.9f + frac(lastThirdStart.minus(Duration.ofMinutes(60)), prayers[0]) * 0.9f, 0, false)
+                else -> DayLine(idx - 1 + frac(prayers[idx - 1], prayers[idx]), idx, false)
+            }
+        }
+    }
+}
+
+/** The part of the day behind the hero's tint, from the day's times. */
+object DayPhases {
+    fun at(now: Instant, fajr: Instant, sunrise: Instant, dhuhr: Instant, asr: Instant, maghrib: Instant, isha: Instant): DayPhase = when {
+        now.isBefore(fajr) -> DayPhase.NIGHT
+        now.isBefore(sunrise.plus(Duration.ofMinutes(30))) -> DayPhase.DAWN
+        now.isBefore(dhuhr.minus(Duration.ofMinutes(30))) -> DayPhase.MORNING
+        now.isBefore(asr) -> DayPhase.NOON
+        now.isBefore(maghrib.minus(Duration.ofMinutes(15))) -> DayPhase.AFTERNOON
+        now.isBefore(isha.plus(Duration.ofMinutes(20))) -> DayPhase.DUSK
+        else -> DayPhase.NIGHT
+    }
+}
 
 /**
  * Indonesia starts Ramadan, Syawal and Zulhijah on the sidang isbat announcement, made on the
@@ -194,6 +246,8 @@ object TodayStateBuilder {
             )
         }
 
+        val lastThird = if (now.isBefore(today.fajr)) LastThird.of(yesterday.maghrib, today.fajr) else LastThird.of(today.maghrib, tomorrow.fajr)
+
         return TodayUiState.Ready(
             TodayData(
                 date = date,
@@ -218,7 +272,14 @@ object TodayStateBuilder {
                 ramadan = ramadanCard(now, date, today, tomorrow, settings.hijriAdjustment),
                 hijriCheck = hijriCheck(now, date, today, settings),
                 // Before Subuh it is still last night; after it, tonight's.
-                lastThird = if (now.isBefore(today.fajr)) LastThird.of(yesterday.maghrib, today.fajr) else LastThird.of(today.maghrib, tomorrow.fajr),
+                lastThird = lastThird,
+                phase = DayPhases.at(now, today.fajr, today.sunrise, today.dhuhr, today.asr, today.maghrib, today.isha),
+                dayLine = DayLine.of(now, FIVE_PRAYERS.map { today.time(it) }, tomorrow.fajr, lastThird.start),
+                windows = windows,
+                isFriday = isFriday,
+                adhanModes = settings.reminders.adhan,
+                offsets = calc.offsets,
+                iqamahMinutes = settings.iqamahOffsets,
             ),
         )
     }
