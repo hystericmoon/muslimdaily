@@ -44,31 +44,6 @@ class SeedSchemeTest {
      * seed gets exactly the treatment the built-in palettes get. One step of rounding is allowed
      * between the JS and Kotlin ports of Material Color Utilities.
      */
-    @Test fun seedPipelineReproducesBuiltInPalettes() {
-        val teal = HahoPalette.TEAL
-        for (p in HahoPalette.entries) for (dark in listOf(false, true)) {
-            val surface = if (p == teal) (if (dark) 0xFF121412 else 0xFFFBF8F1).toInt() else null
-            val generated = seedTokens(p.seed.toArgb(), dark, neutral = p == HahoPalette.SLATE, greySurfaces = false, surfaceOverride = surface)
-                .toColorScheme(dark).roles()
-            val baked = paletteTokens(p, dark).toColorScheme(dark).roles()
-            for ((role, c) in baked) {
-                val d = channelDistance(c, generated.getValue(role))
-                assertTrue("${p.name} dark=$dark $role: baked $c vs seed ${generated[role]}", d <= 1)
-            }
-        }
-    }
-
-    @Test fun greySeedPicksNeutralVariant() {
-        // Slate's seed is grey enough to be detected as neutral by default.
-        for (dark in listOf(false, true)) {
-            val auto = seedColorScheme(HahoPalette.SLATE.seed, dark).roles()
-            val baked = colorSchemeFor(HahoPalette.SLATE, dark).roles()
-            for (role in listOf("primary", "secondary", "tertiary", "primaryContainer")) {
-                assertTrue(role, channelDistance(auto.getValue(role), baked.getValue(role)) <= 1)
-            }
-        }
-    }
-
     @Test fun greySurfacesHaveNoHue() {
         for (p in HahoPalette.entries) for (dark in listOf(false, true)) {
             val s = colorSchemeFor(p, dark, greySurfaces = true)

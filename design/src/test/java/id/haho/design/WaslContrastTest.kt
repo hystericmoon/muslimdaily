@@ -17,12 +17,12 @@ class WaslContrastTest {
                 assertTrue("$label $name: %.2f:1 < $min".format(r), r >= min)
             check("goldText/surface", ratio(w.goldText, s.surface), 4.5)
             check("goldText/surfaceContainerLow", ratio(w.goldText, s.surfaceContainerLow), 4.5)
+            check("gold/surface", ratio(w.gold, s.surface), 3.0)
             check("onWarn/warnContainer", ratio(w.onWarnContainer, w.warnContainer), 4.5)
             w.phaseTints.forEachIndexed { i, tint ->
                 check("onSurface/tint$i", ratio(s.onSurface, tint), 4.5)
                 check("onSurfaceVariant/tint$i", ratio(s.onSurfaceVariant, tint), 4.5)
                 check("primary/tint$i", ratio(s.primary, tint), 4.5)
-                check("gold/tint$i", ratio(w.gold, tint), 3.0)
             }
         }
     }

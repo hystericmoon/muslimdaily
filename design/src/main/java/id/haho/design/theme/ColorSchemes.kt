@@ -23,7 +23,16 @@ import kotlin.math.max
  */
 fun colorSchemeFor(palette: HahoPalette, dark: Boolean, greySurfaces: Boolean = false): ColorScheme =
     if (greySurfaces) {
-        seedColorScheme(palette.seed, dark, greySurfaces = true, neutral = palette == HahoPalette.SLATE)
+        // Grey surfaces from the seed pipeline; the accent roles stay the palette's own.
+        val baked = paletteTokens(palette, dark).toColorScheme(dark)
+        seedColorScheme(palette.seed, dark, greySurfaces = true, neutral = palette == HahoPalette.SLATE).copy(
+            primary = baked.primary,
+            onPrimary = baked.onPrimary,
+            primaryContainer = baked.primaryContainer,
+            onPrimaryContainer = baked.onPrimaryContainer,
+            inversePrimary = baked.inversePrimary,
+            surfaceTint = baked.surfaceTint,
+        )
     } else {
         paletteTokens(palette, dark).toColorScheme(dark)
     }
