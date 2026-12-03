@@ -1,0 +1,417 @@
+{
+ "intro": "Four new palettes, each with a light and a dark theme and six time-of-day tints for Today, plus the current teal for comparison. Each one is drawn from a reference listed on its card. No source gave hex values, so every colour is my own reading of the reference. A script checks every text pair at 4.5:1 and every edge, line and the gold dot at 3:1, in both themes and on all six tints. These four would replace today's eight palettes. Tap \"Show on the phones\" to see a palette on every screen below, or use the Palette control.",
+ "palettes": [
+  {
+   "id": "teal",
+   "name": "Teal (current)",
+   "current": true,
+   "light": {
+    "bg": "#FBF8F1",
+    "s1": "#FFFFFF",
+    "s2": "#F3EFE5",
+    "s3": "#EAE5D8",
+    "ink": "#17201E",
+    "ink2": "#4C5754",
+    "ink3": "#66706D",
+    "line": "#E2DCCD",
+    "outline": "#7D8784",
+    "pr": "#006A65",
+    "onpr": "#FFFFFF",
+    "prc": "#CDEDE8",
+    "onprc": "#00413E",
+    "gold": "#B8922A",
+    "goldtx": "#7A5F0B",
+    "warnc": "#F7E6C9",
+    "onwarn": "#5E3B00",
+    "warnln": "#E0C08A",
+    "tert": "#D9E6F5",
+    "ontert": "#23415E",
+    "phase": {
+     "dawn": "#DCE7EF",
+     "morning": "#F6EBCF",
+     "noon": "#DDEEE6",
+     "after": "#F5E2C6",
+     "dusk": "#F2D8CD",
+     "night": "#DCDCEC"
+    }
+   },
+   "dark": {
+    "bg": "#0F1312",
+    "s1": "#171C1B",
+    "s2": "#1E2423",
+    "s3": "#283030",
+    "ink": "#E7EAE5",
+    "ink2": "#B7C1BD",
+    "ink3": "#97A29E",
+    "line": "#2B3331",
+    "outline": "#8A9592",
+    "pr": "#81D5CE",
+    "onpr": "#003734",
+    "prc": "#123F3C",
+    "onprc": "#B4F0E9",
+    "gold": "#C9A227",
+    "goldtx": "#E3C25E",
+    "warnc": "#3A2B10",
+    "onwarn": "#F4CF80",
+    "warnln": "#6A5020",
+    "tert": "#22344A",
+    "ontert": "#CFE2FA",
+    "phase": {
+     "dawn": "#1A2A36",
+     "morning": "#2E2716",
+     "noon": "#15302A",
+     "after": "#33250F",
+     "dusk": "#3A2019",
+     "night": "#1C1E3A"
+    }
+   },
+   "idea": "The palette the prototype uses today, kept here as the before. Its gold dot falls short of 3:1 on the light background.",
+   "default": false
+  },
+  {
+   "id": "nila",
+   "name": "Nila Sogan",
+   "idea": "Javanese batik tulis: nila indigo for actions, soga brown for text and surfaces, unbleached mori cotton as the ground. The most Indonesian and the most distinctive of the four, warm but still calm. The logo keeps its teal line, so the logo and the accent are no longer the same colour.",
+   "refs": [
+    {
+     "t": "Natural dyes (The Batik Library)",
+     "url": "https://thebatiklibrary.com/pages/natural-dyes-black",
+     "n": "indigo, soga reddish black, morinda, salam brown"
+    },
+    {
+     "t": "Ihsan Islamic app (Contra)",
+     "url": "https://contra.com/p/mbXvcXQP-ihsan-islamic-mobile-app-design",
+     "n": "dark blue, sand and white, described as calming"
+    },
+    {
+     "t": "Blue hour (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Blue_hour",
+     "n": "deep blue with the sun 4–8° below the horizon"
+    },
+    {
+     "t": "Android color guidance",
+     "url": "https://developer.android.com/design/ui/mobile/guides/styles/color",
+     "n": "tonal roles, vibrant colour only for key actions, lots of calm surface"
+    }
+   ],
+   "light": {
+    "bg": "#F5EFE6",
+    "s1": "#FFFBF5",
+    "s2": "#EDE5D8",
+    "s3": "#E2D7C6",
+    "ink": "#221C17",
+    "ink2": "#574C42",
+    "ink3": "#6E6257",
+    "line": "#DDD1BE",
+    "outline": "#85786B",
+    "pr": "#2E3F7A",
+    "onpr": "#FFFFFF",
+    "prc": "#DDE1F3",
+    "onprc": "#1B2858",
+    "gold": "#9A7414",
+    "goldtx": "#6C5110",
+    "warnc": "#F3DFC8",
+    "onwarn": "#5C3200",
+    "warnln": "#DDB98C",
+    "tert": "#EEDFCC",
+    "ontert": "#4A2F17",
+    "phase": {
+     "dawn": "#DCDEEC",
+     "morning": "#F1E4CB",
+     "noon": "#E2E6EE",
+     "after": "#EEDCC3",
+     "dusk": "#EBD2C6",
+     "night": "#DADAEC"
+    }
+   },
+   "dark": {
+    "bg": "#15120F",
+    "s1": "#1D1915",
+    "s2": "#25201B",
+    "s3": "#302923",
+    "ink": "#EEE7DE",
+    "ink2": "#C4B9AC",
+    "ink3": "#A3978A",
+    "line": "#352D26",
+    "outline": "#978A7D",
+    "pr": "#B3BEF2",
+    "onpr": "#1A2556",
+    "prc": "#2B3566",
+    "onprc": "#DDE2FF",
+    "gold": "#D4AC40",
+    "goldtx": "#E8C86E",
+    "warnc": "#3C2A14",
+    "onwarn": "#F0CB8C",
+    "warnln": "#6E5028",
+    "tert": "#3A2A1C",
+    "ontert": "#EED8C2",
+    "phase": {
+     "dawn": "#1E2236",
+     "morning": "#2E2516",
+     "noon": "#1F2330",
+     "after": "#33240F",
+     "dusk": "#382019",
+     "night": "#1B1A35"
+    }
+   },
+   "default": true
+  },
+  {
+   "id": "zellige",
+   "name": "Zellige",
+   "idea": "Zellige tilework: unglazed sand clay as the ground, a turquoise glaze for actions, sky blue for information. Closest to the teal logo, so the brand stays in one colour. A refinement more than a new look.",
+   "refs": [
+    {
+     "t": "Colors of Zellige (Zia Tile)",
+     "url": "https://ziatile.com/blogs/resources/colors-of-zellige-the-origin-story",
+     "n": "unglazed sand clay, blue to turquoise, jade"
+    },
+    {
+     "t": "Iznik pottery (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Iznik_pottery",
+     "n": "cobalt, turquoise, emerald, bole red on white fritware"
+    },
+    {
+     "t": "Android color guidance",
+     "url": "https://developer.android.com/design/ui/mobile/guides/styles/color",
+     "n": "tonal roles, vibrant colour only for key actions, lots of calm surface"
+    },
+    {
+     "t": "Radix Colors, understanding the scale",
+     "url": "https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale",
+     "n": "surface, border, solid and text steps"
+    }
+   ],
+   "light": {
+    "bg": "#F6F1E8",
+    "s1": "#FFFCF7",
+    "s2": "#EEE7DA",
+    "s3": "#E3DACA",
+    "ink": "#1B2421",
+    "ink2": "#4E5A55",
+    "ink3": "#66716C",
+    "line": "#DED4C2",
+    "outline": "#7B847E",
+    "pr": "#00616E",
+    "onpr": "#FFFFFF",
+    "prc": "#C8E8EC",
+    "onprc": "#003A42",
+    "gold": "#9C7A16",
+    "goldtx": "#6E5410",
+    "warnc": "#F5E3C6",
+    "onwarn": "#5C3A00",
+    "warnln": "#DDBD86",
+    "tert": "#D6E5EE",
+    "ontert": "#21404F",
+    "phase": {
+     "dawn": "#D7E3EC",
+     "morning": "#F3E6C8",
+     "noon": "#D3EAE8",
+     "after": "#F1DDBF",
+     "dusk": "#EFD3C4",
+     "night": "#D9D9EA"
+    }
+   },
+   "dark": {
+    "bg": "#121514",
+    "s1": "#1A1E1D",
+    "s2": "#212625",
+    "s3": "#2B3231",
+    "ink": "#ECEAE3",
+    "ink2": "#BDC3BC",
+    "ink3": "#9AA19B",
+    "line": "#2E3533",
+    "outline": "#8C948F",
+    "pr": "#7DD0DC",
+    "onpr": "#00363E",
+    "prc": "#12404A",
+    "onprc": "#B0EEF6",
+    "gold": "#D2AC3A",
+    "goldtx": "#E6C86A",
+    "warnc": "#3B2C12",
+    "onwarn": "#F2CD82",
+    "warnln": "#6C5224",
+    "tert": "#1F3442",
+    "ontert": "#CFE4F1",
+    "phase": {
+     "dawn": "#182A35",
+     "morning": "#2C2615",
+     "noon": "#14302F",
+     "after": "#31250F",
+     "dusk": "#372019",
+     "night": "#1B1D38"
+    }
+   },
+   "default": false
+  },
+  {
+   "id": "lazuardi",
+   "name": "Lazuardi",
+   "idea": "Lapis lazuli and gold, as in Qur'an illumination and Iznik cobalt on white fritware, with blue-hour blues for dawn and night. The most formal and the coolest of the four.",
+   "refs": [
+    {
+     "t": "Iznik pottery (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Iznik_pottery",
+     "n": "cobalt, turquoise, emerald, bole red on white fritware"
+    },
+    {
+     "t": "Blue hour (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Blue_hour",
+     "n": "deep blue with the sun 4–8° below the horizon"
+    },
+    {
+     "t": "Blue hour (Time and Date)",
+     "url": "https://www.timeanddate.com/astronomy/blue-hour.html"
+    },
+    {
+     "t": "Twilight (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Twilight",
+     "n": "civil, nautical, astronomical angles for the dawn and night tints"
+    }
+   ],
+   "light": {
+    "bg": "#F7F6F2",
+    "s1": "#FFFFFF",
+    "s2": "#EEEDE8",
+    "s3": "#E3E2DB",
+    "ink": "#161B26",
+    "ink2": "#4A5060",
+    "ink3": "#636A79",
+    "line": "#DDDCD4",
+    "outline": "#7A7F8C",
+    "pr": "#1F4FA0",
+    "onpr": "#FFFFFF",
+    "prc": "#DBE4F7",
+    "onprc": "#0E2F66",
+    "gold": "#9C7A16",
+    "goldtx": "#6E5410",
+    "warnc": "#F6E2C8",
+    "onwarn": "#5E3A00",
+    "warnln": "#DFBF8A",
+    "tert": "#DCEDEA",
+    "ontert": "#1B4744",
+    "phase": {
+     "dawn": "#D8E0F0",
+     "morning": "#F2E8CF",
+     "noon": "#DFE8F2",
+     "after": "#F2E0C8",
+     "dusk": "#EBD5D6",
+     "night": "#D9D8EE"
+    }
+   },
+   "dark": {
+    "bg": "#0F121A",
+    "s1": "#161A24",
+    "s2": "#1D222D",
+    "s3": "#272D3A",
+    "ink": "#E8EAF0",
+    "ink2": "#B9BFCC",
+    "ink3": "#979EAD",
+    "line": "#2A3040",
+    "outline": "#8A91A1",
+    "pr": "#A9C2FF",
+    "onpr": "#0B2A63",
+    "prc": "#1C3566",
+    "onprc": "#D8E3FF",
+    "gold": "#D6B048",
+    "goldtx": "#E8CA70",
+    "warnc": "#3A2C14",
+    "onwarn": "#F2CE86",
+    "warnln": "#6B5226",
+    "tert": "#173A38",
+    "ontert": "#C3EDE7",
+    "phase": {
+     "dawn": "#1A2440",
+     "morning": "#2B2618",
+     "noon": "#172338",
+     "after": "#30250F",
+     "dusk": "#35202A",
+     "night": "#171A3A"
+    }
+   },
+   "default": false
+  },
+  {
+   "id": "zamrud",
+   "name": "Zamrud",
+   "idea": "Iznik emerald on parchment, with gold for the now dot. Green is the most familiar mosque colour in Indonesia: safe, but the least distinctive.",
+   "refs": [
+    {
+     "t": "Iznik pottery (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Iznik_pottery",
+     "n": "cobalt, turquoise, emerald, bole red on white fritware"
+    },
+    {
+     "t": "Android color guidance",
+     "url": "https://developer.android.com/design/ui/mobile/guides/styles/color",
+     "n": "tonal roles, vibrant colour only for key actions, lots of calm surface"
+    },
+    {
+     "t": "WCAG 2.2 contrast minimum",
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+    }
+   ],
+   "light": {
+    "bg": "#F8F6EE",
+    "s1": "#FFFFFF",
+    "s2": "#EFEDE2",
+    "s3": "#E4E1D3",
+    "ink": "#16201A",
+    "ink2": "#48574D",
+    "ink3": "#627067",
+    "line": "#DCD9C9",
+    "outline": "#78857C",
+    "pr": "#1D6B3F",
+    "onpr": "#FFFFFF",
+    "prc": "#CFEBD8",
+    "onprc": "#0B3F22",
+    "gold": "#9A7716",
+    "goldtx": "#6E5410",
+    "warnc": "#F6E3C6",
+    "onwarn": "#5C3A00",
+    "warnln": "#DDBD86",
+    "tert": "#E0E6F4",
+    "ontert": "#24365F",
+    "phase": {
+     "dawn": "#D9E4EC",
+     "morning": "#F2EACD",
+     "noon": "#DCEDDF",
+     "after": "#F1DFC2",
+     "dusk": "#EED5C7",
+     "night": "#DCDBEC"
+    }
+   },
+   "dark": {
+    "bg": "#0F1411",
+    "s1": "#161C18",
+    "s2": "#1D241F",
+    "s3": "#27302A",
+    "ink": "#E6EBE6",
+    "ink2": "#B5C2B8",
+    "ink3": "#95A398",
+    "line": "#29322C",
+    "outline": "#889590",
+    "pr": "#8FD6A6",
+    "onpr": "#00391A",
+    "prc": "#15402A",
+    "onprc": "#B6F0C8",
+    "gold": "#D0AA3C",
+    "goldtx": "#E6C86A",
+    "warnc": "#3A2C12",
+    "onwarn": "#F2CD82",
+    "warnln": "#6A5022",
+    "tert": "#1E2C48",
+    "ontert": "#D3E0FF",
+    "phase": {
+     "dawn": "#182836",
+     "morning": "#2A2717",
+     "noon": "#14301F",
+     "after": "#30260F",
+     "dusk": "#36201A",
+     "night": "#1A1D36"
+    }
+   },
+   "default": false
+  }
+ ]
+}

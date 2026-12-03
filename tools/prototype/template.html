@@ -41,17 +41,38 @@ body{background:var(--pg);color:var(--pgfg);font:15px/1.55 'Plus Jakarta Sans',s
 .devbox>.ph{transform:scale(var(--z,1));transform-origin:0 0}
 .foot{font-size:13.5px;color:var(--pgmu);max-width:80ch;display:grid;gap:6px}
 .foot p{margin:0}
+/* Palette decision section */
+.pals{display:grid;gap:18px}
+.ph2{margin:0;font-size:clamp(24px,3.6vw,32px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:14px}
+.pcard{background:var(--pgcard);border:1px solid var(--pgln);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pcard.isrec{border:2px solid var(--pgpr)}
+.pcard header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pcard h3{margin:0;font-size:18px}
+.pcard>p{margin:0;font-size:14px;color:var(--pgmu)}
+.rec,.cur{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.rec{background:var(--pgpr);color:var(--pgon)}.cur{border:1px solid var(--pgln);color:var(--pgmu)}
+.pvs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pv{display:grid;gap:6px;min-width:0}
+.pvh{font-size:12px;font-weight:700;color:var(--pgmu);display:flex;flex-direction:column;gap:2px}
+.ok{color:var(--pgpr);font-weight:600}.bad{color:#B3261E;font-weight:700}
+.mini{border-radius:14px;padding:6px;display:grid;gap:6px;border:1px solid var(--pgln)}
+.mh{border-radius:11px;padding:8px 10px;display:flex;flex-direction:column;gap:1px}
+.mb{display:flex;gap:6px;align-items:center}
+.mbtn{font-size:11px;font-weight:700;padding:5px 10px;border-radius:99px}
+.mdot{width:10px;height:10px;border-radius:50%;margin-left:auto}
+.sws{display:flex;height:16px;border-radius:6px;overflow:hidden;border:1px solid var(--pgln)}
+.sws i{flex:1}
+.pcard details{font-size:13.5px}.pcard summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+.pcard ul{margin:4px 0 0;padding-left:18px;display:grid;gap:4px}.pcard a{color:var(--pgpr)}
+.pick{font:700 14px 'Plus Jakarta Sans',sans-serif;min-height:44px;border-radius:99px;border:1.5px solid var(--pgpr);background:transparent;color:var(--pgpr);cursor:pointer;margin-top:auto}
+.pick[aria-pressed="true"]{background:var(--pgpr);color:var(--pgon)}
 
 /* ---------- Phone ---------- */
 .ph{--sans:'Plus Jakarta Sans',system-ui,sans-serif;--ar:'Noto Naskh Arabic',serif;
   width:374px;height:794px;border-radius:44px;padding:7px;background:#0D0F0E;box-shadow:0 0 0 1px #2B302E,0 24px 60px -20px rgba(0,0,0,.45);position:relative}
 .ph .sc{width:360px;height:780px;border-radius:38px;overflow:hidden;position:relative;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--sans);display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
-.t-light{--bg:#FBF8F1;--s1:#FFFFFF;--s2:#F3EFE5;--s3:#EAE5D8;--ink:#17201E;--ink2:#4C5754;--ink3:#66706D;--line:#E2DCCD;--outline:#7D8784;
-  --pr:#006A65;--onpr:#FFFFFF;--prc:#CDEDE8;--onprc:#00413E;--gold:#B8922A;--goldtx:#7A5F0B;--warnc:#F7E6C9;--onwarn:#5E3B00;--warnln:#E0C08A;
-  --tert:#D9E6F5;--ontert:#23415E;--scrim:rgba(18,22,21,.42);--shadow:0 1px 2px rgba(40,34,20,.06),0 4px 14px -6px rgba(40,34,20,.14);color-scheme:light}
-.t-dark{--bg:#0F1312;--s1:#171C1B;--s2:#1E2423;--s3:#283030;--ink:#E7EAE5;--ink2:#B7C1BD;--ink3:#97A29E;--line:#2B3331;--outline:#8A9592;
-  --pr:#81D5CE;--onpr:#003734;--prc:#123F3C;--onprc:#B4F0E9;--gold:#C9A227;--goldtx:#E3C25E;--warnc:#3A2B10;--onwarn:#F4CF80;--warnln:#6A5020;
-  --tert:#22344A;--ontert:#CFE2FA;--scrim:rgba(0,0,0,.6);--shadow:0 0 0 1px rgba(255,255,255,.03);color-scheme:dark}
+/*__PALETTE_CSS__*/
 .ph *{box-sizing:border-box}
 :where(.ph) button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 .ph :focus-visible{outline:3px solid var(--pr);outline-offset:2px;border-radius:12px}
@@ -132,18 +153,7 @@ body{background:var(--pg);color:var(--pgfg);font:15px/1.55 'Plus Jakarta Sans',s
 .dayline svg{position:absolute;inset:0 0 auto 0;width:100%;height:22px;overflow:visible}
 .dayline .lb{position:absolute;top:24px;transform:translateX(-50%);font:600 12px var(--sans);color:var(--ink2);white-space:nowrap}
 .dayline .lb.nx{color:var(--ink);font-weight:700}
-.ph-dawn{--phase:linear-gradient(165deg,#DCE7EF 0%,#EEEDE6 70%)}
-.ph-morning{--phase:linear-gradient(165deg,#F6EBCF 0%,#F6F1E4 75%)}
-.ph-noon{--phase:linear-gradient(165deg,#DDEEE6 0%,#F0F2EA 75%)}
-.ph-after{--phase:linear-gradient(165deg,#F5E2C6 0%,#F5EEE2 75%)}
-.ph-dusk{--phase:linear-gradient(165deg,#F2D8CD 0%,#EFE6E4 75%)}
-.ph-night{--phase:linear-gradient(165deg,#DCDCEC 0%,#ECEBEF 75%)}
-.t-dark .ph-dawn{--phase:linear-gradient(165deg,#1A2A36 0%,#151C1E 75%)}
-.t-dark .ph-morning{--phase:linear-gradient(165deg,#2E2716 0%,#191C19 75%)}
-.t-dark .ph-noon{--phase:linear-gradient(165deg,#15302A 0%,#161C1A 75%)}
-.t-dark .ph-after{--phase:linear-gradient(165deg,#33250F 0%,#1B1B17 75%)}
-.t-dark .ph-dusk{--phase:linear-gradient(165deg,#3A2019 0%,#1C1817 75%)}
-.t-dark .ph-night{--phase:linear-gradient(165deg,#1C1E3A 0%,#15161D 75%)}
+/* phase tints come from palettes.json */
 .now{margin:12px 12px 0;display:flex;gap:12px;align-items:center;padding:14px 14px 14px 16px}
 .now .tx{flex:1;min-width:0}
 .now .tx b{display:block;font:700 16px/1.3 var(--sans)}
@@ -350,7 +360,9 @@ body{background:var(--pg);color:var(--pgfg);font:15px/1.55 'Plus Jakarta Sans',s
     </div>
   </header>
 
+  <!--__PALETTE_INTRO__-->
   <div class="ctl" role="group" aria-label="Kontrol prototipe">
+    <fieldset id="fPal"><legend>Palette</legend><div class="segp" id="cPal"></div></fieldset>
     <fieldset><legend>Tema</legend><div class="segp" id="cTheme"></div></fieldset>
     <fieldset><legend>Jam (WIB, Jakarta)</legend><div class="segp" id="cClock"></div></fieldset>
     <fieldset><legend>Hari</legend><div class="segp" id="cDay"></div></fieldset>
@@ -402,7 +414,8 @@ const hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).
 const dur=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60),mm=m%60;return h?`${h} jam ${mm} menit`:mm?`${mm} menit`:'kurang dari 1 menit'};
 
 /* ---------- State ---------- */
-const st={theme:'both',clock:'live',day:'today',tab:'today',stacks:{today:[],duas:[],mem:[],tools:[]},sheet:null,toast:null,
+const PAL=/*__PALETTES__*/[];
+const st={pal:(PAL.find(p=>p.default)||PAL[0]||{id:'teal'}).id,theme:'both',clock:'live',day:'today',tab:'today',stacks:{today:[],duas:[],mem:[],tools:[]},sheet:null,toast:null,
   done:{},run:null,q:'',libTab:'momen',tr:'id',tl:false,arz:1,play:null,speed:1,heading:280,count:0,target:null,
   mem:{step:2,revealed:0,checked:false,rating:null},saved:{},memo:{wake_01:true},iqamah:{fajr:10,dhuhr:10,asr:10,maghrib:5,isha:10},off:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0},adhan:{fajr:'adhan',dhuhr:'adhan',asr:'adhan',maghrib:'adhan',isha:'notif'},qab:'dhuhr_before_4',travel:false,month:0};
 
@@ -811,7 +824,7 @@ function bind(p){
 const stage=document.getElementById('stage');
 function setTheme(v){st.theme=v;build();seg('cTheme',THEMES,st.theme,setTheme)}
 function build(){stage.innerHTML='';phones.length=0;const list=st.theme==='both'?['light','dark']:[st.theme];
-  list.forEach(t=>{const f=document.createElement('figure');f.className='dev';f.innerHTML=`<div class="devbox"><div class="ph t-${t}"><div class="sc"></div></div></div><figcaption>${t==='light'?'Terang':'Gelap'}</figcaption>`;stage.appendChild(f);const p=f.querySelector('.ph');phones.push(p);bind(p)});
+  list.forEach(t=>{const f=document.createElement('figure');f.className='dev';f.innerHTML=`<div class="devbox"><div class="ph t-${t} pal-${st.pal}"><div class="sc"></div></div></div><figcaption>${t==='light'?'Terang':'Gelap'}</figcaption>`;stage.appendChild(f);const p=f.querySelector('.ph');phones.push(p);bind(p)});
   fit();render(true)}
 function fit(){const w=stage.clientWidth;const n=phones.length;let z=1;const need=374*n+28*(n-1);if(w<need){z=n>1&&w>=374*0.62*2+28?(w-28)/(374*2):Math.min(1,w/374)}document.querySelectorAll('.devbox').forEach(b=>b.style.setProperty('--z',Math.max(.5,z).toFixed(3)))}
 addEventListener('resize',fit);
@@ -820,6 +833,8 @@ const CLOCKS=[['live','Sekarang'],['akhir','Sepertiga malam'],['subuh','Subuh'],
 const DAYS=[['today','Hari ini'],['friday','Jumat']];
 function seg(id,opts,val,fn){const el=document.getElementById(id);el.innerHTML=opts.map(([v,l])=>`<button type="button" aria-pressed="${v===val}" data-v="${v}">${l}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)fn(b.dataset.v)}}
 seg('cTheme',THEMES,st.theme,setTheme);
+const setPal=v=>{st.pal=v;seg('cPal',PAL.map(p=>[p.id,p.name]),v,setPal);phones.forEach(p=>p.className=p.className.replace(/pal-\S+/,'pal-'+v));document.querySelectorAll('[data-pick]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.pick===v))};
+if(PAL.length>1){seg('cPal',PAL.map(p=>[p.id,p.name]),st.pal,setPal);document.addEventListener('click',e=>{const c=e.target.closest('[data-pick]');if(c){setPal(c.dataset.pick);document.getElementById('stage').scrollIntoView({behavior:'smooth'})}})}else document.getElementById('fPal').hidden=true;
 const setClock=v=>{st.clock=v;seg('cClock',CLOCKS,v,setClock);render()};seg('cClock',CLOCKS,st.clock,setClock);
 const setDay=v=>{st.day=v;seg('cDay',DAYS,v,setDay);render()};seg('cDay',DAYS,st.day,setDay);
 const JUMP=[['Hari ini',['today',[]]],['Lembar shalat',['today',[],'psheet|dhuhr']],['Doa',['duas',[]]],['Kategori',['duas',[{s:'cat',id:'daily'}]]],['Momen',['duas',[{s:'event',id:'morning'}]]],['Detail doa',['duas',[{s:'event',id:'waking_up'},{s:'dua',id:'wake_01'}]]],['Sumber dan derajat',['duas',[{s:'dua',id:'morning_02'}],'src|morning_02']],['Cari',['duas',[{s:'search'}]]],['Mode baca',['duas','run']],['Hafalan',['mem',[]]],['Sesi hafalan',['mem',[{s:'sess',id:'wake_01'}]]],['Alat',['tools',[]]],['Kiblat',['tools',[{s:'qibla'}]]],['Masjid',['tools',[{s:'mosque'}]]],['Puasa',['tools',[{s:'fasting'}]]],['Jadwal',['tools',[{s:'timetable'}]]],['Penghitung',['tools',[{s:'counter'}]]],['Pengaturan',['today',[{s:'settings'}]]],['Tampilan',['today',[{s:'settings'},{s:'display'}]]]];
