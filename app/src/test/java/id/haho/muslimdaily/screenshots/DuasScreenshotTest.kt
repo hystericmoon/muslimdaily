@@ -8,6 +8,13 @@ import id.haho.muslimdaily.data.settings.PhraseFill
 import id.haho.muslimdaily.data.settings.PhraseLayout
 import id.haho.muslimdaily.feature.settings.PhraseLayoutGroup
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import id.haho.muslimdaily.feature.run.RunActions
+import id.haho.muslimdaily.data.run.RunItem
+import id.haho.muslimdaily.feature.run.RunScreen
+import id.haho.muslimdaily.feature.run.RunUiState
 import id.haho.muslimdaily.data.settings.TranslationMode
 import id.haho.muslimdaily.domain.myset.ActiveSet
 import id.haho.muslimdaily.domain.myset.Customization
@@ -152,5 +159,68 @@ class DuasScreenshotTest {
     @Test
     fun search() = captureVariants("23-duas-search") {
         SearchContent("tes", DuaPreviewData.duas.take(2), ReadingPrefs(), {}, {}, autoFocus = false)
+    }
+
+    // Wasl redesign, shots 220-229. captureVariants also records dark and 200 % text.
+
+    @Test
+    fun waslLibrary() = captureVariants("220-wasl-duas-library") {
+        DuaLibraryContent(DuaPreviewData.categories, routines = emptyList(), tab = id.haho.muslimdaily.feature.duas.library.LibraryTab.ALL, expanded = setOf(DuaPreviewData.categories.first().id), onSearch = {}) {}
+    }
+
+    @Test
+    fun waslEvent() = captureVariants("221-wasl-duas-event") {
+        val canonical = ActiveSet.canonical(DuaPreviewData.duas)
+        EventContent(
+            EventUiState(
+                event, ActiveSet.items(canonical, Customization()), ReadingPrefs(),
+                hifz = setOf("morning_02"),
+                routines = listOf(id.haho.muslimdaily.data.routine.Routine("1", "Doa saya", listOf("morning_01"))),
+            ),
+            {}, { _, _ -> },
+        )
+    }
+
+    @Test
+    fun waslDetail() = captureVariants("222-wasl-dua-detail") {
+        DuaDetailContent(
+            DuaDetailState(
+                dua = DuaPreviewData.dua("morning_02", 2, count = 3),
+                event = event,
+                prefs = ReadingPrefs(TranslationMode.BOTH, transliteration = true),
+                playback = PlaybackState(duaId = "morning_02", activePhrase = 1),
+                inHifz = true,
+            ),
+            DuaDetailActions(),
+        )
+    }
+
+    @Test
+    fun waslRun() = captureVariants("223-wasl-run") {
+        val duas = listOf(DuaPreviewData.dua("morning_02", 2, count = 3), DuaPreviewData.dua("morning_03", 3), DuaPreviewData.dua("morning_04", 4))
+        RunScreen(
+            RunUiState(
+                eventLabel = "Dzikir pagi",
+                duas = duas,
+                items = duas.map { RunItem(it.id, it.count) },
+                counts = listOf(1, 0, 0),
+                index = 0,
+                completed = false,
+                prefs = ReadingPrefs(),
+                autoAdvance = false,
+                haptics = true,
+            ),
+            RunActions(),
+        )
+    }
+
+    @Test
+    fun waslSearch() = captureVariants("224-wasl-search") {
+        SearchContent("tes", DuaPreviewData.duas.take(3), ReadingPrefs(), {}, {}, autoFocus = false)
+    }
+
+    @Test
+    fun waslSourceSheet() = captureVariants("225-wasl-source-sheet") {
+        id.haho.muslimdaily.feature.duas.components.SourceDetails(DuaPreviewData.dua("morning_02", 2, count = 3), Modifier.padding(16.dp))
     }
 }

@@ -2,6 +2,8 @@ package id.haho.muslimdaily.feature.settings
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxWidth
+import id.haho.design.glass.GlassButton
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -143,6 +145,11 @@ fun ReadingSheet(settings: AppSettings, update: (SettingsEditor.() -> Unit) -> U
                     .padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm)
                     .semantics { heading() },
             )
+            // The Wasl order: what is read first (translation, text size), then the layout and the player.
+            TranslationGroup(settings, update)
+            SettingsGroup(stringResource(R.string.display_text_size)) {
+                TextSizeRows(settings, update)
+            }
             PhraseLayoutGroup(settings, update, layoutAppliesNot)
             SettingsGroup(stringResource(R.string.display_player)) {
                 SwitchRow(
@@ -152,10 +159,10 @@ fun ReadingSheet(settings: AppSettings, update: (SettingsEditor.() -> Unit) -> U
                     onCheckedChange = { v -> update { showPhraseTrack = v } },
                 )
             }
-            TranslationGroup(settings, update)
-            SettingsGroup(stringResource(R.string.display_text_size)) {
-                TextSizeRows(settings, update)
-            }
+            GlassButton(
+                onClick = onDismiss,
+                modifier = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.lg).fillMaxWidth(),
+            ) { Text(stringResource(R.string.action_done)) }
         }
     }
 }

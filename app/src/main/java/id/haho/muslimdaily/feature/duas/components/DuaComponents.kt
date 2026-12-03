@@ -27,7 +27,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -249,7 +248,11 @@ fun CountBadge(count: Int, modifier: Modifier = Modifier) {
     )
 }
 
-/** A dua in a list. Tapping opens the detail. */
+/**
+ * A dua in a list (a row of the Wasl design): the header line (position, count, toggles), the Arabic
+ * on one or two lines and the translation on two. Source and grading are on the detail page.
+ * Tapping opens the detail.
+ */
 @Composable
 fun DuaCard(
     dua: Dua,
@@ -259,10 +262,7 @@ fun DuaCard(
     header: (@Composable () -> Unit)? = null,
 ) {
     val press = remember { MutableInteractionSource() }
-    GlassCard(
-        shape = MaterialTheme.shapes.extraLarge,
-        modifier = modifier.fillMaxWidth().pressScale(press, pressed = 0.985f),
-    ) {
+    WaslCard(modifier = modifier.fillMaxWidth().pressScale(press, pressed = 0.985f)) {
         Column(
             Modifier
                 .clickable(
@@ -273,19 +273,12 @@ fun DuaCard(
                     onClick = onClick,
                 )
                 .padding(HahoTheme.dimens.cardPadding),
-            verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
+            verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
         ) {
-            header?.invoke()
+            if (header != null) header() else dua.count?.let { CountBadge(it) }
             // A preview: long texts (e.g. Ayat al-Kursi) are clamped; the detail shows them in full.
             ArabicText(dua.arabic, style = AdwamTheme.arabic.body(dua.isQuran), maxLines = CARD_ARABIC_LINES, clampToWords = true)
             DuaTranslations(dua, prefs, maxLines = CARD_TRANSLATION_LINES)
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
-                verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
-            ) {
-                dua.count?.let { CountBadge(it, Modifier.align(Alignment.CenterVertically)) }
-                SourceChip(dua)
-            }
         }
     }
 }
@@ -553,5 +546,5 @@ internal val SPEEDS = listOf(0.5f, 0.75f, 0.85f, 1f, 1.25f)
 
 fun speedLabel(speed: Float): String = String.format(AppLocale, "%.2f×", speed).replace(Regex("[.,]00×"), "×").replace(Regex("([.,]\\d)0×"), "$1×")
 
-private const val CARD_ARABIC_LINES = 4
-private const val CARD_TRANSLATION_LINES = 3
+private const val CARD_ARABIC_LINES = 2
+private const val CARD_TRANSLATION_LINES = 2

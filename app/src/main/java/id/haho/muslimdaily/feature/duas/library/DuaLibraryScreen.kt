@@ -1,7 +1,16 @@
 package id.haho.muslimdaily.feature.duas.library
 
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.text.style.TextAlign
+import id.haho.muslimdaily.feature.duas.components.IconTile
+import id.haho.muslimdaily.feature.duas.components.WaslCard
 import id.haho.design.glass.enterReveal
-import id.haho.design.glass.GlassCard
 import androidx.compose.foundation.background
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -12,8 +21,6 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.PrimaryTabRow
-import androidx.compose.material3.Tab
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.heading
@@ -177,12 +184,7 @@ fun DuaLibraryRoute(
             AdwamScreen(
                 title = stringResource(R.string.duas_title),
                 modifier = modifier,
-                actions = {
-                    IconButton(onClick = onSearch) {
-                        Icon(painterResource(R.drawable.ic_search), stringResource(R.string.action_search))
-                    }
-                    SettingsGearButton(onOpenSettings)
-                },
+                actions = { SettingsGearButton(onOpenSettings) },
             ) {
                 val c = categories
                 val r = routines
@@ -198,6 +200,7 @@ fun DuaLibraryRoute(
                             onNew = { onRoutine(null, null) },
                         ),
                         previews = previews,
+                        onSearch = onSearch,
                         tab = chosenTab ?: LibraryTab.initial(savedTab, r.isNotEmpty()),
                         onTab = { tab ->
                             chosenTab = tab
@@ -260,25 +263,14 @@ fun DuaLibraryContent(
     onTab: (LibraryTab) -> Unit = {},
     expanded: Set<String> = emptySet(),
     onToggleCategory: (String) -> Unit = {},
+    /** Shows the search field above the tabs when set. */
+    onSearch: (() -> Unit)? = null,
     onOpenEvent: (String) -> Unit,
 ) {
     Column(Modifier.fillMaxSize()) {
+        if (onSearch != null) SearchField(onSearch, Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm))
         if (routines != null) {
-            PrimaryTabRow(
-                selectedTabIndex = tab.ordinal,
-                containerColor = Color.Transparent,
-                divider = { HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant) },
-            ) {
-                LibraryTab.entries.forEach { t ->
-                    Tab(
-                        selected = t == tab,
-                        onClick = { onTab(t) },
-                        text = { Text(stringResource(if (t == LibraryTab.MINE) R.string.library_tab_mine else R.string.library_tab_all), maxLines = 1) },
-                        selectedContentColor = MaterialTheme.colorScheme.primary,
-                        unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
+            LibraryTabs(tab, onTab, Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.xs))
         }
         if (routines != null && tab == LibraryTab.MINE) {
             MyRoutines(routines, previews, routineActions, onBrowse = { onTab(LibraryTab.ALL) })
@@ -286,6 +278,73 @@ fun DuaLibraryContent(
             Categories(categories, selectedId, expanded, onToggleCategory, onOpenEvent)
         }
     }
+}
+
+/** The search field of the Wasl design: a pill that opens the search page. */
+@Composable
+private fun SearchField(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Surface(
+        onClick = onClick,
+        shape = CircleShape,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        border = BorderStroke(HahoTheme.dimens.divider, MaterialTheme.colorScheme.outlineVariant),
+        modifier = modifier.fillMaxWidth().semantics { role = Role.Button },
+    ) {
+        Row(
+            Modifier.heightIn(min = 56.dp).padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.sm),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
+        ) {
+            Icon(painterResource(R.drawable.ic_search), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.search_hint), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+/** My routines / All duas as a two-part segmented control. */
+@Composable
+private fun LibraryTabs(tab: LibraryTab, onTab: (LibraryTab) -> Unit, modifier: Modifier = Modifier) {
+    SingleChoiceSegmentedButtonRow(modifier.fillMaxWidth()) {
+        LibraryTab.entries.forEachIndexed { index, t ->
+            SegmentedButton(
+                selected = t == tab,
+                onClick = { onTab(t) },
+                shape = SegmentedButtonDefaults.itemShape(index, LibraryTab.entries.size),
+                colors = SegmentedButtonDefaults.colors(
+                    activeContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                    activeContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    inactiveContainerColor = Color.Transparent,
+                    inactiveContentColor = MaterialTheme.colorScheme.onSurface,
+                    activeBorderColor = MaterialTheme.colorScheme.outline,
+                    inactiveBorderColor = MaterialTheme.colorScheme.outline,
+                ),
+                modifier = Modifier.heightIn(min = HahoTheme.dimens.minTouchTarget),
+            ) {
+                Text(
+                    stringResource(if (t == LibraryTab.MINE) R.string.library_tab_mine else R.string.library_tab_all),
+                    style = MaterialTheme.typography.labelLarge,
+                    textAlign = TextAlign.Center,
+                )
+            }
+        }
+    }
+}
+
+/** One icon per category, from the Wasl design; an unknown (new) category gets the book. */
+@DrawableRes
+private fun categoryIcon(id: String): Int = when (id) {
+    "daily" -> R.drawable.ic_light_mode
+    "prayer" -> R.drawable.ic_mosque
+    "adhkar" -> R.drawable.ic_wb_twilight
+    "dhikr" -> R.drawable.ic_all_inclusive
+    "situational" -> R.drawable.ic_explore
+    "fasting" -> R.drawable.ic_restaurant
+    "family" -> R.drawable.ic_family_restroom
+    "social" -> R.drawable.ic_groups
+    "death" -> R.drawable.ic_local_florist
+    "hajj" -> R.drawable.ic_travel_explore
+    "sunnah" -> R.drawable.ic_auto_stories
+    else -> R.drawable.ic_menu_book
 }
 
 @Composable
@@ -369,7 +428,7 @@ private fun CategoryCard(
         HahoTheme.motion.fade(),
         label = "categoryHeader",
     )
-    GlassCard(shape = MaterialTheme.shapes.extraLarge, modifier = modifier.fillMaxWidth()) {
+    WaslCard(modifier = modifier.fillMaxWidth()) {
         Column {
             Row(
                 Modifier
@@ -381,6 +440,8 @@ private fun CategoryCard(
                     .padding(start = HahoTheme.dimens.screenGutter, end = HahoTheme.spacing.sm),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                IconTile(categoryIcon(category.id))
+                Spacer(Modifier.width(HahoTheme.spacing.md))
                 Column(
                     Modifier.weight(1f).padding(vertical = HahoTheme.spacing.md),
                     verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xxs),
