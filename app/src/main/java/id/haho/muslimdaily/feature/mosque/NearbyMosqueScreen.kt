@@ -29,6 +29,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,7 +61,6 @@ import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.glass.GlassTonalButton
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.core.ui.durationLabel
-import id.haho.design.component.isLargeFontScale
 import id.haho.muslimdaily.core.ui.labelRes
 import id.haho.muslimdaily.core.ui.rememberTimeFormatter
 import id.haho.muslimdaily.data.mosque.Mosque
@@ -284,25 +288,21 @@ private fun MosqueRow(m: Mosque, actions: MosqueActions) {
             )
         }
     }
-    val route: @Composable () -> Unit = {
-        GlassTonalButton(onClick = { actions.onDirections(m) }, modifier = Modifier.semantics { contentDescription = routeLabel }) {
-            Icon(painterResource(R.drawable.ic_directions_walk), null, Modifier.size(18.dp))
-            Spacer(Modifier.width(HahoTheme.spacing.xs))
-            Text(stringResource(R.string.mosque_route))
+    Row(
+        Modifier.fillMaxWidth().padding(start = HahoTheme.spacing.lg, end = HahoTheme.spacing.xs, top = HahoTheme.spacing.xs, bottom = HahoTheme.spacing.xs).heightIn(min = 64.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
+    ) {
+        Box(
+            Modifier.size(40.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(painterResource(R.drawable.ic_mosque), null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(HahoTheme.dimens.icon))
         }
-    }
-    val padding = Modifier.fillMaxWidth().padding(start = HahoTheme.spacing.lg, end = HahoTheme.spacing.md, top = HahoTheme.spacing.md, bottom = HahoTheme.spacing.md)
-    if (isLargeFontScale()) {
-        // Large text: the button would squeeze the name, so it goes underneath.
-        Column(padding, verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-            details(Modifier)
-            route()
-        }
-    } else {
-        Row(padding, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
-            Icon(painterResource(R.drawable.ic_mosque), null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(HahoTheme.dimens.icon))
-            details(Modifier.weight(1f))
-            route()
+        details(Modifier.weight(1f))
+        // Icon-only, 48 dp: the name keeps the width at large text, so nothing needs to stack.
+        IconButton(onClick = { actions.onDirections(m) }, modifier = Modifier.size(48.dp)) {
+            Icon(painterResource(R.drawable.ic_directions_walk), routeLabel, tint = MaterialTheme.colorScheme.primary)
         }
     }
 }

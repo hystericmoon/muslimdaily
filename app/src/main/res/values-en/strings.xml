@@ -810,7 +810,6 @@
     </plurals>
     <string name="mosque_meters">%d m</string>
     <string name="mosque_km">%s km</string>
-    <string name="mosque_route">Directions</string>
     <string name="mosque_route_to">Directions to %s</string>
     <string name="mosque_attribution">Mosque data © OpenStreetMap contributors (ODbL), stored on the device. Your location is not sent anywhere; directions open in your chosen maps app.</string>
 

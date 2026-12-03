@@ -117,14 +117,6 @@ internal fun NextPrayerHero(data: TodayData, actions: TodayActions, modifier: Mo
                 }
             }
             DayLine(data, Modifier.padding(top = HahoTheme.spacing.lg))
-            FlowRow(
-                Modifier.fillMaxWidth().padding(top = HahoTheme.spacing.md),
-                horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
-                verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
-            ) {
-                HeroAction(R.drawable.ic_explore, stringResource(R.string.qibla_open), actions.onOpenQibla)
-                HeroAction(R.drawable.ic_mosque, stringResource(R.string.mosque_open), actions.onOpenMosques)
-            }
         }
     }
 }
@@ -141,18 +133,6 @@ private fun heroTimeStyle(): TextStyle {
         fontWeight = FontWeight.Bold,
         fontFeatureSettings = "tnum",
     )
-}
-
-@Composable
-private fun HeroAction(icon: Int, label: String, onClick: () -> Unit) {
-    GlassTonalButton(
-        onClick = onClick,
-        contentPadding = PaddingValues(horizontal = HahoTheme.spacing.md, vertical = HahoTheme.spacing.sm),
-    ) {
-        Icon(painterResource(icon), null, Modifier.size(textIconSize()))
-        Spacer(Modifier.width(HahoTheme.spacing.sm))
-        Text(label)
-    }
 }
 
 /** Where node [i] (or the gold dot, at a fractional [i]) sits across the line, as a share of its width. */

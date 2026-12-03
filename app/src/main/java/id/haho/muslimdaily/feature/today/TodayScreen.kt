@@ -534,37 +534,6 @@ private fun Header(data: TodayData, actions: TodayActions, headerFocus: FocusReq
                 },
             )
         }
-        // Shortcuts to other screens are a row of equal tiles, apart from the two chips above that
-        // show state (place, travel mode). They wrap as a group at large text, never leave one orphan.
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
-            verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
-            modifier = Modifier.padding(top = HahoTheme.spacing.sm).fillMaxWidth(),
-        ) {
-            ShortcutTile(R.string.fasting_open, R.drawable.ic_calendar_month, actions.onOpenFasting)
-            ShortcutTile(R.string.timetable_open, R.drawable.ic_schedule, actions.onOpenTimetable)
-            ShortcutTile(R.string.dhikr_open, R.drawable.ic_touch_app, actions.onOpenDhikr)
-        }
-    }
-}
-
-@Composable
-private fun FlowRowScope.ShortcutTile(@StringRes label: Int, @DrawableRes icon: Int, onClick: () -> Unit) {
-    val shape = MaterialTheme.shapes.medium
-    Column(
-        modifier = Modifier
-            .weight(1f)
-            .widthIn(min = 96.dp)
-            .heightIn(min = 56.dp)
-            .clip(shape)
-            .border(1.dp, MaterialTheme.colorScheme.outline, shape)
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = HahoTheme.spacing.sm, vertical = HahoTheme.spacing.sm),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        Icon(painterResource(icon), null, Modifier.size(textIconSize() + 4.dp))
-        Text(stringResource(label), style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
     }
 }
 

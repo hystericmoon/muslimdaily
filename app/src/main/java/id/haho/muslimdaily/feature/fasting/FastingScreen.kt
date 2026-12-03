@@ -23,6 +23,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.GenericShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -58,10 +61,8 @@ import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
 import id.haho.design.component.InfoNote
 import id.haho.design.component.SectionHeader
-import id.haho.design.glass.Glass
 import id.haho.design.glass.GlassCard
 import id.haho.design.theme.HahoTheme
-import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
 import id.haho.muslimdaily.core.ui.AppLocale
 import id.haho.muslimdaily.core.ui.formatDateRange
 import id.haho.muslimdaily.core.ui.formatLongDate
@@ -253,15 +254,19 @@ private fun kindsText(day: FastDay): String {
 
 @Composable
 private fun TodayCard(today: FastDay, tomorrow: FastDay, modifier: Modifier = Modifier) {
-    GlassCard(modifier.fillMaxWidth(), color = Glass.colors.tinted, contentColor = Glass.colors.onTinted) {
+    GlassCard(modifier.fillMaxWidth()) {
         Column(Modifier.padding(HahoTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
             for ((label, day) in listOf(R.string.fasting_today to today, R.string.fasting_tomorrow to tomorrow)) {
                 Column(Modifier.semantics(mergeDescendants = true) {}) {
-                    Text(stringResource(label) + " · " + hijriText(day.hijri), style = MaterialTheme.typography.labelLarge)
+                    Text(
+                        stringResource(label) + " · " + hijriText(day.hijri),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                     Text(
                         kindsText(day),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = if (day.forbidden) MaterialTheme.colorScheme.error else Glass.colors.onTinted,
+                        style = MaterialTheme.typography.titleLarge,
+                        color = if (day.forbidden) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
                     )
                 }
             }
@@ -340,22 +345,35 @@ private fun MonthCard(
 @Composable
 private fun DayCell(day: FastDay, isToday: Boolean, selected: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
+    val wasl = HahoTheme.wasl
     val description = formatLongDate(day.date) + ", " + hijriText(day.hijri) + ". " + kindsText(day)
     val special = day.kinds.any { !it.weekly && !it.forbidden && !it.obligatory }
     val weekly = day.kinds.any { it.weekly }
+    // Forbidden days are hatched in the warm band, special fasts fill with the primary container,
+    // weekly ones get a ring: three marks that differ by pattern, not only by colour.
+    val fill = when {
+        day.forbidden -> wasl.warnContainer
+        special -> colors.primaryContainer
+        day.ramadan -> colors.secondaryContainer
+        else -> Color.Transparent
+    }
+    val ink = when {
+        day.forbidden -> wasl.onWarnContainer
+        special -> colors.onPrimaryContainer
+        day.ramadan -> colors.onSecondaryContainer
+        else -> colors.onSurface
+    }
+    val hatch = wasl.warnLine
+    val shape = MaterialTheme.shapes.medium
     Column(
         Modifier
             .fillMaxSize()
-            .padding(2.dp)
-            .clip(MaterialTheme.shapes.medium)
-            .background(
-                when {
-                    selected -> colors.primary.copy(alpha = 0.18f)
-                    day.ramadan -> Glass.colors.tinted
-                    else -> Color.Transparent
-                },
-            )
-            .then(if (isToday) Modifier.border(1.5.dp, colors.primary, MaterialTheme.shapes.medium) else Modifier)
+            .padding(1.dp)
+            .clip(shape)
+            .background(fill)
+            .then(if (day.forbidden) Modifier.drawBehind { hatchLines(hatch) } else Modifier)
+            .then(if (selected) Modifier.background(colors.primary.copy(alpha = 0.12f)) else Modifier)
+            .then(if (isToday) Modifier.border(2.dp, colors.onSurface, shape) else if (selected) Modifier.border(2.dp, colors.primary, shape) else Modifier)
             .selectable(selected = selected, role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) { contentDescription = description },
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -364,21 +382,33 @@ private fun DayCell(day: FastDay, isToday: Boolean, selected: Boolean, onClick: 
         Text(
             day.date.dayOfMonth.toString(),
             style = MaterialTheme.typography.bodyLarge,
-            fontWeight = if (isToday) FontWeight.Bold else FontWeight.Normal,
-            color = if (day.forbidden) colors.error else colors.onSurface,
+            fontWeight = if (isToday) FontWeight.Bold else FontWeight.SemiBold,
+            color = ink,
         )
-        Text(day.hijri.day.toString(), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
-        Row(Modifier.padding(top = 2.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-            if (day.forbidden) Dot(colors.error, TriangleShape)
-            if (special) Dot(AdwamTheme.colors.goldMark, CircleShape)
-            if (weekly) Dot(colors.primary, DiamondShape)
+        Text(day.hijri.day.toString(), style = MaterialTheme.typography.labelSmall, color = if (fill == Color.Transparent) colors.onSurfaceVariant else ink)
+        Row(Modifier.padding(top = 2.dp).heightIn(min = 7.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            if (special) Dot(wasl.gold, DiamondShape)
+            if (weekly) Ring(colors.primary)
         }
     }
 }
 
-/** One mark per kind, so the kinds differ by shape and not only by colour: circle, diamond, triangle. */
+/** Diagonal lines over the cell, the "forbidden time" hatch of the prototype. */
+private fun DrawScope.hatchLines(color: Color) {
+    val step = 8.dp.toPx()
+    var x = -size.height
+    while (x < size.width) {
+        drawLine(color.copy(alpha = 0.55f), androidx.compose.ui.geometry.Offset(x, size.height), androidx.compose.ui.geometry.Offset(x + size.height, 0f), strokeWidth = 1.dp.toPx())
+        x += step
+    }
+}
+
+/** One mark per kind, so the kinds differ by shape and not only by colour: diamond (special), ring (weekly). */
 @Composable
 private fun Dot(color: Color, shape: Shape) = Box(Modifier.size(7.dp).clip(shape).background(color))
+
+@Composable
+private fun Ring(color: Color) = Box(Modifier.size(7.dp).border(1.5.dp, color, CircleShape))
 
 private val DiamondShape = GenericShape { size, _ ->
     moveTo(size.width / 2f, 0f)
@@ -388,32 +418,38 @@ private val DiamondShape = GenericShape { size, _ ->
     close()
 }
 
-private val TriangleShape = GenericShape { size, _ ->
-    moveTo(size.width / 2f, 0f)
-    lineTo(size.width, size.height)
-    lineTo(0f, size.height)
-    close()
-}
-
 @Composable
 private fun Legend(modifier: Modifier = Modifier) {
+    val wasl = HahoTheme.wasl
+    val colors = MaterialTheme.colorScheme
     FlowRow(
         modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md, Alignment.CenterHorizontally),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs),
     ) {
-        for ((mark, label) in listOf(
-            (AdwamTheme.colors.goldMark to CircleShape) to R.string.fasting_legend_special,
-            (MaterialTheme.colorScheme.primary to DiamondShape) to R.string.fasting_legend_weekly,
-            (MaterialTheme.colorScheme.error to TriangleShape) to R.string.fasting_legend_forbidden,
-        )) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Dot(mark.first, mark.second)
-                Text(stringResource(label), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
+        val swatch = Modifier.size(14.dp)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Box(swatch.clip(RoundedCornerShape(4.dp)).background(colors.primaryContainer), contentAlignment = Alignment.Center) { Dot(wasl.gold, DiamondShape) }
+            LegendText(R.string.fasting_legend_special)
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Box(swatch.border(1.5.dp, colors.primary, CircleShape))
+            LegendText(R.string.fasting_legend_weekly)
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            val hatch = wasl.warnLine
+            Box(
+                swatch.clip(RoundedCornerShape(4.dp)).background(wasl.warnContainer).drawBehind { hatchLines(hatch) }
+                    .border(1.dp, wasl.warnLine, RoundedCornerShape(4.dp)),
+            )
+            LegendText(R.string.fasting_legend_forbidden)
         }
     }
 }
+
+@Composable
+private fun LegendText(@StringRes res: Int) =
+    Text(stringResource(res), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
 @Composable
 private fun DayDetails(day: FastDay, modifier: Modifier = Modifier) {
