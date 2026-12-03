@@ -49,10 +49,12 @@ import id.haho.muslimdaily.feature.qibla.QiblaRoute
 import id.haho.muslimdaily.feature.fasting.FastingRoute
 import id.haho.muslimdaily.feature.dhikr.DhikrRoute
 import id.haho.muslimdaily.feature.timetable.TimetableRoute
+import id.haho.muslimdaily.feature.tools.ToolsRoute
 
 @Composable
 fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) {
     val back: () -> Unit = { navController.popBackStack() }
+    val openSettings: () -> Unit = { navController.navigate(SettingsGraph) { launchSingleTop = true } }
     val reduced = HahoTheme.motion.reduced
     NavHost(
         navController = navController,
@@ -83,12 +85,9 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                     onOpenTimetable = { navController.navigate(TimetableRoute) },
                     onOpenDhikr = { navController.navigate(DhikrRoute) },
                     onStartRun = { navController.navigate(RunRoute(it)) },
+                    onOpenSettings = openSettings,
                 )
             }
-            composable<FastingRoute> { FastingRoute(onBack = back) }
-            composable<DhikrRoute> { DhikrRoute(onBack = back) }
-            composable<TimetableRoute> { TimetableRoute(onBack = back, onOpenLocation = { navController.navigate(TodayLocationRoute) }) }
-            composable<QiblaRoute> { QiblaRoute(onBack = back, onOpenLocation = { navController.navigate(TodayLocationRoute) }) }
             composable<TodayLocationRoute> { LocationRoute(onBack = back) }
             composable<TodayPrayerSettingsRoute> {
                 PrayerSettingsRoute(
@@ -97,6 +96,23 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                     onIqamah = { navController.navigate(IqamahRoute) },
                 )
             }
+        }
+        navigation<ToolsGraph>(startDestination = ToolsRoute) {
+            composable<ToolsRoute> {
+                ToolsRoute(
+                    onOpenQibla = { navController.navigate(QiblaRoute) },
+                    onOpenMosques = { navController.navigate(MosquesRoute) },
+                    onOpenFasting = { navController.navigate(FastingRoute) },
+                    onOpenTimetable = { navController.navigate(TimetableRoute) },
+                    onOpenDhikr = { navController.navigate(DhikrRoute) },
+                    onOpenSettings = openSettings,
+                )
+            }
+            composable<FastingRoute> { FastingRoute(onBack = back) }
+            composable<DhikrRoute> { DhikrRoute(onBack = back) }
+            composable<TimetableRoute> { TimetableRoute(onBack = back, onOpenLocation = { navController.navigate(ToolsLocationRoute) }) }
+            composable<QiblaRoute> { QiblaRoute(onBack = back, onOpenLocation = { navController.navigate(ToolsLocationRoute) }) }
+            composable<ToolsLocationRoute> { LocationRoute(onBack = back) }
             composable<MosquesRoute> { NearbyMosqueRoute(onBack = back) }
         }
         navigation<DuasGraph>(startDestination = DuaLibraryRoute) {
@@ -108,6 +124,7 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                     onStart = { navController.navigate(RunRoute(it)) },
                     onRoutine = { id, fromEvent -> navController.navigate(RoutineEditRoute(id, fromEvent)) },
                     onNewRoutineWith = { navController.navigate(RoutineEditRoute(withDua = it)) },
+                    onOpenSettings = openSettings,
                 )
             }
             composable<RoutineEditRoute> { RoutineEditRoute(onBack = back) }
@@ -136,6 +153,7 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                     onOpen = { id, fromReview -> navController.navigate(MemorizeSessionRoute(id, fromReview)) },
                     onListenOnly = { navController.navigate(ListenOnlyRoute(it)) },
                     onPick = { navController.navigate(MemorizePickerRoute) },
+                    onOpenSettings = openSettings,
                 )
             }
             composable<MemorizePickerRoute> {
@@ -155,7 +173,8 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
         navigation<SettingsGraph>(startDestination = SettingsHomeRoute) {
             composable<SettingsHomeRoute> {
                 SettingsHomeRoute(
-                    SettingsDestinations(
+                    onBack = back,
+                    destinations = SettingsDestinations(
                         onPrayer = { navController.navigate(PrayerSettingsRoute) },
                         onLocation = { navController.navigate(LocationRoute) },
                         onMySets = { navController.navigate(MySetsDataRoute) },

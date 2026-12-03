@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import id.haho.muslimdaily.core.ui.formatDayMonth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Icon
+import id.haho.muslimdaily.core.designsystem.component.SettingsGearButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.SnackbarDuration
@@ -139,6 +140,7 @@ fun MemorizeHomeRoute(
     onOpen: (duaId: String, fromReview: Boolean) -> Unit,
     onListenOnly: (duaId: String) -> Unit,
     onPick: () -> Unit,
+    onOpenSettings: () -> Unit = {},
     viewModel: MemorizeHomeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -148,6 +150,7 @@ fun MemorizeHomeRoute(
     AdwamScreen(
         title = stringResource(R.string.nav_memorize),
         snackbarHostState = snackbar,
+        actions = { SettingsGearButton(onOpenSettings) },
         floatingActionButton = {
             GlassExtendedFab(
                 onClick = onPick,

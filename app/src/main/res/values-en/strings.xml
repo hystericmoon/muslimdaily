@@ -7,6 +7,11 @@
     <string name="nav_duas">Duas</string>
     <string name="nav_memorize">Memorize</string>
     <string name="nav_settings">Settings</string>
+    <string name="nav_tools">Tools</string>
+    <string name="tools_place">For %s</string>
+    <string name="tools_qibla_status">%d° from north</string>
+    <string name="tools_mosque_status">Within 5\u00A0km, offline</string>
+    <string name="tools_fasting_tomorrow">Tomorrow: %s</string>
     <plurals name="review_due_badge">
         <item quantity="one">%d dua due for review</item>
         <item quantity="other">%d duas due for review</item>
