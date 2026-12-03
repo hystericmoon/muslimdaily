@@ -88,7 +88,7 @@ class TalkBackSemanticsTest {
     fun `Isya's end times are one stop`() {
         compose.setContent {
             AdwamTheme {
-                TodayScreen(TodayPreviewData.ready(at = LocalDateTime.of(2026, 10, 21, 20, 30)), TodayActions(), initiallyExpanded = setOf("ISHA"))
+                TodayScreen(TodayPreviewData.ready(at = LocalDateTime.of(2026, 10, 21, 20, 30)), TodayActions())
             }
         }
         compose.onAllNodesWithText("Hingga sepertiga malam", substring = true).onFirst()

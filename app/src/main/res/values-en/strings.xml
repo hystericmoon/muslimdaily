@@ -89,6 +89,8 @@
     <string name="today_next">Next</string>
     <string name="today_tomorrow">tomorrow</string>
     <string name="today_now_badge">Now</string>
+    <string name="today_hero_description">%1$s: %2$s %3$s, %4$s</string>
+    <string name="today_open_prayer_sheet">Open %s settings</string>
     <string name="today_iqamah">Iqamah %s</string>
     <string name="today_schedule">Prayer times</string>
     <string name="today_prohibited_title">Prohibited times</string>
@@ -108,8 +110,6 @@
     <string name="today_dismiss">Dismiss</string>
     <string name="today_widget_alarm_note">The prayer-times widget can take up to 10 minutes to move to the next prayer. Allow exact alarms so it always changes on time.</string>
     <string name="today_widget_alarm_allow">Allow</string>
-    <string name="today_expand_rawatib">show sunnah rawatib</string>
-    <string name="today_collapse_rawatib">hide sunnah rawatib</string>
     <string name="check_state_done">Done</string>
     <string name="check_state_not_done">Not done yet</string>
     <string name="location_prayer_times_for">Prayer times are now for %s</string>

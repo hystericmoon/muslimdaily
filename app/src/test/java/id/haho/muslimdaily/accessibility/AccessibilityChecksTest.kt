@@ -69,9 +69,9 @@ class AccessibilityChecksTest {
         compose.onRoot().checkRoboAccessibility(options)
     }
 
-    @Test fun today() = check { TodayScreen(TodayPreviewData.ready(), TodayActions(), initiallyExpanded = setOf("FAJR")) }
+    @Test fun today() = check { TodayScreen(TodayPreviewData.ready(), TodayActions()) }
 
-    @Test fun todayDark() = check(ThemeMode.DARK) { TodayScreen(TodayPreviewData.ready(), TodayActions(), initiallyExpanded = setOf("FAJR")) }
+    @Test fun todayDark() = check(ThemeMode.DARK) { TodayScreen(TodayPreviewData.ready(), TodayActions()) }
 
     @Test fun todayWithoutLocation() = check { TodayScreen(TodayUiState.NoLocation, TodayActions()) }
 

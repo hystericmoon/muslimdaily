@@ -2,6 +2,7 @@ package id.haho.muslimdaily.screenshots
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import id.haho.muslimdaily.data.location.City
+import id.haho.muslimdaily.core.model.PrayerTimeSlot
 import id.haho.muslimdaily.feature.settings.PrayerSettingsContent
 import id.haho.muslimdaily.feature.settings.SettingsDestinations
 import id.haho.muslimdaily.feature.settings.SettingsHomeContent
@@ -23,12 +24,12 @@ class TodayScreenshotTest {
 
     @Test
     fun todayMorning() = captureVariants("10-today-morning") {
-        TodayScreen(TodayPreviewData.ready(), TodayActions(), initiallyExpanded = setOf("FAJR", "DHUHR"))
+        TodayScreen(TodayPreviewData.ready(), TodayActions())
     }
 
     @Test
     fun site() = captureSite("127-site-today") {
-        TodayScreen(TodayPreviewData.ready(), TodayActions(), initiallyExpanded = setOf("FAJR", "DHUHR"))
+        TodayScreen(TodayPreviewData.ready(), TodayActions())
     }
 
     @Test
@@ -36,7 +37,6 @@ class TodayScreenshotTest {
         TodayScreen(
             TodayPreviewData.ready(at = LocalDateTime.of(2026, 10, 23, 11, 35), checked = emptySet(), progress = emptyMap()),
             TodayActions(),
-            initiallyExpanded = setOf("DHUHR"),
         )
     }
 
@@ -50,7 +50,6 @@ class TodayScreenshotTest {
                 progress = emptyMap(),
             ),
             TodayActions(),
-            initiallyExpanded = setOf("DHUHR", "ASR"),
         )
     }
 
@@ -72,6 +71,36 @@ class TodayScreenshotTest {
     @Test
     fun widgetAlarmNote() = captureVariants("117-today-widget-alarm-note") {
         TodayScreen(TodayPreviewData.ready(), TodayActions(), widgetAlarmNote = true)
+    }
+
+    // Wasl Today (numbered from 210): the hero on a part of the day, a forbidden time, the prayer sheet.
+    @Test
+    fun heroAfternoon() = captureVariants("210-today-hero-afternoon") {
+        TodayScreen(TodayPreviewData.ready(at = LocalDateTime.of(2026, 10, 21, 14, 10), checked = emptySet(), progress = emptyMap()), TodayActions())
+    }
+
+    @Test
+    fun forbiddenAfterAsr() = captureVariants("211-today-forbidden-after-asr") {
+        TodayScreen(TodayPreviewData.ready(at = LocalDateTime.of(2026, 10, 21, 16, 30), checked = setOf("fard:ASR"), progress = emptyMap()), TodayActions())
+    }
+
+    @Test
+    fun prayerSheet() = captureVariants("212-today-prayer-sheet") {
+        TodayScreen(
+            TodayPreviewData.ready(at = LocalDateTime.of(2026, 10, 21, 10, 0), checked = emptySet(), progress = emptyMap()),
+            TodayActions(),
+            initialSheet = PrayerTimeSlot.DHUHR,
+        )
+    }
+
+    @Test
+    fun heroNight() = captureVariants("213-today-hero-night") {
+        TodayScreen(TodayPreviewData.ready(at = LocalDateTime.of(2026, 10, 21, 3, 0), checked = emptySet(), progress = emptyMap()), TodayActions())
+    }
+
+    @Test
+    fun heroTomorrow() = captureVariants("214-today-hero-tomorrow") {
+        TodayScreen(TodayPreviewData.ready(at = LocalDateTime.of(2026, 10, 21, 21, 30), checked = setOf("fard:ISHA"), progress = emptyMap()), TodayActions())
     }
 
     @Test

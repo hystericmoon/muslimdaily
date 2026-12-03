@@ -95,6 +95,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
 import id.haho.muslimdaily.data.routine.Routine
+import id.haho.muslimdaily.data.settings.SettingsEditor
+import id.haho.muslimdaily.core.model.PrayerTimeSlot
 import id.haho.muslimdaily.feature.routines.RoutinesCard
 import id.haho.design.component.EmptyState
 import id.haho.muslimdaily.core.designsystem.component.bidiIsolate
@@ -132,6 +134,8 @@ data class TodayActions(
     val onAllowExactAlarms: () -> Unit = {},
     val onDismissWidgetAlarms: () -> Unit = {},
     val onOpenSettings: () -> Unit = {},
+    /** Edits a setting from the per-prayer sheet (reminder, iqamah, minute offset). */
+    val onUpdateSettings: (SettingsEditor.() -> Unit) -> Unit = {},
 )
 
 @Composable
@@ -211,6 +215,7 @@ fun TodayRoute(
             onOpenDhikr = onOpenDhikr,
             onOpenSettings = onOpenSettings,
             onAnswerHijri = viewModel::answerHijri,
+            onUpdateSettings = viewModel::updateSettings,
             onStartRoutine = { onStartRun(it.runKey) },
             onAllowExactAlarms = {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -232,7 +237,8 @@ fun TodayScreen(
     state: TodayUiState,
     actions: TodayActions,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
-    initiallyExpanded: Set<String> = emptySet(),
+    /** Opens a prayer's sheet at once, for previews and screenshots. */
+    initialSheet: PrayerTimeSlot? = null,
     routines: List<Routine> = emptyList(),
     widgetAlarmNote: Boolean = false,
 ) {
@@ -240,7 +246,7 @@ fun TodayScreen(
         when (state) {
             TodayUiState.Loading -> Unit
             TodayUiState.NoLocation -> NoLocation(actions, routines)
-            is TodayUiState.Ready -> TodayContent(state.data, actions, initiallyExpanded, routines, widgetAlarmNote)
+            is TodayUiState.Ready -> TodayContent(state.data, actions, initialSheet, routines, widgetAlarmNote)
         }
         SnackbarHost(snackbarHostState, Modifier.align(Alignment.BottomCenter))
     }
@@ -336,8 +342,8 @@ private fun AdhkarStartButton(@StringRes label: Int, @DrawableRes icon: Int, onC
 private val TwoPaneWidth = 840.dp
 
 @Composable
-private fun TodayContent(data: TodayData, actions: TodayActions, initiallyExpanded: Set<String>, routines: List<Routine>, widgetAlarmNote: Boolean) {
-    var expanded by remember { mutableStateOf(initiallyExpanded) }
+private fun TodayContent(data: TodayData, actions: TodayActions, initialSheet: PrayerTimeSlot?, routines: List<Routine>, widgetAlarmNote: Boolean) {
+    var sheetFor by rememberSaveable { mutableStateOf(initialSheet) }
     val headerFocus = rememberEntryFocus()
     // When the widget note is dismissed, focus moves on to the schedule instead of the top.
     val afterNote = remember { FocusRequester() }
@@ -346,7 +352,7 @@ private fun TodayContent(data: TodayData, actions: TodayActions, initiallyExpand
         if (noteShown && !widgetAlarmNote) runCatching { afterNote.requestFocus() }
         noteShown = widgetAlarmNote
     }
-    val onExpandToggle: (String) -> Unit = { key -> expanded = if (key in expanded) expanded - key else expanded + key }
+    val onOpenPrayer: (PrayerTimeSlot) -> Unit = { sheetFor = it }
     BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         val bottom = PaddingValues(bottom = HahoTheme.spacing.xxl)
         if (maxWidth >= TwoPaneWidth) {
@@ -357,16 +363,21 @@ private fun TodayContent(data: TodayData, actions: TodayActions, initiallyExpand
                 }
                 LazyColumn(Modifier.weight(1f).fillMaxSize().statusBarsPadding(), contentPadding = bottom) {
                     item(key = "pane-top") { Spacer(Modifier.height(HahoTheme.spacing.lg)) }
-                    scheduleItems(data, actions, expanded, onExpandToggle, afterNote)
+                    scheduleItems(data, actions, onOpenPrayer, afterNote)
                 }
             }
         } else {
             // The list starts below the status bar, so scrolled content never runs under the clock.
             LazyColumn(Modifier.widthIn(max = HahoTheme.dimens.maxContentWidth).fillMaxSize().statusBarsPadding(), contentPadding = bottom) {
                 glanceItems(data, actions, routines, widgetAlarmNote, headerFocus)
-                scheduleItems(data, actions, expanded, onExpandToggle, afterNote)
+                scheduleItems(data, actions, onOpenPrayer, afterNote)
                 otherItems(data, actions)
             }
+        }
+    }
+    sheetFor?.let { slot ->
+        data.rows.firstOrNull { it.slot == slot }?.let { row ->
+            PrayerSheet(row, data, actions) { sheetFor = null }
         }
     }
 }
@@ -380,16 +391,22 @@ private fun LazyListScope.glanceItems(
     headerFocus: FocusRequester,
 ) {
     item(key = "header") { Header(data, actions, headerFocus) }
-    item(key = "next") { NextPrayerCard(data, actions, Modifier.padding(horizontal = HahoTheme.dimens.screenGutter).enterReveal(0)) }
+    item(key = "next") { NextPrayerHero(data, actions, Modifier.padding(horizontal = HahoTheme.dimens.screenGutter).enterReveal(0)) }
     if (widgetAlarmNote) {
         item(key = "widget-alarms") {
             WidgetAlarmNote(actions, Modifier.padding(start = HahoTheme.dimens.screenGutter, end = HahoTheme.dimens.screenGutter, top = HahoTheme.spacing.md))
         }
     }
-    if (data.prohibited.isNotEmpty()) {
-        item(key = "prohibited") {
-            ProhibitedCard(data, Modifier.padding(start = HahoTheme.dimens.screenGutter, end = HahoTheme.dimens.screenGutter, top = HahoTheme.spacing.md).enterReveal(1))
+    data.adhkar?.let { card ->
+        item(key = "adhkar") {
+            AdhkarCardView(card, data, actions, Modifier.padding(start = HahoTheme.dimens.screenGutter, end = HahoTheme.dimens.screenGutter, top = HahoTheme.spacing.md).enterReveal(1))
         }
+    }
+    if (data.adhkar == null && data.lastThird?.let { data.now >= it.start && data.now < it.end } == true) {
+        item(key = "last-third") { LastThirdNowCard(data, Modifier.padding(start = HahoTheme.dimens.screenGutter, end = HahoTheme.dimens.screenGutter, top = HahoTheme.spacing.md).enterReveal(1)) }
+    }
+    if (data.prohibited.isNotEmpty()) {
+        item(key = "prohibited") { ProhibitedNowStrip(data, Modifier.padding(start = HahoTheme.dimens.screenGutter, end = HahoTheme.dimens.screenGutter, top = HahoTheme.spacing.md).enterReveal(1)) }
     }
     data.hijriCheck?.let { c ->
         item(key = "hijri") {
@@ -403,11 +420,6 @@ private fun LazyListScope.glanceItems(
     }
     data.travelSuggestionKm?.let { km ->
         item(key = "travel") { TravelSuggestion(km, data.locationName, actions, Modifier.padding(HahoTheme.dimens.screenGutter)) }
-    }
-    data.adhkar?.let { card ->
-        item(key = "adhkar") {
-            AdhkarCardView(card, data, actions, Modifier.padding(start = HahoTheme.dimens.screenGutter, end = HahoTheme.dimens.screenGutter, top = HahoTheme.spacing.md).enterReveal(1))
-        }
     }
     if (routines.isNotEmpty()) {
         item(key = "routines") {
@@ -429,18 +441,18 @@ private fun LazyListScope.glanceItems(
 private fun LazyListScope.scheduleItems(
     data: TodayData,
     actions: TodayActions,
-    expanded: Set<String>,
-    onExpandToggle: (String) -> Unit,
+    onOpenPrayer: (PrayerTimeSlot) -> Unit,
     headerFocus: FocusRequester,
 ) {
-    item(key = "schedule-header") { SectionHeader(stringResource(R.string.today_schedule), Modifier.focusRequester(headerFocus).focusable()) }
+    item(key = "schedule-header") {
+        SectionHeader(stringResource(R.string.today_schedule), Modifier.focusRequester(headerFocus).focusable())
+    }
     item(key = "schedule") {
-        PrayerListCard(
+        TodayTimeline(
             data = data,
-            expanded = expanded,
-            onExpandToggle = onExpandToggle,
+            onOpenPrayer = onOpenPrayer,
             onToggle = actions.onToggle,
-            modifier = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter).enterReveal(2),
+            modifier = Modifier.padding(horizontal = HahoTheme.spacing.xs).enterReveal(2),
         )
     }
     item(key = "private-note") {
@@ -556,84 +568,9 @@ private fun FlowRowScope.ShortcutTile(@StringRes label: Int, @DrawableRes icon: 
     }
 }
 
-/** Above this font scale the time no longer fits beside the prayer name and wraps below it. */
-private const val NEXT_PRAYER_WRAP_FONT_SCALE = 1.3f
-
-@Composable
-private fun NextPrayerCard(data: TodayData, actions: TodayActions, modifier: Modifier = Modifier) {
-    val time = rememberTimeFormatter()
-    val next = data.next
-    val name = stringResource(next.prayer.labelRes())
-    val clock = time.format(next.time, data.zone)
-    GlassCard(
-        modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.extraLarge,
-        color = Glass.colors.tinted,
-        contentColor = Glass.colors.onTinted,
-    ) {
-        Column(Modifier.padding(HahoTheme.dimens.cardPadding)) {
-            // The prayer on the left, its time on the right; with large text the time wraps below.
-            FlowRow(
-                Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
-            ) {
-                Column(Modifier.padding(end = HahoTheme.spacing.md)) {
-                    Text(stringResource(R.string.today_next), style = MaterialTheme.typography.labelLarge)
-                    Text(name, style = MaterialTheme.typography.headlineMedium)
-                    if (next.isTomorrow) {
-                        Text(stringResource(R.string.today_tomorrow), style = MaterialTheme.typography.titleMedium)
-                    }
-                }
-                // Once the time has wrapped under the name (large text) it lines up with the name.
-                val wrapped = LocalDensity.current.fontScale > NEXT_PRAYER_WRAP_FONT_SCALE
-                Column(horizontalAlignment = if (wrapped) Alignment.Start else Alignment.End) {
-                    Text(clock, style = MaterialTheme.typography.displayMedium)
-                    val countdown = stringResource(R.string.countdown_in, durationLabel(next.remaining))
-                    val motion = HahoTheme.motion
-                    AnimatedContent(
-                        targetState = countdown,
-                        transitionSpec = {
-                            (slideInVertically(motion.layout()) { it / 2 } + fadeIn(motion.fade()))
-                                .togetherWith(slideOutVertically(motion.layout()) { -it / 2 } + fadeOut(motion.fade()))
-                        },
-                        contentAlignment = if (wrapped) Alignment.CenterStart else Alignment.CenterEnd,
-                        label = "countdown",
-                    ) { text ->
-                        Text(text, style = MaterialTheme.typography.titleMedium, color = AdwamTheme.colors.accent)
-                    }
-                }
-            }
-            // Where to face and where to pray it, under the prayer they serve; each as wide as its
-            // label, wrapping to a second line when large text needs it.
-            FlowRow(
-                Modifier.fillMaxWidth().padding(top = HahoTheme.spacing.md),
-                horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
-                verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
-            ) {
-                NextPrayerAction(R.drawable.ic_explore, stringResource(R.string.qibla_open), actions.onOpenQibla)
-                NextPrayerAction(R.drawable.ic_mosque, stringResource(R.string.mosque_open), actions.onOpenMosques)
-            }
-        }
-    }
-}
-
 /** The small icon beside a label, growing with the system font size so it stays in step with the text (audit T2). */
 @Composable
-private fun textIconSize(): Dp = HahoTheme.dimens.smallIcon * LocalDensity.current.fontScale.coerceIn(1f, 2f)
-
-@Composable
-private fun NextPrayerAction(icon: Int, label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    GlassTonalButton(
-        onClick = onClick,
-        modifier = modifier,
-        contentPadding = PaddingValues(horizontal = HahoTheme.spacing.md, vertical = HahoTheme.spacing.sm),
-    ) {
-        Icon(painterResource(icon), null, Modifier.size(textIconSize()))
-        Spacer(Modifier.width(HahoTheme.spacing.sm))
-        Text(label)
-    }
-}
+internal fun textIconSize(): Dp = HahoTheme.dimens.smallIcon * LocalDensity.current.fontScale.coerceIn(1f, 2f)
 
 /** Beside the next prayer: why the home-screen widget may lag, and how to fix it. */
 @Composable
@@ -763,7 +700,7 @@ private fun MethodFooter(data: TodayData, onOpenPrayerSettings: () -> Unit) {
 @HahoPreviews
 @Composable
 private fun TodayPreview() = PreviewSurface {
-    TodayScreen(TodayPreviewData.ready(), TodayActions(), initiallyExpanded = setOf("DHUHR"))
+    TodayScreen(TodayPreviewData.ready(), TodayActions())
 }
 
 @HahoPreviews
