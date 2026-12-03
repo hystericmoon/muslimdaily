@@ -41,9 +41,9 @@ accents and either put the text on `accentContainer` in dark or accept the lower
 
 | Palette | Hue | Mode | accent | onAccent | accentContainer | onAccentContainer | on surface | on highest | on glass |
 |---|---|---|---|---|---|---|---|---|---|
-| TEAL | 295 | light | `#6D54A8` | `#FFFFFF` | `#E6E0FE` | `#4D4468` | 5.68 | 4.66 | n/a |
+| TEAL | 295 | light | `#6951A1` | `#FFFFFF` | `#E6E0FE` | `#4D4468` | 5.68 | 4.66 | n/a |
 | TEAL | 295 | dark | `#C7B6FE` | `#000000` | `#352E4A` | `#C5BBE6` | 10.18 | 6.80 | 4.67 |
-| NAVY | 130 | light | `#476E04` | `#FFFFFF` | `#DBEBCC` | `#3E502C` | 5.72 | 4.65 | n/a |
+| NAVY | 130 | light | `#436704` | `#FFFFFF` | `#DBEBCC` | `#3E502C` | 5.72 | 4.65 | n/a |
 | NAVY | 130 | dark | `#A2CE72` | `#000000` | `#2A381C` | `#B4C9A1` | 10.03 | 6.81 | 4.62 |
 | FOREST | 325 | light | `#8C4A90` | `#FFFFFF` | `#F5DBF5` | `#5B3F5C` | 5.72 | 4.65 | n/a |
 | FOREST | 325 | dark | `#F0A8F4` | `#000000` | `#402A41` | `#D7B6D8` | 10.08 | 6.77 | 4.62 |
@@ -55,7 +55,7 @@ accents and either put the text on `accentContainer` in dark or accept the lower
 | ROSE | 235 | dark | `#73CDFF` | `#000000` | `#163749` | `#9CC8E3` | 10.31 | 6.99 | 4.69 |
 | LAVENDER | 165 | light | `#047252` | `#FFFFFF` | `#CAEFDD` | `#255341` | 5.67 | 4.60 | n/a |
 | LAVENDER | 165 | dark | `#5ED8A9` | `#000000` | `#163B2C` | `#9DCEB7` | 10.26 | 6.95 | 4.64 |
-| PEACH | 265 | light | `#3F60AE` | `#FFFFFF` | `#D9E5FE` | `#39486A` | 5.72 | 4.66 | n/a |
+| PEACH | 265 | light | `#3C5BA5` | `#FFFFFF` | `#D9E5FE` | `#39486A` | 5.72 | 4.66 | n/a |
 | PEACH | 265 | dark | `#A5C2FF` | `#000000` | `#26324D` | `#AEC1E9` | 10.20 | 6.90 | 4.62 |
 
 Navy (leaf green, 130) and Lavender (mint, 165) are both greens, 35 degrees apart: check that pair by
@@ -80,3 +80,7 @@ Never for body or Arabic text, errors or prohibited times, the active-phrase hig
 3. Apply on Today first (the four places above), re-record screenshots with the Screenshots workflow,
    ask the owner to look on a phone. Then the other places, one screen per PR.
 4. Update `docs/design-tokens.md` (a section for the accent, pointing here) and `docs/accessibility.md`.
+
+**1.26.0 (Wasl palettes):** the light accents of Teal, Navy and Peach were darkened slightly
+(#6D54A8→#6951A1, #476E04→#436704, #3F60AE→#3C5BA5) to keep 4.5:1 on the new, deeper
+`surfaceContainerHighest`. `tools/accent_palette.py` still reads the pre-Wasl tokens.
