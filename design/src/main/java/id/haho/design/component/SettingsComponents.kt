@@ -2,7 +2,13 @@ package id.haho.design.component
 
 import id.haho.design.glass.glassSegmentedColors
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.unit.em
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -52,12 +58,42 @@ fun SettingsGroup(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(modifier) {
-        if (title != null) SectionHeader(title, titleModifier)
+        if (title != null) GroupCaption(title, titleModifier)
         GlassCard(
             modifier = Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter),
         ) {
             Column(Modifier.padding(vertical = HahoTheme.spacing.xs), content = content)
         }
+    }
+}
+
+/** Small-caps caption above a group of rows (Wasl). Marked as a heading for TalkBack. */
+@Composable
+private fun GroupCaption(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text.uppercase(),
+        style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.06.em),
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(
+                start = HahoTheme.dimens.screenGutter + HahoTheme.spacing.xs,
+                end = HahoTheme.dimens.screenGutter,
+                top = HahoTheme.spacing.xl,
+                bottom = HahoTheme.spacing.sm,
+            )
+            .semantics { heading() },
+    )
+}
+
+/** A row icon in a tinted circle; decorative (the row's title names it). */
+@Composable
+private fun IconBadge(@DrawableRes icon: Int) {
+    Box(
+        Modifier.size(40.dp).clip(CircleShape).background(MaterialTheme.colorScheme.secondaryContainer),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(painterResource(icon), null, tint = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.size(HahoTheme.dimens.icon))
     }
 }
 
@@ -112,7 +148,7 @@ fun NavigationRow(
     ListRow(
         headline = title,
         supporting = summary,
-        leading = icon?.let { { Icon(painterResource(it), null) } },
+        leading = icon?.let { { IconBadge(it) } },
         trailing = { Icon(painterResource(R.drawable.haho_ic_chevron_right), null) },
         modifier = modifier.clickable(role = Role.Button, onClick = onClick),
     )
@@ -129,7 +165,7 @@ fun InfoRow(
     ListRow(
         headline = title,
         supporting = summary,
-        leading = icon?.let { { Icon(painterResource(it), null) } },
+        leading = icon?.let { { IconBadge(it) } },
         modifier = modifier.semantics(mergeDescendants = true) {},
     )
 }
@@ -147,7 +183,7 @@ fun SwitchRow(
     ListRow(
         headline = title,
         supporting = summary,
-        leading = icon?.let { { Icon(painterResource(it), null) } },
+        leading = icon?.let { { IconBadge(it) } },
         trailing = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) },
         modifier = modifier.toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange),
     )

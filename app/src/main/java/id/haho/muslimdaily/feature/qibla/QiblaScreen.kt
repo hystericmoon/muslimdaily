@@ -24,8 +24,10 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -37,6 +39,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -48,10 +51,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
 import id.haho.design.component.EmptyState
-import id.haho.design.component.InfoNote
-import id.haho.design.glass.Glass
 import id.haho.design.glass.GlassButton
-import id.haho.design.glass.GlassCard
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.data.sensor.CompassRepository
 import id.haho.muslimdaily.data.settings.SettingsRepository
@@ -156,6 +156,7 @@ private fun Ready(state: QiblaUiState.Ready) {
             turn > 0 -> stringResource(R.string.qibla_turn_right, abs(turn).roundToInt())
             else -> stringResource(R.string.qibla_turn_left, abs(turn).roundToInt())
         }
+        val bearingText = stringResource(R.string.qibla_bearing, bearing, state.place)
         val step = turn?.let { (abs(it) / SPOKEN_STEP).roundToInt().coerceAtLeast(1) * SPOKEN_STEP }
         val spoken = when {
             turn == null || aligned -> guidance
@@ -171,17 +172,14 @@ private fun Ready(state: QiblaUiState.Ready) {
                 .widthIn(max = 360.dp)
                 .fillMaxWidth()
                 .aspectRatio(1f)
-                .semantics { contentDescription = guidance },
+                .semantics { contentDescription = "$guidance. $bearingText" },
         )
-        GlassCard(
-            Modifier.fillMaxWidth(),
-            color = if (aligned) Glass.colors.tinted else Glass.colors.card,
-            contentColor = if (aligned) Glass.colors.onTinted else MaterialTheme.colorScheme.onSurface,
-        ) {
-            Column(Modifier.padding(HahoTheme.spacing.lg), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
                     guidance,
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = if (aligned) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                     textAlign = TextAlign.Center,
                     // Announced in 15° steps, not on every sensor reading.
                     modifier = Modifier.semantics {
@@ -190,13 +188,29 @@ private fun Ready(state: QiblaUiState.Ready) {
                     },
                 )
                 Text(
-                    stringResource(R.string.qibla_bearing, bearing, state.place),
+                    bearingText,
                     style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(top = HahoTheme.spacing.xs),
                 )
-            }
         }
-        InfoNote(stringResource(R.string.qibla_note))
+        NoteCard(stringResource(R.string.qibla_note))
+    }
+}
+
+/** A tertiary-container note, as the prototype's "rcard". */
+@Composable
+private fun NoteCard(text: String) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.shapes.large)
+            .padding(HahoTheme.spacing.md),
+        horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
+    ) {
+        Icon(painterResource(R.drawable.ic_info), null, tint = MaterialTheme.colorScheme.onTertiaryContainer)
+        Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onTertiaryContainer)
     }
 }
 
@@ -234,10 +248,11 @@ private fun Dial(heading: Double, bearing: Double, aligned: Boolean, modifier: M
     }
     val rotation by animateFloatAsState(unwrapped.floatValue, HahoTheme.motion.press(), label = "dial")
     val colors = MaterialTheme.colorScheme
-    val dialFill = Glass.colors.card
+    val dialFill = colors.surfaceContainerLow
+    val gold = HahoTheme.wasl.gold
     val measurer = rememberTextMeasurer()
     val labelStyle = MaterialTheme.typography.titleMedium.copy(color = colors.onSurfaceVariant)
-    val north = MaterialTheme.typography.titleMedium.copy(color = colors.error)
+    val north = MaterialTheme.typography.titleMedium.copy(color = colors.primary)
     val marks = listOf("U" to 0f, "T" to 90f, "S" to 180f, "B" to 270f)
     Canvas(modifier) {
         val r = size.minDimension / 2f
@@ -260,11 +275,10 @@ private fun Dial(heading: Double, bearing: Double, aligned: Boolean, modifier: M
             // Ka'bah marker: a filled square on a line from the centre.
             rotate(bearing.toFloat(), c) {
                 val tip = c.y - r + 56.dp.toPx()
-                drawLine(colors.primary, c, Offset(c.x, tip + 14.dp.toPx()), strokeWidth = 3.dp.toPx())
-                val s = 18.dp.toPx()
-                drawRect(KaabaBlack, topLeft = Offset(c.x - s / 2, tip - s / 2), size = androidx.compose.ui.geometry.Size(s, s))
-                drawRect(colors.outline, topLeft = Offset(c.x - s / 2, tip - s / 2), size = androidx.compose.ui.geometry.Size(s, s), style = Stroke(1.dp.toPx()))
-                drawRect(AppGold, topLeft = Offset(c.x - s / 2, tip - s / 2 + s * 0.25f), size = androidx.compose.ui.geometry.Size(s, s * 0.12f))
+                drawLine(gold, c, Offset(c.x, tip + 14.dp.toPx()), strokeWidth = 3.dp.toPx(), cap = StrokeCap.Round)
+                drawCircle(gold, 14.dp.toPx(), Offset(c.x, tip))
+                val s = 14.dp.toPx()
+                drawRoundRect(KaabaBlack, topLeft = Offset(c.x - s / 2, tip - s / 2), size = androidx.compose.ui.geometry.Size(s, s), cornerRadius = CornerRadius(2.dp.toPx()))
             }
         }
         // Cardinal letters stay upright; only their positions turn with the dial.
@@ -284,9 +298,18 @@ private fun Dial(heading: Double, bearing: Double, aligned: Boolean, modifier: M
             close()
         }
         drawPath(pointer, if (aligned) colors.primary else colors.onSurface)
-        drawCircle(colors.primary, 6.dp.toPx(), c)
+        // Needle: a kite from the centre toward the phone's top edge, as in the prototype.
+        val needle = Path().apply {
+            moveTo(c.x, c.y - r * 0.57f)
+            lineTo(c.x + 12.dp.toPx(), c.y)
+            lineTo(c.x, c.y - 8.dp.toPx())
+            lineTo(c.x - 12.dp.toPx(), c.y)
+            close()
+        }
+        drawPath(needle, colors.primary)
+        drawCircle(colors.primary, 8.dp.toPx(), c)
+        drawCircle(colors.surface, 3.dp.toPx(), c)
     }
 }
 
-private val AppGold = androidx.compose.ui.graphics.Color(0xFFC9A227)
 private val KaabaBlack = androidx.compose.ui.graphics.Color(0xFF1C1C18)

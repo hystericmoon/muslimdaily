@@ -1,6 +1,33 @@
 package id.haho.muslimdaily.feature.dhikr
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import id.haho.design.glass.GlassBottomSheet
+import id.haho.design.glass.GlassButton
+import id.haho.design.glass.GlassOutlinedButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,7 +36,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -38,8 +64,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.design.component.HahoTextField
-import id.haho.design.glass.GlassCard
-import id.haho.design.glass.GlassTonalButton
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
@@ -107,18 +131,42 @@ fun DhikrContent(
         state.count.toString()
     }
     val reachedNote = stringResource(R.string.dhikr_reached)
+    val tapLabel = stringResource(R.string.dhikr_tap)
+    val colors = MaterialTheme.colorScheme
+    // Gold marks the target reached; otherwise the ring is the primary colour.
+    val ringColor = if (reached) HahoTheme.wasl.gold else colors.primary
+    val track = colors.surfaceContainerHighest
+    val progress = if (state.target > 0) (state.count.toFloat() / state.target).coerceIn(0f, 1f) else 0f
+    val largeText = LocalDensity.current.fontScale >= 1.5f
     Column(
-        Modifier.fillMaxSize().padding(HahoTheme.dimens.screenGutter),
+        Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(HahoTheme.dimens.screenGutter),
+        horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
-        // The whole card is the button: a large target for a thumb, no need to look at it.
-        GlassCard(
-            shape = MaterialTheme.shapes.extraLarge,
-            modifier = Modifier
+        // The whole circle is the button: a large target for a thumb, no need to look at it.
+        Box(
+            Modifier
+                .padding(top = HahoTheme.spacing.md)
+                .widthIn(max = 284.dp)
                 .fillMaxWidth()
-                .weight(1f)
-                .heightIn(min = 240.dp)
-                .clickable(role = Role.Button, onClickLabel = stringResource(R.string.dhikr_tap)) {
+                .aspectRatio(1f)
+                .drawBehind {
+                    val stroke = 6.dp.toPx()
+                    val inset = stroke / 2
+                    val arc = Size(size.width - stroke, size.height - stroke)
+                    drawArc(track, 0f, 360f, false, Offset(inset, inset), arc, style = Stroke(stroke))
+                    if (progress > 0f) {
+                        drawArc(ringColor, -90f, 360f * progress, false, Offset(inset, inset), arc, style = Stroke(stroke, cap = StrokeCap.Round))
+                    }
+                }
+                .padding(10.dp)
+                .clip(CircleShape)
+                .background(colors.surfaceContainerLow)
+                .border(1.dp, colors.outlineVariant, CircleShape)
+                .clickable(role = Role.Button, onClickLabel = tapLabel) {
                     if (state.haptics) {
                         val next = state.count + 1
                         haptics.performHapticFeedback(
@@ -126,65 +174,83 @@ fun DhikrContent(
                         )
                     }
                     onTap()
-                },
-        ) {
-            Column(
-                Modifier.fillMaxSize().padding(HahoTheme.spacing.lg),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text(
-                    tally,
-                    style = MaterialTheme.typography.displayLarge,
-                    textAlign = TextAlign.Center,
-                    // Each tap is announced; the reached note is part of the same announcement.
-                    modifier = Modifier.semantics {
-                        liveRegion = LiveRegionMode.Polite
-                        if (reached) contentDescription = "$tally, $reachedNote"
-                    },
-                )
-                if (reached) {
-                    Text(
-                        reachedNote,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.padding(top = HahoTheme.spacing.sm).clearAndSetSemantics {},
-                    )
-                } else {
-                    Text(
-                        stringResource(R.string.dhikr_tap),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = HahoTheme.spacing.sm).clearAndSetSemantics {},
-                    )
                 }
+                .semantics(mergeDescendants = true) {
+                    // Each tap is announced with the count; the reached note is part of the same announcement.
+                    liveRegion = LiveRegionMode.Polite
+                    contentDescription = if (reached) "$tally, $reachedNote" else tally
+                },
+            contentAlignment = Alignment.Center,
+        ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(HahoTheme.spacing.md)) {
+                Text(
+                    state.count.toString(),
+                    style = MaterialTheme.typography.displayLarge,
+                    fontSize = if (largeText) 48.sp else 72.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                )
+                Text(
+                    if (state.target > 0) tally else tapLabel,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.clearAndSetSemantics {},
+                )
             }
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm), verticalAlignment = Alignment.CenterVertically) {
-            GlassTonalButton(onClick = onBack, enabled = state.count > 0, modifier = Modifier.weight(1f)) {
+        if (reached) {
+            Row(
+                Modifier.clip(CircleShape).background(colors.primaryContainer).padding(horizontal = HahoTheme.spacing.md, vertical = HahoTheme.spacing.xs).clearAndSetSemantics {},
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs),
+            ) {
+                Icon(painterResource(R.drawable.ic_check), null, Modifier.size(HahoTheme.dimens.smallIcon), tint = colors.onPrimaryContainer)
+                Text(reachedNote, style = MaterialTheme.typography.labelLarge, color = colors.onPrimaryContainer)
+            }
+        } else {
+            Text(tapLabel, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant, modifier = Modifier.clearAndSetSemantics {}.alpha(if (state.target > 0) 1f else 0f))
+        }
+        val actions: @Composable (Modifier) -> Unit = { m ->
+            GlassOutlinedButton(onClick = onBack, enabled = state.count > 0, modifier = m) {
+                Icon(painterResource(R.drawable.ic_remove), null, Modifier.size(18.dp))
+                Spacer(Modifier.width(HahoTheme.spacing.xs))
                 Text(stringResource(R.string.dhikr_minus))
             }
-            GlassTonalButton(onClick = onReset, enabled = state.count > 0, modifier = Modifier.weight(1f)) {
+            GlassOutlinedButton(onClick = onReset, enabled = state.count > 0, modifier = m) {
+                Icon(painterResource(R.drawable.ic_restart_alt), null, Modifier.size(18.dp))
+                Spacer(Modifier.width(HahoTheme.spacing.xs))
                 Text(stringResource(R.string.dhikr_reset))
             }
-            GlassTonalButton(onClick = { editing = true }, modifier = Modifier.weight(1f)) {
-                Text(
-                    if (state.target > 0) stringResource(R.string.dhikr_target_value, state.target)
-                    else stringResource(R.string.dhikr_target_set),
-                )
-            }
+        }
+        if (largeText) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) { actions(Modifier.fillMaxWidth()) }
+        } else {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) { actions(Modifier.weight(1f)) }
+        }
+        TextButton(onClick = { editing = true }, modifier = Modifier.heightIn(min = 48.dp)) {
+            Icon(painterResource(R.drawable.ic_flag), null, Modifier.size(18.dp))
+            Spacer(Modifier.width(HahoTheme.spacing.xs))
+            Text(
+                if (state.target > 0) stringResource(R.string.dhikr_target_value, state.target)
+                else stringResource(R.string.dhikr_target_set),
+            )
         }
     }
-    if (editing) TargetDialog(state.target, onDismiss = { editing = false }, onConfirm = { onSetTarget(it); editing = false })
+    if (editing) TargetSheet(state.target, onDismiss = { editing = false }, onConfirm = { onSetTarget(it); editing = false })
 }
 
+/** The target sheet: one number field (empty means no target), save or cancel. */
 @Composable
-private fun TargetDialog(current: Int, onDismiss: () -> Unit, onConfirm: (Int) -> Unit) {
+private fun TargetSheet(current: Int, onDismiss: () -> Unit, onConfirm: (Int) -> Unit) {
     var text by remember { mutableStateOf(if (current > 0) current.toString() else "") }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.dhikr_target_title)) },
-        text = {
+    GlassBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter).padding(bottom = HahoTheme.spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
+        ) {
+            Text(stringResource(R.string.dhikr_target_title), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             HahoTextField(
                 value = text,
                 onValueChange = { v -> text = v.filter(Char::isDigit).take(DHIKR_MAX.toString().length) },
@@ -193,8 +259,10 @@ private fun TargetDialog(current: Int, onDismiss: () -> Unit, onConfirm: (Int) -
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.fillMaxWidth(),
             )
-        },
-        confirmButton = { TextButton(onClick = { onConfirm(text.toIntOrNull() ?: 0) }) { Text(stringResource(R.string.action_save)) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
-    )
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+                GlassOutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.action_cancel)) }
+                GlassButton(onClick = { onConfirm(text.toIntOrNull() ?: 0) }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.action_save)) }
+            }
+        }
+    }
 }

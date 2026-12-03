@@ -795,7 +795,6 @@
     </plurals>
     <string name="mosque_meters">%d m</string>
     <string name="mosque_km">%s km</string>
-    <string name="mosque_route">Rute</string>
     <string name="mosque_route_to">Rute ke %s</string>
     <string name="mosque_attribution">Data masjid © kontributor OpenStreetMap (ODbL), disimpan di perangkat. Lokasi Anda tidak dikirim ke mana pun; rute dibuka di aplikasi peta pilihan Anda.</string>
 

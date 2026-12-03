@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
@@ -25,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.painterResource
@@ -33,6 +35,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import id.haho.muslimdaily.R
+import id.haho.design.component.isLargeFontScale
 import id.haho.design.theme.HahoPalette
 import id.haho.design.theme.HahoTheme
 import id.haho.design.theme.colorSchemeFor
@@ -69,14 +72,14 @@ fun PalettePicker(
             .padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
     ) {
-        Text(stringResource(R.string.display_palette), style = MaterialTheme.typography.bodyLarge)
         // Four equal columns that always span the row: a fixed cell width left the spare width
         // as a gap on the right of wider phones.
         FlowRow(
             Modifier.fillMaxWidth().selectableGroup().alpha(if (enabled) 1f else 0.38f),
             horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs),
             verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
-            maxItemsInEachRow = COLUMNS,
+            // Names would break mid-word in a quarter of the width at large font scales: two columns then.
+            maxItemsInEachRow = if (isLargeFontScale()) 2 else COLUMNS,
         ) {
             HahoPalette.entries.forEach { palette ->
                 Swatch(palette, dark, palette == selected, enabled, Modifier.weight(1f)) { onSelect(palette) }
@@ -103,6 +106,7 @@ private fun Swatch(palette: HahoPalette, dark: Boolean, selected: Boolean, enabl
         modifier
             .clip(MaterialTheme.shapes.medium)
             .selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick)
+            .heightIn(min = HahoTheme.dimens.minTouchTarget)
             .padding(vertical = HahoTheme.spacing.xs),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs),
@@ -114,17 +118,24 @@ private fun Swatch(palette: HahoPalette, dark: Boolean, selected: Boolean, enabl
                 .then(if (ring > 0.dp) Modifier.border(ring, MaterialTheme.colorScheme.onSurface, CircleShape) else Modifier)
                 .padding(4.dp)
                 .clip(CircleShape)
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
                 .background(
-                    // Primary on top (the check sits on it), the container tones below.
-                    Brush.verticalGradient(
-                        0f to scheme.primary, 0.64f to scheme.primary,
-                        0.64f to scheme.primaryContainer, 1f to scheme.tertiaryContainer,
+                    // Diagonal split: the palette's primary and its warm container tone.
+                    Brush.linearGradient(
+                        0f to scheme.primary, 0.5f to scheme.primary,
+                        0.5f to scheme.tertiaryContainer, 1f to scheme.tertiaryContainer,
+                        start = Offset.Zero, end = Offset.Infinite,
                     ),
                 ),
-            contentAlignment = Alignment.Center,
+            contentAlignment = Alignment.BottomEnd,
         ) {
             if (selected) {
-                Icon(painterResource(R.drawable.ic_check), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(20.dp))
+                Box(
+                    Modifier.size(18.dp).clip(CircleShape).background(MaterialTheme.colorScheme.onSurface),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(painterResource(R.drawable.ic_check), contentDescription = null, tint = MaterialTheme.colorScheme.surface, modifier = Modifier.size(14.dp))
+                }
             }
         }
         Text(

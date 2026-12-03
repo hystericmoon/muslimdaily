@@ -35,6 +35,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -57,7 +58,6 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.design.component.EmptyState
 import id.haho.design.component.InfoNote
-import id.haho.design.glass.Glass
 import id.haho.design.glass.GlassButton
 import id.haho.design.glass.GlassCard
 import id.haho.design.theme.HahoTheme
@@ -292,6 +292,7 @@ private fun TimetableTable(state: TimetableUiState.Ready, time: TimeFormatter, m
                     Modifier.width(dateWidth).padding(horizontal = HahoTheme.spacing.sm),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                 )
                 SLOTS.forEach {
@@ -300,13 +301,13 @@ private fun TimetableTable(state: TimetableUiState.Ready, time: TimeFormatter, m
                         Modifier.width(timeWidth),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
                         maxLines = 1,
                         softWrap = false,
                     )
                 }
             }
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             state.rows.forEach { row -> TimetableLine(row, state, time, dateWidth, timeWidth) }
         }
     }
@@ -326,19 +327,22 @@ private fun TimetableLine(row: TimetableRow, state: TimetableUiState.Ready, time
         append(SLOTS.indices.joinToString(", ") { res.getString(SLOTS[it].labelRes()) + " " + times[it] })
     }
     val weight = if (isToday) FontWeight.Bold else FontWeight.Normal
+    val ink = if (isToday) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
+    // Today is a rounded primary-container band; other rows are separated by a hairline.
+    if (!isToday) HorizontalDivider(Modifier.width(dateWidth + timeWidth * SLOTS.size), color = MaterialTheme.colorScheme.outlineVariant)
     Row(
         Modifier
-            .then(if (isToday) Modifier.background(Glass.colors.tinted) else Modifier)
+            .then(if (isToday) Modifier.clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.primaryContainer) else Modifier)
             .semantics(mergeDescendants = true) { contentDescription = description }
             .padding(vertical = HahoTheme.spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.width(dateWidth).padding(horizontal = HahoTheme.spacing.sm)) {
-            Text(shortDay(row.date), style = MaterialTheme.typography.bodyMedium, fontWeight = weight, maxLines = 1)
-            Text(row.hijri.day.toString(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(shortDay(row.date), style = MaterialTheme.typography.bodyMedium, fontWeight = weight, maxLines = 1, color = ink)
+            Text(row.hijri.day.toString(), style = MaterialTheme.typography.bodySmall, color = if (isToday) ink else MaterialTheme.colorScheme.onSurfaceVariant)
         }
         times.forEach { t ->
-            Text(t, Modifier.width(timeWidth), style = MaterialTheme.typography.bodyMedium, fontWeight = weight, textAlign = TextAlign.Center)
+            Text(t, Modifier.width(timeWidth), style = MaterialTheme.typography.bodyMedium, fontWeight = weight, color = ink, textAlign = TextAlign.Center)
         }
     }
 }
