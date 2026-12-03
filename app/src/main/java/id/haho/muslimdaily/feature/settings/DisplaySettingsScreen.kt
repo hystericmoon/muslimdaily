@@ -100,6 +100,16 @@ fun DisplaySettingsContent(settings: AppSettings, update: (SettingsEditor.() -> 
                         )
                     },
                 )
+                SwitchRow(
+                    title = stringResource(R.string.display_glass),
+                    summary = stringResource(R.string.display_glass_summary),
+                    checked = settings.glassEffect,
+                    onCheckedChange = { v -> update { glassEffect = v } },
+                )
+            }
+        }
+        item {
+            SettingsGroup(stringResource(R.string.display_palette)) {
                 PalettePicker(
                     selected = settings.palette,
                     enabled = !settings.dynamicColor,
@@ -111,12 +121,6 @@ fun DisplaySettingsContent(settings: AppSettings, update: (SettingsEditor.() -> 
                     checked = settings.dynamicColor,
                     enabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
                     onCheckedChange = { v -> update { dynamicColor = v } },
-                )
-                SwitchRow(
-                    title = stringResource(R.string.display_glass),
-                    summary = stringResource(R.string.display_glass_summary),
-                    checked = settings.glassEffect,
-                    onCheckedChange = { v -> update { glassEffect = v } },
                 )
             }
         }
