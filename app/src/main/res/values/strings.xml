@@ -1053,6 +1053,13 @@
     <string name="whats_new_ok">Oke</string>
     <string name="whats_new_settings">Apa yang baru</string>
     <string name="whats_new_settings_summary">Perubahan di versi ini</string>
+    <string-array name="whats_new_1_26_0">
+        <item>Tampilan baru, Wasl: delapan palet warna yang diperbarui (Zellige, Nila Sogan, Zamrud, Batu, Zaitun, Mawar, Ungu, Terakota). Pilihan warna Anda tetap tersimpan.</item>
+        <item>Empat tab: Hari ini, Doa, Hafalan, dan Alat. Pengaturan kini dibuka dari ikon roda gigi di kanan atas.</item>
+        <item>Alat mengumpulkan Kiblat, Masjid terdekat, Puasa, Jadwal, Penghitung, dan tanggal Islam berikutnya.</item>
+        <item>Hari ini: shalat berikutnya di atas warna yang mengikuti waktu hari, garis hari dengan titik emas, dan jadwal sebagai garis waktu dengan waktu terlarang yang ditandai. Ketuk shalat untuk mengatur pengingat, iqamah, penyesuaian menit, dan rawatib.</item>
+        <item>Doa, Hafalan, dan layar alat ditata ulang: kartu yang lebih tenang, sumber dalam satu baris, dan tombol yang lebih besar. Isi doa tidak berubah.</item>
+    </string-array>
     <string-array name="whats_new_1_25_0">
         <item>Senyapkan ponsel saat shalat: di Pengingat, ponsel masuk mode Jangan Ganggu \"hanya alarm\" dari waktu shalat selama beberapa menit, lalu kembali seperti semula. Perlu akses Jangan Ganggu, diberikan sekali di pengaturan sistem. Mati secara bawaan.</item>
         <item>Sepertiga malam terakhir tampil di Hari ini, lengkap dengan jamnya. Dihitung dari Maghrib sampai Subuh.</item>

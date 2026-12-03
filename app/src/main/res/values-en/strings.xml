@@ -1071,6 +1071,13 @@
     <string name="whats_new_ok">OK</string>
     <string name="whats_new_settings">What\'s new</string>
     <string name="whats_new_settings_summary">Changes in this version</string>
+    <string-array name="whats_new_1_26_0">
+        <item>A new look, Wasl: eight refreshed colour palettes (Zellige, Sogan Indigo, Emerald, Stone, Olive, Rose, Violet, Terracotta). Your colour choice is kept.</item>
+        <item>Four tabs: Today, Duas, Memorize and Tools. Settings now opens from the gear at the top right.</item>
+        <item>Tools gathers Qibla, Nearby mosques, Fasting, Timetable, the Counter and the next Islamic dates.</item>
+        <item>Today: the next prayer on a colour that follows the time of day, a day line with a gold dot, and the schedule as a timeline with forbidden times marked. Tap a prayer to set its reminder, iqamah, minute offset and rawatib.</item>
+        <item>Duas, Memorize and the tool screens are redrawn: calmer cards, the source on one line and larger buttons. The duas themselves are unchanged.</item>
+    </string-array>
     <string-array name="whats_new_1_25_0">
         <item>Silence the phone during prayer: in Reminders, the phone goes to Do Not Disturb, alarms only, from each prayer\'s time for a few minutes, then back as it was. It needs Do Not Disturb access, granted once in system settings. Off by default.</item>
         <item>The last third of the night shows on Today with its times, calculated from Maghrib to Fajr.</item>
