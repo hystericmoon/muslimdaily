@@ -6,6 +6,8 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.semantics.role
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -450,7 +452,12 @@ internal fun ArabicCard(
     onPlayFrom: ((Int) -> Unit)? = null,
     follow: FollowPhrase? = null,
 ) {
-    GlassCard(shape = MaterialTheme.shapes.extraLarge) {
+    Surface(
+        shape = MaterialTheme.shapes.extraLarge,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
         Column(Modifier.padding(HahoTheme.spacing.xl)) {
             val style = AdwamTheme.arabic.large(state.dua.isQuran)
             if (focus) {
@@ -1054,51 +1061,56 @@ private fun checkDock(state: MemorizeUiState, actions: MemorizeActions): @Compos
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
-    val stacked = LocalDensity.current.fontScale > RATING_ROW_MAX_FONT_SCALE
     val today = java.time.LocalDate.now()
-    val buttons: @Composable (Modifier) -> Unit = { m ->
-        Rating.entries.forEach { rating ->
+    Column(Modifier.padding(top = HahoTheme.spacing.sm), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+        RATING_ORDER.forEach { rating ->
             val days = Leitner.INTERVALS[Leitner.rate(current, rating, today).box - 1]
-            RatingButton(rating, days, rating == suggested, compact = !stacked, onClick = { actions.onRate(rating) }, modifier = m)
-        }
-    }
-    if (stacked) {
-        Column(Modifier.padding(top = HahoTheme.spacing.sm), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-            buttons(Modifier.fillMaxWidth())
-        }
-    } else {
-        Row(
-            Modifier.padding(top = HahoTheme.spacing.sm).height(IntrinsicSize.Min),
-            horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
-        ) {
-            buttons(Modifier.weight(1f).fillMaxHeight())
+            RatingCard(rating, days, rating == suggested, onClick = { actions.onRate(rating) })
         }
     }
 }
 
-/** Row mode shortens the interval to "3 days" and trims the side padding; TalkBack always hears the full wording. */
+/** The order the prototype lists the ratings in: the best outcome first. */
+internal val RATING_ORDER = listOf(Rating.EASY, Rating.HARD, Rating.AGAIN)
+
+/**
+ * One self-rating: icon, the plain-language rating and when the dua comes back, full width so the
+ * words never wrap mid-word at large text. The suggested one has a thicker primary outline and says
+ * so in text; TalkBack hears the label, the interval and the suggestion as one stop.
+ */
 @Composable
-private fun RatingButton(rating: Rating, days: Int, suggested: Boolean, compact: Boolean, onClick: () -> Unit, modifier: Modifier) {
+internal fun RatingCard(rating: Rating, days: Int, suggested: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val full = pluralStringResource(R.plurals.memorize_next_in_days, days, days)
-    val spoken = stringResource(rating.labelRes()) + ", " + if (suggested) stringResource(R.string.memorize_suggested_in_days, full) else full
-    val interval = if (compact) pluralStringResource(R.plurals.memorize_next_in_days_short, days, days) else full
-    val content: @Composable RowScope.() -> Unit = {
-        Column(Modifier.padding(vertical = HahoTheme.spacing.xs), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(stringResource(rating.labelRes()), style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center)
-            Text(interval, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
+    val sub = if (suggested) stringResource(R.string.memorize_suggested_in_days, full) else full
+    val label = stringResource(rating.labelRes())
+    val scheme = MaterialTheme.colorScheme
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(18.dp),
+        color = if (suggested) scheme.primaryContainer else Color.Transparent,
+        contentColor = if (suggested) scheme.onPrimaryContainer else scheme.onSurface,
+        border = BorderStroke(if (suggested) 2.dp else 1.dp, if (suggested) scheme.primary else scheme.outline),
+        modifier = modifier.fillMaxWidth().heightIn(min = 64.dp).semantics(mergeDescendants = true) { role = Role.Button },
+    ) {
+        Row(
+            Modifier.padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.sm),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
+        ) {
+            Icon(painterResource(rating.iconRes()), null, Modifier.size(HahoTheme.dimens.icon))
+            Column(Modifier.weight(1f)) {
+                Text(label, style = MaterialTheme.typography.titleSmall)
+                Text(sub, style = MaterialTheme.typography.bodySmall)
+            }
         }
-    }
-    val m = modifier.semantics { contentDescription = spoken }
-    val padding = if (compact) PaddingValues(horizontal = HahoTheme.spacing.sm, vertical = HahoTheme.spacing.sm) else ButtonDefaults.ContentPadding
-    if (suggested) {
-        GlassButton(onClick = onClick, modifier = m, contentPadding = padding, content = content)
-    } else {
-        GlassOutlinedButton(onClick = onClick, modifier = m, contentPadding = padding, content = content)
     }
 }
 
-/** Three equal buttons need the width: from this font scale they stack instead. */
-private const val RATING_ROW_MAX_FONT_SCALE = 1.15f
+private fun Rating.iconRes() = when (this) {
+    Rating.EASY -> R.drawable.ic_sentiment_satisfied
+    Rating.HARD -> R.drawable.ic_support
+    Rating.AGAIN -> R.drawable.ic_replay
+}
 
 /** After rating: when the dua comes back, then the next due dua (in a review) or Done. */
 @Composable
