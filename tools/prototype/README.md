@@ -12,6 +12,6 @@ own strings (fasting evidence included) from `app/src/main/res/values/strings.xm
 Prayer times are computed in the page for Jakarta (approximate, prototype only). The built file
 is not committed; republish it to the URL above.
 
-Palettes: `palettes.json` (tokens per palette, light and dark, six time-of-day tints).
+Palettes: `palettes.json` holds the app's eight palette slots (TEAL … PEACH), each with `before` (the app's current tokens) and `after` (the refreshed palette), light and dark, six time-of-day tints. A flat `palettes` list still works.
 Check contrast with `python3 tools/prototype/check_palettes.py tools/prototype/palettes.json`.
-With more than one palette the build adds the palette comparison section (page: https://claude.ai/artifact/Mr34FA3hXZcEdFxbGQXP8F).
+With slots the build adds the current-vs-updated comparison section, a Palette + Version control, and a colour picker on the phone's Tampilan screen (page: https://claude.ai/artifact/Mr34FA3hXZcEdFxbGQXP8F).

@@ -52,7 +52,15 @@ js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "
 mark = (repo / "docs/brand/adwam-mark.svg").read_text()
 mark = re.sub(r'<\?xml[^>]*>', '', mark).replace('#1F5F5B','currentColor').replace('#C9A227','var(--gold)')
 mark = re.sub(r' width="[^"]*" height="[^"]*"', ' class="mk" aria-hidden="true"', mark, count=1)
-PALS = json.loads(pal_path.read_text())["palettes"]
+PDATA = json.loads(pal_path.read_text())
+SLOTS = PDATA.get("slots", [])
+# One CSS class per palette: flat files give "<id>", slot files give "<slot>-now" and "<slot>-new".
+PALS = list(PDATA.get("palettes", []))
+for sl in SLOTS:
+    k = sl["slot"].lower()
+    PALS.append({"id": f"{k}-now", "name": sl["name"], "slot": k, "ver": "now", "light": sl["before"]["light"], "dark": sl["before"]["dark"]})
+    PALS.append({"id": f"{k}-new", "name": sl["name"], "slot": k, "ver": "new", "new_name": sl["new_name"],
+                 "light": sl["after"]["light"], "dark": sl["after"]["dark"], "default": k == "teal"})
 FIXED = {"light": "--scrim:rgba(18,22,21,.42);--shadow:0 1px 2px rgba(40,34,20,.06),0 4px 14px -6px rgba(40,34,20,.14);color-scheme:light",
          "dark": "--scrim:rgba(0,0,0,.6);--shadow:0 0 0 1px rgba(255,255,255,.03);color-scheme:dark"}
 css = []
@@ -64,43 +72,59 @@ for p in PALS:
         for ph, c in p[th]["phase"].items():
             css.append(f"{sel} .ph-{ph}{{--phase:linear-gradient(165deg,{c} 0%,color-mix(in srgb,{c} 45%,var(--bg)) 78%)}}")
 
+
 def esc(x):
     return html.escape(str(x), quote=True)
 
-def card(p):
-    rows = []
-    for th, label in (("light", "Light"), ("dark", "Dark")):
-        t = p[th]
-        res = check(t)
-        weakest = min(res, key=lambda r: r[0] / r[1])
-        fails = [r for r in res if r[0] < r[1]]
-        sw = "".join(f'<i style="background:{t[k]}" title="{k} {t[k]}"></i>' for k in ("bg", "s1", "s3", "pr", "prc", "gold", "tert", "warnc"))
-        phs = "".join(f'<i style="background:{c}" title="{n} {c}"></i>' for n, c in t["phase"].items())
-        mini = (f'<div class="mini" style="background:{t["bg"]};color:{t["ink"]}">'
-                f'<div class="mh" style="background:linear-gradient(165deg,{t["phase"]["noon"]},{t["bg"]})">'
-                f'<span style="font-size:11px;color:{t["ink2"]}">Berikutnya</span><b style="font-size:13px">Dzuhur</b>'
-                f'<b style="font-size:30px;letter-spacing:-.04em;line-height:1">11.44</b><span style="font-size:11px;font-weight:600;color:{t["pr"]}">dalam 2 jam 3 menit</span></div>'
-                f'<div class="mb"><span class="mbtn" style="background:{t["pr"]};color:{t["onpr"]}">Baca</span>'
-                f'<span class="mbtn" style="background:{t["prc"]};color:{t["onprc"]}">Hafal</span>'
-                f'<span class="mdot" style="background:{t["gold"]}"></span></div></div>')
-        verdict = (f'<span class="ok">Passes AA · weakest {weakest[0]:.1f}:1</span>' if not fails
-                   else f'<span class="bad">{len(fails)} pairs fail · {esc(", ".join(f"{n} {r:.2f}" for r, _, n in fails))}</span>')
-        rows.append(f'<div class="pv"><div class="pvh">{label} {verdict}</div>{mini}<div class="sws">{sw}</div><div class="sws pt">{phs}</div></div>')
-    refs = "".join(f'<li><a href="{esc(r["url"])}" target="_blank" rel="noopener">{esc(r["t"])}</a>{(" · " + esc(r["n"])) if r.get("n") else ""}</li>' for r in p.get("refs", []))
-    tag = '<span class="rec">Recommended</span>' if p.get("default") else ('<span class="cur">Current</span>' if p.get("current") else "")
-    return (f'<article class="pcard{" isrec" if p.get("default") else ""}"><header><h3>{esc(p["name"])}</h3>{tag}</header>'
-            f'<p>{esc(p.get("idea", ""))}</p><div class="pvs">{"".join(rows)}</div>'
-            f'{f"<details open><summary>References</summary><ul>{refs}</ul></details>" if refs else ""}'
-            f'<button type="button" class="pick" data-pick="{esc(p["id"])}" aria-pressed="false">Show on the phones</button></article>')
+
+def preview(t, label):
+    res = check(t)
+    weakest = min(res, key=lambda r: r[0] / r[1])
+    fails = [r for r in res if r[0] < r[1]]
+    sw = "".join(f'<i style="background:{t[k]}" title="{k} {t[k]}"></i>' for k in ("bg", "s1", "s3", "pr", "prc", "gold", "tert", "warnc"))
+    phs = "".join(f'<i style="background:{c}" title="{n} {c}"></i>' for n, c in t["phase"].items())
+    mini = (f'<div class="mini" style="background:{t["bg"]};color:{t["ink"]}">'
+            f'<div class="mh" style="background:linear-gradient(165deg,{t["phase"]["noon"]},{t["bg"]})">'
+            f'<span style="font-size:11px;color:{t["ink2"]}">Berikutnya</span><b style="font-size:13px">Dzuhur</b>'
+            f'<b style="font-size:30px;letter-spacing:-.04em;line-height:1">11.44</b><span style="font-size:11px;font-weight:600;color:{t["pr"]}">dalam 2 jam 3 menit</span></div>'
+            f'<div class="mb"><span class="mbtn" style="background:{t["pr"]};color:{t["onpr"]}">Baca</span>'
+            f'<span class="mbtn" style="background:{t["prc"]};color:{t["onprc"]}">Hafal</span>'
+            f'<span class="mdot" style="background:{t["gold"]}"></span></div></div>')
+    verdict = (f'<span class="ok">Passes AA · weakest {weakest[0]:.1f}:1</span>' if not fails
+               else f'<span class="bad">{len(fails)} pairs fail · {esc(", ".join(f"{n} {r:.2f}" for r, _, n in fails))}</span>')
+    return f'<div class="pv"><div class="pvh">{label} {verdict}</div>{mini}<div class="sws">{sw}</div><div class="sws pt">{phs}</div></div>'
+
+
+def refs_html(refs):
+    li = "".join(f'<li><a href="{esc(r["url"])}" target="_blank" rel="noopener">{esc(r["t"])}</a>{(" · " + esc(r["n"])) if r.get("n") else ""}</li>' for r in refs)
+    return f"<details open><summary>References</summary><ul>{li}</ul></details>" if li else ""
+
+
+def slot_card(sl):
+    k = sl["slot"].lower()
+    return (f'<article class="pcard"><header><h3>{esc(sl["name"])}</h3><span class="cur">now: seed {esc(sl["seed"])}</span>'
+            f'<span class="rec">new: {esc(sl["new_name"])}</span></header><p>{esc(sl["idea"])}</p>'
+            f'<div class="vlabel">Current</div><div class="pvs">{preview(sl["before"]["light"], "Light")}{preview(sl["before"]["dark"], "Dark")}</div>'
+            f'<div class="vlabel new">Updated</div><div class="pvs">{preview(sl["after"]["light"], "Light")}{preview(sl["after"]["dark"], "Dark")}</div>'
+            f'{refs_html(sl.get("refs", []))}'
+            f'<div class="picks"><button type="button" class="pick" data-pick="{k}-now" aria-pressed="false">Current on phones</button>'
+            f'<button type="button" class="pick" data-pick="{k}-new" aria-pressed="false">Updated on phones</button></div></article>')
+
 
 intro = ""
-if len(PALS) > 1:
+if SLOTS:
     intro = ('<section class="pals" aria-labelledby="palh"><div class="intro"><span class="eyebrow">Colour palettes · for your approval</span>'
-             '<h2 id="palh" class="ph2">New palettes for Wasl</h2>'
-             f'<p>{esc(json.loads(pal_path.read_text()).get("intro", ""))}</p></div>'
-             f'<div class="pgrid">{"".join(card(p) for p in PALS)}</div></section>')
+             '<h2 id="palh" class="ph2">The eight palettes, refreshed</h2>'
+             f'<p>{esc(PDATA.get("intro", ""))}</p></div>'
+             f'<div class="pgrid">{"".join(slot_card(sl) for sl in SLOTS)}</div></section>')
+PAL_JS = [{"id": p["id"], "name": p["name"], "slot": p.get("slot"), "ver": p.get("ver"), "new_name": p.get("new_name"),
+           "sw": [p["light"]["pr"], p["light"]["prc"]], "default": p.get("default", False)} for p in PALS]
 t = tpl.read_text()
 if intro:
-    t = t.replace("<title>Adwam Wasl Prototype</title>", "<title>Wasl Colour Palettes</title>", 1).replace("/*__DATA__*/null", js).replace("<!--__MARK__-->", mark).replace("/*__PALETTE_CSS__*/", "\n".join(css)).replace("/*__PALETTES__*/[]", json.dumps([{"id": p["id"], "name": p["name"], "default": p.get("default", False)} for p in PALS], ensure_ascii=False)).replace("<!--__PALETTE_INTRO__-->", intro)
+    t = t.replace("<title>Adwam Wasl Prototype</title>", "<title>Wasl Colour Palettes</title>", 1)
+t = (t.replace("/*__DATA__*/null", js).replace("<!--__MARK__-->", mark)
+     .replace("/*__PALETTE_CSS__*/", "\n".join(css))
+     .replace("/*__PALETTES__*/[]", json.dumps(PAL_JS, ensure_ascii=False))
+     .replace("<!--__PALETTE_INTRO__-->", intro))
 out.write_text(t)
-print(out, len(t) // 1024, "KB,", len(D), "duas")
+print(out, len(t) // 1024, "KB,", len(D), "duas,", len(PALS), "palettes")

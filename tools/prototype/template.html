@@ -67,8 +67,16 @@ body{background:var(--pg);color:var(--pgfg);font:15px/1.55 'Plus Jakarta Sans',s
 .pcard ul{margin:4px 0 0;padding-left:18px;display:grid;gap:4px}.pcard a{color:var(--pgpr)}
 .pick{font:700 14px 'Plus Jakarta Sans',sans-serif;min-height:44px;border-radius:99px;border:1.5px solid var(--pgpr);background:transparent;color:var(--pgpr);cursor:pointer;margin-top:auto}
 .pick[aria-pressed="true"]{background:var(--pgpr);color:var(--pgon)}
+.vlabel{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--pgmu);margin-top:4px}.vlabel.new{color:var(--pgpr)}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}.picks .pick{margin-top:0}
+.sws.pt{height:10px}
 
 /* ---------- Phone ---------- */
+.palrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 4px;padding:4px 0}
+:where(.ph) .palrow button{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px;padding:4px 0;font:600 12px/1.2 'Plus Jakarta Sans',sans-serif;color:var(--ink2)}
+.palrow .sdot{width:40px;height:40px;border-radius:50%;border:1px solid var(--outline);display:grid;place-items:center}
+.palrow button[aria-pressed="true"] .sdot{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.palrow button[aria-pressed="true"]{color:var(--ink)}
 .ph{--sans:'Plus Jakarta Sans',system-ui,sans-serif;--ar:'Noto Naskh Arabic',serif;
   width:374px;height:794px;border-radius:44px;padding:7px;background:#0D0F0E;box-shadow:0 0 0 1px #2B302E,0 24px 60px -20px rgba(0,0,0,.45);position:relative}
 .ph .sc{width:360px;height:780px;border-radius:38px;overflow:hidden;position:relative;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--sans);display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
@@ -363,6 +371,7 @@ body{background:var(--pg);color:var(--pgfg);font:15px/1.55 'Plus Jakarta Sans',s
   <!--__PALETTE_INTRO__-->
   <div class="ctl" role="group" aria-label="Kontrol prototipe">
     <fieldset id="fPal"><legend>Palette</legend><div class="segp" id="cPal"></div></fieldset>
+    <fieldset id="fVer"><legend>Version</legend><div class="segp" id="cVer"></div></fieldset>
     <fieldset><legend>Tema</legend><div class="segp" id="cTheme"></div></fieldset>
     <fieldset><legend>Jam (WIB, Jakarta)</legend><div class="segp" id="cClock"></div></fieldset>
     <fieldset><legend>Hari</legend><div class="segp" id="cDay"></div></fieldset>
@@ -746,9 +755,10 @@ function scrSettings(){const g=(t,rows)=>`<div class="cap" style="margin:20px 4p
   ${g(S('settings_group_trust'),[['verified',S('settings_methodology'),S('settings_methodology_summary')],['flag',S('settings_report'),S('settings_report_summary')],['bug_report',S('settings_feedback'),'Diagnostik pengingat']])}
   ${g(S('settings_group_app'),[['system_update',"Pembaruan aplikasi",'Versi 1.25.0'],['info',S('settings_about'),S('settings_about_summary')]])}
   <div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:28px;text-align:center">${MARK}<p class="mu sm" style="margin:0;max-width:280px">${S('settings_no_ads')}</p></div></div>`}}
+function palPicker(){const sl=palSlots();if(sl.length<2)return'';const v=palVer();return`<div class="cap" style="margin:20px 4px 8px">${S('display_palette')}</div><div class="palrow">${sl.map(p=>{const q=PAL.find(x=>x.id===p.slot+'-'+v)||p;const on=st.pal.split('-')[0]===p.slot;return`<button data-a="pal" data-x="${p.slot}" aria-pressed="${on}"><span class="sdot" style="background:linear-gradient(135deg,${q.sw[0]} 50%,${q.sw[1]} 50%)"></span>${DATA.S['palette_'+p.slot]||p.name}</button>`}).join('')}</div>`}
 function scrDisplay(){const sb=(k,v,l)=>`<button data-a="set" data-x="${k}|${v}" aria-pressed="${String(st[k])===String(v)}">${l}</button>`;
   return{body:appbar(S('settings_display'))+`<div class="pad"><div class="cap" style="margin:8px 4px 8px">Tema</div><div class="seg">${['light','dark'].map(v=>`<button data-a="theme" data-x="${v}" aria-pressed="${st.theme===v}">${I(v==='light'?'light_mode':'dark_mode')}${v==='light'?'Terang':'Gelap'}</button>`).join('')}<button data-a="theme" data-x="both" aria-pressed="${st.theme==='both'}">${I('contrast')}Sistem</button></div>
-  <div class="cap" style="margin:20px 4px 8px">Terjemahan</div><div class="seg">${sb('tr','id','Indonesia')}${sb('tr','en','English')}${sb('tr','both','Keduanya')}</div>
+  ${palPicker()}<div class="cap" style="margin:20px 4px 8px">Terjemahan</div><div class="seg">${sb('tr','id','Indonesia')}${sb('tr','en','English')}${sb('tr','both','Keduanya')}</div>
   <div class="setrow" style="margin-top:14px"><div class="tx"><b>Transliterasi Latin</b><span>Dibuat dari teks Arab dengan aturan tetap</span></div><button class="sw" role="switch" data-a="tl" aria-checked="${st.tl}" aria-label="Transliterasi Latin"></button></div>
   <div class="setrow"><div class="tx" style="flex:1"><b>Ukuran teks Arab</b><span class="num">${Math.round(st.arz*100)}%, digabung dengan ukuran sistem</span><input class="range" type="range" min="0.8" max="1.8" step="0.1" value="${st.arz}" data-r="arz" aria-label="Ukuran teks Arab"></div></div>
   <div class="arbox" style="margin-top:6px"><span class="phr" lang="ar">${esc(phrases(BY.wake_01)[0])}</span><p class="trn" style="margin-top:6px">${esc(BY.wake_01.tr[st.tr==='en'?'en':'id'])}</p></div></div>`}}
@@ -807,7 +817,7 @@ const A={
   mosqueok:()=>{st.mosqueOk=true;render()},month:x=>{st.month+= +x;render()},
   tally:()=>{st.count++;render()},tallyminus:()=>{st.count=Math.max(0,st.count-1);render()},tallyreset:()=>{st.count=0;render()},
   settarget:x=>{st.target=x?+x:null;st.sheet=null;render()},
-  theme:x=>{setTheme(x)},
+  theme:x=>{setTheme(x)},pal:x=>{setPal(PAL.some(p=>p.id===x+'-'+palVer())?x+'-'+palVer():x)},
 };
 function bind(p){
   p.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!p.contains(b))return;if(b.disabled)return;e.stopPropagation();const a=b.dataset.a;if(A[a])A[a](b.dataset.x??'')});
@@ -833,8 +843,14 @@ const CLOCKS=[['live','Sekarang'],['akhir','Sepertiga malam'],['subuh','Subuh'],
 const DAYS=[['today','Hari ini'],['friday','Jumat']];
 function seg(id,opts,val,fn){const el=document.getElementById(id);el.innerHTML=opts.map(([v,l])=>`<button type="button" aria-pressed="${v===val}" data-v="${v}">${l}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)fn(b.dataset.v)}}
 seg('cTheme',THEMES,st.theme,setTheme);
-const setPal=v=>{st.pal=v;seg('cPal',PAL.map(p=>[p.id,p.name]),v,setPal);phones.forEach(p=>p.className=p.className.replace(/pal-\S+/,'pal-'+v));document.querySelectorAll('[data-pick]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.pick===v))};
-if(PAL.length>1){seg('cPal',PAL.map(p=>[p.id,p.name]),st.pal,setPal);document.addEventListener('click',e=>{const c=e.target.closest('[data-pick]');if(c){setPal(c.dataset.pick);document.getElementById('stage').scrollIntoView({behavior:'smooth'})}})}else document.getElementById('fPal').hidden=true;
+const palSlots=()=>PAL.filter((p,i)=>p.slot?PAL.findIndex(q=>q.slot===p.slot)===i:true).map(p=>p.slot?p:Object.assign({slot:p.id},p));
+const palVer=()=>(PAL.find(p=>p.id===st.pal)||{}).ver||'new';
+const VERS=[['now','Current'],['new','Updated']];
+const setPal=v=>{st.pal=v;const cur=PAL.find(p=>p.id===v)||{};const slot=cur.slot||v;
+  seg('cPal',palSlots().map(p=>[p.slot,p.name]),slot,x=>setPal(PAL.some(p=>p.id===x+'-'+palVer())?x+'-'+palVer():x));
+  if(cur.ver)seg('cVer',VERS,cur.ver,x=>setPal(slot+'-'+x));
+  phones.forEach(p=>p.className=p.className.replace(/pal-\S+/,'pal-'+v));document.querySelectorAll('[data-pick]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.pick===v));if(phones.length)render()};
+if(PAL.length>1){setPal(st.pal);if(!PAL.some(p=>p.ver))document.getElementById('fVer').hidden=true;document.addEventListener('click',e=>{const c=e.target.closest('[data-pick]');if(c){setPal(c.dataset.pick);document.getElementById('stage').scrollIntoView({behavior:'smooth'})}})}else{document.getElementById('fPal').hidden=true;document.getElementById('fVer').hidden=true}
 const setClock=v=>{st.clock=v;seg('cClock',CLOCKS,v,setClock);render()};seg('cClock',CLOCKS,st.clock,setClock);
 const setDay=v=>{st.day=v;seg('cDay',DAYS,v,setDay);render()};seg('cDay',DAYS,st.day,setDay);
 const JUMP=[['Hari ini',['today',[]]],['Lembar shalat',['today',[],'psheet|dhuhr']],['Doa',['duas',[]]],['Kategori',['duas',[{s:'cat',id:'daily'}]]],['Momen',['duas',[{s:'event',id:'morning'}]]],['Detail doa',['duas',[{s:'event',id:'waking_up'},{s:'dua',id:'wake_01'}]]],['Sumber dan derajat',['duas',[{s:'dua',id:'morning_02'}],'src|morning_02']],['Cari',['duas',[{s:'search'}]]],['Mode baca',['duas','run']],['Hafalan',['mem',[]]],['Sesi hafalan',['mem',[{s:'sess',id:'wake_01'}]]],['Alat',['tools',[]]],['Kiblat',['tools',[{s:'qibla'}]]],['Masjid',['tools',[{s:'mosque'}]]],['Puasa',['tools',[{s:'fasting'}]]],['Jadwal',['tools',[{s:'timetable'}]]],['Penghitung',['tools',[{s:'counter'}]]],['Pengaturan',['today',[{s:'settings'}]]],['Tampilan',['today',[{s:'settings'},{s:'display'}]]]];
