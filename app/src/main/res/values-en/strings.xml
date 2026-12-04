@@ -1094,6 +1094,12 @@
     <string name="whats_new_ok">OK</string>
     <string name="whats_new_settings">What\'s new</string>
     <string name="whats_new_settings_summary">Changes in this version</string>
+    <string-array name="whats_new_1_28_0">
+        <item>Today: tap the place chip to switch between saved places from a sheet.</item>
+        <item>Today: a \"GPS, exact\" label shows when the location comes from GPS.</item>
+        <item>Island: a quick fling down or right now closes it, not only a long drag.</item>
+        <item>Memorize: the old guided session is gone; the Recall and Check screens remain.</item>
+    </string-array>
     <string-array name="whats_new_1_27_0">
         <item>Duas: a \"Now\" card offers the duas that fit the time, such as the morning adhkar after Fajr or the duas before sleep at night.</item>
         <item>Dua categories are now a grid, and each category has its own page with its occasions.</item>
