@@ -256,17 +256,17 @@ class RoutineScreenshotTest {
     }
 
     @Test
-    fun searchIdleChips() = captureVariants("205-search-idle") {
+    fun searchIdleChips() = captureVariants("265-search-idle") {
         SearchContent("", null, ReadingPrefs(), {}, {}, autoFocus = false)
     }
 
     @Test
-    fun searchResultsHighlight() = captureVariants("207-search-highlight") {
+    fun searchResultsHighlight() = captureVariants("267-search-highlight") {
         SearchContent("doa", DuaPreviewData.duas.take(2), ReadingPrefs(), {}, {}, autoFocus = false)
     }
 
     @Test
-    fun hifzHomeCount() = captureVariants("208-memorize-count") {
+    fun hifzHomeCount() = captureVariants("268-memorize-count") {
         val today = LocalDate.of(2026, 10, 21)
         MemorizeHomeContent(
             MemorizeHomeState(
@@ -280,7 +280,7 @@ class RoutineScreenshotTest {
     }
 
     @Test
-    fun todayScheduleMethod() = captureVariants("209-today-schedule-method") {
+    fun todayScheduleMethod() = captureVariants("269-today-schedule-method") {
         TodayScreen(TodayPreviewData.ready(), TodayActions())
     }
 }
