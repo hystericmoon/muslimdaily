@@ -111,9 +111,9 @@ fun GlanceModifier.openScreen(context: Context, destination: Destination): Glanc
     ),
 )
 
-/** Text roles on the glass, as their Light values: white, a muted white for labels, and the accent for the next prayer. [WidgetInk.resolve] swaps in the Dark look's. */
-const val OnSky: Int = 0xFFFFFFFF.toInt()
-const val Muted: Int = 0xA6FFFFFF.toInt()
+/** Text roles on the surface, as their Light values: off-white, a muted off-white for labels, and the gold for the next prayer. [WidgetInk.resolve] swaps in the Dark look's. */
+const val OnSky: Int = 0xFFECEAE3.toInt()
+const val Muted: Int = 0xB8ECEAE3.toInt()
 const val Accent: Int = GlassPainter.ACCENT
 
 /**

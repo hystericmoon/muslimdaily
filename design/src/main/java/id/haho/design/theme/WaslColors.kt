@@ -44,6 +44,9 @@ internal fun waslColorsFor(scheme: ColorScheme, dark: Boolean): WaslColors {
     )
 }
 
+/** The Wasl colours of [palette], for drawing outside Compose (share images). */
+fun waslColorsFor(palette: HahoPalette, dark: Boolean): WaslColors = paletteAccents(palette, dark)
+
 val LocalWaslColors = staticCompositionLocalOf { paletteAccents(HahoPalette.Default, dark = false) }
 
 /** For tests in other packages of this module's test source set. */

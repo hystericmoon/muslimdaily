@@ -1,7 +1,6 @@
 package id.haho.muslimdaily.widget
 
 import android.content.Context
-import android.os.Build
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
@@ -95,13 +94,9 @@ class DayScheduleWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = DayScheduleWidget()
 }
 
-/** The widget's corners: the launcher's own widget radius on Android 12+, else 24dp. */
-private fun corner(context: Context): Dp =
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        (context.resources.getDimension(android.R.dimen.system_app_widget_background_radius) / context.resources.displayMetrics.density).dp
-    } else {
-        24.dp
-    }
+/** The widget's corners: 20dp, as WaslTileShape. */
+@Suppress("UNUSED_PARAMETER")
+private fun corner(context: Context): Dp = 20.dp
 
 /** The bar's scale type, in sp: the prayer names and the times. Card's height budget uses the same sizes. */
 private const val ScaleNameSp = 10f
@@ -799,7 +794,7 @@ private class Layout(
             }
             if (showFast) {
                 Spacer(GlanceModifier.defaultWeight())
-                Label(fast!!, sp, color = Accent)
+                Label(fast!!, sp, color = Muted)
             }
         }
     }
@@ -829,7 +824,7 @@ private fun NoLocation(opacity: Float, ink: WidgetInk) {
     ) {
         Image(ImageProvider(bitmap), contentDescription = null, contentScale = ContentScale.FillBounds, modifier = GlanceModifier.fillMaxSize())
         Column(GlanceModifier.padding(horizontal = if (roomy) Space.L else Space.S), horizontalAlignment = Alignment.CenterHorizontally, verticalAlignment = Alignment.CenterVertically) {
-            Image(ImageProvider(R.drawable.ic_location_on), contentDescription = null, modifier = GlanceModifier.size(20.dp), colorFilter = ColorFilter.tint(ColorProvider(Color(ink.accent))))
+            Image(ImageProvider(R.drawable.ic_location_on), contentDescription = null, modifier = GlanceModifier.size(20.dp), colorFilter = ColorFilter.tint(ColorProvider(Color(ink.on))))
             Spacer(GlanceModifier.height(Space.S))
             if (roomy) {
                 Label(sentence, 12f, maxLines = 3, center = true)
@@ -837,13 +832,13 @@ private fun NoLocation(opacity: Float, ink: WidgetInk) {
                 val fit = remember(context) { TextFit(context) }
                 val pillW = fit.width(action, 12f) + 28f
                 val pillH = 12f * fontScale * 1.2f + 12f
-                val pill = remember(pillW, pillH, ink) { GlassPainter.pill((pillW * d).toInt(), (pillH * d).toInt(), ink.accent) }
+                val pill = remember(pillW, pillH, ink) { GlassPainter.pill((pillW * d).toInt(), (pillH * d).toInt(), ink.on) }
                 Box(GlanceModifier.width(pillW.dp).height(pillH.dp), contentAlignment = Alignment.Center) {
                     Image(ImageProvider(pill), contentDescription = null, contentScale = ContentScale.FillBounds, modifier = GlanceModifier.fillMaxSize())
                     Label(action, 12f, semibold = true, color = PillInk)
                 }
             } else {
-                Label(action, 11f, semibold = true, color = Accent, maxLines = 2, center = true)
+                Label(action, 11f, semibold = true, maxLines = 2, center = true)
             }
         }
     }

@@ -17,7 +17,7 @@ import kotlin.test.assertTrue
 
 /**
  * The glass is translucent, so the wallpaper decides how light it gets. Over the worst case, a
- * pure white wallpaper, muted text (65% white) must still pass AA everywhere on it, sheen
+ * pure white wallpaper, muted text (65% white) must still pass AA everywhere on it
  * included. The 1 px edge is decoration and left out.
  */
 @RunWith(AndroidJUnit4::class)

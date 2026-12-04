@@ -13,6 +13,7 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.createBitmap
 import id.haho.design.theme.HahoPalette
 import id.haho.design.theme.colorSchemeFor
+import id.haho.design.theme.waslColorsFor
 import id.haho.muslimdaily.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -36,7 +37,7 @@ enum class ShareFormat(val extension: String, val mime: String) {
 
 /**
  * Draws a [TimetableSheet] as an image or a one-page A4 PDF through the existing FileProvider.
- * Drawn in the light version of the user's palette on white: it is meant to be printed or
+ * Drawn flat in the Wasl light surface of the user's palette, with a gold rule: it is meant to be printed or
  * forwarded, so every text is the palette's on-surface colour, never a muted one.
  */
 object TimetableShare {
@@ -54,6 +55,7 @@ object TimetableShare {
 
     fun render(context: Context, sheet: TimetableSheet, palette: HahoPalette, width: Int, height: Int, canvas: Canvas) {
         val scheme = colorSchemeFor(palette, dark = false)
+        val wasl = waslColorsFor(palette, dark = false)
         val face = ResourcesCompat.getFont(context, id.haho.design.R.font.haho_plus_jakarta_sans) ?: Typeface.SANS_SERIF
         val ink = scheme.onSurface.toArgb()
         fun paint(size: Float, color: Int = ink, bold: Boolean = false, align: Paint.Align = Paint.Align.LEFT) =
@@ -64,10 +66,12 @@ object TimetableShare {
                 textAlign = align
             }
 
-        canvas.drawColor(0xFFFFFFFF.toInt())
+        canvas.drawColor(scheme.surface.toArgb())
         val w = width.toFloat()
         canvas.drawText(sheet.title, PAD, PAD + 52f, paint(46f, scheme.primary.toArgb(), bold = true))
         canvas.drawText(sheet.subtitle, PAD, PAD + 52f + 48f, paint(28f))
+        // The Wasl gold rule under the heading.
+        canvas.drawRoundRect(PAD, PAD + 52f + 48f + 24f, PAD + 96f, PAD + 52f + 48f + 30f, 3f, 3f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = wasl.gold.toArgb() })
 
         val rowH = minOf(ROW_H, (height - TOP - HEADER_H - FOOT) / sheet.rows.size.coerceAtLeast(1))
         val textSize = minOf(26f, rowH * 0.5f)
@@ -77,13 +81,13 @@ object TimetableShare {
         val total = weights.sum()
         val xs = weights.runningFold(0f) { acc, wt -> acc + inner * wt / total }
 
-        val band = Paint().apply { color = scheme.primaryContainer.toArgb() }
-        canvas.drawRect(PAD, TOP, w - PAD, TOP + HEADER_H, band)
+        val band = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = scheme.primaryContainer.toArgb() }
+        canvas.drawRoundRect(PAD, TOP, w - PAD, TOP + HEADER_H, 20f, 20f, band)
         val head = paint(textSize, scheme.onPrimaryContainer.toArgb(), bold = true)
         sheet.columns.forEachIndexed { i, label ->
             drawCell(canvas, label, xs[i], xs[i + 1], TOP + HEADER_H / 2 + textSize * 0.35f, head, left = i < 2)
         }
-        val zebra = Paint().apply { color = scheme.surfaceVariant.toArgb(); alpha = 90 }
+        val zebra = Paint().apply { color = scheme.surfaceContainer.toArgb() }
         val cell = paint(textSize)
         sheet.rows.forEachIndexed { r, cells ->
             val y = TOP + HEADER_H + r * rowH
