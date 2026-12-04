@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -63,7 +62,6 @@ fun PrayerSettingsContent(
                     description = { stringResource(it.descriptionRes()) },
                 )
                 if (calc.method == CalcMethod.CUSTOM) {
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     AngleStepper(R.string.settings_fajr_angle, calc.customFajrAngle) { v -> update { customFajrAngle = v } }
                     AngleStepper(R.string.settings_isha_angle, calc.customIshaAngle) { v -> update { customIshaAngle = v } }
                 }

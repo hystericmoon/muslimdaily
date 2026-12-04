@@ -20,6 +20,9 @@ import id.haho.muslimdaily.feature.routines.RoutineEditActions
 import id.haho.muslimdaily.feature.routines.RoutineEditScreen
 import id.haho.muslimdaily.feature.routines.RoutineEditState
 import id.haho.muslimdaily.feature.settings.IqamahContent
+import id.haho.muslimdaily.feature.settings.PrayerSettingsContent
+import id.haho.muslimdaily.feature.settings.SettingsDestinations
+import id.haho.muslimdaily.feature.settings.SettingsHomeContent
 import id.haho.muslimdaily.feature.settings.PrayerOffsetsContent
 import id.haho.muslimdaily.feature.today.TodayActions
 import id.haho.muslimdaily.feature.today.TodayPreviewData
@@ -247,5 +250,35 @@ class RoutineScreenshotTest {
             ),
             ToolsActions(),
         )
+    }
+
+    @Test
+    @Config(qualifiers = "id-w400dp-h1500dp-xhdpi")
+    fun settingsHomeWasl() = captureVariants("270-settings-home") {
+        SettingsHomeContent(TodayPreviewData.settings, SettingsDestinations())
+    }
+
+    @Test
+    @Config(qualifiers = "id-w400dp-h900dp-xhdpi")
+    fun settingsSearchResults() = captureVariants("271-settings-search-results") {
+        SettingsHomeContent(TodayPreviewData.settings, SettingsDestinations(), initialQuery = "notifikasi")
+    }
+
+    @Test
+    @Config(qualifiers = "id-w400dp-h500dp-xhdpi")
+    fun settingsSearchEmpty() = captureVariants("272-settings-search-empty") {
+        SettingsHomeContent(TodayPreviewData.settings, SettingsDestinations(), initialQuery = "zzzz")
+    }
+
+    @Test
+    @Config(qualifiers = "id-w400dp-h700dp-xhdpi")
+    fun settingsSearchSwitchRow() = captureVariants("273-settings-search-switch") {
+        SettingsHomeContent(TodayPreviewData.settings, SettingsDestinations(), initialQuery = "ceklis")
+    }
+
+    @Test
+    @Config(qualifiers = "id-w400dp-h1100dp-xhdpi")
+    fun settingsPrayerGroups() = captureVariants("274-settings-prayer") {
+        PrayerSettingsContent(TodayPreviewData.settings, update = {})
     }
 }
