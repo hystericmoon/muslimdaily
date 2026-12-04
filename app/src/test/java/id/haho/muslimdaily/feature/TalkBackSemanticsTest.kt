@@ -13,6 +13,8 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.assertCountEquals
+import id.haho.muslimdaily.data.settings.LocationSource
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -81,7 +83,17 @@ class TalkBackSemanticsTest {
     @Test
     fun `the location chip says the place once`() {
         compose.setContent { AdwamTheme { TodayScreen(TodayPreviewData.ready(), TodayActions()) } }
+        // A GPS fix adds "GPS, tepat" to the same description; the visible label is not read again.
+        compose.onNode(hasContentDescription("Lokasi: Jakarta, GPS, tepat")).assert(noText)
+        compose.onAllNodesWithText("GPS, tepat", useUnmergedTree = true).assertCountEquals(0)
+    }
+
+    @Test
+    fun `a saved place or city has no GPS label`() {
+        val manual = TodayPreviewData.settings.copy(location = TodayPreviewData.settings.location?.copy(source = LocationSource.MANUAL))
+        compose.setContent { AdwamTheme { TodayScreen(TodayPreviewData.ready(settings = manual), TodayActions()) } }
         compose.onNode(hasContentDescription("Lokasi: Jakarta")).assert(noText)
+        compose.onAllNodesWithText("GPS, tepat", useUnmergedTree = true).assertCountEquals(0)
     }
 
     @Test
