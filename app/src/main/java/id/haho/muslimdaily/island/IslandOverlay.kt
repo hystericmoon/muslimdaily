@@ -52,6 +52,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
@@ -279,6 +280,8 @@ private fun Modifier.swipeToDismiss(onDismiss: () -> Unit): Modifier {
     val offset = remember { Animatable(Offset.Zero, Offset.VectorConverter) }
     val scope = rememberCoroutineScope()
     val threshold = with(LocalDensity.current) { 48.dp.toPx() }
+    val fling = with(LocalDensity.current) { FLING_DISMISS_DP_PER_SEC.dp.toPx() }
+    val tracker = remember { VelocityTracker() }
     val current by rememberUpdatedState(onDismiss)
     val tick = LocalIslandTick.current
     var pastThreshold by remember { mutableStateOf(false) }
@@ -290,14 +293,25 @@ private fun Modifier.swipeToDismiss(onDismiss: () -> Unit): Modifier {
         }
         .touchDownTick()
         .pointerInput(Unit) {
+            var travel = Offset.Zero
             detectDragGestures(
+                onDragStart = { tracker.resetTracking(); travel = Offset.Zero },
                 onDragEnd = {
                     pastThreshold = false
-                    if (offset.value.getDistance() > threshold) current() else scope.launch { offset.animateTo(Offset.Zero) }
+                    val o = offset.value
+                    val dist = o.getDistance()
+                    val v = tracker.calculateVelocity()
+                    // Release speed along the direction the card was dragged; against it is negative.
+                    val along = if (dist > 0f) (v.x * o.x + v.y * o.y) / dist else 0f
+                    if (shouldDismiss(dist, along, threshold, fling)) current() else scope.launch { offset.animateTo(Offset.Zero) }
                 },
                 onDragCancel = { pastThreshold = false; scope.launch { offset.animateTo(Offset.Zero) } },
             ) { change, drag ->
                 change.consume()
+                // The card moves under the finger (graphicsLayer above), so local positions barely change:
+                // track the card's travel instead, which is the finger's travel.
+                travel += drag
+                tracker.addPosition(change.uptimeMillis, travel)
                 scope.launch { offset.snapTo(offset.value + drag) }
                 // One tick each time the drag crosses the 48 dp close line, so the finger knows it will close.
                 val past = (offset.value + drag).getDistance() > threshold
@@ -308,6 +322,18 @@ private fun Modifier.swipeToDismiss(onDismiss: () -> Unit): Modifier {
             }
         }
 }
+
+/** A release faster than this (dp/s) in the drag direction closes the card even below the distance line. */
+private const val FLING_DISMISS_DP_PER_SEC = 1000
+
+/**
+ * Close when the card was dragged past [thresholdPx], or flung faster than [flingPxPerSec].
+ * [velocityPxPerSec] is the release speed along the drag direction: positive means further away
+ * from rest, negative means back toward it (never closes). A fling needs some drag, so a stray
+ * touch with no movement does not close.
+ */
+internal fun shouldDismiss(offsetPx: Float, velocityPxPerSec: Float, thresholdPx: Float, flingPxPerSec: Float): Boolean =
+    offsetPx > thresholdPx || (offsetPx > 0f && velocityPxPerSec > flingPxPerSec)
 
 private fun Modifier.openOrDismiss(texts: IslandTexts, onOpen: () -> Unit, onDismiss: () -> Unit): Modifier = this
     .clickable(onClickLabel = texts.openLabel, role = Role.Button, onClick = onOpen)
