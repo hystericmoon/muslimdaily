@@ -159,8 +159,8 @@ data class MemorizeSettings(
     val manualPauseSeconds: Int = 3,
     val speed: Float = 0.85f,
     /**
-     * Duas the learner switched to Advanced controls; every other dua opens Guided. A preference,
-     * not progress: it lives in the settings file, so backups carry it with the other settings.
+     * Duas the learner switched to Advanced controls. No longer read (the guided session is gone);
+     * kept for old backups. A preference, not progress: it lives in the settings file.
      */
     val advancedDuas: Set<String> = emptySet(),
 )
