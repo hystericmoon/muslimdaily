@@ -293,8 +293,9 @@ private fun Modifier.swipeToDismiss(onDismiss: () -> Unit): Modifier {
         }
         .touchDownTick()
         .pointerInput(Unit) {
+            var travel = Offset.Zero
             detectDragGestures(
-                onDragStart = { tracker.resetTracking() },
+                onDragStart = { tracker.resetTracking(); travel = Offset.Zero },
                 onDragEnd = {
                     pastThreshold = false
                     val o = offset.value
@@ -307,7 +308,10 @@ private fun Modifier.swipeToDismiss(onDismiss: () -> Unit): Modifier {
                 onDragCancel = { pastThreshold = false; scope.launch { offset.animateTo(Offset.Zero) } },
             ) { change, drag ->
                 change.consume()
-                tracker.addPosition(change.uptimeMillis, change.position)
+                // The card moves under the finger (graphicsLayer above), so local positions barely change:
+                // track the card's travel instead, which is the finger's travel.
+                travel += drag
+                tracker.addPosition(change.uptimeMillis, travel)
                 scope.launch { offset.snapTo(offset.value + drag) }
                 // One tick each time the drag crosses the 48 dp close line, so the finger knows it will close.
                 val past = (offset.value + drag).getDistance() > threshold
