@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -25,6 +26,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import id.haho.muslimdaily.R
+import id.haho.design.component.SettingsListCard
 import id.haho.design.glass.GlassAlertDialog
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.update.Versions
@@ -129,16 +131,21 @@ fun WhatsNewDialog(releases: List<WhatsNew.Release>, onDismiss: () -> Unit) {
                             modifier = Modifier.semantics { heading() },
                         )
                     }
-                    stringArrayResource(release.items).forEach { item ->
-                        Row(verticalAlignment = Alignment.Top) {
-                            Icon(
-                                painterResource(R.drawable.ic_check),
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.padding(top = 2.dp).size(HahoTheme.dimens.smallIcon),
-                            )
-                            Spacer(Modifier.width(HahoTheme.spacing.sm))
-                            Text(item, style = MaterialTheme.typography.bodyMedium)
+                    SettingsListCard(Modifier.fillMaxWidth()) {
+                        stringArrayResource(release.items).forEach { item ->
+                            Row(
+                                Modifier.fillMaxWidth().padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.md),
+                                verticalAlignment = Alignment.Top,
+                            ) {
+                                Icon(
+                                    painterResource(R.drawable.ic_check),
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.padding(top = 2.dp).size(HahoTheme.dimens.smallIcon),
+                                )
+                                Spacer(Modifier.width(HahoTheme.spacing.md))
+                                Text(item, style = MaterialTheme.typography.bodyMedium)
+                            }
                         }
                     }
                 }

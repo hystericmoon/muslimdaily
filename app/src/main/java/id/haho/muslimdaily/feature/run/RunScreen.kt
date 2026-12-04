@@ -8,6 +8,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -290,73 +291,91 @@ private fun MarkRow(state: RunUiState, page: Int, actions: RunActions, onPreviou
     val colors = AdwamTheme.colors
     // The check draws itself and the control pulses once when this dua turns done (not on arriving at a done one).
     val mark = rememberMarkMotion(done, page)
-    Row(
-        Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(MARK_GAP, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        RoundControl(onClick = onPrevious, enabled = page > 0, size = MARK_SIDE, description = stringResource(R.string.run_previous_dua)) {
-            Icon(painterResource(R.drawable.ic_chevron_left), null)
-        }
-        if (counted && count > 0) {
-            RoundControl(onClick = actions.onUndo, size = MARK_SIDE, description = stringResource(R.string.run_undo)) {
-                Icon(painterResource(R.drawable.ic_undo), null)
-            }
-        }
         val mainDescription = when {
             counted -> stringResource(R.string.run_tap_count)
             done -> stringResource(R.string.run_read_undo)
             else -> stringResource(R.string.run_tap_read)
         }
         val mainState = if (done) stringResource(R.string.run_done) else countText ?: stringResource(R.string.run_not_read)
-        // One wide pill, like the Wasl reading mode: a ring that fills for a counted dua, a check for a read one.
-        Surface(
-            onClick = if (!counted && done) actions.onUndo else actions.onTap,
-            enabled = !(counted && done),
-            shape = CircleShape,
-            color = if (done) colors.completeFill else MaterialTheme.colorScheme.primary,
-            contentColor = if (done) colors.onCompleteFill else MaterialTheme.colorScheme.onPrimary,
-            // A completed count keeps its gold: only the tap is switched off.
-            modifier = Modifier
-                .weight(1f)
-                .markPulse(mark)
-                .semantics {
-                    contentDescription = mainDescription
-                    stateDescription = mainState
-                    liveRegion = LiveRegionMode.Polite
-                },
-        ) {
-            Row(
-                Modifier.heightIn(min = MARK_MAIN).padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.sm),
-                horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md, Alignment.CenterHorizontally),
-                verticalAlignment = Alignment.CenterVertically,
+        val pill: @Composable (Modifier) -> Unit = { pillModifier ->
+            // One wide pill, like the Wasl reading mode: a ring that fills for a counted dua, a check for a read one.
+            Surface(
+                onClick = if (!counted && done) actions.onUndo else actions.onTap,
+                enabled = !(counted && done),
+                shape = RoundedCornerShape(MARK_MAIN / 2),
+                color = if (done) colors.completeFill else MaterialTheme.colorScheme.primary,
+                contentColor = if (done) colors.onCompleteFill else MaterialTheme.colorScheme.onPrimary,
+                // A completed count keeps its gold: only the tap is switched off.
+                modifier = pillModifier
+                    .markPulse(mark)
+                    .semantics {
+                        contentDescription = mainDescription
+                        stateDescription = mainState
+                        liveRegion = LiveRegionMode.Polite
+                    },
             ) {
-                if (counted && !done) {
-                    val track = LocalContentColor.current
-                    val progress = if ((item.target ?: 0) > 0) count / (item.target ?: 1).toFloat() else 0f
-                    Canvas(Modifier.size(24.dp)) {
-                        val stroke = 3.dp.toPx()
-                        drawArc(track.copy(alpha = 0.3f), 0f, 360f, false, style = Stroke(stroke), size = size.copy(size.width - stroke, size.height - stroke), topLeft = Offset(stroke / 2, stroke / 2))
-                        drawArc(track, -90f, 360f * progress.coerceIn(0f, 1f), false, style = Stroke(stroke, cap = StrokeCap.Round), size = size.copy(size.width - stroke, size.height - stroke), topLeft = Offset(stroke / 2, stroke / 2))
+                Row(
+                    Modifier.heightIn(min = MARK_MAIN).padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.sm),
+                    horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md, Alignment.CenterHorizontally),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (counted && !done) {
+                        val track = LocalContentColor.current
+                        val progress = if ((item.target ?: 0) > 0) count / (item.target ?: 1).toFloat() else 0f
+                        Canvas(Modifier.size(24.dp)) {
+                            val stroke = 3.dp.toPx()
+                            drawArc(track.copy(alpha = 0.3f), 0f, 360f, false, style = Stroke(stroke), size = size.copy(size.width - stroke, size.height - stroke), topLeft = Offset(stroke / 2, stroke / 2))
+                            drawArc(track, -90f, 360f * progress.coerceIn(0f, 1f), false, style = Stroke(stroke, cap = StrokeCap.Round), size = size.copy(size.width - stroke, size.height - stroke), topLeft = Offset(stroke / 2, stroke / 2))
+                        }
+                    } else {
+                        DrawnCheck(progress = { mark.drawProgress })
                     }
-                } else {
-                    DrawnCheck(progress = { mark.drawProgress })
-                }
-                // The words and the count are separate texts, merged into the pill's one TalkBack stop.
-                Text(
-                    if (counted && done) stringResource(R.string.run_done) else mainDescription,
-                    style = MaterialTheme.typography.titleMedium,
-                    textAlign = TextAlign.Center,
-                )
-                if (counted && !done) {
-                    Text(stringResource(R.string.run_count_short, count, item.target ?: 0), style = MaterialTheme.typography.titleMedium)
+                    // The words and the count are separate texts, merged into the pill's one TalkBack stop.
+                    Text(
+                        if (counted && done) stringResource(R.string.run_done) else mainDescription,
+                        style = MaterialTheme.typography.titleMedium,
+                        textAlign = TextAlign.Center,
+                    )
+                    if (counted && !done) {
+                        Text(stringResource(R.string.run_count_short, count, item.target ?: 0), style = MaterialTheme.typography.titleMedium)
+                    }
                 }
             }
         }
-        RoundControl(onClick = onNext, size = MARK_SIDE, description = stringResource(R.string.run_next_dua)) {
-            Icon(painterResource(R.drawable.ic_chevron_right), null)
+        // At large text the pill gets its own full-width line, so its words wrap inside the pill and nothing is clipped.
+        if (LocalDensity.current.fontScale >= LARGE_TEXT_SCALE) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+                pill(Modifier.fillMaxWidth())
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(MARK_GAP, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
+                RoundControl(onClick = onPrevious, enabled = page > 0, size = MARK_SIDE, description = stringResource(R.string.run_previous_dua)) {
+                    Icon(painterResource(R.drawable.ic_chevron_left), null)
+                }
+                if (counted && count > 0) {
+                    RoundControl(onClick = actions.onUndo, size = MARK_SIDE, description = stringResource(R.string.run_undo)) {
+                        Icon(painterResource(R.drawable.ic_undo), null)
+                    }
+                }
+                RoundControl(onClick = onNext, size = MARK_SIDE, description = stringResource(R.string.run_next_dua)) {
+                    Icon(painterResource(R.drawable.ic_chevron_right), null)
+                }
+                }
+            }
+        } else {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(MARK_GAP, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
+            RoundControl(onClick = onPrevious, enabled = page > 0, size = MARK_SIDE, description = stringResource(R.string.run_previous_dua)) {
+                Icon(painterResource(R.drawable.ic_chevron_left), null)
+            }
+            if (counted && count > 0) {
+                RoundControl(onClick = actions.onUndo, size = MARK_SIDE, description = stringResource(R.string.run_undo)) {
+                    Icon(painterResource(R.drawable.ic_undo), null)
+                }
+            }
+                pill(Modifier.weight(1f))
+            RoundControl(onClick = onNext, size = MARK_SIDE, description = stringResource(R.string.run_next_dua)) {
+                Icon(painterResource(R.drawable.ic_chevron_right), null)
+            }
+            }
         }
-    }
 }
 
 /** A round outlined control: [size] wide and high, with a spoken [description]. Disabled ones are dimmed. */

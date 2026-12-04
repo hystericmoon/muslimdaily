@@ -323,6 +323,30 @@ fun GlassBottomSheet(
     )
 }
 
+/**
+ * Bottom sheet in the Wasl look: a flat surface (no frost, no rim), for sheets whose rows sit in
+ * [id.haho.design.component.SettingsListCard]s. The screen behind still dims and blurs like [GlassBottomSheet].
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun WaslBottomSheet(
+    onDismissRequest: () -> Unit,
+    modifier: Modifier = Modifier,
+    sheetState: SheetState = rememberModalBottomSheetState(),
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    TrackOverlay()
+    ModalBottomSheet(
+        onDismissRequest = onDismissRequest,
+        modifier = modifier,
+        sheetState = sheetState,
+        shape = MaterialTheme.shapes.extraLarge,
+        containerColor = MaterialTheme.colorScheme.surface,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        content = content,
+    )
+}
+
 /** Alert dialog in frosted glass; the screen behind blurs while it is open (Android 12+). */
 @Composable
 fun GlassAlertDialog(

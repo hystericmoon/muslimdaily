@@ -53,7 +53,9 @@ import id.haho.muslimdaily.R
 import id.haho.design.component.InfoNote
 import id.haho.design.component.SwitchRow
 import id.haho.design.glass.GlassButton
-import id.haho.design.glass.GlassCard
+import id.haho.design.component.SettingsListCard
+import id.haho.muslimdaily.feature.duas.components.WaslCard
+import id.haho.muslimdaily.feature.duas.components.WaslTileShape
 import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.core.model.FIVE_PRAYERS
@@ -244,7 +246,7 @@ fun OnboardingScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (showLanguage) {
-                GlassCard(Modifier.fillMaxWidth()) { LanguageRow(Modifier.padding(vertical = HahoTheme.spacing.sm)) }
+                SettingsListCard(Modifier.fillMaxWidth()) { LanguageRow(Modifier.padding(vertical = HahoTheme.spacing.sm)) }
             }
 
             Step(R.drawable.ic_my_location, stringResource(R.string.onboarding_location_title), stringResource(R.string.onboarding_location_body)) {
@@ -309,7 +311,7 @@ fun OnboardingScreen(
 @Composable
 private fun MoreCard(content: @Composable () -> Unit) {
     var expanded by rememberSaveable { mutableStateOf(false) }
-    GlassCard(Modifier.fillMaxWidth()) {
+    WaslCard(Modifier.fillMaxWidth(), shape = WaslTileShape) {
         Column(verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
             Row(
                 Modifier
@@ -350,7 +352,7 @@ private fun MoreCard(content: @Composable () -> Unit) {
 
 @Composable
 private fun Step(@DrawableRes icon: Int, title: String, body: String, content: @Composable () -> Unit) {
-    GlassCard(Modifier.fillMaxWidth()) {
+    WaslCard(Modifier.fillMaxWidth(), shape = WaslTileShape) {
         StepBody(icon, title, body, Modifier.padding(HahoTheme.spacing.lg), content)
     }
 }

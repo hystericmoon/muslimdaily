@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -188,17 +187,18 @@ private fun MosqueList(state: MosqueUiState.Ready, header: MosqueHeader?, canOpe
     val gutter = HahoTheme.dimens.screenGutter
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = gutter, end = gutter, bottom = HahoTheme.spacing.xxl),
+        contentPadding = PaddingValues(bottom = HahoTheme.spacing.xxl),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
         header?.let { h ->
-            item { SectionHeader(stringResource(R.string.today_next), Modifier.offset(x = -gutter)) }
-            item { NextPrayerCard(h) }
+            item { SectionHeader(stringResource(R.string.today_next)) }
+            item { NextPrayerCard(h, Modifier.padding(horizontal = gutter)) }
         }
-        item { OriginNote(state.origin, actions) }
+        item { OriginNote(state.origin, actions, Modifier.padding(horizontal = gutter)) }
         if (state.mosques.isEmpty()) {
             item {
                 EmptyState(
+                    modifier = Modifier.padding(horizontal = gutter),
                     icon = R.drawable.ic_mosque,
                     title = stringResource(R.string.mosque_none_title),
                     body = stringResource(R.string.mosque_none_body),
@@ -206,7 +206,7 @@ private fun MosqueList(state: MosqueUiState.Ready, header: MosqueHeader?, canOpe
             }
         } else {
             item {
-                WaslCard(Modifier.fillMaxWidth(), shape = WaslTileShape) {
+                WaslCard(Modifier.fillMaxWidth().padding(horizontal = gutter), shape = WaslTileShape) {
                     Column {
                         state.mosques.forEachIndexed { i, m ->
                             if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
@@ -220,7 +220,7 @@ private fun MosqueList(state: MosqueUiState.Ready, header: MosqueHeader?, canOpe
             item {
                 GlassOutlinedButton(
                     onClick = { actions.onSearchMaps(state.origin.latitude, state.origin.longitude) },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = gutter),
                 ) {
                     Icon(painterResource(R.drawable.ic_travel_explore), null)
                     Spacer(Modifier.width(HahoTheme.spacing.sm))
@@ -233,17 +233,18 @@ private fun MosqueList(state: MosqueUiState.Ready, header: MosqueHeader?, canOpe
                 stringResource(R.string.mosque_attribution),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = gutter),
             )
         }
     }
 }
 
 @Composable
-private fun NextPrayerCard(h: MosqueHeader) {
+private fun NextPrayerCard(h: MosqueHeader, modifier: Modifier = Modifier) {
     val time = rememberTimeFormatter()
     val name = stringResource(h.next.prayer.labelRes())
     val left = Duration.between(h.now, h.next.time)
-    WaslCard(Modifier.fillMaxWidth(), shape = WaslTileShape) {
+    WaslCard(modifier.fillMaxWidth(), shape = WaslTileShape) {
         Row(
             Modifier.padding(HahoTheme.spacing.lg).semantics(mergeDescendants = true) {},
             verticalAlignment = Alignment.Top,
@@ -267,8 +268,8 @@ private fun NextPrayerCard(h: MosqueHeader) {
 }
 
 @Composable
-private fun OriginNote(origin: Origin, actions: MosqueActions) {
-    Column(verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+private fun OriginNote(origin: Origin, actions: MosqueActions, modifier: Modifier = Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
         when (origin) {
             is Origin.Precise -> InfoNote(
                 origin.accuracyMeters?.let { stringResource(R.string.mosque_origin_precise, it) }

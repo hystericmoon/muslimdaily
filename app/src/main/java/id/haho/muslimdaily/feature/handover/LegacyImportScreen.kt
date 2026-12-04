@@ -2,11 +2,9 @@ package id.haho.muslimdaily.feature.handover
 
 import android.content.Intent
 import android.provider.Settings
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -25,6 +23,7 @@ import id.haho.muslimdaily.R
 import id.haho.design.component.EmptyState
 import id.haho.design.glass.GlassButton
 import id.haho.design.glass.GlassOutlinedButton
+import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.data.handover.LegacyImport
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -68,11 +67,7 @@ class LegacyImportViewModel @Inject constructor(private val legacy: LegacyImport
 @Composable
 fun LegacyImportScreen(step: LegacyImportViewModel.Step, legacyPackage: String?, onMove: () -> Unit, onFinish: () -> Unit) {
     val context = LocalContext.current
-    Column(
-        Modifier.fillMaxSize().statusBarsPadding(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
+    HandoverFrame {
         when (step) {
             LegacyImportViewModel.Step.OFFER, LegacyImportViewModel.Step.FAILED -> EmptyState(
                 icon = R.drawable.ic_launcher_monochrome,
@@ -82,7 +77,7 @@ fun LegacyImportScreen(step: LegacyImportViewModel.Step, legacyPackage: String?,
                 GlassButton(onClick = onMove, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.legacy_import_move)) }
                 TextButton(onClick = onFinish, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.legacy_import_skip)) }
             }
-            LegacyImportViewModel.Step.WORKING -> CircularProgressIndicator()
+            LegacyImportViewModel.Step.WORKING -> Box(Modifier.fillMaxWidth().padding(HahoTheme.spacing.xl), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             LegacyImportViewModel.Step.MANUAL -> EmptyState(
                 icon = R.drawable.ic_launcher_monochrome,
                 title = stringResource(R.string.legacy_import_manual_title),
