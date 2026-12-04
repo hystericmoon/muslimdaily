@@ -102,6 +102,9 @@
     <string name="today_places_change">Change location</string>
     <string name="today_places_title">Choose location</string>
     <string name="today_places_gps">Current location (GPS)</string>
+    <string name="today_chip_travel">%s · Travel</string>
+    <string name="today_location_chip_travel">Location: %s, travel mode on</string>
+    <string name="today_rawatib_hidden_travel">Rawatib hidden · travel</string>
     <string name="today_places_manage">Manage places</string>
     <string name="today_travel_chip">Travel mode</string>
     <string name="today_no_location_title">Location not set</string>
@@ -1095,6 +1098,12 @@
     <string name="whats_new_ok">OK</string>
     <string name="whats_new_settings">What\'s new</string>
     <string name="whats_new_settings_summary">Changes in this version</string>
+    <string-array name="whats_new_1_29_0">
+        <item>The new Wasl look is now on every screen: the Memorize session with its step bar, Tools (Timetable, Qibla, Dhikr, Nearby masjid), Dua search, occasions, reading, routines, all of Settings, Onboarding, the Today sheets, widgets and share cards.</item>
+        <item>The button on the reading screen is no longer clipped at large text.</item>
+        <item>Travel mode now lives in the place chip: tap the chip, then turn on the switch. When on, the chip is filled and says \"Travel\".</item>
+        <item>The schedule says \"Rawatib hidden · travel\" when the rawatib are hidden.</item>
+    </string-array>
     <string-array name="whats_new_1_28_0">
         <item>Today: tap the place chip to switch between saved places from a sheet.</item>
         <item>Today: a \"GPS, exact\" label shows when the location comes from GPS.</item>

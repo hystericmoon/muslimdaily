@@ -53,6 +53,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
@@ -403,6 +404,8 @@ private fun TodayContent(
             onUseGps = actions.onUseGps,
             onSwitchPlace = actions.onSwitchPlace,
             onManage = actions.onOpenLocation,
+            travelMode = data.travelMode,
+            onSetTravelMode = actions.onSetTravelMode,
             onDismiss = { placesOpen = false },
         )
     }
@@ -512,7 +515,14 @@ private fun LazyListScope.scheduleItems(
 @Composable
 private fun Header(data: TodayData, actions: TodayActions, headerFocus: FocusRequester, onOpenPlaces: () -> Unit, modifier: Modifier = Modifier) {
     val changeLocation = stringResource(R.string.today_places_change)
-    val locationDescription = stringResource(if (data.gps) R.string.today_location_chip_gps else R.string.today_location_chip, data.locationName)
+    val locationDescription = stringResource(
+        when {
+            data.travelMode -> R.string.today_location_chip_travel
+            data.gps -> R.string.today_location_chip_gps
+            else -> R.string.today_location_chip
+        },
+        data.locationName,
+    )
     Column(
         modifier = modifier.fillMaxWidth().padding(
             start = HahoTheme.dimens.screenGutter,
@@ -541,12 +551,31 @@ private fun Header(data: TodayData, actions: TodayActions, headerFocus: FocusReq
             modifier = Modifier.padding(top = HahoTheme.spacing.sm),
         ) {
             Column {
+                // Travel mode lives in the place chip: filled, suitcase icon and "· Safar" in text.
                 AssistChip(
                     onClick = onOpenPlaces,
-                    border = assistChipBorder(),
+                    border = if (data.travelMode) null else assistChipBorder(),
+                    colors = if (data.travelMode) {
+                        AssistChipDefaults.assistChipColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            labelColor = MaterialTheme.colorScheme.onPrimary,
+                            leadingIconContentColor = MaterialTheme.colorScheme.onPrimary,
+                        )
+                    } else {
+                        AssistChipDefaults.assistChipColors()
+                    },
                     // The chip's description already names the place; the visible name is not read twice.
-                    label = { Text(data.locationName, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.clearAndSetSemantics {}) },
-                    leadingIcon = { Icon(painterResource(R.drawable.ic_location_on), null, Modifier.size(textIconSize())) },
+                    label = {
+                        val name = if (data.travelMode) stringResource(R.string.today_chip_travel, data.locationName) else data.locationName
+                        Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.clearAndSetSemantics {})
+                    },
+                    leadingIcon = {
+                        Icon(
+                            painterResource(if (data.travelMode) R.drawable.ic_luggage else R.drawable.ic_location_on),
+                            null,
+                            Modifier.size(textIconSize()),
+                        )
+                    },
                     modifier = Modifier.semantics {
                         contentDescription = locationDescription
                         onClick(label = changeLocation) { onOpenPlaces(); true }
@@ -562,33 +591,6 @@ private fun Header(data: TodayData, actions: TodayActions, headerFocus: FocusReq
                     )
                 }
             }
-            FilterChip(
-                selected = data.travelMode,
-                onClick = { actions.onSetTravelMode(!data.travelMode) },
-                label = { Text(stringResource(R.string.today_travel_chip)) },
-                // Selected is a solid primary fill with its outline kept: the default pale fill
-                // is about 1.07:1 against the page and reads as inactive.
-                colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = MaterialTheme.colorScheme.primary,
-                    selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-                    selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimary,
-                ),
-                // Unselected: the outline token (audit R14); selected: a 1 dp primary outline (audit T6).
-                border = FilterChipDefaults.filterChipBorder(
-                    enabled = true,
-                    selected = data.travelMode,
-                    borderColor = MaterialTheme.colorScheme.outline,
-                    selectedBorderColor = MaterialTheme.colorScheme.primary,
-                    selectedBorderWidth = 1.dp,
-                ),
-                leadingIcon = {
-                    Icon(
-                        painterResource(if (data.travelMode) R.drawable.ic_check else R.drawable.ic_luggage),
-                        null,
-                        Modifier.size(textIconSize()),
-                    )
-                },
-            )
         }
     }
 }

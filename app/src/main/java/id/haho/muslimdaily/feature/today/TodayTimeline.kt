@@ -252,7 +252,11 @@ private fun PrayerMeta(row: PrayerRow, data: TodayData) {
             plan.before.forEach { line -> line.primary.rakah?.let { add(rawatibShort(stringResource(R.string.rawatib_before), it)) } }
             plan.after.forEach { line -> line.primary.rakah?.let { add(rawatibShort(stringResource(R.string.rawatib_after), it)) } }
         }
-        if (parts.isNotEmpty()) Text(parts.joinToString(" · "), style = style, color = muted)
+        if (parts.isNotEmpty()) {
+            Text(parts.joinToString(" · "), style = style, color = muted)
+        } else if (data.travelMode && row.slot in setOf(PrayerTimeSlot.DHUHR, PrayerTimeSlot.MAGHRIB, PrayerTimeSlot.ISHA)) {
+            Text(stringResource(R.string.today_rawatib_hidden_travel), style = style, color = muted)
+        }
     }
     when (row.slot) {
         PrayerTimeSlot.FAJR -> Text(stringResource(R.string.today_fajr_ends, time.format(data.sunrise, data.zone)), style = style, color = muted)
