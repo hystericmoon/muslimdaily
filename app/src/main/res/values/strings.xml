@@ -199,6 +199,23 @@
     <string name="settings_report_summary">Kirim email kepada pengelola konten</string>
     <string name="settings_about">Tentang aplikasi</string>
     <string name="settings_about_summary">Versi, lisensi, atribusi</string>
+    <string name="settings_search_placeholder">Cari pengaturan</string>
+    <string name="settings_search_clear">Hapus pencarian</string>
+    <string name="settings_search_empty">Tidak ada pengaturan yang cocok</string>
+    <!-- Search keywords per Settings home row; they name the options inside each page. Never shown. -->
+    <string name="settings_kw_prayer">metode, kemenag, mwl, umm al-qura, kustom, sudut subuh, sudut isya, ashar, standar, hanafi, bayangan, koreksi menit, penyesuaian menit, iqamah, jarak iqamah, sunnah rawatib, mode safar, qabliyah dzuhur, kalender hijriah, penyesuaian tanggal, waktu terlarang, dhuha, zawal, jadwal shalat</string>
+    <string name="settings_kw_location">gps, kota, tempat tersimpan, rumah, kerja, nama tempat, cari kota, lokasi saat ini, manual, geonames</string>
+    <string name="settings_kw_reminders">adzan, dzikir pagi, dzikir petang, sebelum tidur, jumat, puasa sunnah, senin kamis, tanggal islam, ramadan, notifikasi, suara, senyap, jangan ganggu, ingatkan sebelum shalat, masjid terdekat, layar kunci, alarm tepat waktu, ulang hafalan, widget</string>
+    <string name="settings_kw_island">pil, kartu, kamera, peringatan shalat, cahaya, ukuran, tinggi, lebar, posisi, kepekatan, landscape, tampil di atas aplikasi lain, hitung mundur, beta</string>
+    <string name="settings_kw_display">tema, gelap, terang, sistem, warna, palet, warna dinamis, efek kaca, ukuran teks arab, huruf arab, naskh, scheherazade, amiri, terjemahan, bahasa indonesia, bahasa inggris, transliterasi, latin, tata letak doa, frasa, bahasa aplikasi, widget, kepekatan latar, pemutar, garis kemajuan</string>
+    <string name="settings_kw_audio">kecepatan, qari, pemutaran, mode baca, lanjut otomatis, getaran, haptik, hafalan, jeda, pengulangan, ulangi, kecepatan hafalan, lama jeda, otomatis, manual</string>
+    <string name="settings_kw_my_sets">cadangan, backup, pulihkan, restore, ekspor, berkas, set saya, hafalan, ceklis, pengaturan, ponsel baru, drive</string>
+    <string name="settings_kw_checklist_history">ceklis, riwayat, hapus setiap hari, privasi, tidak dibagikan</string>
+    <string name="settings_kw_methodology">sumber, hisnul muslim, derajat hadits, sahih, hasan, takhrij, cakupan, jumlah bacaan, audio, waktu shalat, versi konten</string>
+    <string name="settings_kw_report">kesalahan, salah, koreksi, laporkan, email, pengelola konten, terjemahan, sumber</string>
+    <string name="settings_kw_feedback">masukan, diagnosa, diagnostik, pengingat tidak berbunyi, izin, notifikasi, baterai, alarm, laporan kerusakan, crash, widget, beta, email</string>
+    <string name="settings_kw_about">versi, lisensi, atribusi, open source, pustaka, tentang, tanpa iklan</string>
+    <string name="settings_kw_updates">pembaruan, update, versi terbaru, unduh, pasang, beta, uji coba, periksa otomatis, github</string>
     <string name="settings_no_ads">Tanpa iklan, tanpa akun, tanpa pelacakan. Semua data tersimpan di perangkat ini.</string>
     <string name="settings_method">Metode perhitungan</string>
     <string name="settings_fajr_angle">Sudut Subuh</string>

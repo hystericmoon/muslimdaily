@@ -3,6 +3,18 @@ package id.haho.design.component
 import id.haho.design.glass.glassSegmentedColors
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.shape.CircleShape
@@ -11,7 +23,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.unit.em
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -22,6 +33,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -35,7 +47,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import id.haho.design.glass.GlassCard
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -49,20 +60,64 @@ import androidx.compose.ui.unit.dp
 import id.haho.design.R
 import id.haho.design.theme.HahoTheme
 
-/** A titled group of settings rows on a glass card. */
+/**
+ * A titled group of settings rows on a flat Wasl card: surfaceContainerLow, a 1dp outlineVariant border,
+ * radius 20, no shadow. A full-width 1dp divider is drawn between consecutive children, so callers just
+ * list their rows (a RadioGroup or a note counts as one child).
+ */
 @Composable
 fun SettingsGroup(
     title: String?,
     modifier: Modifier = Modifier,
     titleModifier: Modifier = Modifier,
-    content: @Composable ColumnScope.() -> Unit,
+    content: @Composable () -> Unit,
 ) {
     Column(modifier) {
         if (title != null) GroupCaption(title, titleModifier)
-        GlassCard(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter),
-        ) {
-            Column(Modifier.padding(vertical = HahoTheme.spacing.xs), content = content)
+        SettingsListCard(Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter), content)
+    }
+}
+
+/** The flat card itself, for lists that are not a titled group (search results). */
+@Composable
+fun SettingsListCard(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(HahoTheme.dimens.divider, MaterialTheme.colorScheme.outlineVariant),
+        modifier = modifier,
+    ) { DividedColumn(content) }
+}
+
+/** Stacks its children and draws a hairline between consecutive ones. */
+@Composable
+private fun DividedColumn(content: @Composable () -> Unit) {
+    val color = MaterialTheme.colorScheme.outlineVariant
+    val thickness = with(LocalDensity.current) { HahoTheme.dimens.divider.roundToPx().coerceAtLeast(1) }
+    var dividerYs by remember { mutableStateOf(emptyList<Int>()) }
+    Layout(
+        content = content,
+        modifier = Modifier.drawBehind {
+            dividerYs.forEach { y -> drawRect(color, topLeft = Offset(0f, y.toFloat()), size = Size(size.width, thickness.toFloat())) }
+        },
+    ) { measurables, constraints ->
+        val loose = constraints.copy(minHeight = 0)
+        val placeables = measurables.map { it.measure(loose) }.filter { it.height > 0 }
+        val width = placeables.maxOfOrNull { it.width }?.coerceAtLeast(constraints.minWidth) ?: constraints.minWidth
+        val ys = ArrayList<Int>()
+        var y = 0
+        placeables.forEachIndexed { i, p ->
+            if (i > 0) { ys += y; y += thickness }
+            y += p.height
+        }
+        layout(width, y.coerceIn(constraints.minHeight, constraints.maxHeight)) {
+            if (ys != dividerYs) dividerYs = ys
+            var top = 0
+            placeables.forEachIndexed { i, p ->
+                if (i > 0) top += thickness
+                p.placeRelative(0, top)
+                top += p.height
+            }
         }
     }
 }
@@ -109,6 +164,7 @@ fun ListRow(
     supporting: String? = null,
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
+    caption: String? = null,
 ) {
     Row(
         modifier
@@ -123,6 +179,7 @@ fun ListRow(
         }
         Column(Modifier.weight(1f)) {
             Text(headline, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+            caption?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary) }
             supporting?.let {
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -133,9 +190,9 @@ fun ListRow(
     }
 }
 
-/** Material list-item heights for one and two lines. */
+/** List-row heights: 56dp for one line, 64dp with a summary. */
 private val OneLineHeight = 56.dp
-private val TwoLineHeight = 72.dp
+private val TwoLineHeight = 64.dp
 
 @Composable
 fun NavigationRow(
@@ -144,10 +201,12 @@ fun NavigationRow(
     modifier: Modifier = Modifier,
     summary: String? = null,
     @DrawableRes icon: Int? = null,
+    caption: String? = null,
 ) {
     ListRow(
         headline = title,
         supporting = summary,
+        caption = caption,
         leading = icon?.let { { IconBadge(it) } },
         trailing = { Icon(painterResource(R.drawable.haho_ic_chevron_right), null) },
         modifier = modifier.clickable(role = Role.Button, onClick = onClick),
@@ -179,10 +238,12 @@ fun SwitchRow(
     summary: String? = null,
     @DrawableRes icon: Int? = null,
     enabled: Boolean = true,
+    caption: String? = null,
 ) {
     ListRow(
         headline = title,
         supporting = summary,
+        caption = caption,
         leading = icon?.let { { IconBadge(it) } },
         trailing = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) },
         modifier = modifier.toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange),
@@ -200,7 +261,8 @@ fun <T> RadioGroup(
     description: (@Composable (T) -> String?)? = null,
 ) {
     Column(modifier.selectableGroup()) {
-        options.forEach { option ->
+        options.forEachIndexed { i, option ->
+            if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             ListRow(
                 headline = label(option),
                 supporting = description?.invoke(option),
