@@ -356,13 +356,13 @@ fun LocationContent(
 }
 
 @Composable
-private fun placeName(place: SavedPlaceEntity): String = when (place.kind) {
+internal fun placeName(place: SavedPlaceEntity): String = when (place.kind) {
     PlaceKind.HOME.name -> stringResource(R.string.place_home)
     PlaceKind.WORK.name -> stringResource(R.string.place_work)
     else -> place.label
 }
 
-private fun placeIcon(place: SavedPlaceEntity): Int = when (place.kind) {
+internal fun placeIcon(place: SavedPlaceEntity): Int = when (place.kind) {
     PlaceKind.HOME.name -> R.drawable.ic_home
     PlaceKind.WORK.name -> R.drawable.ic_work
     else -> R.drawable.ic_location_on

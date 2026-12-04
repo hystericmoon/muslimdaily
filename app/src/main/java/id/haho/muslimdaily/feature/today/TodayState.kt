@@ -9,6 +9,7 @@ import id.haho.muslimdaily.data.settings.AppSettings
 import id.haho.muslimdaily.data.settings.AsrMethod
 import id.haho.muslimdaily.data.settings.AdhanMode
 import id.haho.muslimdaily.data.settings.CalcMethod
+import id.haho.muslimdaily.data.settings.LocationSource
 import id.haho.muslimdaily.data.settings.PrayerOffsets
 import id.haho.design.theme.DayPhase
 import id.haho.muslimdaily.domain.prayer.HijriCalendar
@@ -38,6 +39,8 @@ data class TodayData(
     val zone: ZoneId,
     val now: Instant,
     val locationName: String,
+    /** The location is a GPS fix (not a saved place or a picked city): times are for the exact position. */
+    val gps: Boolean = false,
     val travelMode: Boolean,
     val method: CalcMethod,
     val asr: AsrMethod,
@@ -255,6 +258,7 @@ object TodayStateBuilder {
                 zone = zone,
                 now = now,
                 locationName = location.name,
+                gps = location.source == LocationSource.GPS,
                 travelMode = settings.travelMode,
                 method = calc.method,
                 asr = calc.asr,
