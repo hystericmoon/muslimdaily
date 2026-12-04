@@ -1076,6 +1076,12 @@
     <string name="whats_new_ok">Oke</string>
     <string name="whats_new_settings">Apa yang baru</string>
     <string name="whats_new_settings_summary">Perubahan di versi ini</string>
+    <string-array name="whats_new_1_28_0">
+        <item>Hari ini: ketuk label tempat untuk berpindah antar tempat tersimpan lewat lembar pilihan.</item>
+        <item>Hari ini: label \"GPS, tepat\" muncul bila lokasi berasal dari GPS.</item>
+        <item>Pulau: sentakan cepat ke bawah atau ke kanan kini menutupnya, tidak harus menyeret panjang.</item>
+        <item>Hafalan: sesi terpandu yang lama dihapus; layar Ingat dan Cek yang dipakai.</item>
+    </string-array>
     <string-array name="whats_new_1_27_0">
         <item>Doa: kartu \"Sekarang\" menawarkan doa yang cocok dengan waktunya, misalnya dzikir pagi setelah Subuh atau doa sebelum tidur di malam hari.</item>
         <item>Kategori doa kini tampil sebagai kisi, dan setiap kategori punya halamannya sendiri berisi momen-momennya.</item>
