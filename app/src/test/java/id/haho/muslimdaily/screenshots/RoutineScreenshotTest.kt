@@ -16,16 +16,31 @@ import id.haho.muslimdaily.feature.run.RunUiState
 import id.haho.muslimdaily.feature.duas.DuaPreviewData
 import id.haho.muslimdaily.feature.duas.library.DuaLibraryContent
 import id.haho.muslimdaily.feature.duas.library.LibraryTab
+import id.haho.muslimdaily.feature.duas.library.NowCardState
+import id.haho.muslimdaily.feature.duas.category.CategoryContent
+import id.haho.muslimdaily.feature.duas.detail.DuaDetailActions
+import id.haho.muslimdaily.feature.duas.detail.DuaDetailContent
+import id.haho.muslimdaily.feature.duas.detail.DuaDetailState
+import id.haho.muslimdaily.feature.duas.detail.EventNeighbours
 import id.haho.muslimdaily.feature.routines.RoutineEditActions
 import id.haho.muslimdaily.feature.routines.RoutineEditScreen
 import id.haho.muslimdaily.feature.routines.RoutineEditState
 import id.haho.muslimdaily.feature.settings.IqamahContent
+import id.haho.muslimdaily.feature.settings.PrayerSettingsContent
+import id.haho.muslimdaily.feature.settings.SettingsDestinations
+import id.haho.muslimdaily.feature.settings.SettingsHomeContent
 import id.haho.muslimdaily.feature.settings.PrayerOffsetsContent
 import id.haho.muslimdaily.feature.today.TodayActions
 import id.haho.muslimdaily.feature.today.TodayPreviewData
 import id.haho.muslimdaily.feature.today.TodayScreen
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.unit.dp
+import id.haho.muslimdaily.data.review.ReviewItem
+import id.haho.muslimdaily.domain.memorize.LeitnerState
+import id.haho.muslimdaily.feature.duas.search.SearchContent
+import id.haho.muslimdaily.feature.memorize.HifzEntry
+import id.haho.muslimdaily.feature.memorize.MemorizeHomeContent
+import id.haho.muslimdaily.feature.memorize.MemorizeHomeState
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
@@ -62,14 +77,13 @@ class RoutineScreenshotTest {
         ) {}
     }
 
-    /** The library tab: one category open, listing its occasions. */
+    /** The library tab: the grid of categories. */
     @Test
     fun libraryAllOpen() = captureVariants("132-library-all-open") {
         DuaLibraryContent(
             categories,
             routines = listOf(Routine("1", "Berangkat kerja", listOf("morning_01"))),
             tab = LibraryTab.ALL,
-            expanded = setOf(categories.first().id),
         ) {}
     }
 
@@ -247,5 +261,119 @@ class RoutineScreenshotTest {
             ),
             ToolsActions(),
         )
+    }
+
+    // Wasl: the Doa home with the Now card, the category grid and page, and Previous / Next.
+
+    private val shotCategories = categories.map { c -> c.copy(events = c.events.map { it.copy(duaCount = maxOf(it.duaCount, 2)) }) }
+    private val nowCard = NowCardState(shotCategories.last(), shotCategories.last().events.first(), DuaPreviewData.duas.first().arabic)
+
+    @Test
+    fun libraryNowCard() = captureVariants("260-library-now") {
+        DuaLibraryContent(
+            shotCategories,
+            routines = listOf(Routine("1", "Berangkat kerja", listOf("morning_01"))),
+            tab = LibraryTab.MINE,
+            nowCard = nowCard,
+            onSearch = {},
+        ) {}
+    }
+
+    @Test
+    fun libraryCategoryGrid() = captureVariants("261-library-grid") {
+        DuaLibraryContent(
+            shotCategories,
+            routines = emptyList(),
+            tab = LibraryTab.ALL,
+            nowCard = nowCard,
+            onSearch = {},
+        ) {}
+    }
+
+    @Test
+    fun categoryScreen() = captureVariants("262-category") {
+        CategoryContent(shotCategories.first(), onBack = {}, onOpenEvent = {})
+    }
+
+    @Test
+    fun duaDetailPreviousNext() = captureVariants("263-dua-prev-next") {
+        DuaDetailContent(
+            DuaDetailState(
+                DuaPreviewData.duas[1], null, ReadingPrefs(), PlaybackState(),
+                neighbours = EventNeighbours(position = 2, total = 4, previousId = "morning_01", nextId = "v1"),
+            ),
+            DuaDetailActions(),
+        )
+    }
+
+    /** The first dua of an occasion has no Previous. */
+    @Test
+    fun duaDetailFirst() = captureVariants("264-dua-first") {
+        DuaDetailContent(
+            DuaDetailState(
+                DuaPreviewData.duas[0], null, ReadingPrefs(), PlaybackState(),
+                neighbours = EventNeighbours(position = 1, total = 4, previousId = null, nextId = "morning_02"),
+            ),
+            DuaDetailActions(),
+        )
+    }
+
+    @Test
+    fun searchIdleChips() = captureVariants("265-search-idle") {
+        SearchContent("", null, ReadingPrefs(), {}, {}, autoFocus = false)
+    }
+
+    @Test
+    fun searchResultsHighlight() = captureVariants("267-search-highlight") {
+        SearchContent("doa", DuaPreviewData.duas.take(2), ReadingPrefs(), {}, {}, autoFocus = false)
+    }
+
+    @Test
+    fun hifzHomeCount() = captureVariants("268-memorize-count") {
+        val today = LocalDate.of(2026, 10, 21)
+        MemorizeHomeContent(
+            MemorizeHomeState(
+                today,
+                listOf(
+                    HifzEntry(ReviewItem("a", LeitnerState(2, today), today.minusDays(3)), DuaPreviewData.dua("a", 1), "Bangun tidur", due = true),
+                    HifzEntry(ReviewItem("b", LeitnerState(5, today.plusDays(21)), today.minusDays(9)), DuaPreviewData.dua("b", 2), "Dzikir pagi", due = false),
+                ),
+            ),
+        ) { _, _ -> }
+    }
+
+    @Test
+    fun todayScheduleMethod() = captureVariants("269-today-schedule-method") {
+        TodayScreen(TodayPreviewData.ready(), TodayActions())
+    }
+
+    @Test
+    @Config(qualifiers = "id-w400dp-h1500dp-xhdpi")
+    fun settingsHomeWasl() = captureVariants("270-settings-home") {
+        SettingsHomeContent(TodayPreviewData.settings, SettingsDestinations())
+    }
+
+    @Test
+    @Config(qualifiers = "id-w400dp-h900dp-xhdpi")
+    fun settingsSearchResults() = captureVariants("271-settings-search-results") {
+        SettingsHomeContent(TodayPreviewData.settings, SettingsDestinations(), initialQuery = "notifikasi")
+    }
+
+    @Test
+    @Config(qualifiers = "id-w400dp-h500dp-xhdpi")
+    fun settingsSearchEmpty() = captureVariants("272-settings-search-empty") {
+        SettingsHomeContent(TodayPreviewData.settings, SettingsDestinations(), initialQuery = "zzzz")
+    }
+
+    @Test
+    @Config(qualifiers = "id-w400dp-h700dp-xhdpi")
+    fun settingsSearchSwitchRow() = captureVariants("273-settings-search-switch") {
+        SettingsHomeContent(TodayPreviewData.settings, SettingsDestinations(), initialQuery = "ceklis")
+    }
+
+    @Test
+    @Config(qualifiers = "id-w400dp-h1100dp-xhdpi")
+    fun settingsPrayerGroups() = captureVariants("274-settings-prayer") {
+        PrayerSettingsContent(TodayPreviewData.settings, update = {})
     }
 }

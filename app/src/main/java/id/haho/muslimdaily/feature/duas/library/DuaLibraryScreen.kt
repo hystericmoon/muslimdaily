@@ -1,6 +1,30 @@
 package id.haho.muslimdaily.feature.duas.library
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.material3.Button
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import id.haho.design.component.isLargeFontScale
+import id.haho.muslimdaily.core.designsystem.component.ArabicText
+import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
+import id.haho.muslimdaily.feature.duas.components.WaslTileShape
+import id.haho.muslimdaily.domain.prayer.PrayerCalculator
+import id.haho.muslimdaily.domain.myset.ActiveSet
+import java.time.Clock
+import java.time.Instant
+import java.time.ZoneId
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -9,15 +33,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.style.TextAlign
 import id.haho.muslimdaily.feature.duas.components.IconTile
-import id.haho.muslimdaily.feature.duas.components.WaslCard
 import id.haho.design.glass.enterReveal
-import androidx.compose.foundation.background
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -25,8 +41,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
-import id.haho.design.glass.chevronRotation
 import id.haho.muslimdaily.core.model.Dua
 import id.haho.muslimdaily.data.settings.SettingsRepository
 import id.haho.muslimdaily.feature.routines.ROUTINE_PREVIEW_ROWS
@@ -38,7 +52,6 @@ import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -50,9 +63,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import id.haho.muslimdaily.core.designsystem.component.SettingsGearButton
 import androidx.compose.material3.IconButton
@@ -61,7 +72,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import id.haho.muslimdaily.feature.duas.event.EventViewModel
 import id.haho.muslimdaily.feature.duas.event.EventRoute
-import id.haho.design.glass.Glass
 import androidx.hilt.lifecycle.viewmodel.HiltViewModelFactory
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -92,7 +102,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
 import id.haho.design.theme.HahoTheme
-import id.haho.muslimdaily.core.designsystem.theme.AdwamDimens
 import id.haho.muslimdaily.core.model.DuaCategory
 import id.haho.muslimdaily.core.model.DuaEvent
 import id.haho.muslimdaily.data.content.ContentRepository
@@ -110,6 +119,8 @@ class DuaLibraryViewModel @Inject constructor(
     content: ContentRepository,
     routines: RoutineRepository,
     private val settings: SettingsRepository,
+    private val calculator: PrayerCalculator,
+    private val clock: Clock,
 ) : ViewModel() {
     val categories: StateFlow<List<DuaCategory>?> = content.categories()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
@@ -130,10 +141,44 @@ class DuaLibraryViewModel @Inject constructor(
     val savedTab: StateFlow<String?> = settings.settings.map { it.duaLibraryTab }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
+    /** Re-reads the clock once a minute, so the card moves on as the day does. */
+    private val ticker = flow {
+        while (true) {
+            emit(Instant.now(clock))
+            delay(NOW_TICK_MS)
+        }
+    }
+
+    /** The occasion for the time of day, with its first dua; null if it has none. */
+    val nowCard: StateFlow<NowCardState?> = combine(content.categories(), settings.settings, ticker) { cats, s, now ->
+        val location = s.location
+        val zone = location?.timeZoneId?.let { runCatching { ZoneId.of(it) }.getOrNull() } ?: ZoneId.systemDefault()
+        val schedule = location?.let {
+            calculator.schedule(now.atZone(zone).toLocalDate(), it.latitude, it.longitude, zone, s.calculation, it.elevation)
+        }
+        val events = cats.flatMap { c -> c.events.map { e -> e.id to (c to e) } }.toMap()
+        NowEvent.choose(now, zone, schedule) { (events[it]?.second?.duaCount ?: 0) > 0 }?.let { events[it] }
+    }.distinctUntilChanged()
+        .flatMapLatest { found ->
+            if (found == null) {
+                flowOf(null)
+            } else {
+                content.duasForEvent(found.second.id).map { duas ->
+                    NowCardState(found.first, found.second, ActiveSet.canonical(duas).firstOrNull()?.forms?.firstOrNull()?.arabic.orEmpty())
+                }
+            }
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
     fun saveTab(tab: LibraryTab) {
         viewModelScope.launch { settings.update { duaLibraryTab = tab.key } }
     }
 }
+
+private const val NOW_TICK_MS = 60_000L
+
+/** The "Sekarang" card: an occasion for the time of day, in its [category], with the Arabic of its first dua. */
+data class NowCardState(val category: DuaCategory, val event: DuaEvent, val arabic: String)
 
 /** The Duas page's two tabs: the reader's routines, and the whole library. */
 enum class LibraryTab(val key: String) {
@@ -160,6 +205,7 @@ private val ListDetailWidth = 840.dp
 @Composable
 fun DuaLibraryRoute(
     onOpenEvent: (String) -> Unit,
+    onOpenCategory: (String) -> Unit,
     onSearch: () -> Unit,
     onOpenDua: (String) -> Unit = {},
     onStart: (String) -> Unit = {},
@@ -175,7 +221,7 @@ fun DuaLibraryRoute(
     val previews by viewModel.previews.collectAsStateWithLifecycle()
     val savedTab by viewModel.savedTab.collectAsStateWithLifecycle()
     var chosenTab by rememberSaveable { mutableStateOf<LibraryTab?>(null) }
-    var expanded by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    val nowCard by viewModel.nowCard.collectAsStateWithLifecycle()
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val twoPane = maxWidth >= ListDetailWidth
         var selected by rememberSaveable { mutableStateOf<String?>(null) }
@@ -192,7 +238,6 @@ fun DuaLibraryRoute(
                 if (c != null && r != null && savedTab != null) {
                     DuaLibraryContent(
                         c,
-                        selectedId = if (twoPane) shown else null,
                         routines = r,
                         routineActions = RoutineActions(
                             onStart = { routine -> onStart(routine.runKey) },
@@ -206,8 +251,9 @@ fun DuaLibraryRoute(
                             chosenTab = tab
                             viewModel.saveTab(tab)
                         },
-                        expanded = expanded.toSet(),
-                        onToggleCategory = { id -> expanded = if (id in expanded) expanded - id else expanded + id },
+                        nowCard = nowCard,
+                        onStartEvent = onStart,
+                        onOpenCategory = onOpenCategory,
                         onOpenEvent = if (twoPane) { id -> selected = id } else onOpenEvent,
                     )
                 }
@@ -229,7 +275,7 @@ fun DuaLibraryRoute(
 }
 
 @Composable
-private fun EventPane(
+internal fun EventPane(
     eventId: String,
     onOpenDua: (String) -> Unit,
     onStart: (String) -> Unit,
@@ -249,33 +295,118 @@ private fun EventPane(
 }
 
 /**
- * The Duas page. With [routines] (null in previews of the library alone) it has two tabs: the
- * reader's routines, and the library, where each category opens in place to list its occasions.
+ * The Duas page. Under the search field, on both tabs, the "Sekarang" card offers the occasion
+ * for the time of day. With [routines] (null in previews of the library alone) it has two tabs:
+ * the reader's routines, and the library, a grid of categories that each open their own page.
  */
 @Composable
 fun DuaLibraryContent(
     categories: List<DuaCategory>,
-    selectedId: String? = null,
     routines: List<Routine>? = null,
     routineActions: RoutineActions = RoutineActions(),
     previews: Map<String, Dua> = emptyMap(),
     tab: LibraryTab = LibraryTab.initial(null, !routines.isNullOrEmpty()),
     onTab: (LibraryTab) -> Unit = {},
-    expanded: Set<String> = emptySet(),
-    onToggleCategory: (String) -> Unit = {},
+    nowCard: NowCardState? = null,
+    onStartEvent: (String) -> Unit = {},
+    onOpenCategory: (String) -> Unit = {},
     /** Shows the search field above the tabs when set. */
     onSearch: (() -> Unit)? = null,
     onOpenEvent: (String) -> Unit,
 ) {
     Column(Modifier.fillMaxSize()) {
         if (onSearch != null) SearchField(onSearch, Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm))
-        if (routines != null) {
-            LibraryTabs(tab, onTab, Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.xs))
+        val header = @Composable { modifier: Modifier ->
+            Column(modifier, verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
+                if (nowCard != null) NowSection(nowCard, onOpen = { onOpenEvent(nowCard.event.id) }, onStart = { onStartEvent(nowCard.event.id) })
+                if (routines != null) LibraryTabs(tab, onTab)
+            }
         }
         if (routines != null && tab == LibraryTab.MINE) {
-            MyRoutines(routines, previews, routineActions, onBrowse = { onTab(LibraryTab.ALL) })
+            MyRoutines(routines, previews, routineActions, onBrowse = { onTab(LibraryTab.ALL) }, header = header)
         } else {
-            Categories(categories, selectedId, expanded, onToggleCategory, onOpenEvent)
+            CategoryGrid(categories, onOpenCategory, header)
+        }
+    }
+}
+
+/** "Sekarang" over the card for the time of day. */
+@Composable
+private fun NowSection(card: NowCardState, onOpen: () -> Unit, onStart: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+        Text(
+            stringResource(R.string.library_now),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = HahoTheme.spacing.xs).semantics { heading() },
+        )
+        NowCard(card, onOpen, onStart)
+    }
+}
+
+/**
+ * The occasion for the time of day: its category, name and the first line of its first dua. The
+ * card opens the occasion; "Mulai membaca" starts the run. TalkBack reads the text part as one
+ * item ("Sekarang, Dzikir pagi, 8 doa") and the button as its own action, so the two taps never
+ * share a node.
+ */
+@Composable
+private fun NowCard(card: NowCardState, onOpen: () -> Unit, onStart: () -> Unit) {
+    val count = pluralStringResource(R.plurals.duas_in_event, card.event.duaCount, card.event.duaCount)
+    val description = stringResource(R.string.library_now_description, card.event.label, count)
+    val onContainer = MaterialTheme.colorScheme.onPrimaryContainer
+    Surface(
+        shape = RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = onContainer,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable(role = Role.Button, onClick = onOpen)
+                    .semantics { contentDescription = description },
+                verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs),
+            ) {
+                Text(card.category.label, style = MaterialTheme.typography.labelLarge)
+                Text(card.event.label, style = MaterialTheme.typography.titleLarge)
+                if (card.arabic.isNotBlank()) {
+                    ArabicText(
+                        card.arabic,
+                        style = AdwamTheme.arabic.body(false),
+                        color = onContainer,
+                        maxLines = 1,
+                        clampToWords = true,
+                        noteColor = onContainer,
+                        commaColor = onContainer,
+                    )
+                }
+            }
+            val countText = @Composable { modifier: Modifier ->
+                // Tappable like the rest of the card, but silent for TalkBack: the text above already says it.
+                Box(
+                    modifier.heightIn(min = HahoTheme.dimens.minTouchTarget).clickable(onClick = onOpen).clearAndSetSemantics {},
+                    contentAlignment = Alignment.CenterStart,
+                ) { Text(count, style = MaterialTheme.typography.bodyMedium) }
+            }
+            val start = @Composable {
+                Button(onClick = onStart, modifier = Modifier.heightIn(min = HahoTheme.dimens.minTouchTarget)) {
+                    Icon(painterResource(R.drawable.ic_play_arrow), null, Modifier.size(HahoTheme.dimens.smallIcon))
+                    Spacer(Modifier.width(HahoTheme.spacing.sm))
+                    Text(stringResource(R.string.library_now_start))
+                }
+            }
+            if (isLargeFontScale()) {
+                countText(Modifier.fillMaxWidth())
+                start()
+            } else {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+                    countText(Modifier.weight(1f))
+                    start()
+                }
+            }
         }
     }
 }
@@ -348,13 +479,20 @@ private fun categoryIcon(id: String): Int = when (id) {
 }
 
 @Composable
-private fun MyRoutines(routines: List<Routine>, previews: Map<String, Dua>, actions: RoutineActions, onBrowse: () -> Unit) {
+private fun MyRoutines(
+    routines: List<Routine>,
+    previews: Map<String, Dua>,
+    actions: RoutineActions,
+    onBrowse: () -> Unit,
+    header: @Composable (Modifier) -> Unit,
+) {
     val gutter = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter)
     LazyColumn(
         Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(top = HahoTheme.spacing.md, bottom = HahoTheme.spacing.xxl),
+        contentPadding = PaddingValues(top = HahoTheme.spacing.xs, bottom = HahoTheme.spacing.xxl),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
+        item(key = "header") { header(gutter) }
         if (routines.isEmpty()) {
             item(key = "empty") {
                 Column(gutter, verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
@@ -383,154 +521,53 @@ private fun MyRoutines(routines: List<Routine>, previews: Map<String, Dua>, acti
     }
 }
 
+/** The library as a two-column grid of categories (one column at large text, so labels keep whole words). */
 @Composable
-private fun Categories(
-    categories: List<DuaCategory>,
-    selectedId: String?,
-    expanded: Set<String>,
-    onToggle: (String) -> Unit,
-    onOpenEvent: (String) -> Unit,
-) {
-    LazyColumn(
-        Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(top = HahoTheme.spacing.md, bottom = HahoTheme.spacing.xxl),
+private fun CategoryGrid(categories: List<DuaCategory>, onOpen: (String) -> Unit, header: @Composable (Modifier) -> Unit) {
+    val columns = if (isLargeFontScale()) 1 else 2
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(columns),
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(
+            start = HahoTheme.dimens.screenGutter,
+            end = HahoTheme.dimens.screenGutter,
+            top = HahoTheme.spacing.xs,
+            bottom = HahoTheme.spacing.xxl,
+        ),
+        horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
-        categories.forEachIndexed { index, category ->
-            item(key = category.id) {
-                CategoryCard(
-                    category = category,
-                    expanded = category.id in expanded,
-                    selectedId = selectedId,
-                    onToggle = { onToggle(category.id) },
-                    onOpenEvent = onOpenEvent,
-                    modifier = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter).enterReveal(index),
+        item(key = "header", span = { GridItemSpan(maxLineSpan) }) { header(Modifier) }
+        items(categories, key = { it.id }) { category -> CategoryTile(category, { onOpen(category.id) }, Modifier.fillMaxHeight()) }
+    }
+}
+
+/** A category: its icon, name and "N momen · M doa". Opens the category page. */
+@Composable
+private fun CategoryTile(category: DuaCategory, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val occasions = pluralStringResource(R.plurals.library_event_count, category.events.size, category.events.size)
+    val duaTotal = category.events.sumOf { it.duaCount }
+    val duas = pluralStringResource(R.plurals.duas_in_event, duaTotal, duaTotal)
+    Surface(
+        onClick = onClick,
+        shape = WaslTileShape,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(HahoTheme.dimens.divider, MaterialTheme.colorScheme.outlineVariant),
+        modifier = modifier.fillMaxWidth().semantics { role = Role.Button },
+    ) {
+        Column(
+            Modifier.heightIn(min = 112.dp).padding(HahoTheme.spacing.lg),
+            verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
+        ) {
+            IconTile(categoryIcon(category.id))
+            Column(verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xxs)) {
+                Text(category.label, style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(R.string.library_category_meta, occasions, duas),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
     }
 }
-
-/** A category that opens in place, like a prayer row on Today, to list its occasions. */
-@Composable
-private fun CategoryCard(
-    category: DuaCategory,
-    expanded: Boolean,
-    selectedId: String?,
-    onToggle: () -> Unit,
-    onOpenEvent: (String) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val toggleLabel = stringResource(if (expanded) R.string.library_collapse_category else R.string.library_expand_category)
-    val stateLabel = stringResource(if (expanded) R.string.state_expanded else R.string.state_collapsed)
-    val headerBackground by animateColorAsState(
-        if (expanded) Glass.colors.tinted else Color.Transparent,
-        HahoTheme.motion.fade(),
-        label = "categoryHeader",
-    )
-    WaslCard(modifier = modifier.fillMaxWidth()) {
-        Column {
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .background(headerBackground)
-                    .heightIn(min = HahoTheme.dimens.largeTouchTarget)
-                    .clickable(onClickLabel = toggleLabel, role = Role.Button, onClick = onToggle)
-                    .semantics { stateDescription = stateLabel }
-                    .padding(start = HahoTheme.dimens.screenGutter, end = HahoTheme.spacing.sm),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                IconTile(categoryIcon(category.id))
-                Spacer(Modifier.width(HahoTheme.spacing.md))
-                Column(
-                    Modifier.weight(1f).padding(vertical = HahoTheme.spacing.md),
-                    verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xxs),
-                ) {
-                    Text(category.label, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-                    Text(
-                        pluralStringResource(R.plurals.library_event_count, category.events.size, category.events.size),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Box(Modifier.size(HahoTheme.dimens.minTouchTarget), contentAlignment = Alignment.Center) {
-                    Icon(
-                        painterResource(R.drawable.ic_keyboard_arrow_down),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.chevronRotation(expanded),
-                    )
-                }
-            }
-            AnimatedVisibility(
-                visible = expanded,
-                enter = expandVertically(HahoTheme.motion.layout()) + fadeIn(HahoTheme.motion.fade()),
-                exit = shrinkVertically(HahoTheme.motion.layout()) + fadeOut(HahoTheme.motion.fade()),
-            ) {
-                Column {
-                    val timeline = category.id == DAILY
-                    category.events.forEachIndexed { i, event ->
-                        if (i == 0 || !timeline) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                        EventRow(
-                            event = event,
-                            timeline = timeline,
-                            isFirst = i == 0,
-                            isLast = i == category.events.lastIndex,
-                            selected = event.id == selectedId,
-                            onClick = { onOpenEvent(event.id) },
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-/**
- * An event row. In the daily category the rows sit on a vertical rail, reading as the day from
- * waking to sleeping.
- */
-@Composable
-private fun EventRow(event: DuaEvent, timeline: Boolean, isFirst: Boolean, isLast: Boolean, selected: Boolean = false, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(IntrinsicSize.Min)
-            .heightIn(min = HahoTheme.dimens.largeTouchTarget)
-            .then(if (selected) Modifier.background(Glass.colors.tinted) else Modifier)
-            .selectable(selected = selected, role = Role.Button, onClick = onClick)
-            .padding(start = HahoTheme.dimens.screenGutter, end = HahoTheme.spacing.sm),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (timeline) {
-            val line = MaterialTheme.colorScheme.outlineVariant
-            Column(
-                Modifier.fillMaxHeight().width(AdwamDimens.timelineDot),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Box(Modifier.weight(1f).width(HahoTheme.dimens.divider * 2).background(if (isFirst) line.copy(alpha = 0f) else line))
-                Box(Modifier.size(AdwamDimens.timelineDot).background(MaterialTheme.colorScheme.primary, CircleShape))
-                Box(Modifier.weight(1f).width(HahoTheme.dimens.divider * 2).background(if (isLast) line.copy(alpha = 0f) else line))
-            }
-        }
-        Column(
-            Modifier.weight(1f).padding(start = if (timeline) HahoTheme.spacing.lg else 0.dp, top = HahoTheme.spacing.md, bottom = HahoTheme.spacing.md),
-            verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xxs),
-        ) {
-            Text(event.label, style = MaterialTheme.typography.bodyLarge)
-            Text(
-                pluralStringResource(R.plurals.duas_in_event, event.duaCount, event.duaCount),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        Icon(
-            painterResource(R.drawable.ic_chevron_right),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(HahoTheme.spacing.md),
-        )
-    }
-}
-
-private const val DAILY = "daily"

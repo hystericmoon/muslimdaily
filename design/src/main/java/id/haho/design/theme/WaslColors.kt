@@ -48,3 +48,6 @@ val LocalWaslColors = staticCompositionLocalOf { paletteAccents(HahoPalette.Defa
 
 /** For tests in other packages of this module's test source set. */
 internal fun paletteAccentsForTest(palette: HahoPalette, dark: Boolean): WaslColors = paletteAccents(palette, dark)
+
+/** Opacity of the gold wash behind matched search text; text keeps its colour (`WaslContrastTest`). */
+const val WASL_MARK_ALPHA = 0.35f

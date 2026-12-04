@@ -202,6 +202,23 @@
     <string name="settings_report_summary">Email the content maintainer</string>
     <string name="settings_about">About the app</string>
     <string name="settings_about_summary">Version, licenses, attribution</string>
+    <string name="settings_search_placeholder">Search settings</string>
+    <string name="settings_search_clear">Clear search</string>
+    <string name="settings_search_empty">No matching settings</string>
+    <!-- Search keywords per Settings home row; they name the options inside each page. Never shown. -->
+    <string name="settings_kw_prayer">method, kemenag, mwl, umm al-qura, custom, fajr angle, isha angle, asr, standard, hanafi, shadow, minute offset, adjust minutes, iqamah, sunnah rawatib, travel mode, dhuhr, hijri calendar, date adjustment, forbidden times, duha, zawal, timetable</string>
+    <string name="settings_kw_location">gps, city, saved places, home, work, place name, search city, current location, manual, geonames</string>
+    <string name="settings_kw_reminders">adhan, azan, morning adhkar, evening adhkar, before sleep, friday, jumuah, voluntary fasting, monday thursday, islamic dates, ramadan, notifications, sound, silent, do not disturb, remind before prayer, nearest mosque, lock screen, exact alarm, memorization review, widget</string>
+    <string name="settings_kw_island">pill, card, camera, notch, prayer alert, glow, size, height, width, position, opacity, landscape, display over other apps, overlay, countdown, beta</string>
+    <string name="settings_kw_display">theme, dark, light, system, color, colour, palette, dynamic color, glass effect, arabic text size, arabic font, naskh, scheherazade, amiri, translation, indonesian, english, transliteration, latin, phrase layout, phrase, app language, widget, background opacity, player, progress line</string>
+    <string name="settings_kw_audio">speed, reciter, qari, playback, reading mode, auto advance, vibration, haptics, memorization, pause, repeat, loop, memorization speed, pause length, automatic, manual</string>
+    <string name="settings_kw_my_sets">backup, restore, export, import, file, my sets, memorization, checklist, settings, new phone, drive</string>
+    <string name="settings_kw_checklist_history">checklist, history, cleared every day, privacy, never shared</string>
+    <string name="settings_kw_methodology">sources, hisnul muslim, hadith grading, sahih, hasan, takhrij, scope, counts, audio, prayer times, content version</string>
+    <string name="settings_kw_report">error, mistake, wrong, correction, report, email, content maintainer, translation, source</string>
+    <string name="settings_kw_feedback">feedback, diagnostics, reminder not ringing, permissions, notifications, battery, alarm, crash reports, widget, beta, email</string>
+    <string name="settings_kw_about">version, licenses, attribution, open source, libraries, about, no ads</string>
+    <string name="settings_kw_updates">updates, upgrade, latest version, download, install, beta, early access, auto check, github</string>
     <string name="settings_no_ads">No ads, no account, no tracking. All data is stored on this device.</string>
     <string name="settings_method">Calculation method</string>
     <string name="settings_fajr_angle">Fajr angle</string>
@@ -320,6 +337,13 @@
     <string name="search_title">Search duas</string>
     <string name="search_hint">Search duas</string>
     <string name="search_supporting">Words in Arabic, Indonesian or English. No need to type diacritics.</string>
+    <string name="search_try">Try</string>
+    <string-array name="search_suggestions">
+        <item>sleep</item>
+        <item>mosque</item>
+        <item>Bukhari</item>
+        <item>travel</item>
+    </string-array>
     <string name="search_empty_title">No results</string>
     <string name="search_empty_body">Try other words or a different spelling.</string>
     <plurals name="search_count">
@@ -1003,8 +1027,14 @@
     <string name="library_tab_mine">My routines</string>
     <string name="library_tab_all">All duas</string>
     <string name="library_browse_all">See all duas</string>
-    <string name="library_expand_category">open category</string>
-    <string name="library_collapse_category">close category</string>
+    <string name="library_now">Now</string>
+    <string name="library_now_start">Start reading</string>
+    <string name="library_now_description">Now, %1$s, %2$s</string>
+    <string name="library_category_meta">%1$s · %2$s</string>
+    <string name="dua_previous">Previous</string>
+    <string name="dua_next">Next</string>
+    <string name="dua_previous_description">Previous dua, %1$d of %2$d</string>
+    <string name="dua_next_description">Next dua, %1$d of %2$d</string>
     <plurals name="library_event_count">
         <item quantity="one">%d occasion</item>
         <item quantity="other">%d occasions</item>
