@@ -7,11 +7,11 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 4 Dec 2026, 05:00 WIB (release 1.26.0, the Wasl overhaul, PRs #318-#324; APK https://github.com/hystericmoon/muslimdaily/releases/download/v1.26.0/adwam-1.26.0.apk).
+Last updated: 4 Dec 2026, 10:30 WIB (release 1.27.0, PR #325: the Wasl items left out of 1.26.0).
 
 ## In flight
 
-- **Wasl overhaul shipped in 1.26.0 (overnight 3-4 Dec, owner's standing approval)**: (a) palettes #318 (`design/tools/color/palettes_to_kotlin.py` from `tools/prototype/palettes.json` `after`; `HahoTheme.wasl` gold, forbidden-time band, `DayPhase` tints; three light accents darkened for 4.5:1, `docs/accent.md`), (b) four tabs + Alat + gear #319, (c) Today #320, (d) Doa #321, (e) Hafalan #322, (f)+(g) Alat tools and Settings #323 (one PR to beat the 05:00 cutoff), release #324. Decided on the owner's behalf: English palette names (Sogan Indigo, Emerald, Stone, Violet, Terracotta); no tab highlighted while Settings is open; Today's tool tiles and hero Kiblat/Masjid buttons removed (now in Alat); the per-prayer sheet uses the existing Suara/Senyap/Mati labels. **Not built (needs data or navigation)**: Now card and category screen in Doa, prev/next on dua detail, search highlight, Coba chips, the "N doa" count in Hafalan, settings search, flat `.list` cards in Settings (still GlassCard, no row dividers), calc-method label beside the schedule header. Owner to check on the phone: everything above, 200% text and TalkBack on the new screens.
+- **Wasl overhaul shipped in 1.26.0 (overnight 3-4 Dec, owner's standing approval)**: (a) palettes #318 (`design/tools/color/palettes_to_kotlin.py` from `tools/prototype/palettes.json` `after`; `HahoTheme.wasl` gold, forbidden-time band, `DayPhase` tints; three light accents darkened for 4.5:1, `docs/accent.md`), (b) four tabs + Alat + gear #319, (c) Today #320, (d) Doa #321, (e) Hafalan #322, (f)+(g) Alat tools and Settings #323 (one PR to beat the 05:00 cutoff), release #324. Decided on the owner's behalf: English palette names (Sogan Indigo, Emerald, Stone, Violet, Terracotta); no tab highlighted while Settings is open; Today's tool tiles and hero Kiblat/Masjid buttons removed (now in Alat); the per-prayer sheet uses the existing Suara/Senyap/Mati labels. The items left out ("Not built") shipped in 1.27.0 (#325, history). Owner to check on the phone: everything above, 200% text and TalkBack on the new screens.
 - **1.25.0 phone check: the owner's feedback has not arrived** (their message held the placeholder `[paste what you see]`). Ask once more. Items: solid band over the status bar, the full-width card window blocking touches beside the card, haptics on the overlay, adhan under alarms-only, Today tiles at 200% text, Islamic date reminder once, island swipe and tap from other apps, TalkBack Close, the arc at night and after Isya, glow heat and battery, timetable share as PNG and PDF, the 3 to 4 database update keeping data (1.24.0), the 1.22.0 dark accents (`docs/accent.md`), Qibla back overlap (#209), older items in history, "Shipped" 1.16.0 to 1.20.0. Fixes go in one patch (1.25.1) unless a feature is added.
 - **Left out on purpose, ask the owner**: Maulid, Isra Mi'raj and Nisfu Sya'ban in Islamic dates (not sahih-only occasions); Travel mode stays a toggle chip on Today; no silencer unit test (needs the Android DND manager).
 - **Small follow-ups (not done)**: island close on fling velocity; delete the unreachable `GuidedSession.kt`, `GuidedStep`, tests and screenshots 163-168 (keep `advancedDuas`); one-tap place switch on Today (may fold into the revamp); Promo media is stale (history). Prayer-time accuracy: show "GPS, exact" on Today plus a dev-only eQuran comparison script (roadmap file). LinkedIn post for 1.19 waits for the owner's device screenshots.
@@ -19,9 +19,8 @@ Last updated: 4 Dec 2026, 05:00 WIB (release 1.26.0, the Wasl overhaul, PRs #318
 
 ## Next work
 
-1. Owner's phone check of 1.26.0 (Wasl) and the outstanding 1.25.0 items; fixes in 1.26.1.
-2. The "Not built" Wasl items above, if the owner wants them (Opus for anything touching navigation across modules).
-3. Delete the unreachable `GuidedSession.kt` path (restyled in #322 but still unreachable) with its tests and shots 163-168.
+1. Owner's phone check of 1.27.0 (Wasl, Now card, categories, prev/next, search, settings search) and the outstanding 1.25.0 items; fixes in 1.27.1.
+2. Delete the unreachable `GuidedSession.kt` path (restyled in #322 but still unreachable) with its tests and shots 163-168.
 
 ## Promo campaign (6 Nov)
 
@@ -43,7 +42,7 @@ Not to do: the Wear OS app (owner, 31 Oct); deleting count notes inside duas (af
 - Work on Adwam only (owner, 31 Oct). Clearing routine: the `session-clear` skill.
 - **Opus (owner, 3 Dec)**: the owner asked to move to Opus for the overhaul. The 16 Nov "no Opus budget" note is lifted for this work; ask before assuming it for other work.
 - **Screenshots workflow**: start it right after pushing a UI change and push nothing while it runs. CI shows red until the bot's "Record screenshots on CI" commit; the workflow_dispatch Android run on that commit is the real one.
-- Last session: session_01W2ZFMsFLyhveJYKUstp4CY (5 Nov-4 Dec, Sonnet then Opus): 1.14.0 to 1.26.0, the `:design` detach, the UX audit, the Wasl prototype, palettes and overhaul (PRs #314-#324). Overnight run lost ~3 h (01:10-04:30 WIB) to a usage limit. CI note: the pull_request Android run often fails on Robolectric's Maven download (MavenArtifactFetcher IOException); the workflow_dispatch run on the bot's screenshot commit is the one to trust. Older ids: history, "Sessions (archive)".
+- Last session: session_01W2ZFMsFLyhveJYKUstp4CY (5 Nov-4 Dec, Sonnet then Opus): 1.14.0 to 1.26.0, the `:design` detach, the UX audit, the Wasl prototype, palettes and overhaul (PRs #314-#325). Overnight run lost ~3 h (01:10-04:30 WIB) to a usage limit. CI note: the pull_request Android run often fails on Robolectric's Maven download (MavenArtifactFetcher IOException); the workflow_dispatch run on the bot's screenshot commit is the one to trust. Older ids: history, "Sessions (archive)".
 
 ## Session setup (cloud)
 

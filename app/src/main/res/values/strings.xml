@@ -1083,6 +1083,13 @@
     <string name="whats_new_ok">Oke</string>
     <string name="whats_new_settings">Apa yang baru</string>
     <string name="whats_new_settings_summary">Perubahan di versi ini</string>
+    <string-array name="whats_new_1_27_0">
+        <item>Doa: kartu \"Sekarang\" menawarkan doa yang cocok dengan waktunya, misalnya dzikir pagi setelah Subuh atau doa sebelum tidur di malam hari.</item>
+        <item>Kategori doa kini tampil sebagai kisi, dan setiap kategori punya halamannya sendiri berisi momen-momennya.</item>
+        <item>Di halaman doa, lihat posisinya (misalnya 2 dari 5) dan pindah ke doa sebelumnya atau berikutnya tanpa kembali ke daftar.</item>
+        <item>Pencarian: saran kata untuk dicoba, dan kata yang cocok ditandai pada terjemahan dan transliterasi.</item>
+        <item>Pengaturan bisa dicari, misalnya \"adzan\" atau \"tema\", dan tampil dalam daftar yang lebih rapi. Metode perhitungan kini ada di samping Jadwal shalat, dan Hafalan menunjukkan jumlah doa Anda.</item>
+    </string-array>
     <string-array name="whats_new_1_26_0">
         <item>Tampilan baru, Wasl: delapan palet warna yang diperbarui (Zellige, Nila Sogan, Zamrud, Batu, Zaitun, Mawar, Ungu, Terakota). Pilihan warna Anda tetap tersimpan.</item>
         <item>Empat tab: Hari ini, Doa, Hafalan, dan Alat. Pengaturan kini dibuka dari ikon roda gigi di kanan atas.</item>
