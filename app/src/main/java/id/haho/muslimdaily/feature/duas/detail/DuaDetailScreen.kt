@@ -56,6 +56,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.contentDescription
+import id.haho.design.component.isLargeFontScale
 import androidx.compose.ui.semantics.semantics
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -100,12 +102,15 @@ data class DuaDetailActions(
     val onDismissToggleHint: () -> Unit = {},
     val onShare: () -> Unit = {},
     val onReport: () -> Unit = {},
+    /** Opens another dua of the occasion in place of this one (Previous / Next). */
+    val onOpenDua: (String) -> Unit = {},
 )
 
 @Composable
 fun DuaDetailRoute(
     onBack: () -> Unit,
     onNewRoutine: (String) -> Unit,
+    onOpenDua: (String) -> Unit = {},
     viewModel: DuaDetailViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -151,6 +156,7 @@ fun DuaDetailRoute(
     if (readingSheet && s != null) ReadingSheet(s.settings, viewModel::updateSettings) { readingSheet = false }
     AdwamScreen(
         title = title,
+        subtitle = s?.neighbours?.let { stringResource(R.string.event_item_position, it.position, it.total) },
         onBack = onBack,
         actions = {
             // Reading display: layout, phrase fill, translation and text size, adjusted in place.
@@ -194,6 +200,7 @@ fun DuaDetailRoute(
                             onSaveNote = viewModel::saveNote,
                             onSetInRoutine = viewModel::setInRoutine,
                             onNewRoutine = { onNewRoutine(s.dua.id) },
+                            onOpenDua = onOpenDua,
                             onDismissToggleHint = viewModel::dismissToggleHint,
                             onShare = { scope.launch { DuaShareCard.share(context, s.dua, title, shareSource, viewModel.palette(), viewModel.arabicFont()) } },
                             onReport = { scope.launch { reportError(context, viewModel.duaId, viewModel.contentVersion()) } },
@@ -266,6 +273,51 @@ fun DuaDetailContent(state: DuaDetailState, actions: DuaDetailActions, fullEntry
             }
         }
         if (dua.audio == null) InfoNote(stringResource(R.string.dua_no_audio), icon = R.drawable.ic_volume_off)
+        state.neighbours?.let { PreviousNext(it, actions.onOpenDua) }
+    }
+}
+
+/**
+ * Previous / Next under the dua, to read an occasion one dua after another without going back to
+ * the list. Each is left out at its end of the list. At large text the two stack so the words fit.
+ */
+@Composable
+private fun PreviousNext(neighbours: EventNeighbours, onOpen: (String) -> Unit) {
+    val previous = neighbours.previousId
+    val next = neighbours.nextId
+    if (previous == null && next == null) return
+    val previousDescription = stringResource(R.string.dua_previous_description, neighbours.position - 1, neighbours.total)
+    val nextDescription = stringResource(R.string.dua_next_description, neighbours.position + 1, neighbours.total)
+    val prevButton = @Composable {
+        TextButton(
+            onClick = { onOpen(previous!!) },
+            modifier = Modifier.heightIn(min = HahoTheme.dimens.minTouchTarget).semantics { contentDescription = previousDescription },
+        ) {
+            Icon(painterResource(R.drawable.ic_chevron_left), null, Modifier.size(HahoTheme.dimens.smallIcon))
+            Spacer(Modifier.width(HahoTheme.spacing.xs))
+            Text(stringResource(R.string.dua_previous))
+        }
+    }
+    val nextButton = @Composable {
+        TextButton(
+            onClick = { onOpen(next!!) },
+            modifier = Modifier.heightIn(min = HahoTheme.dimens.minTouchTarget).semantics { contentDescription = nextDescription },
+        ) {
+            Text(stringResource(R.string.dua_next))
+            Spacer(Modifier.width(HahoTheme.spacing.xs))
+            Icon(painterResource(R.drawable.ic_chevron_right), null, Modifier.size(HahoTheme.dimens.smallIcon))
+        }
+    }
+    if (isLargeFontScale()) {
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            if (next != null) nextButton()
+            if (previous != null) prevButton()
+        }
+    } else {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            if (previous != null) prevButton() else Spacer(Modifier)
+            if (next != null) nextButton() else Spacer(Modifier)
+        }
     }
 }
 

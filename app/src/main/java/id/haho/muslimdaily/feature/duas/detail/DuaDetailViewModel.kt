@@ -23,6 +23,8 @@ import id.haho.muslimdaily.data.note.NoteRepository
 import id.haho.muslimdaily.data.routine.Routine
 import id.haho.muslimdaily.data.routine.RoutineRepository
 import id.haho.muslimdaily.data.review.ReviewRepository
+import id.haho.muslimdaily.data.myset.MySetRepository
+import id.haho.muslimdaily.domain.myset.ActiveSet
 import java.time.Clock
 import java.time.LocalDate
 import kotlinx.coroutines.flow.mapLatest
@@ -48,6 +50,8 @@ data class DuaDetailState(
     val inHifz: Boolean = false,
     /** Show the one-time hint naming the two icons next to the source chip. */
     val showToggleHint: Boolean = false,
+    /** Where the dua sits in its occasion (for "x of N" and Previous / Next); null if unknown. */
+    val neighbours: EventNeighbours? = null,
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -60,6 +64,7 @@ class DuaDetailViewModel @Inject constructor(
     private val notes: NoteRepository,
     private val routineRepo: RoutineRepository,
     private val reviews: ReviewRepository,
+    private val mySets: MySetRepository,
     private val clock: Clock,
 ) : ViewModel() {
     val duaId: String = savedState.toRoute<DuaDetailRoute>().duaId
@@ -67,6 +72,18 @@ class DuaDetailViewModel @Inject constructor(
     private val dua: Flow<Dua?> = content.dua(duaId)
 
     private val event: Flow<DuaEvent?> = dua.flatMapLatest { d -> d?.let { content.event(it.event) } ?: flowOf(null) }
+
+    /** The occasion's items in the order its page lists them (full set, the reader's form choices). */
+    private val neighbours: Flow<EventNeighbours?> = dua.flatMapLatest { d ->
+        if (d == null) {
+            flowOf(null)
+        } else {
+            combine(content.duasForEvent(d.event), mySets.customization(d.event)) { duas, custom ->
+                val items = ActiveSet.items(ActiveSet.canonical(duas), custom.copy(useMySet = false, entries = emptyList()))
+                EventNeighbours.of(items, d.id)
+            }
+        }
+    }
 
     val state: StateFlow<DuaDetailState?> = combine(
         dua,
@@ -85,6 +102,7 @@ class DuaDetailViewModel @Inject constructor(
             )
         }
     }.combine(notes.note(duaId)) { st, note -> st?.copy(note = note) }
+        .combine(neighbours) { st, n -> st?.copy(neighbours = n) }
         .combine(routineRepo.routines()) { st, routines -> st?.copy(routines = routines) }
         .combine(reviews.items().mapLatest { items -> reviews.withTwins(items.map { it.duaId }.toSet()) }) { st, hifz ->
             st?.copy(inHifz = st.dua.id in hifz)

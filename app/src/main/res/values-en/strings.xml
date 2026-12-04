@@ -1003,8 +1003,14 @@
     <string name="library_tab_mine">My routines</string>
     <string name="library_tab_all">All duas</string>
     <string name="library_browse_all">See all duas</string>
-    <string name="library_expand_category">open category</string>
-    <string name="library_collapse_category">close category</string>
+    <string name="library_now">Now</string>
+    <string name="library_now_start">Start reading</string>
+    <string name="library_now_description">Now, %1$s, %2$s</string>
+    <string name="library_category_meta">%1$s · %2$s</string>
+    <string name="dua_previous">Previous</string>
+    <string name="dua_next">Next</string>
+    <string name="dua_previous_description">Previous dua, %1$d of %2$d</string>
+    <string name="dua_next_description">Next dua, %1$d of %2$d</string>
     <plurals name="library_event_count">
         <item quantity="one">%d occasion</item>
         <item quantity="other">%d occasions</item>

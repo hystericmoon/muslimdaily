@@ -989,8 +989,14 @@
     <string name="library_tab_mine">Rangkaian saya</string>
     <string name="library_tab_all">Semua doa</string>
     <string name="library_browse_all">Lihat semua doa</string>
-    <string name="library_expand_category">buka kategori</string>
-    <string name="library_collapse_category">tutup kategori</string>
+    <string name="library_now">Sekarang</string>
+    <string name="library_now_start">Mulai membaca</string>
+    <string name="library_now_description">Sekarang, %1$s, %2$s</string>
+    <string name="library_category_meta">%1$s · %2$s</string>
+    <string name="dua_previous">Sebelumnya</string>
+    <string name="dua_next">Berikutnya</string>
+    <string name="dua_previous_description">Doa sebelumnya, %1$d dari %2$d</string>
+    <string name="dua_next_description">Doa berikutnya, %1$d dari %2$d</string>
     <plurals name="library_event_count">
         <item quantity="other">%d momen</item>
     </plurals>

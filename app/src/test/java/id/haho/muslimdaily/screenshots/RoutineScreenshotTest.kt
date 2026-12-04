@@ -16,6 +16,12 @@ import id.haho.muslimdaily.feature.run.RunUiState
 import id.haho.muslimdaily.feature.duas.DuaPreviewData
 import id.haho.muslimdaily.feature.duas.library.DuaLibraryContent
 import id.haho.muslimdaily.feature.duas.library.LibraryTab
+import id.haho.muslimdaily.feature.duas.library.NowCardState
+import id.haho.muslimdaily.feature.duas.category.CategoryContent
+import id.haho.muslimdaily.feature.duas.detail.DuaDetailActions
+import id.haho.muslimdaily.feature.duas.detail.DuaDetailContent
+import id.haho.muslimdaily.feature.duas.detail.DuaDetailState
+import id.haho.muslimdaily.feature.duas.detail.EventNeighbours
 import id.haho.muslimdaily.feature.routines.RoutineEditActions
 import id.haho.muslimdaily.feature.routines.RoutineEditScreen
 import id.haho.muslimdaily.feature.routines.RoutineEditState
@@ -62,14 +68,13 @@ class RoutineScreenshotTest {
         ) {}
     }
 
-    /** The library tab: one category open, listing its occasions. */
+    /** The library tab: the grid of categories. */
     @Test
     fun libraryAllOpen() = captureVariants("132-library-all-open") {
         DuaLibraryContent(
             categories,
             routines = listOf(Routine("1", "Berangkat kerja", listOf("morning_01"))),
             tab = LibraryTab.ALL,
-            expanded = setOf(categories.first().id),
         ) {}
     }
 
@@ -246,6 +251,61 @@ class RoutineScreenshotTest {
                 islamicDates = IslamicDates.upcoming(today, 0, limit = 3),
             ),
             ToolsActions(),
+        )
+    }
+
+    // Wasl: the Doa home with the Now card, the category grid and page, and Previous / Next.
+
+    private val shotCategories = categories.map { c -> c.copy(events = c.events.map { it.copy(duaCount = maxOf(it.duaCount, 2)) }) }
+    private val nowCard = NowCardState(shotCategories.last(), shotCategories.last().events.first(), DuaPreviewData.duas.first().arabic)
+
+    @Test
+    fun libraryNowCard() = captureVariants("260-library-now") {
+        DuaLibraryContent(
+            shotCategories,
+            routines = listOf(Routine("1", "Berangkat kerja", listOf("morning_01"))),
+            tab = LibraryTab.MINE,
+            nowCard = nowCard,
+            onSearch = {},
+        ) {}
+    }
+
+    @Test
+    fun libraryCategoryGrid() = captureVariants("261-library-grid") {
+        DuaLibraryContent(
+            shotCategories,
+            routines = emptyList(),
+            tab = LibraryTab.ALL,
+            nowCard = nowCard,
+            onSearch = {},
+        ) {}
+    }
+
+    @Test
+    fun categoryScreen() = captureVariants("262-category") {
+        CategoryContent(shotCategories.first(), onBack = {}, onOpenEvent = {})
+    }
+
+    @Test
+    fun duaDetailPreviousNext() = captureVariants("263-dua-prev-next") {
+        DuaDetailContent(
+            DuaDetailState(
+                DuaPreviewData.duas[1], null, ReadingPrefs(), PlaybackState(),
+                neighbours = EventNeighbours(position = 2, total = 4, previousId = "morning_01", nextId = "v1"),
+            ),
+            DuaDetailActions(),
+        )
+    }
+
+    /** The first dua of an occasion has no Previous. */
+    @Test
+    fun duaDetailFirst() = captureVariants("264-dua-first") {
+        DuaDetailContent(
+            DuaDetailState(
+                DuaPreviewData.duas[0], null, ReadingPrefs(), PlaybackState(),
+                neighbours = EventNeighbours(position = 1, total = 4, previousId = null, nextId = "morning_02"),
+            ),
+            DuaDetailActions(),
         )
     }
 }

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -34,15 +35,19 @@ import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.model.Dua
 
+/** The 20dp corner of the Wasl list card and the category tiles (`.list`, `.cat`). */
+val WaslTileShape = RoundedCornerShape(20.dp)
+
 /** A solid card with a hairline, as in the Wasl design (the lists and the Arabic block). */
 @Composable
 fun WaslCard(
     modifier: Modifier = Modifier,
     color: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.surfaceContainerLow,
+    shape: androidx.compose.ui.graphics.Shape = MaterialTheme.shapes.large,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Surface(
-        shape = MaterialTheme.shapes.large,
+        shape = shape,
         color = color,
         border = BorderStroke(HahoTheme.dimens.divider, MaterialTheme.colorScheme.outlineVariant),
         modifier = modifier,

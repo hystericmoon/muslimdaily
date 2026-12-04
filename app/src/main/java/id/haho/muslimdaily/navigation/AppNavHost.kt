@@ -20,6 +20,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import id.haho.muslimdaily.feature.duas.detail.DuaDetailRoute
+import id.haho.muslimdaily.feature.duas.category.CategoryRoute
 import id.haho.muslimdaily.feature.duas.event.EventRoute
 import id.haho.muslimdaily.feature.duas.library.DuaLibraryRoute
 import id.haho.muslimdaily.feature.routines.RoutineEditRoute
@@ -119,6 +120,7 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
             composable<DuaLibraryRoute> {
                 DuaLibraryRoute(
                     onOpenEvent = { navController.navigate(EventRoute(it)) },
+                    onOpenCategory = { navController.navigate(CategoryRoute(it)) },
                     onSearch = { navController.navigate(SearchRoute) },
                     onOpenDua = { navController.navigate(DuaDetailRoute(it)) },
                     onStart = { navController.navigate(RunRoute(it)) },
@@ -130,6 +132,15 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
             composable<RoutineEditRoute> { RoutineEditRoute(onBack = back) }
             composable<SearchRoute> {
                 SearchRoute(onBack = back, onOpenDua = { navController.navigate(DuaDetailRoute(it)) })
+            }
+            composable<CategoryRoute> {
+                CategoryRoute(
+                    onBack = back,
+                    onOpenEvent = { navController.navigate(EventRoute(it)) },
+                    onOpenDua = { navController.navigate(DuaDetailRoute(it)) },
+                    onStart = { navController.navigate(RunRoute(it)) },
+                    onNewRoutine = { navController.navigate(RoutineEditRoute(withDua = it)) },
+                )
             }
             composable<EventRoute> {
                 EventRoute(
@@ -143,6 +154,8 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                 DuaDetailRoute(
                     onBack = back,
                     onNewRoutine = { navController.navigate(RoutineEditRoute(withDua = it)) },
+                    // Previous / Next replace this page, so Back still returns to where the reader came from.
+                    onOpenDua = { navController.navigate(DuaDetailRoute(it)) { popUpTo<DuaDetailRoute> { inclusive = true } } },
                 )
             }
             composable<RunRoute> { RunRoute(onClose = back) }

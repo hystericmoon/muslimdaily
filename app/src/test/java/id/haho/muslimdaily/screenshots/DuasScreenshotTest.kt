@@ -165,7 +165,7 @@ class DuasScreenshotTest {
 
     @Test
     fun waslLibrary() = captureVariants("220-wasl-duas-library") {
-        DuaLibraryContent(DuaPreviewData.categories, routines = emptyList(), tab = id.haho.muslimdaily.feature.duas.library.LibraryTab.ALL, expanded = setOf(DuaPreviewData.categories.first().id), onSearch = {}) {}
+        DuaLibraryContent(DuaPreviewData.categories, routines = emptyList(), tab = id.haho.muslimdaily.feature.duas.library.LibraryTab.ALL, onSearch = {}) {}
     }
 
     @Test

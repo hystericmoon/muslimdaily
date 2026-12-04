@@ -30,6 +30,7 @@ import kotlinx.serialization.Serializable
 // Duas
 @Serializable data object DuaLibraryRoute
 @Serializable data object SearchRoute
+@Serializable data class CategoryRoute(val categoryId: String)
 @Serializable data class EventRoute(val eventId: String)
 @Serializable data class DuaDetailRoute(val duaId: String)
 @Serializable data class RunRoute(val eventId: String)

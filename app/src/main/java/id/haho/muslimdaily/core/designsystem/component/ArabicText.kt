@@ -47,9 +47,11 @@ fun ArabicText(
     textAlign: TextAlign = TextAlign.Start,
     maxLines: Int = Int.MAX_VALUE,
     clampToWords: Boolean = false,
+    noteColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    commaColor: Color = MaterialTheme.colorScheme.primary,
 ) {
     val annotated = remember(text) { arabicAnnotated(text) }
-    ArabicText(annotated, modifier, style, color, textAlign, maxLines = maxLines, clampToWords = clampToWords)
+    ArabicText(annotated, modifier, style, color, textAlign, maxLines = maxLines, clampToWords = clampToWords, noteColor = noteColor, commaColor = commaColor)
 }
 
 @Composable
@@ -62,9 +64,10 @@ fun ArabicText(
     maxLines: Int = Int.MAX_VALUE,
     clampToWords: Boolean = false,
     onTextLayout: (TextLayoutResult) -> Unit = {},
+    /** Book notes and pause commas, for text on a tinted container where the defaults would not reach 4.5:1. */
+    noteColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    commaColor: Color = MaterialTheme.colorScheme.primary,
 ) {
-    val noteColor = MaterialTheme.colorScheme.onSurfaceVariant
-    val commaColor = MaterialTheme.colorScheme.primary
     val shown = remember(text, noteColor, commaColor, color) {
         val marked = withBookNotes(withQuranOrnaments(text), noteColor)
         // Text drawn muted as a whole (a footnote, a preview line) keeps its commas muted too.
