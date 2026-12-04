@@ -1,7 +1,7 @@
 package id.haho.muslimdaily.feature.settings
 
-import id.haho.design.glass.GlassCard
-import id.haho.design.glass.Glass
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.material3.Surface
 import android.os.Build
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -203,9 +203,10 @@ fun TextSizeRows(settings: AppSettings, update: (SettingsEditor.() -> Unit) -> U
 
 @Composable
 private fun SizePreview() {
-    GlassCard(
+    Surface(
         shape = MaterialTheme.shapes.large,
-        color = Glass.colors.clear,
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(HahoTheme.dimens.divider, MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm),
     ) {
         Column(Modifier.padding(HahoTheme.spacing.lg)) {

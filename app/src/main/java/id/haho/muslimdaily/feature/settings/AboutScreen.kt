@@ -4,6 +4,7 @@ import id.haho.design.glass.GlassAlertDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -65,18 +66,20 @@ fun AboutRoute(onBack: () -> Unit) {
 fun AboutContent(versionName: String = BuildConfig.VERSION_NAME) {
     val context = LocalContext.current
     var shown by remember { mutableStateOf<License?>(null) }
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = HahoTheme.spacing.xxl),
-        verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
-    ) {
-        Column(Modifier.padding(HahoTheme.dimens.screenGutter), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs)) {
-            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
-            Text(stringResource(R.string.methodology_app_version, versionName), color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(stringResource(R.string.about_body), style = HahoTheme.reading.bodyLarge)
-            Text(stringResource(R.string.settings_no_ads), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = HahoTheme.spacing.xxl)) {
+        SettingsGroup(null, Modifier.padding(top = HahoTheme.spacing.md)) {
+            Column(
+                Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg),
+                verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs),
+            ) {
+                Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+                Text(stringResource(R.string.methodology_app_version, versionName), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.about_body), style = HahoTheme.reading.bodyLarge)
+                Text(stringResource(R.string.settings_no_ads), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
         var whatsNew by remember { mutableStateOf(false) }
-        SettingsGroup(null) {
+        SettingsGroup(null, Modifier.padding(top = HahoTheme.spacing.md)) {
             NavigationRow(
                 title = stringResource(R.string.whats_new_settings),
                 summary = stringResource(R.string.whats_new_settings_summary),

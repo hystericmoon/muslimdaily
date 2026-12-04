@@ -29,6 +29,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
 import id.haho.design.component.InfoNote
+import id.haho.design.component.SettingsGroup
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.data.backup.BackupRepository
 import id.haho.design.glass.GlassAlertDialog
@@ -38,8 +39,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -106,27 +105,23 @@ fun MySetsDataContent(
     onBackup: () -> Unit = {},
     onRestore: () -> Unit = {},
 ) {
-    run {
-        Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(HahoTheme.dimens.screenGutter),
-            verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
-        ) {
-            androidx.compose.material3.Text(
-                stringResource(R.string.backup_title),
-                style = androidx.compose.material3.MaterialTheme.typography.titleMedium,
-                color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
-                modifier = Modifier.semantics { heading() },
-            )
-            InfoNote(stringResource(R.string.backup_intro))
-            GlassButton(onClick = onBackup, modifier = Modifier.fillMaxWidth()) {
-                Icon(painterResource(R.drawable.ic_backup), null)
-                Spacer(Modifier.width(HahoTheme.spacing.sm))
-                Text(stringResource(R.string.backup_create))
-            }
-            GlassOutlinedButton(onClick = onRestore, modifier = Modifier.fillMaxWidth()) {
-                Icon(painterResource(R.drawable.ic_settings_backup_restore), null)
-                Spacer(Modifier.width(HahoTheme.spacing.sm))
-                Text(stringResource(R.string.backup_restore))
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = HahoTheme.spacing.xxl)) {
+        SettingsGroup(stringResource(R.string.backup_title)) {
+            Column(
+                Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg),
+                verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
+            ) {
+                InfoNote(stringResource(R.string.backup_intro))
+                GlassButton(onClick = onBackup, modifier = Modifier.fillMaxWidth()) {
+                    Icon(painterResource(R.drawable.ic_backup), null)
+                    Spacer(Modifier.width(HahoTheme.spacing.sm))
+                    Text(stringResource(R.string.backup_create))
+                }
+                GlassOutlinedButton(onClick = onRestore, modifier = Modifier.fillMaxWidth()) {
+                    Icon(painterResource(R.drawable.ic_settings_backup_restore), null)
+                    Spacer(Modifier.width(HahoTheme.spacing.sm))
+                    Text(stringResource(R.string.backup_restore))
+                }
             }
         }
     }
