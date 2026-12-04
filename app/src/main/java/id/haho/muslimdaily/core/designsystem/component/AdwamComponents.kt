@@ -32,6 +32,7 @@ fun AdwamScreen(
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     floatingActionButton: @Composable () -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
+    subtitle: String? = null,
     content: @Composable () -> Unit,
 ) = HahoScreen(
     title = title,
@@ -42,6 +43,7 @@ fun AdwamScreen(
     snackbarHostState = snackbarHostState,
     floatingActionButton = floatingActionButton,
     bottomBar = bottomBar,
+    subtitle = subtitle,
     content = content,
 )
 
