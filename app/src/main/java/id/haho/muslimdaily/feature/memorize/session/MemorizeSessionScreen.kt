@@ -43,7 +43,8 @@ import id.haho.muslimdaily.core.designsystem.component.GlassBarSurface
 import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.glass.GlassTonalButton
 import id.haho.design.glass.GlassButton
-import id.haho.design.glass.GlassCard
+import id.haho.muslimdaily.feature.duas.components.WaslCard
+import id.haho.muslimdaily.feature.duas.components.WaslTileShape
 import android.view.accessibility.AccessibilityManager
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -224,6 +225,7 @@ fun MemorizeSessionScreen(
         val dockMax = maxHeight * DOCK_MAX_SHARE
         Column(Modifier.fillMaxSize()) {
             SessionTopBar(state, actions, meaning, onReading = { readingSheet = true }) { meaning = !meaning }
+            StepProgress(state.step)
             // The dock starts collapsed on every step: the step's main action and status stay in view, the chevron opens
             // the rest. Back closes it first. At 200% font the open dock takes at most 60% of the screen and scrolls inside.
             var dockOpen by rememberSaveable(state.dua.id, state.step) { mutableStateOf(false) }
@@ -429,18 +431,51 @@ internal fun ArabicCard(
     onPlayFrom: ((Int) -> Unit)? = null,
     follow: FollowPhrase? = null,
 ) {
-    Surface(
-        shape = MaterialTheme.shapes.extraLarge,
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
+    WaslCard(shape = WaslTileShape, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(HahoTheme.spacing.xl)) {
             val style = AdwamTheme.arabic.large(state.dua.isQuran)
             if (focus) {
                 PhraseLines(state.dua.arabic, state.dua.phrases, active, style, layout = layout, focusNav = focusNav, onPlayFrom = onPlayFrom, follow = follow)
             } else {
                 HighlightedArabic(state.dua.arabic, state.dua.phrases, active, style)
+            }
+        }
+    }
+}
+
+/**
+ * "Step 2 of 4 · Build" with a four-segment bar: the current step is gold, finished steps are the accent, the rest are
+ * quiet. The words carry the step (the bar is decorative); the label is a live region so each change is announced.
+ */
+@Composable
+private fun StepProgress(step: Step) {
+    val n = step.ordinal + 1
+    val of = Step.entries.size
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.xs),
+        verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs),
+    ) {
+        Text(
+            stringResource(R.string.memorize_step_of, n, of, stringResource(step.labelRes())),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        )
+        Row(Modifier.fillMaxWidth().clearAndSetSemantics {}, horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs)) {
+            Step.entries.forEach { s ->
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .height(4.dp)
+                        .background(
+                            when {
+                                s == step -> HahoTheme.wasl.gold
+                                s.ordinal < step.ordinal -> MaterialTheme.colorScheme.primary
+                                else -> MaterialTheme.colorScheme.surfaceContainerHighest
+                            },
+                            CircleShape,
+                        ),
+                )
             }
         }
     }
@@ -752,7 +787,7 @@ internal fun RecallStep(state: MemorizeUiState, talkBack: Boolean, meaning: Bool
     // With the action row in the dock, the stage and hint level sit above the text instead of taking a row in the dock.
     if (bar) RecallStageLine(state)
     if (meaning) {
-        GlassCard(shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
+        WaslCard(shape = WaslTileShape, modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(HahoTheme.spacing.lg)) { DuaTranslations(state.dua, state.reading) }
         }
     }
@@ -762,7 +797,7 @@ internal fun RecallStep(state: MemorizeUiState, talkBack: Boolean, meaning: Bool
     // Play with gaps needs phrase segments and audio; without them the hints point to the reveal button.
     val gaps = state.segmented && state.hasAudio
     // The text comes first: it is what the learner recites from. The fade controls tune it in the sheet.
-    GlassCard(shape = MaterialTheme.shapes.extraLarge) {
+    WaslCard(shape = WaslTileShape, modifier = Modifier.fillMaxWidth()) {
         RecallText(
             words = state.words,
             hidden = state.hiddenWords,
@@ -1010,7 +1045,7 @@ internal fun RatingCard(rating: Rating, days: Int, suggested: Boolean, onClick: 
     val scheme = MaterialTheme.colorScheme
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(18.dp),
+        shape = WaslTileShape,
         color = if (suggested) scheme.primaryContainer else Color.Transparent,
         contentColor = if (suggested) scheme.onPrimaryContainer else scheme.onSurface,
         border = BorderStroke(if (suggested) 2.dp else 1.dp, if (suggested) scheme.primary else scheme.outline),
@@ -1039,7 +1074,7 @@ private fun Rating.iconRes() = when (this) {
 /** After rating: when the dua comes back, then the next due dua (in a review) or Done. */
 @Composable
 internal fun RatedResult(state: MemorizeUiState, rated: LeitnerState, actions: MemorizeActions) {
-    Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
+    WaslCard(color = MaterialTheme.colorScheme.secondaryContainer, shape = WaslTileShape, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(HahoTheme.spacing.lg).semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
             Text(stringResource(R.string.memorize_scheduled, formatLongDate(rated.due)), style = MaterialTheme.typography.titleMedium)
             // The Leitner box number is an internal detail and means nothing to the reader: only say when it counts as memorized.
@@ -1058,7 +1093,7 @@ internal fun RatedResult(state: MemorizeUiState, rated: LeitnerState, actions: M
 internal fun MarkMissed(state: MemorizeUiState, actions: MemorizeActions) {
     Text(stringResource(R.string.memorize_mark_missed), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
     Text(stringResource(R.string.memorize_mark_missed_hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    GlassCard(shape = MaterialTheme.shapes.extraLarge) {
+    WaslCard(shape = WaslTileShape, modifier = Modifier.fillMaxWidth()) {
         MissedWords(
             words = state.words,
             missed = state.missedWords,

@@ -422,6 +422,7 @@
     <string name="memorize_step_build">Build</string>
     <string name="memorize_step_recall">Recall</string>
     <string name="memorize_step_check">Check</string>
+    <string name="memorize_step_of">Step %1$d of %2$d · %3$s</string>
     <string name="memorize_hint_listen">Listen to the full dua twice while reading the text.</string>
     <string name="memorize_hint_build">The segment grows by one phrase each time. After each loop, repeat it aloud during the pause.</string>
     <string name="memorize_hint_recall">Recite from memory, show the next word if you get stuck, then tap Done. When you recite without help, more words are hidden.</string>
