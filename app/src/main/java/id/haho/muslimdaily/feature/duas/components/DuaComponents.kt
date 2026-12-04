@@ -20,7 +20,6 @@ import id.haho.design.glass.pressScale
 import id.haho.design.glass.GlassBottomSheet
 import id.haho.design.glass.GlassIconButton
 import id.haho.muslimdaily.core.designsystem.component.GlassBarSurface
-import id.haho.design.glass.GlassCard
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -320,7 +319,7 @@ fun HifzToggle(inHifz: Boolean, onToggle: () -> Unit, modifier: Modifier = Modif
  */
 @Composable
 fun DuaToggleHint(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
-    GlassCard(modifier.fillMaxWidth()) {
+    WaslCard(modifier.fillMaxWidth()) {
         Column(Modifier.padding(HahoTheme.dimens.cardPadding), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
                 Icon(painterResource(R.drawable.ic_record_voice_over), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -412,4 +412,60 @@ class RoutineScreenshotTest {
     fun todayGpsExact() = captureVariants("277-today-gps-exact") {
         TodayScreen(TodayPreviewData.ready(), TodayActions())
     }
+
+    // Wasl restyle of the routines, search and run screens, shots 300-309.
+
+    @Test
+    fun waslSearchIdle() = captureVariants("300-wasl-search-idle") {
+        SearchContent("", null, ReadingPrefs(), {}, {}, autoFocus = false)
+    }
+
+    @Test
+    fun waslLibraryRoutines() = captureVariants("301-wasl-library-routines") {
+        DuaLibraryContent(
+            categories,
+            routines = listOf(
+                Routine("1", "Berangkat kerja", listOf("morning_01", "morning_02", "v1")),
+                Routine("3", "Dzikir pagi", DuaPreviewData.duas.map { it.id }),
+            ),
+            previews = DuaPreviewData.duas.associateBy { it.id },
+        ) {}
+    }
+
+    @Test
+    fun waslPickerSearch() = captureVariants("302-wasl-picker-search") {
+        RoutineEditScreen(
+            RoutineEditState(
+                isNew = true, name = "", items = DuaPreviewData.duas.take(1), picking = true,
+                categories = categories, query = "tidur", results = DuaPreviewData.duas,
+            ),
+            onBack = {},
+            actions = RoutineEditActions(),
+        )
+    }
+
+    @Test
+    fun waslPickerCategories() = captureVariants("303-wasl-picker-categories") {
+        val event = categories.first().events.first().id
+        RoutineEditScreen(
+            RoutineEditState(
+                isNew = true, name = "", items = DuaPreviewData.duas.take(1), picking = true,
+                categories = categories, expanded = setOf(event), eventDuas = mapOf(event to DuaPreviewData.duas),
+            ),
+            onBack = {},
+            actions = RoutineEditActions(),
+        )
+    }
+
+    @Test
+    fun waslRunSummary() = captureVariants("304-wasl-run-summary") {
+        val s = run()
+        RunScreen(s.copy(index = s.items.size, counts = listOf(1, 1, 1)), RunActions())
+    }
+
+    @Test
+    fun waslRunFromMemory() = captureVariants("305-wasl-run-from-memory") {
+        val s = run()
+        RunScreen(s.copy(index = 0, fromMemory = true, hifz = setOf(s.duas[0].id)), RunActions())
+    }
 }

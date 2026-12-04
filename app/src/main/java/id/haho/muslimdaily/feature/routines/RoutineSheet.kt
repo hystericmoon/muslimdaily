@@ -21,6 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import id.haho.design.component.SettingsListCard
 import id.haho.design.glass.GlassBottomSheet
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.R
@@ -42,6 +43,7 @@ fun RoutineSheet(
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm).semantics { heading() },
             )
+            SettingsListCard(Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter)) {
             routines.forEach { routine ->
                 val checked = duaId in routine.duaIds
                 Row(
@@ -49,7 +51,7 @@ fun RoutineSheet(
                         .fillMaxWidth()
                         .heightIn(min = HahoTheme.dimens.largeTouchTarget)
                         .toggleable(value = checked, role = Role.Checkbox, onValueChange = { onSetIncluded(routine.id, it) })
-                        .padding(horizontal = HahoTheme.dimens.screenGutter),
+                        .padding(horizontal = HahoTheme.spacing.lg),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Checkbox(checked = checked, onCheckedChange = null)
@@ -62,12 +64,13 @@ fun RoutineSheet(
                     .fillMaxWidth()
                     .heightIn(min = HahoTheme.dimens.largeTouchTarget)
                     .clickable(role = Role.Button) { onDismiss(); onNew() }
-                    .padding(horizontal = HahoTheme.dimens.screenGutter),
+                    .padding(horizontal = HahoTheme.spacing.lg),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(painterResource(R.drawable.ic_add), null, tint = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.width(HahoTheme.spacing.md))
                 Text(stringResource(R.string.routine_new), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary)
+            }
             }
         }
     }

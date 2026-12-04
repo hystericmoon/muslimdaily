@@ -43,6 +43,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import id.haho.muslimdaily.feature.duas.components.CountBadge
 import id.haho.muslimdaily.feature.duas.components.SourceRow
 import id.haho.muslimdaily.feature.duas.components.WaslCard
+import id.haho.muslimdaily.feature.duas.components.WaslTileShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -490,7 +491,7 @@ private fun RunProgressLine(state: RunUiState, current: Int, modifier: Modifier 
     val base = MaterialTheme.colorScheme.surfaceContainerHighest
     val tick = MaterialTheme.colorScheme.outline
     val read = MaterialTheme.colorScheme.primary
-    val gold = AdwamTheme.colors.completeFill
+    val gold = HahoTheme.wasl.gold
     val doneFlags = List(n) { state.isDone(it) }
     Canvas(modifier.fillMaxWidth().height(20.dp).clearAndSetSemantics { }) {
         val y = size.height / 2
@@ -587,10 +588,9 @@ private fun RunCard(state: RunUiState, page: Int, actions: RunActions) {
 /** Stands in for the Arabic of a dua in "My hifz": recite it without looking, then check. */
 @Composable
 private fun FromMemoryPanel(onReveal: () -> Unit) {
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainerHighest,
-        shape = MaterialTheme.shapes.large,
-        border = androidx.compose.foundation.BorderStroke(HahoTheme.dimens.divider, MaterialTheme.colorScheme.outline),
+    WaslCard(
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        shape = WaslTileShape,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(HahoTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
@@ -627,8 +627,10 @@ private fun RecallCheck(onAnswer: (Boolean) -> Unit) {
 @Composable
 private fun SummaryPage(state: RunUiState, actions: RunActions) {
     val all = state.done == state.items.size
+    Box(Modifier.fillMaxSize().padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm)) {
+    WaslCard(Modifier.fillMaxSize(), shape = WaslTileShape) {
     Column(
-        Modifier.fillMaxSize().padding(HahoTheme.spacing.xl),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(HahoTheme.spacing.xl),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.lg, Alignment.CenterVertically),
     ) {
@@ -664,5 +666,7 @@ private fun SummaryPage(state: RunUiState, actions: RunActions) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
+    }
+    }
     }
 }

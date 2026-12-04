@@ -70,7 +70,9 @@ import id.haho.design.glass.DockedBar
 import id.haho.design.glass.Glass
 import id.haho.design.glass.GlassAlertDialog
 import id.haho.design.glass.GlassButton
-import id.haho.design.glass.GlassCard
+import id.haho.muslimdaily.feature.duas.components.WaslCard
+import id.haho.muslimdaily.feature.duas.components.WaslTileShape
+import id.haho.muslimdaily.feature.duas.components.WaslSearchField
 import id.haho.design.glass.GlassTonalButton
 import id.haho.design.glass.chevronRotation
 import id.haho.design.theme.HahoTheme
@@ -337,15 +339,17 @@ private fun PickerContent(state: RoutineEditState, actions: RoutineEditActions) 
     LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(bottom = HahoTheme.spacing.xxl)) {
         item(key = "search") {
             Column(Modifier.padding(horizontal = gutter, vertical = HahoTheme.spacing.sm), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-                HahoTextField(
-                    value = state.query,
-                    onValueChange = actions.onSearch,
-                    label = { Text(stringResource(R.string.search_hint)) },
-                    supportingText = { Text(stringResource(R.string.search_supporting)) },
-                    leadingIcon = { Icon(painterResource(R.drawable.ic_search), null) },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                    modifier = Modifier.fillMaxWidth(),
+                WaslSearchField(
+                    query = state.query,
+                    onQueryChange = actions.onSearch,
+                    label = stringResource(R.string.search_hint),
+                    clearLabel = stringResource(R.string.action_clear),
+                )
+                Text(
+                    stringResource(R.string.search_supporting),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = HahoTheme.spacing.lg),
                 )
                 Text(
                     pluralStringResource(R.plurals.routine_selected, selected.size, selected.size),
@@ -366,7 +370,7 @@ private fun PickerContent(state: RoutineEditState, actions: RoutineEditActions) 
             state.categories.forEach { category ->
                 item(key = "c:" + category.id) { SectionHeader(category.label) }
                 item(key = "cc:" + category.id) {
-                    GlassCard(Modifier.fillMaxWidth().padding(horizontal = gutter)) {
+                    WaslCard(Modifier.fillMaxWidth().padding(horizontal = gutter), shape = WaslTileShape) {
                         Column {
                             category.events.forEachIndexed { i, event ->
                                 if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)

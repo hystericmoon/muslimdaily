@@ -13,6 +13,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import id.haho.design.component.isLargeFontScale
 import id.haho.muslimdaily.core.designsystem.component.ArabicText
 import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
+import id.haho.muslimdaily.feature.duas.components.WaslSearchButton
 import id.haho.muslimdaily.feature.duas.components.WaslTileShape
 import id.haho.muslimdaily.domain.prayer.PrayerCalculator
 import id.haho.muslimdaily.domain.myset.ActiveSet
@@ -315,7 +316,7 @@ fun DuaLibraryContent(
     onOpenEvent: (String) -> Unit,
 ) {
     Column(Modifier.fillMaxSize()) {
-        if (onSearch != null) SearchField(onSearch, Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm))
+        if (onSearch != null) WaslSearchButton(stringResource(R.string.search_hint), onSearch, Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm))
         val header = @Composable { modifier: Modifier ->
             Column(modifier, verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
                 if (nowCard != null) NowSection(nowCard, onOpen = { onOpenEvent(nowCard.event.id) }, onStart = { onStartEvent(nowCard.event.id) })
@@ -407,27 +408,6 @@ private fun NowCard(card: NowCardState, onOpen: () -> Unit, onStart: () -> Unit)
                     start()
                 }
             }
-        }
-    }
-}
-
-/** The search field of the Wasl design: a pill that opens the search page. */
-@Composable
-private fun SearchField(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Surface(
-        onClick = onClick,
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        border = BorderStroke(HahoTheme.dimens.divider, MaterialTheme.colorScheme.outlineVariant),
-        modifier = modifier.fillMaxWidth().semantics { role = Role.Button },
-    ) {
-        Row(
-            Modifier.heightIn(min = 56.dp).padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.sm),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
-        ) {
-            Icon(painterResource(R.drawable.ic_search), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(stringResource(R.string.search_hint), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

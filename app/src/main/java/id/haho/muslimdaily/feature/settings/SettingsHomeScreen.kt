@@ -3,6 +3,7 @@ package id.haho.muslimdaily.feature.settings
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
+import id.haho.muslimdaily.feature.duas.components.WaslSearchField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -215,9 +216,11 @@ fun SettingsHomeContent(
     val results = filterSettings(rows, query) { it.searchText }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = HahoTheme.spacing.xxl)) {
         item {
-            SettingsSearchField(
+            WaslSearchField(
                 query,
                 { query = it },
+                stringResource(R.string.settings_search_placeholder),
+                stringResource(R.string.settings_search_clear),
                 Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm),
             )
         }
@@ -254,50 +257,6 @@ fun SettingsHomeContent(
                     Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm),
                 ) {
                     results.forEach { HomeRowItem(it, caption = it.group) }
-                }
-            }
-        }
-    }
-}
-
-/** The Wasl search pill: 56dp, surfaceContainerHigh, with a clear button once there is text. */
-@Composable
-private fun SettingsSearchField(query: String, onQueryChange: (String) -> Unit, modifier: Modifier = Modifier) {
-    val label = stringResource(R.string.settings_search_placeholder)
-    val focus = LocalFocusManager.current
-    Surface(
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        border = BorderStroke(HahoTheme.dimens.divider, MaterialTheme.colorScheme.outlineVariant),
-        modifier = modifier.fillMaxWidth(),
-    ) {
-        Row(
-            Modifier.heightIn(min = 56.dp).padding(start = HahoTheme.spacing.lg, end = HahoTheme.spacing.xs),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
-        ) {
-            Icon(painterResource(R.drawable.ic_search), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-            BasicTextField(
-                value = query,
-                onValueChange = onQueryChange,
-                singleLine = true,
-                textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
-                modifier = Modifier.weight(1f).semantics { contentDescription = label },
-                decorationBox = { inner ->
-                    Box(Modifier.heightIn(min = 56.dp), contentAlignment = Alignment.CenterStart) {
-                        if (query.isEmpty()) {
-                            Text(label, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
-                        }
-                        inner()
-                    }
-                },
-            )
-            if (query.isNotEmpty()) {
-                IconButton(onClick = { onQueryChange("") }) {
-                    Icon(painterResource(R.drawable.ic_close), stringResource(R.string.settings_search_clear))
                 }
             }
         }
