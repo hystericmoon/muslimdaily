@@ -1101,6 +1101,13 @@
     <string name="whats_new_ok">OK</string>
     <string name="whats_new_settings">What\'s new</string>
     <string name="whats_new_settings_summary">Changes in this version</string>
+    <string-array name="whats_new_1_27_0">
+        <item>Duas: a \"Now\" card offers the duas that fit the time, such as the morning adhkar after Fajr or the duas before sleep at night.</item>
+        <item>Dua categories are now a grid, and each category has its own page with its occasions.</item>
+        <item>On a dua\'s page, see where it sits (for example 2 of 5) and move to the previous or next dua without going back to the list.</item>
+        <item>Search: words to try, and matching words marked in the translation and transliteration.</item>
+        <item>Settings can be searched, for example \"adhan\" or \"theme\", and show as a tidier list. The calculation method now sits beside the prayer schedule, and Memorize shows how many duas you have.</item>
+    </string-array>
     <string-array name="whats_new_1_26_0">
         <item>A new look, Wasl: eight refreshed colour palettes (Zellige, Sogan Indigo, Emerald, Stone, Olive, Rose, Violet, Terracotta). Your colour choice is kept.</item>
         <item>Four tabs: Today, Duas, Memorize and Tools. Settings now opens from the gear at the top right.</item>
