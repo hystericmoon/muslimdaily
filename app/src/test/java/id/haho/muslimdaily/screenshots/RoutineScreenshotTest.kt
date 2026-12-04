@@ -26,6 +26,12 @@ import id.haho.muslimdaily.feature.today.TodayPreviewData
 import id.haho.muslimdaily.feature.today.TodayScreen
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.unit.dp
+import id.haho.muslimdaily.data.review.ReviewItem
+import id.haho.muslimdaily.domain.memorize.LeitnerState
+import id.haho.muslimdaily.feature.duas.search.SearchContent
+import id.haho.muslimdaily.feature.memorize.HifzEntry
+import id.haho.muslimdaily.feature.memorize.MemorizeHomeContent
+import id.haho.muslimdaily.feature.memorize.MemorizeHomeState
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
@@ -247,5 +253,34 @@ class RoutineScreenshotTest {
             ),
             ToolsActions(),
         )
+    }
+
+    @Test
+    fun searchIdleChips() = captureVariants("205-search-idle") {
+        SearchContent("", null, ReadingPrefs(), {}, {}, autoFocus = false)
+    }
+
+    @Test
+    fun searchResultsHighlight() = captureVariants("207-search-highlight") {
+        SearchContent("doa", DuaPreviewData.duas.take(2), ReadingPrefs(), {}, {}, autoFocus = false)
+    }
+
+    @Test
+    fun hifzHomeCount() = captureVariants("208-memorize-count") {
+        val today = LocalDate.of(2026, 10, 21)
+        MemorizeHomeContent(
+            MemorizeHomeState(
+                today,
+                listOf(
+                    HifzEntry(ReviewItem("a", LeitnerState(2, today), today.minusDays(3)), DuaPreviewData.dua("a", 1), "Bangun tidur", due = true),
+                    HifzEntry(ReviewItem("b", LeitnerState(5, today.plusDays(21)), today.minusDays(9)), DuaPreviewData.dua("b", 2), "Dzikir pagi", due = false),
+                ),
+            ),
+        ) { _, _ -> }
+    }
+
+    @Test
+    fun todayScheduleMethod() = captureVariants("209-today-schedule-method") {
+        TodayScreen(TodayPreviewData.ready(), TodayActions())
     }
 }

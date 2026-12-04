@@ -1,6 +1,21 @@
 package id.haho.muslimdaily.feature.duas.search
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Surface
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -113,13 +128,13 @@ fun SearchContent(
                         }
                     }
                 },
-                supportingText = { Text(stringResource(R.string.search_supporting)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 modifier = Modifier.fillMaxWidth().focusRequester(focus),
             )
         }
         when {
+            query.trim().length < 2 -> item { SearchIdle(onQueryChange) }
             results == null -> Unit
             results.isEmpty() -> item {
                 EmptyState(
@@ -137,7 +152,42 @@ fun SearchContent(
                         modifier = Modifier.padding(top = HahoTheme.spacing.xs).semantics { liveRegion = LiveRegionMode.Polite },
                     )
                 }
-                items(results, key = { it.id }) { dua -> DuaCard(dua, prefs, onClick = { onOpenDua(dua.id) }, modifier = Modifier.animateItem()) }
+                items(results, key = { it.id }) { dua -> DuaCard(dua, prefs, onClick = { onOpenDua(dua.id) }, modifier = Modifier.animateItem(), highlight = query) }
+            }
+        }
+    }
+}
+
+/** Shown for fewer than two characters: what can be typed, and a few words to try. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SearchIdle(onPick: (String) -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = HahoTheme.spacing.xs)) {
+        Text(
+            stringResource(R.string.search_supporting),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            stringResource(R.string.search_try),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = HahoTheme.spacing.lg, bottom = HahoTheme.spacing.xs).semantics { heading() },
+        )
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+            stringArrayResource(R.array.search_suggestions).forEach { word ->
+                Surface(
+                    onClick = { onPick(word) },
+                    shape = CircleShape,
+                    color = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    modifier = Modifier.heightIn(min = 48.dp).semantics { role = Role.Button },
+                ) {
+                    Box(Modifier.heightIn(min = 48.dp).padding(horizontal = HahoTheme.spacing.lg), contentAlignment = Alignment.Center) {
+                        Text(word, style = MaterialTheme.typography.labelLarge)
+                    }
+                }
             }
         }
     }

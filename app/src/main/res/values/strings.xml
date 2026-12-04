@@ -313,6 +313,13 @@
     <string name="search_title">Cari doa</string>
     <string name="search_hint">Cari doa</string>
     <string name="search_supporting">Kata dalam Arab, Indonesia, atau Inggris. Harakat tidak perlu diketik.</string>
+    <string name="search_try">Coba</string>
+    <string-array name="search_suggestions">
+        <item>tidur</item>
+        <item>masjid</item>
+        <item>Bukhari</item>
+        <item>safar</item>
+    </string-array>
     <string name="search_empty_title">Tidak ditemukan</string>
     <string name="search_empty_body">Coba kata lain atau ejaan yang berbeda.</string>
     <plurals name="search_count">

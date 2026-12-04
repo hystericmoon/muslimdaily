@@ -50,6 +50,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -100,14 +101,22 @@ fun gradeLabel(dua: Dua): String {
 
 /** Translations and transliteration below the Arabic, per the reader's settings. */
 @Composable
-fun DuaTranslations(dua: Dua, prefs: ReadingPrefs, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE) {
+fun DuaTranslations(
+    dua: Dua,
+    prefs: ReadingPrefs,
+    modifier: Modifier = Modifier,
+    maxLines: Int = Int.MAX_VALUE,
+    /** The search query whose matches get a gold wash (translation and transliteration only, never the Arabic). */
+    highlight: String? = null,
+) {
     val reading = HahoTheme.reading
+    val mark = HahoTheme.wasl.gold.copy(alpha = id.haho.design.theme.WASL_MARK_ALPHA)
     // The translator's glosses in brackets read as asides: smaller, secondary colour.
     val noteColor = MaterialTheme.colorScheme.onSurfaceVariant
     Column(modifier, verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
         if (prefs.transliteration && dua.transliteration.isNotBlank()) {
             Text(
-                dua.transliteration,
+                androidx.compose.ui.text.AnnotatedString(dua.transliteration).withSearchHighlight(highlight, mark, MaterialTheme.colorScheme.onSurface),
                 style = reading.bodyLarge.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -126,7 +135,7 @@ fun DuaTranslations(dua: Dua, prefs: ReadingPrefs, modifier: Modifier = Modifier
                         pop()
                     },
                     noteColor,
-                ),
+                ).withSearchHighlight(highlight, mark),
                 style = reading.bodyLarge,
                 maxLines = maxLines,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -142,7 +151,7 @@ fun DuaTranslations(dua: Dua, prefs: ReadingPrefs, modifier: Modifier = Modifier
                         pop()
                     },
                     noteColor,
-                ),
+                ).withSearchHighlight(highlight, mark, if (showId) MaterialTheme.colorScheme.onSurface else Color.Unspecified),
                 style = reading.bodyLarge,
                 color = if (showId) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
                 maxLines = maxLines,
@@ -260,6 +269,8 @@ fun DuaCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     header: (@Composable () -> Unit)? = null,
+    /** The search query to mark in the translation; only the search screen passes it. */
+    highlight: String? = null,
 ) {
     val press = remember { MutableInteractionSource() }
     WaslCard(modifier = modifier.fillMaxWidth().pressScale(press, pressed = 0.985f)) {
@@ -278,7 +289,7 @@ fun DuaCard(
             if (header != null) header() else dua.count?.let { CountBadge(it) }
             // A preview: long texts (e.g. Ayat al-Kursi) are clamped; the detail shows them in full.
             ArabicText(dua.arabic, style = AdwamTheme.arabic.body(dua.isQuran), maxLines = CARD_ARABIC_LINES, clampToWords = true)
-            DuaTranslations(dua, prefs, maxLines = CARD_TRANSLATION_LINES)
+            DuaTranslations(dua, prefs, maxLines = CARD_TRANSLATION_LINES, highlight = highlight)
         }
     }
 }

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.FlowRowScope
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.annotation.StringRes
@@ -359,7 +360,6 @@ private fun TodayContent(data: TodayData, actions: TodayActions, initialSheet: P
             Row(Modifier.widthIn(max = 1280.dp).fillMaxSize()) {
                 LazyColumn(Modifier.weight(1f).fillMaxSize().statusBarsPadding(), contentPadding = bottom) {
                     glanceItems(data, actions, routines, widgetAlarmNote, headerFocus)
-                    otherItems(data, actions)
                 }
                 LazyColumn(Modifier.weight(1f).fillMaxSize().statusBarsPadding(), contentPadding = bottom) {
                     item(key = "pane-top") { Spacer(Modifier.height(HahoTheme.spacing.lg)) }
@@ -371,7 +371,6 @@ private fun TodayContent(data: TodayData, actions: TodayActions, initialSheet: P
             LazyColumn(Modifier.widthIn(max = HahoTheme.dimens.maxContentWidth).fillMaxSize().statusBarsPadding(), contentPadding = bottom) {
                 glanceItems(data, actions, routines, widgetAlarmNote, headerFocus)
                 scheduleItems(data, actions, onOpenPrayer, afterNote)
-                otherItems(data, actions)
             }
         }
     }
@@ -445,7 +444,25 @@ private fun LazyListScope.scheduleItems(
     headerFocus: FocusRequester,
 ) {
     item(key = "schedule-header") {
-        SectionHeader(stringResource(R.string.today_schedule), Modifier.focusRequester(headerFocus).focusable())
+        val method = stringResource(R.string.today_method_footer, stringResource(data.method.labelRes()), stringResource(data.asr.labelRes()))
+        val change = stringResource(R.string.today_change_method)
+        SectionHeader(
+            stringResource(R.string.today_schedule),
+            Modifier.focusRequester(headerFocus).focusable(),
+            trailing = {
+                // Also the way to the calculation settings (the old footer's button).
+                Text(
+                    method,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .clickable(onClickLabel = change, role = Role.Button, onClick = actions.onOpenPrayerSettings)
+                        .padding(horizontal = HahoTheme.spacing.sm)
+                        .wrapContentHeight(Alignment.CenterVertically),
+                )
+            },
+        )
     }
     item(key = "schedule") {
         TodayTimeline(
@@ -462,10 +479,6 @@ private fun LazyListScope.scheduleItems(
             icon = R.drawable.ic_lock,
         )
     }
-}
-
-private fun LazyListScope.otherItems(data: TodayData, actions: TodayActions) {
-    item(key = "footer") { MethodFooter(data, actions.onOpenPrayerSettings) }
 }
 
 @Composable
@@ -645,23 +658,6 @@ private fun AdhkarCardView(card: AdhkarCard, data: TodayData, actions: TodayActi
                 val label = stringResource(if (resume) R.string.action_resume else R.string.action_start)
                 GlassButton(onClick = { actions.onStartAdhkar(card.eventId) }) { Text(label) }
             }
-        }
-    }
-}
-
-@Composable
-private fun MethodFooter(data: TodayData, onOpenPrayerSettings: () -> Unit) {
-    Column(
-        Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.lg),
-        horizontalAlignment = Alignment.Start,
-    ) {
-        Text(
-            stringResource(R.string.today_method_footer, stringResource(data.method.labelRes()), stringResource(data.asr.labelRes())),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        TextButton(onClick = onOpenPrayerSettings) {
-            Text(stringResource(R.string.today_change_method))
         }
     }
 }
