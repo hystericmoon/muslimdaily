@@ -2,6 +2,7 @@ package id.haho.muslimdaily.feature.today
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -16,9 +17,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
 import id.haho.design.component.ListRow
 import id.haho.design.component.SectionHeader
 import id.haho.design.component.SettingsListCard
+import id.haho.design.component.SwitchRow
 import id.haho.design.glass.WaslBottomSheet
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.R
@@ -41,6 +44,8 @@ internal fun PlacesSheet(
     onUseGps: () -> Unit,
     onSwitchPlace: (String) -> Unit,
     onManage: () -> Unit,
+    travelMode: Boolean,
+    onSetTravelMode: (Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
     WaslBottomSheet(onDismissRequest = onDismiss) {
@@ -70,6 +75,14 @@ internal fun PlacesSheet(
                     headline = stringResource(R.string.today_places_manage),
                     leading = { Icon(painterResource(R.drawable.ic_settings), null) },
                     modifier = Modifier.clickable(role = Role.Button, onClick = { onManage(); onDismiss() }),
+                )
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                SwitchRow(
+                    title = stringResource(R.string.settings_travel_mode),
+                    summary = stringResource(R.string.settings_travel_mode_summary),
+                    checked = travelMode,
+                    onCheckedChange = onSetTravelMode,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                 )
             }
         }

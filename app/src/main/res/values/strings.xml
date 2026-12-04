@@ -100,6 +100,9 @@
     <string name="today_places_change">Ganti lokasi</string>
     <string name="today_places_title">Pilih lokasi</string>
     <string name="today_places_gps">Lokasi saat ini (GPS)</string>
+    <string name="today_chip_travel">%s · Safar</string>
+    <string name="today_location_chip_travel">Lokasi: %s, mode safar aktif</string>
+    <string name="today_rawatib_hidden_travel">Rawatib disembunyikan · safar</string>
     <string name="today_places_manage">Kelola tempat</string>
     <string name="today_travel_chip">Mode safar</string>
     <string name="today_no_location_title">Lokasi belum diatur</string>
@@ -1077,6 +1080,12 @@
     <string name="whats_new_ok">Oke</string>
     <string name="whats_new_settings">Apa yang baru</string>
     <string name="whats_new_settings_summary">Perubahan di versi ini</string>
+    <string-array name="whats_new_1_29_0">
+        <item>Tampilan baru Wasl kini ada di semua layar: sesi Hafalan dengan bilah langkahnya, Alat (Jadwal, Kiblat, Dzikir, Masjid terdekat), pencarian doa, momen, bacaan, rutinitas, semua Pengaturan, Pengenalan, lembar Hari ini, widget, dan kartu bagikan.</item>
+        <item>Tombol di layar bacaan tidak lagi terpotong pada teks besar.</item>
+        <item>Mode safar kini ada di label tempat: ketuk label, lalu nyalakan sakelarnya. Saat aktif, label terisi dan bertuliskan \"Safar\".</item>
+        <item>Jadwal menyebut \"Rawatib disembunyikan · safar\" bila rawatib disembunyikan.</item>
+    </string-array>
     <string-array name="whats_new_1_28_0">
         <item>Hari ini: ketuk label tempat untuk berpindah antar tempat tersimpan lewat lembar pilihan.</item>
         <item>Hari ini: label \"GPS, tepat\" muncul bila lokasi berasal dari GPS.</item>

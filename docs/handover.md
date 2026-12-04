@@ -7,20 +7,19 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 4 Dec 2026 WIB (release 1.28.0: Today places, island fling, guided session removed; owner decisions of 4 Dec).
+Last updated: 4 Dec 2026 WIB (release 1.29.0: Wasl restyle of all screens and Travel mode in the place chip).
 
 ## In flight
 
 - **Wasl overhaul shipped in 1.26.0 (overnight 3-4 Dec, owner's standing approval)**: (a) palettes #318 (`design/tools/color/palettes_to_kotlin.py` from `tools/prototype/palettes.json` `after`; `HahoTheme.wasl` gold, forbidden-time band, `DayPhase` tints; three light accents darkened for 4.5:1, `docs/accent.md`), (b) four tabs + Alat + gear #319, (c) Today #320, (d) Doa #321, (e) Hafalan #322, (f)+(g) Alat tools and Settings #323 (one PR to beat the 05:00 cutoff), release #324. Decided on the owner's behalf: English palette names (Sogan Indigo, Emerald, Stone, Violet, Terracotta); no tab highlighted while Settings is open; Today's tool tiles and hero Kiblat/Masjid buttons removed (now in Alat); the per-prayer sheet uses the existing Suara/Senyap/Mati labels. The items left out ("Not built") shipped in 1.27.0 (#325, history). Owner to check on the phone: everything above, 200% text and TalkBack on the new screens.
 - **1.25.0 phone check: the owner's feedback has not arrived** (their message held the placeholder `[paste what you see]`). Ask once more. Items: solid band over the status bar, the full-width card window blocking touches beside the card, haptics on the overlay, adhan under alarms-only, Today tiles at 200% text, Islamic date reminder once, island swipe and tap from other apps, TalkBack Close, the arc at night and after Isya, glow heat and battery, timetable share as PNG and PDF, the 3 to 4 database update keeping data (1.24.0), the 1.22.0 dark accents (`docs/accent.md`), Qibla back overlap (#209), older items in history, "Shipped" 1.16.0 to 1.20.0. Fixes go in one patch (1.25.1) unless a feature is added.
-- **Left out on purpose**: Maulid, Isra Mi'raj and Nisfu Sya'ban in Islamic dates are a firm NO (owner, 4 Dec 2026: not sahih), not an open question; Travel mode stays a toggle chip on Today; no silencer unit test (needs the Android DND manager).
+- **Left out on purpose**: Maulid, Isra Mi'raj and Nisfu Sya'ban in Islamic dates are a firm NO (owner, 4 Dec 2026: not sahih), not an open question; Travel mode is now inside the place chip (owner chose option B, 4 Dec; shipped in 1.29.0), no separate chip; no silencer unit test (needs the Android DND manager).
 - **Small follow-ups (not done)**: Promo media is stale (pre-Wasl UI in all 34 posts); on hold (owner, 4 Dec 2026). LinkedIn post for 1.19 waits for the owner's device screenshots. Done after 1.27.0 (PR "Guided delete, island fling, Today places"): GuidedSession deleted (`advancedDuas` kept for old backups; shots 233-235 now show the real RECALL/CHECK tabs, which carry no Wasl gold bar), island closes on a 1000 dp/s fling, Today chip opens a place sheet, "GPS, tepat" label. Prayer-time accuracy closed: `tools/compare_equran.py` (myQuran v2) found all 7 cities within ±1 min of Kemenag, 1-7 Dec 2026, so no kecamatan picker.
 - **Owner housekeeping**: delete the secret `HAHO_DESIGN_DEPLOY_KEY` (now unused) and the stray branches `claude/handover-1-19-0`, `claude/saved-places-dhikr-1-24-0`, `claude/undo-remove-island-haptics-1-24-1`, `claude/notion-promo-batch-1-o2p0c4` (merged), plus ~50 old merged `claude/*` branches (the cloud proxy refuses `git push --delete`).
 
 ## Next work
 
-1. Restyle every screen not yet in the Wasl style (owner, 4 Dec 2026: yes, including the Hafalan RECALL/CHECK tabs, shots 233-235). Work in progress, next PR.
-2. Owner's phone check of 1.28.0 and 1.27.0 (Wasl, Now card, categories, prev/next, search, settings search, place sheet, island fling) and the outstanding 1.25.0 items; fixes in 1.28.1.
+1. Owner's phone check of 1.29.0 (the Wasl restyle of all screens, Travel mode in the place chip, reading-screen button at large text); the owner brings screenshots and comments, fixes go in 1.29.1. Then the outstanding 1.28.0, 1.27.0 and 1.25.0 items above.
 
 ## Promo campaign (6 Nov)
 

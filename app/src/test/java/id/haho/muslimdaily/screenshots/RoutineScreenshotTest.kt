@@ -413,6 +413,25 @@ class RoutineScreenshotTest {
         TodayScreen(TodayPreviewData.ready(), TodayActions())
     }
 
+    // Travel mode inside the place chip, shots 330-332.
+
+    @Test
+    fun todayTravelChip() = captureVariants("330-today-travel-chip") {
+        TodayScreen(TodayPreviewData.ready(settings = manualSettings.copy(travelMode = true)), TodayActions(), places = savedPlaces)
+    }
+
+    @Test
+    @Config(qualifiers = "id-w400dp-h900dp-xhdpi")
+    fun todayPlaceSheetTravelOff() = captureVariants("331-today-place-sheet-travel-off") {
+        TodayScreen(TodayPreviewData.ready(settings = manualSettings), TodayActions(), places = savedPlaces, initialPlaceSheet = true)
+    }
+
+    @Test
+    @Config(qualifiers = "id-w400dp-h900dp-xhdpi")
+    fun todayPlaceSheetTravelOn() = captureVariants("332-today-place-sheet-travel-on") {
+        TodayScreen(TodayPreviewData.ready(settings = manualSettings.copy(travelMode = true)), TodayActions(), places = savedPlaces, initialPlaceSheet = true)
+    }
+
     // Wasl restyle of the routines, search and run screens, shots 300-309.
 
     @Test
