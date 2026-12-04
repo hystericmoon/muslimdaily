@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -54,9 +55,8 @@ import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
 import id.haho.design.component.EmptyState
 import id.haho.design.component.InfoNote
-import id.haho.design.glass.Glass
 import id.haho.design.glass.GlassButton
-import id.haho.design.glass.GlassCard
+import id.haho.design.component.SectionHeader
 import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.glass.GlassTonalButton
 import id.haho.design.theme.HahoTheme
@@ -64,6 +64,9 @@ import id.haho.muslimdaily.core.ui.durationLabel
 import id.haho.muslimdaily.core.ui.labelRes
 import id.haho.muslimdaily.core.ui.rememberTimeFormatter
 import id.haho.muslimdaily.data.mosque.Mosque
+import id.haho.muslimdaily.feature.duas.components.IconTile
+import id.haho.muslimdaily.feature.duas.components.WaslCard
+import id.haho.muslimdaily.feature.duas.components.WaslTileShape
 import java.text.NumberFormat
 import java.time.Duration
 import kotlin.math.ceil
@@ -188,7 +191,10 @@ private fun MosqueList(state: MosqueUiState.Ready, header: MosqueHeader?, canOpe
         contentPadding = PaddingValues(start = gutter, end = gutter, bottom = HahoTheme.spacing.xxl),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
-        header?.let { h -> item { NextPrayerCard(h) } }
+        header?.let { h ->
+            item { SectionHeader(stringResource(R.string.today_next), Modifier.offset(x = -gutter)) }
+            item { NextPrayerCard(h) }
+        }
         item { OriginNote(state.origin, actions) }
         if (state.mosques.isEmpty()) {
             item {
@@ -200,7 +206,7 @@ private fun MosqueList(state: MosqueUiState.Ready, header: MosqueHeader?, canOpe
             }
         } else {
             item {
-                GlassCard(Modifier.fillMaxWidth()) {
+                WaslCard(Modifier.fillMaxWidth(), shape = WaslTileShape) {
                     Column {
                         state.mosques.forEachIndexed { i, m ->
                             if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
@@ -237,14 +243,25 @@ private fun NextPrayerCard(h: MosqueHeader) {
     val time = rememberTimeFormatter()
     val name = stringResource(h.next.prayer.labelRes())
     val left = Duration.between(h.now, h.next.time)
-    GlassCard(Modifier.fillMaxWidth(), color = Glass.colors.tinted, contentColor = Glass.colors.onTinted) {
-        Column(Modifier.padding(HahoTheme.spacing.lg).semantics(mergeDescendants = true) {}) {
-            Text(stringResource(R.string.today_next), style = MaterialTheme.typography.labelLarge)
-            Text(
-                stringResource(R.string.notif_next_prayer_title, name, time.format(h.next.time, h.zone)),
-                style = MaterialTheme.typography.headlineSmall,
-            )
-            Text(stringResource(R.string.countdown_in, durationLabel(left)), style = MaterialTheme.typography.bodyMedium)
+    WaslCard(Modifier.fillMaxWidth(), shape = WaslTileShape) {
+        Row(
+            Modifier.padding(HahoTheme.spacing.lg).semantics(mergeDescendants = true) {},
+            verticalAlignment = Alignment.Top,
+            horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
+        ) {
+            // The one gold mark: the prayer coming up.
+            Box(Modifier.padding(top = 10.dp).size(8.dp).clip(CircleShape).background(HahoTheme.wasl.gold))
+            Column {
+                Text(
+                    stringResource(R.string.notif_next_prayer_title, name, time.format(h.next.time, h.zone)),
+                    style = MaterialTheme.typography.titleLarge,
+                )
+                Text(
+                    stringResource(R.string.countdown_in, durationLabel(left)),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }
@@ -293,12 +310,7 @@ private fun MosqueRow(m: Mosque, actions: MosqueActions) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
-        Box(
-            Modifier.size(40.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(painterResource(R.drawable.ic_mosque), null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(HahoTheme.dimens.icon))
-        }
+        IconTile(R.drawable.ic_mosque)
         details(Modifier.weight(1f))
         // Icon-only, 48 dp: the name keeps the width at large text, so nothing needs to stack.
         IconButton(onClick = { actions.onDirections(m) }, modifier = Modifier.size(48.dp)) {

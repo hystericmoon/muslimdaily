@@ -3,6 +3,8 @@ package id.haho.muslimdaily.feature.qibla
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import id.haho.muslimdaily.feature.duas.components.WaslCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -179,7 +181,7 @@ private fun Ready(state: QiblaUiState.Ready) {
                     guidance,
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold,
-                    color = if (aligned) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                    color = if (aligned) HahoTheme.wasl.goldText else MaterialTheme.colorScheme.onSurface,
                     textAlign = TextAlign.Center,
                     // Announced in 15° steps, not on every sensor reading.
                     modifier = Modifier.semantics {
@@ -199,37 +201,35 @@ private fun Ready(state: QiblaUiState.Ready) {
     }
 }
 
-/** A tertiary-container note, as the prototype's "rcard". */
+/** A flat Wasl card with the note. */
 @Composable
 private fun NoteCard(text: String) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.shapes.large)
-            .padding(HahoTheme.spacing.md),
-        horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
-    ) {
-        Icon(painterResource(R.drawable.ic_info), null, tint = MaterialTheme.colorScheme.onTertiaryContainer)
-        Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onTertiaryContainer)
+    WaslCard(Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(HahoTheme.spacing.md), horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+            Icon(painterResource(R.drawable.ic_info), null, tint = MaterialTheme.colorScheme.primary)
+            Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }
 
 /** The compass is unreliable: a wrong direction is the cost, so this is not styled as a hint. */
 @Composable
 private fun CalibrateWarning() {
+    val wasl = HahoTheme.wasl
     Row(
         Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.errorContainer, MaterialTheme.shapes.medium)
+            .background(wasl.warnContainer, MaterialTheme.shapes.large)
+            .border(HahoTheme.dimens.divider, wasl.warnLine, MaterialTheme.shapes.large)
             .padding(HahoTheme.spacing.md),
         horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(painterResource(R.drawable.ic_info), null, tint = MaterialTheme.colorScheme.onErrorContainer)
+        Icon(painterResource(R.drawable.ic_info), null, tint = wasl.onWarnContainer)
         Text(
             stringResource(R.string.qibla_calibrate),
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onErrorContainer,
+            color = wasl.onWarnContainer,
         )
     }
 }
@@ -258,7 +258,7 @@ private fun Dial(heading: Double, bearing: Double, aligned: Boolean, modifier: M
         val r = size.minDimension / 2f
         val c = center
         drawCircle(dialFill, r)
-        drawCircle(colors.outlineVariant, r, style = Stroke(1.dp.toPx()))
+        if (aligned) drawCircle(gold, r - 1.5.dp.toPx(), style = Stroke(3.dp.toPx())) else drawCircle(colors.outlineVariant, r, style = Stroke(1.dp.toPx()))
         rotate(rotation, c) {
             for (deg in 0 until 360 step 10) {
                 val major = deg % 30 == 0
@@ -297,7 +297,7 @@ private fun Dial(heading: Double, bearing: Double, aligned: Boolean, modifier: M
             lineTo(c.x + 10.dp.toPx(), c.y - r + 16.dp.toPx())
             close()
         }
-        drawPath(pointer, if (aligned) colors.primary else colors.onSurface)
+        drawPath(pointer, if (aligned) gold else colors.onSurface)
         // Needle: a kite from the centre toward the phone's top edge, as in the prototype.
         val needle = Path().apply {
             moveTo(c.x, c.y - r * 0.57f)

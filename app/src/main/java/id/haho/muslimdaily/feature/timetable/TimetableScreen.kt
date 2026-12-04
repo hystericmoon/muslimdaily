@@ -12,7 +12,10 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
@@ -59,7 +62,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.design.component.EmptyState
 import id.haho.design.component.InfoNote
 import id.haho.design.glass.GlassButton
-import id.haho.design.glass.GlassCard
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
@@ -73,6 +75,7 @@ import id.haho.muslimdaily.data.settings.SettingsRepository
 import id.haho.muslimdaily.domain.prayer.PrayerCalculator
 import id.haho.muslimdaily.domain.prayer.Timetable
 import id.haho.muslimdaily.domain.prayer.TimetableRow
+import id.haho.muslimdaily.feature.duas.components.WaslCard
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -212,7 +215,7 @@ fun TimetableContent(
         }
         item { PeriodHeader(state, onPrevious, onNext, Modifier.padding(horizontal = gutter)) }
         item {
-            GlassCard(Modifier.fillMaxWidth().padding(horizontal = gutter)) {
+            WaslCard(Modifier.fillMaxWidth().padding(horizontal = gutter)) {
                 TimetableTable(state, time, Modifier.padding(vertical = HahoTheme.spacing.sm))
             }
         }
@@ -334,11 +337,16 @@ private fun TimetableLine(row: TimetableRow, state: TimetableUiState.Ready, time
         Modifier
             .then(if (isToday) Modifier.clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.primaryContainer) else Modifier)
             .semantics(mergeDescendants = true) { contentDescription = description }
+            .heightIn(min = 48.dp)
             .padding(vertical = HahoTheme.spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.width(dateWidth).padding(horizontal = HahoTheme.spacing.sm)) {
-            Text(shortDay(row.date), style = MaterialTheme.typography.bodyMedium, fontWeight = weight, maxLines = 1, color = ink)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs)) {
+                // The one gold mark of the table: the current day.
+                if (isToday) Box(Modifier.size(7.dp).clip(CircleShape).background(HahoTheme.wasl.gold))
+                Text(shortDay(row.date), style = MaterialTheme.typography.bodyMedium, fontWeight = weight, maxLines = 1, color = ink)
+            }
             Text(row.hijri.day.toString(), style = MaterialTheme.typography.bodySmall, color = if (isToday) ink else MaterialTheme.colorScheme.onSurfaceVariant)
         }
         times.forEach { t ->

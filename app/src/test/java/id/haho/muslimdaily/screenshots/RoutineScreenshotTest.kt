@@ -248,6 +248,14 @@ class RoutineScreenshotTest {
     @Config(qualifiers = "id-w400dp-h860dp-xhdpi")
     fun dhikrTargetReached() = captureVariants("194-dhikr-target-reached") { DhikrContent(DhikrState(33, 33, true), {}, {}, {}, {}) }
 
+    @Test
+    @Config(qualifiers = "id-w400dp-h860dp-xhdpi")
+    fun dhikrWaslMidway() = captureVariants("295-dhikr-wasl-midway") { DhikrContent(DhikrState(21, 33, true), {}, {}, {}, {}) }
+
+    @Test
+    @Config(qualifiers = "id-w400dp-h860dp-xhdpi")
+    fun dhikrWaslReached() = captureVariants("296-dhikr-wasl-reached") { DhikrContent(DhikrState(33, 33, true), {}, {}, {}, {}) }
+
     /** The Alat tab; the 200% variant of the same shot checks the cards grow without clipping. */
     @Test
     @Config(qualifiers = "id-w400dp-h1100dp-xhdpi")

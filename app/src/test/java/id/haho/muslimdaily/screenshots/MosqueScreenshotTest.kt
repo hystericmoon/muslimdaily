@@ -47,4 +47,6 @@ class MosqueScreenshotTest {
     @Test fun saved() = shot("92-mosque-saved-empty", MosqueUiState.Ready(Origin.Saved(-6.2146, 106.8451, "Jakarta"), emptyList()))
 
     @Test fun permission() = shot("93-mosque-permission", MosqueUiState.NeedsPermission("Jakarta"))
+
+    @Test fun wasl() = shot("290-mosque-wasl", MosqueUiState.Ready(Origin.Precise(-6.2146, 106.8451, 12), list))
 }

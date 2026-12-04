@@ -56,6 +56,10 @@ class TimetableScreenshotTest {
     /** Ramadan 1448 starts around 8 February 2027. */
     @Test fun ramadan() = shot("200-timetable-ramadan", ramadan(LocalDate.of(2027, 2, 12)))
 
+    @Test fun waslMonth() = shot("293-timetable-wasl-month", month(LocalDate.of(2026, 11, 19)))
+
+    @Test fun waslRamadan() = shot("294-timetable-wasl-ramadan", ramadan(LocalDate.of(2027, 2, 12)))
+
     /** The shared image: what a reader forwards, drawn at the width the share uses. */
     @Test fun sharedImage() {
         val context = ApplicationProvider.getApplicationContext<Context>()

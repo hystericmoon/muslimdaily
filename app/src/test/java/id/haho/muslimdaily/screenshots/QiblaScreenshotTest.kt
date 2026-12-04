@@ -22,4 +22,8 @@ class QiblaScreenshotTest {
     @Test fun turning() = shot("94-qibla-turn", QiblaUiState.Ready("Jakarta", 295.15, 250.0, reliable = false))
 
     @Test fun aligned() = shot("95-qibla-aligned", QiblaUiState.Ready("Jakarta", 295.15, 294.0, reliable = true))
+
+    @Test fun waslAligned() = shot("291-qibla-wasl-aligned", QiblaUiState.Ready("Jakarta", 295.15, 294.0, reliable = true))
+
+    @Test fun waslUncalibrated() = shot("292-qibla-wasl-calibrate", QiblaUiState.Ready("Jakarta", 295.15, 250.0, reliable = false))
 }
