@@ -1,7 +1,6 @@
 package id.haho.muslimdaily.feature.settings.location
 
 import id.haho.design.glass.GlassTonalButton
-import id.haho.design.glass.GlassCard
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -19,15 +18,11 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -45,7 +40,6 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.input.ImeAction
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -54,7 +48,9 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
 import id.haho.design.component.InfoNote
-import id.haho.design.component.SectionHeader
+import id.haho.design.component.ListRow
+import id.haho.design.component.SettingsGroup
+import id.haho.muslimdaily.feature.duas.components.WaslSearchField
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.data.location.City
 import id.haho.muslimdaily.data.location.CityRepository
@@ -192,12 +188,8 @@ fun LocationContent(
     var naming by remember { mutableStateOf(false) }
     LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(bottom = HahoTheme.spacing.xxl)) {
         item {
-            GlassCard(
-                shape = MaterialTheme.shapes.extraLarge,
-                modifier = Modifier.fillMaxWidth().padding(HahoTheme.dimens.screenGutter),
-            ) {
-                Column(Modifier.padding(HahoTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs)) {
-                    Text(stringResource(R.string.location_current), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            SettingsGroup(stringResource(R.string.location_current)) {
+                Column(Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs)) {
                     if (current == null) {
                         Text(stringResource(R.string.today_no_location_title), style = MaterialTheme.typography.titleMedium)
                     } else {
@@ -219,107 +211,92 @@ fun LocationContent(
                 }
             }
         }
-        item { SectionHeader(stringResource(R.string.places_title)) }
-        if (places.isEmpty()) {
-            item {
-                Text(
-                    stringResource(R.string.places_empty),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter),
-                )
-            }
-        }
-        items(places, key = { "place-" + it.id }) { place ->
-            val name = placeName(place)
-            val active = PlaceRepository.isActive(place, current)
-            ListItem(
-                headlineContent = { Text(name) },
-                supportingContent = { Text(place.cityName) },
-                leadingContent = { Icon(painterResource(placeIcon(place)), null) },
-                trailingContent = {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        if (active) Text(stringResource(R.string.place_active), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                        IconButton(onClick = { onRemovePlace(place) }) {
-                            Icon(painterResource(R.drawable.ic_delete), stringResource(R.string.place_remove, name))
-                        }
-                    }
-                },
-                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
-                modifier = Modifier.clickable(
-                    role = Role.Button,
-                    onClickLabel = stringResource(R.string.place_use, name),
-                    onClick = { onSwitchPlace(place) },
-                ),
-            )
-        }
-        if (current != null) {
-            item {
-                Column(Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm)) {
-                    Text(stringResource(R.string.place_save_here, current.name), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-                        AssistChip(onClick = { onSavePlace(PlaceKind.HOME, "") }, label = { Text(stringResource(R.string.place_home)) }, leadingIcon = { Icon(painterResource(R.drawable.ic_home), null) })
-                        AssistChip(onClick = { onSavePlace(PlaceKind.WORK, "") }, label = { Text(stringResource(R.string.place_work)) }, leadingIcon = { Icon(painterResource(R.drawable.ic_work), null) })
-                        AssistChip(onClick = { naming = true }, label = { Text(stringResource(R.string.place_other)) }, leadingIcon = { Icon(painterResource(R.drawable.ic_add), null) })
-                    }
-                }
-            }
-        }
         item {
-            HahoTextField(
-                value = query,
-                onValueChange = onQueryChange,
-                label = { Text(stringResource(R.string.location_search)) },
-                leadingIcon = { Icon(painterResource(R.drawable.ic_search), null) },
-                trailingIcon = {
-                    if (query.isNotEmpty()) {
-                        IconButton(onClick = { onQueryChange("") }) {
-                            Icon(painterResource(R.drawable.ic_close), stringResource(R.string.action_clear))
-                        }
-                    }
-                },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                modifier = Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter),
-            )
-        }
-        item {
-            SectionHeader(stringResource(if (query.isBlank()) R.string.location_popular else R.string.location_results))
-        }
-        val list = results.orEmpty()
-        if (results == null) {
-            // The first search imports the city list, which can take a while on a slow phone.
-            item {
-                Column(
-                    Modifier.padding(horizontal = HahoTheme.dimens.screenGutter),
-                    verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
-                ) {
+            SettingsGroup(stringResource(R.string.places_title)) {
+                if (places.isEmpty()) {
                     Text(
-                        stringResource(R.string.location_loading),
+                        stringResource(R.string.places_empty),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.md),
                     )
-                    LinearProgressIndicator(Modifier.fillMaxWidth())
+                }
+                places.forEach { place ->
+                    val name = placeName(place)
+                    val active = PlaceRepository.isActive(place, current)
+                    ListRow(
+                        headline = name,
+                        supporting = place.cityName,
+                        leading = { Icon(painterResource(placeIcon(place)), null) },
+                        trailing = {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                if (active) Text(stringResource(R.string.place_active), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                                IconButton(onClick = { onRemovePlace(place) }) {
+                                    Icon(painterResource(R.drawable.ic_delete), stringResource(R.string.place_remove, name))
+                                }
+                            }
+                        },
+                        modifier = Modifier.clickable(
+                            role = Role.Button,
+                            onClickLabel = stringResource(R.string.place_use, name),
+                            onClick = { onSwitchPlace(place) },
+                        ),
+                    )
+                }
+                if (current != null) {
+                    Column(Modifier.fillMaxWidth().padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.sm)) {
+                        Text(stringResource(R.string.place_save_here, current.name), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+                            AssistChip(onClick = { onSavePlace(PlaceKind.HOME, "") }, label = { Text(stringResource(R.string.place_home)) }, leadingIcon = { Icon(painterResource(R.drawable.ic_home), null) })
+                            AssistChip(onClick = { onSavePlace(PlaceKind.WORK, "") }, label = { Text(stringResource(R.string.place_work)) }, leadingIcon = { Icon(painterResource(R.drawable.ic_work), null) })
+                            AssistChip(onClick = { naming = true }, label = { Text(stringResource(R.string.place_other)) }, leadingIcon = { Icon(painterResource(R.drawable.ic_add), null) })
+                        }
+                    }
                 }
             }
-        } else if (list.isEmpty() && query.isNotBlank()) {
-            item {
-                Text(
-                    stringResource(R.string.location_no_results),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter),
-                )
-            }
         }
-        items(list, key = { it.id }) { city ->
-            ListItem(
-                headlineContent = { Text(city.name) },
-                supportingContent = { Text(listOf(city.region, city.countryName).filter { it.isNotBlank() }.joinToString(", ")) },
-                leadingContent = { Icon(painterResource(R.drawable.ic_location_on), null) },
-                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
-                modifier = Modifier.clickable(role = Role.Button, onClick = { onSelect(city) }),
+        item {
+            WaslSearchField(
+                query,
+                onQueryChange,
+                stringResource(R.string.location_search),
+                stringResource(R.string.action_clear),
+                Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.lg),
             )
+        }
+        val list = results.orEmpty()
+        item {
+            SettingsGroup(stringResource(if (query.isBlank()) R.string.location_popular else R.string.location_results)) {
+                if (results == null) {
+                    // The first search imports the city list, which can take a while on a slow phone.
+                    Column(
+                        Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg),
+                        verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
+                    ) {
+                        Text(
+                            stringResource(R.string.location_loading),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        LinearProgressIndicator(Modifier.fillMaxWidth())
+                    }
+                } else if (list.isEmpty() && query.isNotBlank()) {
+                    Text(
+                        stringResource(R.string.location_no_results),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg),
+                    )
+                }
+                list.forEach { city ->
+                    ListRow(
+                        headline = city.name,
+                        supporting = listOf(city.region, city.countryName).filter { it.isNotBlank() }.joinToString(", "),
+                        leading = { Icon(painterResource(R.drawable.ic_location_on), null) },
+                        modifier = Modifier.clickable(role = Role.Button, onClick = { onSelect(city) }),
+                    )
+                }
+            }
         }
         item {
             Text(

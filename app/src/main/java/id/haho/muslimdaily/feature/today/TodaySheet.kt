@@ -25,8 +25,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import id.haho.design.component.SectionHeader
 import id.haho.design.component.SegmentedRow
-import id.haho.design.glass.GlassBottomSheet
+import id.haho.design.component.SettingsListCard
+import id.haho.design.glass.WaslBottomSheet
 import id.haho.design.glass.GlassButton
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.R
@@ -60,7 +62,7 @@ internal fun PrayerSheet(row: PrayerRow, data: TodayData, actions: TodayActions,
     val time = rememberTimeFormatter()
     var evidenceFor by remember { mutableStateOf<RawatibLine?>(null) }
     val witr = data.witr?.takeIf { row.slot == PrayerTimeSlot.ISHA }
-    GlassBottomSheet(onDismissRequest = onDismiss) {
+    WaslBottomSheet(onDismissRequest = onDismiss) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = HahoTheme.spacing.xl)) {
             Row(
                 Modifier.fillMaxWidth().padding(start = HahoTheme.dimens.screenGutter, end = HahoTheme.spacing.sm),
@@ -85,46 +87,42 @@ internal fun PrayerSheet(row: PrayerRow, data: TodayData, actions: TodayActions,
                     Icon(painterResource(R.drawable.ic_close), stringResource(R.string.action_close))
                 }
             }
-            SegmentedRow(
-                title = stringResource(R.string.settings_reminders),
-                options = listOf(AdhanMode.SOUND, AdhanMode.SILENT, AdhanMode.OFF),
-                selected = data.adhanModes[prayer] ?: AdhanMode.OFF,
-                onSelect = { mode -> actions.onUpdateSettings { setAdhan(prayer, mode) } },
-                label = {
-                    stringResource(
-                        when (it) {
-                            AdhanMode.OFF -> R.string.settings_off
-                            AdhanMode.SOUND -> R.string.reminders_sound
-                            AdhanMode.SILENT -> R.string.reminders_silent
-                        },
-                    )
-                },
-            )
-            MinuteStepper(
-                title = stringResource(R.string.settings_iqamah),
-                value = data.iqamahMinutes[shown] ?: 0,
-                range = 0..60,
-                signed = false,
-                zeroText = stringResource(R.string.settings_off),
-            ) { v -> actions.onUpdateSettings { setIqamah(shown, v) } }
-            MinuteStepper(
-                title = stringResource(R.string.settings_offsets),
-                value = data.offsets.of(row.slot),
-                range = -30..30,
-                signed = true,
-            ) { v -> actions.onUpdateSettings { setOffset(row.slot.name.lowercase(Locale.ROOT), v) } }
+            SettingsListCard(Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter).padding(top = HahoTheme.spacing.md)) {
+                SegmentedRow(
+                    title = stringResource(R.string.settings_reminders),
+                    options = listOf(AdhanMode.SOUND, AdhanMode.SILENT, AdhanMode.OFF),
+                    selected = data.adhanModes[prayer] ?: AdhanMode.OFF,
+                    onSelect = { mode -> actions.onUpdateSettings { setAdhan(prayer, mode) } },
+                    label = {
+                        stringResource(
+                            when (it) {
+                                AdhanMode.OFF -> R.string.settings_off
+                                AdhanMode.SOUND -> R.string.reminders_sound
+                                AdhanMode.SILENT -> R.string.reminders_silent
+                            },
+                        )
+                    },
+                )
+                MinuteStepper(
+                    title = stringResource(R.string.settings_iqamah),
+                    value = data.iqamahMinutes[shown] ?: 0,
+                    range = 0..60,
+                    signed = false,
+                    zeroText = stringResource(R.string.settings_off),
+                ) { v -> actions.onUpdateSettings { setIqamah(shown, v) } }
+                MinuteStepper(
+                    title = stringResource(R.string.settings_offsets),
+                    value = data.offsets.of(row.slot),
+                    range = -30..30,
+                    signed = true,
+                ) { v -> actions.onUpdateSettings { setOffset(row.slot.name.lowercase(Locale.ROOT), v) } }
+            }
             val plan = row.plan
             if (plan != null && (plan.before.isNotEmpty() || plan.after.isNotEmpty() || plan.fard != null || witr != null)) {
-                Text(
-                    stringResource(R.string.settings_sunnah),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier
-                        .padding(horizontal = HahoTheme.dimens.screenGutter)
-                        .padding(top = HahoTheme.spacing.lg, bottom = HahoTheme.spacing.xs)
-                        .semantics { heading() },
-                )
-                RawatibSteps(plan, witr, data, actions.onToggle) { evidenceFor = it }
+                SectionHeader(stringResource(R.string.settings_sunnah))
+                SettingsListCard(Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter)) {
+                    RawatibSteps(plan, witr, data, actions.onToggle) { evidenceFor = it }
+                }
             }
             GlassButton(
                 onClick = onDismiss,

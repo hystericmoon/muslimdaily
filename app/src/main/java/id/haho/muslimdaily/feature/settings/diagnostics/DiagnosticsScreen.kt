@@ -11,6 +11,7 @@ import android.provider.Settings
 import android.text.format.DateFormat
 import android.widget.Toast
 import androidx.annotation.StringRes
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -175,9 +177,11 @@ fun DiagnosticsContent(
     val gutter = HahoTheme.dimens.screenGutter
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = HahoTheme.spacing.xxl)) {
         item {
-            Column(Modifier.padding(horizontal = gutter, vertical = HahoTheme.spacing.md), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
-                InfoNote(stringResource(R.string.diag_intro), icon = R.drawable.ic_lock)
-                GlassButton(onClick = onSend, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.diag_send)) }
+            SettingsGroup(null, Modifier.padding(top = HahoTheme.spacing.md)) {
+                Column(Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
+                    InfoNote(stringResource(R.string.diag_intro), icon = R.drawable.ic_lock)
+                    GlassButton(onClick = onSend, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.diag_send)) }
+                }
             }
         }
         item {
@@ -280,23 +284,23 @@ private data class PermissionItem(
 @Composable
 private fun StatusRow(item: PermissionItem) {
     val colors = MaterialTheme.colorScheme
-    Column {
+    val wasl = HahoTheme.wasl
+    val textColor = if (item.ok) colors.onSurfaceVariant else wasl.onWarnContainer
+    Column(Modifier.fillMaxWidth().then(if (item.ok) Modifier else Modifier.background(wasl.warnContainer))) {
         ListItem(
-            headlineContent = { Text(stringResource(item.title)) },
-            supportingContent = {
-                Text(stringResource(if (item.ok) item.okText else item.badText), color = if (item.ok) colors.onSurfaceVariant else colors.error)
-            },
+            headlineContent = { Text(stringResource(item.title), color = if (item.ok) colors.onSurface else wasl.onWarnContainer) },
+            supportingContent = { Text(stringResource(if (item.ok) item.okText else item.badText), color = textColor) },
             leadingContent = {
-                Icon(
-                    painterResource(if (item.ok) R.drawable.ic_check else R.drawable.ic_block),
-                    null,
-                    tint = if (item.ok) colors.onSurfaceVariant else colors.error,
-                )
+                Icon(painterResource(if (item.ok) R.drawable.ic_check else R.drawable.ic_block), null, tint = textColor)
             },
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         )
         if (!item.ok) {
-            TextButton(onClick = item.onOpen, modifier = Modifier.padding(horizontal = HahoTheme.spacing.sm)) {
+            TextButton(
+                onClick = item.onOpen,
+                modifier = Modifier.padding(horizontal = HahoTheme.spacing.sm),
+                colors = ButtonDefaults.textButtonColors(contentColor = wasl.onWarnContainer),
+            ) {
                 Text(stringResource(R.string.diag_open_settings))
             }
         }

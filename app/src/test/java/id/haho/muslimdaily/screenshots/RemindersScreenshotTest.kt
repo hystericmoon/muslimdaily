@@ -40,4 +40,16 @@ class RemindersScreenshotTest {
 
     @Test
     fun island() = captureVariants("198-settings-island") { IslandSettingsContent(TodayPreviewData.settings, update = {}) }
+
+    /** Both permission cautions on the warm band, and the Do Not Disturb one inside the silence group. */
+    @Test
+    fun remindersPermissions() = captureVariants("313-settings-reminders-permissions") {
+        RemindersContent(
+            settings = TodayPreviewData.settings.copy(reminders = ReminderSettings(silence = true)),
+            permissions = PermissionState(notifications = false, exactAlarms = false, dnd = false),
+            onAskNotifications = {},
+            onAskExact = {},
+            update = {},
+        )
+    }
 }

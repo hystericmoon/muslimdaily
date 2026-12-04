@@ -182,6 +182,19 @@ class DuasScreenshotTest {
     }
 
     @Test
+    fun waslEventRestyled() = captureVariants("306-wasl-duas-event") {
+        val canonical = ActiveSet.canonical(DuaPreviewData.duas)
+        EventContent(
+            EventUiState(
+                event, ActiveSet.items(canonical, Customization()), ReadingPrefs(),
+                hifz = setOf("morning_02"),
+                routines = listOf(id.haho.muslimdaily.data.routine.Routine("1", "Doa saya", listOf("morning_01"))),
+            ),
+            {}, { _, _ -> },
+        )
+    }
+
+    @Test
     fun waslDetail() = captureVariants("222-wasl-dua-detail") {
         DuaDetailContent(
             DuaDetailState(

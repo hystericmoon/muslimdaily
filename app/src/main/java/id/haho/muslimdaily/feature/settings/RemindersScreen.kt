@@ -1,8 +1,12 @@
 package id.haho.muslimdaily.feature.settings
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
+import androidx.compose.ui.unit.dp
 import id.haho.muslimdaily.core.ui.clockPattern
-import id.haho.design.glass.GlassCard
-import id.haho.design.glass.Glass
 import id.haho.design.glass.GlassAlertDialog
 import id.haho.design.glass.GlassButton
 import android.Manifest
@@ -231,7 +235,7 @@ fun RemindersContent(
                 if (r.silence) {
                     SilenceStepper(r.silenceMinutes) { v -> update { remSilenceMinutes = v } }
                     if (!permissions.dnd) {
-                        PermissionCard(stringResource(R.string.reminders_silence_permission), stringResource(R.string.reminders_silence_allow), onAskDnd)
+                        PermissionCard(stringResource(R.string.reminders_silence_permission), stringResource(R.string.reminders_silence_allow), onAskDnd, inGroup = true)
                     }
                 }
             }
@@ -361,18 +365,28 @@ fun RemindersContent(
 
 private enum class TimeTarget { SLEEP, FRIDAY, REVIEW, FASTING, ISLAMIC }
 
+/**
+ * A caution with the one action that clears it, on the Wasl warm band. Alone in a list it is a flat card
+ * with a warn-line border; [inGroup] drops the border and corners to sit inside a settings card.
+ */
 @Composable
-internal fun PermissionCard(text: String, action: String, onClick: () -> Unit) {
-    GlassCard(
-        color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = Glass.colors.tinted.alpha),
-        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-        shape = MaterialTheme.shapes.large,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.xs),
-    ) {
-        Column(Modifier.padding(HahoTheme.spacing.lg)) {
-            Text(text, style = MaterialTheme.typography.bodyMedium)
+internal fun PermissionCard(text: String, action: String, onClick: () -> Unit, inGroup: Boolean = false) {
+    val wasl = HahoTheme.wasl
+    val body: @Composable () -> Unit = {
+        Column(Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg)) {
+            Text(text, style = MaterialTheme.typography.bodyMedium, color = wasl.onWarnContainer)
             GlassButton(onClick = onClick, modifier = Modifier.padding(top = HahoTheme.spacing.sm)) { Text(action) }
         }
+    }
+    if (inGroup) {
+        Box(Modifier.fillMaxWidth().background(wasl.warnContainer)) { body() }
+    } else {
+        Surface(
+            shape = RoundedCornerShape(20.dp),
+            color = wasl.warnContainer,
+            border = BorderStroke(HahoTheme.dimens.divider, wasl.warnLine),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm),
+        ) { body() }
     }
 }
 

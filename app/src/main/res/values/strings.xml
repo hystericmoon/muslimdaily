@@ -413,6 +413,7 @@
     <string name="memorize_step_build">Bangun</string>
     <string name="memorize_step_recall">Ingat</string>
     <string name="memorize_step_check">Cek</string>
+    <string name="memorize_step_of">Langkah %1$d dari %2$d · %3$s</string>
     <string name="memorize_hint_listen">Dengarkan doa lengkap dua kali sambil membaca teksnya.</string>
     <string name="memorize_hint_build">Potongan bertambah satu frasa setiap kali. Setelah tiap putaran, ulangi dengan suara pada jeda.</string>
     <string name="memorize_hint_recall">Baca dari ingatan, buka kata berikutnya bila lupa, lalu tekan Selesai. Bila lancar tanpa bantuan, lebih banyak kata disembunyikan.</string>

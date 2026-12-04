@@ -248,6 +248,14 @@ class RoutineScreenshotTest {
     @Config(qualifiers = "id-w400dp-h860dp-xhdpi")
     fun dhikrTargetReached() = captureVariants("194-dhikr-target-reached") { DhikrContent(DhikrState(33, 33, true), {}, {}, {}, {}) }
 
+    @Test
+    @Config(qualifiers = "id-w400dp-h860dp-xhdpi")
+    fun dhikrWaslMidway() = captureVariants("295-dhikr-wasl-midway") { DhikrContent(DhikrState(21, 33, true), {}, {}, {}, {}) }
+
+    @Test
+    @Config(qualifiers = "id-w400dp-h860dp-xhdpi")
+    fun dhikrWaslReached() = captureVariants("296-dhikr-wasl-reached") { DhikrContent(DhikrState(33, 33, true), {}, {}, {}, {}) }
+
     /** The Alat tab; the 200% variant of the same shot checks the cards grow without clipping. */
     @Test
     @Config(qualifiers = "id-w400dp-h1100dp-xhdpi")
@@ -403,5 +411,61 @@ class RoutineScreenshotTest {
     @Test
     fun todayGpsExact() = captureVariants("277-today-gps-exact") {
         TodayScreen(TodayPreviewData.ready(), TodayActions())
+    }
+
+    // Wasl restyle of the routines, search and run screens, shots 300-309.
+
+    @Test
+    fun waslSearchIdle() = captureVariants("300-wasl-search-idle") {
+        SearchContent("", null, ReadingPrefs(), {}, {}, autoFocus = false)
+    }
+
+    @Test
+    fun waslLibraryRoutines() = captureVariants("301-wasl-library-routines") {
+        DuaLibraryContent(
+            categories,
+            routines = listOf(
+                Routine("1", "Berangkat kerja", listOf("morning_01", "morning_02", "v1")),
+                Routine("3", "Dzikir pagi", DuaPreviewData.duas.map { it.id }),
+            ),
+            previews = DuaPreviewData.duas.associateBy { it.id },
+        ) {}
+    }
+
+    @Test
+    fun waslPickerSearch() = captureVariants("302-wasl-picker-search") {
+        RoutineEditScreen(
+            RoutineEditState(
+                isNew = true, name = "", items = DuaPreviewData.duas.take(1), picking = true,
+                categories = categories, query = "tidur", results = DuaPreviewData.duas,
+            ),
+            onBack = {},
+            actions = RoutineEditActions(),
+        )
+    }
+
+    @Test
+    fun waslPickerCategories() = captureVariants("303-wasl-picker-categories") {
+        val event = categories.first().events.first().id
+        RoutineEditScreen(
+            RoutineEditState(
+                isNew = true, name = "", items = DuaPreviewData.duas.take(1), picking = true,
+                categories = categories, expanded = setOf(event), eventDuas = mapOf(event to DuaPreviewData.duas),
+            ),
+            onBack = {},
+            actions = RoutineEditActions(),
+        )
+    }
+
+    @Test
+    fun waslRunSummary() = captureVariants("304-wasl-run-summary") {
+        val s = run()
+        RunScreen(s.copy(index = s.items.size, counts = listOf(1, 1, 1)), RunActions())
+    }
+
+    @Test
+    fun waslRunFromMemory() = captureVariants("305-wasl-run-from-memory") {
+        val s = run()
+        RunScreen(s.copy(index = 0, fromMemory = true, hifz = setOf(s.duas[0].id)), RunActions())
     }
 }

@@ -2,11 +2,7 @@ package id.haho.muslimdaily.feature.handover
 
 import android.content.Intent
 import android.provider.Settings
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,7 +25,7 @@ import id.haho.design.glass.GlassOutlinedButton
 fun MovedScreen(newPackage: String) {
     val context = LocalContext.current
     val open = context.packageManager.getLaunchIntentForPackage(newPackage)
-    Column(Modifier.fillMaxSize().statusBarsPadding(), verticalArrangement = Arrangement.Center) {
+    HandoverFrame {
         EmptyState(
             icon = R.drawable.ic_launcher_monochrome,
             title = stringResource(R.string.handover_moved_title),

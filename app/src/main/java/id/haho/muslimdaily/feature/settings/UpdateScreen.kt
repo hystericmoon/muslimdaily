@@ -76,8 +76,9 @@ fun UpdatesRoute(onBack: () -> Unit) {
     }
 }
 
+/** [versionName] is a parameter so screenshots stay the same when the version changes. */
 @Composable
-fun UpdatesContent(state: UpdateUiState, actions: UpdateActions) {
+fun UpdatesContent(state: UpdateUiState, actions: UpdateActions, versionName: String = BuildConfig.VERSION_NAME) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = HahoTheme.spacing.xxl),
     ) {
@@ -87,7 +88,7 @@ fun UpdatesContent(state: UpdateUiState, actions: UpdateActions) {
                 verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
             ) {
                 Text(
-                    stringResource(R.string.methodology_app_version, BuildConfig.VERSION_NAME),
+                    stringResource(R.string.methodology_app_version, versionName),
                     style = MaterialTheme.typography.titleMedium,
                 )
                 Text(

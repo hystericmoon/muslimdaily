@@ -48,6 +48,8 @@ import id.haho.muslimdaily.data.settings.AppSettings
 import id.haho.muslimdaily.data.settings.PhraseFill
 import id.haho.muslimdaily.data.settings.SettingsEditor
 import id.haho.muslimdaily.feature.duas.components.PhraseLines
+import id.haho.muslimdaily.feature.duas.components.WaslCard
+import id.haho.muslimdaily.feature.duas.components.WaslTileShape
 import id.haho.muslimdaily.feature.duas.components.PlayerControls
 import id.haho.muslimdaily.core.designsystem.component.GlassBarHost
 import id.haho.muslimdaily.feature.duas.components.rememberFollowPhrase
@@ -249,10 +251,14 @@ fun ListenOnlyContent(
             ) {
                 val fill = if (s.playback.isPlaying && s.settings.hideFillWhilePlaying) PhraseFill.NONE else s.settings.phraseFill
                 // The bar below skips parts of the queue, not phrases, so focus mode shows the phrase alone, no Back and Next.
-                PhraseLines(
-                    s.dua.arabic, s.dua.phrases, s.playback.activePhrase, AdwamTheme.arabic.large(s.dua.isQuran),
-                    layout = s.settings.phraseLayout, fill = fill, focusNav = false, follow = follow,
-                )
+                WaslCard(shape = WaslTileShape, modifier = Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(HahoTheme.spacing.xl)) {
+                        PhraseLines(
+                            s.dua.arabic, s.dua.phrases, s.playback.activePhrase, AdwamTheme.arabic.large(s.dua.isQuran),
+                            layout = s.settings.phraseLayout, fill = fill, focusNav = false, follow = follow,
+                        )
+                    }
+                }
                 InfoNote(stringResource(R.string.memorize_listen_only_note), icon = R.drawable.ic_mobile_off)
             }
         }

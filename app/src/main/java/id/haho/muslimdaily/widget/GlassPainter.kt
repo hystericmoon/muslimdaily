@@ -25,24 +25,25 @@ import kotlin.math.sqrt
 /**
  * Paints the widget's bitmaps: the translucent glass it sits on, the sun or the moon, and the bar
  * of the day. Launchers can't blur what is behind a widget, so the glass is a neutral graphite
- * tint, like the Google search bar's, with a faint sheen and an even hairline edge; the wallpaper
+ * tint, like the Google search bar's, flat, with an even hairline edge; the wallpaper
  * shows through it.
  */
 object GlassPainter {
 
     /**
      * The glass at the default opacity (85%): enough that muted text (65% white) still passes AA
-     * where the wallpaper behind is pure white, sheen included (see GlassContrastTest). Readers
+     * where the wallpaper behind is pure white (see GlassContrastTest). Readers
      * can make it lighter in Settings → Display.
      */
     val GLASS: Int = withOpacity(WIDGET_OPACITY_DEFAULT)
-    const val ACCENT = 0xFFEEF26B.toInt()
+    /** Wasl gold text on the dark surface (the palette's goldText). */
+    const val ACCENT = 0xFFE6C86A.toInt()
 
-    /** The glass's colour at [opacity]: Google's dark surface graphite, or white in the Dark look. */
+    /** The glass's colour at [opacity]: the Wasl dark surface, or the cream card in the Dark look. */
     fun withOpacity(opacity: Float, tint: Int = WidgetInk.Light.tint): Int = ((opacity.coerceIn(0f, 1f) * 255).roundToInt() shl 24) or tint
 
     /** An accent pill, as a bitmap so its ends are round below Android 12 too (Glance's corner radius needs 12). */
-    fun pill(widthPx: Int, heightPx: Int, color: Int = ACCENT): Bitmap {
+    fun pill(widthPx: Int, heightPx: Int, color: Int): Bitmap {
         val bmp = createBitmap(widthPx.coerceAtLeast(1), heightPx.coerceAtLeast(1))
         val r = heightPx / 2f
         Canvas(bmp).drawRoundRect(RectF(0f, 0f, widthPx.toFloat(), heightPx.toFloat()), r, r, Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color })
@@ -57,9 +58,6 @@ object GlassPainter {
         val box = RectF(0f, 0f, w, h)
         val p = Paint(Paint.ANTI_ALIAS_FLAG)
         p.color = withOpacity(opacity, ink.tint)
-        c.drawRoundRect(box, cornerPx, cornerPx, p)
-        // The sheen: light catching the glass from the top left, fading across it.
-        p.shader = LinearGradient(0f, 0f, w * 0.6f, h, intArrayOf(0x0FFFFFFF, 0x05FFFFFF, 0x08FFFFFF), floatArrayOf(0f, 0.4f, 1f), Shader.TileMode.CLAMP)
         c.drawRoundRect(box, cornerPx, cornerPx, p)
         // The edge: an even hairline all round, as on the search bar.
         val edge = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -221,7 +219,7 @@ object GlassPainter {
         val end = if (progress >= 1f) w else stopsPx[i] + (stopsPx[i + 1] - stopsPx[i]) * (pos - i)
         val p = Paint(Paint.ANTI_ALIAS_FLAG)
         val radius = density
-        p.color = ink.accent
+        p.color = ink.on
         if (end > 0f) c.drawRoundRect(RectF(0f, 0f, end, h), radius, radius, p)
         p.color = ink.track
         val dash = 2f * density

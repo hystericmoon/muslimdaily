@@ -56,6 +56,7 @@ import id.haho.muslimdaily.data.content.ContentRepository
 import id.haho.muslimdaily.data.settings.SettingsRepository
 import id.haho.muslimdaily.feature.duas.components.DuaCard
 import id.haho.muslimdaily.feature.duas.components.ReadingPrefs
+import id.haho.muslimdaily.feature.duas.components.WaslSearchField
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -116,21 +117,13 @@ fun SearchContent(
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
         item {
-            HahoTextField(
-                value = query,
-                onValueChange = onQueryChange,
-                label = { Text(stringResource(R.string.search_hint)) },
-                leadingIcon = { Icon(painterResource(R.drawable.ic_search), null) },
-                trailingIcon = {
-                    if (query.isNotEmpty()) {
-                        IconButton(onClick = { onQueryChange("") }) {
-                            Icon(painterResource(R.drawable.ic_close), stringResource(R.string.action_clear))
-                        }
-                    }
-                },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                modifier = Modifier.fillMaxWidth().focusRequester(focus),
+            WaslSearchField(
+                query = query,
+                onQueryChange = onQueryChange,
+                label = stringResource(R.string.search_hint),
+                clearLabel = stringResource(R.string.action_clear),
+                modifier = Modifier.padding(top = HahoTheme.spacing.xs),
+                fieldModifier = Modifier.focusRequester(focus),
             )
         }
         when {
@@ -179,9 +172,9 @@ private fun SearchIdle(onPick: (String) -> Unit) {
                 Surface(
                     onClick = { onPick(word) },
                     shape = CircleShape,
-                    color = Color.Transparent,
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
                     contentColor = MaterialTheme.colorScheme.onSurface,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    border = BorderStroke(HahoTheme.dimens.divider, MaterialTheme.colorScheme.outlineVariant),
                     modifier = Modifier.heightIn(min = 48.dp).semantics { role = Role.Button },
                 ) {
                     Box(Modifier.heightIn(min = 48.dp).padding(horizontal = HahoTheme.spacing.lg), contentAlignment = Alignment.Center) {

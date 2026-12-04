@@ -11,6 +11,8 @@ import id.haho.muslimdaily.domain.memorize.LeitnerState
 import id.haho.muslimdaily.domain.memorize.Recall
 import id.haho.muslimdaily.feature.duas.DuaPreviewData
 import id.haho.muslimdaily.feature.memorize.HifzEntry
+import id.haho.muslimdaily.feature.memorize.ListenOnlyContent
+import id.haho.muslimdaily.feature.memorize.ListenOnlyState
 import id.haho.muslimdaily.feature.memorize.MemorizeHomeContent
 import id.haho.muslimdaily.feature.memorize.MemorizeHomeState
 import id.haho.muslimdaily.feature.memorize.MemorizePickerContent
@@ -182,5 +184,26 @@ class MemorizeScreenshotTest {
             MemorizeActions(),
             talkBack = false,
         )
+    }
+
+    // Wasl session steps (280-289).
+    @Test
+    fun waslBuild() = captureVariants("280-memorize-wasl-build") {
+        MemorizeSessionScreen(state(Step.BUILD), MemorizeActions(), talkBack = false)
+    }
+
+    @Test
+    fun waslListen() = captureVariants("281-memorize-wasl-listen") {
+        MemorizeSessionScreen(state(Step.LISTEN), MemorizeActions(), talkBack = false)
+    }
+
+    @Test
+    fun waslListenOnly() = captureVariants("282-memorize-wasl-listen-only") {
+        ListenOnlyContent(ListenOnlyState(dua, PlaybackState()), onStart = {}, onToggle = {}, onClose = {})
+    }
+
+    @Test
+    fun waslCheckMissed() = captureVariants("283-memorize-wasl-check-missed") {
+        MemorizeSessionScreen(state(Step.CHECK).copy(missedWords = setOf(2, 5)), MemorizeActions(), talkBack = false)
     }
 }

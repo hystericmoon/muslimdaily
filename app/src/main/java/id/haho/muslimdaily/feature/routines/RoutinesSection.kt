@@ -31,7 +31,8 @@ import androidx.compose.ui.text.AnnotatedString
 import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
 import id.haho.muslimdaily.core.model.Dua
 import id.haho.design.glass.GlassButton
-import id.haho.design.glass.GlassCard
+import id.haho.muslimdaily.feature.duas.components.WaslCard
+import id.haho.muslimdaily.feature.duas.components.WaslTileShape
 import id.haho.design.glass.GlassTonalButton
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.data.routine.Routine
@@ -50,7 +51,7 @@ fun RoutinesCard(
     /** Today shows only existing routines, without the explanation or "new". */
     compact: Boolean = false,
 ) {
-    GlassCard(modifier.fillMaxWidth()) {
+    WaslCard(modifier.fillMaxWidth(), shape = WaslTileShape) {
         Column(Modifier.padding(vertical = HahoTheme.spacing.sm)) {
             if (routines.isEmpty()) {
                 Column(
@@ -127,7 +128,7 @@ fun RoutineCard(
     onEdit: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    GlassCard(modifier.fillMaxWidth()) {
+    WaslCard(modifier.fillMaxWidth(), shape = WaslTileShape) {
         Column(Modifier.padding(vertical = HahoTheme.spacing.sm)) {
             Row(
                 Modifier

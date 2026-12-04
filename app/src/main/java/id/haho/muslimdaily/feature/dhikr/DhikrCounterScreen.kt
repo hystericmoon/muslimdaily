@@ -202,12 +202,12 @@ fun DhikrContent(
         }
         if (reached) {
             Row(
-                Modifier.clip(CircleShape).background(colors.primaryContainer).padding(horizontal = HahoTheme.spacing.md, vertical = HahoTheme.spacing.xs).clearAndSetSemantics {},
+                Modifier.clip(CircleShape).background(colors.surfaceContainerLow).border(1.dp, HahoTheme.wasl.gold, CircleShape).padding(horizontal = HahoTheme.spacing.md, vertical = HahoTheme.spacing.xs).clearAndSetSemantics {},
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs),
             ) {
-                Icon(painterResource(R.drawable.ic_check), null, Modifier.size(HahoTheme.dimens.smallIcon), tint = colors.onPrimaryContainer)
-                Text(reachedNote, style = MaterialTheme.typography.labelLarge, color = colors.onPrimaryContainer)
+                Icon(painterResource(R.drawable.ic_check), null, Modifier.size(HahoTheme.dimens.smallIcon), tint = HahoTheme.wasl.goldText)
+                Text(reachedNote, style = MaterialTheme.typography.labelLarge, color = HahoTheme.wasl.goldText)
             }
         } else {
             Text(tapLabel, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant, modifier = Modifier.clearAndSetSemantics {}.alpha(if (state.target > 0) 1f else 0f))

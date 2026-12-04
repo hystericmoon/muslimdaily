@@ -4,7 +4,10 @@ import androidx.compose.foundation.selection.toggleable
 import java.time.Duration
 import id.haho.design.component.checkRowTitleInset
 import id.haho.design.component.CheckRowAnchor
-import id.haho.design.glass.GlassBottomSheet
+import id.haho.design.glass.WaslBottomSheet
+import id.haho.design.component.ListRow
+import id.haho.design.component.SectionHeader
+import id.haho.design.component.SettingsListCard
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -289,8 +292,10 @@ private fun Rail(isFirst: Boolean, isLast: Boolean, emphasised: Boolean, checked
 
 @Composable
 internal fun EvidenceSheet(line: RawatibLine, onDismiss: () -> Unit) {
-    GlassBottomSheet(onDismissRequest = onDismiss) {
-        Column(Modifier.padding(horizontal = HahoTheme.dimens.screenGutter).padding(bottom = HahoTheme.spacing.xxl)) {
+    WaslBottomSheet(onDismissRequest = onDismiss) {
+        val evidence = line.entries.flatMap { it.evidence }.filter { it.book.isNotBlank() }
+        Column(Modifier.padding(bottom = HahoTheme.spacing.xxl)) {
+        Column(Modifier.padding(horizontal = HahoTheme.dimens.screenGutter)) {
             val entry = line.primary
             Text(
                 stringResource(
@@ -307,16 +312,20 @@ internal fun EvidenceSheet(line: RawatibLine, onDismiss: () -> Unit) {
             Row(Modifier.padding(vertical = HahoTheme.spacing.sm), horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs)) {
                 TierBadge(entry.tier)
             }
-            val evidence = line.entries.flatMap { it.evidence }.filter { it.book.isNotBlank() }
-            Text(stringResource(R.string.rawatib_evidence), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = HahoTheme.spacing.md))
+        }
+        SectionHeader(stringResource(R.string.rawatib_evidence))
+        SettingsListCard(Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter)) {
             if (evidence.isEmpty()) {
-                Text(stringResource(R.string.rawatib_evidence_missing), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                ListRow(headline = stringResource(R.string.rawatib_evidence_missing))
             } else {
-                evidence.forEach { Text("${it.book} ${it.no}".trim(), style = MaterialTheme.typography.bodyMedium) }
+                evidence.forEach { ListRow(headline = "${it.book} ${it.no}".trim()) }
             }
+        }
+        Column(Modifier.padding(horizontal = HahoTheme.dimens.screenGutter)) {
             line.entries.mapNotNull(Rawatib::notes).distinct().forEach {
                 Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = HahoTheme.spacing.sm))
             }
+        }
         }
     }
 }
@@ -347,7 +356,7 @@ internal fun NoteInfoButton(cardTitle: String, note: String, modifier: Modifier 
         )
     }
     if (open) {
-        ModalBottomSheet(onDismissRequest = { open = false }) {
+        WaslBottomSheet(onDismissRequest = { open = false }) {
             Column(
                 Modifier.padding(horizontal = HahoTheme.spacing.lg).padding(bottom = HahoTheme.spacing.xl),
                 verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),

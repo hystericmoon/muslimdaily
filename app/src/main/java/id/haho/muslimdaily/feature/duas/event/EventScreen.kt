@@ -1,6 +1,5 @@
 package id.haho.muslimdaily.feature.duas.event
 
-import id.haho.muslimdaily.core.designsystem.component.filterChipBorder
 import id.haho.design.glass.glassSegmentedColors
 import id.haho.design.component.isLargeFontScale
 import androidx.compose.ui.text.style.TextAlign
@@ -14,6 +13,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -282,7 +283,17 @@ private fun ItemHeader(
                     FilterChip(
                         selected = form.id == resolved.form.id,
                         onClick = { onChooseForm(item.group, form.id) },
-                        border = filterChipBorder(form.id == resolved.form.id),
+                        border = BorderStroke(
+                            HahoTheme.dimens.divider,
+                            if (form.id == resolved.form.id) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.outlineVariant,
+                        ),
+                        shape = androidx.compose.foundation.shape.CircleShape,
+                        colors = FilterChipDefaults.filterChipColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                        ),
                         label = { Text(stringResource(R.string.event_form_n, i + 1)) },
                         leadingIcon = if (form.id == resolved.form.id) {
                             { Icon(painterResource(R.drawable.ic_check), null) }
