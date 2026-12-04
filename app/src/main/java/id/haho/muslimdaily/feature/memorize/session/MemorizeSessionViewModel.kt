@@ -44,22 +44,6 @@ import javax.inject.Inject
 
 enum class Step { LISTEN, BUILD, RECALL, CHECK }
 
-/**
- * Guided mode, the default: one task per screen in a fixed order, on the same engine as the
- * Advanced tabs. Each guided step has an Advanced equivalent, so switching keeps the place.
- */
-enum class GuidedStep(val advanced: Step) {
-    LISTEN(Step.LISTEN),
-    REPEAT(Step.BUILD),
-    GAPS(Step.RECALL),
-    TEST(Step.CHECK),
-    ;
-
-    companion object {
-        fun of(step: Step): GuidedStep = entries.first { it.advanced == step }
-    }
-}
-
 /** What Listen does at the end of the dua: play it twice (the Sunnah-friendly default of the step), loop it, or play it once. */
 enum class ListenRepeat {
     TWICE, LOOP, ONCE;
@@ -101,11 +85,6 @@ data class MemorizeUiState(
     val practising: Boolean = false,
     /** After a recital of the missed words: how many still had to be revealed. */
     val practiceLeft: Int? = null,
-    /** Advanced controls (the four tabs) for this dua; Guided otherwise. */
-    val advanced: Boolean = false,
-    val guided: GuidedStep = GuidedStep.LISTEN,
-    /** Test yourself: the text is shown after the learner recited it from memory. */
-    val testRevealed: Boolean = false,
     /** The rating given in this session, so Not yet can lead straight back to practice. */
     val ratedWith: Rating? = null,
     /** Listen: what the repeat control is set to, and the dua layout (the Settings value) the card shows. */
@@ -133,10 +112,9 @@ class MemorizeSessionViewModel @Inject constructor(
     private val route = savedState.toRoute<MemorizeSessionRoute>()
     val duaId = route.duaId
 
-    // A review starts with retrieval before restudy: Guided opens on Test yourself, Advanced on
-    // Recall with the whole text hidden.
+    // A review starts with retrieval before restudy: on Recall with the whole text hidden.
     private val local = MutableStateFlow(
-        if (route.fromReview) Local(step = Step.RECALL, guided = GuidedStep.TEST, fade = FadeLevel.FULL) else Local(),
+        if (route.fromReview) Local(step = Step.RECALL, fade = FadeLevel.FULL) else Local(),
     )
 
     private data class Local(
@@ -153,8 +131,6 @@ class MemorizeSessionViewModel @Inject constructor(
         val missed: Set<Int> = emptySet(),
         val practice: Set<Int>? = null,
         val practiceLeft: Int? = null,
-        val guided: GuidedStep = GuidedStep.LISTEN,
-        val testRevealed: Boolean = false,
         val ratedWith: Rating? = null,
         val listenRepeat: ListenRepeat = ListenRepeat.TWICE,
         val buildRepeat: Boolean = false,
@@ -208,10 +184,6 @@ class MemorizeSessionViewModel @Inject constructor(
             missedWords = l.missed,
             practising = l.practice != null,
             practiceLeft = l.practiceLeft,
-            // Easy (guided) is out of the start sheet and the menu: every dua opens the four tabs. The stored per-dua flag stays untouched.
-            advanced = true,
-            guided = l.guided,
-            testRevealed = l.testRevealed,
             ratedWith = l.ratedWith,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
@@ -219,38 +191,6 @@ class MemorizeSessionViewModel @Inject constructor(
     fun setStep(step: Step) {
         audio.stop()
         local.value = local.value.copy(step = step, playing = Playing.NONE)
-    }
-
-    fun setGuidedStep(step: GuidedStep) {
-        audio.stop()
-        local.value = local.value.copy(guided = step, playing = Playing.NONE)
-    }
-
-    /** Test yourself: show the text once it has been recited from memory. */
-    fun revealTest() {
-        local.value = local.value.copy(testRevealed = true)
-    }
-
-    /** Remembered per dua. The place carries over: Repeat after it is Build, Test yourself is Check. */
-    fun setAdvanced(on: Boolean) {
-        audio.stop()
-        val l = local.value
-        local.value = if (on) {
-            l.copy(step = l.guided.advanced, playing = Playing.NONE)
-        } else {
-            l.copy(guided = GuidedStep.of(l.step), playing = Playing.NONE, testRevealed = l.testRevealed || l.step == Step.CHECK)
-        }
-        viewModelScope.launch { settingsRepository.update { setAdvanced(duaId, on) } }
-    }
-
-    /** After Not yet: practise the missed words, or read with gaps again when none were marked. */
-    fun practiseNow() {
-        if (local.value.missed.isNotEmpty()) {
-            practiseMissed()
-        } else {
-            audio.stop()
-            local.value = local.value.copy(step = Step.RECALL, guided = GuidedStep.GAPS, playing = Playing.NONE)
-        }
     }
 
     private fun play(kind: Playing, loop: Boolean = false, build: (MemorizeUiState) -> List<id.haho.muslimdaily.audio.SequenceItem>) {
@@ -383,7 +323,6 @@ class MemorizeSessionViewModel @Inject constructor(
         audio.stop()
         local.value = local.value.copy(
             step = Step.RECALL,
-            guided = GuidedStep.GAPS,
             playing = Playing.NONE,
             practice = missed,
             practiceLeft = null,

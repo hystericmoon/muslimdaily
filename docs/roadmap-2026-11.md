@@ -67,7 +67,7 @@ the next-row countdown. Method: the 60:30:10 rule (surface 60, palette 30, accen
 
 ## Still open
 
-- **Prayer-time accuracy**: the owner never said where they saw "province based" (asked twice; they
+- **Prayer-time accuracy (closed 4 Dec: compare_equran.py, all within ±1 min, no picker needed)**: the owner never said where they saw "province based" (asked twice; they
   answered "no preference"). Options and the recommendation (show "GPS, exact" on Today plus a dev-only
   comparison script against eQuran; kecamatan picker and coordinates entry only if the script shows
   manual picks off by more than 2 minutes): https://claude.ai/artifact/G4ousEcKajSi1rQgexYDay.

@@ -11,6 +11,8 @@ import id.haho.muslimdaily.data.content.ContentRepository
 import id.haho.muslimdaily.data.routine.RoutineRepository
 import id.haho.muslimdaily.data.routine.Routine
 import id.haho.muslimdaily.data.location.LocationRepository
+import id.haho.muslimdaily.data.place.PlaceRepository
+import id.haho.muslimdaily.data.settings.LocationSource
 import id.haho.muslimdaily.data.run.RunSessionRepository
 import id.haho.muslimdaily.data.settings.SettingsEditor
 import id.haho.muslimdaily.data.settings.SettingsRepository
@@ -45,6 +47,7 @@ class TodayViewModel @Inject constructor(
     content: ContentRepository,
     private val checklist: ChecklistRepository,
     private val locations: LocationRepository,
+    private val placeRepo: PlaceRepository,
     private val runSessions: RunSessionRepository,
     private val calculator: PrayerCalculator,
     private val clock: Clock,
@@ -59,6 +62,20 @@ class TodayViewModel @Inject constructor(
         while (true) {
             emit(Instant.now(clock))
             delay(TICK_MS)
+        }
+    }
+
+    /** Saved places for the location sheet; none is active while the location is a GPS fix. */
+    val places: StateFlow<List<PlaceChoice>> = combine(placeRepo.places(), settingsRepository.settings) { list, s ->
+        val loc = s.location?.takeIf { it.source != LocationSource.GPS }
+        list.map { PlaceChoice(it, PlaceRepository.isActive(it, loc)) }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /** The same repository call the location settings use; Today recomputes from the new location. */
+    fun switchPlace(id: String) {
+        viewModelScope.launch {
+            placeRepo.switchTo(id)
+            travelKm.value = null
         }
     }
 

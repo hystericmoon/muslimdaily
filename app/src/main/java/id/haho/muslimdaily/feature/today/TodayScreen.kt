@@ -8,6 +8,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.text.style.TextAlign
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
@@ -120,6 +121,7 @@ data class TodayActions(
     val onStartAdhkar: (eventId: String) -> Unit = {},
     val onOpenEvent: (eventId: String) -> Unit = {},
     val onOpenLocation: () -> Unit = {},
+    val onSwitchPlace: (id: String) -> Unit = {},
     val onOpenPrayerSettings: () -> Unit = {},
     val onUseGps: () -> Unit = {},
     val onSetTravelMode: (Boolean) -> Unit = {},
@@ -156,6 +158,7 @@ fun TodayRoute(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val routines by viewModel.routines.collectAsStateWithLifecycle()
+    val places by viewModel.places.collectAsStateWithLifecycle()
     val widgetAlarmNote by viewModel.widgetAlarmNote.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -204,6 +207,7 @@ fun TodayRoute(
             onStartAdhkar = onStartAdhkar,
             onOpenEvent = onOpenEvent,
             onOpenLocation = onOpenLocation,
+            onSwitchPlace = viewModel::switchPlace,
             onOpenPrayerSettings = onOpenPrayerSettings,
             onUseGps = { permission.launch(Manifest.permission.ACCESS_COARSE_LOCATION) },
             onSetTravelMode = viewModel::setTravelMode,
@@ -230,6 +234,7 @@ fun TodayRoute(
         ),
         routines = routines,
         widgetAlarmNote = widgetAlarmNote,
+        places = places,
     )
 }
 
@@ -242,12 +247,15 @@ fun TodayScreen(
     initialSheet: PrayerTimeSlot? = null,
     routines: List<Routine> = emptyList(),
     widgetAlarmNote: Boolean = false,
+    places: List<PlaceChoice> = emptyList(),
+    /** Opens the location sheet at once, for previews and screenshots. */
+    initialPlaceSheet: Boolean = false,
 ) {
     Box(Modifier.fillMaxSize()) {
         when (state) {
             TodayUiState.Loading -> Unit
             TodayUiState.NoLocation -> NoLocation(actions, routines)
-            is TodayUiState.Ready -> TodayContent(state.data, actions, initialSheet, routines, widgetAlarmNote)
+            is TodayUiState.Ready -> TodayContent(state.data, actions, initialSheet, routines, widgetAlarmNote, places, initialPlaceSheet)
         }
         SnackbarHost(snackbarHostState, Modifier.align(Alignment.BottomCenter))
     }
@@ -343,8 +351,17 @@ private fun AdhkarStartButton(@StringRes label: Int, @DrawableRes icon: Int, onC
 private val TwoPaneWidth = 840.dp
 
 @Composable
-private fun TodayContent(data: TodayData, actions: TodayActions, initialSheet: PrayerTimeSlot?, routines: List<Routine>, widgetAlarmNote: Boolean) {
+private fun TodayContent(
+    data: TodayData,
+    actions: TodayActions,
+    initialSheet: PrayerTimeSlot?,
+    routines: List<Routine>,
+    widgetAlarmNote: Boolean,
+    places: List<PlaceChoice>,
+    initialPlaceSheet: Boolean,
+) {
     var sheetFor by rememberSaveable { mutableStateOf(initialSheet) }
+    var placesOpen by rememberSaveable { mutableStateOf(initialPlaceSheet) }
     val headerFocus = rememberEntryFocus()
     // When the widget note is dismissed, focus moves on to the schedule instead of the top.
     val afterNote = remember { FocusRequester() }
@@ -359,7 +376,7 @@ private fun TodayContent(data: TodayData, actions: TodayActions, initialSheet: P
         if (maxWidth >= TwoPaneWidth) {
             Row(Modifier.widthIn(max = 1280.dp).fillMaxSize()) {
                 LazyColumn(Modifier.weight(1f).fillMaxSize().statusBarsPadding(), contentPadding = bottom) {
-                    glanceItems(data, actions, routines, widgetAlarmNote, headerFocus)
+                    glanceItems(data, actions, routines, widgetAlarmNote, headerFocus) { placesOpen = true }
                 }
                 LazyColumn(Modifier.weight(1f).fillMaxSize().statusBarsPadding(), contentPadding = bottom) {
                     item(key = "pane-top") { Spacer(Modifier.height(HahoTheme.spacing.lg)) }
@@ -369,7 +386,7 @@ private fun TodayContent(data: TodayData, actions: TodayActions, initialSheet: P
         } else {
             // The list starts below the status bar, so scrolled content never runs under the clock.
             LazyColumn(Modifier.widthIn(max = HahoTheme.dimens.maxContentWidth).fillMaxSize().statusBarsPadding(), contentPadding = bottom) {
-                glanceItems(data, actions, routines, widgetAlarmNote, headerFocus)
+                glanceItems(data, actions, routines, widgetAlarmNote, headerFocus) { placesOpen = true }
                 scheduleItems(data, actions, onOpenPrayer, afterNote)
             }
         }
@@ -378,6 +395,16 @@ private fun TodayContent(data: TodayData, actions: TodayActions, initialSheet: P
         data.rows.firstOrNull { it.slot == slot }?.let { row ->
             PrayerSheet(row, data, actions) { sheetFor = null }
         }
+    }
+    if (placesOpen) {
+        PlacesSheet(
+            gps = data.gps,
+            places = places,
+            onUseGps = actions.onUseGps,
+            onSwitchPlace = actions.onSwitchPlace,
+            onManage = actions.onOpenLocation,
+            onDismiss = { placesOpen = false },
+        )
     }
 }
 
@@ -388,8 +415,9 @@ private fun LazyListScope.glanceItems(
     routines: List<Routine>,
     widgetAlarmNote: Boolean,
     headerFocus: FocusRequester,
+    onOpenPlaces: () -> Unit,
 ) {
-    item(key = "header") { Header(data, actions, headerFocus) }
+    item(key = "header") { Header(data, actions, headerFocus, onOpenPlaces) }
     item(key = "next") { NextPrayerHero(data, actions, Modifier.padding(horizontal = HahoTheme.dimens.screenGutter).enterReveal(0)) }
     if (widgetAlarmNote) {
         item(key = "widget-alarms") {
@@ -482,8 +510,9 @@ private fun LazyListScope.scheduleItems(
 }
 
 @Composable
-private fun Header(data: TodayData, actions: TodayActions, headerFocus: FocusRequester, modifier: Modifier = Modifier) {
-    val locationDescription = stringResource(R.string.today_location_chip, data.locationName)
+private fun Header(data: TodayData, actions: TodayActions, headerFocus: FocusRequester, onOpenPlaces: () -> Unit, modifier: Modifier = Modifier) {
+    val changeLocation = stringResource(R.string.today_places_change)
+    val locationDescription = stringResource(if (data.gps) R.string.today_location_chip_gps else R.string.today_location_chip, data.locationName)
     Column(
         modifier = modifier.fillMaxWidth().padding(
             start = HahoTheme.dimens.screenGutter,
@@ -511,14 +540,28 @@ private fun Header(data: TodayData, actions: TodayActions, headerFocus: FocusReq
             horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
             modifier = Modifier.padding(top = HahoTheme.spacing.sm),
         ) {
-            AssistChip(
-                onClick = actions.onOpenLocation,
-                border = assistChipBorder(),
-                // The chip's description already names the place; the visible name is not read twice.
-                label = { Text(data.locationName, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.clearAndSetSemantics {}) },
-                leadingIcon = { Icon(painterResource(R.drawable.ic_location_on), null, Modifier.size(textIconSize())) },
-                modifier = Modifier.semantics { contentDescription = locationDescription },
-            )
+            Column {
+                AssistChip(
+                    onClick = onOpenPlaces,
+                    border = assistChipBorder(),
+                    // The chip's description already names the place; the visible name is not read twice.
+                    label = { Text(data.locationName, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.clearAndSetSemantics {}) },
+                    leadingIcon = { Icon(painterResource(R.drawable.ic_location_on), null, Modifier.size(textIconSize())) },
+                    modifier = Modifier.semantics {
+                        contentDescription = locationDescription
+                        onClick(label = changeLocation) { onOpenPlaces(); true }
+                    },
+                )
+                if (data.gps) {
+                    // Part of the chip's description, so it is not read a second time.
+                    Text(
+                        stringResource(R.string.today_gps_exact),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = HahoTheme.spacing.sm, top = HahoTheme.spacing.xs).clearAndSetSemantics {},
+                    )
+                }
+            }
             FilterChip(
                 selected = data.travelMode,
                 onClick = { actions.onSetTravelMode(!data.travelMode) },

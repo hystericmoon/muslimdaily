@@ -30,6 +30,8 @@ import id.haho.muslimdaily.feature.settings.PrayerSettingsContent
 import id.haho.muslimdaily.feature.settings.SettingsDestinations
 import id.haho.muslimdaily.feature.settings.SettingsHomeContent
 import id.haho.muslimdaily.feature.settings.PrayerOffsetsContent
+import id.haho.muslimdaily.data.settings.LocationSource
+import id.haho.muslimdaily.feature.today.PlaceChoice
 import id.haho.muslimdaily.feature.today.TodayActions
 import id.haho.muslimdaily.feature.today.TodayPreviewData
 import id.haho.muslimdaily.feature.today.TodayScreen
@@ -375,5 +377,31 @@ class RoutineScreenshotTest {
     @Config(qualifiers = "id-w400dp-h1100dp-xhdpi")
     fun settingsPrayerGroups() = captureVariants("274-settings-prayer") {
         PrayerSettingsContent(TodayPreviewData.settings, update = {})
+    }
+
+    private val savedPlaces = listOf(
+        PlaceChoice(SavedPlaceEntity("1", "HOME", "", "Bandung", -6.9, 107.6, "Asia/Jakarta", 0, 0, 0L), active = true),
+        PlaceChoice(SavedPlaceEntity("2", "WORK", "", "Jakarta", -6.2, 106.8, "Asia/Jakarta", 8, 1, 0L), active = false),
+        PlaceChoice(SavedPlaceEntity("3", "OTHER", "Rumah ibu", "Garut", -7.2, 107.9, "Asia/Jakarta", 700, 2, 0L), active = false),
+    )
+    private val manualSettings = TodayPreviewData.settings.copy(
+        location = TodayPreviewData.settings.location?.copy(name = "Bandung", source = LocationSource.MANUAL),
+    )
+
+    @Test
+    @Config(qualifiers = "id-w400dp-h900dp-xhdpi")
+    fun todayPlaceSheet() = captureVariants("275-today-place-sheet") {
+        TodayScreen(TodayPreviewData.ready(settings = manualSettings), TodayActions(), places = savedPlaces, initialPlaceSheet = true)
+    }
+
+    @Test
+    @Config(qualifiers = "id-w400dp-h900dp-xhdpi")
+    fun todayPlaceSheetEmpty() = captureVariants("276-today-place-sheet-empty") {
+        TodayScreen(TodayPreviewData.ready(), TodayActions(), initialPlaceSheet = true)
+    }
+
+    @Test
+    fun todayGpsExact() = captureVariants("277-today-gps-exact") {
+        TodayScreen(TodayPreviewData.ready(), TodayActions())
     }
 }

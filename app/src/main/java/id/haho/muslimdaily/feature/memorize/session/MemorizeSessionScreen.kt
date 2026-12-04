@@ -123,10 +123,6 @@ import id.haho.muslimdaily.core.designsystem.component.ArabicText
 
 data class MemorizeActions(
     val onStep: (Step) -> Unit = {},
-    val onGuidedStep: (GuidedStep) -> Unit = {},
-    val onRevealTest: () -> Unit = {},
-    val onAdvanced: (Boolean) -> Unit = {},
-    val onPractiseNow: () -> Unit = {},
     val onListen: () -> Unit = {},
     val onListenFrom: (Int) -> Unit = {},
     val onListenSkip: (Int) -> Unit = {},
@@ -168,10 +164,6 @@ fun MemorizeSessionRoute(
             it,
             MemorizeActions(
                 onStep = viewModel::setStep,
-                onGuidedStep = viewModel::setGuidedStep,
-                onRevealTest = viewModel::revealTest,
-                onAdvanced = viewModel::setAdvanced,
-                onPractiseNow = viewModel::practiseNow,
                 onListen = viewModel::playListen,
                 onListenFrom = viewModel::playListen,
                 onListenSkip = viewModel::skipListenPhrase,
@@ -211,8 +203,7 @@ private fun talkBackOn(): Boolean {
 }
 
 /**
- * The session screen. Guided (the default) shows one step at a time, see [GuidedSession]. Advanced:
- * the dua's text owns the screen, the step's main action and status sit in a docked sheet above the
+ * The session screen. The dua's text owns the screen, the step's main action and status sit in a docked sheet above the
  * bottom navigation, and the step's secondary controls open from that sheet. Check has no sheet:
  * its rating buttons are the content.
  */
@@ -229,16 +220,6 @@ fun MemorizeSessionScreen(
     // Reading display: dua layout, progress line, translation and text size, from the top bar on every step.
     var readingSheet by rememberSaveable { mutableStateOf(false) }
     if (readingSheet) ReadingSheet(state.appSettings, actions.onUpdateReading, layoutAppliesNot = state.step == Step.RECALL) { readingSheet = false }
-    if (!state.advanced) {
-        BoxWithConstraints(Modifier.fillMaxSize().statusBarsPadding()) {
-            val dockMax = maxHeight * DOCK_MAX_SHARE
-            Column(Modifier.fillMaxSize()) {
-                SessionTopBar(state, actions, meaning, onReading = { readingSheet = true }) { meaning = !meaning }
-                GuidedSession(state, actions, talkBack, meaning, dockMax)
-            }
-        }
-        return
-    }
     BoxWithConstraints(Modifier.fillMaxSize().statusBarsPadding()) {
         val dockMax = maxHeight * DOCK_MAX_SHARE
         Column(Modifier.fillMaxSize()) {
@@ -286,11 +267,7 @@ fun MemorizeSessionScreen(
 private const val DOCK_MAX_SHARE = 0.6f
 
 /** Where the recital cue's meaning is offered: wherever the text is hidden. */
-private fun offersMeaning(state: MemorizeUiState) = if (state.advanced) {
-    state.step == Step.RECALL
-} else {
-    state.guided == GuidedStep.GAPS || (state.guided == GuidedStep.TEST && !state.testRevealed)
-}
+private fun offersMeaning(state: MemorizeUiState) = state.step == Step.RECALL
 
 @Composable
 private fun SessionTopBar(state: MemorizeUiState, actions: MemorizeActions, meaning: Boolean, onReading: () -> Unit, onMeaning: () -> Unit) {
@@ -780,8 +757,7 @@ internal fun RecallStep(state: MemorizeUiState, talkBack: Boolean, meaning: Bool
         }
     }
     if (state.practising) {
-        // Guided has no hint levels to pick, so practice ends when every marked word is recited.
-        InfoNote(stringResource(if (state.advanced) R.string.memorize_practising else R.string.memorize_practising_guided), icon = R.drawable.ic_replay)
+        InfoNote(stringResource(R.string.memorize_practising), icon = R.drawable.ic_replay)
     }
     // Play with gaps needs phrase segments and audio; without them the hints point to the reveal button.
     val gaps = state.segmented && state.hasAudio
@@ -894,58 +870,6 @@ internal fun recallBarDock(state: MemorizeUiState, actions: MemorizeActions, tog
     }
 }
 
-internal fun recallDock(state: MemorizeUiState, actions: MemorizeActions, showStage: Boolean = true, toggle: @Composable () -> Unit): @Composable ColumnScope.() -> Unit = {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f).semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
-            if (state.playing == Playing.RECALL && state.playback.isPlaying) {
-                Text(
-                    if (state.playback.inPause) stringResource(R.string.memorize_your_turn) else stringResource(R.string.memorize_listen_now),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-            }
-            // Guided has its own "Langkah n dari 4" in the header; a second counter would disagree.
-            if (showStage && state.stage >= 1 && !state.practising) {
-                Text(
-                    stringResource(R.string.memorize_stage, state.stage, FadeLadder.LAST),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            // The level in words, not only as gaps in the text.
-            Text(
-                when {
-                    state.practising -> stringResource(R.string.memorize_hints_missed)
-                    state.fade == FadeLevel.NONE -> stringResource(R.string.memorize_hints_off)
-                    else -> stringResource(R.string.memorize_hints_hidden, (state.fade.fraction * 100).toInt())
-                },
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        toggle()
-    }
-    // Side by side two half-width buttons break words at large text sizes: stack them from 1.3x.
-    val stacked = LocalDensity.current.fontScale > STACK_FONT_SCALE
-    val buttons: @Composable (Modifier) -> Unit = { m ->
-        if (hasHints(state)) {
-            val spoken = stringResource(R.string.memorize_reveal_next_description)
-            GlassOutlinedButton(onClick = actions.onRevealNext, enabled = state.hiddenWords.isNotEmpty(), modifier = m.semantics { contentDescription = spoken }) {
-                Text(stringResource(R.string.memorize_reveal_next))
-            }
-        }
-        GlassButton(onClick = actions.onFinishRecital, modifier = m) { Text(stringResource(R.string.memorize_recited)) }
-    }
-    if (stacked) {
-        Column(Modifier.padding(top = HahoTheme.spacing.sm), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-            buttons(Modifier.fillMaxWidth())
-        }
-    } else {
-        Row(Modifier.padding(top = HahoTheme.spacing.sm), horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-            buttons(Modifier.weight(1f))
-        }
-    }
-}
-
 internal const val STACK_FONT_SCALE = 1.3f
 
 /** A check mark on a selected chip, so the state is not carried by the fill alone (WCAG 1.4.1, 1.4.11). */
@@ -1009,7 +933,7 @@ private fun RecitalOutcome(state: MemorizeUiState) {
                     FadeLadder.Outcome.UP -> R.string.memorize_attempt_up
                     FadeLadder.Outcome.SAME -> R.string.memorize_attempt_same
                     FadeLadder.Outcome.DOWN -> R.string.memorize_attempt_down
-                    FadeLadder.Outcome.DONE -> if (state.advanced) R.string.memorize_attempt_done else R.string.memorize_attempt_done_guided
+                    FadeLadder.Outcome.DONE -> R.string.memorize_attempt_done
                 },
             ),
             style = MaterialTheme.typography.bodyMedium,
@@ -1114,7 +1038,7 @@ private fun Rating.iconRes() = when (this) {
 
 /** After rating: when the dua comes back, then the next due dua (in a review) or Done. */
 @Composable
-internal fun RatedResult(state: MemorizeUiState, rated: LeitnerState, actions: MemorizeActions, practiseNow: Boolean = false) {
+internal fun RatedResult(state: MemorizeUiState, rated: LeitnerState, actions: MemorizeActions) {
     Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(HahoTheme.spacing.lg).semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
             Text(stringResource(R.string.memorize_scheduled, formatLongDate(rated.due)), style = MaterialTheme.typography.titleMedium)
@@ -1122,20 +1046,9 @@ internal fun RatedResult(state: MemorizeUiState, rated: LeitnerState, actions: M
             if (Leitner.isMemorized(rated)) Text(stringResource(R.string.memorize_memorized), style = MaterialTheme.typography.bodyMedium)
         }
     }
-    if (practiseNow) {
-        GlassButton(onClick = actions.onPractiseNow, modifier = Modifier.fillMaxWidth()) {
-            Icon(painterResource(R.drawable.ic_replay), null, Modifier.size(HahoTheme.dimens.smallIcon))
-            Text(stringResource(R.string.memorize_practise_now), Modifier.padding(start = HahoTheme.spacing.sm))
-        }
-    }
     val next = state.nextDueId
     if (next != null) {
-        val primary = !practiseNow
-        if (primary) {
-            GlassButton(onClick = { actions.onNext(next) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.memorize_next_review)) }
-        } else {
-            GlassOutlinedButton(onClick = { actions.onNext(next) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.memorize_next_review)) }
-        }
+        GlassButton(onClick = { actions.onNext(next) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.memorize_next_review)) }
     }
     GlassOutlinedButton(onClick = actions.onClose, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.action_done)) }
 }

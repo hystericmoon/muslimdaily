@@ -21,7 +21,6 @@ import id.haho.muslimdaily.feature.memorize.session.MemorizeSessionScreen
 import id.haho.muslimdaily.feature.memorize.session.MemorizeUiState
 import id.haho.muslimdaily.feature.memorize.session.Playing
 import id.haho.muslimdaily.feature.memorize.session.Step
-import id.haho.muslimdaily.feature.memorize.session.GuidedStep
 import id.haho.muslimdaily.domain.memorize.Rating
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -51,7 +50,7 @@ class MemorizeScreenshotTest {
             settings = MemorizeSettings(), fade = fade, words = words,
             hiddenWords = Recall.hiddenWords(words, fade, dua.id, order), review = null, rated = null,
             fromReview = fromReview, nextDueId = null, ab = 0..1, fadeOrder = order, firstLetters = firstLetters,
-            position = 2, positionOf = 19, advanced = true,
+            position = 2, positionOf = 19,
         )
     }
 
@@ -137,54 +136,6 @@ class MemorizeScreenshotTest {
         MemorizeSessionScreen(state(Step.LISTEN), MemorizeActions(), talkBack = false)
     }
 
-    // Guided mode (the default): one step per screen.
-    private fun guided(step: GuidedStep, fade: FadeLevel = FadeLevel.LIGHT) = state(Step.LISTEN, fade).copy(advanced = false, guided = step)
-
-    @Test
-    fun guidedListen() = captureVariants("163-memorize-guided-listen") {
-        MemorizeSessionScreen(guided(GuidedStep.LISTEN), MemorizeActions(), talkBack = false)
-    }
-
-    @Test
-    fun guidedRepeat() = captureVariants("164-memorize-guided-repeat") {
-        MemorizeSessionScreen(
-            guided(GuidedStep.REPEAT).copy(
-                playing = Playing.BUILD,
-                playback = PlaybackState(duaId = dua.id, isPlaying = true, sequenceIndex = 3, inPause = true, activePhrase = 0),
-            ),
-            MemorizeActions(),
-            talkBack = false,
-        )
-    }
-
-    @Test
-    fun guidedGaps() = captureVariants("165-memorize-guided-gaps") {
-        MemorizeSessionScreen(guided(GuidedStep.GAPS, FadeLevel.MEDIUM), MemorizeActions(), talkBack = false)
-    }
-
-    @Test
-    fun guidedTest() = captureVariants("166-memorize-guided-test") {
-        MemorizeSessionScreen(guided(GuidedStep.TEST, FadeLevel.FULL).copy(fromReview = true), MemorizeActions(), talkBack = false)
-    }
-
-    @Test
-    fun guidedTestRevealed() = captureVariants("167-memorize-guided-rate") {
-        MemorizeSessionScreen(
-            guided(GuidedStep.TEST).copy(testRevealed = true, missedWords = setOf(2)),
-            MemorizeActions(),
-            talkBack = false,
-        )
-    }
-
-    @Test
-    fun guidedNotYet() = captureVariants("168-memorize-guided-not-yet") {
-        MemorizeSessionScreen(
-            guided(GuidedStep.TEST).copy(testRevealed = true, rated = LeitnerState(1, today.plusDays(1)), ratedWith = Rating.AGAIN),
-            MemorizeActions(),
-            talkBack = false,
-        )
-    }
-
     // Wasl redesign (230-235).
     private val waslEntries = listOf(
         HifzEntry(ReviewItem("a", LeitnerState(2, today), today.minusDays(3)), DuaPreviewData.dua("a", 1), "Bangun tidur", due = true),
@@ -216,18 +167,18 @@ class MemorizeScreenshotTest {
 
     @Test
     fun waslGaps() = captureVariants("233-memorize-wasl-gaps") {
-        MemorizeSessionScreen(guided(GuidedStep.GAPS, FadeLevel.MEDIUM), MemorizeActions(), talkBack = false)
+        MemorizeSessionScreen(state(Step.RECALL, FadeLevel.MEDIUM), MemorizeActions(), talkBack = false)
     }
 
     @Test
     fun waslReveal() = captureVariants("234-memorize-wasl-test") {
-        MemorizeSessionScreen(guided(GuidedStep.TEST, FadeLevel.FULL).copy(fromReview = true), MemorizeActions(), talkBack = false)
+        MemorizeSessionScreen(state(Step.RECALL, FadeLevel.FULL).copy(fromReview = true), MemorizeActions(), talkBack = false)
     }
 
     @Test
     fun waslRate() = captureVariants("235-memorize-wasl-rate") {
         MemorizeSessionScreen(
-            guided(GuidedStep.TEST).copy(testRevealed = true, missedWords = setOf(2)),
+            state(Step.CHECK).copy(missedWords = setOf(2)),
             MemorizeActions(),
             talkBack = false,
         )

@@ -97,6 +97,12 @@
     <string name="today_method_footer">%1$s · Asr %2$s</string>
     <string name="today_change_method">Change calculation</string>
     <string name="today_location_chip">Location: %s</string>
+    <string name="today_location_chip_gps">Location: %s, GPS, exact</string>
+    <string name="today_gps_exact">GPS, exact</string>
+    <string name="today_places_change">Change location</string>
+    <string name="today_places_title">Choose location</string>
+    <string name="today_places_gps">Current location (GPS)</string>
+    <string name="today_places_manage">Manage places</string>
     <string name="today_travel_chip">Travel mode</string>
     <string name="today_no_location_title">Location not set</string>
     <string name="today_no_location_body">Set a location to show prayer times. The location is stored only on this device.</string>
@@ -398,19 +404,9 @@
 
     <!-- Memorize -->
     <string name="memorize_session_title">Memorize</string>
-    <string name="memorize_guided_step">Step %1$d of %2$d · %3$s</string>
-    <string name="memorize_guided_step_spoken">Step %1$d of %2$d, %3$s</string>
-    <string name="memorize_guided_repeat">Repeat after it</string>
-    <string name="memorize_guided_gaps">Read with gaps</string>
-    <string name="memorize_guided_test">Test yourself</string>
-    <string name="memorize_next">Next</string>
-    <string name="memorize_test_prompt">Recite the whole dua from memory, then reveal the text to check yourself.</string>
-    <string name="memorize_reveal_text">Reveal the text</string>
-    <string name="memorize_how_did_it_go">How did it go?</string>
     <string name="memorize_knew_it">Knew it</string>
     <string name="memorize_with_help">With help</string>
     <string name="memorize_not_yet">Not yet</string>
-    <string name="memorize_practise_now">Practise now</string>
     <string name="memorize_mode_advanced">Advanced</string>
     <string name="memorize_mode_listen">Listen mode</string>
     <string name="memorize_mode_listen_body">Hands-free audio. The screen can be off.</string>
@@ -418,8 +414,6 @@
     <string name="memorize_dock_more">Options</string>
     <string name="memorize_dock_less">Close options</string>
     <string name="memorize_advanced_body">All four steps as tabs, with A–B, speed and hint levels. Remembered for this dua.</string>
-    <string name="memorize_attempt_done_guided">You recited it with no hints. Continue to Test yourself.</string>
-    <string name="memorize_practising_guided">Only the words you marked are hidden.</string>
     <string name="memorize_listen_only">Listen only</string>
     <string name="memorize_session_menu">Memorize menu</string>
     <string name="memorize_dock_state_collapsed">Collapsed</string>
@@ -453,7 +447,6 @@
     <string name="memorize_attempt_down">Some hints are back for the next try.</string>
     <string name="memorize_attempt_done">You recited it with no hints. Continue to Check.</string>
     <string name="memorize_hint_check">Reveal the full text and rate your memorization honestly.</string>
-    <string name="memorize_listen_twice">Listen 2×</string>
     <string name="memorize_repeat_twice">Plays twice</string>
     <string name="memorize_repeat_loop">Loops</string>
     <string name="memorize_repeat_once">Plays once</string>
