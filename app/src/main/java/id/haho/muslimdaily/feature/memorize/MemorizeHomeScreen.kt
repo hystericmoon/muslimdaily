@@ -185,6 +185,7 @@ fun MemorizeHomeRoute(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MemorizeHomeContent(
     state: MemorizeHomeState,
@@ -219,11 +220,24 @@ fun MemorizeHomeContent(
             }
         } else {
             item(key = "header") {
-                Text(
-                    stringResource(R.string.memorize_my_hifz),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(start = HahoTheme.spacing.xs, top = HahoTheme.spacing.md).semantics { heading() },
-                )
+                // Title left, count right; the count drops under the title when the text is large.
+                FlowRow(
+                    Modifier.fillMaxWidth().padding(horizontal = HahoTheme.spacing.xs).padding(top = HahoTheme.spacing.md),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs),
+                    itemVerticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        stringResource(R.string.memorize_my_hifz),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.semantics { heading() },
+                    )
+                    Text(
+                        pluralStringResource(R.plurals.duas_in_event, state.entries.size, state.entries.size),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
             item(key = "rows") {
                 Surface(

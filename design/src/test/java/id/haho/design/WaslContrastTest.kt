@@ -1,6 +1,8 @@
 package id.haho.design
 
+import androidx.compose.ui.graphics.compositeOver
 import id.haho.design.theme.HahoPalette
+import id.haho.design.theme.WASL_MARK_ALPHA
 import id.haho.design.theme.colorSchemeFor
 import id.haho.design.theme.paletteAccentsForTest
 import org.junit.Assert.assertTrue
@@ -23,6 +25,26 @@ class WaslContrastTest {
                 check("onSurface/tint$i", ratio(s.onSurface, tint), 4.5)
                 check("onSurfaceVariant/tint$i", ratio(s.onSurfaceVariant, tint), 4.5)
                 check("primary/tint$i", ratio(s.primary, tint), 4.5)
+            }
+        }
+    }
+}
+
+/**
+ * Matched search text: onSurface over the gold wash on the card surfaces, 4.5:1. onSurfaceVariant
+ * over the wash is only 4.3 to 4.5:1 on some palettes, so matches in secondary text switch to onSurface.
+ */
+class WaslMarkContrastTest {
+    @Test fun textOverMarkMeetsAa() = HahoPalette.entries.forEach { p ->
+        for (dark in listOf(false, true)) {
+            val s = colorSchemeFor(p, dark)
+            val w = paletteAccentsForTest(p, dark)
+            for ((surfaceName, surface) in listOf("surface" to s.surface, "surfaceContainerLow" to s.surfaceContainerLow)) {
+                val bg = w.gold.copy(alpha = WASL_MARK_ALPHA).compositeOver(surface)
+                for ((name, fg) in listOf("onSurface" to s.onSurface)) {
+                    val r = ratio(fg, bg)
+                    assertTrue("${p.name} dark=$dark $name over mark on $surfaceName: %.2f:1 < 4.5".format(r), r >= 4.5)
+                }
             }
         }
     }

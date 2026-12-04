@@ -4,6 +4,8 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -195,27 +197,36 @@ fun EmptyState(
     }
 }
 
-/** Section title inside a list. Marked as a heading for TalkBack navigation. */
+/**
+ * Section title inside a list. Marked as a heading for TalkBack navigation. [trailing] sits at the end
+ * of the line; from 150 % text it drops under the title so neither is squeezed.
+ */
 @Composable
-fun SectionHeader(text: String, modifier: Modifier = Modifier, trailing: @Composable RowScope.() -> Unit = {}) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(
-                start = HahoTheme.dimens.screenGutter,
-                end = HahoTheme.spacing.sm,
-                top = HahoTheme.spacing.xl,
-                bottom = HahoTheme.spacing.sm,
-            ),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+fun SectionHeader(text: String, modifier: Modifier = Modifier, trailing: (@Composable RowScope.() -> Unit)? = null) {
+    val padding = PaddingValues(
+        start = HahoTheme.dimens.screenGutter,
+        end = HahoTheme.spacing.sm,
+        top = HahoTheme.spacing.xl,
+        bottom = HahoTheme.spacing.sm,
+    )
+    val title: @Composable (Modifier) -> Unit = {
         Text(
             text,
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.weight(1f).semantics { heading() },
+            modifier = it.semantics { heading() },
         )
-        trailing()
+    }
+    if (trailing != null && LocalDensity.current.fontScale >= 1.5f) {
+        Column(modifier.fillMaxWidth().padding(padding)) {
+            title(Modifier)
+            Row(verticalAlignment = Alignment.CenterVertically) { trailing() }
+        }
+    } else {
+        Row(modifier.fillMaxWidth().padding(padding), verticalAlignment = Alignment.CenterVertically) {
+            title(Modifier.weight(1f))
+            trailing?.invoke(this)
+        }
     }
 }
 
