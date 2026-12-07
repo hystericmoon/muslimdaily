@@ -4,9 +4,19 @@ import id.haho.design.glass.dockBottom
 import id.haho.muslimdaily.core.ui.AppLocale
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -15,12 +25,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.design.component.InfoNote
 import id.haho.design.component.NavigationRow
-import id.haho.design.component.RadioGroup
+import id.haho.design.component.ListGroup
+import id.haho.design.component.ListGroupItem
+import id.haho.design.component.SectionHeader
 import id.haho.design.component.SegmentedRow
-import id.haho.design.component.SettingsGroup
 import id.haho.design.component.StepperRow
 import id.haho.design.component.SwitchRow
 import id.haho.design.theme.HahoTheme
@@ -39,7 +50,7 @@ import java.util.Locale
 @Composable
 fun PrayerSettingsRoute(onBack: () -> Unit, onOffsets: () -> Unit, onIqamah: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
-    AdwamScreen(title = stringResource(R.string.settings_prayer), onBack = onBack) {
+    AdwamExpressiveScreen(title = stringResource(R.string.settings_prayer), onBack = onBack) {
         settings?.let { PrayerSettingsContent(it, onOffsets, onIqamah, viewModel::update) }
     }
 }
@@ -52,103 +63,154 @@ fun PrayerSettingsContent(
     update: (SettingsEditor.() -> Unit) -> Unit,
 ) {
     val calc = settings.calculation
+    val gutter = HahoTheme.dimens.screenGutter
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
+        item { SectionHeader(stringResource(R.string.settings_method)) }
         item {
-            SettingsGroup(stringResource(R.string.settings_method)) {
-                RadioGroup(
-                    options = CalcMethod.entries,
-                    selected = calc.method,
-                    onSelect = { m -> update { calcMethod = m } },
-                    label = { stringResource(it.labelRes()) },
-                    description = { stringResource(it.descriptionRes()) },
-                )
+            ListGroup(Modifier.padding(horizontal = gutter).selectableGroup()) {
+                CalcMethod.entries.forEach { m ->
+                    custom { shape ->
+                        val picked = m == calc.method
+                        ListGroupItem(
+                            shape = shape,
+                            selected = picked,
+                            onClick = { update { calcMethod = m } },
+                            modifier = Modifier.semantics { selected = picked },
+                            headline = { Text(stringResource(m.labelRes())) },
+                            supporting = stringResource(m.descriptionRes()).let { d -> { Text(d) } },
+                            leading = { RadioButton(selected = picked, onClick = null) },
+                        )
+                    }
+                }
                 if (calc.method == CalcMethod.CUSTOM) {
-                    AngleStepper(R.string.settings_fajr_angle, calc.customFajrAngle) { v -> update { customFajrAngle = v } }
-                    AngleStepper(R.string.settings_isha_angle, calc.customIshaAngle) { v -> update { customIshaAngle = v } }
+                    custom { shape -> GroupRow(shape) { AngleStepper(R.string.settings_fajr_angle, calc.customFajrAngle) { v -> update { customFajrAngle = v } } } }
+                    custom { shape -> GroupRow(shape) { AngleStepper(R.string.settings_isha_angle, calc.customIshaAngle) { v -> update { customIshaAngle = v } } } }
                 }
             }
         }
+        item { SectionHeader(stringResource(R.string.settings_asr)) }
         item {
-            SettingsGroup(stringResource(R.string.settings_asr)) {
-                SegmentedRow(
-                    title = stringResource(R.string.settings_asr_shadow),
-                    options = AsrMethod.entries,
-                    selected = calc.asr,
-                    onSelect = { a -> update { asr = a } },
-                    label = { stringResource(if (it == AsrMethod.STANDARD) R.string.settings_asr_standard else R.string.settings_asr_hanafi) },
-                )
+            ListGroup(Modifier.padding(horizontal = gutter)) {
+                custom { shape ->
+                    GroupRow(shape) {
+                        SegmentedRow(
+                            title = stringResource(R.string.settings_asr_shadow),
+                            options = AsrMethod.entries,
+                            selected = calc.asr,
+                            onSelect = { a -> update { asr = a } },
+                            label = { stringResource(if (it == AsrMethod.STANDARD) R.string.settings_asr_standard else R.string.settings_asr_hanafi) },
+                        )
+                    }
+                }
             }
         }
+        item { SectionHeader(stringResource(R.string.settings_times_group)) }
         item {
-            SettingsGroup(stringResource(R.string.settings_times_group)) {
-                val changed = PrayerTimeSlot.entries.count { calc.offsets.of(it) != 0 }
-                NavigationRow(
-                    title = stringResource(R.string.settings_offsets),
-                    summary = if (changed == 0) stringResource(R.string.settings_offsets_none) else pluralStringResource(R.plurals.settings_offsets_changed, changed, changed),
-                    icon = R.drawable.ic_edit,
-                    onClick = onOffsets,
-                )
-                val iqamah = (FIVE_PRAYERS + Prayer.JUMUAH).count { (settings.iqamahOffsets[it] ?: 0) != 0 }
-                NavigationRow(
-                    title = stringResource(R.string.settings_iqamah),
-                    summary = if (iqamah == 0) stringResource(R.string.settings_off) else pluralStringResource(R.plurals.settings_iqamah_set, iqamah, iqamah),
-                    icon = R.drawable.ic_schedule,
-                    onClick = onIqamah,
-                )
+            ListGroup(Modifier.padding(horizontal = gutter)) {
+                custom { shape ->
+                    val changed = PrayerTimeSlot.entries.count { calc.offsets.of(it) != 0 }
+                    GroupRow(shape) {
+                        NavigationRow(
+                            title = stringResource(R.string.settings_offsets),
+                            summary = if (changed == 0) stringResource(R.string.settings_offsets_none) else pluralStringResource(R.plurals.settings_offsets_changed, changed, changed),
+                            icon = R.drawable.ic_edit,
+                            onClick = onOffsets,
+                        )
+                    }
+                }
+                custom { shape ->
+                    val iqamah = (FIVE_PRAYERS + Prayer.JUMUAH).count { (settings.iqamahOffsets[it] ?: 0) != 0 }
+                    GroupRow(shape) {
+                        NavigationRow(
+                            title = stringResource(R.string.settings_iqamah),
+                            summary = if (iqamah == 0) stringResource(R.string.settings_off) else pluralStringResource(R.plurals.settings_iqamah_set, iqamah, iqamah),
+                            icon = R.drawable.ic_schedule,
+                            onClick = onIqamah,
+                        )
+                    }
+                }
             }
         }
+        item { SectionHeader(stringResource(R.string.settings_sunnah)) }
         item {
-            SettingsGroup(stringResource(R.string.settings_sunnah)) {
-                SwitchRow(
-                    title = stringResource(R.string.settings_travel_mode),
-                    summary = stringResource(R.string.settings_travel_mode_summary),
-                    checked = settings.travelMode,
-                    onCheckedChange = { v -> update { travelMode = v } },
-                    icon = R.drawable.ic_luggage,
-                )
-                SegmentedRow(
-                    title = stringResource(R.string.settings_dhuhr_qabliyah),
-                    summary = stringResource(R.string.settings_dhuhr_qabliyah_summary),
-                    options = listOf(4, 2),
-                    selected = settings.dhuhrQabliyahRakah,
-                    onSelect = { v -> update { dhuhrQabliyahRakah = v } },
-                    label = { pluralStringResource(R.plurals.rakah_count, it, it) },
-                )
+            ListGroup(Modifier.padding(horizontal = gutter)) {
+                custom { shape ->
+                    GroupRow(shape) {
+                        SwitchRow(
+                            title = stringResource(R.string.settings_travel_mode),
+                            summary = stringResource(R.string.settings_travel_mode_summary),
+                            checked = settings.travelMode,
+                            onCheckedChange = { v -> update { travelMode = v } },
+                            icon = R.drawable.ic_luggage,
+                        )
+                    }
+                }
+                custom { shape ->
+                    GroupRow(shape) {
+                        SegmentedRow(
+                            title = stringResource(R.string.settings_dhuhr_qabliyah),
+                            summary = stringResource(R.string.settings_dhuhr_qabliyah_summary),
+                            options = listOf(4, 2),
+                            selected = settings.dhuhrQabliyahRakah,
+                            onSelect = { v -> update { dhuhrQabliyahRakah = v } },
+                            label = { pluralStringResource(R.plurals.rakah_count, it, it) },
+                        )
+                    }
+                }
             }
         }
+        item { SectionHeader(stringResource(R.string.settings_hijri)) }
         item {
-            SettingsGroup(stringResource(R.string.settings_hijri)) {
-                SegmentedRow(
-                    title = stringResource(R.string.settings_hijri_adjust),
-                    summary = stringResource(R.string.settings_hijri_adjust_summary),
-                    options = listOf(-1, 0, 1),
-                    selected = settings.hijriAdjustment,
-                    onSelect = { v -> update { hijriAdjustment = v } },
-                    label = { if (it > 0) "+$it" else it.toString() },
-                )
+            ListGroup(Modifier.padding(horizontal = gutter)) {
+                custom { shape ->
+                    GroupRow(shape) {
+                        SegmentedRow(
+                            title = stringResource(R.string.settings_hijri_adjust),
+                            summary = stringResource(R.string.settings_hijri_adjust_summary),
+                            options = listOf(-1, 0, 1),
+                            selected = settings.hijriAdjustment,
+                            onSelect = { v -> update { hijriAdjustment = v } },
+                            label = { if (it > 0) "+$it" else it.toString() },
+                        )
+                    }
+                }
             }
         }
+        item { SectionHeader(stringResource(R.string.settings_windows)) }
         item {
-            SettingsGroup(stringResource(R.string.settings_windows)) {
-                InfoNote(
-                    stringResource(R.string.settings_windows_note),
-                    Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm),
-                )
-                MinuteStepper(
-                    title = stringResource(R.string.settings_sunrise_rise),
-                    value = calc.sunriseRiseMinutes,
-                    range = 5..30,
-                    signed = false,
-                ) { v -> update { sunriseRiseMinutes = v } }
-                MinuteStepper(
-                    title = stringResource(R.string.settings_zawal),
-                    value = calc.zawalMinutes,
-                    range = 3..20,
-                    signed = false,
-                ) { v -> update { zawalMinutes = v } }
+            Column(Modifier.padding(horizontal = gutter), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
+                InfoNote(stringResource(R.string.settings_windows_note))
+                ListGroup {
+                    custom { shape ->
+                        GroupRow(shape) {
+                            MinuteStepper(
+                                title = stringResource(R.string.settings_sunrise_rise),
+                                value = calc.sunriseRiseMinutes,
+                                range = 5..30,
+                                signed = false,
+                            ) { v -> update { sunriseRiseMinutes = v } }
+                        }
+                    }
+                    custom { shape ->
+                        GroupRow(shape) {
+                            MinuteStepper(
+                                title = stringResource(R.string.settings_zawal),
+                                value = calc.zawalMinutes,
+                                range = 3..20,
+                                signed = false,
+                            ) { v -> update { zawalMinutes = v } }
+                        }
+                    }
+                }
             }
         }
     }
+}
+
+/** One opaque row of a [ListGroup] that holds an existing settings row (stepper, switch, segmented). */
+@Composable
+private fun GroupRow(shape: Shape, content: @Composable () -> Unit) {
+    Surface(shape = shape, color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) { content() }
 }
 
 internal fun PrayerOffsets.of(slot: PrayerTimeSlot): Int = when (slot) {

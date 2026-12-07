@@ -1,11 +1,13 @@
 package id.haho.muslimdaily.feature.settings.location
 
 import id.haho.design.glass.dockBottom
-import id.haho.design.glass.GlassTonalButton
+import androidx.compose.material3.FilledTonalButton
+import id.haho.design.component.ListGroup
+import id.haho.design.component.ListGroupItem
+import id.haho.design.component.SectionHeader
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -41,17 +43,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.design.component.InfoNote
-import id.haho.design.component.ListRow
-import id.haho.design.component.SettingsGroup
 import id.haho.muslimdaily.feature.duas.components.WaslSearchField
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.data.location.City
@@ -155,7 +156,7 @@ fun LocationRoute(onBack: () -> Unit, viewModel: LocationViewModel = hiltViewMod
         if (granted) viewModel.useGps(onFix) else onFix(LocationRepository.FixResult.NoPermission)
     }
 
-    AdwamScreen(title = stringResource(R.string.settings_location), onBack = onBack, toastState = snackbar) {
+    AdwamExpressiveScreen(title = stringResource(R.string.settings_location), onBack = onBack, toastState = snackbar) {
         LocationContent(
             current = current,
             query = query,
@@ -189,64 +190,80 @@ fun LocationContent(
 ) {
     var naming by remember { mutableStateOf(false) }
     LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
+        item { SectionHeader(stringResource(R.string.location_current)) }
         item {
-            SettingsGroup(stringResource(R.string.location_current)) {
-                Column(Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs)) {
-                    if (current == null) {
-                        Text(stringResource(R.string.today_no_location_title), style = MaterialTheme.typography.titleMedium)
-                    } else {
-                        Text(current.name, style = MaterialTheme.typography.titleLarge)
-                        Text(
-                            stringResource(
-                                if (current.source == LocationSource.GPS) R.string.location_source_gps else R.string.location_source_manual,
-                            ) + " · " + current.timeZoneId,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            val gutter = HahoTheme.dimens.screenGutter
+            Column(Modifier.fillMaxWidth().padding(horizontal = gutter), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
+                ListGroup {
+                    custom { shape ->
+                        ListGroupItem(
+                            shape = shape,
+                            headline = {
+                                Text(
+                                    current?.name ?: stringResource(R.string.today_no_location_title),
+                                    style = if (current == null) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
+                                )
+                            },
+                            supporting = current?.let {
+                                {
+                                    Text(
+                                        stringResource(
+                                            if (it.source == LocationSource.GPS) R.string.location_source_gps else R.string.location_source_manual,
+                                        ) + " · " + it.timeZoneId,
+                                    )
+                                }
+                            },
                         )
                     }
-                    GlassTonalButton(onClick = onUseGps, enabled = !busy, modifier = Modifier.padding(top = HahoTheme.spacing.sm)) {
-                        Icon(painterResource(R.drawable.ic_my_location), null)
-                        Spacer(Modifier.width(HahoTheme.spacing.sm))
-                        Text(stringResource(if (busy) R.string.location_locating else R.string.today_use_gps))
-                    }
-                    InfoNote(stringResource(R.string.location_privacy), Modifier.padding(top = HahoTheme.spacing.xs), icon = R.drawable.ic_lock)
                 }
+                FilledTonalButton(onClick = onUseGps, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
+                    Icon(painterResource(R.drawable.ic_my_location), null)
+                    Spacer(Modifier.width(HahoTheme.spacing.sm))
+                    Text(stringResource(if (busy) R.string.location_locating else R.string.today_use_gps))
+                }
+                InfoNote(stringResource(R.string.location_privacy), icon = R.drawable.ic_lock)
             }
         }
+        item { SectionHeader(stringResource(R.string.places_title)) }
         item {
-            SettingsGroup(stringResource(R.string.places_title)) {
+            val gutter = HahoTheme.dimens.screenGutter
+            Column(Modifier.fillMaxWidth().padding(horizontal = gutter), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
                 if (places.isEmpty()) {
                     Text(
                         stringResource(R.string.places_empty),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.md),
                     )
-                }
-                places.forEach { place ->
-                    val name = placeName(place)
-                    val active = PlaceRepository.isActive(place, current)
-                    ListRow(
-                        headline = name,
-                        supporting = place.cityName,
-                        leading = { Icon(painterResource(placeIcon(place)), null) },
-                        trailing = {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                if (active) Text(stringResource(R.string.place_active), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                                IconButton(onClick = { onRemovePlace(place) }) {
-                                    Icon(painterResource(R.drawable.ic_delete), stringResource(R.string.place_remove, name))
-                                }
+                } else {
+                    ListGroup {
+                        places.forEach { place ->
+                            custom { shape ->
+                                val name = placeName(place)
+                                val active = PlaceRepository.isActive(place, current)
+                                val useLabel = stringResource(R.string.place_use, name)
+                                ListGroupItem(
+                                    shape = shape,
+                                    onClick = { onSwitchPlace(place) },
+                                    modifier = Modifier.semantics { onClick(label = useLabel, action = null) },
+                                    headline = { Text(name) },
+                                    supporting = { Text(place.cityName) },
+                                    leading = { Icon(painterResource(placeIcon(place)), null) },
+                                    trailing = {
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            // The place in use now: the "now" accent, not a tap colour.
+                                            if (active) Text(stringResource(R.string.place_active), style = MaterialTheme.typography.labelLarge, color = HahoTheme.wasl.goldText)
+                                            IconButton(onClick = { onRemovePlace(place) }) {
+                                                Icon(painterResource(R.drawable.ic_delete), stringResource(R.string.place_remove, name))
+                                            }
+                                        }
+                                    },
+                                )
                             }
-                        },
-                        modifier = Modifier.clickable(
-                            role = Role.Button,
-                            onClickLabel = stringResource(R.string.place_use, name),
-                            onClick = { onSwitchPlace(place) },
-                        ),
-                    )
+                        }
+                    }
                 }
                 if (current != null) {
-                    Column(Modifier.fillMaxWidth().padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.sm)) {
+                    Column {
                         Text(stringResource(R.string.place_save_here, current.name), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
                             AssistChip(onClick = { onSavePlace(PlaceKind.HOME, "") }, label = { Text(stringResource(R.string.place_home)) }, leadingIcon = { Icon(painterResource(R.drawable.ic_home), null) })
@@ -267,36 +284,39 @@ fun LocationContent(
             )
         }
         val list = results.orEmpty()
+        item { SectionHeader(stringResource(if (query.isBlank()) R.string.location_popular else R.string.location_results)) }
         item {
-            SettingsGroup(stringResource(if (query.isBlank()) R.string.location_popular else R.string.location_results)) {
+            val gutter = HahoTheme.dimens.screenGutter
+            Column(Modifier.fillMaxWidth().padding(horizontal = gutter), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
                 if (results == null) {
                     // The first search imports the city list, which can take a while on a slow phone.
-                    Column(
-                        Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg),
-                        verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
-                    ) {
-                        Text(
-                            stringResource(R.string.location_loading),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        LinearProgressIndicator(Modifier.fillMaxWidth())
-                    }
+                    Text(
+                        stringResource(R.string.location_loading),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    LinearProgressIndicator(Modifier.fillMaxWidth())
                 } else if (list.isEmpty() && query.isNotBlank()) {
                     Text(
                         stringResource(R.string.location_no_results),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg),
                     )
                 }
-                list.forEach { city ->
-                    ListRow(
-                        headline = city.name,
-                        supporting = listOf(city.region, city.countryName).filter { it.isNotBlank() }.joinToString(", "),
-                        leading = { Icon(painterResource(R.drawable.ic_location_on), null) },
-                        modifier = Modifier.clickable(role = Role.Button, onClick = { onSelect(city) }),
-                    )
+                if (list.isNotEmpty()) {
+                    ListGroup {
+                        list.forEach { city ->
+                            custom { shape ->
+                                ListGroupItem(
+                                    shape = shape,
+                                    onClick = { onSelect(city) },
+                                    headline = { Text(city.name) },
+                                    supporting = listOf(city.region, city.countryName).filter { it.isNotBlank() }.joinToString(", ").takeIf { it.isNotEmpty() }?.let { { Text(it) } },
+                                    leading = { Icon(painterResource(R.drawable.ic_location_on), null) },
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }

@@ -52,13 +52,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.design.component.EmptyState
 import id.haho.design.component.InfoNote
-import id.haho.design.glass.GlassButton
+import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.FilledTonalButton
+import id.haho.design.component.ListGroup
+import id.haho.design.component.ListGroupItem
 import id.haho.design.component.SectionHeader
-import id.haho.design.glass.GlassOutlinedButton
-import id.haho.design.glass.GlassTonalButton
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.core.ui.durationLabel
 import id.haho.muslimdaily.core.ui.labelRes
@@ -109,7 +111,7 @@ fun NearbyMosqueRoute(onBack: () -> Unit, viewModel: NearbyMosqueViewModel = hil
         }
     }
     val canSearch = MapsIntents.canHandle(context, MapsIntents.search(0.0, 0.0, query))
-    AdwamScreen(title = stringResource(R.string.mosque_title), onBack = onBack) {
+    AdwamExpressiveScreen(title = stringResource(R.string.mosque_title), onBack = onBack) {
         NearbyMosqueContent(
             state = state,
             header = header,
@@ -152,7 +154,7 @@ fun NearbyMosqueContent(
                 title = stringResource(R.string.mosque_permission_title),
                 body = stringResource(R.string.mosque_permission_body),
             ) {
-                GlassButton(onClick = actions.onAllowLocation, modifier = Modifier.fillMaxWidth()) {
+                Button(onClick = actions.onAllowLocation, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(if (actions.permissionBlocked) R.string.mosque_open_settings else R.string.mosque_allow_location))
                 }
                 if (actions.permissionBlocked) {
@@ -164,7 +166,7 @@ fun NearbyMosqueContent(
                     )
                 }
                 state.savedName?.let { name ->
-                    GlassOutlinedButton(onClick = actions.onUseSaved, modifier = Modifier.fillMaxWidth()) {
+                    OutlinedButton(onClick = actions.onUseSaved, modifier = Modifier.fillMaxWidth()) {
                         Text(stringResource(R.string.mosque_use_saved, name), textAlign = TextAlign.Center)
                     }
                 }
@@ -176,7 +178,7 @@ fun NearbyMosqueContent(
                 title = stringResource(R.string.mosque_unavailable_title),
                 body = stringResource(R.string.mosque_unavailable_body),
             ) {
-                GlassButton(onClick = actions.onRetry, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.action_retry)) }
+                Button(onClick = actions.onRetry, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.action_retry)) }
             }
         }
         is MosqueUiState.Ready -> MosqueList(state, header, canOpenMaps, actions)
@@ -207,19 +209,14 @@ private fun MosqueList(state: MosqueUiState.Ready, header: MosqueHeader?, canOpe
             }
         } else {
             item {
-                WaslCard(Modifier.fillMaxWidth().padding(horizontal = gutter), shape = WaslTileShape) {
-                    Column {
-                        state.mosques.forEachIndexed { i, m ->
-                            if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-                            MosqueRow(m, actions)
-                        }
-                    }
+                ListGroup(Modifier.padding(horizontal = gutter)) {
+                    state.mosques.forEach { m -> custom { shape -> MosqueRow(m, actions, shape) } }
                 }
             }
         }
         if (canOpenMaps) {
             item {
-                GlassOutlinedButton(
+                OutlinedButton(
                     onClick = { actions.onSearchMaps(state.origin.latitude, state.origin.longitude) },
                     modifier = Modifier.fillMaxWidth().padding(horizontal = gutter),
                 ) {
@@ -279,46 +276,38 @@ private fun OriginNote(origin: Origin, actions: MosqueActions, modifier: Modifie
             )
             is Origin.Approximate -> {
                 InfoNote(stringResource(R.string.mosque_origin_approximate))
-                GlassTonalButton(onClick = actions.onAllowLocation) {
+                FilledTonalButton(onClick = actions.onAllowLocation) {
                     Text(stringResource(if (actions.permissionBlocked) R.string.mosque_open_settings else R.string.mosque_allow_precise))
                 }
             }
             is Origin.Saved -> {
                 InfoNote(stringResource(R.string.mosque_origin_saved, origin.name))
-                GlassTonalButton(onClick = actions.onRetry) { Text(stringResource(R.string.mosque_use_current)) }
+                FilledTonalButton(onClick = actions.onRetry) { Text(stringResource(R.string.mosque_use_current)) }
             }
         }
     }
 }
 
 @Composable
-private fun MosqueRow(m: Mosque, actions: MosqueActions) {
+private fun MosqueRow(m: Mosque, actions: MosqueActions, shape: androidx.compose.ui.graphics.Shape) {
     val name = m.name.ifBlank { stringResource(R.string.mosque_unnamed) }
     val walk = ceil(m.distanceMeters / WALK_METERS_PER_MINUTE).toInt().coerceAtLeast(1)
     val distance = formatDistance(m.distanceMeters)
     val routeLabel = stringResource(R.string.mosque_route_to, name)
-    val details: @Composable (Modifier) -> Unit = { modifier ->
-        Column(modifier.semantics(mergeDescendants = true) {}) {
-            Text(name, style = MaterialTheme.typography.titleSmall, maxLines = 2)
-            Text(
-                stringResource(R.string.mosque_distance, distance, pluralStringResource(R.plurals.mosque_walk_minutes, walk, walk)),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
-    Row(
-        Modifier.fillMaxWidth().padding(start = HahoTheme.spacing.lg, end = HahoTheme.spacing.xs, top = HahoTheme.spacing.xs, bottom = HahoTheme.spacing.xs).heightIn(min = 64.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
-    ) {
-        IconTile(R.drawable.ic_mosque)
-        details(Modifier.weight(1f))
+    ListGroupItem(
+        shape = shape,
+        headline = { Text(name, maxLines = 2) },
+        supporting = {
+            Text(stringResource(R.string.mosque_distance, distance, pluralStringResource(R.plurals.mosque_walk_minutes, walk, walk)))
+        },
+        leading = { IconTile(R.drawable.ic_mosque) },
         // Icon-only, 48 dp: the name keeps the width at large text, so nothing needs to stack.
-        IconButton(onClick = { actions.onDirections(m) }, modifier = Modifier.size(48.dp)) {
-            Icon(painterResource(R.drawable.ic_directions_walk), routeLabel, tint = MaterialTheme.colorScheme.primary)
-        }
-    }
+        trailing = {
+            IconButton(onClick = { actions.onDirections(m) }, modifier = Modifier.size(48.dp)) {
+                Icon(painterResource(R.drawable.ic_directions_walk), routeLabel, tint = MaterialTheme.colorScheme.primary)
+            }
+        },
+    )
 }
 
 /** About 4.8 km/h. Only used to give a rough walking time. */

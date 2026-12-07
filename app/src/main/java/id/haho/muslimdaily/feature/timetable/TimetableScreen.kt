@@ -61,10 +61,10 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.design.component.EmptyState
 import id.haho.design.component.InfoNote
-import id.haho.design.glass.GlassButton
+import androidx.compose.material3.Button
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.muslimdaily.core.model.PrayerTimeSlot
 import id.haho.muslimdaily.core.ui.AppLocale
 import id.haho.muslimdaily.core.ui.TimeFormatter
@@ -142,7 +142,7 @@ fun TimetableRoute(onBack: () -> Unit, onOpenLocation: () -> Unit, viewModel: Ti
     val failed = stringResource(R.string.timetable_share_failed)
     var menu by remember { mutableStateOf(false) }
     val ready = state as? TimetableUiState.Ready
-    AdwamScreen(
+    AdwamExpressiveScreen(
         title = stringResource(R.string.timetable_title),
         onBack = onBack,
         toastState = snackbar,
@@ -179,7 +179,7 @@ fun TimetableRoute(onBack: () -> Unit, onOpenLocation: () -> Unit, viewModel: Ti
                     title = stringResource(R.string.today_no_location_title),
                     body = stringResource(R.string.timetable_no_location),
                 ) {
-                    GlassButton(onClick = onOpenLocation, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.today_pick_city)) }
+                    Button(onClick = onOpenLocation, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.today_pick_city)) }
                 }
             }
             is TimetableUiState.Ready -> TimetableContent(s, viewModel::setMode, viewModel::previousMonth, viewModel::nextMonth)
@@ -329,12 +329,12 @@ private fun TimetableLine(row: TimetableRow, state: TimetableUiState.Ready, time
         append(SLOTS.indices.joinToString(", ") { res.getString(SLOTS[it].labelRes()) + " " + times[it] })
     }
     val weight = if (isToday) FontWeight.Bold else FontWeight.Normal
-    val ink = if (isToday) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
-    // Today is a rounded primary-container band; other rows are separated by a hairline.
+    val ink = if (isToday) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSurface
+    // Today (a "now" mark) is a rounded tertiary-container band; other rows are separated by a hairline.
     if (!isToday) HorizontalDivider(Modifier.width(dateWidth + timeWidth * SLOTS.size), color = MaterialTheme.colorScheme.outlineVariant)
     Row(
         Modifier
-            .then(if (isToday) Modifier.clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.primaryContainer) else Modifier)
+            .then(if (isToday) Modifier.clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.tertiaryContainer) else Modifier)
             .semantics(mergeDescendants = true) { contentDescription = description }
             .heightIn(min = 48.dp)
             .padding(vertical = HahoTheme.spacing.xs),
