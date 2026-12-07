@@ -17,7 +17,7 @@ object AdwamMotion {
     /** Touch feedback: press, toggle, row highlight. */
     const val INSTANT = 90
 
-    /** Things that appear: menus, the island pill, hints. */
+    /** Things that appear: menus, pills, hints. */
     const val QUICK = 160
 
     /** Cards expanding, sheets, tab changes, a highlight moving between rows. */
@@ -54,7 +54,7 @@ object AdwamMotion {
     fun <T> pulseDown(reduced: Boolean): FiniteAnimationSpec<T> =
         if (reduced) snap() else tween(QUICK, easing = Arrive)
 
-    /** Physical things only (sheets, the island, the Qibla needle): damped, no bounce for reward. */
+    /** Physical things only (sheets, the Qibla needle): damped, no bounce for reward. */
     fun <T> physical(reduced: Boolean): FiniteAnimationSpec<T> =
         if (reduced) snap() else spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessMediumLow)
 }

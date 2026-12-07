@@ -134,8 +134,8 @@ Rows and summaries (EN):
 **Iqamah delay (IqamahRoute).** Summary "%d prayer(s) set" or "Off"; note "Minutes after the adhan. Match your mosque."
 **Location (LocationRoute).** Details in 3.1.
 **Audio and memorization (AudioSettingsRoute).** Section 4.6.
-**Reminders (RemindersRoute).** Section 4.4. Links to Island settings.
-**Island settings (IslandSettingsRoute).** Section 4.5.
+**Reminders (RemindersRoute).** Section 4.4.
+**Island settings.** Removed in 1.30.0; replaced by the separate app Ufuq.
 **Display and text (DisplaySettingsRoute).** Section 4.3.
 **Methodology (MethodologyRoute).** Read-only: Scope, Sources, Grading policy, Recitation counts, Audio, Content sources, Prayer times, Version (content version, app version). Text: "Only the Qur'an and the Sunnah that is sahih or hasan, upon the manhaj of the salaf. No duas or practices without evidence." Counts: "Counts are shown only when stated in the Sunnah. No artificial targets, streaks, badges or worship statistics."
 **About (AboutRoute).** Short description, "Licenses and attribution" (includes city data credit "City data: GeoNames (CC BY 4.0)", mosque data credit "OpenStreetMap contributors (ODbL)", reciter credits, Hisn al-Muslim credits, Qur'an recitation credits).
@@ -158,7 +158,6 @@ Also reachable from Settings: **What's new** (sheet/screen per version, section 
 | Routine delete confirmation | Delete only the routine | |
 | Memorize remove confirmation | Remove from My memorization | |
 | Widget alarm note (Today card) | Explains exact alarms, Allow, dismiss | Dismissed note points to Settings → Reminders |
-| Island preview (inside Island settings) | Shows Pill, Card or Alert with the user's settings | |
 | Source and grading sheet | See 2.2 | Scrollable |
 | Reading display sheet ("Aa") | Layout, phrase colour, translation, sizes; opens at full height | |
 | Memorize options sheet | See 2.3 | "Collapsed" / "Expanded" |
@@ -175,7 +174,7 @@ One Glance widget, resizable 1×1 to 5×3, on any launcher; can sit on the lock 
 
 ### 2.8 Notifications (not app screens, listed for completeness)
 
-Channels: Prayer times (with sound), Prayer times (silent), Reminders (no sound), Before prayer, Next prayer on lock screen (silent), Island (silent, minimised). See 3.8.
+Channels: Prayer times (with sound), Prayer times (silent), Reminders (no sound), Before prayer, Next prayer on lock screen (silent). The Island channel was removed in 1.30.0. See 3.8.
 
 ---
 
@@ -322,6 +321,8 @@ Channels: Prayer times (with sound), Prayer times (silent), Reminders (no sound)
 
 ### 3.16 Island (beta): floating overlay at the camera cutout
 
+**Removed in 1.30.0.** The island was replaced by the separate app Ufuq. The text below describes the old behaviour and no longer applies.
+
 - Off by default. Turn on in Settings → Reminders → Island (beta), or its own Island settings. Requires "Display over other apps" permission.
 - Three parts: **Pill** (next prayer and countdown at the camera), **Card** (tap the pill to expand; shows the five prayers from Subuh to Isya with a marker for now and the next prayer underlined), **Alert** (before each prayer, default 10 minutes, selectable 5 to 30 minutes; a filled countdown and a line over time since opened; a light travels round the edge, can be turned off).
 - Behaviour: tap the card to open Adwam; swipe to close; closes by itself after a set number of seconds, or "Stay until the prayer time" option. Small vibration on touch, on swipe-to-close threshold, on open and close (follows the Vibration switch).
@@ -414,12 +415,13 @@ Channels: Prayer times (with sound), Prayer times (silent), Reminders (no sound)
 | Sunnah fasting reminders | On / off; include Monday and Thursday; evening before, with Fajr time |
 | Silence the phone during prayer | On / off; length (minutes); Allow access (Do Not Disturb) |
 | Next prayer on lock screen | On / off (silent ongoing; Live Update on Android 16) |
-| Island (beta) | Opens Island settings |
 | Other reminder time | Time-of-day picker |
 
 Defaults: all reminders off.
 
 ### 4.5 Island (beta) settings
+
+**Removed in 1.30.0** (replaced by the separate app Ufuq). The table below is the old screen.
 
 | Setting | Options |
 |---|---|
@@ -494,7 +496,7 @@ Defaults: all reminders off.
 - **Privacy:** location coarse, one-shot, stored locally; worship counts per day and pruned; checklist pruned daily unless history is on.
 - **Brand voice:** calm, plain, never hype.
 - **Content rules for design text:** any new copy about religious rulings needs a cited source.
-- **Owner-approved dependency and permission list:** Do Not Disturb access (silencing), Display over other apps (island), exact alarms, notifications, location; no other permissions.
+- **Owner-approved dependency and permission list:** Do Not Disturb access (silencing), exact alarms, notifications, location; no other permissions.
 
 ---
 
@@ -510,7 +512,7 @@ What the user can create or change:
 - **Run counts:** tallies for today's reading session, used only to resume the day's session. Pruned.
 - **Dhikr counter:** a tally and an optional user target. No history.
 - **Prayer adjustments:** minute offsets, iqamah delays, custom calculation angles, Hijri date adjustment.
-- **Island settings** and **widget appearance** (opacity, text colour).
+- **Widget appearance** (opacity, text colour).
 - **Backups:** a single file holding settings, routines, memorization, checklist and notes; restore replaces the phone's data.
 - **Feedback and crash reports:** stored on the device; sent only when the user chooses to send by email.
 - **Built-in content (not user-created):** duas, occasions and categories, sources and gradings, translations, Arabic text, audio, city list, mosque data, prayer methods. Read-only; updated only by app releases.
@@ -532,7 +534,7 @@ Heuristic findings, not measurements. The app has no analytics, so every item is
 4. **Discoverability.** Qibla, Mosques, Fasting, Timetable and the Counter are reachable only from Today. Search, Routines and Memorize sub-flows sit one level down. Direction: decide per feature (tab, Today row, or search); test "find the timetable".
 5. **Vocabulary overlap in Duas.** "Rangkaian saya" (my sets), "Rutinitas" (routines), "momen" (occasions) and "Hafalan" (memorised) name one idea several ways, and the library shows "Rutinitas harian, 6 momen" next to a tab called "Rangkaian saya". Direction: one glossary before the redesign.
 6. **Dua detail actions are icon-only.** A repeat chip, a source chip and two icon-only buttons (listen or memorise; add to set) sit under the Arabic. Icon-only actions force recall. Direction: label the actions or move them to a labelled bar.
-7. **Same icon, two jobs in Settings.** Reminders and Island (beta) share a bell icon. "Send feedback or check reminders" joins two unrelated jobs in one row. Direction: distinct icons; split the row.
+7. **Same icon, two jobs in Settings.** Reminders and Island (beta, removed in 1.30.0) shared a bell icon. "Send feedback or check reminders" joins two unrelated jobs in one row. Direction: distinct icons; split the row.
 8. **Affordance of surfaces.** Translucent, low-contrast outlined surfaces make buttons hard to tell from containers. WCAG 1.4.11 (3:1 non-text contrast) must be re-tested on any new surface. Direction: test a solid-surface variant on one screen before committing.
 9. **Not yet reviewed:** counting (run) screens, Qibla and Mosques screens, the Timetable, the island overlay, widgets and all 200% text renders.
 

@@ -110,7 +110,7 @@ class RemindersViewModel @Inject constructor(
 data class PermissionState(val notifications: Boolean, val exactAlarms: Boolean, val dnd: Boolean = true)
 
 @Composable
-fun RemindersRoute(onBack: () -> Unit, onIsland: () -> Unit = {}, viewModel: RemindersViewModel = hiltViewModel()) {
+fun RemindersRoute(onBack: () -> Unit, viewModel: RemindersViewModel = hiltViewModel()) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var permissions by remember { mutableStateOf(PermissionState(viewModel.notificationsAllowed(), viewModel.exactAllowed(), viewModel.dndAllowed())) }
@@ -145,7 +145,6 @@ fun RemindersRoute(onBack: () -> Unit, onIsland: () -> Unit = {}, viewModel: Rem
                 onAskNotifications = askNotifications,
                 onAskExact = askExact,
                 onAskDnd = askDnd,
-                onIsland = onIsland,
                 refocus = refocus,
                 update = { block ->
                     viewModel.update(block)
@@ -168,7 +167,6 @@ fun RemindersContent(
     onAskNotifications: () -> Unit,
     onAskExact: () -> Unit,
     update: (SettingsEditor.() -> Unit) -> Unit,
-    onIsland: () -> Unit = {},
     onAskDnd: () -> Unit = {},
     /** Bumped after a permission prompt closes: focus returns to the group that asked for it. */
     refocus: Int = 0,
@@ -299,14 +297,6 @@ fun RemindersContent(
                         checked = r.nextPrayerOngoing,
                         onCheckedChange = { v -> update { remOngoing = v } },
                         icon = R.drawable.ic_schedule,
-                    )
-                }
-                row {
-                    NavigationRow(
-                        title = stringResource(R.string.reminders_island_title),
-                        summary = stringResource(R.string.island_home_summary),
-                        onClick = onIsland,
-                        icon = R.drawable.ic_notifications,
                     )
                 }
                 row {

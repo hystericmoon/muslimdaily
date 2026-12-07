@@ -221,7 +221,6 @@
     <string name="settings_kw_prayer">method, kemenag, mwl, umm al-qura, custom, fajr angle, isha angle, asr, standard, hanafi, shadow, minute offset, adjust minutes, iqamah, sunnah rawatib, travel mode, dhuhr, hijri calendar, date adjustment, forbidden times, duha, zawal, timetable</string>
     <string name="settings_kw_location">gps, city, saved places, home, work, place name, search city, current location, manual, geonames</string>
     <string name="settings_kw_reminders">adhan, azan, morning adhkar, evening adhkar, before sleep, friday, jumuah, voluntary fasting, monday thursday, islamic dates, ramadan, notifications, sound, silent, do not disturb, remind before prayer, nearest mosque, lock screen, exact alarm, memorization review, widget</string>
-    <string name="settings_kw_island">pill, card, camera, notch, prayer alert, glow, size, height, width, position, opacity, landscape, display over other apps, overlay, countdown, beta</string>
     <string name="settings_kw_display">theme, dark, light, system, color, colour, colour theme, wallpaper colours, reduce transparency, transparency, arabic text size, arabic font, naskh, scheherazade, amiri, translation, indonesian, english, transliteration, latin, phrase layout, phrase, app language, widget, background opacity, player, progress line</string>
     <string name="settings_kw_audio">speed, reciter, qari, playback, reading mode, auto advance, vibration, haptics, memorization, pause, repeat, loop, memorization speed, pause length, automatic, manual</string>
     <string name="settings_kw_my_sets">backup, restore, export, import, file, my sets, memorization, checklist, settings, new phone, drive</string>
@@ -753,61 +752,6 @@
     <string name="reminders_lead">Before the adhan</string>
     <string name="reminders_ongoing_title">Next prayer on lock screen</string>
     <string name="reminders_ongoing_summary">A silent notification with a countdown. Shown as a Live Update on Android 16.</string>
-    <string name="channel_island">Island</string>
-    <string name="channel_island_desc">Keeps the island running. Silent and minimised.</string>
-    <string name="island_notification_title">Island is on</string>
-    <string name="island_notification_text">Tap to open Adwam. Turn it off in Settings, Reminders.</string>
-    <string name="island_minutes">%d min</string>
-    <string name="island_hours_minutes">%1$dh %2$dm</string>
-    <string name="island_card_description">%1$s at %2$s, %3$s left. Tap to open Adwam, swipe to close.</string>
-    <string name="island_group_card">Card</string>
-    <string name="island_width">Width</string>
-    <string name="island_seconds">Closes by itself after</string>
-    <string name="island_card_gesture_note">Tap the card to open Adwam; swipe it to close it.</string>
-    <string name="island_tomorrow">tomorrow</string>
-    <string name="island_alert_opened">Opened %s</string>
-    <string name="island_glow_title">Light round the card</string>
-    <string name="island_glow_summary">A light travels round the card\'s edge while it is open. Still when the system\'s animations are off.</string>
-    <string name="island_until_title">Stay until the prayer time</string>
-    <string name="island_until_summary">The alert does not close by itself; it closes when the prayer time arrives.</string>
-    <string name="island_home_summary">Pill at the camera, card and prayer alert</string>
-    <string name="island_group_show">Display</string>
-    <string name="island_open">Open Adwam</string>
-    <string name="island_dismiss">Close</string>
-    <string name="island_description">%1$s at %2$s, in %3$s. Tap for details.</string>
-    <string name="island_preview">Preview</string>
-    <string name="island_preview_pill">Pill</string>
-    <string name="island_preview_card">Card</string>
-    <string name="island_preview_big">Alert</string>
-    <string name="island_group_size">Size</string>
-    <string name="island_height">Height</string>
-    <string name="island_padding">Inner padding</string>
-    <string name="island_font">Text size</string>
-    <string name="island_group_position">Position</string>
-    <string name="island_gap">Camera gap</string>
-    <string name="island_x">Horizontal offset</string>
-    <string name="island_y">Vertical offset</string>
-    <string name="island_gap_note">The gap starts from the camera width Android reports. Add or remove space until the camera sits in the middle of the pill.</string>
-    <string name="island_follow_pill">Same place as the pill</string>
-    <string name="island_follows_pill_note">Follows the pill\'s place. Move it to give it a place of its own.</string>
-    <string name="island_group_look">Look</string>
-    <string name="island_opacity">Opacity</string>
-    <string name="island_right">Right side shows</string>
-    <string name="island_right_countdown">Countdown</string>
-    <string name="island_right_time">Time</string>
-    <string name="island_group_big">Prayer alert</string>
-    <string name="island_big_title">Show a prayer alert before each prayer</string>
-    <string name="island_big_summary">Opens once for each prayer.</string>
-    <string name="island_lead">Minutes before</string>
-    <string name="island_group_other">Other</string>
-    <string name="island_landscape_title">Hide in landscape</string>
-    <string name="island_landscape_summary">The camera is on the side then.</string>
-    <string name="island_reset">Reset to default</string>
-    <string name="island_sample_place">Your city</string>
-    <string name="reminders_island_title">Island (beta)</string>
-    <string name="reminders_island_summary">Next prayer at the camera. Tap to expand.</string>
-    <string name="reminders_island_permission">The island cannot show until you allow \"Display over other apps\" for Adwam.</string>
-    <string name="reminders_island_allow">Allow</string>
     <string name="reminders_widget_note">Prayer times widget: long-press the home screen, choose Widgets, then Adwam.</string>
 
     <!-- Nearby mosques -->
@@ -1113,6 +1057,7 @@
         <item>The Shalat tools use the Expressive look too: Monthly timetable, Qibla, Nearby masjid, Fasting, Location and the prayer calculation settings.</item>
         <item>Settings and the remaining screens use the Expressive look: grouped lists and connected buttons in every setting, About, Updates, Onboarding and the empty states.</item>
         <item>A new typeface for the app text: Google Sans Flex, the same on every phone. Arabic text is unchanged.</item>
+        <item>The island is removed from Adwam. A separate app, Ufuq, replaces it.</item>
     </string-array>
     <string-array name="whats_new_1_29_0">
         <item>The new Wasl look is now on every screen: the Memorize session with its step bar, Tools (Timetable, Qibla, Dhikr, Nearby masjid), Dua search, occasions, reading, routines, all of Settings, Onboarding, the Today sheets, widgets and share cards.</item>

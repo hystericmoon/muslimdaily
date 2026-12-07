@@ -11,7 +11,7 @@ proposed. Still ask at merge, as CLAUDE.md requires, for anything that changes s
 content, `UserDatabase` or `BackupRepository`, or adds a dependency: that covers the zakat calculator
 and the missed-prayers log. State the version before each release.
 
-## Island (done)
+## Island (done; removed in 1.30.0, replaced by the separate app Ufuq)
 
 Asked for "like the Dynamic Island" (a status-bar chip was not what they meant). Shipped: 1.20.0
 (#295, #296) a pill at the camera cutout with the next prayer, a big card 10 minutes before each

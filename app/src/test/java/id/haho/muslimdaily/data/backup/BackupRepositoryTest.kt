@@ -153,6 +153,34 @@ class BackupRepositoryTest {
     }
 
     @Test
+    fun `a backup with island keys restores the other settings and drops the island keys`() = runTest {
+        // A file as 1.29 wrote it: island_* keys next to ordinary settings.
+        val old = buildJsonObject {
+            put("format", BackupRepository.FORMAT)
+            put("version", 4)
+            put("createdAt", "2026-12-01T00:00:00Z")
+            put("appVersion", "1.29.0")
+            put("settings", buildJsonObject {
+                fun put(key: String, type: String, value: String) =
+                    put(key, buildJsonObject { put("type", type); put("value", value) })
+                put("color_theme", "string", "GREEN")
+                put("rem_next_prayer_island", "boolean", "true")
+                put("island_height", "int", "40")
+                put("island_right", "string", "TIME")
+                put("island_big_x", "int", "12")
+            })
+            put("mySets", MySetRepository(db).exportJson())
+            put("reviews", JsonArray(emptyList()))
+            put("checklist", JsonArray(emptyList()))
+        }.toString()
+
+        repo.restore(old)
+
+        assertEquals(ColorTheme.GREEN, settings.current().colorTheme)
+        assertEquals(setOf("color_theme"), settings.export().keys)
+    }
+
+    @Test
     fun `other files are refused`() = runTest {
         assertFailsWith<IllegalArgumentException> { repo.restore("""{"format":"muslimdaily.mysets","events":[]}""") }
         assertFailsWith<IllegalArgumentException> { repo.restore("hello") }
