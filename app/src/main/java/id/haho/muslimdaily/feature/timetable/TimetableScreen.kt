@@ -296,7 +296,8 @@ private fun TimetableTable(state: TimetableUiState.Ready, time: TimeFormatter, m
     val minTime: Dp = (if (time.is24Hour) 44.dp else 72.dp) * scale
     val dateWidth = DATE_COLUMN * scale
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        val timeWidth = maxOf((maxWidth - dateWidth) / SLOTS.size, minTime)
+        // Each row ends with a small spacer; leave room for it so today's band is not cut at the right edge.
+        val timeWidth = maxOf((maxWidth - dateWidth - HahoTheme.spacing.sm) / SLOTS.size, minTime)
         val scroll = rememberScrollState()
         val cardColor = MaterialTheme.colorScheme.surfaceContainerLow
         Column(Modifier.horizontalScroll(scroll)) {
