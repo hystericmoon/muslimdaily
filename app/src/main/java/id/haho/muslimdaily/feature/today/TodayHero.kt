@@ -26,7 +26,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -143,30 +142,26 @@ private fun FitText(text: String, style: TextStyle, modifier: Modifier = Modifie
     )
 }
 
-/** Left of row 1: the weekday small, the day big, the month and year smaller. The screen's heading, and where focus starts. */
+/**
+ * The one date card at the top of Today, full width: the weekday small, the Western date big, the
+ * Hijri date under it. The screen's heading, where focus starts, and (whole card) a button that
+ * opens the Islamic calendar.
+ */
 @Composable
-internal fun WesternDateIsland(data: TodayData, modifier: Modifier = Modifier) {
+internal fun DateIsland(data: TodayData, onOpenCalendar: () -> Unit, modifier: Modifier = Modifier) {
     val weekday = data.date.dayOfWeek.getDisplayName(DateTextStyle.FULL, AppLocale)
-    val date = DateTimeFormatter.ofPattern("d MMM yyyy", AppLocale).format(data.date)
-    val monthYear = DateTimeFormatter.ofPattern("MMMM yyyy", AppLocale).format(data.date)
-    Island("$weekday, $date", modifier, heading = true) { muted ->
+    val date = DateTimeFormatter.ofPattern("d MMMM yyyy", AppLocale).format(data.date)
+    val hijri = hijriLabel(data.hijri)
+    Island(
+        "$weekday, $date, $hijri",
+        modifier,
+        heading = true,
+        onClickLabel = stringResource(R.string.open_islamic_calendar),
+        onClick = onOpenCalendar,
+    ) { muted ->
         Text(weekday, style = MaterialTheme.typography.labelLarge, color = muted)
-        Text(data.date.dayOfMonth.toString(), style = bigStyle(), modifier = Modifier.padding(top = HahoTheme.spacing.xs))
-        FitText(monthYear, MaterialTheme.typography.titleMedium)
-    }
-}
-
-/** Right of row 1: the Hijri day big, the month under it, the year small. Opens the Islamic calendar. */
-@Composable
-internal fun HijriDateIsland(data: TodayData, onOpenCalendar: () -> Unit, modifier: Modifier = Modifier) {
-    val months = stringArrayResource(R.array.hijri_months)
-    val h = data.hijri
-    val month = months[(h.month - 1).coerceIn(0, 11)]
-    val year = stringResource(R.string.today_hijri_year, h.year)
-    Island(hijriLabel(h), modifier, onClickLabel = stringResource(R.string.open_islamic_calendar), onClick = onOpenCalendar) { muted ->
-        Text(h.day.toString(), style = bigStyle())
-        FitText(month, MaterialTheme.typography.titleMedium)
-        Text(year, style = MaterialTheme.typography.labelLarge, color = muted)
+        FitText(date, bigStyle(), Modifier.padding(top = HahoTheme.spacing.xs))
+        FitText(hijri, MaterialTheme.typography.bodyLarge, color = muted)
     }
 }
 

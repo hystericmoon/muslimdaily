@@ -183,7 +183,7 @@ Modifiers: `pressScale`, `enterReveal(index)`, `popOn(trigger)`, `chevronRotatio
 | `GlassCard` | Large rounded glass card; pass `onClick` for a tappable card with press scale |
 | `GlassButton` / `GlassTonalButton` / `GlassOutlinedButton` | Glass pill buttons, 48dp min height: primary (`secondaryContainer` tint, stronger), secondary, low emphasis (outline). Text is `onSurface`. Over opaque content: translucent tint, light rim, top highlight; with a backdrop: blur/lens; SOLID tier: opaque tint |
 | `GlassIconButton` / `GlassTonalIconButton` | Round glass buttons (size via modifier, ≥ 48dp) |
-| `GlassTopBarIconButton` | Glass circle (40dp in a 48dp target) for top-bar back, close, settings. `ExpressiveTopBar` also wraps its `actions` in one glass capsule (`GlassActionsCapsule`) |
+| `GlassTopBarIconButton` | Glass circle (40dp in a 48dp target) for top-bar back, close, settings. `ExpressiveTopBar` is one row (back, title, actions); put a `GlassTopBarIconButton` in each action slot, never a bare `IconButton` |
 | `GlassOutlinedIconButton` | Round low-emphasis icon button, 48dp, clear glass with an outline |
 | `GlassExtendedFab` | Primary FAB whose label collapses while scrolling |
 | `GlassBottomSheet`, `GlassAlertDialog` | Frosted overlays; the screen behind blurs |

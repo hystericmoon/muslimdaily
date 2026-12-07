@@ -22,7 +22,7 @@ import id.haho.muslimdaily.core.model.Tier
 
 /**
  * [ExpressiveScreen] with Adwam's back label: the Material 3 Expressive frame (flexible top bar) used by
- * the Doa area. [compact] is the small one-row bar, for reading views.
+ * the Doa area.
  */
 @Composable
 fun AdwamExpressiveScreen(
@@ -34,7 +34,6 @@ fun AdwamExpressiveScreen(
     floatingActionButton: @Composable () -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
     subtitle: String? = null,
-    compact: Boolean = false,
     content: @Composable () -> Unit,
 ) = ExpressiveScreen(
     title = title,
@@ -46,7 +45,6 @@ fun AdwamExpressiveScreen(
     floatingActionButton = floatingActionButton,
     bottomBar = bottomBar,
     subtitle = subtitle,
-    compact = compact,
     content = content,
 )
 

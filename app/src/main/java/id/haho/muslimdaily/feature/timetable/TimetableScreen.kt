@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.timetable
 
+import id.haho.design.glass.GlassTopBarIconButton
 import id.haho.design.glass.dockBottom
 import id.haho.design.glass.GlassTonalIconButton
 import android.content.Context
@@ -158,7 +159,7 @@ fun TimetableRoute(onBack: () -> Unit, onOpenLocation: () -> Unit, viewModel: Ti
         actions = {
             if (ready != null && ready.rows.isNotEmpty()) {
                 Box {
-                    IconButton(onClick = { menu = true }) {
+                    GlassTopBarIconButton(onClick = { menu = true }) {
                         Icon(painterResource(R.drawable.ic_ios_share), stringResource(R.string.timetable_share))
                     }
                     GlassMenu(expanded = menu, onDismissRequest = { menu = false }) {
@@ -286,13 +287,13 @@ private fun periodTitle(state: TimetableUiState.Ready): String = when (state.mod
 
 private fun monthTitle(month: YearMonth): String = month.format(DateTimeFormatter.ofPattern("LLLL yyyy", AppLocale)).replaceFirstChar { it.uppercase(AppLocale) }
 
-private val DATE_COLUMN = 104.dp
+private val DATE_COLUMN = 96.dp
 
 /** Columns keep a readable width: at large text or 12-hour clocks the table scrolls sideways. */
 @Composable
 private fun TimetableTable(state: TimetableUiState.Ready, time: TimeFormatter, modifier: Modifier = Modifier) {
     val scale = maxOf(1f, LocalDensity.current.fontScale)
-    val minTime: Dp = (if (time.is24Hour) 48.dp else 72.dp) * scale
+    val minTime: Dp = (if (time.is24Hour) 44.dp else 72.dp) * scale
     val dateWidth = DATE_COLUMN * scale
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val timeWidth = maxOf((maxWidth - dateWidth) / SLOTS.size, minTime)
