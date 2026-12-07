@@ -1,6 +1,28 @@
 package id.haho.design.glass
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.unit.sp
+import id.haho.design.R
 import id.haho.design.theme.SquircleShape
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -15,10 +37,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -46,22 +66,17 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import id.haho.design.motion.MAX_STRETCH
 import id.haho.design.motion.lerpFloat
-import id.haho.design.motion.rememberEnterMorph
-import id.haho.design.motion.stretchAlong
-import id.haho.design.motion.thinAcross
 import id.haho.design.theme.HahoTheme
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.math.abs
-import kotlin.math.sqrt
 
-/** How long a toast stays, the same three values as Material's snackbar (4 s, 10 s, until dismissed). */
+/** How long a toast stays: Liquid Glass UI's default five seconds, ten seconds, or until dismissed. */
 enum class ToastDuration(internal val millis: kotlin.Long) {
-    Short(4_000L),
+    Short(5_000L),
     Long(10_000L),
     Indefinite(kotlin.Long.MAX_VALUE),
 }
@@ -145,8 +160,8 @@ fun rememberGlassToastState(): GlassToastState = remember { GlassToastState() }
 // Deck maths (pure, tested)
 // ---------------------------------------------------------------------------------------------
 
-/** Most toasts shown at once; older ones wait out of sight. */
-const val MAX_VISIBLE_TOASTS = 2
+/** Most toasts shown at once; older ones wait out of sight (Liquid Glass UI's pile: the newest and two behind it). */
+const val MAX_VISIBLE_TOASTS = 3
 
 /** Where a toast sits in the deck: [depth] 0 is the front (the newest). */
 data class DeckSlot(val id: Long, val depth: Int)
@@ -155,11 +170,18 @@ data class DeckSlot(val id: Long, val depth: Int)
 fun deckSlots(ids: List<Long>, maxVisible: Int = MAX_VISIBLE_TOASTS): List<DeckSlot> =
     ids.takeLast(maxVisible).asReversed().mapIndexed { depth, id -> DeckSlot(id, depth) }
 
-/** Scale of a toast at [depth]: 1 in front, 0.94 behind it. */
-fun deckScale(depth: Int): Float = if (depth <= 0) 1f else 0.94f
+/** Liquid Glass UI PLACE: `scale: calc(1 - index * 0.05)`, so 1 in front, 0.95 behind it, 0.90 behind that. */
+fun deckScale(depth: Int): Float = 1f - 0.05f * depth.coerceAtLeast(0)
 
-/** How far above the front toast a toast at [depth] sits, dp (8 behind it). */
-fun deckLiftDp(depth: Int): Float = if (depth <= 0) 0f else 8f
+/**
+ * Liquid Glass UI FROM_BOTTOM: a pile stands on its place, the toast behind shows [DECK_PEEK_DP] (10)
+ * under the one before it, so the newest is lifted by every toast under it:
+ * `--y = -(after * 10px)` with `after = count - 1 - index`. [count] is how many toasts the pile shows.
+ */
+fun deckLiftDp(depth: Int, count: Int): Float = (count - 1 - depth).coerceAtLeast(0) * DECK_PEEK_DP
+
+/** How far each toast behind the newest shows past the one before it (library: 10 px = 10 dp). */
+const val DECK_PEEK_DP = 10f
 
 // ---------------------------------------------------------------------------------------------
 // Presenter: toasts drawn above the app so they can sample it
@@ -221,15 +243,52 @@ fun GlassToastLayer(presenter: GlassToastPresenter, modifier: Modifier = Modifie
 }
 
 // ---------------------------------------------------------------------------------------------
-// The deck and its cards
+// The deck and its cards (Liquid Glass UI glass-toast.tsx, px = dp, CSS seconds = ms)
 // ---------------------------------------------------------------------------------------------
 
-private val EnterRise = 16.dp
-private val ExitDrop = 24.dp
-private val ToastShape = SquircleShape(20.dp)
-private val LeaveEasing = CubicBezierEasing(0.3f, 0.0f, 0.8f, 0.15f)
-private const val ENTER_FROM_SCALE = 0.85f
-private const val EXIT_MILLIS = 140
+/** Library `rounded-[22px]`. */
+private val ToastShape = SquircleShape(22.dp)
+
+/** CSS `ease-out` (opacity .2s, leave .15s). */
+private val CssEaseOut = CubicBezierEasing(0f, 0f, 0.58f, 1f)
+
+/** The stack's own move (translate, scale, height: `.45s cubic-bezier(.22,1,.36,1)`). */
+private val StackEasing = CubicBezierEasing(0.22f, 1f, 0.36f, 1f)
+private const val STACK_MILLIS = 450
+
+/** A toast swiped away carries on `.3s cubic-bezier(.32,.72,0,1)` to 110% of its width (the drawer curve). */
+private val SwipeEasing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
+private const val SWIPE_OUT_MILLIS = 300
+private const val SWIPE_OUT_FRACTION = 1.1f
+
+/**
+ * ARRIVE: it grows from 0.8 of its size on a spring, mass 1, stiffness 256, damping 19.2
+ * (omega 16, zeta 0.6): Compose `spring(dampingRatio = 19.2 / (2 * sqrt(256 * 1)) = 0.6, stiffness = 256)`.
+ * It fades up over .2s ease-out. (The library waits for the page to lean in; Adwam's page does not.)
+ */
+private const val ENTER_FROM_SCALE = 0.8f
+private const val ENTER_DAMPING = 0.6f
+private const val ENTER_STIFFNESS = 256f
+private const val ENTER_FADE_MILLIS = 200
+
+/** LEAVE: within .15s it fades as it grows to 1.03 of its size, wherever it goes from. */
+private const val LEAVE_MILLIS = 150
+private const val LEAVE_SCALE = 1.03f
+
+/** A toast behind the newest says nothing: its words fade `.2s` after `.3s`, once the newer one stands over it. */
+private const val BEHIND_FADE_MILLIS = 200
+private const val BEHIND_FADE_DELAY = 300
+
+/** The action pill (BUTTON): h-8, px-3.5, 13px semibold, `bg-current/10`, press `scale .97` over .15s. */
+private val ActionHeight = 32.dp
+private val ActionPadding = 14.dp
+private const val ACTION_PRESS_SCALE = 0.97f
+private const val ACTION_PRESS_MILLIS = 150
+
+/** The corner close button: `size-5.5` (22), `-top-1.5 -left-1.5`, white, glyph `size-2.5` stroke 2.75. */
+private val CornerSize = 22.dp
+private val CornerOffset = (-6).dp
+private val CornerGlyph = 10.dp
 
 @Composable
 private fun ToastDeck(
@@ -245,45 +304,79 @@ private fun ToastDeck(
     val depthById = slots.associate { it.id to it.depth }
     val shown = toasts.filter { it.leaving || it.id in depthById }
     val gutter = HahoTheme.dimens.screenGutter
+    // Library PLACE: every toast behind the newest is as tall as the newest while the pile is shut.
+    var frontHeightPx by remember { mutableStateOf(0) }
     Box(
         modifier
             .then(if (lift) Modifier.liftAboveDock() else Modifier)
             .fillMaxWidth()
-            .padding(start = gutter, end = gutter, top = deckLiftDp(1).dp, bottom = 12.dp + bottomOffset),
+            .padding(start = gutter, end = gutter, top = ((MAX_VISIBLE_TOASTS - 1) * DECK_PEEK_DP).dp, bottom = 16.dp + bottomOffset),
         contentAlignment = Alignment.BottomCenter,
     ) {
         shown.forEach { toast ->
             key(toast.id) {
-                ToastCard(toast, depth = depthById[toast.id], onGone = { remove(toast) })
+                ToastCard(
+                    toast,
+                    depth = depthById[toast.id],
+                    count = slots.size,
+                    frontHeightPx = frontHeightPx,
+                    onFrontHeight = { frontHeightPx = it },
+                    onGone = { remove(toast) },
+                )
             }
         }
     }
 }
 
 @Composable
-private fun ToastCard(toast: ToastData, depth: Int?, onGone: () -> Unit) {
+private fun ToastCard(
+    toast: ToastData,
+    depth: Int?,
+    count: Int,
+    frontHeightPx: Int,
+    onFrontHeight: (Int) -> Unit,
+    onGone: () -> Unit,
+) {
     val motion = HahoTheme.motion
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()
-    val enter = rememberEnterMorph()
-    // Remember the last depth so a toast that is leaving keeps its place while it fades.
+    // Remember the last place so a toast that is leaving keeps it while it goes.
     var lastDepth by remember { mutableStateOf(depth ?: 0) }
-    if (depth != null) lastDepth = depth
-    val deckScale by animateFloatAsState(deckScale(lastDepth), motion.track(), label = "deckScale")
-    val deckLift by animateFloatAsState(deckLiftDp(lastDepth), motion.track(), label = "deckLift")
-    val dim by animateFloatAsState(if (lastDepth > 0) 0.9f else 1f, motion.fade(), label = "deckDim")
+    var lastCount by remember { mutableStateOf(count) }
+    if (depth != null) {
+        lastDepth = depth
+        lastCount = count
+    }
+    val stackSpec: androidx.compose.animation.core.AnimationSpec<Float> =
+        if (motion.reduced) snap() else tween(STACK_MILLIS, easing = StackEasing)
+    val deckScale by animateFloatAsState(deckScale(lastDepth), stackSpec, label = "deckScale")
+    val deckLift by animateFloatAsState(deckLiftDp(lastDepth, lastCount), stackSpec, label = "deckLift")
+    val words by animateFloatAsState(
+        if (lastDepth > 0) 0f else 1f,
+        if (motion.reduced) snap() else tween(BEHIND_FADE_MILLIS, delayMillis = if (lastDepth > 0) BEHIND_FADE_DELAY else 0),
+        label = "deckWords",
+    )
 
-    // Drag (sideways or down) with liquid stretch along it; the exit slides down and fades.
+    // Arrival: from 0.8 on a spring while it fades up. Reduced motion: the pane only fades.
+    val arriveScale = remember { Animatable(if (motion.reduced) 1f else ENTER_FROM_SCALE) }
+    val arriveAlpha = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        launch { arriveAlpha.animateTo(1f, tween(ENTER_FADE_MILLIS, easing = CssEaseOut)) }
+        if (!motion.reduced) arriveScale.animateTo(1f, spring(dampingRatio = ENTER_DAMPING, stiffness = ENTER_STIFFNESS))
+    }
+
+    // The swipe moves the toast with no transition; leaving fades and grows it.
     val dragX = remember { Animatable(0f) }
     val dragY = remember { Animatable(0f) }
     val exit = remember { Animatable(0f) }
     var widthPx by remember { mutableStateOf(1f) }
+    var heightPx by remember { mutableStateOf(1f) }
     val thresholdPx = with(density) { 80.dp.toPx() }
-    val stretchRangePx = with(density) { 160.dp.toPx() }
+    val settleBack = tween<Float>(STACK_MILLIS, easing = StackEasing)
 
     LaunchedEffect(toast.leaving) {
         if (toast.leaving) {
-            if (motion.reduced) exit.snapTo(1f) else exit.animateTo(1f, tween(EXIT_MILLIS, easing = LeaveEasing))
+            exit.animateTo(1f, tween(LEAVE_MILLIS, easing = CssEaseOut))
             onGone()
         }
     }
@@ -301,27 +394,20 @@ private fun ToastCard(toast: ToastData, depth: Int?, onGone: () -> Unit) {
         }
     }
 
-    Row(
+    val front = lastDepth == 0
+    Box(
         Modifier
             .widthIn(max = 560.dp)
             .fillMaxWidth()
             .graphicsLayer {
-                val e = enter.progress.coerceIn(0f, 1f)
-                val s = lerpFloat(ENTER_FROM_SCALE, 1f, enter.progress) * deckScale
-                val pull = sqrt(dragX.value * dragX.value + dragY.value * dragY.value)
-                val amount = (pull / stretchRangePx).coerceIn(0f, 1f) * MAX_STRETCH * 0.5f
-                val horizontal = abs(dragX.value) >= dragY.value.coerceAtLeast(0f)
-                val along = stretchAlong(amount)
-                val across = thinAcross(amount)
-                scaleX = s * (if (horizontal) along else across)
-                scaleY = s * (if (horizontal) across else along)
+                val s = arriveScale.value * deckScale * (if (motion.reduced) 1f else lerpFloat(1f, LEAVE_SCALE, exit.value))
+                scaleX = s
+                scaleY = s
                 transformOrigin = TransformOrigin(0.5f, 1f)
                 translationX = dragX.value
-                translationY = (1f - e) * EnterRise.toPx() + dragY.value + exit.value * ExitDrop.toPx() -
-                    deckLift.dp.toPx()
-                alpha = e * (1f - exit.value) * dim * (1f - (abs(dragX.value) / (widthPx * 1.5f)).coerceIn(0f, 0.8f))
+                translationY = dragY.value - deckLift.dp.toPx()
+                alpha = arriveAlpha.value * (1f - exit.value)
             }
-            .glassSurface(ToastShape)
             .pointerInput(toast.id) {
                 detectDragGestures(
                     onDragEnd = {
@@ -330,19 +416,20 @@ private fun ToastCard(toast: ToastData, depth: Int?, onGone: () -> Unit) {
                         scope.launch {
                             val past = abs(x) > thresholdPx || y > thresholdPx
                             if (past) {
-                                // Carry on in the drag's direction while it leaves.
-                                if (abs(x) >= y) dragX.animateTo(if (x < 0) -widthPx else widthPx, tween(EXIT_MILLIS))
+                                // Carries on at the finger's speed (drawer curve) while it fades.
+                                val out = tween<Float>(SWIPE_OUT_MILLIS, easing = SwipeEasing)
+                                if (abs(x) >= y) launch { dragX.animateTo(if (x < 0) -widthPx * SWIPE_OUT_FRACTION else widthPx * SWIPE_OUT_FRACTION, out) }
+                                else launch { dragY.animateTo(heightPx, out) }
                                 toast.dismiss()
                             } else {
-                                // Released early: a soft droplet back to rest.
-                                launch { dragX.animateTo(0f, motion.settle()) }
-                                launch { dragY.animateTo(0f, motion.settle()) }
+                                launch { dragX.animateTo(0f, settleBack) }
+                                launch { dragY.animateTo(0f, settleBack) }
                             }
                         }
                     },
                     onDragCancel = {
-                        scope.launch { dragX.animateTo(0f, motion.settle()) }
-                        scope.launch { dragY.animateTo(0f, motion.settle()) }
+                        scope.launch { dragX.animateTo(0f, settleBack) }
+                        scope.launch { dragY.animateTo(0f, settleBack) }
                     },
                 ) { change, amount ->
                     change.consume()
@@ -354,42 +441,131 @@ private fun ToastCard(toast: ToastData, depth: Int?, onGone: () -> Unit) {
                 }
             }
             .semantics {
-                if (lastDepth > 0) {
+                if (!front) {
                     invisibleToUser()
                 } else {
                     liveRegion = LiveRegionMode.Polite
                     dismiss { toast.dismiss(); true }
                 }
             }
-            .onSizeWidth { widthPx = it.toFloat() }
-            .heightIn(min = HahoTheme.dimens.minTouchTarget)
-            .padding(start = HahoTheme.spacing.lg, end = if (toast.actionLabel != null) HahoTheme.spacing.sm else HahoTheme.spacing.lg),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
+            .onSizeChanged {
+                widthPx = it.width.toFloat()
+                heightPx = it.height.toFloat()
+                if (front) onFrontHeight(it.height)
+            },
     ) {
-        // A toast behind the front one is only an edge of glass: its text would show through the front toast.
-        if (lastDepth > 0) {
-            androidx.compose.foundation.layout.Spacer(Modifier.height(HahoTheme.dimens.minTouchTarget))
-        } else {
-            Text(
-                toast.message,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 4,
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(vertical = HahoTheme.spacing.md),
-            )
-            if (toast.actionLabel != null) {
-                TextButton(
-                    onClick = { toast.performAction() },
-                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
-                ) {
-                    Text(toast.actionLabel, fontWeight = FontWeight.Bold)
+        Row(
+            Modifier
+                .fillMaxWidth()
+                // Library: `0 10px 30px rgb(0 0 0 / .1)` under the glass.
+                .shadow(15.dp, ToastShape, ambientColor = Color.Black.copy(alpha = 0.1f), spotColor = Color.Black.copy(alpha = 0.1f))
+                .glassSurface(ToastShape)
+                .then(if (!front && frontHeightPx > 0) Modifier.height(with(density) { frontHeightPx.toDp() }) else Modifier)
+                .heightIn(min = HahoTheme.dimens.minTouchTarget)
+                // py-3 pr-3 pl-4, gap-3
+                .padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            // A toast behind the front one is only an edge of glass; its words fade out once the newer toast stands over it.
+            if (front || words > 0.01f) {
+                Text(
+                    toast.message,
+                    // text-sm (14), leading-snug (1.375), semibold title
+                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 19.25.sp, fontWeight = FontWeight.SemiBold),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 4,
+                    modifier = Modifier
+                        .weight(1f)
+                        .graphicsLayer { alpha = words },
+                )
+                if (toast.actionLabel != null) {
+                    ToastAction(toast.actionLabel, enabled = front, modifier = Modifier.graphicsLayer { alpha = words }) { toast.performAction() }
                 }
             }
+        }
+        if (front && !toast.leaving) {
+            ToastCorner(
+                label = stringResource(R.string.haho_action_close),
+                modifier = Modifier.align(Alignment.TopStart),
+                onClick = { toast.dismiss() },
+            )
         }
     }
 }
 
-private fun Modifier.onSizeWidth(onWidth: (Int) -> Unit): Modifier = this.onSizeChanged { onWidth(it.width) }
+/** The action: a soft pill in the toast's own tone (`bg-current/10`), 32 dp tall inside a 48 dp target. */
+@Composable
+private fun ToastAction(label: String, enabled: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val motion = HahoTheme.motion
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val press by animateFloatAsState(
+        if (pressed && !motion.reduced) ACTION_PRESS_SCALE else 1f,
+        tween(ACTION_PRESS_MILLIS),
+        label = "actionPress",
+    )
+    val tone = MaterialTheme.colorScheme.onSurface
+    Box(
+        modifier
+            .minimumInteractiveComponentSize()
+            .clickable(interactionSource = source, indication = null, enabled = enabled, role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            Modifier
+                .graphicsLayer {
+                    scaleX = press
+                    scaleY = press
+                }
+                .height(ActionHeight)
+                .clip(CircleShape)
+                .background(tone.copy(alpha = 0.10f))
+                .padding(horizontal = ActionPadding),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(label, style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp, fontWeight = FontWeight.SemiBold), color = tone, maxLines = 1)
+        }
+    }
+}
+
+/** The close button in the toast's corner (a touch screen has no hover, so the library shows it always). */
+@Composable
+private fun ToastCorner(label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val motion = HahoTheme.motion
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val press by animateFloatAsState(if (pressed && !motion.reduced) 0.92f else 1f, tween(ACTION_PRESS_MILLIS), label = "cornerPress")
+    // The 48 dp target is centred on the 22 dp circle, whose top-left sits 6 dp outside the toast's corner.
+    val target = HahoTheme.dimens.minTouchTarget
+    val shift = CornerOffset + (CornerSize - target) / 2
+    Box(
+        modifier
+            .offset(x = shift, y = shift)
+            .size(target)
+            .semantics { contentDescription = label }
+            .clickable(interactionSource = source, indication = null, role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Canvas(
+            Modifier
+                .size(CornerSize)
+                .graphicsLayer {
+                    scaleX = press
+                    scaleY = press
+                }
+                .shadow(3.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.12f), spotColor = Color.Black.copy(alpha = 0.12f))
+                .clip(CircleShape)
+                .background(Color.White),
+        ) {
+            val g = CornerGlyph.toPx()
+            val a = (size.width - g) / 2f
+            val b = a + g
+            // M6 6l12 12M18 6L6 18 in a 24 box drawn at 10 dp.
+            val stroke = 2.75f / 24f * g
+            val tone = Color(0xFF525252)
+            drawLine(tone, Offset(a + g * 0.25f, a + g * 0.25f), Offset(b - g * 0.25f, b - g * 0.25f), stroke, StrokeCap.Round)
+            drawLine(tone, Offset(b - g * 0.25f, a + g * 0.25f), Offset(a + g * 0.25f, b - g * 0.25f), stroke, StrokeCap.Round)
+        }
+    }
+}
