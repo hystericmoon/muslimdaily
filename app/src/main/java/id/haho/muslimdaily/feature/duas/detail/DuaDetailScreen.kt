@@ -88,7 +88,6 @@ import id.haho.muslimdaily.feature.duas.components.DuaTranslations
 import id.haho.muslimdaily.feature.duas.components.PhraseLines
 import id.haho.muslimdaily.feature.duas.components.PlayerBar
 import id.haho.muslimdaily.feature.duas.components.DuaToggleHint
-import androidx.compose.material3.AlertDialog
 import id.haho.design.glass.ToastDuration
 import id.haho.design.glass.ToastResult
 import id.haho.muslimdaily.feature.duas.components.ReadingPrefs
@@ -159,7 +158,7 @@ fun DuaDetailRoute(
         }
     }
     if (confirmRemove) {
-        AlertDialog(
+        GlassAlertDialog(
             onDismissRequest = { confirmRemove = false },
             title = { Text(stringResource(R.string.memorize_remove_title)) },
             text = { Text(stringResource(R.string.memorize_remove_body)) },

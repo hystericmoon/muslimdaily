@@ -25,8 +25,6 @@ import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedIconButton
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -51,9 +49,6 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.ui.graphics.graphicsLayer
-import id.haho.design.motion.lerpFloat
-import id.haho.design.motion.rememberEnterMorph
 import id.haho.design.theme.HahoTheme
 
 /**
@@ -317,41 +312,6 @@ fun WaslBottomSheet(
         containerColor = MaterialTheme.colorScheme.surface,
         contentColor = MaterialTheme.colorScheme.onSurface,
         content = content,
-    )
-}
-
-/** Alert dialog: an opaque `surfaceContainerLow` container with the rim; the screen behind blurs while it is open (Android 12+). */
-@Composable
-fun GlassAlertDialog(
-    onDismissRequest: () -> Unit,
-    confirmButton: @Composable () -> Unit,
-    modifier: Modifier = Modifier,
-    dismissButton: (@Composable () -> Unit)? = null,
-    title: (@Composable () -> Unit)? = null,
-    text: (@Composable () -> Unit)? = null,
-) {
-    TrackOverlay()
-    val g = Glass.colors
-    val shape = AlertDialogDefaults.shape
-    // Enters with scale 0.92 to 1 and a fade, on the morph spring.
-    val enter = rememberEnterMorph()
-    AlertDialog(
-        onDismissRequest = onDismissRequest,
-        confirmButton = confirmButton,
-        modifier = modifier
-            .graphicsLayer {
-                val p = enter.progress
-                val sc = lerpFloat(0.92f, 1f, p)
-                scaleX = sc
-                scaleY = sc
-                alpha = p.coerceIn(0f, 1f)
-            }
-            .border(g.rimStroke(), shape),
-        dismissButton = dismissButton,
-        title = title,
-        text = text,
-        shape = shape,
-        containerColor = g.sheet,
     )
 }
 

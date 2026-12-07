@@ -54,6 +54,7 @@ private val Licenses = listOf(
     License("Matahari di widget: NASA/SDO", "Courtesy of NASA/SDO and the HMI science team.", null),
     License("Jetpack Glance", "Apache License 2.0", null),
     License("Backdrop (Kyant0), kaca cair", "Apache License 2.0", null),
+    License("Liquid Glass UI (Bilal Abdullah Gürşen), kaca dialog", "MIT License, Copyright (c) 2026 Bilal Abdullah Gürşen", "licenses/liquid_glass_ui_MIT.txt"),
     License("adhan-kotlin (Batoul Apps)", "MIT License", null),
     License("AndroidX, Media3, Hilt, kotlinx", "Apache License 2.0", null),
 )
