@@ -57,8 +57,17 @@ class DockMathTest {
     }
 
     @Test fun coversAddTheSystemInset() {
-        assertEquals(84f, DockDefaults.bottomCover(0.dp).value)
-        assertEquals(108f, DockDefaults.bottomCover(24.dp).value)
-        assertEquals(100f, DockDefaults.startCover(0.dp).value)
+        // Thickness: 56 dp options with the track's 4 dp padding each side = 64.
+        assertEquals(80f, DockDefaults.bottomCover(0.dp).value)
+        assertEquals(104f, DockDefaults.bottomCover(24.dp).value)
+        assertEquals(96f, DockDefaults.startCover(0.dp).value)
+    }
+
+    @Test fun lensSizesComeFromTheLibraryTrack() {
+        assertEquals(56f, DockDefaults.LensSize.value)
+        assertEquals(64f, DockDefaults.Thickness.value)
+        assertEquals(4f, DockDefaults.OptionGap.value)
+        // Two half gaps plus the end padding make the track's 4 dp at each end.
+        assertEquals(4f, (DockDefaults.EndPadding + DockDefaults.OptionGap / 2).value)
     }
 }
