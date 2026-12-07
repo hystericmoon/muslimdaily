@@ -121,11 +121,17 @@ object DockDefaults {
     /** The glass droplet on the selected tab. */
     val LensSize = 52.dp
 
+    /** The capsule's thickness: the 64 dp slots with 2 dp each side, so the lens has 8 dp above and below. */
+    val Thickness = 68.dp
+
     /** Space between the dock and the screen edge or system bar. */
     val Gap = 16.dp
 
     /** Inner padding at the two ends of the capsule. */
     val EndPadding = 8.dp
+
+    /** Padding on the other axis. */
+    val CrossPadding = 2.dp
 
     /** How much the lens magnifies the icon under it (LENS tier). */
     const val Magnify = 1.15f
@@ -134,10 +140,10 @@ object DockDefaults {
     const val BlurIconScale = 1.12f
 
     /** What a phone dock covers at the bottom, above the system bar [systemInset]. */
-    fun bottomCover(systemInset: Dp): Dp = Slot + Gap + systemInset
+    fun bottomCover(systemInset: Dp): Dp = Thickness + Gap + systemInset
 
     /** What a tablet dock covers at the start edge: the dock, a gap each side and [systemInset]. */
-    fun startCover(systemInset: Dp): Dp = Slot + Gap * 2 + systemInset
+    fun startCover(systemInset: Dp): Dp = Thickness + Gap * 2 + systemInset
 }
 
 private val IconSize = 24.dp
@@ -217,7 +223,7 @@ fun LiquidDock(
     }
     val span = DockDefaults.Slot * count
     val sized = if (horizontal) Modifier.size(span, DockDefaults.Slot) else Modifier.size(DockDefaults.Slot, span)
-    val ends = if (horizontal) Modifier.padding(horizontal = DockDefaults.EndPadding) else Modifier.padding(vertical = DockDefaults.EndPadding)
+    val ends = if (horizontal) Modifier.padding(horizontal = DockDefaults.EndPadding, vertical = DockDefaults.CrossPadding) else Modifier.padding(horizontal = DockDefaults.CrossPadding, vertical = DockDefaults.EndPadding)
 
     Box(modifier.glassSurface(CircleShape, tier = tier).then(ends)) {
         Box(
