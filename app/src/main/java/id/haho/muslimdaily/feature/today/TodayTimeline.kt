@@ -39,6 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import id.haho.design.component.Badge
 import id.haho.design.component.isLargeFontScale
+import id.haho.design.glass.GlassCard
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.AdwamCheckRow
@@ -364,10 +365,11 @@ internal fun ProhibitedNowStrip(data: TodayData, modifier: Modifier = Modifier) 
     val window = data.prohibited.firstOrNull() ?: return
     val time = rememberTimeFormatter()
     val title = stringResource(R.string.today_prohibited_title)
-    Column(modifier) {
+    GlassCard(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large) {
         HatchStrip(
             title = "${stringResource(R.string.widget_now_prohibited_until, time.format(window.end, data.zone))} · ${stringResource(window.type.labelRes())}",
             trailing = null,
+            modifier = Modifier.padding(horizontal = HahoTheme.spacing.md),
             end = { NoteInfoButton(title, stringResource(R.string.note_prohibited_cause)) },
         )
     }
