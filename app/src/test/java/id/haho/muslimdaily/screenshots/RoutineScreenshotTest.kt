@@ -424,14 +424,14 @@ class RoutineScreenshotTest {
     /** The Shalat tab (Alat is gone); the 200% variant checks the tiles grow without clipping. */
     @Test
     @Config(qualifiers = "id-w400dp-h2200dp-xhdpi")
-    fun salatTab() = captureVariants("340-salat-tab") {
+    fun salatTab() = captureVariants("350-salat-tab") {
         SalatScreen(TodayPreviewData.ready(settings = manualSettings), salatTiles, TodayActions(), places = savedPlaces)
     }
 
     /** The Islamic dates screen, opened from the date on Today. */
     @Test
     @Config(qualifiers = "id-w400dp-h1100dp-xhdpi")
-    fun islamicCalendar() = captureVariants("341-islamic-calendar") {
+    fun islamicCalendar() = captureVariants("351-islamic-calendar") {
         val today = LocalDate.of(2026, 10, 21)
         IslamicCalendarScreen(IslamicCalendarUiState(today, IslamicDates.upcoming(today, 0, limit = 12)), onBack = {})
     }
