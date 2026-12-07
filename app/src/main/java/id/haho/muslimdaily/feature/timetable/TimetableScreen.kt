@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.timetable
 
+import id.haho.design.glass.dockBottom
 import android.content.Context
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
@@ -198,7 +199,7 @@ fun TimetableContent(
     val time = rememberTimeFormatter()
     LazyColumn(
         Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(bottom = HahoTheme.spacing.xxl),
+        contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
         item {

@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.memorize
 
+import id.haho.design.glass.dockBottom
 import androidx.compose.foundation.layout.Box
 import id.haho.design.glass.enterReveal
 import id.haho.design.glass.GlassBottomSheet
@@ -206,7 +207,7 @@ fun MemorizeHomeContent(
     }
     LazyColumn(
         Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = HahoTheme.dimens.screenGutter, end = HahoTheme.dimens.screenGutter, bottom = HahoTheme.spacing.xxxl * 2),
+        contentPadding = PaddingValues(start = HahoTheme.dimens.screenGutter, end = HahoTheme.dimens.screenGutter, bottom = dockBottom() + HahoTheme.spacing.xxxl * 2),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
         item(key = "queue") { Box(Modifier.enterReveal(0)) { ContinueCard(state, onOpen) } }

@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.tools
 
+import id.haho.design.glass.dockBottom
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -149,7 +150,7 @@ fun ToolsContent(state: ToolsUiState, actions: ToolsActions) {
         val res = LocalResources.current
         stringResource(R.string.tools_fasting_tomorrow, state.tomorrowFasts.joinToString(", ") { res.getString(it.labelRes()) })
     }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = HahoTheme.spacing.xxl)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         state.place?.let { place ->
             item(key = "place") {
                 Text(

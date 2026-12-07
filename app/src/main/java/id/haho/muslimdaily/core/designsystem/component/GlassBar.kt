@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -27,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import id.haho.design.glass.GlassTier
+import id.haho.design.glass.LocalDockInset
 import id.haho.design.glass.LocalGlassBackdrop
 import id.haho.design.glass.LocalGlassTier
 import id.haho.design.glass.glassSurface
@@ -54,11 +56,13 @@ fun GlassBarHost(
             }
         }
         if (bar != null) {
+            // With the floating dock showing, the bar sits above it (and the bar height includes that lift).
             Box(
                 Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
-                    .onSizeChanged { barHeightPx = it.height },
+                    .onSizeChanged { barHeightPx = it.height }
+                    .padding(bottom = LocalDockInset.current.calculateBottomPadding()),
             ) {
                 CompositionLocalProvider(LocalGlassBackdrop provides backdrop) { bar() }
             }
@@ -79,6 +83,8 @@ fun GlassBarSurface(
     insets: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    // Above the floating dock the system bar is already cleared; padding for it again would leave a gap.
+    val aboveDock = LocalDockInset.current.calculateBottomPadding() > 0.dp
     Column(
         modifier
             .fillMaxWidth()
@@ -86,7 +92,7 @@ fun GlassBarSurface(
             .then(
                 if (insets) {
                     Modifier
-                        .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
+                        .then(if (aboveDock) Modifier else Modifier.windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom)))
                         .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
                 } else {
                     Modifier

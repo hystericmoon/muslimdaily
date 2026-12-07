@@ -138,6 +138,7 @@ class MainActivity : ComponentActivity() {
                         false -> AppRoot(
                             reviewDueCount = reviewDue,
                             pendingDestination = pending,
+                            haptics = settings.haptics,
                             onDestinationHandled = { destination.value = null },
                             modifier = Modifier.frostWhenOverlayOpen(),
                         )

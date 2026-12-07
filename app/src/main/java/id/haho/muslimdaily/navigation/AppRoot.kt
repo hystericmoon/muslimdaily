@@ -1,71 +1,55 @@
 package id.haho.muslimdaily.navigation
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.Crossfade
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
-import com.kyant.backdrop.backdrops.layerBackdrop
-import com.kyant.backdrop.backdrops.rememberLayerBackdrop
-import id.haho.design.glass.Glass
-import id.haho.design.glass.LocalGlassBackdrop
-import id.haho.design.theme.HahoTheme
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.ui.graphics.ColorProducer
-import androidx.compose.ui.unit.sp
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Density
-import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Badge
-import androidx.compose.material3.BadgedBox
-import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
-import androidx.compose.material3.NavigationRailItemDefaults
-import androidx.compose.material3.NavigationRailItem
-import androidx.compose.material3.NavigationRail
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.ColorProducer
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.navigation.NavDestination
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.kyant.backdrop.backdrops.layerBackdrop
+import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import id.haho.design.glass.DockDefaults
+import id.haho.design.glass.DockItem
+import id.haho.design.glass.LiquidDock
+import id.haho.design.glass.LocalDockInset
+import id.haho.design.glass.LocalGlassBackdrop
+import id.haho.design.motion.rememberMorph
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.notifications.Destination
 
-/** Routes that take the whole screen (focus modes) and hide the navigation bar. */
+/** Routes that take the whole screen (focus modes) and hide the dock. */
 private val immersiveRoutes = listOf(RunRoute::class, MemorizeSessionRoute::class, ListenOnlyRoute::class)
 
 @Composable
@@ -75,6 +59,7 @@ fun AppRoot(
     pendingDestination: Destination? = null,
     onDestinationHandled: () -> Unit = {},
     navController: NavHostController = rememberNavController(),
+    haptics: Boolean = true,
 ) {
     LaunchedEffect(pendingDestination) {
         val target: Any = when (pendingDestination ?: return@LaunchedEffect) {
@@ -94,14 +79,16 @@ fun AppRoot(
     val destination = backStack?.destination
     val immersive = immersiveRoutes.any { destination?.hasRoute(it) == true }
 
-    val motion = HahoTheme.motion
-    val onSelect: (TopLevelDestination) -> Unit = { target ->
+    val tabs = TopLevelDestination.entries
+    val items = dockItems(reviewDueCount)
+    val selectedIndex = tabs.indexOfFirst { item -> destination?.hierarchy?.any { it.hasRoute(item.graph::class) } == true }
+    val onSelect: (Int) -> Unit = { index ->
         // Settings opened from a gear sits on top of the tab it came from: close it first, so it
         // is not saved with that tab and restored with it later.
         if (destination?.hierarchy?.any { it.hasRoute(SettingsGraph::class) } == true) {
             navController.popBackStack<SettingsGraph>(inclusive = true)
         }
-        navController.navigate(target.graph) {
+        navController.navigate(tabs[index].graph) {
             popUpTo(navController.graph.findStartDestination().id) { saveState = true }
             launchSingleTop = true
             restoreState = true
@@ -110,133 +97,82 @@ fun AppRoot(
     // The screen content draws into this backdrop; floating chrome drawn above it (a sibling, never
     // inside the content) samples it through LocalGlassBackdrop.
     val glassBackdrop = rememberLayerBackdrop()
+    val density = LocalDensity.current
+    // The dock morphs away on focus screens (scale to 0.9, fade, slide 24 dp) and back.
+    val morph = rememberMorph(!immersive)
+    val dockShown by remember { derivedStateOf { !immersive || morph.progress > 0.001f } }
     BoxWithConstraints(modifier) {
-        // Tablets and unfolded foldables (Material's medium width and up) get a rail at the side;
-        // a bottom bar there puts the tabs far from the content and stretches them.
-        if (maxWidth >= RailWidth) {
-            Row(Modifier.fillMaxSize()) {
-                AnimatedVisibility(
-                    visible = !immersive,
-                    enter = slideInHorizontally(motion.layout()) { -it } + fadeIn(motion.fade()),
-                    exit = slideOutHorizontally(motion.layout()) { -it } + fadeOut(motion.fade()),
-                ) {
-                    CompositionLocalProvider(LocalGlassBackdrop provides glassBackdrop) {
-                        AppNavigationRail(destination, reviewDueCount, onSelect)
-                    }
-                }
-                AppNavHost(navController = navController, modifier = Modifier.weight(1f).fillMaxHeight().layerBackdrop(glassBackdrop))
-            }
-        } else {
-            Scaffold(
-                contentWindowInsets = WindowInsets(0),
-                containerColor = Color.Transparent,
-                bottomBar = {
-                    AnimatedVisibility(
-                        visible = !immersive,
-                        enter = slideInVertically(motion.layout()) { it } + fadeIn(motion.fade()),
-                        exit = slideOutVertically(motion.layout()) { it } + fadeOut(motion.fade()),
-                    ) {
-                        CompositionLocalProvider(LocalGlassBackdrop provides glassBackdrop) {
-                            AppNavigationBar(destination, reviewDueCount, onSelect)
-                        }
-                    }
-                },
-            ) { padding ->
+        // Tablets and unfolded foldables (Material's medium width and up) get the dock vertically at
+        // the start edge; a bottom dock there puts the tabs far from the content and stretches them.
+        val side = maxWidth >= SideDockWidth
+        val systemBottom = with(density) { WindowInsets.navigationBars.getBottom(density).toDp() }
+        val systemStart = with(density) { WindowInsets.safeDrawing.getLeft(density, androidx.compose.ui.unit.LayoutDirection.Ltr).toDp() }
+        // What the dock covers. Screens add the bottom part to their lists' padding; on a side dock
+        // the whole shell moves over instead, so screens see zero.
+        val dockInset = when {
+            immersive || side -> PaddingValues(0.dp)
+            else -> PaddingValues(bottom = DockDefaults.bottomCover(systemBottom))
+        }
+        Box(Modifier.fillMaxSize()) {
+            CompositionLocalProvider(LocalDockInset provides dockInset) {
                 AppNavHost(
                     navController = navController,
-                    modifier = Modifier.padding(padding).consumeWindowInsets(padding).layerBackdrop(glassBackdrop),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .layerBackdrop(glassBackdrop)
+                        .then(if (side && !immersive) Modifier.padding(start = DockDefaults.startCover(systemStart)) else Modifier),
                 )
             }
-        }
-    }
-}
-
-private val RailWidth = 600.dp
-
-@Composable
-private fun AppNavigationRail(
-    destination: NavDestination?,
-    reviewDueCount: Int,
-    onSelect: (TopLevelDestination) -> Unit,
-) {
-    val g = Glass.colors
-    NavigationRail(
-        containerColor = g.chrome,
-        modifier = Modifier.fillMaxHeight().drawBehind {
-            drawLine(g.rimTop, Offset(size.width, 0f), Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
-        },
-    ) {
-        Spacer(Modifier.weight(1f))
-        TopLevelDestination.entries.forEach { item ->
-            val selected = destination?.hierarchy?.any { it.hasRoute(item.graph::class) } == true
-            val label = stringResource(item.label)
-            val badge = item == TopLevelDestination.MEMORIZE && reviewDueCount > 0
-            val badgeDescription = if (badge) pluralStringResource(R.plurals.review_due_badge, reviewDueCount, reviewDueCount) else null
-            NavigationRailItem(
-                selected = selected,
-                onClick = { onSelect(item) },
-                icon = {
-                    BadgedBox(badge = { if (badge) Badge { Text(reviewDueCount.toString()) } }) {
-                        Icon(painterResource(if (selected) item.selectedIcon else item.icon), contentDescription = null)
-                    }
-                },
-                label = { NavLabel(label) },
-                colors = NavigationRailItemDefaults.colors(indicatorColor = g.tinted),
-                modifier = Modifier
-                    .padding(vertical = HahoTheme.spacing.xs)
-                    .then(if (badgeDescription != null) Modifier.semantics { contentDescription = "$label, $badgeDescription" } else Modifier),
-            )
-        }
-        Spacer(Modifier.weight(1f))
-    }
-}
-
-@Composable
-private fun AppNavigationBar(
-    destination: NavDestination?,
-    reviewDueCount: Int,
-    onSelect: (TopLevelDestination) -> Unit,
-) {
-    val g = Glass.colors
-    NavigationBar(
-        containerColor = g.chrome,
-        tonalElevation = 0.dp,
-        modifier = Modifier.drawBehind {
-            drawLine(g.rimTop, Offset(0f, 0f), Offset(size.width, 0f), strokeWidth = 1.dp.toPx())
-        },
-    ) {
-        TopLevelDestination.entries.forEach { item ->
-            val selected = destination?.hierarchy?.any { it.hasRoute(item.graph::class) } == true
-            val label = stringResource(item.label)
-            val badge = item == TopLevelDestination.MEMORIZE && reviewDueCount > 0
-            val badgeDescription = if (badge) {
-                pluralStringResource(R.plurals.review_due_badge, reviewDueCount, reviewDueCount)
-            } else {
-                null
-            }
-            NavigationBarItem(
-                selected = selected,
-                onClick = { onSelect(item) },
-                icon = {
-                    BadgedBox(badge = { if (badge) Badge { Text(reviewDueCount.toString()) } }) {
-                        Crossfade(selected, animationSpec = HahoTheme.motion.fade(), label = "navIcon") { on ->
-                            Icon(
-                                painter = painterResource(if (on) item.selectedIcon else item.icon),
-                                contentDescription = null,
+            if (dockShown) {
+                CompositionLocalProvider(LocalGlassBackdrop provides glassBackdrop) {
+                    val slide = with(density) { 24.dp.toPx() }
+                    Box(
+                        Modifier
+                            .align(if (side) Alignment.CenterStart else Alignment.BottomCenter)
+                            .then(
+                                if (side) {
+                                    Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Start)).padding(start = DockDefaults.Gap)
+                                } else {
+                                    Modifier.windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom)).padding(bottom = DockDefaults.Gap)
+                                },
                             )
-                        }
+                            .graphicsLayer {
+                                val p = morph.progress
+                                val scale = 0.9f + 0.1f * p
+                                scaleX = scale
+                                scaleY = scale
+                                alpha = p.coerceIn(0f, 1f)
+                                val away = (1f - p) * slide
+                                if (side) translationX = -away else translationY = away
+                            },
+                    ) {
+                        LiquidDock(
+                            items = items,
+                            selectedIndex = selectedIndex,
+                            onSelect = onSelect,
+                            orientation = if (side) Orientation.Vertical else Orientation.Horizontal,
+                            haptics = haptics,
+                        )
                     }
-                },
-                label = { NavLabel(label) },
-                colors = NavigationBarItemDefaults.colors(indicatorColor = g.tinted),
-                modifier = if (badgeDescription != null) {
-                    Modifier.semantics { contentDescription = "$label, $badgeDescription" }
-                } else {
-                    Modifier
-                },
-            )
+                }
+            }
         }
     }
+}
+
+private val SideDockWidth = 600.dp
+
+/** The dock's tabs, from [TopLevelDestination]; the review count rides on the Memorize tab. */
+@Composable
+internal fun dockItems(reviewDueCount: Int): List<DockItem> = TopLevelDestination.entries.map { item ->
+    val badge = if (item == TopLevelDestination.MEMORIZE) reviewDueCount else 0
+    DockItem(
+        icon = item.icon,
+        selectedIcon = item.selectedIcon,
+        label = stringResource(item.label),
+        badge = badge,
+        badgeDescription = if (badge > 0) pluralStringResource(R.plurals.review_due_badge, badge, badge) else null,
+    )
 }
 
 /**

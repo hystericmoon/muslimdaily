@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.duas.event
 
+import id.haho.design.glass.dockBottom
 import id.haho.design.glass.glassSegmentedColors
 import id.haho.design.component.isLargeFontScale
 import androidx.compose.ui.text.style.TextAlign
@@ -192,7 +193,7 @@ fun EventContent(
         contentPadding = PaddingValues(
             start = HahoTheme.dimens.screenGutter,
             end = HahoTheme.dimens.screenGutter,
-            bottom = HahoTheme.spacing.xxxl * 2,
+            bottom = dockBottom() + HahoTheme.spacing.xxxl * 2,
         ),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {

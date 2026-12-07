@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.settings.diagnostics
 
+import id.haho.design.glass.dockBottom
 import android.app.usage.UsageStatsManager
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -175,7 +176,7 @@ fun DiagnosticsContent(
     onClearCrashes: () -> Unit = {},
 ) {
     val gutter = HahoTheme.dimens.screenGutter
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = HahoTheme.spacing.xxl)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         item {
             SettingsGroup(null, Modifier.padding(top = HahoTheme.spacing.md)) {
                 Column(Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
