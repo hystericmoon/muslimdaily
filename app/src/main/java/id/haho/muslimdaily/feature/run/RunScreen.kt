@@ -500,6 +500,19 @@ private fun RunTopBar(state: RunUiState, pager: PagerState, actions: RunActions,
                 }
             },
         )
+        // At large text the bar drops its subtitle; the position stays readable here instead.
+        if (id.haho.design.component.isLargeFontScale()) {
+            Text(
+                if (pager.currentPage < state.items.size) {
+                    stringResource(R.string.run_position, pager.currentPage + 1, state.items.size)
+                } else {
+                    stringResource(R.string.run_summary)
+                },
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter),
+            )
+        }
         RunProgressLine(state, pager.currentPage, Modifier.padding(horizontal = HahoTheme.dimens.screenGutter + HahoTheme.spacing.sm, vertical = HahoTheme.spacing.sm))
     }
 }
