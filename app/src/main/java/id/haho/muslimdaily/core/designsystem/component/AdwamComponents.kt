@@ -17,42 +17,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import id.haho.design.component.Badge
 import id.haho.design.component.ExpressiveScreen
-import id.haho.design.component.HahoScreen
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.model.Tier
 
 /**
- * The shared [HahoScreen] with Adwam's own back label, so it follows Adwam's language (Indonesian
- * by default) rather than the library's.
- */
-@Composable
-fun AdwamScreen(
-    title: String,
-    modifier: Modifier = Modifier,
-    onBack: (() -> Unit)? = null,
-    actions: @Composable RowScope.() -> Unit = {},
-    toastState: GlassToastState = rememberGlassToastState(),
-    floatingActionButton: @Composable () -> Unit = {},
-    bottomBar: @Composable () -> Unit = {},
-    subtitle: String? = null,
-    content: @Composable () -> Unit,
-) = HahoScreen(
-    title = title,
-    modifier = modifier,
-    onBack = onBack,
-    backContentDescription = stringResource(R.string.action_back),
-    actions = actions,
-    toastState = toastState,
-    floatingActionButton = floatingActionButton,
-    bottomBar = bottomBar,
-    subtitle = subtitle,
-    content = content,
-)
-
-/**
  * [ExpressiveScreen] with Adwam's back label: the Material 3 Expressive frame (flexible top bar) used by
- * the Doa area. [compact] is the small one-row bar, for reading views. Other areas still use [AdwamScreen]
- * until steps 8b to 8d move them.
+ * the Doa area. [compact] is the small one-row bar, for reading views.
  */
 @Composable
 fun AdwamExpressiveScreen(

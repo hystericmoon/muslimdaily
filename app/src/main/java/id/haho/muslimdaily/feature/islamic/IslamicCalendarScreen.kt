@@ -1,5 +1,7 @@
 package id.haho.muslimdaily.feature.islamic
 
+import id.haho.design.component.ListGroup
+import id.haho.muslimdaily.feature.settings.GroupRow
 import id.haho.design.glass.dockBottom
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -21,7 +23,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.design.glass.GlassCard
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.muslimdaily.data.settings.SettingsRepository
 import id.haho.muslimdaily.domain.fasting.IslamicDates
 import id.haho.muslimdaily.domain.fasting.IslamicDay
@@ -70,7 +72,7 @@ fun IslamicCalendarRoute(onBack: () -> Unit, viewModel: IslamicCalendarViewModel
 /** The named Islamic dates (the section that lived on the Alat tab), opened from the date. */
 @Composable
 fun IslamicCalendarScreen(state: IslamicCalendarUiState?, onBack: () -> Unit) {
-    AdwamScreen(title = stringResource(R.string.islamic_dates_title), onBack = onBack) {
+    AdwamExpressiveScreen(title = stringResource(R.string.islamic_dates_title), onBack = onBack) {
         if (state != null) IslamicCalendarContent(state)
     }
 }
@@ -82,13 +84,8 @@ fun IslamicCalendarContent(state: IslamicCalendarUiState) {
         contentPadding = PaddingValues(top = HahoTheme.spacing.sm, bottom = dockBottom() + HahoTheme.spacing.xxl),
     ) {
         item(key = "dates") {
-            GlassCard(Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter)) {
-                Column {
-                    state.dates.forEachIndexed { i, day ->
-                        if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-                        IslamicDateRow(day, state.today)
-                    }
-                }
+            ListGroup(Modifier.padding(horizontal = HahoTheme.dimens.screenGutter)) {
+                state.dates.forEach { day -> custom { shape -> GroupRow(shape) { IslamicDateRow(day, state.today) } } }
             }
         }
     }

@@ -10,7 +10,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import id.haho.design.theme.ColorTheme
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.muslimdaily.data.settings.CalcMethod
 import id.haho.muslimdaily.data.settings.CalculationSettings
 import id.haho.muslimdaily.domain.prayer.PrayerCalculator
@@ -48,7 +48,7 @@ class TimetableScreenshotTest {
     )
 
     private fun shot(name: String, s: TimetableUiState.Ready) = captureVariants(name) {
-        AdwamScreen(title = stringResource(R.string.timetable_title), onBack = {}) { TimetableContent(s, {}, {}, {}) }
+        AdwamExpressiveScreen(title = stringResource(R.string.timetable_title), onBack = {}) { TimetableContent(s, {}, {}, {}) }
     }
 
     @Test fun month() = shot("199-timetable-month", month(LocalDate.of(2026, 11, 19)))

@@ -1,5 +1,7 @@
 package id.haho.muslimdaily.feature.settings
 
+import id.haho.design.component.ActionButtonKind
+import id.haho.design.component.ActionButtonGroup
 import id.haho.design.glass.dockBottom
 import android.text.format.DateUtils
 import androidx.activity.compose.LocalActivity
@@ -33,9 +35,8 @@ import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.haho.muslimdaily.BuildConfig
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.design.component.InfoNote
-import id.haho.design.component.SettingsGroup
 import id.haho.design.component.SwitchRow
 import id.haho.design.glass.GlassAlertDialog
 import id.haho.design.glass.GlassButton
@@ -63,7 +64,7 @@ fun UpdatesRoute(onBack: () -> Unit) {
     val viewModel = activityUpdateViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    AdwamScreen(title = stringResource(R.string.update_title), onBack = onBack) {
+    AdwamExpressiveScreen(title = stringResource(R.string.update_title), onBack = onBack) {
         UpdatesContent(
             state,
             UpdateActions(
@@ -83,36 +84,42 @@ fun UpdatesContent(state: UpdateUiState, actions: UpdateActions, versionName: St
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = dockBottom() + HahoTheme.spacing.xxl),
     ) {
-        SettingsGroup(null, Modifier.padding(top = HahoTheme.spacing.md)) {
-            Column(
-                Modifier.padding(HahoTheme.spacing.lg),
-                verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
-            ) {
-                Text(
-                    stringResource(R.string.methodology_app_version, versionName),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                Text(
-                    lastCheckedLabel(state.lastCheckMillis),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                UpdateStatusBlock(state.status, actions)
+        SettingsSection(null, Modifier.padding(top = HahoTheme.spacing.md)) {
+            row {
+                Column(
+                    Modifier.padding(HahoTheme.spacing.lg),
+                    verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
+                ) {
+                    Text(
+                        stringResource(R.string.methodology_app_version, versionName),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    Text(
+                        lastCheckedLabel(state.lastCheckMillis),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    UpdateStatusBlock(state.status, actions)
+                }
             }
         }
-        SettingsGroup(null, Modifier.padding(top = HahoTheme.spacing.md)) {
-            SwitchRow(
-                title = stringResource(R.string.update_auto),
-                summary = stringResource(R.string.update_auto_summary),
-                checked = state.autoCheck,
-                onCheckedChange = actions.onAutoCheck,
-            )
-            SwitchRow(
-                title = stringResource(R.string.update_beta),
-                summary = stringResource(R.string.update_beta_summary),
-                checked = state.betaChannel,
-                onCheckedChange = actions.onBetaChannel,
-            )
+        SettingsSection(null, Modifier.padding(top = HahoTheme.spacing.md)) {
+            row {
+                SwitchRow(
+                    title = stringResource(R.string.update_auto),
+                    summary = stringResource(R.string.update_auto_summary),
+                    checked = state.autoCheck,
+                    onCheckedChange = actions.onAutoCheck,
+                )
+            }
+            row {
+                SwitchRow(
+                    title = stringResource(R.string.update_beta),
+                    summary = stringResource(R.string.update_beta_summary),
+                    checked = state.betaChannel,
+                    onCheckedChange = actions.onBetaChannel,
+                )
+            }
         }
         InfoNote(
             stringResource(R.string.update_privacy),
@@ -146,29 +153,31 @@ private fun UpdateStatusBlock(status: UpdateStatus, actions: UpdateActions) {
     ) { s ->
         Column(verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
             when (s) {
-                UpdateStatus.Idle -> GlassButton(onClick = actions.onCheck) { Text(stringResource(R.string.update_check)) }
+                UpdateStatus.Idle -> ActionButtonGroup { button(actions.onCheck, kind = ActionButtonKind.Filled) { Text(stringResource(R.string.update_check)) } }
                 UpdateStatus.Checking -> {
                     Text(stringResource(R.string.update_checking), style = MaterialTheme.typography.bodyLarge)
                     LinearProgressIndicator(Modifier.fillMaxWidth())
                 }
                 UpdateStatus.UpToDate -> {
                     Text(stringResource(R.string.update_up_to_date), style = MaterialTheme.typography.bodyLarge)
-                    GlassOutlinedButton(onClick = actions.onCheck) { Text(stringResource(R.string.update_check)) }
+                    ActionButtonGroup { button(actions.onCheck, kind = ActionButtonKind.Outlined) { Text(stringResource(R.string.update_check)) } }
                 }
                 is UpdateStatus.Available -> {
                     Text(stringResource(R.string.update_available, s.update.version), style = MaterialTheme.typography.bodyLarge)
                     ReleaseNotes(s.update.notes)
-                    GlassButton(onClick = actions.onDownload) { Text(stringResource(R.string.update_download)) }
+                    ActionButtonGroup { button(actions.onDownload, kind = ActionButtonKind.Filled) { Text(stringResource(R.string.update_download)) } }
                 }
                 is UpdateStatus.Downloading -> DownloadProgress(s.progress)
                 is UpdateStatus.Ready -> {
                     Text(stringResource(R.string.update_ready, s.update.version), style = MaterialTheme.typography.bodyLarge)
-                    GlassButton(onClick = actions.onInstall) { Text(stringResource(R.string.update_install)) }
+                    ActionButtonGroup { button(actions.onInstall, kind = ActionButtonKind.Filled) { Text(stringResource(R.string.update_install)) } }
                 }
                 is UpdateStatus.Failed -> {
                     Text(stringResource(R.string.update_failed), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.error)
-                    GlassOutlinedButton(onClick = if (s.update != null) actions.onDownload else actions.onCheck) {
-                        Text(stringResource(R.string.action_retry))
+                    ActionButtonGroup {
+                        button(if (s.update != null) actions.onDownload else actions.onCheck, kind = ActionButtonKind.Outlined) {
+                            Text(stringResource(R.string.action_retry))
+                        }
                     }
                 }
             }

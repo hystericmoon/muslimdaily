@@ -58,24 +58,6 @@ import androidx.compose.ui.unit.dp
 import id.haho.design.R
 import id.haho.design.theme.HahoTheme
 
-/**
- * A titled group of settings rows on a flat Wasl card: surfaceContainerLow, a 1dp outlineVariant border,
- * radius 20, no shadow. A full-width 1dp divider is drawn between consecutive children, so callers just
- * list their rows (a RadioGroup or a note counts as one child).
- */
-@Composable
-fun SettingsGroup(
-    title: String?,
-    modifier: Modifier = Modifier,
-    titleModifier: Modifier = Modifier,
-    content: @Composable () -> Unit,
-) {
-    Column(modifier) {
-        if (title != null) GroupCaption(title, titleModifier)
-        SettingsListCard(Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter), content)
-    }
-}
-
 /** The flat card itself, for lists that are not a titled group (search results). */
 @Composable
 fun SettingsListCard(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
@@ -177,7 +159,7 @@ fun ListRow(
         }
         Column(Modifier.weight(1f)) {
             Text(headline, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
-            caption?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary) }
+            caption?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             supporting?.let {
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

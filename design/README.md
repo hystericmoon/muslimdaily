@@ -21,7 +21,7 @@ screens with it are in [DESIGN.md](DESIGN.md).
 |---|---|
 | `theme` | `HahoTheme`, `ThemeMode`, `HahoPalette` (8 palettes), `StatusColors` (`HahoTheme.status`), `paletteSwatch`, `colorSchemeFor`, `seedColorScheme`, `HahoTypography` / `hahoTypography`, `PlusJakartaSans`, `HahoShapes`, `Spacing`, `Dimens`, `Motion` |
 | `glass` | `GlassColors` / `Glass.colors` / `glassColors`, `GlassBackdrop`, `GlassCard`, glass buttons (incl. `GlassOutlinedIconButton`), FAB, bottom sheet, dialog, `DockedBar`, segmented colours, press/enter/pop motion modifiers |
-| `component` | `HahoScreen`, `HahoTopBar`, `SectionHeader`, `EmptyState`, `SettingsGroup`, `ListRow`, settings rows (navigation, info, switch, radio, stepper, segmented), `CheckRow`, `HahoFilterChip`, `HahoAssistChip`, `HahoOptionChip`, `HahoSegmentTrack` / `HahoSegment`, `CenterZeroSlider`, `HahoTextField`, `OpenSourceNoticesDialog`, `Badge`, `InfoNote`, previews |
+| `component` | `ExpressiveScreen`, `ExpressiveTopBar`, `SectionHeader`, `EmptyState`, `ListGroup` / `ListGroupItem`, `ListRow`, settings rows (navigation, info, switch, radio, stepper, segmented), `CheckRow`, `HahoFilterChip`, `HahoAssistChip`, `HahoOptionChip`, `HahoSegmentTrack` / `HahoSegment`, `CenterZeroSlider`, `HahoTextField`, `OpenSourceNoticesDialog`, `Badge`, `InfoNote`, previews |
 
 ## Usage
 
@@ -39,12 +39,12 @@ class MainActivity : ComponentActivity() {
                 // seedColor = Color(0xFF6750A4), greySurfaces = true,
             ) {
                 GlassBackdrop {
-                    HahoScreen(title = "Settings", onBack = ::finish) {
+                    ExpressiveScreen(title = "Settings", onBack = ::finish) {
                         LazyColumn {
                             item {
-                                SettingsGroup(title = "Appearance") {
-                                    SwitchRow(title = "Glass effect", checked = glass, onCheckedChange = { glass = it })
-                                    NavigationRow(title = "Colour", summary = "Teal", onClick = { /* … */ })
+                                SectionHeader("Appearance")
+                                ListGroup(Modifier.padding(horizontal = 16.dp)) {
+                                    item("Colour", supporting = "Teal", onClick = { /* … */ })
                                 }
                             }
                             item {

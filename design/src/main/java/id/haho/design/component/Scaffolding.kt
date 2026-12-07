@@ -3,6 +3,10 @@ package id.haho.design.component
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.platform.LocalDensity
@@ -49,126 +53,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import id.haho.design.R
 import id.haho.design.theme.HahoTheme
 
-/**
- * Standard screen frame: a transparent top app bar that turns to glass chrome when content
- * scrolls under it (with back when [onBack] is set), content constrained to a readable width on
- * tablets, and a toast host. Put it inside a [id.haho.design.glass.GlassBackdrop].
- */
-@Composable
-fun HahoScreen(
-    title: String,
-    modifier: Modifier = Modifier,
-    onBack: (() -> Unit)? = null,
-    backContentDescription: String = stringResource(R.string.haho_action_back),
-    actions: @Composable RowScope.() -> Unit = {},
-    toastState: GlassToastState = rememberGlassToastState(),
-    floatingActionButton: @Composable () -> Unit = {},
-    bottomBar: @Composable () -> Unit = {},
-    /** A line under the title, such as "3 of 5"; moves under the bar at large text, where the bar is too short for two lines. */
-    subtitle: String? = null,
-    content: @Composable () -> Unit,
-) {
-    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
-    val large = isLargeFontScale()
-    var barPx by remember { mutableIntStateOf(0) }
-    Scaffold(
-        modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        topBar = {
-            TopAppBar(
-                title = {
-                    if (subtitle != null && !large) {
-                        Column {
-                            Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() })
-                            Text(
-                                subtitle,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                    } else {
-                        Text(
-                            title,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.semantics { heading() },
-                        )
-                    }
-                },
-                navigationIcon = {
-                    if (onBack != null) {
-                        IconButton(onClick = onBack) {
-                            Icon(painterResource(R.drawable.haho_ic_arrow_back), backContentDescription)
-                        }
-                    }
-                },
-                actions = actions,
-                scrollBehavior = scrollBehavior,
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color.Transparent,
-                    scrolledContainerColor = Glass.colors.chrome,
-                ),
-            )
-        },
-        // The floating dock covers the bottom edge: a bottom bar and the toasts sit above it.
-        snackbarHost = { GlassToastHost(toastState, liftAboveDock = barPx == 0) },
-        floatingActionButton = floatingActionButton,
-        bottomBar = { Box(Modifier.liftAboveDock().onSizeChanged { barPx = it.height }) { bottomBar() } },
-        contentWindowInsets = WindowInsets(0),
-        containerColor = Color.Transparent,
-    ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
-            Column(Modifier.widthIn(max = HahoTheme.dimens.maxContentWidth).fillMaxSize()) {
-                if (subtitle != null && large) {
-                    Text(
-                        subtitle,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter),
-                    )
-                }
-                Box(Modifier.weight(1f).fillMaxWidth()) { content() }
-            }
-        }
-    }
-}
-
-/**
- * [HahoScreen]'s top bar on its own, for screens that lay themselves out without a Scaffold
- * (a photo editor, a custom Column). Transparent over the backdrop; the title is a TalkBack heading
- * and wraps to two lines.
- */
-@Composable
-fun HahoTopBar(
-    title: String,
-    modifier: Modifier = Modifier,
-    onBack: (() -> Unit)? = null,
-    backContentDescription: String = stringResource(R.string.haho_action_back),
-    actions: @Composable RowScope.() -> Unit = {},
-) {
-    TopAppBar(
-        title = {
-            Text(
-                title,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.semantics { heading() },
-            )
-        },
-        modifier = modifier,
-        navigationIcon = {
-            if (onBack != null) {
-                IconButton(onClick = onBack) {
-                    Icon(painterResource(R.drawable.haho_ic_arrow_back), backContentDescription)
-                }
-            }
-        },
-        actions = actions,
-        colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
-    )
-}
-
 /** A friendly, centred empty / not-yet-available state with an optional action. */
 @Composable
 fun EmptyState(
@@ -185,12 +69,18 @@ fun EmptyState(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
-        Icon(
-            painterResource(icon),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(HahoTheme.dimens.largeTouchTarget),
-        )
+        // A tonal circle behind the icon (opaque, decorative): `primary` is kept for things you tap.
+        Box(
+            Modifier.size(72.dp).clip(CircleShape).background(MaterialTheme.colorScheme.secondaryContainer),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painterResource(icon),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                modifier = Modifier.size(HahoTheme.dimens.icon + 8.dp),
+            )
+        }
         Text(
             title,
             style = MaterialTheme.typography.titleLarge,
@@ -212,7 +102,13 @@ fun EmptyState(
  * of the line; from 150 % text it drops under the title so neither is squeezed.
  */
 @Composable
-fun SectionHeader(text: String, modifier: Modifier = Modifier, trailing: (@Composable RowScope.() -> Unit)? = null) {
+fun SectionHeader(
+    text: String,
+    modifier: Modifier = Modifier,
+    trailing: (@Composable RowScope.() -> Unit)? = null,
+    /** Applied to the title text itself, e.g. a focus requester. */
+    titleModifier: Modifier = Modifier,
+) {
     val padding = PaddingValues(
         start = HahoTheme.dimens.screenGutter,
         end = HahoTheme.spacing.sm,
@@ -223,8 +119,8 @@ fun SectionHeader(text: String, modifier: Modifier = Modifier, trailing: (@Compo
         Text(
             text,
             style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = it.semantics { heading() },
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = it.then(titleModifier).semantics { heading() },
         )
     }
     if (trailing != null && LocalDensity.current.fontScale >= 1.5f) {

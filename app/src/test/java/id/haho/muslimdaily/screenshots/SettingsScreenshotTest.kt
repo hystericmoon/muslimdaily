@@ -1,7 +1,8 @@
 package id.haho.muslimdaily.screenshots
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import id.haho.design.component.SettingsGroup
+import id.haho.muslimdaily.feature.settings.SettingsSection
+import id.haho.muslimdaily.feature.settings.row
 import id.haho.design.theme.ColorTheme
 import id.haho.muslimdaily.feature.settings.AboutContent
 import id.haho.muslimdaily.feature.settings.ColorThemePicker
@@ -34,8 +35,8 @@ import org.robolectric.annotation.GraphicsMode
 class SettingsScreenshotTest {
     @Test fun settingsHome() = captureVariants("250-settings-home") { SettingsHomeContent(TodayPreviewData.settings, SettingsDestinations()) }
     @Test fun colorThemePicker() = captureVariants("251-settings-color-theme") {
-        SettingsGroup("Warna") {
-            ColorThemePicker(selected = ColorTheme.BLUE, onSelect = {})
+        SettingsSection("Warna") {
+            row { ColorThemePicker(selected = ColorTheme.BLUE, onSelect = {}) }
         }
     }
     @Test fun display() = captureVariants("45-settings-display") { DisplaySettingsContent(TodayPreviewData.settings) {} }
@@ -57,7 +58,7 @@ class SettingsScreenshotTest {
     @Test fun readingSettings() = captureVariants("312-settings-reading") {
         Column(Modifier.verticalScroll(rememberScrollState())) {
             TranslationGroup(TodayPreviewData.settings) {}
-            SettingsGroup("Ukuran teks") { TextSizeRows(TodayPreviewData.settings) {} }
+            SettingsSection("Ukuran teks") { row { TextSizeRows(TodayPreviewData.settings) {} } }
             PhraseLayoutGroup(TodayPreviewData.settings, {})
         }
     }

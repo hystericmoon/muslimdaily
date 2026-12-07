@@ -27,10 +27,9 @@ import id.haho.muslimdaily.R
 import id.haho.muslimdaily.feature.whatsnew.WhatsNew
 import id.haho.muslimdaily.feature.whatsnew.WhatsNewDialog
 import id.haho.muslimdaily.update.Versions
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.design.component.InfoRow
 import id.haho.design.component.NavigationRow
-import id.haho.design.component.SettingsGroup
 import id.haho.design.theme.HahoTheme
 
 private data class License(val name: String, val detail: String, val asset: String?)
@@ -59,7 +58,7 @@ private val Licenses = listOf(
 
 @Composable
 fun AboutRoute(onBack: () -> Unit) {
-    AdwamScreen(title = stringResource(R.string.settings_about), onBack = onBack) { AboutContent() }
+    AdwamExpressiveScreen(title = stringResource(R.string.settings_about), onBack = onBack) { AboutContent() }
 }
 
 /** [versionName] is a parameter so screenshots stay the same when the version changes. */
@@ -68,36 +67,42 @@ fun AboutContent(versionName: String = BuildConfig.VERSION_NAME) {
     val context = LocalContext.current
     var shown by remember { mutableStateOf<License?>(null) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
-        SettingsGroup(null, Modifier.padding(top = HahoTheme.spacing.md)) {
-            Column(
-                Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg),
-                verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs),
-            ) {
-                Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
-                Text(stringResource(R.string.methodology_app_version, versionName), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(stringResource(R.string.about_body), style = HahoTheme.reading.bodyLarge)
-                Text(stringResource(R.string.settings_no_ads), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        SettingsSection(null, Modifier.padding(top = HahoTheme.spacing.md)) {
+            row {
+                Column(
+                    Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg),
+                    verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs),
+                ) {
+                    Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+                    Text(stringResource(R.string.methodology_app_version, versionName), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.about_body), style = HahoTheme.reading.bodyLarge)
+                    Text(stringResource(R.string.settings_no_ads), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
         }
         var whatsNew by remember { mutableStateOf(false) }
-        SettingsGroup(null, Modifier.padding(top = HahoTheme.spacing.md)) {
-            NavigationRow(
-                title = stringResource(R.string.whats_new_settings),
-                summary = stringResource(R.string.whats_new_settings_summary),
-                icon = R.drawable.ic_info,
-                onClick = { whatsNew = true },
-            )
+        SettingsSection(null, Modifier.padding(top = HahoTheme.spacing.md)) {
+            row {
+                NavigationRow(
+                    title = stringResource(R.string.whats_new_settings),
+                    summary = stringResource(R.string.whats_new_settings_summary),
+                    icon = R.drawable.ic_info,
+                    onClick = { whatsNew = true },
+                )
+            }
         }
         if (whatsNew) {
             WhatsNewDialog(WhatsNew.releases.filter { !Versions.isNewer(it.version, versionName) }.take(3)) { whatsNew = false }
         }
-        SettingsGroup(stringResource(R.string.about_licenses)) {
+        SettingsSection(stringResource(R.string.about_licenses)) {
             Licenses.forEach { license ->
                 // Only licences with a full text open one; the rest are complete as shown.
-                if (license.asset != null) {
-                    NavigationRow(title = license.name, summary = license.detail, onClick = { shown = license })
-                } else {
-                    InfoRow(title = license.name, summary = license.detail)
+                row {
+                    if (license.asset != null) {
+                        NavigationRow(title = license.name, summary = license.detail, onClick = { shown = license })
+                    } else {
+                        InfoRow(title = license.name, summary = license.detail)
+                    }
                 }
             }
         }

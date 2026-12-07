@@ -26,7 +26,8 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import id.haho.muslimdaily.R
-import id.haho.design.component.SettingsListCard
+import id.haho.design.component.ListGroup
+import id.haho.design.component.ListGroupItem
 import id.haho.design.glass.GlassAlertDialog
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.update.Versions
@@ -129,24 +130,26 @@ fun WhatsNewDialog(releases: List<WhatsNew.Release>, onDismiss: () -> Unit) {
                         Text(
                             stringResource(R.string.whats_new_earlier, release.version),
                             style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.primary,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.semantics { heading() },
                         )
                     }
-                    SettingsListCard(Modifier.fillMaxWidth()) {
-                        stringArrayResource(release.items).forEach { item ->
-                            Row(
-                                Modifier.fillMaxWidth().padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.md),
-                                verticalAlignment = Alignment.Top,
-                            ) {
-                                Icon(
-                                    painterResource(R.drawable.ic_check),
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.padding(top = 2.dp).size(HahoTheme.dimens.smallIcon),
+                    val items = stringArrayResource(release.items)
+                    ListGroup {
+                        items.forEach { item ->
+                            custom { shape ->
+                                ListGroupItem(
+                                    shape = shape,
+                                    headline = { Text(item, style = MaterialTheme.typography.bodyMedium) },
+                                    leading = {
+                                        Icon(
+                                            painterResource(R.drawable.ic_check),
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.size(HahoTheme.dimens.smallIcon),
+                                        )
+                                    },
                                 )
-                                Spacer(Modifier.width(HahoTheme.spacing.md))
-                                Text(item, style = MaterialTheme.typography.bodyMedium)
                             }
                         }
                     }

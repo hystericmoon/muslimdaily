@@ -53,9 +53,14 @@ import id.haho.muslimdaily.R
 import id.haho.design.component.InfoNote
 import id.haho.design.component.SwitchRow
 import id.haho.design.glass.GlassButton
-import id.haho.design.component.SettingsListCard
-import id.haho.muslimdaily.feature.duas.components.WaslCard
-import id.haho.muslimdaily.feature.duas.components.WaslTileShape
+import id.haho.design.component.ActionButtonGroup
+import id.haho.design.component.ActionButtonKind
+import id.haho.design.component.ListGroup
+import id.haho.design.component.ListGroupDefaults
+import id.haho.muslimdaily.feature.settings.GroupRow
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
 import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.core.model.FIVE_PRAYERS
@@ -246,7 +251,7 @@ fun OnboardingScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (showLanguage) {
-                SettingsListCard(Modifier.fillMaxWidth()) { LanguageRow(Modifier.padding(vertical = HahoTheme.spacing.sm)) }
+                ListGroup { custom { shape -> GroupRow(shape) { LanguageRow() } } }
             }
 
             Step(R.drawable.ic_my_location, stringResource(R.string.onboarding_location_title), stringResource(R.string.onboarding_location_body)) {
@@ -255,11 +260,9 @@ fun OnboardingScreen(
                     InfoNote(stringResource(R.string.onboarding_location_set, location.name), icon = R.drawable.ic_location_on)
                 } else {
                     // Filled: the main choice. Tonal measured 1.11:1 on its card and read as disabled next to the outlined fallback.
-                    GlassButton(onClick = actions.onUseLocation, modifier = Modifier.fillMaxWidth()) {
-                        Text(stringResource(R.string.onboarding_location_use))
-                    }
-                    GlassOutlinedButton(onClick = actions.onPickCity, modifier = Modifier.fillMaxWidth()) {
-                        Text(stringResource(R.string.today_pick_city))
+                    ActionButtonGroup(stacked = true) {
+                        button(actions.onUseLocation, kind = ActionButtonKind.Filled) { Text(stringResource(R.string.onboarding_location_use)) }
+                        button(actions.onPickCity, kind = ActionButtonKind.Outlined) { Text(stringResource(R.string.today_pick_city)) }
                     }
                     InfoNote(locationMessage ?: stringResource(R.string.onboarding_location_later))
                 }
@@ -301,17 +304,25 @@ fun OnboardingScreen(
                 .fillMaxWidth()
                 .padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.md),
         ) {
-            GlassButton(onClick = actions.onFinish, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.onboarding_start))
-            }
+            ActionButtonGroup { button(actions.onFinish, kind = ActionButtonKind.Filled) { Text(stringResource(R.string.onboarding_start)) } }
         }
     }
+}
+
+/** An opaque grouped card: `surfaceContainer`, 16 dp corners, no border. */
+@Composable
+private fun OnboardingCard(content: @Composable ColumnScope.() -> Unit) {
+    Surface(
+        shape = RoundedCornerShape(ListGroupDefaults.OuterCorner),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = Modifier.fillMaxWidth(),
+    ) { Column(content = content) }
 }
 
 @Composable
 private fun MoreCard(content: @Composable () -> Unit) {
     var expanded by rememberSaveable { mutableStateOf(false) }
-    WaslCard(Modifier.fillMaxWidth(), shape = WaslTileShape) {
+    OnboardingCard {
         Column(verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
             Row(
                 Modifier
@@ -325,7 +336,7 @@ private fun MoreCard(content: @Composable () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
             ) {
-                Icon(painterResource(R.drawable.ic_settings), null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(HahoTheme.dimens.icon))
+                Icon(painterResource(R.drawable.ic_settings), null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(HahoTheme.dimens.icon))
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.onboarding_more_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                     Text(
@@ -352,7 +363,7 @@ private fun MoreCard(content: @Composable () -> Unit) {
 
 @Composable
 private fun Step(@DrawableRes icon: Int, title: String, body: String, content: @Composable () -> Unit) {
-    WaslCard(Modifier.fillMaxWidth(), shape = WaslTileShape) {
+    OnboardingCard {
         StepBody(icon, title, body, Modifier.padding(HahoTheme.spacing.lg), content)
     }
 }
@@ -361,7 +372,7 @@ private fun Step(@DrawableRes icon: Int, title: String, body: String, content: @
 private fun StepBody(@DrawableRes icon: Int, title: String, body: String, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-            Icon(painterResource(icon), null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(HahoTheme.dimens.icon))
+            Icon(painterResource(icon), null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(HahoTheme.dimens.icon))
             Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
         }
         Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -29,10 +29,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.muslimdaily.core.designsystem.component.ArabicText
 import id.haho.design.component.SegmentedRow
-import id.haho.design.component.SettingsGroup
 import id.haho.design.component.StepperRow
 import id.haho.design.component.SwitchRow
 import id.haho.design.theme.HahoTheme
@@ -48,7 +47,7 @@ import kotlin.math.roundToInt
 @Composable
 fun DisplaySettingsRoute(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
-    AdwamScreen(title = stringResource(R.string.settings_display), onBack = onBack) {
+    AdwamExpressiveScreen(title = stringResource(R.string.settings_display), onBack = onBack) {
         settings?.let { DisplaySettingsContent(it, viewModel::update) }
     }
 }
@@ -67,25 +66,25 @@ private fun Float.step(delta: Float) = (((this + delta) * 10).roundToInt() / 10f
 fun DisplaySettingsContent(settings: AppSettings, update: (SettingsEditor.() -> Unit) -> Unit) {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         item {
-            SettingsGroup(stringResource(R.string.display_language)) {
-                LanguageRow()
+            SettingsSection(stringResource(R.string.display_language)) {
+                row { LanguageRow() }
             }
         }
         item { TranslationGroup(settings, update) }
         item { PhraseLayoutGroup(settings, update) }
         item {
-            SettingsGroup(stringResource(R.string.display_arabic_font)) {
-                ArabicFontPicker(settings.arabicFont, settings.arabicScale) { f -> update { arabicFont = f } }
+            SettingsSection(stringResource(R.string.display_arabic_font)) {
+                row { ArabicFontPicker(settings.arabicFont, settings.arabicScale) { f -> update { arabicFont = f } } }
             }
         }
         item {
-            SettingsGroup(stringResource(R.string.display_text_size)) {
-                TextSizeRows(settings, update)
+            SettingsSection(stringResource(R.string.display_text_size)) {
+                row { TextSizeRows(settings, update) }
             }
         }
         item {
-            SettingsGroup(stringResource(R.string.display_theme)) {
-                SegmentedRow(
+            SettingsSection(stringResource(R.string.display_theme)) {
+                row { SegmentedRow(
                     title = stringResource(R.string.display_theme_mode),
                     options = ThemeMode.entries,
                     selected = settings.themeMode,
@@ -99,39 +98,45 @@ fun DisplaySettingsContent(settings: AppSettings, update: (SettingsEditor.() -> 
                             },
                         )
                     },
-                )
-                SwitchRow(
-                    title = stringResource(R.string.display_glass),
-                    summary = stringResource(R.string.display_glass_summary),
-                    // "Reduce transparency" is the glass setting turned around.
-                    checked = !settings.glassEffect,
-                    onCheckedChange = { v -> update { glassEffect = !v } },
-                )
+                ) }
+                row {
+                    SwitchRow(
+                        title = stringResource(R.string.display_glass),
+                        summary = stringResource(R.string.display_glass_summary),
+                        // "Reduce transparency" is the glass setting turned around.
+                        checked = !settings.glassEffect,
+                        onCheckedChange = { v -> update { glassEffect = !v } },
+                    )
+                }
             }
         }
         item {
-            SettingsGroup(stringResource(R.string.display_color_theme)) {
-                ColorThemePicker(
-                    selected = settings.colorTheme,
-                    onSelect = { t -> update { colorTheme = t } },
-                )
+            SettingsSection(stringResource(R.string.display_color_theme)) {
+                row {
+                    ColorThemePicker(
+                        selected = settings.colorTheme,
+                        onSelect = { t -> update { colorTheme = t } },
+                    )
+                }
             }
         }
         item {
-            SettingsGroup(stringResource(R.string.display_widget)) {
-                val title = stringResource(R.string.display_widget_opacity)
+            SettingsSection(stringResource(R.string.display_widget)) {
                 val opacity = settings.widgetOpacity
-                StepperRow(
-                    title = title,
-                    valueText = "${(opacity * 100).roundToInt()}%",
-                    onDecrement = { update { widgetOpacity = opacity.opacityStep(-OPACITY_STEP) } },
-                    onIncrement = { update { widgetOpacity = opacity.opacityStep(OPACITY_STEP) } },
-                    decrementDescription = stringResource(R.string.settings_decrease, title),
-                    incrementDescription = stringResource(R.string.settings_increase, title),
-                    canDecrement = opacity > WIDGET_OPACITY_MIN,
-                    canIncrement = opacity < 1f,
-                )
-                SegmentedRow(
+                row {
+                    val title = stringResource(R.string.display_widget_opacity)
+                    StepperRow(
+                        title = title,
+                        valueText = "${(opacity * 100).roundToInt()}%",
+                        onDecrement = { update { widgetOpacity = opacity.opacityStep(-OPACITY_STEP) } },
+                        onIncrement = { update { widgetOpacity = opacity.opacityStep(OPACITY_STEP) } },
+                        decrementDescription = stringResource(R.string.settings_decrease, title),
+                        incrementDescription = stringResource(R.string.settings_increase, title),
+                        canDecrement = opacity > WIDGET_OPACITY_MIN,
+                        canIncrement = opacity < 1f,
+                    )
+                }
+                row { SegmentedRow(
                     title = stringResource(R.string.display_widget_text),
                     options = WidgetTextMode.entries,
                     selected = settings.widgetTextMode,
@@ -144,16 +149,18 @@ fun DisplaySettingsContent(settings: AppSettings, update: (SettingsEditor.() -> 
                             },
                         )
                     },
-                )
-                Text(
-                    stringResource(
-                        if (opacity < WIDGET_OPACITY_DEFAULT) R.string.display_widget_opacity_low else R.string.display_widget_opacity_note,
-                        (WIDGET_OPACITY_DEFAULT * 100).roundToInt(),
-                    ),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm),
-                )
+                ) }
+                row {
+                    Text(
+                        stringResource(
+                            if (opacity < WIDGET_OPACITY_DEFAULT) R.string.display_widget_opacity_low else R.string.display_widget_opacity_note,
+                            (WIDGET_OPACITY_DEFAULT * 100).roundToInt(),
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm),
+                    )
+                }
             }
         }
     }
@@ -163,35 +170,37 @@ fun DisplaySettingsContent(settings: AppSettings, update: (SettingsEditor.() -> 
 /** Arabic and translation size steppers with a live sample; also offered during onboarding. */
 @Composable
 fun TextSizeRows(settings: AppSettings, update: (SettingsEditor.() -> Unit) -> Unit) {
-    val arabicTitle = stringResource(R.string.display_arabic_size)
-    StepperRow(
-        title = arabicTitle,
-        valueText = "${(settings.arabicScale * 100).roundToInt()}%",
-        onDecrement = { update { arabicScale = settings.arabicScale.step(-SCALE_STEP) } },
-        onIncrement = { update { arabicScale = settings.arabicScale.step(SCALE_STEP) } },
-        decrementDescription = stringResource(R.string.settings_decrease, arabicTitle),
-        incrementDescription = stringResource(R.string.settings_increase, arabicTitle),
-        canDecrement = settings.arabicScale > SCALE_MIN,
-        canIncrement = settings.arabicScale < SCALE_MAX,
-    )
-    val translationTitle = stringResource(R.string.display_translation_size)
-    StepperRow(
-        title = translationTitle,
-        valueText = "${(settings.translationScale * 100).roundToInt()}%",
-        onDecrement = { update { translationScale = settings.translationScale.step(-SCALE_STEP) } },
-        onIncrement = { update { translationScale = settings.translationScale.step(SCALE_STEP) } },
-        decrementDescription = stringResource(R.string.settings_decrease, translationTitle),
-        incrementDescription = stringResource(R.string.settings_increase, translationTitle),
-        canDecrement = settings.translationScale > SCALE_MIN,
-        canIncrement = settings.translationScale < SCALE_MAX,
-    )
-    Text(
-        stringResource(R.string.display_size_note),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm),
-    )
-    SizePreview()
+    Column {
+        val arabicTitle = stringResource(R.string.display_arabic_size)
+        StepperRow(
+            title = arabicTitle,
+            valueText = "${(settings.arabicScale * 100).roundToInt()}%",
+            onDecrement = { update { arabicScale = settings.arabicScale.step(-SCALE_STEP) } },
+            onIncrement = { update { arabicScale = settings.arabicScale.step(SCALE_STEP) } },
+            decrementDescription = stringResource(R.string.settings_decrease, arabicTitle),
+            incrementDescription = stringResource(R.string.settings_increase, arabicTitle),
+            canDecrement = settings.arabicScale > SCALE_MIN,
+            canIncrement = settings.arabicScale < SCALE_MAX,
+        )
+        val translationTitle = stringResource(R.string.display_translation_size)
+        StepperRow(
+            title = translationTitle,
+            valueText = "${(settings.translationScale * 100).roundToInt()}%",
+            onDecrement = { update { translationScale = settings.translationScale.step(-SCALE_STEP) } },
+            onIncrement = { update { translationScale = settings.translationScale.step(SCALE_STEP) } },
+            decrementDescription = stringResource(R.string.settings_decrease, translationTitle),
+            incrementDescription = stringResource(R.string.settings_increase, translationTitle),
+            canDecrement = settings.translationScale > SCALE_MIN,
+            canIncrement = settings.translationScale < SCALE_MAX,
+        )
+        Text(
+            stringResource(R.string.display_size_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm),
+        )
+        SizePreview()
+    }
 }
 
 @Composable

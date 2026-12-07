@@ -144,7 +144,7 @@ keeps its sizes and line heights; headlines, titles and labels are SemiBold.
 
 - Screen content has a 16dp side gutter; cards pad 20dp inside.
 - Lists: section header 24dp above, 8dp below; rows 56dp (one line) / 72dp (two lines) minimum.
-- On tablets content is centred and capped at 640dp (`HahoScreen` does this).
+- On tablets content is centred and capped at 640dp (`ExpressiveScreen` does this).
 
 ## Shapes
 
@@ -186,11 +186,11 @@ Modifiers: `pressScale`, `enterReveal(index)`, `popOn(trigger)`, `chevronRotatio
 | `GlassBottomSheet`, `GlassAlertDialog` | Frosted overlays; the screen behind blurs |
 | `DockedBar` | Full-width chrome bar for a screen's persistent actions; content clears side insets; optional `above` line |
 | `glassSegmentedColors()` | Segmented buttons on glass (clear unselected, tinted selected) |
-| `HahoScreen` | Scaffold: transparent top bar turning to chrome on scroll, back button, snackbar, width cap |
-| `HahoTopBar` | The same transparent top bar without the Scaffold, for screens with their own layout |
-| `SectionHeader` | titleSmall in `primary`, a TalkBack heading |
+| `ExpressiveScreen` | Scaffold: medium collapsing top bar (compact option), back button, toasts, width cap |
+| `ExpressiveTopBar` | The same bar without the Scaffold, for screens with their own layout |
+| `SectionHeader` | titleSmall in `onSurfaceVariant` (`primary` is for things you tap), a TalkBack heading |
 | `EmptyState` | Centred icon, title (heading), body and optional action |
-| `SettingsGroup` | Section header + glass card of rows |
+| `ListGroup` / `ListGroupItem` | Expressive grouped list: opaque `surfaceContainer` items, 16 dp outer and 4 dp inner corners |
 | `ListRow` | Generic row: leading, headline, supporting, trailing; slots stay centred |
 | `NavigationRow`, `InfoRow`, `SwitchRow`, `RadioGroup`, `StepperRow`, `SegmentedRow` | Settings rows; whole row is the target |
 | `CheckRow` | Whole-row checkbox with named states |

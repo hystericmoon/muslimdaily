@@ -3,7 +3,7 @@ package id.haho.muslimdaily.screenshots
 import androidx.compose.ui.res.stringResource
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.muslimdaily.domain.fasting.FastingCalendar
 import id.haho.muslimdaily.feature.fasting.FastingContent
 import id.haho.muslimdaily.feature.fasting.FastingUiState
@@ -26,12 +26,12 @@ class FastingScreenshotTest {
     )
 
     private fun shot(name: String, s: FastingUiState) = captureVariants(name) {
-        AdwamScreen(title = stringResource(R.string.fasting_title), onBack = {}) { FastingContent(s, {}, {}, {}) }
+        AdwamExpressiveScreen(title = stringResource(R.string.fasting_title), onBack = {}) { FastingContent(s, {}, {}, {}) }
     }
 
     @Test fun site() = captureSite("131-site-fasting") {
         val s = state(LocalDate.of(2026, 10, 21), LocalDate.of(2026, 10, 25))
-        AdwamScreen(title = stringResource(R.string.fasting_title), onBack = {}) { FastingContent(s, {}, {}, {}) }
+        AdwamExpressiveScreen(title = stringResource(R.string.fasting_title), onBack = {}) { FastingContent(s, {}, {}, {}) }
     }
 
     @Test fun ordinaryMonth() = shot("96-fasting-month", state(LocalDate.of(2026, 10, 21), LocalDate.of(2026, 10, 25)))
