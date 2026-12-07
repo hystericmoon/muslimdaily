@@ -1,7 +1,11 @@
 package id.haho.muslimdaily.navigation
 
 import id.haho.muslimdaily.feature.settings.UpdatesRoute
+import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.EnterTransition
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -62,10 +66,12 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
         startDestination = TodayGraph,
         modifier = modifier,
         // Material shared-axis (x): the new screen fades in while drifting a short distance.
-        enterTransition = { if (reduced) EnterTransition.None else sharedAxisIn(forward = true) },
-        exitTransition = { if (reduced) ExitTransition.None else sharedAxisOut(forward = true) },
-        popEnterTransition = { if (reduced) EnterTransition.None else sharedAxisIn(forward = false) },
-        popExitTransition = { if (reduced) ExitTransition.None else sharedAxisOut(forward = false) },
+        // Switching tabs from the dock is a short fade-through (M3 navigation bar guidance); the shared
+        // axis stays for pushing and popping inside a tab.
+        enterTransition = { if (reduced) EnterTransition.None else if (isTabSwitch()) tabFadeIn() else sharedAxisIn(forward = true) },
+        exitTransition = { if (reduced) ExitTransition.None else if (isTabSwitch()) tabFadeOut() else sharedAxisOut(forward = true) },
+        popEnterTransition = { if (reduced) EnterTransition.None else if (isTabSwitch()) tabFadeIn() else sharedAxisIn(forward = false) },
+        popExitTransition = { if (reduced) ExitTransition.None else if (isTabSwitch()) tabFadeOut() else sharedAxisOut(forward = false) },
         // Predictive back seeks the transition with the finger and can hold it part-way. Screens are
         // transparent over one shared backdrop, so the overlapping fades of the shared axis showed both
         // screens' content on top of each other (seen on Qibla). Fade through instead: the leaving
@@ -233,6 +239,25 @@ private fun sharedAxisIn(forward: Boolean): EnterTransition =
         slideInHorizontally(tween(AXIS_IN_MS + AXIS_OUT_MS / 2, easing = FastOutSlowInEasing)) { w ->
             (if (forward) w else -w) / 12
         }
+
+private const val TAB_OUT_MS = 90
+private const val TAB_IN_MS = 150
+
+private fun tabFadeIn(): EnterTransition =
+    fadeIn(tween(TAB_IN_MS, delayMillis = TAB_OUT_MS, easing = LinearOutSlowInEasing))
+
+private fun tabFadeOut(): ExitTransition = fadeOut(tween(TAB_OUT_MS, easing = FastOutLinearInEasing))
+
+/** The tab a back stack entry belongs to, or null for screens outside the four tabs (Settings). */
+private fun NavBackStackEntry.tab(): TopLevelDestination? = destination.hierarchy.firstNotNullOfOrNull { d ->
+    TopLevelDestination.entries.firstOrNull { d.hasRoute(it.graph::class) }
+}
+
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.isTabSwitch(): Boolean {
+    val from = initialState.tab()
+    val to = targetState.tab()
+    return from != null && to != null && from != to
+}
 
 private const val PREDICTIVE_OUT_MS = 150
 private const val PREDICTIVE_IN_MS = 210
