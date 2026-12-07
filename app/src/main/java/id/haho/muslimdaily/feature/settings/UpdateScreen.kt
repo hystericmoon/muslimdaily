@@ -1,8 +1,11 @@
 package id.haho.muslimdaily.feature.settings
 
-import id.haho.design.component.ActionButtonKind
-import id.haho.design.component.ActionButtonGroup
 import id.haho.design.glass.dockBottom
+import id.haho.design.component.isLargeFontScale
+import id.haho.design.glass.GlassActionButton
+import id.haho.design.glass.GlassActionState
+import id.haho.design.glass.GlassButtonKind
+import id.haho.design.glass.GlassButtonGroup
 import android.text.format.DateUtils
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedContent
@@ -146,36 +149,40 @@ private fun UpdateStatusBlock(status: UpdateStatus, actions: UpdateActions) {
     val motion = HahoTheme.motion
     AnimatedContent(
         targetState = status,
-        contentKey = { it::class },
+        contentKey = { if (it is UpdateStatus.Idle || it is UpdateStatus.Checking || it is UpdateStatus.UpToDate) "check" else it::class },
         transitionSpec = { fadeIn(motion.fade()) togetherWith fadeOut(motion.fade()) },
         modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
         label = "updateStatus",
     ) { s ->
         Column(verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
             when (s) {
-                UpdateStatus.Idle -> ActionButtonGroup { button(actions.onCheck, kind = ActionButtonKind.Filled) { Text(stringResource(R.string.update_check)) } }
-                UpdateStatus.Checking -> {
-                    Text(stringResource(R.string.update_checking), style = MaterialTheme.typography.bodyLarge)
-                    LinearProgressIndicator(Modifier.fillMaxWidth())
-                }
-                UpdateStatus.UpToDate -> {
-                    Text(stringResource(R.string.update_up_to_date), style = MaterialTheme.typography.bodyLarge)
-                    ActionButtonGroup { button(actions.onCheck, kind = ActionButtonKind.Outlined) { Text(stringResource(R.string.update_check)) } }
+                UpdateStatus.Idle, UpdateStatus.Checking, UpdateStatus.UpToDate -> {
+                    if (s == UpdateStatus.UpToDate) {
+                        Text(stringResource(R.string.update_up_to_date), style = MaterialTheme.typography.bodyLarge)
+                    }
+                    GlassActionButton(
+                        label = stringResource(R.string.update_check),
+                        onClick = actions.onCheck,
+                        state = if (s == UpdateStatus.Checking) GlassActionState.Pending else GlassActionState.Idle,
+                        pendingLabel = stringResource(R.string.update_checking),
+                        kind = if (s == UpdateStatus.UpToDate) GlassButtonKind.Outlined else GlassButtonKind.Filled,
+                    )
+                    if (s == UpdateStatus.Checking) LinearProgressIndicator(Modifier.fillMaxWidth())
                 }
                 is UpdateStatus.Available -> {
                     Text(stringResource(R.string.update_available, s.update.version), style = MaterialTheme.typography.bodyLarge)
                     ReleaseNotes(s.update.notes)
-                    ActionButtonGroup { button(actions.onDownload, kind = ActionButtonKind.Filled) { Text(stringResource(R.string.update_download)) } }
+                    GlassButtonGroup(vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Filled) { item(actions.onDownload) { Text(stringResource(R.string.update_download)) } }
                 }
                 is UpdateStatus.Downloading -> DownloadProgress(s.progress)
                 is UpdateStatus.Ready -> {
                     Text(stringResource(R.string.update_ready, s.update.version), style = MaterialTheme.typography.bodyLarge)
-                    ActionButtonGroup { button(actions.onInstall, kind = ActionButtonKind.Filled) { Text(stringResource(R.string.update_install)) } }
+                    GlassButtonGroup(vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Filled) { item(actions.onInstall) { Text(stringResource(R.string.update_install)) } }
                 }
                 is UpdateStatus.Failed -> {
                     Text(stringResource(R.string.update_failed), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.error)
-                    ActionButtonGroup {
-                        button(if (s.update != null) actions.onDownload else actions.onCheck, kind = ActionButtonKind.Outlined) {
+                    GlassButtonGroup(vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Outlined) {
+                        item(if (s.update != null) actions.onDownload else actions.onCheck) {
                             Text(stringResource(R.string.action_retry))
                         }
                     }

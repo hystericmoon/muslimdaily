@@ -1,8 +1,8 @@
 package id.haho.muslimdaily.feature.salat
 
-import id.haho.design.component.ActionButtonGroup
-import id.haho.design.component.ActionButtonKind
 import id.haho.design.glass.dockBottom
+import id.haho.design.component.isLargeFontScale
+import id.haho.design.glass.GlassButtonGroup
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -304,7 +304,7 @@ private fun NoLocation(actions: TodayActions) {
                 title = stringResource(R.string.today_no_location_title),
                 body = stringResource(R.string.today_no_location_body),
             ) {
-                ActionButtonGroup { button(actions.onOpenLocation, kind = ActionButtonKind.Filled) { Text(stringResource(R.string.today_pick_city)) } }
+                GlassButtonGroup(vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Filled) { item(actions.onOpenLocation) { Text(stringResource(R.string.today_pick_city)) } }
             }
         }
     }

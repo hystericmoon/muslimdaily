@@ -1,6 +1,8 @@
 package id.haho.muslimdaily.feature.memorize.session
 
 import id.haho.design.glass.GlassTopBarIconButton
+import id.haho.design.glass.GlassButtonKind
+import id.haho.design.glass.GlassButtonGroup
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import id.haho.design.glass.GlassTonalIconButton
 import id.haho.design.glass.GlassOutlinedButton
@@ -53,8 +55,6 @@ import id.haho.muslimdaily.feature.duas.components.FollowPhrase
 import id.haho.muslimdaily.feature.duas.components.rememberFollowPhrase
 import id.haho.muslimdaily.core.designsystem.component.GlassBarSurface
 import id.haho.design.glass.LiquidSegmented
-import id.haho.design.component.ActionButtonGroup
-import id.haho.design.component.ActionButtonKind
 import id.haho.design.component.ExpressiveTopBar
 import id.haho.design.component.ListGroup
 import id.haho.design.component.ListGroupItem
@@ -894,17 +894,16 @@ internal fun recallBarDock(state: MemorizeUiState, actions: MemorizeActions, tog
     val stacked = LocalDensity.current.fontScale > STACK_FONT_SCALE
     // Done and Next are one connected action group ("Next" in the bar; TalkBack still says what it opens).
     val actionsRow: @Composable (Modifier) -> Unit = { m ->
-        ActionButtonGroup(m, stacked = stacked) {
-            button(
+        GlassButtonGroup(m, vertical = stacked, fill = true, kind = GlassButtonKind.Filled) {
+            item(
                 onClick = actions.onFinishRecital,
-                kind = ActionButtonKind.Filled,
                 modifier = Modifier.semantics { contentDescription = doneDescription },
             ) { Text(stringResource(R.string.memorize_recited)) }
             if (hasHints(state)) {
-                button(
+                separator()
+                item(
                     onClick = actions.onRevealNext,
                     enabled = state.hiddenWords.isNotEmpty(),
-                    kind = ActionButtonKind.Tonal,
                     modifier = Modifier.semantics { contentDescription = spoken },
                 ) { Text(stringResource(R.string.memorize_reveal_next)) }
             }
@@ -1108,11 +1107,12 @@ internal fun RatedResult(state: MemorizeUiState, rated: LeitnerState, actions: M
         }
     }
     val next = state.nextDueId
-    ActionButtonGroup {
+    GlassButtonGroup(vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Filled) {
         if (next != null) {
-            button(onClick = { actions.onNext(next) }, kind = ActionButtonKind.Filled) { Text(stringResource(R.string.memorize_next_review)) }
+            item(onClick = { actions.onNext(next) }) { Text(stringResource(R.string.memorize_next_review)) }
         }
-        button(onClick = actions.onClose, kind = if (next != null) ActionButtonKind.Outlined else ActionButtonKind.Filled) {
+        if (next != null) separator()
+        item(onClick = actions.onClose) {
             Text(stringResource(R.string.action_done))
         }
     }
@@ -1134,8 +1134,8 @@ internal fun MarkMissed(state: MemorizeUiState, actions: MemorizeActions) {
     }
     val count = state.missedWords.size
     if (count > 0) {
-        ActionButtonGroup {
-            button(onClick = actions.onPractiseMissed, kind = ActionButtonKind.Tonal) {
+        GlassButtonGroup(vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Tonal) {
+            item(onClick = actions.onPractiseMissed) {
                 Icon(painterResource(R.drawable.ic_replay), null, Modifier.size(HahoTheme.dimens.smallIcon))
                 Text(pluralStringResource(R.plurals.memorize_practise_missed, count, count), Modifier.padding(start = HahoTheme.spacing.sm))
             }

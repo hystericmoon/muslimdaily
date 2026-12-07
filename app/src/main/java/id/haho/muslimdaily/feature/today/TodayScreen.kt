@@ -1,8 +1,8 @@
 package id.haho.muslimdaily.feature.today
 
-import id.haho.design.component.ActionButtonGroup
 import androidx.compose.material3.ButtonDefaults
-import id.haho.design.component.ActionButtonKind
+import id.haho.design.glass.GlassButtonKind
+import id.haho.design.glass.GlassButtonGroup
 import id.haho.design.glass.dockBottom
 import id.haho.muslimdaily.core.designsystem.component.assistChipBorder
 import androidx.annotation.DrawableRes
@@ -299,13 +299,14 @@ private fun NoLocation(actions: TodayActions, routines: List<Routine>) {
                 body = stringResource(R.string.today_no_location_body),
                 titleModifier = Modifier.focusRequester(titleFocus).focusable(),
             ) {
-                ActionButtonGroup(stacked = true) {
-                    button(actions.onUseGps, kind = ActionButtonKind.Filled) {
+                GlassButtonGroup(vertical = true, fill = true, kind = GlassButtonKind.Filled) {
+                    item(actions.onUseGps) {
                         Icon(painterResource(R.drawable.ic_my_location), null)
                         Spacer(Modifier.width(HahoTheme.spacing.sm))
                         Text(stringResource(R.string.today_use_gps))
                     }
-                    button(actions.onOpenLocation, kind = ActionButtonKind.Outlined) { Text(stringResource(R.string.today_pick_city)) }
+                    separator()
+                    item(actions.onOpenLocation) { Text(stringResource(R.string.today_pick_city)) }
                 }
             }
         }

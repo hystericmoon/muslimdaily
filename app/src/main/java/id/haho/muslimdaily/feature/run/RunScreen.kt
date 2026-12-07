@@ -1,6 +1,9 @@
 package id.haho.muslimdaily.feature.run
 
 import id.haho.design.glass.GlassTopBarIconButton
+import id.haho.design.component.isLargeFontScale
+import id.haho.design.glass.GlassButtonKind
+import id.haho.design.glass.GlassButtonGroup
 import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.glass.GlassTonalIconButton
 import id.haho.design.glass.GlassButton
@@ -29,6 +32,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import id.haho.design.glass.GlassMenu
 import id.haho.design.glass.GlassMenuItem
+import id.haho.design.glass.GlassMenuSeparator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ButtonDefaults
@@ -79,8 +83,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.ArabicText
-import id.haho.design.component.ActionButtonGroup
-import id.haho.design.component.ActionButtonKind
 import id.haho.design.component.ExpressiveTopBar
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.core.designsystem.component.DrawnCheck
@@ -478,6 +480,7 @@ private fun RunTopBar(state: RunUiState, pager: PagerState, actions: RunActions,
                                 onClick = { actions.onFromMemory(!state.fromMemory) },
                             )
                         }
+                        GlassMenuSeparator()
                         state.duas.getOrNull(pager.currentPage)?.let { dua ->
                             // Stays open after adding, so the confirmation is seen (and read by TalkBack).
                             val saved = dua.id in state.saved
@@ -646,9 +649,10 @@ private fun RecallCheck(onAnswer: (Boolean) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
         Text(stringResource(R.string.run_recall_prompt), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
         // A connected button group: side by side, stacked at large text sizes (the group switches itself).
-        ActionButtonGroup {
-            button(onClick = { onAnswer(false) }, kind = ActionButtonKind.Outlined) { Text(stringResource(R.string.memorize_not_yet)) }
-            button(onClick = { onAnswer(true) }, kind = ActionButtonKind.Tonal) { Text(stringResource(R.string.memorize_knew_it)) }
+        GlassButtonGroup(vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Tonal) {
+            item(onClick = { onAnswer(false) }) { Text(stringResource(R.string.memorize_not_yet)) }
+            separator()
+            item(onClick = { onAnswer(true) }) { Text(stringResource(R.string.memorize_knew_it)) }
         }
     }
 }

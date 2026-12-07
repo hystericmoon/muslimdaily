@@ -1,6 +1,9 @@
 package id.haho.muslimdaily.feature.onboarding
 
 import android.Manifest
+import id.haho.design.component.isLargeFontScale
+import id.haho.design.glass.GlassButtonKind
+import id.haho.design.glass.GlassButtonGroup
 import androidx.compose.material3.ButtonDefaults
 import android.content.Intent
 import android.os.Build
@@ -54,8 +57,6 @@ import id.haho.muslimdaily.R
 import id.haho.design.component.InfoNote
 import id.haho.design.component.SwitchRow
 import id.haho.design.glass.GlassButton
-import id.haho.design.component.ActionButtonGroup
-import id.haho.design.component.ActionButtonKind
 import id.haho.design.component.ListGroup
 import id.haho.design.component.ListGroupDefaults
 import id.haho.muslimdaily.feature.settings.GroupRow
@@ -261,9 +262,10 @@ fun OnboardingScreen(
                     InfoNote(stringResource(R.string.onboarding_location_set, location.name), icon = R.drawable.ic_location_on)
                 } else {
                     // Filled: the main choice. Tonal measured 1.11:1 on its card and read as disabled next to the outlined fallback.
-                    ActionButtonGroup(stacked = true) {
-                        button(actions.onUseLocation, kind = ActionButtonKind.Filled) { Text(stringResource(R.string.onboarding_location_use)) }
-                        button(actions.onPickCity, kind = ActionButtonKind.Outlined) { Text(stringResource(R.string.today_pick_city)) }
+                    GlassButtonGroup(vertical = true, fill = true, kind = GlassButtonKind.Filled) {
+                        item(actions.onUseLocation) { Text(stringResource(R.string.onboarding_location_use)) }
+                        separator()
+                        item(actions.onPickCity) { Text(stringResource(R.string.today_pick_city)) }
                     }
                     InfoNote(locationMessage ?: stringResource(R.string.onboarding_location_later))
                 }
@@ -305,7 +307,7 @@ fun OnboardingScreen(
                 .fillMaxWidth()
                 .padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.md),
         ) {
-            ActionButtonGroup { button(actions.onFinish, kind = ActionButtonKind.Filled) { Text(stringResource(R.string.onboarding_start)) } }
+            GlassButtonGroup(vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Filled) { item(actions.onFinish) { Text(stringResource(R.string.onboarding_start)) } }
         }
     }
 }
