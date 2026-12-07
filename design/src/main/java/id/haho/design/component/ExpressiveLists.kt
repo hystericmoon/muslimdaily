@@ -2,6 +2,11 @@ package id.haho.design.component
 
 import androidx.compose.foundation.layout.Arrangement
 import id.haho.design.glass.GlassButtonKind
+import id.haho.design.glass.GlassButtonSize
+import id.haho.design.glass.glassButtonPress
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.material3.ProvideTextStyle
+import androidx.compose.runtime.remember
 import id.haho.design.glass.NoElevation
 import id.haho.design.glass.glassButtonColors
 import id.haho.design.glass.glassButtonSurface
@@ -162,19 +167,26 @@ class ActionButtonGroupScope internal constructor() {
         content: @Composable RowScope.() -> Unit,
     ) {
         buttons += { shape, weight ->
-            val m = weight.then(modifier).heightIn(min = HahoTheme.dimens.minTouchTarget)
+            val source = remember { MutableInteractionSource() }
+            val m = weight.then(modifier).heightIn(min = HahoTheme.dimens.minTouchTarget).glassButtonPress(source, shape)
+            val label = GlassButtonSize.Md
+            val padding = label.padding
+            val body: @Composable RowScope.() -> Unit = { ProvideTextStyle(label.labelStyle) { content() } }
             when (kind) {
                 ActionButtonKind.Filled -> Button(
                     onClick, m.glassButtonSurface(shape, GlassButtonKind.Filled, enabled), enabled, shape,
-                    colors = glassButtonColors(), elevation = NoElevation, content = content,
+                    colors = glassButtonColors(), elevation = NoElevation, contentPadding = padding,
+                    interactionSource = source, content = body,
                 )
                 ActionButtonKind.Tonal -> FilledTonalButton(
                     onClick, m.glassButtonSurface(shape, GlassButtonKind.Tonal, enabled), enabled, shape,
-                    colors = glassButtonColors(), elevation = NoElevation, content = content,
+                    colors = glassButtonColors(), elevation = NoElevation, contentPadding = padding,
+                    interactionSource = source, content = body,
                 )
                 ActionButtonKind.Outlined -> OutlinedButton(
                     onClick, m.glassButtonSurface(shape, GlassButtonKind.Outlined, enabled, rim = false), enabled, shape,
-                    colors = glassButtonColors(), border = glassOutlineBorder(enabled), content = content,
+                    colors = glassButtonColors(), border = glassOutlineBorder(enabled), contentPadding = padding,
+                    interactionSource = source, content = body,
                 )
             }
         }
