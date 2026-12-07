@@ -85,7 +85,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/android-setup
-      - name: Debug and release builds
+      # PRs build only the sideload APK (what the owner installs); main, manual runs and
+      # claude/release-* PRs build all three.
+      - name: Sideload APK (pull requests)
+        if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'claude/release-')
+        run: ./gradlew :app:assembleSideload
+      - name: Debug, release and sideload APKs
+        if: github.event_name != 'pull_request' || startsWith(github.head_ref, 'claude/release-')
         run: ./gradlew :app:assembleDebug :app:assembleRelease :app:assembleSideload
       - uses: actions/upload-artifact@v4
         with:

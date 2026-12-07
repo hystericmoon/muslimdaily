@@ -34,6 +34,14 @@ kotlin {
     }
 }
 
+// CI only: the owner's Mac must stay single-fork. Each fork is its own JVM, so locale/clock
+// state set in one test class cannot leak into another.
+if (System.getenv("CI") != null) {
+    tasks.withType<Test>().configureEach {
+        maxParallelForks = (Runtime.getRuntime().availableProcessors() / 2).coerceAtLeast(1)
+    }
+}
+
 dependencies {
     api(platform(libs.androidx.compose.bom))
     api(libs.androidx.compose.ui)
