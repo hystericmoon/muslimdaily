@@ -101,13 +101,13 @@ enum class GlassButtonKind { Filled, Tonal, Outlined }
 
 /** Tint alpha of a glass button, per kind: the main action is stronger so it still reads as the main action. */
 fun glassButtonTintAlpha(kind: GlassButtonKind): Float = when (kind) {
-    GlassButtonKind.Filled -> 0.97f
-    GlassButtonKind.Tonal -> 0.78f
+    GlassButtonKind.Filled -> 0.99f
+    GlassButtonKind.Tonal -> 0.86f
     GlassButtonKind.Outlined -> 0.78f
 }
 
 /** Strength of the white top highlight on glass buttons (included in GlassContrastTest). */
-const val GlassButtonHighlightAlpha = 0.14f
+const val GlassButtonHighlightAlpha = 0.10f
 
 /** The tint colour of a glass button: `secondaryContainer` for the main action, a surface container otherwise. */
 fun glassButtonTint(scheme: androidx.compose.material3.ColorScheme, kind: GlassButtonKind): Color = when (kind) {
