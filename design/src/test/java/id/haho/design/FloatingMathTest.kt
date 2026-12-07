@@ -21,11 +21,11 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
 
 class FloatingMathTest {
-    @Test fun deckShowsNewestTwoNewestInFront() {
+    @Test fun deckShowsNewestThreeNewestInFront() {
         val slots = deckSlots(listOf(1L, 2L, 3L, 4L))
         assertEquals(MAX_VISIBLE_TOASTS, slots.size)
-        assertEquals(listOf(4L, 3L), slots.map { it.id })
-        assertEquals(listOf(0, 1), slots.map { it.depth })
+        assertEquals(listOf(4L, 3L, 2L), slots.map { it.id })
+        assertEquals(listOf(0, 1, 2), slots.map { it.depth })
     }
 
     @Test fun deckWithOneToast() {
