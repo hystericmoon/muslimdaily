@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.mosque
 
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.GlassTonalIconButton
 import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -55,9 +56,9 @@ import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.design.component.EmptyState
 import id.haho.design.component.InfoNote
-import androidx.compose.material3.Button
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.FilledTonalButton
+import id.haho.design.glass.GlassButton
+import id.haho.design.glass.GlassOutlinedButton
+import id.haho.design.glass.GlassTonalButton
 import id.haho.design.component.ListGroup
 import id.haho.design.component.ListGroupItem
 import id.haho.design.component.SectionHeader
@@ -154,7 +155,7 @@ fun NearbyMosqueContent(
                 title = stringResource(R.string.mosque_permission_title),
                 body = stringResource(R.string.mosque_permission_body),
             ) {
-                Button(onClick = actions.onAllowLocation, modifier = Modifier.fillMaxWidth()) {
+                GlassButton(onClick = actions.onAllowLocation, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(if (actions.permissionBlocked) R.string.mosque_open_settings else R.string.mosque_allow_location))
                 }
                 if (actions.permissionBlocked) {
@@ -166,7 +167,7 @@ fun NearbyMosqueContent(
                     )
                 }
                 state.savedName?.let { name ->
-                    OutlinedButton(onClick = actions.onUseSaved, modifier = Modifier.fillMaxWidth()) {
+                    GlassOutlinedButton(onClick = actions.onUseSaved, modifier = Modifier.fillMaxWidth()) {
                         Text(stringResource(R.string.mosque_use_saved, name), textAlign = TextAlign.Center)
                     }
                 }
@@ -178,7 +179,7 @@ fun NearbyMosqueContent(
                 title = stringResource(R.string.mosque_unavailable_title),
                 body = stringResource(R.string.mosque_unavailable_body),
             ) {
-                Button(onClick = actions.onRetry, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.action_retry)) }
+                GlassButton(onClick = actions.onRetry, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.action_retry)) }
             }
         }
         is MosqueUiState.Ready -> MosqueList(state, header, canOpenMaps, actions)
@@ -216,7 +217,7 @@ private fun MosqueList(state: MosqueUiState.Ready, header: MosqueHeader?, canOpe
         }
         if (canOpenMaps) {
             item {
-                OutlinedButton(
+                GlassOutlinedButton(
                     onClick = { actions.onSearchMaps(state.origin.latitude, state.origin.longitude) },
                     modifier = Modifier.fillMaxWidth().padding(horizontal = gutter),
                 ) {
@@ -276,13 +277,13 @@ private fun OriginNote(origin: Origin, actions: MosqueActions, modifier: Modifie
             )
             is Origin.Approximate -> {
                 InfoNote(stringResource(R.string.mosque_origin_approximate))
-                FilledTonalButton(onClick = actions.onAllowLocation) {
+                GlassTonalButton(onClick = actions.onAllowLocation) {
                     Text(stringResource(if (actions.permissionBlocked) R.string.mosque_open_settings else R.string.mosque_allow_precise))
                 }
             }
             is Origin.Saved -> {
                 InfoNote(stringResource(R.string.mosque_origin_saved, origin.name))
-                FilledTonalButton(onClick = actions.onRetry) { Text(stringResource(R.string.mosque_use_current)) }
+                GlassTonalButton(onClick = actions.onRetry) { Text(stringResource(R.string.mosque_use_current)) }
             }
         }
     }
@@ -303,8 +304,8 @@ private fun MosqueRow(m: Mosque, actions: MosqueActions, shape: androidx.compose
         leading = { IconTile(R.drawable.ic_mosque) },
         // Icon-only, 48 dp: the name keeps the width at large text, so nothing needs to stack.
         trailing = {
-            IconButton(onClick = { actions.onDirections(m) }, modifier = Modifier.size(48.dp)) {
-                Icon(painterResource(R.drawable.ic_directions_walk), routeLabel, tint = MaterialTheme.colorScheme.primary)
+            GlassTonalIconButton(onClick = { actions.onDirections(m) }, modifier = Modifier.size(48.dp)) {
+                Icon(painterResource(R.drawable.ic_directions_walk), routeLabel, tint = MaterialTheme.colorScheme.onSurface)
             }
         },
     )

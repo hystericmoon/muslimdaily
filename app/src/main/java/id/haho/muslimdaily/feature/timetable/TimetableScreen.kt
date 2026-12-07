@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.timetable
 
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.GlassTonalIconButton
 import android.content.Context
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
@@ -61,7 +62,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.design.component.EmptyState
 import id.haho.design.component.InfoNote
-import androidx.compose.material3.Button
+import id.haho.design.glass.GlassButton
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
@@ -179,7 +180,7 @@ fun TimetableRoute(onBack: () -> Unit, onOpenLocation: () -> Unit, viewModel: Ti
                     title = stringResource(R.string.today_no_location_title),
                     body = stringResource(R.string.timetable_no_location),
                 ) {
-                    Button(onClick = onOpenLocation, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.today_pick_city)) }
+                    GlassButton(onClick = onOpenLocation, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.today_pick_city)) }
                 }
             }
             is TimetableUiState.Ready -> TimetableContent(s, viewModel::setMode, viewModel::previousMonth, viewModel::nextMonth)
@@ -239,7 +240,7 @@ private fun PeriodHeader(state: TimetableUiState.Ready, onPrevious: () -> Unit, 
     val title = periodTitle(state)
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         if (state.mode == TimetableMode.MONTH) {
-            IconButton(onClick = onPrevious) {
+            GlassTonalIconButton(onClick = onPrevious) {
                 Icon(painterResource(R.drawable.ic_chevron_right), stringResource(R.string.fasting_previous_month), Modifier.scale(scaleX = -1f, scaleY = 1f))
             }
         }
@@ -250,7 +251,7 @@ private fun PeriodHeader(state: TimetableUiState.Ready, onPrevious: () -> Unit, 
             }
         }
         if (state.mode == TimetableMode.MONTH) {
-            IconButton(onClick = onNext) { Icon(painterResource(R.drawable.ic_chevron_right), stringResource(R.string.fasting_next_month)) }
+            GlassTonalIconButton(onClick = onNext) { Icon(painterResource(R.drawable.ic_chevron_right), stringResource(R.string.fasting_next_month)) }
         }
     }
 }

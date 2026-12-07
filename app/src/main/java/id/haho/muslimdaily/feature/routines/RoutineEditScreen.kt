@@ -1,6 +1,9 @@
 package id.haho.muslimdaily.feature.routines
 
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.GlassTonalIconButton
+import androidx.compose.material3.ButtonDefaults
+import id.haho.design.glass.GlassOutlinedButton
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -259,7 +262,7 @@ private fun EditorContent(state: RoutineEditState, actions: RoutineEditActions, 
                     InfoNote(stringResource(if (state.items.isEmpty()) R.string.routine_need_duas else R.string.routine_need_name))
                 }
                 if (!state.isNew) {
-                    TextButton(onClick = onDelete, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                    GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = onDelete, modifier = Modifier.align(Alignment.CenterHorizontally)) {
                         Text(stringResource(R.string.routine_delete), color = MaterialTheme.colorScheme.error)
                     }
                 }
@@ -307,7 +310,7 @@ private fun RoutineRow(
             // The visible alternative to dragging (WCAG 2.5.7), for anyone who can't drag.
             var menu by remember { mutableStateOf(false) }
             Box {
-                IconButton(onClick = { menu = true }, enabled = count > 1) {
+                GlassTonalIconButton(onClick = { menu = true }, enabled = count > 1) {
                     Icon(painterResource(R.drawable.ic_more_vert), stringResource(R.string.routine_reorder))
                 }
                 GlassMenu(expanded = menu, onDismissRequest = { menu = false }) {
@@ -315,7 +318,7 @@ private fun RoutineRow(
                     if (index < count - 1) GlassMenuItem(text = { Text(moveDown) }, onClick = { menu = false; actions.onMove(dua.id, 1) })
                 }
             }
-            IconButton(onClick = { actions.onRemove(dua.id) }) {
+            GlassTonalIconButton(onClick = { actions.onRemove(dua.id) }) {
                 Icon(painterResource(R.drawable.ic_close), stringResource(R.string.routine_remove))
             }
         }

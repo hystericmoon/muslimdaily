@@ -1,11 +1,13 @@
 package id.haho.muslimdaily.feature.duas.library
 
 import id.haho.design.glass.dockBottom
+import androidx.compose.material3.ButtonDefaults
+import id.haho.design.glass.GlassOutlinedButton
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import androidx.compose.material3.Button
+import id.haho.design.glass.GlassButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -418,7 +420,7 @@ private fun NowCard(card: NowCardState, onOpen: () -> Unit, onStart: () -> Unit)
                 ) { Text(count, style = MaterialTheme.typography.bodyMedium) }
             }
             val start = @Composable {
-                Button(onClick = onStart, modifier = Modifier.heightIn(min = HahoTheme.dimens.minTouchTarget)) {
+                GlassButton(onClick = onStart, modifier = Modifier.heightIn(min = HahoTheme.dimens.minTouchTarget)) {
                     Icon(painterResource(R.drawable.ic_play_arrow), null, Modifier.size(HahoTheme.dimens.smallIcon))
                     Spacer(Modifier.width(HahoTheme.spacing.sm))
                     Text(stringResource(R.string.library_now_start))
@@ -487,7 +489,7 @@ private fun MyRoutines(
             item(key = "empty") {
                 Column(gutter, verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
                     RoutinesCard(routines = routines, onStart = actions.onStart, onEdit = actions.onEdit, onNew = actions.onNew)
-                    TextButton(onClick = onBrowse) { Text(stringResource(R.string.library_browse_all)) }
+                    GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = onBrowse) { Text(stringResource(R.string.library_browse_all)) }
                 }
             }
         } else {
@@ -501,7 +503,7 @@ private fun MyRoutines(
                 )
             }
             item(key = "new") {
-                TextButton(onClick = actions.onNew, modifier = Modifier.padding(horizontal = HahoTheme.spacing.sm)) {
+                GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = actions.onNew, modifier = Modifier.padding(horizontal = HahoTheme.spacing.sm)) {
                     Icon(painterResource(R.drawable.ic_add), null, Modifier.size(HahoTheme.dimens.smallIcon))
                     Spacer(Modifier.width(HahoTheme.spacing.sm))
                     Text(stringResource(R.string.routine_new))

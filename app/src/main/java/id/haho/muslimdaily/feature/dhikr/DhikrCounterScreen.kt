@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.dhikr
 
 import id.haho.design.glass.dockPadding
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -44,6 +45,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.material3.ripple
+import id.haho.design.glass.GlassButtonKind
+import id.haho.design.glass.glassButtonSurface
+import id.haho.design.glass.pressScale
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -126,6 +132,7 @@ fun DhikrContent(
     onSetTarget: (Int) -> Unit,
 ) {
     val haptics = LocalHapticFeedback.current
+    val tapSource = remember { MutableInteractionSource() }
     var editing by remember { mutableStateOf(false) }
     val reached = state.target > 0 && state.count >= state.target
     val tally = if (state.target > 0) {
@@ -167,10 +174,10 @@ fun DhikrContent(
                     }
                 }
                 .padding(10.dp)
+                .pressScale(tapSource)
+                .glassButtonSurface(CircleShape, GlassButtonKind.Tonal)
                 .clip(CircleShape)
-                .background(colors.surfaceContainerLow)
-                .border(1.dp, colors.outlineVariant, CircleShape)
-                .clickable(role = Role.Button, onClickLabel = tapLabel) {
+                .clickable(interactionSource = tapSource, indication = ripple(), role = Role.Button, onClickLabel = tapLabel) {
                     if (state.haptics) {
                         val next = state.count + 1
                         haptics.performHapticFeedback(
@@ -228,7 +235,7 @@ fun DhikrContent(
                 Text(stringResource(R.string.dhikr_reset))
             }
         }
-        TextButton(onClick = { editing = true }, modifier = Modifier.heightIn(min = 48.dp)) {
+        GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = { editing = true }, modifier = Modifier.heightIn(min = 48.dp)) {
             Icon(painterResource(R.drawable.ic_flag), null, Modifier.size(18.dp))
             Spacer(Modifier.width(HahoTheme.spacing.xs))
             Text(
