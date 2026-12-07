@@ -10,13 +10,15 @@ import com.materialkolor.dynamiccolor.DynamicColor
 import com.materialkolor.dynamiccolor.MaterialDynamicColors
 import com.materialkolor.hct.Hct
 import com.materialkolor.scheme.DynamicScheme
-import com.materialkolor.scheme.SchemeFidelity
 import com.materialkolor.scheme.SchemeMonochrome
+import com.materialkolor.scheme.Variant
+import com.materialkolor.palettes.TonalPalette
+import kotlin.math.max
 
 /**
  * The colour themes, in picker order. The first is the default. The names are stored in
  * settings, so they never change. Each theme is one seed colour run through the Material colour
- * utilities ([MONOCHROME] with the monochrome variant, the rest with the fidelity variant, which
+ * utilities ([MONOCHROME] with the monochrome variant, the rest with a tonal-spot variant that
  * keeps the seed's own chroma). [WALLPAPER] has no seed: it uses the Android 12+ wallpaper colours
  * and is Monochrome below Android 12.
  */
@@ -62,12 +64,33 @@ fun colorSchemeFor(theme: ColorTheme, dark: Boolean): ColorScheme {
     return schemeFromSeed(seed.toArgb(), dark, monochrome)
 }
 
+/**
+ * A tonal-spot scheme (light containers in light mode, dark in dark) whose primary keeps the seed's
+ * own chroma (at least 12), so red, coral, peach, rose and burgundy stay distinct; plain tonal spot
+ * would flatten them. Secondary, tertiary (hue + 60) and neutral palettes follow the tonal-spot rule.
+ */
+private fun tonalSpotScheme(hct: Hct, dark: Boolean): DynamicScheme {
+    val primaryChroma = max(hct.chroma, 12.0)
+    return DynamicScheme(
+        sourceColorHct = hct,
+        variant = Variant.TONAL_SPOT,
+        isDark = dark,
+        contrastLevel = 0.0,
+        specVersion = ColorSpec.SpecVersion.SPEC_2021,
+        primaryPalette = TonalPalette.fromHueAndChroma(hct.hue, primaryChroma),
+        secondaryPalette = TonalPalette.fromHueAndChroma(hct.hue, (primaryChroma / 3).coerceIn(12.0, 24.0)),
+        tertiaryPalette = TonalPalette.fromHueAndChroma((hct.hue + 60.0) % 360.0, 24.0),
+        neutralPalette = TonalPalette.fromHueAndChroma(hct.hue, 6.0),
+        neutralVariantPalette = TonalPalette.fromHueAndChroma(hct.hue, 8.0),
+    )
+}
+
 private fun schemeFromSeed(seedArgb: Int, dark: Boolean, monochrome: Boolean): ColorScheme {
     val hct = Hct.fromInt(seedArgb)
     val scheme: DynamicScheme = if (monochrome) {
         SchemeMonochrome(hct, dark, 0.0, ColorSpec.SpecVersion.SPEC_2021)
     } else {
-        SchemeFidelity(hct, dark, 0.0, ColorSpec.SpecVersion.SPEC_2021)
+        tonalSpotScheme(hct, dark)
     }
     val m = MaterialDynamicColors()
     fun DynamicColor.c() = Color(getArgb(scheme))

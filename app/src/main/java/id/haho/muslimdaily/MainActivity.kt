@@ -9,7 +9,10 @@ import id.haho.muslimdaily.core.ui.AppLanguage
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.DisposableEffect
+import id.haho.design.theme.isDark
 import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
 import id.haho.muslimdaily.feature.settings.diagnostics.sendFeedback
@@ -98,6 +101,17 @@ class MainActivity : ComponentActivity() {
             // Once the data has gone to the new Adwam app, this app only points there.
             var movedTo by remember { mutableStateOf(Handover.movedTo(this)) }
             LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { movedTo = Handover.movedTo(this@MainActivity) }
+            // System bar icons follow the app's theme (light or dark), not the phone's dark mode.
+            val darkTheme = settings.themeMode.isDark()
+            DisposableEffect(darkTheme) {
+                val bar = if (darkTheme) {
+                    SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+                } else {
+                    SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
+                }
+                enableEdgeToEdge(statusBarStyle = bar, navigationBarStyle = bar)
+                onDispose {}
+            }
             AdwamTheme(
                 themeMode = settings.themeMode,
                 colorTheme = settings.colorTheme,
