@@ -20,16 +20,15 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
+import id.haho.design.glass.GlassMenu
+import id.haho.design.glass.GlassMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.SnackbarHostState
+import id.haho.design.glass.LiquidSegmented
+import id.haho.design.glass.GlassToastState
+import id.haho.design.glass.rememberGlassToastState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -139,30 +138,30 @@ fun TimetableRoute(onBack: () -> Unit, onOpenLocation: () -> Unit, viewModel: Ti
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val snackbar = remember { SnackbarHostState() }
+    val snackbar = rememberGlassToastState()
     val failed = stringResource(R.string.timetable_share_failed)
     var menu by remember { mutableStateOf(false) }
     val ready = state as? TimetableUiState.Ready
     AdwamScreen(
         title = stringResource(R.string.timetable_title),
         onBack = onBack,
-        snackbarHostState = snackbar,
+        toastState = snackbar,
         actions = {
             if (ready != null && ready.rows.isNotEmpty()) {
                 Box {
                     IconButton(onClick = { menu = true }) {
                         Icon(painterResource(R.drawable.ic_ios_share), stringResource(R.string.timetable_share))
                     }
-                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    GlassMenu(expanded = menu, onDismissRequest = { menu = false }) {
                         for ((format, label) in listOf(ShareFormat.PNG to R.string.timetable_share_image, ShareFormat.PDF to R.string.timetable_share_pdf)) {
-                            DropdownMenuItem(
+                            GlassMenuItem(
                                 text = { Text(stringResource(label)) },
                                 onClick = {
                                     menu = false
                                     scope.launch {
                                         runCatching {
                                             TimetableShare.share(context, ready.toSheet(context), viewModel.colorTheme(), format, ready.fileName())
-                                        }.onFailure { snackbar.showSnackbar(failed) }
+                                        }.onFailure { snackbar.show(failed) }
                                     }
                                 },
                             )
@@ -203,16 +202,15 @@ fun TimetableContent(
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
         item {
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = gutter)) {
-                val modes = listOf(TimetableMode.MONTH to R.string.timetable_month, TimetableMode.RAMADAN to R.string.timetable_ramadan)
-                modes.forEachIndexed { i, (m, label) ->
-                    SegmentedButton(
-                        selected = state.mode == m,
-                        onClick = { onMode(m) },
-                        shape = SegmentedButtonDefaults.itemShape(i, modes.size),
-                    ) { Text(stringResource(label)) }
-                }
-            }
+            val month = stringResource(R.string.timetable_month)
+            val ramadan = stringResource(R.string.timetable_ramadan)
+            LiquidSegmented(
+                options = TimetableMode.entries,
+                selected = state.mode,
+                onSelect = onMode,
+                label = { if (it == TimetableMode.MONTH) month else ramadan },
+                modifier = Modifier.padding(horizontal = gutter),
+            )
         }
         item { PeriodHeader(state, onPrevious, onNext, Modifier.padding(horizontal = gutter)) }
         item {

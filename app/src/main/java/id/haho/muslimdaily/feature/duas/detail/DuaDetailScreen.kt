@@ -14,7 +14,7 @@ import id.haho.muslimdaily.feature.duas.components.SourceRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Box
-import androidx.compose.material3.SnackbarHost
+import id.haho.design.glass.GlassToastHost
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import id.haho.muslimdaily.core.designsystem.component.GlassBarHost
@@ -77,10 +77,11 @@ import id.haho.muslimdaily.feature.duas.components.DuaTranslations
 import id.haho.muslimdaily.feature.duas.components.PhraseLines
 import id.haho.muslimdaily.feature.duas.components.PlayerBar
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarResult
+import id.haho.design.glass.ToastDuration
+import id.haho.design.glass.ToastResult
 import id.haho.muslimdaily.feature.duas.components.ReadingPrefs
-import androidx.compose.material3.SnackbarHostState
+import id.haho.design.glass.GlassToastState
+import id.haho.design.glass.rememberGlassToastState
 import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.launch
 import androidx.compose.ui.semantics.stateDescription
@@ -114,6 +115,7 @@ fun DuaDetailRoute(
     onOpenDua: (String) -> Unit = {},
     viewModel: DuaDetailViewModel = hiltViewModel(),
 ) {
+    id.haho.design.glass.TrackReading()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -127,10 +129,10 @@ fun DuaDetailRoute(
         }
     }.orEmpty()
     // A clip that can't be played says so; the snackbar sits above the player and is announced.
-    val snackbar = remember { SnackbarHostState() }
+    val snackbar = rememberGlassToastState()
     val failedMessage = stringResource(R.string.audio_failed)
     val failed = s?.playback?.failed == true
-    LaunchedEffect(failed) { if (failed) snackbar.showSnackbar(failedMessage) }
+    LaunchedEffect(failed) { if (failed) snackbar.show(failedMessage) }
     val addedMessage = stringResource(R.string.memorize_added)
     val undoLabel = stringResource(R.string.memorize_undo)
     var confirmRemove by rememberSaveable { mutableStateOf(false) }
@@ -138,8 +140,8 @@ fun DuaDetailRoute(
     fun addToHifz() {
         viewModel.addToHifz()
         scope.launch {
-            snackbar.currentSnackbarData?.dismiss()
-            if (snackbar.showSnackbar(addedMessage, actionLabel = undoLabel, duration = SnackbarDuration.Short) == SnackbarResult.ActionPerformed) {
+            snackbar.dismissAll()
+            if (snackbar.show(addedMessage, actionLabel = undoLabel, duration = ToastDuration.Short) == ToastResult.ActionPerformed) {
                 viewModel.removeFromHifz()
             }
         }
@@ -209,7 +211,7 @@ fun DuaDetailRoute(
                         ),
                         bottomPadding = barHeight,
                     )
-                    SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = barHeight))
+                    GlassToastHost(snackbar, bottomOffset = barHeight, liftAboveDock = false)
                 }
             }
         }

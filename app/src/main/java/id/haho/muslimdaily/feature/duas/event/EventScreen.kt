@@ -21,7 +21,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -36,9 +35,10 @@ import id.haho.design.glass.GlassButton
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.IconToggleButton
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
+import id.haho.design.glass.ToastDuration
+import id.haho.design.glass.GlassToastState
+import id.haho.design.glass.rememberGlassToastState
+import id.haho.design.glass.ToastResult
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
@@ -83,7 +83,7 @@ fun EventRoute(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val s = state
-    val snackbar = remember { SnackbarHostState() }
+    val snackbar = rememberGlassToastState()
     val scope = rememberCoroutineScope()
     val resources = LocalContext.current.resources
     var sheetFor by rememberSaveable { mutableStateOf<String?>(null) }
@@ -119,16 +119,16 @@ fun EventRoute(
         }
         if (message != null) {
             scope.launch {
-                snackbar.currentSnackbarData?.dismiss()
-                val result = snackbar.showSnackbar(message, actionLabel = resources.getString(R.string.bookmark_change), duration = SnackbarDuration.Short)
-                if (result == SnackbarResult.ActionPerformed) sheetFor = id
+                snackbar.dismissAll()
+                val result = snackbar.show(message, actionLabel = resources.getString(R.string.bookmark_change), duration = ToastDuration.Short)
+                if (result == ToastResult.ActionPerformed) sheetFor = id
             }
         }
     }
     AdwamExpressiveScreen(
         title = s?.event?.label.orEmpty(),
         onBack = onBack,
-        snackbarHostState = snackbar,
+        toastState = snackbar,
         // Docked on the menu: read the occasion's duas one after another.
         bottomBar = {
             if (s != null && s.event?.sequential == true && s.items.isNotEmpty()) {
@@ -147,13 +147,13 @@ fun EventRoute(
                 onAddToHifz = { id ->
                     viewModel.addToHifz(id)
                     scope.launch {
-                        snackbar.currentSnackbarData?.dismiss()
-                        val result = snackbar.showSnackbar(
+                        snackbar.dismissAll()
+                        val result = snackbar.show(
                             resources.getString(R.string.memorize_added),
                             actionLabel = resources.getString(R.string.memorize_undo),
-                            duration = SnackbarDuration.Short,
+                            duration = ToastDuration.Short,
                         )
-                        if (result == SnackbarResult.ActionPerformed) viewModel.removeFromHifz(id)
+                        if (result == ToastResult.ActionPerformed) viewModel.removeFromHifz(id)
                     }
                 },
                 onRemoveFromHifz = viewModel::removeFromHifz,

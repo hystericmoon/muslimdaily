@@ -8,10 +8,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.lerp
@@ -110,6 +112,20 @@ class MorphState internal constructor(initial: Float) {
     }
 }
 
+/**
+ * A morph that plays once when the composable enters: 0 on the first frame, then 1 with `morph()`.
+ * For things that appear (toasts, menus, dialogs). [animate] false starts at 1 (no entrance).
+ */
+@Composable
+fun rememberEnterMorph(animate: Boolean = true): MorphState {
+    var shown by remember { mutableStateOf(!animate) }
+    LaunchedEffect(Unit) { shown = true }
+    val motion = HahoTheme.motion
+    val state = remember { MorphState(if (animate && !motion.reduced) 0f else 1f) }
+    LaunchedEffect(shown, motion.reduced) { state.to(shown, motion) }
+    return state
+}
+
 @Composable
 fun rememberMorph(expanded: Boolean): MorphState {
     val motion = HahoTheme.motion
@@ -130,11 +146,13 @@ fun Modifier.morphShape(
     fromRadius: Dp,
     toRadius: Dp,
     fromScale: Float = 0.6f,
+    origin: TransformOrigin = TransformOrigin.Center,
 ): Modifier = graphicsLayer {
     val p = progress()
     val s = lerpFloat(fromScale, 1f, p)
     scaleX = s
     scaleY = s
+    transformOrigin = origin
     shape = RoundedCornerShape(morphRadius(p, fromRadius, toRadius).toPx())
     clip = true
 }

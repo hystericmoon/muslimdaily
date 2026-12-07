@@ -17,6 +17,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
+import id.haho.design.motion.morphShapeOf
+import id.haho.design.motion.rememberMorph
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
@@ -67,11 +76,26 @@ fun WaslSearchField(
     fieldModifier: Modifier = Modifier,
 ) {
     val focus = LocalFocusManager.current
+    // Focus morphs the pill into the expanded search state: the corners tighten, the field lifts a
+    // touch (scale 1.02) and its fill and outline step up. Transform and colour only; reduced motion snaps.
+    var focused by remember { mutableStateOf(false) }
+    val morph = rememberMorph(focused)
+    val scheme = MaterialTheme.colorScheme
     Surface(
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        border = BorderStroke(HahoTheme.dimens.divider, MaterialTheme.colorScheme.outlineVariant),
-        modifier = modifier.fillMaxWidth(),
+        shape = morphShapeOf(morph.progress, 28.dp, 20.dp),
+        color = lerp(scheme.surfaceContainerHigh, scheme.surfaceContainerHighest, morph.progress.coerceIn(0f, 1f)),
+        border = BorderStroke(
+            HahoTheme.dimens.divider,
+            lerp(scheme.outlineVariant, scheme.outline, morph.progress.coerceIn(0f, 1f)),
+        ),
+        modifier = modifier
+            .fillMaxWidth()
+            .onFocusChanged { focused = it.hasFocus }
+            .graphicsLayer {
+                val sc = 1f + 0.02f * morph.progress
+                scaleX = sc
+                scaleY = sc
+            },
     ) {
         Row(
             Modifier.heightIn(min = 56.dp).padding(start = HahoTheme.spacing.lg, end = HahoTheme.spacing.xs),

@@ -15,7 +15,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
-import androidx.compose.material3.SnackbarHostState
+import id.haho.design.glass.GlassToastState
+import id.haho.design.glass.rememberGlassToastState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -59,8 +60,8 @@ fun MySetsDataRoute(onBack: () -> Unit, viewModel: MySetsDataViewModel = hiltVie
     val context = LocalContext.current
     val resources = LocalResources.current
     val scope = rememberCoroutineScope()
-    val snackbar = remember { SnackbarHostState() }
-    fun say(res: Int, vararg args: Any) = scope.launch { snackbar.showSnackbar(resources.getString(res, *args)) }
+    val snackbar = rememberGlassToastState()
+    fun say(res: Int, vararg args: Any) = scope.launch { snackbar.show(resources.getString(res, *args)) }
 
     val saveBackup = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) scope.launch {
@@ -77,7 +78,7 @@ fun MySetsDataRoute(onBack: () -> Unit, viewModel: MySetsDataViewModel = hiltVie
     }
     var confirmRestore by remember { mutableStateOf(false) }
 
-    AdwamScreen(title = stringResource(R.string.settings_my_sets), onBack = onBack, snackbarHostState = snackbar) {
+    AdwamScreen(title = stringResource(R.string.settings_my_sets), onBack = onBack, toastState = snackbar) {
         MySetsDataContent(
             onBackup = { saveBackup.launch("muslimdaily-cadangan-${LocalDate.now()}.json") },
             onRestore = { confirmRestore = true },
