@@ -112,11 +112,14 @@ fun ExpressiveTopBar(
             }
         }
     }
+    // The bar insets its slots 4dp and the 48dp touch box insets the 40dp glass circle 4dp more;
+    // 8dp more puts the circle's edge on the 16dp screen gutter, in line with the cards below.
+    val hasNav = navigationIcon != null || onBack != null
     TopAppBar(
         title = titleContent,
         modifier = modifier,
-        navigationIcon = navIcon,
-        actions = { Row(Modifier.padding(end = HahoTheme.spacing.xs), content = actions) },
+        navigationIcon = { if (hasNav) Box(Modifier.padding(start = HahoTheme.spacing.sm)) { navIcon() } },
+        actions = { Row(Modifier.padding(end = HahoTheme.spacing.sm), content = actions) },
         windowInsets = windowInsets,
         colors = colors,
         scrollBehavior = scrollBehavior,
