@@ -11,7 +11,13 @@ Last updated: 7 Dec 2026 (local Mac session: owner chose tabs B, M3 defaults, gl
 
 ## In flight
 
-- **1.30.0 decided (7 Dec, local Mac session)**: plan and every decision in `docs/plan-1.30.0.md`: tabs B (Hari ini · Salat · Doa · Hafalan, no Alat), M3 schemes from 16 seed colours plus wallpaper colours on Android 12+, default Monochrome (colour rule on M3 roles: primary = tappable, tertiary = "now"), glass only on the floating layer (decision page question 3, option B: https://claude.ai/artifact/7eJGr85zy1NpDkGvaewFfx), the dinggao Floating Dock look with icons only, dinggao motion everywhere (our own code), M3 Expressive layout, Kyant Backdrop 2.0.2 as the glass engine (Apache 2.0, minSdk 21; adding it needs the owner's OK at merge). Preview: branch `claude/m3-glass-preview` (local only, not pushed; images in the Mac folder `../m3-glass-preview/`). **Waiting on the owner**: approve the plan to start building (all its questions are answered).
+- **1.30.0 in progress (paused 7 Dec, local Mac session)**: plan and decisions in `docs/plan-1.30.0.md` (owner approved, building). Merged: step 1 theme reset (#334), step 2 glass engine with Backdrop (#335, owner OK'd the dependency), step 3 motion (#336), step 5 Shalat tab, Alat removed, Tasbih in Doa (#338). Open PRs, merge in this order:
+  - #337 step 4 dock (`claude/dock-1-30-0`): checked on the owner's Redmi (blur, lens centred, dark arc removed). Conflicts with main after #338: merge main (keep the 4 tabs Hari ini · Shalat · Doa · Hafalan), tests, re-run Screenshots, merge.
+  - Tab speed (`claude/tab-speed-1-30-0`, based on #337, PR may not exist yet): owner says tab switching lags. Measured on the Redmi, sideload build, 12 dock taps: 15.6% janky frames, p99 89 ms. Causes: shared-axis slide renders two screens at once while the glass re-blurs both; slow first composition per tab. Fix: fade-through (or none) for dock tab switches, find slow first frames, check backdrop/lens cost, measure before/after.
+  - #339 step 6 quieter Today (`claude/today-1-30-0`): reviewed, good. Merge main, ready, Screenshots, merge.
+  - #340 step 7 floating pieces (`claude/floating-1-30-0`, draft): to do before ready: no 0.96 scale behind sheets over reading screens (Arabic never moves; keep dim + blur), segmented selected pill must stand out (surfaceContainerLowest/Highest + shadow, SemiBold label), merge main, full tests; screenshot shots 350-359 not recorded yet (check the number clash with #338's 350/351).
+  - Then step 8a-8d (Expressive pass), step 9 release 1.30.0 (versionCode 75, needs the owner's yes).
+  - Owner's Mac overheats: Gradle with `--max-workers=2`, one build at a time, `./gradlew --stop` after.
 - **References (7 Dec)**: dinggao.design/library (paid web gallery; licence forbids using its code, feel only) for motion and the dock; liquidglass.onemorethink.dev (React/WebGL2, ideas only) for how each floating component behaves. Neither runs on Android.
 - **Wasl restyle complete**: 1.26.0 to 1.29.0 (#318-#330); details in history.
 - **1.25.0 phone check: the owner's feedback has not arrived** (their message held the placeholder `[paste what you see]`). Ask once more. Item list: history, 1.25.0 entry ("Unverified until a phone") and "Shipped" 1.16.0 to 1.24.0.
@@ -21,7 +27,7 @@ Last updated: 7 Dec 2026 (local Mac session: owner chose tabs B, M3 defaults, gl
 
 ## Next work
 
-1. Build 1.30.0 from `docs/plan-1.30.0.md` once the owner approves it: nine PRs in order, release as 1.30.0 (versionCode 75).
+1. Finish 1.30.0 (see "In flight"): merge #337, tab speed, #339, #340, then steps 8a-8d and the release.
 2. Owner's phone check of 1.29.0 (the Wasl restyle of all screens, Travel mode in the place chip, reading-screen button at large text); the owner brings screenshots and comments, fixes go in 1.29.1. Then the outstanding 1.28.0, 1.27.0 and 1.25.0 items above.
 
 ## Promo campaign (6 Nov)
