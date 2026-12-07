@@ -13,7 +13,8 @@ import org.junit.runner.RunWith
 /**
  * The app's own profiles, from the journeys people take most:
  * `ANDROID_SERIAL=<device> ./gradlew :app:generateSideloadBaselineProfile`. Prefer an emulator
- * with a location set; labels are the app's default Indonesian. The run installs over the app,
+ * with a location set; labels are the app's default Indonesian. The dock is icons only, so tabs
+ * are found by content description (Hafalan may carry a badge, so it matches by prefix). The run installs over the app,
  * and `android.injected.androidTest.leaveApksInstalledAfterRun` in gradle.properties keeps it
  * (and its data) installed afterwards: without it Gradle uninstalls the app when the run ends.
  */
@@ -27,15 +28,18 @@ class BaselineProfileGenerator {
     fun startup() = rule.collect(packageName = PACKAGE, includeInStartupProfile = true) {
         pressHome()
         startActivityAndWait()
-        device.wait(Until.hasObject(By.text("Hari ini")), TIMEOUT)
+        requireNode(By.desc("Hari ini"))
     }
 
-    /** Today scrolled, the dua library, one routine, memorization and settings. */
+    /** Today scrolled, the Shalat and Doa tabs, one routine, memorization, a second pass over all tabs, and settings. */
     @Test
     fun journeys() = rule.collect(packageName = PACKAGE) {
         pressHome()
         startActivityAndWait()
-        device.wait(Until.hasObject(By.text("Hari ini")), TIMEOUT)
+        requireNode(By.desc("Hari ini"))
+        scrollDown()
+
+        tab("Shalat")
         scrollDown()
 
         tab("Doa")
@@ -48,22 +52,54 @@ class BaselineProfileGenerator {
         }
 
         tab("Hafalan")
-        tab("Pengaturan")
-        scrollDown()
         tab("Hari ini")
-    }
 
-    private fun MacrobenchmarkScope.tab(label: String) {
-        device.findObject(By.text(label))?.click()
+        // Second pass so the tab switch path is covered twice.
+        for (label in listOf("Shalat", "Doa", "Hafalan", "Hari ini")) tab(label)
+
+        // Settings is a screen behind the gear on Today, not a tab.
+        clickNode(By.desc("Pengaturan"))
+        device.waitForIdle()
+        scrollDown()
+        device.pressBack()
         device.waitForIdle()
     }
 
+    /** Dock tabs have no text: match the content description. */
+    private fun MacrobenchmarkScope.tab(label: String) {
+        val selector = if (label == "Hafalan") By.descStartsWith(label) else By.desc(label)
+        clickNode(selector)
+        device.waitForIdle()
+    }
+
+    /** Click after a fresh lookup; retry when the node goes stale mid-recomposition. */
+    private fun MacrobenchmarkScope.clickNode(selector: androidx.test.uiautomator.BySelector) {
+        repeat(3) {
+            try {
+                requireNode(selector).click()
+                return
+            } catch (_: androidx.test.uiautomator.StaleObjectException) {
+                device.waitForIdle()
+            }
+        }
+        error("stale: $selector")
+    }
+
+    /** Fail loudly: a silent miss would produce a profile that skipped the screen. */
+    private fun MacrobenchmarkScope.requireNode(selector: androidx.test.uiautomator.BySelector) =
+        device.wait(Until.findObject(selector), TIMEOUT) ?: error("not found: $selector")
+
     private fun MacrobenchmarkScope.scrollDown() {
-        device.findObject(By.scrollable(true))?.let { list ->
-            list.setGestureMargin(device.displayWidth / 5)
-            list.fling(Direction.DOWN)
+        for (direction in listOf(Direction.DOWN, Direction.UP)) {
             device.waitForIdle()
-            list.fling(Direction.UP)
+            // The list can recompose under us (stale node): look it up again for each fling.
+            try {
+                device.findObject(By.scrollable(true))?.let { list ->
+                    list.setGestureMargin(device.displayWidth / 5)
+                    list.fling(direction)
+                }
+            } catch (_: androidx.test.uiautomator.StaleObjectException) {
+            }
             device.waitForIdle()
         }
     }
