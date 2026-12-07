@@ -14,8 +14,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumTopAppBar
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarColors
@@ -30,7 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -39,7 +36,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import id.haho.design.R
 import id.haho.design.glass.Glass
-import id.haho.design.glass.LocalDockInset
+import id.haho.design.glass.GlassToastHost
+import id.haho.design.glass.GlassToastState
+import id.haho.design.glass.rememberGlassToastState
 import id.haho.design.glass.liftAboveDock
 import androidx.compose.ui.unit.dp
 import id.haho.design.theme.HahoTheme
@@ -155,7 +154,7 @@ fun ExpressiveScreen(
     onBack: (() -> Unit)? = null,
     backContentDescription: String = stringResource(R.string.haho_action_back),
     actions: @Composable RowScope.() -> Unit = {},
-    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
+    toastState: GlassToastState = rememberGlassToastState(),
     floatingActionButton: @Composable () -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
     subtitle: String? = null,
@@ -178,17 +177,8 @@ fun ExpressiveScreen(
                 scrollBehavior = scrollBehavior,
             )
         },
-        snackbarHost = {
-            val lift = LocalDockInset.current.calculateBottomPadding()
-            SnackbarHost(
-                snackbarHostState,
-                Modifier.layout { measurable, constraints ->
-                    val placeable = measurable.measure(constraints)
-                    val extra = if (barPx == 0) lift.roundToPx() else 0
-                    layout(placeable.width, placeable.height + extra) { placeable.place(0, 0) }
-                },
-            )
-        },
+        // The floating dock covers the bottom edge: a bottom bar and the toasts sit above it.
+        snackbarHost = { GlassToastHost(toastState, liftAboveDock = barPx == 0) },
         floatingActionButton = floatingActionButton,
         bottomBar = { Box(Modifier.liftAboveDock().onSizeChanged { barPx = it.height }) { bottomBar() } },
         contentWindowInsets = WindowInsets(0),
