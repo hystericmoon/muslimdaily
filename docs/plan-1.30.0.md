@@ -7,8 +7,14 @@ Owner decisions (7 Dec 2026):
   default type scale. The colour rule maps onto M3 roles: `primary` only for things you tap,
   `tertiary` only for "now" (current and next prayer, Qibla aligned). Flat surfaces, no
   gradients, no aurora backdrop.
-- **Glass: option B.** Glass only on the floating layer (dock, sheets, dialogs, toasts, menus,
-  search bar, island). Content (cards, lists, chips) stays opaque M3.
+- **Glass: option B, extended (7 Dec 2026).** Glass on the floating layer (dock, sheets, dialogs,
+  toasts, menus, search bar, island) AND on every button (action buttons, icon buttons, top-bar
+  icons; segmented controls and chips stay as they are). Content (cards, lists) stays opaque M3.
+  Buttons without a backdrop behind them are a translucent tint, light rim and top highlight; the
+  main action gets a stronger `secondaryContainer` tint. Text on glass is `onSurface` /
+  `onSurfaceVariant` (4.5:1), `primary` only for icons (3:1).
+- **Squircle corners everywhere (7 Dec 2026).** Cards and containers use continuous corners
+  (`SquircleShape`, 60 % smoothing), not plain rounded corners. Pills and circles stay round.
 - **Dock: the dinggao "Liquid Glass Floating Dock" look, icons only, no names.** Each icon
   keeps a spoken name for TalkBack.
 - **Motion: dinggao's feel everywhere** (damped tracking, liquid stretch, morphs). Our own

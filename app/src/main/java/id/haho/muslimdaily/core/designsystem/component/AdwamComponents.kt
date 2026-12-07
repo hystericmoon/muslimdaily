@@ -2,7 +2,6 @@ package id.haho.muslimdaily.core.designsystem.component
 
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.Dp
@@ -10,6 +9,7 @@ import id.haho.design.component.CheckRow
 import id.haho.design.theme.HahoTheme
 import androidx.compose.material3.MaterialTheme
 import id.haho.design.glass.GlassToastState
+import id.haho.design.glass.GlassTopBarIconButton
 import id.haho.design.glass.rememberGlassToastState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -91,7 +91,7 @@ fun TierBadge(tier: Tier, modifier: Modifier = Modifier) {
 /** The gear in the title bar of each tab root; it opens Settings. IconButton is a 48 dp target. */
 @Composable
 fun SettingsGearButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    IconButton(onClick = onClick, modifier = modifier) {
+    GlassTopBarIconButton(onClick = onClick, modifier = modifier) {
         Icon(painterResource(R.drawable.ic_settings), stringResource(R.string.nav_settings))
     }
 }

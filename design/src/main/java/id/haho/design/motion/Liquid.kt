@@ -1,8 +1,9 @@
 package id.haho.design.motion
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.foundation.shape.CornerSize
+import id.haho.design.theme.SquircleShape
 import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -153,10 +154,10 @@ fun Modifier.morphShape(
     scaleX = s
     scaleY = s
     transformOrigin = origin
-    shape = RoundedCornerShape(morphRadius(p, fromRadius, toRadius).toPx())
+    shape = morphRadius(p, fromRadius, toRadius).toPx().let { r -> SquircleShape(CornerSize(r), CornerSize(r), CornerSize(r), CornerSize(r)) }
     clip = true
 }
 
 /** The lerped shape itself, for callers that draw their own background. */
 fun morphShapeOf(progress: Float, fromRadius: Dp, toRadius: Dp): Shape =
-    RoundedCornerShape(morphRadius(progress, fromRadius, toRadius))
+    SquircleShape(morphRadius(progress, fromRadius, toRadius))

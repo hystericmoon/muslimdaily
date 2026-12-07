@@ -3,8 +3,12 @@ package id.haho.design
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
+import id.haho.design.glass.GlassButtonHighlightAlpha
+import id.haho.design.glass.GlassButtonKind
 import id.haho.design.glass.GlassTier
 import id.haho.design.glass.GlassTintAlpha
+import id.haho.design.glass.glassButtonTint
+import id.haho.design.glass.glassButtonTintAlpha
 import id.haho.design.glass.glassColors
 import id.haho.design.theme.ColorTheme
 import id.haho.design.theme.colorSchemeFor
@@ -52,8 +56,36 @@ class GlassContrastTest {
             val r = ratio(text, g.sheet)
             assertTrue("$mode sheet/$name: %.2f:1".format(r), r >= 4.5)
         }
+        verifyButtons(scheme, mode)
         val tinted = ratio(g.onTinted, g.tinted)
         assertTrue("$mode tinted/onTinted: %.2f:1".format(tinted), tinted >= 4.5)
+    }
+
+    /**
+     * Every glass button kind: the tint over pure black and pure white (the extremes of anything
+     * behind it), plus the white top highlight, with `onSurface` text and `primary` icons.
+     * SOLID is the opaque tint. Text 4.5:1, icons 3:1.
+     */
+    private fun verifyButtons(scheme: ColorScheme, mode: String) {
+        for (kind in GlassButtonKind.entries) {
+            val tint = glassButtonTint(scheme, kind)
+            val surfaces = listOf("solid" to tint) + listOf(Color.Black, Color.White).map { behind ->
+                "over $behind" to tint.copy(alpha = glassButtonTintAlpha(kind)).compositeOver(behind)
+            }
+            for ((where, base) in surfaces) {
+                val withHighlight = Color.White.copy(alpha = GlassButtonHighlightAlpha).compositeOver(base)
+                for (s in listOf(base, withHighlight)) {
+                    // Button labels are `onSurface` only (4.5:1). `onSurfaceVariant` appears on buttons
+                    // only as an icon colour (top-bar icons), so it needs the non-text bar, 3:1.
+                    val label = ratio(scheme.onSurface, s)
+                    assertTrue("$mode button/$kind onSurface $where: %.2f:1".format(label), label >= 4.5)
+                    val variant = ratio(scheme.onSurfaceVariant, s)
+                    assertTrue("$mode button/$kind onSurfaceVariant (icon) $where: %.2f:1".format(variant), variant >= 3.0)
+                    val icon = ratio(scheme.primary, s)
+                    assertTrue("$mode button/$kind primary (icon) $where: %.2f:1".format(icon), icon >= 3.0)
+                }
+            }
+        }
     }
 
     @Test fun lightMeetsAa() = ColorTheme.seeded.forEach { verify(colorSchemeFor(it, dark = false), dark = false, it.name) }
