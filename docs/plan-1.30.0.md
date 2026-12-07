@@ -3,7 +3,7 @@
 Owner decisions (7 Dec 2026):
 
 - **Tabs: B.** Four tabs: Hari ini · Salat · Doa · Hafalan. No Alat tab.
-- **Theme: reset to Material 3 defaults.** Stock light and dark colour schemes and the
+- **Theme: Material 3 built from one colour, 16 colour themes, default Monochrome.** M3 schemes and the
   default type scale. The colour rule maps onto M3 roles: `primary` only for things you tap,
   `tertiary` only for "now" (current and next prayer, Qibla aligned). Flat surfaces, no
   gradients, no aurora backdrop.
@@ -35,12 +35,17 @@ Motion runs the same on every version. With system animations off, it snaps to t
 Each PR re-records screenshots (Screenshots workflow) and adds itself to the 1.30.0
 what's-new draft. Model per `CLAUDE.md`: cross-module work Opus, specified UI work Sonnet.
 
-1. **Theme reset** (design module, Opus). `HahoTheme` uses `lightColorScheme()` /
-   `darkColorScheme()` and the default `Typography`. Remove the eight palettes, seed colour,
+1. **Theme reset** (design module, Opus). Default `Typography`. Remove the eight old palettes,
    aurora backdrop and Wasl tints. Map `wasl` and `status` colours to M3 roles. The Arabic
-   reading fonts stay. Settings: remove the palette picker; keep light/dark/system; rename
-   the glass switch to "Kurangi transparansi" (Reduce transparency). Migrate saved settings
-   so old palette choices are ignored without a crash.
+   reading fonts stay. Colour themes (owner, 7 Dec): each is one seed colour run through the
+   M3 scheme generator (existing `seedColorScheme`), which gives a light and a dark scheme
+   with AA contrast. Sixteen themes, **default Monochrome** (M3 monochrome variant): green,
+   blue, monochrome, purple, red, burgundy, teal, mocha, sand gold, night indigo, sage, dusty
+   rose, lavender, peach, lilac mauve, coral. Pick exact seed hex values in the PR and show
+   all 16 in light and dark in one screenshot for the owner. In Monochrome, "now" can't be a
+   colour: show it with a filled dot and bold text instead. Settings: a colour picker with the
+   16 swatches; light/dark/system stays; the glass switch becomes "Kurangi transparansi"
+   (Reduce transparency). Migrate saved settings: old palettes map to the nearest new theme.
 2. **Glass engine** (design module, Opus). Add Backdrop. One `GlassLayer` API with the
    three tiers above, picked once per screen (Android version, Battery Saver, the setting).
    Replace the glass in `Glass.kt` / `GlassComponents.kt`; content cards become opaque.
@@ -91,5 +96,4 @@ what's-new draft. Model per `CLAUDE.md`: cross-module work Opus, specified UI wo
 
 ## Open question for the owner
 
-- Offer "wallpaper colours" (Material You) on Android 12+ as an option, or always the M3
-  default purple?
+- Add "wallpaper colours" (Material You, Android 12+) as a 17th choice in the colour picker?
