@@ -101,7 +101,6 @@
     <string name="today_change_method">Change calculation</string>
     <string name="today_location_chip">Location: %s</string>
     <string name="today_location_chip_gps">Location: %s, GPS, exact</string>
-    <string name="today_gps_exact">GPS, exact</string>
     <string name="today_places_change">Change location</string>
     <string name="today_places_title">Choose location</string>
     <string name="today_places_gps">Current location (GPS)</string>

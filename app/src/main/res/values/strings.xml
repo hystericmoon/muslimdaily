@@ -99,7 +99,6 @@
     <string name="today_change_method">Ubah perhitungan</string>
     <string name="today_location_chip">Lokasi: %s</string>
     <string name="today_location_chip_gps">Lokasi: %s, GPS, tepat</string>
-    <string name="today_gps_exact">GPS, tepat</string>
     <string name="today_places_change">Ganti lokasi</string>
     <string name="today_places_title">Pilih lokasi</string>
     <string name="today_places_gps">Lokasi saat ini (GPS)</string>
