@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.memorize.session
 
+import id.haho.design.glass.GlassTopBarIconButton
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import id.haho.design.glass.GlassTonalIconButton
 import id.haho.design.glass.GlassOutlinedButton
@@ -298,16 +299,15 @@ private fun SessionTopBar(state: MemorizeUiState, actions: MemorizeActions, onRe
     ExpressiveTopBar(
         title = state.eventLabel,
         subtitle = positionText(state),
-        compact = true,
         navigationIcon = {
-            IconButton(onClick = actions.onClose) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.action_close)) }
+            GlassTopBarIconButton(onClick = actions.onClose) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.action_close)) }
         },
         actions = {
-            IconButton(onClick = onReading) {
+            GlassTopBarIconButton(onClick = onReading) {
                 Icon(painterResource(R.drawable.ic_text_fields), stringResource(R.string.dua_reading_settings))
             }
             Box {
-                IconButton(onClick = { menu = true }) {
+                GlassTopBarIconButton(onClick = { menu = true }) {
                     Icon(painterResource(R.drawable.ic_more_vert), stringResource(R.string.memorize_session_menu))
                 }
                 GlassMenu(expanded = menu, onDismissRequest = { menu = false }) {

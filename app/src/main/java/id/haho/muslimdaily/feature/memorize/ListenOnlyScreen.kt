@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.memorize
 
+import id.haho.design.glass.GlassTopBarIconButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.rememberScrollState
@@ -180,13 +181,12 @@ fun ListenOnlyContent(
         // A reading view: the compact bar keeps the room for the text. The close button replaces the back arrow.
         ExpressiveTopBar(
             title = stringResource(R.string.memorize_listen_only),
-            compact = true,
             navigationIcon = {
-                IconButton(onClick = onClose) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.action_close)) }
+                GlassTopBarIconButton(onClick = onClose) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.action_close)) }
             },
             actions = {
                 // The same Reading display as every other dua screen: layout, progress line, translation, text size.
-                IconButton(onClick = { readingSheet = true }) {
+                GlassTopBarIconButton(onClick = { readingSheet = true }) {
                     Icon(painterResource(R.drawable.ic_text_fields), stringResource(R.string.dua_reading_settings))
                 }
             },

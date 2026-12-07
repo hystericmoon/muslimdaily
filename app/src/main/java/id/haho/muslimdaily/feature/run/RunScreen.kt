@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.run
 
+import id.haho.design.glass.GlassTopBarIconButton
 import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.glass.GlassTonalIconButton
 import id.haho.design.glass.GlassButton
@@ -450,19 +451,18 @@ private fun RunTopBar(state: RunUiState, pager: PagerState, actions: RunActions,
             } else {
                 stringResource(R.string.run_summary)
             },
-            compact = true,
             windowInsets = WindowInsets(0),
             navigationIcon = {
-                IconButton(onClick = actions.onClose) {
+                GlassTopBarIconButton(onClick = actions.onClose) {
                     Icon(painterResource(R.drawable.ic_close), stringResource(R.string.action_close))
                 }
             },
             actions = {
-                IconButton(onClick = onReading) {
+                GlassTopBarIconButton(onClick = onReading) {
                     Icon(painterResource(R.drawable.ic_text_fields), stringResource(R.string.dua_reading_settings))
                 }
                 Box {
-                    IconButton(onClick = { menu = true }) {
+                    GlassTopBarIconButton(onClick = { menu = true }) {
                         Icon(painterResource(R.drawable.ic_more_vert), stringResource(R.string.action_more))
                     }
                     GlassMenu(expanded = menu, onDismissRequest = { menu = false }) {

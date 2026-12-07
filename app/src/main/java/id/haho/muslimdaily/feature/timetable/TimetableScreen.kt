@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.timetable
 
+import id.haho.design.glass.GlassTopBarIconButton
 import id.haho.design.glass.dockBottom
 import id.haho.design.glass.GlassTonalIconButton
 import android.content.Context
@@ -150,7 +151,7 @@ fun TimetableRoute(onBack: () -> Unit, onOpenLocation: () -> Unit, viewModel: Ti
         actions = {
             if (ready != null && ready.rows.isNotEmpty()) {
                 Box {
-                    IconButton(onClick = { menu = true }) {
+                    GlassTopBarIconButton(onClick = { menu = true }) {
                         Icon(painterResource(R.drawable.ic_ios_share), stringResource(R.string.timetable_share))
                     }
                     GlassMenu(expanded = menu, onDismissRequest = { menu = false }) {

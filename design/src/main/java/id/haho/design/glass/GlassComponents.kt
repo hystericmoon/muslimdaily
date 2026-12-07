@@ -445,22 +445,6 @@ fun GlassTopBarIconButton(
     }
 }
 
-/**
- * Wraps the screen's own top-bar actions in one glass capsule (a circle when there is a single
- * icon), so actions written with a plain `IconButton` still read as glass.
- */
-@Composable
-fun GlassActionsCapsule(content: @Composable RowScope.() -> Unit) {
-    Row(
-        Modifier
-            .padding(end = HahoTheme.spacing.xs)
-            .heightIn(min = 40.dp)
-            .glassButtonSurface(ButtonDefaults.shape, GlassButtonKind.Tonal),
-        verticalAlignment = Alignment.CenterVertically,
-        content = content,
-    )
-}
-
 /** Round secondary icon button (steppers): a glass circle with a surface tint. 48 dp by default. */
 @Composable
 fun GlassTonalIconButton(
