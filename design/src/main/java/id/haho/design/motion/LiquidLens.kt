@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -29,7 +30,6 @@ import id.haho.design.theme.HahoTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.abs
@@ -116,6 +116,13 @@ class TabLensState internal constructor(initial: Float, private val scope: Corou
     private val highlight = Animatable(1f)
     private var grace: Job? = null
 
+    /**
+     * Bumped whenever the press value is snapped from outside the open/close driver, so the
+     * driver looks again even if "open" itself did not change.
+     */
+    internal var kick by mutableIntStateOf(0)
+        private set
+
     /** Finger position along the bar while it drags, null otherwise. */
     var finger by mutableStateOf<Float?>(null)
         internal set
@@ -155,19 +162,22 @@ class TabLensState internal constructor(initial: Float, private val scope: Corou
         position.snapTo(rest)
         press.snapTo(0f)
         bud.snapTo(1f)
+        kick++
     }
 
     /** Glass grows out of a press at [at] (finger, px), placed at lens offset [place]. */
     internal fun appear(at: Float, place: Float) {
         grace?.cancel()
+        // State first, at once: a click or settle() that comes before the animation starts must win.
+        apart = true
+        leaving = false
+        finger = at
         scope.launch {
             position.snapTo(place)
             press.snapTo(1f)
             bud.snapTo(0f)
-            apart = true
-            leaving = false
-            finger = at
             highlight.snapTo(1f)
+            kick++
             bud.animateTo(1f, lensPress())
         }
     }
@@ -241,10 +251,14 @@ fun rememberTabLens(rest: Float, extent: Float, fingerOffset: (Float) -> Float):
         }
     }
     LaunchedEffect(reduced) {
+        // Each open/close runs in its own child: when a snap elsewhere interrupts it, only that
+        // animation stops, not this driver (an uncaught interruption here used to end the driver
+        // and leave the lens swollen for good).
         snapshotFlow {
-            state.held || state.apart || state.finger != null || lensTraveling(state.offset, restNow, extentNow)
-        }.distinctUntilChanged().collect { open ->
-            if (!reduced) state.openTo(open)
+            val open = state.held || state.apart || state.finger != null || lensTraveling(state.offset, restNow, extentNow)
+            open to state.kick
+        }.collect { (open, _) ->
+            if (!reduced) launch { state.openTo(open) }
         }
     }
     LaunchedEffect(state.leaving) {
