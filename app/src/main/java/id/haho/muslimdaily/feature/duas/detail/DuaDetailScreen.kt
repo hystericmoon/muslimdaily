@@ -66,8 +66,9 @@ import id.haho.muslimdaily.feature.memorize.session.STACK_FONT_SCALE
 import id.haho.muslimdaily.feature.routines.RoutineSheet
 import id.haho.muslimdaily.feature.duas.components.gradeLabel
 import id.haho.muslimdaily.feature.duas.components.sourceLabel
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.design.component.InfoNote
+import id.haho.design.component.ActionButtonGroup
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
 import id.haho.muslimdaily.core.ui.reportError
@@ -156,8 +157,9 @@ fun DuaDetailRoute(
     }
     var readingSheet by rememberSaveable { mutableStateOf(false) }
     if (readingSheet && s != null) ReadingSheet(s.settings, viewModel::updateSettings) { readingSheet = false }
-    AdwamScreen(
+    AdwamExpressiveScreen(
         title = title,
+        compact = true,
         subtitle = s?.neighbours?.let { stringResource(R.string.event_item_position, it.position, it.total) },
         onBack = onBack,
         actions = {
@@ -290,35 +292,21 @@ private fun PreviousNext(neighbours: EventNeighbours, onOpen: (String) -> Unit) 
     if (previous == null && next == null) return
     val previousDescription = stringResource(R.string.dua_previous_description, neighbours.position - 1, neighbours.total)
     val nextDescription = stringResource(R.string.dua_next_description, neighbours.position + 1, neighbours.total)
-    val prevButton = @Composable {
-        TextButton(
-            onClick = { onOpen(previous!!) },
-            modifier = Modifier.heightIn(min = HahoTheme.dimens.minTouchTarget).semantics { contentDescription = previousDescription },
-        ) {
-            Icon(painterResource(R.drawable.ic_chevron_left), null, Modifier.size(HahoTheme.dimens.smallIcon))
-            Spacer(Modifier.width(HahoTheme.spacing.xs))
-            Text(stringResource(R.string.dua_previous))
+    // One connected group; a missing end leaves the other button alone, full width.
+    ActionButtonGroup {
+        if (previous != null) {
+            button(onClick = { onOpen(previous) }, modifier = Modifier.semantics { contentDescription = previousDescription }) {
+                Icon(painterResource(R.drawable.ic_chevron_left), null, Modifier.size(HahoTheme.dimens.smallIcon))
+                Spacer(Modifier.width(HahoTheme.spacing.xs))
+                Text(stringResource(R.string.dua_previous))
+            }
         }
-    }
-    val nextButton = @Composable {
-        TextButton(
-            onClick = { onOpen(next!!) },
-            modifier = Modifier.heightIn(min = HahoTheme.dimens.minTouchTarget).semantics { contentDescription = nextDescription },
-        ) {
-            Text(stringResource(R.string.dua_next))
-            Spacer(Modifier.width(HahoTheme.spacing.xs))
-            Icon(painterResource(R.drawable.ic_chevron_right), null, Modifier.size(HahoTheme.dimens.smallIcon))
-        }
-    }
-    if (isLargeFontScale()) {
-        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            if (next != null) nextButton()
-            if (previous != null) prevButton()
-        }
-    } else {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            if (previous != null) prevButton() else Spacer(Modifier)
-            if (next != null) nextButton() else Spacer(Modifier)
+        if (next != null) {
+            button(onClick = { onOpen(next) }, modifier = Modifier.semantics { contentDescription = nextDescription }) {
+                Text(stringResource(R.string.dua_next))
+                Spacer(Modifier.width(HahoTheme.spacing.xs))
+                Icon(painterResource(R.drawable.ic_chevron_right), null, Modifier.size(HahoTheme.dimens.smallIcon))
+            }
         }
     }
 }

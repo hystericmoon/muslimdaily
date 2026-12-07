@@ -101,7 +101,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
+import id.haho.design.component.ListGroup
+import id.haho.design.component.ListGroupItem
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.core.model.DuaCategory
 import id.haho.muslimdaily.core.model.DuaEvent
@@ -229,7 +231,7 @@ fun DuaLibraryRoute(
         var selected by rememberSaveable { mutableStateOf<String?>(null) }
         val shown = selected ?: categories?.firstOrNull()?.events?.firstOrNull()?.id
         val library = @Composable { modifier: Modifier ->
-            AdwamScreen(
+            AdwamExpressiveScreen(
                 title = stringResource(R.string.duas_title),
                 modifier = modifier,
                 actions = { SettingsGearButton(onOpenSettings) },
@@ -336,27 +338,19 @@ fun DuaLibraryContent(
     }
 }
 
-/** The Tasbih counter: an opaque outlined row with its icon, name and hint. One button for TalkBack. */
+/** The Tasbih counter: one grouped-list row with its icon, name and hint. One button for TalkBack. */
 @Composable
 private fun TasbihRow(onClick: () -> Unit) {
-    OutlinedCard(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth().heightIn(min = HahoTheme.dimens.minTouchTarget).semantics(mergeDescendants = true) { role = Role.Button },
-    ) {
-        Row(
-            Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
-        ) {
-            Icon(painterResource(R.drawable.ic_touch_app), null, tint = MaterialTheme.colorScheme.primary)
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.dhikr_open), style = MaterialTheme.typography.titleSmall)
-                Text(
-                    stringResource(R.string.dhikr_tap),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+    ListGroup {
+        custom { shape ->
+            ListGroupItem(
+                shape = shape,
+                onClick = onClick,
+                modifier = Modifier.semantics(mergeDescendants = true) {},
+                headline = { Text(stringResource(R.string.dhikr_open)) },
+                supporting = { Text(stringResource(R.string.dhikr_tap)) },
+                leading = { Icon(painterResource(R.drawable.ic_touch_app), null, tint = MaterialTheme.colorScheme.primary) },
+            )
         }
     }
 }
@@ -385,10 +379,11 @@ private fun NowSection(card: NowCardState, onOpen: () -> Unit, onStart: () -> Un
 private fun NowCard(card: NowCardState, onOpen: () -> Unit, onStart: () -> Unit) {
     val count = pluralStringResource(R.plurals.duas_in_event, card.event.duaCount, card.event.duaCount)
     val description = stringResource(R.string.library_now_description, card.event.label, count)
-    val onContainer = MaterialTheme.colorScheme.onPrimaryContainer
+    // "Now" is the tertiary role (colour rule of 1.30.0); the Start button inside stays primary, as it is tapped.
+    val onContainer = MaterialTheme.colorScheme.onTertiaryContainer
     Surface(
         shape = RoundedCornerShape(24.dp),
-        color = MaterialTheme.colorScheme.primaryContainer,
+        color = MaterialTheme.colorScheme.tertiaryContainer,
         contentColor = onContainer,
         modifier = Modifier.fillMaxWidth(),
     ) {

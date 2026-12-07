@@ -65,9 +65,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.design.component.HahoTextField
+import id.haho.design.component.ActionButtonGroup
+import id.haho.design.component.ActionButtonKind
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.muslimdaily.data.settings.DHIKR_MAX
 import id.haho.muslimdaily.data.settings.SettingsRepository
 import kotlinx.coroutines.flow.SharingStarted
@@ -108,7 +110,7 @@ class DhikrViewModel @Inject constructor(private val settings: SettingsRepositor
 @Composable
 fun DhikrRoute(onBack: () -> Unit, viewModel: DhikrViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    AdwamScreen(title = stringResource(R.string.dhikr_title), onBack = onBack) {
+    AdwamExpressiveScreen(title = stringResource(R.string.dhikr_title), onBack = onBack) {
         state?.let {
             DhikrContent(it, viewModel::tap, viewModel::back, viewModel::reset, viewModel::setTarget)
         }
@@ -214,22 +216,17 @@ fun DhikrContent(
         } else {
             Text(tapLabel, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant, modifier = Modifier.clearAndSetSemantics {}.alpha(if (state.target > 0) 1f else 0f))
         }
-        val actions: @Composable (Modifier) -> Unit = { m ->
-            GlassOutlinedButton(onClick = onBack, enabled = state.count > 0, modifier = m) {
+        ActionButtonGroup {
+            button(onClick = onBack, enabled = state.count > 0, kind = ActionButtonKind.Tonal) {
                 Icon(painterResource(R.drawable.ic_remove), null, Modifier.size(18.dp))
                 Spacer(Modifier.width(HahoTheme.spacing.xs))
                 Text(stringResource(R.string.dhikr_minus))
             }
-            GlassOutlinedButton(onClick = onReset, enabled = state.count > 0, modifier = m) {
+            button(onClick = onReset, enabled = state.count > 0, kind = ActionButtonKind.Tonal) {
                 Icon(painterResource(R.drawable.ic_restart_alt), null, Modifier.size(18.dp))
                 Spacer(Modifier.width(HahoTheme.spacing.xs))
                 Text(stringResource(R.string.dhikr_reset))
             }
-        }
-        if (largeText) {
-            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) { actions(Modifier.fillMaxWidth()) }
-        } else {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) { actions(Modifier.weight(1f)) }
         }
         TextButton(onClick = { editing = true }, modifier = Modifier.heightIn(min = 48.dp)) {
             Icon(painterResource(R.drawable.ic_flag), null, Modifier.size(18.dp))

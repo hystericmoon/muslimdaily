@@ -3,7 +3,6 @@ package id.haho.muslimdaily.feature.duas.category
 import id.haho.design.glass.dockBottom
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import id.haho.design.glass.Glass
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -14,7 +13,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -37,14 +35,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
+import id.haho.design.component.ListGroup
+import id.haho.design.component.ListGroupItem
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.muslimdaily.core.model.DuaCategory
 import id.haho.muslimdaily.core.model.DuaEvent
 import id.haho.muslimdaily.data.content.ContentRepository
-import id.haho.muslimdaily.feature.duas.components.WaslCard
-import id.haho.muslimdaily.feature.duas.components.WaslTileShape
 import id.haho.muslimdaily.feature.duas.library.EventPane
 import id.haho.muslimdaily.navigation.CategoryRoute
 import kotlinx.coroutines.flow.SharingStarted
@@ -107,7 +105,7 @@ fun CategoryRoute(
     }
 }
 
-/** A category's occasions as one flat list: name, "N doa" and a chevron, divided by hairlines. */
+/** A category's occasions as one Expressive grouped list: name, "N doa" and a chevron. */
 @Composable
 fun CategoryContent(
     category: DuaCategory?,
@@ -116,7 +114,7 @@ fun CategoryContent(
     onOpenEvent: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    AdwamScreen(
+    AdwamExpressiveScreen(
         title = category?.label.orEmpty(),
         subtitle = category?.let { pluralStringResource(R.plurals.library_event_count, it.events.size, it.events.size) },
         onBack = onBack,
@@ -133,45 +131,24 @@ fun CategoryContent(
                 ),
             ) {
                 item(key = "list") {
-                    WaslCard(Modifier.fillMaxWidth(), shape = WaslTileShape) {
-                        category.events.forEachIndexed { i, event ->
-                            if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                            EventRow(event, selected = event.id == selectedId, onClick = { onOpenEvent(event.id) })
+                    ListGroup {
+                        category.events.forEach { event ->
+                            custom { shape ->
+                                ListGroupItem(
+                                    shape = shape,
+                                    selected = event.id == selectedId,
+                                    onClick = { onOpenEvent(event.id) },
+                                    headline = { Text(event.label) },
+                                    supporting = { Text(pluralStringResource(R.plurals.duas_in_event, event.duaCount, event.duaCount)) },
+                                    trailing = {
+                                        Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null)
+                                    },
+                                )
+                            }
                         }
                     }
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun EventRow(event: DuaEvent, selected: Boolean, onClick: () -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = HahoTheme.dimens.largeTouchTarget)
-            .then(if (selected) Modifier.background(Glass.colors.tinted) else Modifier)
-            .selectable(selected = selected, role = Role.Button, onClick = onClick)
-            .padding(start = HahoTheme.spacing.lg, end = HahoTheme.spacing.sm),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(
-            Modifier.weight(1f).padding(vertical = HahoTheme.spacing.md),
-            verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xxs),
-        ) {
-            Text(event.label, style = MaterialTheme.typography.titleSmall)
-            Text(
-                pluralStringResource(R.plurals.duas_in_event, event.duaCount, event.duaCount),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        Icon(
-            painterResource(R.drawable.ic_chevron_right),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(HahoTheme.spacing.md),
-        )
     }
 }
