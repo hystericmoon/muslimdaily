@@ -94,7 +94,7 @@ class TalkBackSemanticsTest {
     }
 
     @Test
-    fun `the date block opens the Islamic calendar as a button`() {
+    fun `the Hijri island opens the Islamic calendar as a button`() {
         compose.setContent { AdwamTheme { TodayScreen(TodayPreviewData.ready(), TodayActions()) } }
         compose.onNode(SemanticsMatcher("opens the calendar") {
             it.config.getOrElseNullable(SemanticsActions.OnClick) { null }?.label == "Buka kalender Islam"
@@ -102,11 +102,13 @@ class TalkBackSemanticsTest {
     }
 
     @Test
-    fun `the full schedule link is a button that switches tabs`() {
+    fun `the next prayer island is a button that switches tabs`() {
         var opened = 0
         compose.setContent { AdwamTheme { TodayScreen(TodayPreviewData.ready(), TodayActions(onOpenSchedule = { opened++ })) } }
-        val link = compose.onNode(hasText("Jadwal lengkap").and(hasRole(Role.Button)))
-        link.assertExists().performClick()
+        val island = compose.onNode(SemanticsMatcher("opens the schedule") {
+            it.config.getOrElseNullable(SemanticsActions.OnClick) { null }?.label == "Buka jadwal shalat"
+        }.and(hasRole(Role.Button)))
+        island.assertExists().performClick()
         assertEquals(1, opened)
     }
 
