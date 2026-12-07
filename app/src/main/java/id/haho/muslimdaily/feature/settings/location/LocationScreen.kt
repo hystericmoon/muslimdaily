@@ -4,7 +4,9 @@ import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.glass.GlassButton
 import id.haho.design.glass.dockBottom
 import id.haho.design.glass.GlassTonalIconButton
-import id.haho.design.glass.GlassTonalButton
+import id.haho.design.glass.GlassActionButton
+import id.haho.design.glass.GlassActionState
+import id.haho.design.glass.GlassButtonKind
 import id.haho.design.component.ListGroup
 import id.haho.design.component.ListGroupItem
 import id.haho.design.component.SectionHeader
@@ -41,6 +43,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
@@ -219,11 +223,15 @@ fun LocationContent(
                         )
                     }
                 }
-                GlassTonalButton(onClick = onUseGps, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
-                    Icon(painterResource(R.drawable.ic_my_location), null)
-                    Spacer(Modifier.width(HahoTheme.spacing.sm))
-                    Text(stringResource(if (busy) R.string.location_locating else R.string.today_use_gps))
-                }
+                GlassActionButton(
+                    label = stringResource(R.string.today_use_gps),
+                    onClick = onUseGps,
+                    state = if (busy) GlassActionState.Pending else GlassActionState.Idle,
+                    pendingLabel = stringResource(R.string.location_locating),
+                    kind = GlassButtonKind.Tonal,
+                    icon = { Icon(painterResource(R.drawable.ic_my_location), null, Modifier.size(16.dp)) },
+                    modifier = Modifier.align(Alignment.CenterHorizontally),
+                )
                 InfoNote(stringResource(R.string.location_privacy), icon = R.drawable.ic_lock)
             }
         }

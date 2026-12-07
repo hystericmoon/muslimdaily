@@ -2,7 +2,7 @@ package id.haho.design.component
 
 import androidx.compose.foundation.layout.Arrangement
 import id.haho.design.glass.GlassButtonKind
-import id.haho.design.glass.GlassButtonSize
+import id.haho.design.glass.GlassButtonGroup
 import id.haho.design.glass.glassButtonPress
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.material3.ProvideTextStyle
@@ -156,7 +156,15 @@ enum class ActionButtonKind { Filled, Tonal, Outlined }
 
 /** Collects the buttons of an [ActionButtonGroup]. */
 class ActionButtonGroupScope internal constructor() {
-    internal val buttons = mutableListOf<@Composable (Shape, Modifier) -> Unit>()
+    internal class Spec(
+        val onClick: () -> Unit,
+        val modifier: Modifier,
+        val enabled: Boolean,
+        val kind: ActionButtonKind,
+        val content: @Composable RowScope.() -> Unit,
+    )
+
+    internal val buttons = mutableListOf<Spec>()
 
     /** One button. [kind] `Filled` is the main action, `Tonal` a quieter one, `Outlined` the quietest. */
     fun button(
@@ -166,38 +174,16 @@ class ActionButtonGroupScope internal constructor() {
         kind: ActionButtonKind = ActionButtonKind.Tonal,
         content: @Composable RowScope.() -> Unit,
     ) {
-        buttons += { shape, weight ->
-            val source = remember { MutableInteractionSource() }
-            val m = weight.then(modifier).heightIn(min = HahoTheme.dimens.minTouchTarget).glassButtonPress(source, shape)
-            val label = GlassButtonSize.Md
-            val padding = label.padding
-            val body: @Composable RowScope.() -> Unit = { ProvideTextStyle(label.labelStyle) { content() } }
-            when (kind) {
-                ActionButtonKind.Filled -> Button(
-                    onClick, m.glassButtonSurface(shape, GlassButtonKind.Filled, enabled), enabled, shape,
-                    colors = glassButtonColors(), elevation = NoElevation, contentPadding = padding,
-                    interactionSource = source, content = body,
-                )
-                ActionButtonKind.Tonal -> FilledTonalButton(
-                    onClick, m.glassButtonSurface(shape, GlassButtonKind.Tonal, enabled), enabled, shape,
-                    colors = glassButtonColors(), elevation = NoElevation, contentPadding = padding,
-                    interactionSource = source, content = body,
-                )
-                ActionButtonKind.Outlined -> OutlinedButton(
-                    onClick, m.glassButtonSurface(shape, GlassButtonKind.Outlined, enabled, rim = false), enabled, shape,
-                    colors = glassButtonColors(), border = glassOutlineBorder(enabled), contentPadding = padding,
-                    interactionSource = source, content = body,
-                )
-            }
-        }
+        buttons += Spec(onClick, modifier, enabled, kind, content)
     }
 }
 
 /**
- * Action row of 2 or 3 buttons as a connected button group: 2 dp gaps, full-round outer corners and
- * 4 dp inner corners. At 150 % text ([stacked]) the buttons stack in a column with 16 dp outer
- * corners so labels keep whole words. Material3 1.4.0 has no `ButtonGroup`, so this is built from
- * the plain M3 buttons. For choose-one pickers use `LiquidSegmented`, not this.
+ * Action row of 1 to 3 buttons as one body of glass (Liquid Glass UI's Button Group): the buttons
+ * share a single glass lens with hairlines between them, so a press on one grows and lights the
+ * whole body. At 150 % text ([stacked]) the buttons stack in a column with 16 dp corners so labels
+ * keep whole words. The glass look is the strongest kind among the buttons (`Filled` if any is, `Outlined`
+ * only if all are). For choose-one pickers use `LiquidSegmented`, not this.
  */
 @Composable
 fun ActionButtonGroup(
@@ -206,24 +192,16 @@ fun ActionButtonGroup(
     content: ActionButtonGroupScope.() -> Unit,
 ) {
     val scope = ActionButtonGroupScope().apply(content)
-    val count = scope.buttons.size
-    val gap = ListGroupDefaults.ItemGap
-    val inner = ListGroupDefaults.InnerCorner
-    if (stacked) {
-        Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap)) {
-            scope.buttons.forEachIndexed { i, b -> b(ListGroupDefaults.itemShape(i, count), Modifier.fillMaxWidth()) }
-        }
-    } else {
-        Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
-            scope.buttons.forEachIndexed { i, b ->
-                val shape = SquircleShape(
-                    topStart = if (i == 0) CornerSize(50) else CornerSize(inner),
-                    topEnd = if (i == count - 1) CornerSize(50) else CornerSize(inner),
-                    bottomEnd = if (i == count - 1) CornerSize(50) else CornerSize(inner),
-                    bottomStart = if (i == 0) CornerSize(50) else CornerSize(inner),
-                )
-                b(shape, Modifier.weight(1f))
-            }
+    val kinds = scope.buttons.map { it.kind }
+    val kind = when {
+        ActionButtonKind.Filled in kinds -> GlassButtonKind.Filled
+        kinds.isNotEmpty() && kinds.all { it == ActionButtonKind.Outlined } -> GlassButtonKind.Outlined
+        else -> GlassButtonKind.Tonal
+    }
+    GlassButtonGroup(modifier = modifier, vertical = stacked, fill = true, kind = kind) {
+        scope.buttons.forEachIndexed { i, b ->
+            if (i > 0) separator()
+            item(b.onClick, b.modifier, b.enabled, content = b.content)
         }
     }
 }

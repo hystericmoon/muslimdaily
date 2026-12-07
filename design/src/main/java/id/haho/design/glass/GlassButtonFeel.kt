@@ -81,7 +81,7 @@ enum class GlassButtonSize(
  * With reduced motion (system "remove animations") the button does not grow and the light only fades.
  */
 @Composable
-fun Modifier.glassButtonPress(source: InteractionSource, shape: Shape): Modifier {
+fun Modifier.glassButtonPress(source: InteractionSource, shape: Shape, hold: Boolean = false): Modifier {
     val reduced = HahoTheme.motion.reduced
     var pressed by remember { mutableStateOf(false) }
     var origin by remember { mutableStateOf(Offset.Unspecified) }
@@ -94,14 +94,18 @@ fun Modifier.glassButtonPress(source: InteractionSource, shape: Shape): Modifier
             }
         }
     }
+    // `hold`: swollen with no press behind it (GlassLayer's `pulse`: an action that has landed). It
+    // is lit as a press at the centre of the button.
+    val down = pressed || hold
+    LaunchedEffect(hold) { if (hold && !pressed) origin = Offset.Unspecified }
     val grow by animateFloatAsState(
-        targetValue = if (pressed && !reduced) 1f else 0f,
+        targetValue = if (down && !reduced) 1f else 0f,
         animationSpec = spring(dampingRatio = PRESS_ZETA, stiffness = PRESS_STIFFNESS),
         label = "glassPress",
     )
     val light = remember { Animatable(0f) }
-    LaunchedEffect(pressed) {
-        if (pressed) {
+    LaunchedEffect(down) {
+        if (down) {
             light.animateTo(
                 1f,
                 if (reduced) tween(LIGHT_FADE_MS, easing = FastOutSlowInEasing)
