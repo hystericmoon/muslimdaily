@@ -3,7 +3,7 @@
 Owner decisions (7 Dec 2026):
 
 - **Tabs: B.** Four tabs: Hari ini · Salat · Doa · Hafalan. No Alat tab.
-- **Theme: Material 3 built from one colour, 16 colour themes, default Monochrome.** M3 schemes and the
+- **Theme: Material 3 built from one colour, 16 colour themes plus wallpaper colours, default Monochrome.** M3 schemes and the
   default type scale. The colour rule maps onto M3 roles: `primary` only for things you tap,
   `tertiary` only for "now" (current and next prayer, Qibla aligned). Flat surfaces, no
   gradients, no aurora backdrop.
@@ -44,7 +44,8 @@ what's-new draft. Model per `CLAUDE.md`: cross-module work Opus, specified UI wo
    rose, lavender, peach, lilac mauve, coral. Pick exact seed hex values in the PR and show
    all 16 in light and dark in one screenshot for the owner. In Monochrome, "now" can't be a
    colour: show it with a filled dot and bold text instead. Settings: a colour picker with the
-   16 swatches; light/dark/system stays; the glass switch becomes "Kurangi transparansi"
+   16 swatches plus "Warna wallpaper" (wallpaper colours, Material You), shown only on
+   Android 12+; light/dark/system stays; the glass switch becomes "Kurangi transparansi"
    (Reduce transparency). Migrate saved settings: old palettes map to the nearest new theme.
 2. **Glass engine** (design module, Opus). Add Backdrop. One `GlassLayer` API with the
    three tiers above, picked once per screen (Android version, Battery Saver, the setting).
@@ -94,6 +95,6 @@ what's-new draft. Model per `CLAUDE.md`: cross-module work Opus, specified UI wo
 - Backdrop 2.x is young (first 2.0 release in early 2026). If it breaks on an old phone, the
   solid tier is the fallback; the dock must look right with it.
 
-## Open question for the owner
+## Open questions
 
-- Add "wallpaper colours" (Material You, Android 12+) as a 17th choice in the colour picker?
+None. The owner approved wallpaper colours as a 17th choice (7 Dec).
