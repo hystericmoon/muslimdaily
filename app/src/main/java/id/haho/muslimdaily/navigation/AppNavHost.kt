@@ -54,7 +54,8 @@ import id.haho.muslimdaily.feature.qibla.QiblaRoute
 import id.haho.muslimdaily.feature.fasting.FastingRoute
 import id.haho.muslimdaily.feature.dhikr.DhikrRoute
 import id.haho.muslimdaily.feature.timetable.TimetableRoute
-import id.haho.muslimdaily.feature.tools.ToolsRoute
+import id.haho.muslimdaily.feature.salat.SalatRoute
+import id.haho.muslimdaily.feature.islamic.IslamicCalendarRoute
 
 @Composable
 fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) {
@@ -86,16 +87,13 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                     onOpenEvent = { navController.navigate(EventRoute(it)) },
                     onOpenLocation = { navController.navigate(TodayLocationRoute) },
                     onOpenPrayerSettings = { navController.navigate(TodayPrayerSettingsRoute) },
-                    onOpenMosques = { navController.navigate(MosquesRoute) },
-                    onOpenQibla = { navController.navigate(QiblaRoute) },
-                    onOpenFasting = { navController.navigate(FastingRoute) },
-                    onOpenTimetable = { navController.navigate(TimetableRoute) },
-                    onOpenDhikr = { navController.navigate(DhikrRoute) },
+                    onOpenCalendar = { navController.navigate(TodayIslamicCalendarRoute) },
                     onStartRun = { navController.navigate(RunRoute(it)) },
                     onOpenSettings = openSettings,
                 )
             }
             composable<TodayLocationRoute> { LocationRoute(onBack = back) }
+            composable<TodayIslamicCalendarRoute> { IslamicCalendarRoute(onBack = back) }
             composable<TodayPrayerSettingsRoute> {
                 PrayerSettingsRoute(
                     onBack = back,
@@ -104,23 +102,31 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                 )
             }
         }
-        navigation<ToolsGraph>(startDestination = ToolsRoute) {
-            composable<ToolsRoute> {
-                ToolsRoute(
+        navigation<SalatGraph>(startDestination = SalatRoute) {
+            composable<SalatRoute> {
+                SalatRoute(
+                    onOpenLocation = { navController.navigate(SalatLocationRoute) },
+                    onOpenPrayerSettings = { navController.navigate(SalatPrayerSettingsRoute) },
                     onOpenQibla = { navController.navigate(QiblaRoute) },
                     onOpenMosques = { navController.navigate(MosquesRoute) },
                     onOpenFasting = { navController.navigate(FastingRoute) },
                     onOpenTimetable = { navController.navigate(TimetableRoute) },
-                    onOpenDhikr = { navController.navigate(DhikrRoute) },
                     onOpenSettings = openSettings,
                 )
             }
             composable<FastingRoute> { FastingRoute(onBack = back) }
-            composable<DhikrRoute> { DhikrRoute(onBack = back) }
-            composable<TimetableRoute> { TimetableRoute(onBack = back, onOpenLocation = { navController.navigate(ToolsLocationRoute) }) }
-            composable<QiblaRoute> { QiblaRoute(onBack = back, onOpenLocation = { navController.navigate(ToolsLocationRoute) }) }
-            composable<ToolsLocationRoute> { LocationRoute(onBack = back) }
+            composable<TimetableRoute> { TimetableRoute(onBack = back, onOpenLocation = { navController.navigate(SalatLocationRoute) }) }
+            composable<QiblaRoute> { QiblaRoute(onBack = back, onOpenLocation = { navController.navigate(SalatLocationRoute) }) }
+            composable<SalatLocationRoute> { LocationRoute(onBack = back) }
+            composable<SalatPrayerSettingsRoute> {
+                PrayerSettingsRoute(
+                    onBack = back,
+                    onOffsets = { navController.navigate(PrayerOffsetsRoute) },
+                    onIqamah = { navController.navigate(IqamahRoute) },
+                )
+            }
             composable<MosquesRoute> { NearbyMosqueRoute(onBack = back) }
+            composable<IslamicCalendarRoute> { IslamicCalendarRoute(onBack = back) }
         }
         navigation<DuasGraph>(startDestination = DuaLibraryRoute) {
             composable<DuaLibraryRoute> {
@@ -128,6 +134,7 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                     onOpenEvent = { navController.navigate(EventRoute(it)) },
                     onOpenCategory = { navController.navigate(CategoryRoute(it)) },
                     onSearch = { navController.navigate(SearchRoute) },
+                    onOpenTasbih = { navController.navigate(DhikrRoute) },
                     onOpenDua = { navController.navigate(DuaDetailRoute(it)) },
                     onStart = { navController.navigate(RunRoute(it)) },
                     onRoutine = { id, fromEvent -> navController.navigate(RoutineEditRoute(id, fromEvent)) },
@@ -165,6 +172,7 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                 )
             }
             composable<RunRoute> { RunRoute(onClose = back) }
+            composable<DhikrRoute> { DhikrRoute(onBack = back) }
         }
         navigation<MemorizeGraph>(startDestination = MemorizeHomeRoute) {
             composable<MemorizeHomeRoute> {

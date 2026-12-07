@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import id.haho.design.component.isLargeFontScale
@@ -209,6 +210,7 @@ fun DuaLibraryRoute(
     onOpenEvent: (String) -> Unit,
     onOpenCategory: (String) -> Unit,
     onSearch: () -> Unit,
+    onOpenTasbih: () -> Unit = {},
     onOpenDua: (String) -> Unit = {},
     onStart: (String) -> Unit = {},
     /** Routine editor: (routine id or null for new, occasion to pre-fill from or null). */
@@ -248,6 +250,7 @@ fun DuaLibraryRoute(
                         ),
                         previews = previews,
                         onSearch = onSearch,
+                        onOpenTasbih = onOpenTasbih,
                         tab = chosenTab ?: LibraryTab.initial(savedTab, r.isNotEmpty()),
                         onTab = { tab ->
                             chosenTab = tab
@@ -310,6 +313,8 @@ fun DuaLibraryContent(
     tab: LibraryTab = LibraryTab.initial(null, !routines.isNullOrEmpty()),
     onTab: (LibraryTab) -> Unit = {},
     nowCard: NowCardState? = null,
+    /** The Tasbih counter, offered right under the "Sekarang" card. */
+    onOpenTasbih: () -> Unit = {},
     onStartEvent: (String) -> Unit = {},
     onOpenCategory: (String) -> Unit = {},
     /** Shows the search field above the tabs when set. */
@@ -321,6 +326,7 @@ fun DuaLibraryContent(
         val header = @Composable { modifier: Modifier ->
             Column(modifier, verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
                 if (nowCard != null) NowSection(nowCard, onOpen = { onOpenEvent(nowCard.event.id) }, onStart = { onStartEvent(nowCard.event.id) })
+                TasbihRow(onOpenTasbih)
                 if (routines != null) LibraryTabs(tab, onTab)
             }
         }
@@ -328,6 +334,31 @@ fun DuaLibraryContent(
             MyRoutines(routines, previews, routineActions, onBrowse = { onTab(LibraryTab.ALL) }, header = header)
         } else {
             CategoryGrid(categories, onOpenCategory, header)
+        }
+    }
+}
+
+/** The Tasbih counter: an opaque outlined row with its icon, name and hint. One button for TalkBack. */
+@Composable
+private fun TasbihRow(onClick: () -> Unit) {
+    OutlinedCard(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth().heightIn(min = HahoTheme.dimens.minTouchTarget).semantics(mergeDescendants = true) { role = Role.Button },
+    ) {
+        Row(
+            Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
+        ) {
+            Icon(painterResource(R.drawable.ic_touch_app), null, tint = MaterialTheme.colorScheme.primary)
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.dhikr_open), style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(R.string.dhikr_tap),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }

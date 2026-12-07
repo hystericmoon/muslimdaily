@@ -40,6 +40,8 @@ import id.haho.muslimdaily.feature.settings.UpdateActions
 import id.haho.muslimdaily.feature.settings.UpdatePromptDialog
 import id.haho.muslimdaily.navigation.AppRoot
 import id.haho.muslimdaily.update.UpdateViewModel
+import id.haho.muslimdaily.navigation.forCurrentNavLayout
+import id.haho.muslimdaily.navigation.markNavLayout
 import id.haho.muslimdaily.notifications.Destination
 import id.haho.muslimdaily.notifications.Notifier
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -86,10 +88,17 @@ class MainActivity : ComponentActivity() {
     private fun Intent.destination(): Destination? =
         getStringExtra(Notifier.EXTRA_DESTINATION)?.let { runCatching { Destination.valueOf(it) }.getOrNull() }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.markNavLayout()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
-        super.onCreate(savedInstanceState)
-        if (savedInstanceState == null) {
+        // Saved state from a build with another set of tabs (the removed Alat graph) would crash the nav restore.
+        val restored = savedInstanceState.forCurrentNavLayout()
+        super.onCreate(restored)
+        if (restored == null) {
             destination.value = intent.destination()
             updates.autoCheck()
         }

@@ -9,26 +9,31 @@ import kotlinx.serialization.Serializable
 @Serializable data object TodayGraph
 @Serializable data object DuasGraph
 @Serializable data object MemorizeGraph
-@Serializable data object ToolsGraph
+@Serializable data object SalatGraph
 @Serializable data object SettingsGraph
 
 // Today
 @Serializable data object TodayRoute
-// Tools (the Alat tab root; the tool screens below are pushed from it and from Today)
-@Serializable data object ToolsRoute
-@Serializable data object ToolsLocationRoute
+// Salat (the Shalat tab root and the screens opened from it; they stay in this tab)
+@Serializable data object SalatRoute
+@Serializable data object SalatLocationRoute
+@Serializable data object SalatPrayerSettingsRoute
 @Serializable data object MosquesRoute
 @Serializable data object QiblaRoute
 @Serializable data object FastingRoute
 @Serializable data object TimetableRoute
-@Serializable data object DhikrRoute
+/** The Islamic dates screen, opened from the date on the Shalat tab. */
+@Serializable data object IslamicCalendarRoute
 // The location and prayer-calculation screens opened from Today stay in Today's tab, so the
-// bottom bar (and TalkBack) doesn't jump to another tab.
+// bottom bar (and TalkBack) doesn't jump to another tab. The same goes for the calendar opened
+// from Today's date.
 @Serializable data object TodayLocationRoute
 @Serializable data object TodayPrayerSettingsRoute
+@Serializable data object TodayIslamicCalendarRoute
 
 // Duas
 @Serializable data object DuaLibraryRoute
+@Serializable data object DhikrRoute
 @Serializable data object SearchRoute
 @Serializable data class CategoryRoute(val categoryId: String)
 @Serializable data class EventRoute(val eventId: String)
@@ -67,7 +72,7 @@ enum class TopLevelDestination(
     @DrawableRes val selectedIcon: Int,
 ) {
     TODAY(TodayGraph, R.string.nav_today, R.drawable.ic_wb_twilight, R.drawable.ic_wb_twilight_fill),
+    SALAT(SalatGraph, R.string.nav_salat, R.drawable.ic_mosque, R.drawable.ic_mosque_fill),
     DUAS(DuasGraph, R.string.nav_duas, R.drawable.ic_menu_book, R.drawable.ic_menu_book_fill),
     MEMORIZE(MemorizeGraph, R.string.nav_memorize, R.drawable.ic_record_voice_over, R.drawable.ic_record_voice_over_fill),
-    TOOLS(ToolsGraph, R.string.nav_tools, R.drawable.ic_explore, R.drawable.ic_explore_fill),
 }

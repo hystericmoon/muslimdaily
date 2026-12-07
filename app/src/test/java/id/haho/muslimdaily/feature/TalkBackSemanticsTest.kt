@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
@@ -23,6 +24,8 @@ import id.haho.muslimdaily.core.designsystem.component.AdwamCheckRow
 import id.haho.design.component.NavigationRow
 import id.haho.design.component.SegmentedRow
 import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
+import id.haho.muslimdaily.feature.salat.SalatScreen
+import id.haho.muslimdaily.feature.salat.SalatTiles
 import id.haho.muslimdaily.feature.today.TodayActions
 import id.haho.muslimdaily.feature.today.TodayPreviewData
 import id.haho.muslimdaily.feature.today.TodayScreen
@@ -38,6 +41,8 @@ import kotlin.test.assertEquals
 @Config(qualifiers = "id-w400dp-h2400dp")
 class TalkBackSemanticsTest {
     @get:Rule val compose = createComposeRule()
+
+    private val tiles = SalatTiles(java.time.LocalDate.of(2026, 10, 21), 295, emptyList())
 
     private fun hasRole(role: Role) = SemanticsMatcher.expectValue(SemanticsProperties.Role, role)
     private val notSelectable = SemanticsMatcher.keyNotDefined(SemanticsProperties.Selected)
@@ -82,16 +87,24 @@ class TalkBackSemanticsTest {
 
     @Test
     fun `the location chip says the place once`() {
-        compose.setContent { AdwamTheme { TodayScreen(TodayPreviewData.ready(), TodayActions()) } }
+        compose.setContent { AdwamTheme { SalatScreen(TodayPreviewData.ready(), tiles, TodayActions()) } }
         // A GPS fix adds "GPS, tepat" to the same description; the visible label is not read again.
         compose.onNode(hasContentDescription("Lokasi: Jakarta, GPS, tepat")).assert(noText)
         compose.onAllNodesWithText("GPS, tepat", useUnmergedTree = true).assertCountEquals(0)
     }
 
     @Test
+    fun `the date block opens the Islamic calendar as a button`() {
+        compose.setContent { AdwamTheme { TodayScreen(TodayPreviewData.ready(), TodayActions()) } }
+        compose.onNode(SemanticsMatcher("opens the calendar") {
+            it.config.getOrElseNullable(SemanticsActions.OnClick) { null }?.label == "Buka kalender Islam"
+        }.and(hasRole(Role.Button))).assertExists()
+    }
+
+    @Test
     fun `a saved place or city has no GPS label`() {
         val manual = TodayPreviewData.settings.copy(location = TodayPreviewData.settings.location?.copy(source = LocationSource.MANUAL))
-        compose.setContent { AdwamTheme { TodayScreen(TodayPreviewData.ready(settings = manual), TodayActions()) } }
+        compose.setContent { AdwamTheme { SalatScreen(TodayPreviewData.ready(settings = manual), tiles, TodayActions()) } }
         compose.onNode(hasContentDescription("Lokasi: Jakarta")).assert(noText)
         compose.onAllNodesWithText("GPS, tepat", useUnmergedTree = true).assertCountEquals(0)
     }
