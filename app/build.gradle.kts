@@ -20,6 +20,22 @@ val keystoreProps = rootProject.file("keystore.properties").takeIf { it.exists()
 }
 val robolectricRepoUrl: String? = providers.gradleProperty("muslimdaily.robolectricRepoUrl").orNull
 
+// Robolectric's Android runtime, resolved by Gradle (which retries and caches downloads) instead of
+// by Robolectric's own one-shot download. One entry per SDK the unit tests use (robolectric.properties
+// says sdk=36); the version string is what Robolectric 4.17 asks for. Bump both with libs.robolectric.
+val robolectricRuntime: Configuration by configurations.creating {
+    isCanBeConsumed = false
+    isTransitive = false
+}
+dependencies {
+    robolectricRuntime("org.robolectric:android-all-instrumented:16-robolectric-13921718-i7")
+}
+val robolectricDepsDir = layout.buildDirectory.dir("robolectric-deps")
+val syncRobolectricDeps by tasks.registering(Sync::class) {
+    from(robolectricRuntime)
+    into(robolectricDepsDir)
+}
+
 android {
     namespace = "id.haho.muslimdaily"
     compileSdk = 37
@@ -113,7 +129,13 @@ android {
                 )
                 test.maxHeapSize = "3g"
                 // Optional mirror for the Robolectric Android runtime (set in ~/.gradle/gradle.properties).
-                robolectricRepoUrl?.let { test.systemProperty("robolectric.dependency.repo.url", it) }
+                if (robolectricRepoUrl != null) {
+                    test.systemProperty("robolectric.dependency.repo.url", robolectricRepoUrl)
+                } else {
+                    test.dependsOn(syncRobolectricDeps)
+                    test.systemProperty("robolectric.offline", "true")
+                    test.systemProperty("robolectric.dependency.dir", robolectricDepsDir.get().asFile.absolutePath)
+                }
             }
         }
     }
