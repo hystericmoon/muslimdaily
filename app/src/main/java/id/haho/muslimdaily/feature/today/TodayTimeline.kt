@@ -30,6 +30,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -86,14 +87,14 @@ internal fun TodayTimeline(
     onToggle: (String, Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val primary = MaterialTheme.colorScheme.primary
+    val rail = MaterialTheme.colorScheme.outline.copy(alpha = 0.55f)
     val items = timelineItems(data)
     Column(
         modifier
             .fillMaxWidth()
             .drawBehind {
                 // One rail behind all the nodes, from the first node to the last.
-                drawLine(primary.copy(alpha = 0.9f), Offset(RailX.toPx(), 24.dp.toPx()), Offset(RailX.toPx(), size.height - 28.dp.toPx()), 2.dp.toPx())
+                drawLine(rail, Offset(RailX.toPx(), 24.dp.toPx()), Offset(RailX.toPx(), size.height - 28.dp.toPx()), 2.dp.toPx())
             },
     ) {
         items.forEach { item ->
@@ -107,9 +108,9 @@ internal fun TodayTimeline(
                         trailing = stringResource(R.string.window_range, time.format(item.at, data.zone), time.format(item.end, data.zone)),
                     )
                 }
-                is TlItem.Forbidden -> MinorLine(NodeKind.Minor) {
+                is TlItem.Forbidden -> MinorLine(NodeKind.Forbidden) {
                     val time = rememberTimeFormatter()
-                    HatchStrip(
+                    ForbiddenPill(
                         title = "${stringResource(R.string.today_prohibited_title)} · ${stringResource(item.window.type.labelRes())}",
                         trailing = stringResource(R.string.window_range, time.format(item.window.start, data.zone), time.format(item.window.end, data.zone)),
                     )
@@ -155,23 +156,42 @@ private fun WindowType.labelRes(): Int = when (this) {
     else -> R.string.prohibited_after_asr_short
 }
 
-private enum class NodeKind { Minor, Passed, Upcoming, Current }
+private enum class NodeKind { Minor, Passed, Upcoming, Next, Current, Forbidden }
 
 /** A row on the rail: the node on the left, centred on the row, and the content beside it. */
 @Composable
 private fun TimelineRow(kind: NodeKind, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    val primary = MaterialTheme.colorScheme.primary
-    val page = MaterialTheme.colorScheme.background
-    val gold = HahoTheme.wasl.gold
+    val colors = MaterialTheme.colorScheme
+    val primary = colors.primary
+    val muted = colors.onSurfaceVariant
+    val page = colors.background
+    val tint = colors.error.copy(alpha = 0.7f)
     Row(modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(end = HahoTheme.spacing.sm)) {
-        Box(Modifier.width(NodeColumn).fillMaxHeight(), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier
+                .width(NodeColumn)
+                .fillMaxHeight()
+                .drawBehind {
+                    // A forbidden stretch: the rail turns dashed, in the same red tint as its pill.
+                    if (kind == NodeKind.Forbidden) {
+                        drawLine(
+                            tint,
+                            Offset(RailX.toPx(), 0f),
+                            Offset(RailX.toPx(), size.height),
+                            2.dp.toPx(),
+                            pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 5.dp.toPx())),
+                        )
+                    }
+                },
+            contentAlignment = Alignment.Center,
+        ) {
             when (kind) {
-                NodeKind.Minor -> Box(Modifier.size(8.dp).background(primary, CircleShape))
-                NodeKind.Passed -> Box(Modifier.size(14.dp).background(primary, CircleShape))
-                NodeKind.Upcoming -> Box(Modifier.size(14.dp).background(page, CircleShape).border(2.dp, primary, CircleShape))
-                NodeKind.Current -> Box(
-                    Modifier.size(26.dp).background(page, CircleShape).border(1.5.dp, gold, CircleShape).padding(3.dp).background(gold, CircleShape),
-                )
+                NodeKind.Minor -> Box(Modifier.size(7.dp).background(muted.copy(alpha = 0.75f), CircleShape))
+                NodeKind.Forbidden -> Unit
+                NodeKind.Passed -> Box(Modifier.size(12.dp).background(muted.copy(alpha = 0.55f), CircleShape))
+                NodeKind.Upcoming -> Box(Modifier.size(14.dp).background(page, CircleShape).border(2.dp, muted, CircleShape))
+                NodeKind.Next -> Box(Modifier.size(16.dp).background(page, CircleShape).border(2.5.dp, primary, CircleShape))
+                NodeKind.Current -> Box(Modifier.size(24.dp).background(primary, CircleShape))
             }
         }
         Box(Modifier.weight(1f)) { content() }
@@ -189,17 +209,29 @@ private fun PrayerLine(row: PrayerRow, data: TodayData, onOpenPrayer: (PrayerTim
     val passed = !row.time.isAfter(data.now)
     val kind = when {
         row.isCurrent -> NodeKind.Current
+        row.isNext -> NodeKind.Next
         passed || fardDone -> NodeKind.Passed
         else -> NodeKind.Upcoming
     }
     val highlighted = row.isCurrent || row.isNext
+    // Past prayers read quieter; the current and next ones and the future keep full text colour.
+    val isPast = kind == NodeKind.Passed
+    val textColor = if (isPast) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface
     val doneLabel = stringResource(R.string.check_state_done)
     val stacked = isLargeFontScale()
     TimelineRow(kind) {
         Surface(
-            shape = RoundedCornerShape(18.dp),
-            color = if (highlighted) MaterialTheme.colorScheme.surfaceContainerLow else Color.Transparent,
-            border = if (highlighted) BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant) else null,
+            shape = MaterialTheme.shapes.large,
+            color = when {
+                row.isCurrent -> MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f)
+                row.isNext -> MaterialTheme.colorScheme.surfaceContainerLow
+                else -> Color.Transparent
+            },
+            border = when {
+                row.isCurrent -> BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
+                row.isNext -> BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                else -> null
+            },
             modifier = Modifier.padding(vertical = 3.dp).fillMaxWidth(),
         ) {
             Row(
@@ -216,7 +248,7 @@ private fun PrayerLine(row: PrayerRow, data: TodayData, onOpenPrayer: (PrayerTim
                         horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
                         itemVerticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        Text(name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = textColor)
                         if (row.isCurrent) {
                             Badge(stringResource(R.string.today_now_badge), container = MaterialTheme.colorScheme.tertiary, content = MaterialTheme.colorScheme.onTertiary)
                         }
@@ -229,9 +261,9 @@ private fun PrayerLine(row: PrayerRow, data: TodayData, onOpenPrayer: (PrayerTim
                         }
                     }
                     PrayerMeta(row, data)
-                    if (stacked) Text(time.format(row.time, data.zone), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    if (stacked) Text(time.format(row.time, data.zone), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = textColor)
                 }
-                if (!stacked) Text(time.format(row.time, data.zone), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                if (!stacked) Text(time.format(row.time, data.zone), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = textColor)
             }
         }
     }
@@ -288,6 +320,36 @@ private fun PrayerMeta(row: PrayerRow, data: TodayData) {
 
 private fun rawatibShort(label: String, rakah: Int): String = "$label $rakah"
 
+/** A forbidden time on the timeline: a calm red-tinted pill, the label in words and the range at the end. */
+@Composable
+private fun ForbiddenPill(title: String, trailing: String) {
+    val colors = MaterialTheme.colorScheme
+    val stacked = isLargeFontScale()
+    Surface(
+        shape = MaterialTheme.shapes.extraLarge,
+        color = colors.errorContainer.copy(alpha = 0.4f),
+        contentColor = colors.onErrorContainer,
+        modifier = Modifier.padding(vertical = 5.dp).fillMaxWidth(),
+    ) {
+        Row(
+            Modifier
+                .heightIn(min = 40.dp)
+                .padding(horizontal = HahoTheme.spacing.md, vertical = HahoTheme.spacing.sm)
+                .semantics(mergeDescendants = true) {},
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
+        ) {
+            Icon(painterResource(R.drawable.ic_block), null, Modifier.size(textIconSize()))
+            // At large text the range goes under the label, so the label keeps the whole width.
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.bodyMedium)
+                if (stacked) Text(trailing, style = MaterialTheme.typography.bodyMedium)
+            }
+            if (!stacked) Text(trailing, style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}
+
 /** Forbidden time, kept quiet: a thin tertiary rule on the left, then the label in words. No fill, no hatching. */
 @Composable
 internal fun HatchStrip(title: String, trailing: String?, modifier: Modifier = Modifier, end: @Composable () -> Unit = {}) {
@@ -332,14 +394,14 @@ private fun SoftStrip(
             Column(m, verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm), verticalAlignment = Alignment.CenterVertically) {
                     Icon(painterResource(icon), null, Modifier.size(textIconSize()), tint = colors.onSurfaceVariant)
-                    Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = colors.onSurface)
+                    Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
                 }
                 Text(trailing, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
             }
         } else {
             Row(m, horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm), verticalAlignment = Alignment.CenterVertically) {
                 Icon(painterResource(icon), null, Modifier.size(textIconSize()), tint = colors.onSurfaceVariant)
-                Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = colors.onSurface)
+                Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
                 Text(trailing, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
             }
         }

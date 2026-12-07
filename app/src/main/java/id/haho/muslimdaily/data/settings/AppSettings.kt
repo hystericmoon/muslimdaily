@@ -82,8 +82,6 @@ data class ReminderSettings(
     val mosqueBeforeMinutes: Int = 10,
     /** A quiet ongoing notification with the next prayer and a countdown, shown on the lock screen. */
     val nextPrayerOngoing: Boolean = false,
-    /** A small pill at the camera cutout with the next prayer; tap to open it (beta, needs "Display over other apps"). */
-    val nextPrayerIsland: Boolean = false,
     /** The evening before a sunnah fast. */
     val fasting: Boolean = false,
     val fastingTime: LocalTime = LocalTime.of(20, 0),
@@ -96,62 +94,6 @@ data class ReminderSettings(
     val islamicDates: Boolean = false,
     val islamicDatesTime: LocalTime = LocalTime.of(20, 0),
 )
-
-/** What the right side of the island pill shows. */
-enum class IslandRight { COUNTDOWN, TIME }
-
-/**
- * How the island looks and where it sits (all in dp unless stated). The ranges keep the pill
- * tappable (the touch target stays 48 dp) and on screen; [gapAdjustDp] is added to the camera gap
- * measured from the cutout, so it also sets the gap on a phone where the cutout cannot be read.
- */
-data class IslandSettings(
-    val heightDp: Int = 36,
-    val paddingDp: Int = 14,
-    val fontSp: Int = 12,
-    val gapAdjustDp: Int = 0,
-    val offsetXDp: Int = 0,
-    val offsetYDp: Int = 0,
-    val opacityPercent: Int = 100,
-    val right: IslandRight = IslandRight.COUNTDOWN,
-    val bigCard: Boolean = true,
-    val bigCardLeadMinutes: Int = 10,
-    val hideInLandscape: Boolean = true,
-    /** The card opened by a tap: width, size of the main line (the rest scales with it), seconds before it closes. */
-    val cardWidthDp: Int = 340,
-    val cardFontSp: Int = 26,
-    val cardSeconds: Int = 10,
-    /** The big card before a prayer, same three. */
-    val bigWidthDp: Int = 340,
-    val bigFontSp: Int = 30,
-    val bigSeconds: Int = 60,
-    /** The prayer alert stays until the prayer time instead of closing after [bigSeconds]. */
-    val bigUntilPrayer: Boolean = false,
-    /** A light that travels round the edge of an open card; a still edge when animations are off. */
-    val glow: Boolean = true,
-    /** Where the card and the alert sit; null follows the pill's [offsetXDp] and [offsetYDp]. */
-    val cardOffsetXDp: Int? = null,
-    val cardOffsetYDp: Int? = null,
-    val bigOffsetXDp: Int? = null,
-    val bigOffsetYDp: Int? = null,
-) {
-    companion object {
-        val HEIGHT = 28..52
-        val PADDING = 4..28
-        val FONT = 10..20
-        val GAP = -24..60
-        val OFFSET_X = -160..160
-        val OFFSET_Y = -8..80
-        val OPACITY = 50..100
-        val LEAD = 5..30
-        val CARD_WIDTH = 300..400
-        val CARD_FONT = 18..32
-        val CARD_SECONDS = 3..30
-        val BIG_WIDTH = 280..400
-        val BIG_FONT = 24..44
-        val BIG_SECONDS = 15..120
-    }
-}
 
 data class MemorizeSettings(
     val loopsPerChunk: Int = 3,
@@ -166,7 +108,6 @@ data class MemorizeSettings(
 )
 
 data class AppSettings(
-    val island: IslandSettings = IslandSettings(),
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val colorTheme: ColorTheme = ColorTheme.Default,
     /** Frosted glass surfaces. Off gives solid surfaces; the settings switch is "Reduce transparency" (inverted). */

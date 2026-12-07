@@ -32,18 +32,29 @@ private val Context.settingsStore: DataStore<Preferences> by preferencesDataStor
 class SettingsRepository @Inject constructor(
     @ApplicationContext context: Context,
 ) {
-    private val store = context.settingsStore
+    internal val store = context.settingsStore
 
     val settings: Flow<AppSettings> = store.data.map { it.toSettings() }.distinctUntilChanged()
 
     suspend fun current(): AppSettings = settings.first()
 
     suspend fun update(block: SettingsEditor.() -> Unit) {
-        store.edit { SettingsEditor(it).block() }
+        store.edit {
+            SettingsEditor(it).block()
+            dropRemovedKeys(it)
+        }
     }
 
+    /** Settings of removed features (the island, 1.30.0): never read; cleared from the file on the next write. */
+    @Suppress("UNCHECKED_CAST")
+    private fun dropRemovedKeys(prefs: MutablePreferences) {
+        prefs.asMap().keys.filter { isRemovedKey(it.name) }.forEach { prefs.remove(it as Preferences.Key<Any>) }
+    }
+
+    private fun isRemovedKey(name: String) = name.startsWith("island_") || name == "rem_next_prayer_island"
+
     /** Every stored setting as (type, value text), for backups. Unset keys use their defaults. */
-    suspend fun export(): Map<String, Pair<String, String>> = store.data.first().asMap().entries.associate { (key, value) ->
+    suspend fun export(): Map<String, Pair<String, String>> = store.data.first().asMap().entries.filterNot { isRemovedKey(it.key.name) }.associate { (key, value) ->
         key.name to when (value) {
             is Boolean -> "boolean" to value.toString()
             is Int -> "int" to value.toString()
@@ -56,11 +67,12 @@ class SettingsRepository @Inject constructor(
         }
     }
 
-    /** Replaces all settings with a backup's. Unknown types are skipped. */
+    /** Replaces all settings with a backup's. Unknown types and the keys of removed features (old island backups) are skipped. */
     suspend fun restore(values: Map<String, Pair<String, String>>) {
         store.edit { prefs ->
             prefs.clear()
             values.forEach { (name, typed) ->
+                if (isRemovedKey(name)) return@forEach
                 val (type, v) = typed
                 runCatching {
                     when (type) {
@@ -138,7 +150,6 @@ class SettingsRepository @Inject constructor(
             mosqueBefore = this[K.remMosque] ?: r.mosqueBefore,
             mosqueBeforeMinutes = this[K.remMosqueMinutes] ?: r.mosqueBeforeMinutes,
             nextPrayerOngoing = this[K.remOngoing] ?: r.nextPrayerOngoing,
-            nextPrayerIsland = this[K.remIsland] ?: r.nextPrayerIsland,
             fasting = this[K.remFasting] ?: r.fasting,
             fastingTime = this[K.remFastingTime]?.let { LocalTime.ofSecondOfDay(it.toLong()) } ?: r.fastingTime,
             fastingWeekly = this[K.remFastingWeekly] ?: r.fastingWeekly,
@@ -148,34 +159,7 @@ class SettingsRepository @Inject constructor(
             islamicDatesTime = this[K.remIslamicDatesTime]?.let { LocalTime.ofSecondOfDay(it.toLong()) } ?: r.islamicDatesTime,
         )
         val m = d.memorize
-        val i = d.island
-        val island = IslandSettings(
-            heightDp = (this[K.islandHeight] ?: i.heightDp).coerceIn(IslandSettings.HEIGHT),
-            paddingDp = (this[K.islandPadding] ?: i.paddingDp).coerceIn(IslandSettings.PADDING),
-            fontSp = (this[K.islandFont] ?: i.fontSp).coerceIn(IslandSettings.FONT),
-            gapAdjustDp = (this[K.islandGap] ?: i.gapAdjustDp).coerceIn(IslandSettings.GAP),
-            offsetXDp = (this[K.islandX] ?: i.offsetXDp).coerceIn(IslandSettings.OFFSET_X),
-            offsetYDp = (this[K.islandY] ?: i.offsetYDp).coerceIn(IslandSettings.OFFSET_Y),
-            opacityPercent = (this[K.islandOpacity] ?: i.opacityPercent).coerceIn(IslandSettings.OPACITY),
-            right = enumOr(K.islandRight, i.right),
-            bigCard = this[K.islandBig] ?: i.bigCard,
-            bigCardLeadMinutes = (this[K.islandLead] ?: i.bigCardLeadMinutes).coerceIn(IslandSettings.LEAD),
-            hideInLandscape = this[K.islandLandscape] ?: i.hideInLandscape,
-            cardWidthDp = (this[K.islandCardWidth] ?: i.cardWidthDp).coerceIn(IslandSettings.CARD_WIDTH),
-            cardFontSp = (this[K.islandCardFont] ?: i.cardFontSp).coerceIn(IslandSettings.CARD_FONT),
-            cardSeconds = (this[K.islandCardSeconds] ?: i.cardSeconds).coerceIn(IslandSettings.CARD_SECONDS),
-            bigWidthDp = (this[K.islandBigWidth] ?: i.bigWidthDp).coerceIn(IslandSettings.BIG_WIDTH),
-            bigFontSp = (this[K.islandBigFont] ?: i.bigFontSp).coerceIn(IslandSettings.BIG_FONT),
-            bigSeconds = (this[K.islandBigSeconds] ?: i.bigSeconds).coerceIn(IslandSettings.BIG_SECONDS),
-            bigUntilPrayer = this[K.islandBigUntil] ?: i.bigUntilPrayer,
-            glow = this[K.islandGlow] ?: i.glow,
-            cardOffsetXDp = this[K.islandCardX]?.coerceIn(IslandSettings.OFFSET_X),
-            cardOffsetYDp = this[K.islandCardY]?.coerceIn(IslandSettings.OFFSET_Y),
-            bigOffsetXDp = this[K.islandBigX]?.coerceIn(IslandSettings.OFFSET_X),
-            bigOffsetYDp = this[K.islandBigY]?.coerceIn(IslandSettings.OFFSET_Y),
-        )
         return AppSettings(
-            island = island,
             themeMode = enumOr(K.theme, d.themeMode),
             colorTheme = colorTheme(),
             glassEffect = this[K.glassEffect] ?: d.glassEffect,
@@ -291,35 +275,6 @@ class SettingsEditor internal constructor(private val p: MutablePreferences) {
     var remMosque: Boolean by key(K.remMosque, false)
     var remMosqueMinutes: Int by key(K.remMosqueMinutes, 10)
     var remOngoing: Boolean by key(K.remOngoing, false)
-    var remIsland: Boolean by key(K.remIsland, false)
-    var islandHeight: Int by key(K.islandHeight, 36)
-    var islandPadding: Int by key(K.islandPadding, 14)
-    var islandFont: Int by key(K.islandFont, 12)
-    var islandGap: Int by key(K.islandGap, 0)
-    var islandX: Int by key(K.islandX, 0)
-    var islandY: Int by key(K.islandY, 0)
-    var islandOpacity: Int by key(K.islandOpacity, 100)
-    var islandRight: IslandRight by enumKey(K.islandRight, IslandRight.COUNTDOWN)
-    var islandBig: Boolean by key(K.islandBig, true)
-    var islandLead: Int by key(K.islandLead, 10)
-    var islandLandscape: Boolean by key(K.islandLandscape, true)
-    var islandCardWidth: Int by key(K.islandCardWidth, 340)
-    var islandCardFont: Int by key(K.islandCardFont, 26)
-    var islandCardSeconds: Int by key(K.islandCardSeconds, 10)
-    var islandBigWidth: Int by key(K.islandBigWidth, 340)
-    var islandBigFont: Int by key(K.islandBigFont, 30)
-    var islandBigSeconds: Int by key(K.islandBigSeconds, 60)
-    var islandBigUntil: Boolean by key(K.islandBigUntil, false)
-    var islandGlow: Boolean by key(K.islandGlow, true)
-
-    /** The card's and the alert's own place; null goes back to following the pill. */
-    fun setIslandCardPosition(x: Int?, y: Int?) = setPosition(K.islandCardX, x, K.islandCardY, y)
-    fun setIslandBigPosition(x: Int?, y: Int?) = setPosition(K.islandBigX, x, K.islandBigY, y)
-
-    private fun setPosition(kx: Preferences.Key<Int>, x: Int?, ky: Preferences.Key<Int>, y: Int?) {
-        if (x == null) p.remove(kx) else p[kx] = x
-        if (y == null) p.remove(ky) else p[ky] = y
-    }
     var remFasting: Boolean by key(K.remFasting, false)
     var remFastingWeekly: Boolean by key(K.remFastingWeekly, true)
     var remSilence: Boolean by key(K.remSilence, false)
@@ -432,30 +387,6 @@ internal object K {
     val remMosque = booleanPreferencesKey("rem_mosque")
     val remMosqueMinutes = intPreferencesKey("rem_mosque_minutes")
     val remOngoing = booleanPreferencesKey("rem_next_prayer_ongoing")
-    val remIsland = booleanPreferencesKey("rem_next_prayer_island")
-    val islandHeight = intPreferencesKey("island_height")
-    val islandPadding = intPreferencesKey("island_padding")
-    val islandFont = intPreferencesKey("island_font")
-    val islandGap = intPreferencesKey("island_gap")
-    val islandX = intPreferencesKey("island_x")
-    val islandY = intPreferencesKey("island_y")
-    val islandOpacity = intPreferencesKey("island_opacity")
-    val islandRight = stringPreferencesKey("island_right")
-    val islandBig = booleanPreferencesKey("island_big")
-    val islandLead = intPreferencesKey("island_lead")
-    val islandLandscape = booleanPreferencesKey("island_landscape")
-    val islandCardWidth = intPreferencesKey("island_card_width")
-    val islandCardFont = intPreferencesKey("island_card_font")
-    val islandCardSeconds = intPreferencesKey("island_card_seconds")
-    val islandBigWidth = intPreferencesKey("island_big_width")
-    val islandBigFont = intPreferencesKey("island_big_font")
-    val islandBigSeconds = intPreferencesKey("island_big_seconds")
-    val islandBigUntil = booleanPreferencesKey("island_big_until_prayer")
-    val islandGlow = booleanPreferencesKey("island_glow")
-    val islandCardX = intPreferencesKey("island_card_x")
-    val islandCardY = intPreferencesKey("island_card_y")
-    val islandBigX = intPreferencesKey("island_big_x")
-    val islandBigY = intPreferencesKey("island_big_y")
     val remFasting = booleanPreferencesKey("rem_fasting")
     val remFastingTime = intPreferencesKey("rem_fasting_time")
     val remFastingWeekly = booleanPreferencesKey("rem_fasting_weekly")
