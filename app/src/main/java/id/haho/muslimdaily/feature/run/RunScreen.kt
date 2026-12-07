@@ -29,6 +29,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -242,7 +243,10 @@ private fun RunBar(state: RunUiState, actions: RunActions, onPrevious: () -> Uni
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f),
                     )
-                    TextButton(onClick = actions.onDismissMarkHint) { Text(stringResource(R.string.dua_toggle_hint_dismiss)) }
+                    TextButton(
+                        onClick = actions.onDismissMarkHint,
+                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+                    ) { Text(stringResource(R.string.dua_toggle_hint_dismiss)) }
                 }
             }
             MarkRow(state, page, actions, onPrevious, onNext)

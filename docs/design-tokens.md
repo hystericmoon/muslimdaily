@@ -46,6 +46,14 @@ plain card over the worst backdrop), `onAccent` on the accent at 4.5:1 and `onAc
 container at 7:1, in every palette and mode. Used on Today only so far: the countdown on the Next card,
 the "Now" chip and the countdown on the next prayer row.
 
+## Text on the floating layer
+
+Floating glass (`Modifier.glassSurface`, tint alpha 0.78) takes text in `onSurface` or
+`onSurfaceVariant` only. `primary` on glass is allowed for icons and the selected-state indicator,
+never for body or label text (owner, 7 Dec 2026). `GlassContrastTest` checks the two text roles at
+4.5:1 and `primary` at 3:1 (WCAG 1.4.11) over black and white backdrops; sheets and dialogs are
+opaque and keep `primary` text at 4.5:1.
+
 ## Contrast checks
 
 ### TEAL light (seed #1F5F5B)

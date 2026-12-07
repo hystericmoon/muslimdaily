@@ -22,7 +22,7 @@ import org.junit.Test
 class GlassContrastTest {
 
     private val textRoles: (ColorScheme) -> List<Pair<String, Color>> = {
-        listOf("onSurface" to it.onSurface, "onSurfaceVariant" to it.onSurfaceVariant, "primary" to it.primary)
+        listOf("onSurface" to it.onSurface, "onSurfaceVariant" to it.onSurfaceVariant)
     }
 
     private fun floatingSurfaces(scheme: ColorScheme, tier: GlassTier): List<Pair<String, Color>> = when (tier) {
@@ -40,11 +40,15 @@ class GlassContrastTest {
                     val r = ratio(text, surface)
                     assertTrue("$mode $tier floating/$name $where: %.2f:1".format(r), r >= 4.5)
                 }
+                // Owner decision, 7 Dec 2026: `primary` on glass is only for icons and the selected-state
+                // indicator, never text, so it needs the non-text bar (WCAG 1.4.11), 3:1.
+                val icon = ratio(scheme.primary, surface)
+                assertTrue("$mode $tier floating/primary (icon) $where: %.2f:1".format(icon), icon >= 3.0)
             }
         }
         // Sheets and dialogs are opaque (own window, nothing to sample).
         val g = glassColors(scheme, dark)
-        for ((name, text) in textRoles(scheme)) {
+        for ((name, text) in textRoles(scheme) + ("primary" to scheme.primary)) {
             val r = ratio(text, g.sheet)
             assertTrue("$mode sheet/$name: %.2f:1".format(r), r >= 4.5)
         }

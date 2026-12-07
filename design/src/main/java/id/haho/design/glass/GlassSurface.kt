@@ -17,12 +17,11 @@ import com.kyant.backdrop.effects.lens
 import id.haho.design.theme.HahoTheme
 
 /**
- * Alpha of the `surfaceContainer` tint over the blurred backdrop. Raised from the planned 0.72:
- * text roles (`primary` worst, then `onSurfaceVariant`) must reach 4.5:1 over a pure black and a
- * pure white backdrop for every theme (GlassContrastTest). 0.78 passes without `primary`; 0.91 is
- * the smallest value that passes with it.
+ * Alpha of the `surfaceContainer` tint over the blurred backdrop (owner, 7 Dec 2026: 0.78, so the
+ * blur reads clearly). `onSurface` and `onSurfaceVariant` reach 4.5:1 over black and white at this
+ * value; `primary` does not, hence the text rule on [glassSurface]. See GlassContrastTest.
  */
-const val GlassTintAlpha = 0.92f
+const val GlassTintAlpha = 0.78f
 
 private val BlurRadius = 20.dp
 private val LensHeight = 8.dp
@@ -43,6 +42,10 @@ fun glassRim(dark: Boolean): Brush =
  * - BLUR: the same without the bending;
  * - SOLID (or no [LocalGlassBackdrop]): an opaque `surfaceContainer`.
  * All three share the 1 dp rim and a soft shadow.
+ *
+ * Text rule for the floating layer (owner, 7 Dec 2026): text on glass uses `onSurface` or
+ * `onSurfaceVariant` only. `primary` on glass is for icons and the selected-state indicator, never
+ * for body or label text.
  */
 @Composable
 fun Modifier.glassSurface(
