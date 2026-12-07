@@ -76,11 +76,13 @@ class ExtendedColorsContrastTest {
             check("$mode onAccent/accent", c.onAccent, c.accent, 4.5)
             // AA (4.5:1), the project rule; the old 7:1 bar suited the generated accent (owner approved, 7 Dec 2026).
             check("$mode onAccentContainer/accentContainer", c.onAccentContainer, c.accentContainer, 4.5)
-            // Floating glass over black and white, and the opaque sheet.
+            // Floating glass over black and white, and the opaque sheet. On glass the accent is only
+            // an icon/indicator colour, never text (owner decision 7 Dec 2026, see glassSurface), so
+            // it needs the non-text 3:1 (WCAG 1.4.11), like primary in GlassContrastTest.
             val g = glassColors(scheme, dark)
             for (behind in listOf(Color.Black, Color.White)) {
                 val glass = scheme.surfaceContainer.copy(alpha = GlassTintAlpha).compositeOver(behind)
-                check("$mode accent/glass over $behind", c.accent, glass, 4.5)
+                check("$mode accent/glass over $behind", c.accent, glass, 3.0)
             }
             check("$mode accent/sheet", c.accent, g.sheet, 4.5)
             check("$mode accent/tinted", c.accent, g.tinted, 4.5)
