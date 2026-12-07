@@ -2,10 +2,7 @@ package id.haho.muslimdaily.feature.duas.library
 
 import id.haho.design.glass.dockBottom
 import androidx.annotation.DrawableRes
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.material3.Button
@@ -102,8 +99,6 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
-import id.haho.design.component.ListGroup
-import id.haho.design.component.ListGroupItem
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.core.model.DuaCategory
 import id.haho.muslimdaily.core.model.DuaEvent
@@ -326,33 +321,38 @@ fun DuaLibraryContent(
         val header = @Composable { modifier: Modifier ->
             Column(modifier, verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
                 if (nowCard != null) NowSection(nowCard, onOpen = { onOpenEvent(nowCard.event.id) }, onStart = { onStartEvent(nowCard.event.id) })
-                TasbihRow(onOpenTasbih)
+                // In the grid the counter is a tile of its own; on the routines tab it sits here, one tile wide.
+                if (routines != null && tab == LibraryTab.MINE) TasbihTileRow(onOpenTasbih)
                 if (routines != null) LibraryTabs(tab, onTab)
             }
         }
         if (routines != null && tab == LibraryTab.MINE) {
             MyRoutines(routines, previews, routineActions, onBrowse = { onTab(LibraryTab.ALL) }, header = header)
         } else {
-            CategoryGrid(categories, onOpenCategory, header)
+            CategoryGrid(categories, onOpenCategory, onOpenTasbih, header)
         }
     }
 }
 
-/** The Tasbih counter: one grouped-list row with its icon, name and hint. One button for TalkBack. */
+/** The counter as one tile, the size of a grid tile, for the routines tab. */
 @Composable
-private fun TasbihRow(onClick: () -> Unit) {
-    ListGroup {
-        custom { shape ->
-            ListGroupItem(
-                shape = shape,
-                onClick = onClick,
-                modifier = Modifier.semantics(mergeDescendants = true) {},
-                headline = { Text(stringResource(R.string.dhikr_open)) },
-                supporting = { Text(stringResource(R.string.dhikr_tap)) },
-                leading = { Icon(painterResource(R.drawable.ic_touch_app), null, tint = MaterialTheme.colorScheme.primary) },
-            )
-        }
+private fun TasbihTileRow(onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
+        TasbihTile(onClick, Modifier.weight(1f))
+        Spacer(Modifier.weight(1f))
     }
+}
+
+/** The Tasbih counter: a tile like the categories, with its icon, name and hint. One button for TalkBack. */
+@Composable
+private fun TasbihTile(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    LibraryTile(
+        icon = R.drawable.ic_touch_app,
+        title = stringResource(R.string.dhikr_open),
+        meta = stringResource(R.string.dhikr_tap),
+        onClick = onClick,
+        modifier = modifier,
+    )
 }
 
 /** "Sekarang" over the card for the time of day. */
@@ -511,12 +511,19 @@ private fun MyRoutines(
     }
 }
 
-/** The library as a two-column grid of categories (one column at large text, so labels keep whole words). */
+/**
+ * The library as a grid of tiles: the counter first, then the categories. Two columns (one at large
+ * text, so labels keep whole words). Rows are laid out by hand so every tile in a row has the
+ * height of the tallest one; all tiles share one minimum height.
+ */
 @Composable
-private fun CategoryGrid(categories: List<DuaCategory>, onOpen: (String) -> Unit, header: @Composable (Modifier) -> Unit) {
+private fun CategoryGrid(categories: List<DuaCategory>, onOpen: (String) -> Unit, onOpenTasbih: () -> Unit, header: @Composable (Modifier) -> Unit) {
     val columns = if (isLargeFontScale()) 1 else 2
-    LazyVerticalGrid(
-        columns = GridCells.Fixed(columns),
+    val tiles = buildList<@Composable (Modifier) -> Unit> {
+        add { m -> TasbihTile(onOpenTasbih, m) }
+        categories.forEach { category -> add { m -> CategoryTile(category, { onOpen(category.id) }, m) } }
+    }
+    LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(
             start = HahoTheme.dimens.screenGutter,
@@ -524,11 +531,18 @@ private fun CategoryGrid(categories: List<DuaCategory>, onOpen: (String) -> Unit
             top = HahoTheme.spacing.xs,
             bottom = dockBottom() + HahoTheme.spacing.xxl,
         ),
-        horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
-        item(key = "header", span = { GridItemSpan(maxLineSpan) }) { header(Modifier) }
-        items(categories, key = { it.id }) { category -> CategoryTile(category, { onOpen(category.id) }, Modifier.fillMaxHeight()) }
+        item(key = "header") { header(Modifier) }
+        itemsIndexed(tiles.chunked(columns)) { _, row ->
+            Row(
+                Modifier.fillMaxWidth().height(IntrinsicSize.Max),
+                horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
+            ) {
+                row.forEach { tile -> tile(Modifier.weight(1f).fillMaxHeight()) }
+                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
     }
 }
 
@@ -538,25 +552,33 @@ private fun CategoryTile(category: DuaCategory, onClick: () -> Unit, modifier: M
     val occasions = pluralStringResource(R.plurals.library_event_count, category.events.size, category.events.size)
     val duaTotal = category.events.sumOf { it.duaCount }
     val duas = pluralStringResource(R.plurals.duas_in_event, duaTotal, duaTotal)
+    LibraryTile(
+        icon = categoryIcon(category.id),
+        title = category.label,
+        meta = stringResource(R.string.library_category_meta, occasions, duas),
+        onClick = onClick,
+        modifier = modifier,
+    )
+}
+
+/** One tile of the library grid: icon, title and a muted line. Text wraps; the tile grows, never clips. */
+@Composable
+private fun LibraryTile(@DrawableRes icon: Int, title: String, meta: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Surface(
         onClick = onClick,
         shape = WaslTileShape,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         border = BorderStroke(HahoTheme.dimens.divider, MaterialTheme.colorScheme.outlineVariant),
-        modifier = modifier.fillMaxWidth().semantics { role = Role.Button },
+        modifier = modifier.fillMaxWidth().semantics(mergeDescendants = true) { role = Role.Button },
     ) {
         Column(
-            Modifier.heightIn(min = 112.dp).padding(HahoTheme.spacing.lg),
+            Modifier.fillMaxHeight().heightIn(min = 112.dp).padding(HahoTheme.spacing.lg),
             verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
         ) {
-            IconTile(categoryIcon(category.id))
+            IconTile(icon)
             Column(verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xxs)) {
-                Text(category.label, style = MaterialTheme.typography.titleSmall)
-                Text(
-                    stringResource(R.string.library_category_meta, occasions, duas),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                Text(title, style = MaterialTheme.typography.titleSmall)
+                Text(meta, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

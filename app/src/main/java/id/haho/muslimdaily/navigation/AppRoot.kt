@@ -52,8 +52,11 @@ import id.haho.design.motion.rememberMorph
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.notifications.Destination
 
-/** Routes that take the whole screen (focus modes) and hide the dock. */
-private val immersiveRoutes = listOf(RunRoute::class, MemorizeSessionRoute::class, ListenOnlyRoute::class)
+/**
+ * Routes that take the whole screen (focus modes) and hide the dock. The dua page is one: its player
+ * bar takes the dock's place at the bottom edge.
+ */
+internal val immersiveRoutes = listOf(RunRoute::class, MemorizeSessionRoute::class, ListenOnlyRoute::class, DuaDetailRoute::class)
 
 @Composable
 fun AppRoot(
