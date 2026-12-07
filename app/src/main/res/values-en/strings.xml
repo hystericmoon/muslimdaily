@@ -101,7 +101,6 @@
     <string name="today_change_method">Change calculation</string>
     <string name="today_location_chip">Location: %s</string>
     <string name="today_location_chip_gps">Location: %s, GPS, exact</string>
-    <string name="today_gps_exact">GPS, exact</string>
     <string name="today_places_change">Change location</string>
     <string name="today_places_title">Choose location</string>
     <string name="today_places_gps">Current location (GPS)</string>
@@ -309,6 +308,7 @@
     <string name="dua_virtue">Virtue</string>
     <string name="dua_no_audio">Audio for this dua is not available yet.</string>
     <string name="audio_failed">The audio couldn\'t be played. Try again; if it keeps failing, report it from the dua\'s page.</string>
+    <string name="dua_toggle_hint_body">Memorize: add the dua to Memorize to review it. Save: save the dua to a routine.</string>
     <string name="dua_toggle_hint_dismiss">Got it</string>
     <string name="memorize_add_label">Add to Memorize</string>
     <string name="memorize_state_in">in Memorize</string>

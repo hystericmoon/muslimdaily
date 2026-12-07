@@ -3,6 +3,16 @@ package id.haho.muslimdaily.feature.salat
 import id.haho.design.component.ActionButtonGroup
 import id.haho.design.component.ActionButtonKind
 import id.haho.design.glass.dockBottom
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
+import id.haho.design.component.ExpressiveScreen
+import id.haho.design.glass.Glass
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -183,10 +193,9 @@ fun SalatRoute(
 }
 
 /**
- * The Shalat tab: the place chip, the whole day's schedule and the prayer tools. The large
- * title collapses on scroll.
+ * The Shalat tab: a compact top bar with the place chip, the four prayer tools on top (a 2x2 grid
+ * that shrinks to one row of icons once the list scrolls) and the whole day's schedule.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SalatScreen(
     state: TodayUiState,
@@ -198,58 +207,86 @@ fun SalatScreen(
     initialPlaceSheet: Boolean = false,
     /** Opens a prayer's sheet at once, for previews and screenshots. */
     initialSheet: PrayerTimeSlot? = null,
+    /** Starts with the list scrolled down to this item, for screenshots of the collapsed tools. */
+    initialScrollItem: Int = 0,
 ) {
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     var placesOpen by rememberSaveable { mutableStateOf(initialPlaceSheet) }
     var sheetFor by rememberSaveable { mutableStateOf(initialSheet) }
-    Scaffold(
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        topBar = {
-            LargeTopAppBar(
-                title = { Text(stringResource(R.string.nav_salat), modifier = Modifier.semantics { heading() }) },
-                actions = { SettingsGearButton(actions.onOpenSettings) },
-                scrollBehavior = scrollBehavior,
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color.Transparent,
-                    scrolledContainerColor = Color.Transparent,
-                ),
-            )
+    ExpressiveScreen(
+        title = stringResource(R.string.nav_salat),
+        compact = true,
+        toastState = toastState,
+        actions = {
+            (state as? TodayUiState.Ready)?.let { PlaceChip(it.data) { placesOpen = true } }
+            SettingsGearButton(actions.onOpenSettings)
         },
-        snackbarHost = { id.haho.design.glass.GlassToastHost(toastState) },
-        contentWindowInsets = WindowInsets(0),
-        containerColor = Color.Transparent,
-    ) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding), horizontalAlignment = Alignment.CenterHorizontally) {
-            when (state) {
-                TodayUiState.Loading -> Unit
-                TodayUiState.NoLocation -> NoLocation(actions)
-                is TodayUiState.Ready -> {
-                    val focus = remember { FocusRequester() }
-                    LazyColumn(
-                        Modifier.widthIn(max = HahoTheme.dimens.maxContentWidth).fillMaxSize(),
-                        contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl),
-                    ) {
-                        item(key = "place") { PlaceChip(state.data) { placesOpen = true } }
-                        scheduleItems(state.data, actions, { sheetFor = it }, focus)
-                        tileItems(tiles, actions)
+    ) {
+        when (state) {
+            TodayUiState.Loading -> Unit
+            TodayUiState.NoLocation -> NoLocation(actions)
+            is TodayUiState.Ready -> {
+                val focus = remember { FocusRequester() }
+                val listState = rememberLazyListState(initialFirstVisibleItemIndex = initialScrollItem)
+                val tools = salatTools(tiles, actions)
+                val motion = HahoTheme.motion
+                // Scroll-driven 0..1; the spring smooths it, and snaps when animations are off.
+                val raw by remember {
+                    derivedStateOf {
+                        val gridHeight = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 0 }?.size ?: 0
+                        collapseProgress(listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset, gridHeight * COLLAPSE_RANGE_SHARE)
                     }
-                    sheetFor?.let { slot ->
-                        state.data.rows.firstOrNull { it.slot == slot }?.let { row ->
-                            PrayerSheet(row, state.data, actions) { sheetFor = null }
-                        }
-                    }
-                    if (placesOpen) {
-                        PlacesSheet(
-                            gps = state.data.gps,
-                            places = places,
-                            onUseGps = actions.onUseGps,
-                            onSwitchPlace = actions.onSwitchPlace,
-                            onManage = actions.onOpenLocation,
-                            travelMode = state.data.travelMode,
-                            onSetTravelMode = actions.onSetTravelMode,
-                            onDismiss = { placesOpen = false },
+                }
+                val progress = animateFloatAsState(raw, motion.track(), label = "salat tools collapse")
+                val collapsed by remember { derivedStateOf { raw > 0.5f } }
+                Box(Modifier.fillMaxSize()) {
+                    // The compact row floats over the list; the 2x2 grid (the list's first item) fades out as it fills in.
+                    if (progress.value > 0.01f) {
+                        ToolRow(
+                            tools,
+                            enabled = collapsed,
+                            modifier = Modifier
+                                .align(Alignment.TopCenter)
+                                .zIndex(1f)
+                                .graphicsLayer {
+                                    alpha = progress.value
+                                    translationY = (progress.value - 1f) * 12.dp.toPx()
+                                }
+                                .background(Glass.colors.chrome)
+                                .then(if (collapsed) Modifier else Modifier.clearAndSetSemantics {}),
                         )
                     }
+                    LazyColumn(
+                        Modifier.fillMaxSize(),
+                        state = listState,
+                        contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl),
+                    ) {
+                        item(key = "tools") {
+                            ToolGrid(
+                                tools,
+                                Modifier
+                                    .graphicsLayer { alpha = 1f - progress.value }
+                                    .then(if (collapsed) Modifier.clearAndSetSemantics {} else Modifier),
+                            )
+                        }
+                        scheduleItems(state.data, actions, { sheetFor = it }, focus)
+                    }
+                }
+                sheetFor?.let { slot ->
+                    state.data.rows.firstOrNull { it.slot == slot }?.let { row ->
+                        PrayerSheet(row, state.data, actions) { sheetFor = null }
+                    }
+                }
+                if (placesOpen) {
+                    PlacesSheet(
+                        gps = state.data.gps,
+                        places = places,
+                        onUseGps = actions.onUseGps,
+                        onSwitchPlace = actions.onSwitchPlace,
+                        onManage = actions.onOpenLocation,
+                        travelMode = state.data.travelMode,
+                        onSetTravelMode = actions.onSetTravelMode,
+                        onDismiss = { placesOpen = false },
+                    )
                 }
             }
         }
@@ -258,7 +295,7 @@ fun SalatScreen(
 
 @Composable
 private fun NoLocation(actions: TodayActions) {
-    LazyColumn(Modifier.widthIn(max = HahoTheme.dimens.maxContentWidth).fillMaxSize(), contentPadding = PaddingValues(bottom = dockBottom())) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = dockBottom())) {
         item(key = "location") {
             EmptyState(
                 icon = R.drawable.ic_location_on,
@@ -271,7 +308,7 @@ private fun NoLocation(actions: TodayActions) {
     }
 }
 
-/** The place chip (filled with a suitcase while Travel is on); it opens the places sheet. */
+/** The place chip for the top bar (filled with a suitcase while Travel is on); it opens the places sheet. */
 @Composable
 private fun PlaceChip(data: TodayData, onOpenPlaces: () -> Unit) {
     val changeLocation = stringResource(R.string.today_places_change)
@@ -283,103 +320,33 @@ private fun PlaceChip(data: TodayData, onOpenPlaces: () -> Unit) {
         },
         data.locationName,
     )
-    Column(Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.xs)) {
-        AssistChip(
-            onClick = onOpenPlaces,
-            border = if (data.travelMode) null else assistChipBorder(),
-            colors = if (data.travelMode) {
-                AssistChipDefaults.assistChipColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    labelColor = MaterialTheme.colorScheme.onPrimary,
-                    leadingIconContentColor = MaterialTheme.colorScheme.onPrimary,
-                )
-            } else {
-                AssistChipDefaults.assistChipColors()
-            },
-            // The chip's description already names the place; the visible name is not read twice.
-            label = {
-                val name = if (data.travelMode) stringResource(R.string.today_chip_travel, data.locationName) else data.locationName
-                Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.clearAndSetSemantics {})
-            },
-            leadingIcon = {
-                Icon(
-                    painterResource(if (data.travelMode) R.drawable.ic_luggage else R.drawable.ic_location_on),
-                    null,
-                    Modifier.size(textIconSize()),
-                )
-            },
-            modifier = Modifier.semantics {
-                contentDescription = description
-                onClick(label = changeLocation) { onOpenPlaces(); true }
-            },
-        )
-        if (data.gps) {
-            Text(
-                stringResource(R.string.today_gps_exact),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(start = HahoTheme.spacing.sm, top = HahoTheme.spacing.xs).clearAndSetSemantics {},
+    AssistChip(
+        onClick = onOpenPlaces,
+        border = if (data.travelMode) null else assistChipBorder(),
+        colors = if (data.travelMode) {
+            AssistChipDefaults.assistChipColors(
+                containerColor = MaterialTheme.colorScheme.primary,
+                labelColor = MaterialTheme.colorScheme.onPrimary,
+                leadingIconContentColor = MaterialTheme.colorScheme.onPrimary,
             )
-        }
-    }
-}
-
-/** The 2x2 grid of prayer tools under the schedule. */
-private fun LazyListScope.tileItems(tiles: SalatTiles?, actions: TodayActions) {
-    item(key = "tiles") {
-        val gap = HahoTheme.spacing.sm
-        val month = tiles?.let { DateTimeFormatter.ofPattern("LLLL yyyy", AppLocale).format(it.today) }.orEmpty()
-        val fastStatus = when {
-            tiles == null -> ""
-            tiles.tomorrowFasts.isEmpty() -> stringResource(R.string.fasting_none)
-            else -> {
-                val res = LocalResources.current
-                stringResource(R.string.salat_fasting_tomorrow, tiles.tomorrowFasts.joinToString(", ") { res.getString(it.labelRes()) })
-            }
-        }
-        Column(
-            Modifier.padding(start = HahoTheme.dimens.screenGutter, end = HahoTheme.dimens.screenGutter, top = HahoTheme.spacing.md),
-            verticalArrangement = Arrangement.spacedBy(gap),
-        ) {
-            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(gap)) {
-                SalatTile(R.drawable.ic_schedule, stringResource(R.string.timetable_open), month, actions.onOpenTimetable, Modifier.weight(1f).fillMaxHeight())
-                SalatTile(
-                    R.drawable.ic_explore,
-                    stringResource(R.string.qibla_open),
-                    tiles?.qiblaBearing?.let { stringResource(R.string.salat_qibla_status, it) } ?: stringResource(R.string.qibla_title),
-                    actions.onOpenQibla,
-                    Modifier.weight(1f).fillMaxHeight(),
-                )
-            }
-            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(gap)) {
-                SalatTile(R.drawable.ic_mosque, stringResource(R.string.mosque_open), stringResource(R.string.salat_mosque_status), actions.onOpenMosques, Modifier.weight(1f).fillMaxHeight())
-                SalatTile(R.drawable.ic_calendar_month, stringResource(R.string.fasting_open), fastStatus, actions.onOpenFasting, Modifier.weight(1f).fillMaxHeight())
-            }
-        }
-    }
-}
-
-/** One tool: icon, name and a line of status, on an opaque outlined card. A single button for TalkBack. */
-@Composable
-private fun SalatTile(
-    @DrawableRes icon: Int,
-    label: String,
-    status: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    OutlinedCard(
-        onClick = onClick,
-        modifier = modifier.heightIn(min = HahoTheme.dimens.minTouchTarget).semantics(mergeDescendants = true) { role = Role.Button },
-    ) {
-        Column(Modifier.fillMaxSize().padding(HahoTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
-            Icon(painterResource(icon), null, tint = MaterialTheme.colorScheme.primary)
-            Column {
-                Text(label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                if (status.isNotEmpty()) {
-                    Text(status, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-        }
-    }
+        } else {
+            AssistChipDefaults.assistChipColors()
+        },
+        // The chip's description already names the place; the visible name is not read twice.
+        label = {
+            val name = if (data.travelMode) stringResource(R.string.today_chip_travel, data.locationName) else data.locationName
+            Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.clearAndSetSemantics {})
+        },
+        leadingIcon = {
+            Icon(
+                painterResource(if (data.travelMode) R.drawable.ic_luggage else R.drawable.ic_location_on),
+                null,
+                Modifier.size(textIconSize()),
+            )
+        },
+        modifier = Modifier.widthIn(max = 170.dp).semantics {
+            contentDescription = description
+            onClick(label = changeLocation) { onOpenPlaces(); true }
+        },
+    )
 }

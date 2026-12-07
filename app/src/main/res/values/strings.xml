@@ -99,7 +99,6 @@
     <string name="today_change_method">Ubah perhitungan</string>
     <string name="today_location_chip">Lokasi: %s</string>
     <string name="today_location_chip_gps">Lokasi: %s, GPS, tepat</string>
-    <string name="today_gps_exact">GPS, tepat</string>
     <string name="today_places_change">Ganti lokasi</string>
     <string name="today_places_title">Pilih lokasi</string>
     <string name="today_places_gps">Lokasi saat ini (GPS)</string>
@@ -302,6 +301,7 @@
     <string name="dua_virtue">Keutamaan</string>
     <string name="dua_no_audio">Audio untuk doa ini belum tersedia.</string>
     <string name="audio_failed">Audio tidak dapat diputar. Coba lagi; bila tetap gagal, laporkan dari halaman doa.</string>
+    <string name="dua_toggle_hint_body">Hafalkan: tambahkan doa ke Hafalan untuk diulang. Simpan: simpan doa ke rangkaian.</string>
     <string name="dua_toggle_hint_dismiss">Mengerti</string>
     <string name="memorize_add_label">Tambah ke hafalan</string>
     <string name="memorize_state_in">ada di hafalan</string>

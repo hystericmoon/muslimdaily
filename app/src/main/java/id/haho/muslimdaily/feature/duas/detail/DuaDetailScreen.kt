@@ -76,6 +76,7 @@ import id.haho.muslimdaily.feature.duas.components.CountBadge
 import id.haho.muslimdaily.feature.duas.components.DuaTranslations
 import id.haho.muslimdaily.feature.duas.components.PhraseLines
 import id.haho.muslimdaily.feature.duas.components.PlayerBar
+import id.haho.muslimdaily.feature.duas.components.DuaToggleHint
 import androidx.compose.material3.AlertDialog
 import id.haho.design.glass.ToastDuration
 import id.haho.design.glass.ToastResult
@@ -250,7 +251,8 @@ fun DuaDetailContent(state: DuaDetailState, actions: DuaDetailActions, fullEntry
         if (!dua.isRecitable) InfoNote(stringResource(R.string.dua_reading_card), icon = R.drawable.ic_menu_book)
         DuaTranslations(dua, state.prefs)
         SourceRow(dua)
-        DuaActions(
+        DuaToggleHint(show = state.showToggleHint && dua.isRecitable, onDismiss = actions.onDismissToggleHint) {
+          DuaActions(
             recitable = dua.isRecitable,
             inHifz = state.inHifz,
             saved = state.routines.any { dua.id in it.duaIds },
@@ -258,7 +260,8 @@ fun DuaDetailContent(state: DuaDetailState, actions: DuaDetailActions, fullEntry
             onSave = { routineSheet = true },
             onShare = actions.onShare,
             onReport = actions.onReport,
-        )
+          )
+        }
         if (dua.footnote.isNotBlank()) Footnote(dua)
         if (dua.arabicFull.isNotBlank()) FullEntry(dua, state.prefs, fullEntryOpen)
         NoteCard(state.note, actions.onSaveNote)
