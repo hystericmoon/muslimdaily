@@ -32,7 +32,7 @@ Motion runs the same on every version. With system animations off, it snaps to t
 
 ## Steps (one PR each, in this order)
 
-Each PR re-records screenshots (Screenshots workflow) and adds itself to the 1.30.0
+Each PR re-records screenshots (CI records them) and adds itself to the 1.30.0
 what's-new draft. Model per `CLAUDE.md`: cross-module work Opus, specified UI work Sonnet.
 
 1. **Theme reset** (design module, Opus). Default `Typography`. Remove the eight old palettes,
