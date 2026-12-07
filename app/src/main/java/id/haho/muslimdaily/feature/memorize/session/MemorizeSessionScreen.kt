@@ -4,9 +4,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.graphics.Color
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.role
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
@@ -40,9 +38,13 @@ import id.haho.muslimdaily.core.designsystem.component.GlassBarHost
 import id.haho.muslimdaily.feature.duas.components.FollowPhrase
 import id.haho.muslimdaily.feature.duas.components.rememberFollowPhrase
 import id.haho.muslimdaily.core.designsystem.component.GlassBarSurface
-import id.haho.design.glass.GlassOutlinedButton
-import id.haho.design.glass.GlassTonalButton
-import id.haho.design.glass.GlassButton
+import id.haho.design.glass.LiquidSegmented
+import id.haho.design.component.ActionButtonGroup
+import id.haho.design.component.ActionButtonKind
+import id.haho.design.component.ExpressiveTopBar
+import id.haho.design.component.ListGroup
+import id.haho.design.component.ListGroupItem
+import id.haho.design.component.isLargeFontScale
 import id.haho.muslimdaily.feature.duas.components.WaslCard
 import id.haho.muslimdaily.feature.duas.components.WaslTileShape
 import android.view.accessibility.AccessibilityManager
@@ -55,7 +57,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -222,10 +223,21 @@ fun MemorizeSessionScreen(
     // Reading display: dua layout, progress line, translation and text size, from the top bar on every step.
     var readingSheet by rememberSaveable { mutableStateOf(false) }
     if (readingSheet) ReadingSheet(state.appSettings, actions.onUpdateReading, layoutAppliesNot = state.step == Step.RECALL) { readingSheet = false }
-    BoxWithConstraints(Modifier.fillMaxSize().statusBarsPadding()) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
         val dockMax = maxHeight * DOCK_MAX_SHARE
         Column(Modifier.fillMaxSize()) {
-            SessionTopBar(state, actions, meaning, onReading = { readingSheet = true }) { meaning = !meaning }
+            SessionTopBar(state, actions, onReading = { readingSheet = true })
+            // At 150% text the bar drops its subtitle, so the position is shown here instead (nothing is lost).
+            val position = positionText(state)
+            if (position != null && isLargeFontScale()) {
+                Text(
+                    position,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter),
+                )
+            }
+            if (offersMeaning(state)) CueMeaningLink(meaning) { meaning = !meaning }
             StepProgress(state.step)
             // The dock starts collapsed on every step: the step's main action and status stay in view, the chevron opens
             // the rest. Back closes it first. At 200% font the open dock takes at most 60% of the screen and scrolls inside.
@@ -272,19 +284,23 @@ private const val DOCK_MAX_SHARE = 0.6f
 /** Where the recital cue's meaning is offered: wherever the text is hidden. */
 private fun offersMeaning(state: MemorizeUiState) = state.step == Step.RECALL
 
+/** "2 of 19" when the dua is one of a queue (a review), else nothing. */
 @Composable
-private fun SessionTopBar(state: MemorizeUiState, actions: MemorizeActions, meaning: Boolean, onReading: () -> Unit, onMeaning: () -> Unit) {
+private fun positionText(state: MemorizeUiState): String? =
+    if (state.positionOf > 1 && state.position > 0) stringResource(R.string.memorize_position, state.position, state.positionOf) else null
+
+/** The dua is the heading of a compact reading bar; its place in the queue is the subtitle. */
+@Composable
+private fun SessionTopBar(state: MemorizeUiState, actions: MemorizeActions, onReading: () -> Unit) {
     var menu by remember { mutableStateOf(false) }
-    Column(Modifier.fillMaxWidth()) {
-        // The bar is the same on every Memorize screen; the dua is the heading under it.
-        Row(Modifier.fillMaxWidth().padding(horizontal = HahoTheme.spacing.xs), verticalAlignment = Alignment.CenterVertically) {
+    ExpressiveTopBar(
+        title = state.eventLabel,
+        subtitle = positionText(state),
+        compact = true,
+        navigationIcon = {
             IconButton(onClick = actions.onClose) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.action_close)) }
-            Text(
-                stringResource(R.string.memorize_session_title),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.weight(1f),
-            )
+        },
+        actions = {
             IconButton(onClick = onReading) {
                 Icon(painterResource(R.drawable.ic_text_fields), stringResource(R.string.dua_reading_settings))
             }
@@ -301,35 +317,27 @@ private fun SessionTopBar(state: MemorizeUiState, actions: MemorizeActions, mean
                     )
                 }
             }
-        }
-        Column(Modifier.padding(horizontal = HahoTheme.dimens.screenGutter).semantics(mergeDescendants = true) { heading() }) {
-            Text(state.eventLabel, style = MaterialTheme.typography.titleLarge)
-            if (state.positionOf > 1 && state.position > 0) {
-                Text(
-                    stringResource(R.string.memorize_position, state.position, state.positionOf),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-        if (offersMeaning(state)) {
-            // The cue is the heading; its meaning is one tap away, on its own line so it never breaks inside the word.
-            val shown = stringResource(if (meaning) R.string.memorize_dock_state_expanded else R.string.memorize_dock_state_collapsed)
-            Text(
-                stringResource(R.string.memorize_cue_meaning),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary,
-                textDecoration = TextDecoration.Underline,
-                softWrap = false,
-                modifier = Modifier
-                    .padding(start = HahoTheme.dimens.screenGutter - HahoTheme.spacing.sm)
-                    .clickable(role = Role.Button, onClick = onMeaning)
-                    .minimumInteractiveComponentSize()
-                    .padding(horizontal = HahoTheme.spacing.sm)
-                    .semantics { stateDescription = shown },
-            )
-        }
-    }
+        },
+    )
+}
+
+/** The cue is the heading; its meaning is one tap away, on its own line so it never breaks inside the word. */
+@Composable
+private fun CueMeaningLink(meaning: Boolean, onMeaning: () -> Unit) {
+    val shown = stringResource(if (meaning) R.string.memorize_dock_state_expanded else R.string.memorize_dock_state_collapsed)
+    Text(
+        stringResource(R.string.memorize_cue_meaning),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.primary,
+        textDecoration = TextDecoration.Underline,
+        softWrap = false,
+        modifier = Modifier
+            .padding(start = HahoTheme.dimens.screenGutter - HahoTheme.spacing.sm)
+            .clickable(role = Role.Button, onClick = onMeaning)
+            .minimumInteractiveComponentSize()
+            .padding(horizontal = HahoTheme.spacing.sm)
+            .semantics { stateDescription = shown },
+    )
 }
 
 @Composable
@@ -342,7 +350,7 @@ private fun SessionNavBar(selected: Step, onStep: (Step) -> Unit) {
                 onClick = { onStep(step) },
                 icon = { Icon(painterResource(step.iconRes()), null) },
                 label = { NavLabel(stringResource(step.labelRes())) },
-                colors = NavigationBarItemDefaults.colors(indicatorColor = g.tinted),
+                colors = NavigationBarItemDefaults.colors(indicatorColor = MaterialTheme.colorScheme.secondaryContainer),
             )
         }
     }
@@ -445,7 +453,7 @@ internal fun ArabicCard(
 }
 
 /**
- * "Step 2 of 4 · Build" with a four-segment bar: the current step is gold, finished steps are the accent, the rest are
+ * "Step 2 of 4 · Build" with a four-segment bar: the current step is the "now" colour (tertiary), finished steps are secondary, the rest are
  * quiet. The words carry the step (the bar is decorative); the label is a live region so each change is announced.
  */
 @Composable
@@ -470,8 +478,8 @@ private fun StepProgress(step: Step) {
                         .height(4.dp)
                         .background(
                             when {
-                                s == step -> HahoTheme.wasl.gold
-                                s.ordinal < step.ordinal -> MaterialTheme.colorScheme.primary
+                                s == step -> MaterialTheme.colorScheme.tertiary
+                                s.ordinal < step.ordinal -> MaterialTheme.colorScheme.secondary
                                 else -> MaterialTheme.colorScheme.surfaceContainerHighest
                             },
                             CircleShape,
@@ -701,29 +709,32 @@ private fun AbLoop(state: MemorizeUiState, actions: MemorizeActions, awaitingSec
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         )
-        phrases.forEachIndexed { i, phrase ->
-            PhraseRow(
-                number = i + 1,
-                text = phrase.text,
-                isQuran = state.dua.isQuran,
-                inRange = i in state.ab,
-                isFrom = i == state.ab.first,
-                isTo = i == state.ab.last && !awaitingSecond,
-                onClick = {
-                    val next = selection.tap(i)
-                    actions.onSetAb(next.range)
-                    onAwaiting(next.awaitingSecond)
-                },
-            )
+        ListGroup {
+            phrases.forEachIndexed { i, phrase ->
+                custom { shape ->
+                    PhraseRow(
+                        shape = shape,
+                        number = i + 1,
+                        text = phrase.text,
+                        isQuran = state.dua.isQuran,
+                        inRange = i in state.ab,
+                        isFrom = i == state.ab.first,
+                        isTo = i == state.ab.last && !awaitingSecond,
+                        onClick = {
+                            val next = selection.tap(i)
+                            actions.onSetAb(next.range)
+                            onAwaiting(next.awaitingSecond)
+                        },
+                    )
+                }
+            }
         }
     }
 }
 
-/** One phrase as a full-width target (at least 48 dp): number, Arabic, and a From/To tag on the ends of the range. */
+/** One phrase as a full-width grouped-list target (at least 48 dp): number, Arabic, and a From/To tag on the ends of the range. */
 @Composable
-private fun PhraseRow(number: Int, text: String, isQuran: Boolean, inRange: Boolean, isFrom: Boolean, isTo: Boolean, onClick: () -> Unit) {
-    val container = if (inRange) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent
-    val content = if (inRange) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface
+private fun PhraseRow(shape: Shape, number: Int, text: String, isQuran: Boolean, inRange: Boolean, isFrom: Boolean, isTo: Boolean, onClick: () -> Unit) {
     val position = stringResource(
         when {
             isFrom && isTo -> R.string.memorize_ab_state_both
@@ -733,52 +744,49 @@ private fun PhraseRow(number: Int, text: String, isQuran: Boolean, inRange: Bool
             else -> R.string.memorize_ab_state_out
         },
     )
-    Surface(
+    // "2" alone is not a useful announcement; the Arabic follows in its own language.
+    val spoken = stringResource(R.string.memorize_phrase_n, number)
+    ListGroupItem(
+        shape = shape,
         onClick = onClick,
-        color = container,
-        contentColor = content,
-        shape = MaterialTheme.shapes.medium,
-        border = if (inRange) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        modifier = Modifier
-            .fillMaxWidth()
-            .semantics(mergeDescendants = true) {
-                role = Role.Button
-                selected = inRange
-                stateDescription = position
-            },
-    ) {
-        Row(
-            Modifier.heightIn(min = 48.dp).padding(horizontal = HahoTheme.spacing.md, vertical = HahoTheme.spacing.xs),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
-        ) {
-            // "2" alone is not a useful announcement; the Arabic follows in its own language.
-            val spoken = stringResource(R.string.memorize_phrase_n, number)
+        selected = inRange,
+        modifier = Modifier.semantics(mergeDescendants = true) {
+            role = Role.Button
+            selected = inRange
+            stateDescription = position
+        },
+        leading = {
             Text(
                 number.toString(),
                 style = MaterialTheme.typography.labelLarge,
                 modifier = Modifier.clearAndSetSemantics { contentDescription = spoken },
             )
+        },
+        headline = {
             ArabicText(
                 text,
                 style = AdwamTheme.arabic.body(isQuran),
                 textAlign = TextAlign.End,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.fillMaxWidth(),
             )
-            if (isFrom || isTo) {
+        },
+        trailing = if (isFrom || isTo) {
+            {
                 // Not colour alone (WCAG 1.4.1): the ends of the range carry words too.
                 Column(horizontalAlignment = Alignment.End, modifier = Modifier.clearAndSetSemantics {}) {
                     if (isFrom) RangeTag(stringResource(R.string.memorize_ab_from))
                     if (isTo) RangeTag(stringResource(R.string.memorize_ab_to))
                 }
             }
-        }
-    }
+        } else {
+            null
+        },
+    )
 }
 
 @Composable
 private fun RangeTag(label: String) {
-    Surface(color = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary, shape = MaterialTheme.shapes.small) {
+    Surface(color = MaterialTheme.colorScheme.secondary, contentColor = MaterialTheme.colorScheme.onSecondary, shape = MaterialTheme.shapes.small) {
         Text(label, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(horizontal = HahoTheme.spacing.xs, vertical = 2.dp))
     }
 }
@@ -841,8 +849,7 @@ private fun RecallStageLine(state: MemorizeUiState) {
 }
 
 /**
- * Recall's dock: Done on the left, play with gaps in the centre, Next word on the right (it is the action tapped most, so it sits under the
- * right thumb), and the settings chevron. Speed lives in the settings; there is no repeat here.
+ * Recall's dock: Done and Next word as one connected action group, then play with gaps and the settings chevron. Speed lives in the settings; there is no repeat here.
  */
 internal fun recallBarDock(state: MemorizeUiState, actions: MemorizeActions, toggle: @Composable () -> Unit): @Composable ColumnScope.() -> Unit = {
     val playing = state.playing == Playing.RECALL && !state.playback.ended
@@ -854,19 +861,25 @@ internal fun recallBarDock(state: MemorizeUiState, actions: MemorizeActions, tog
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         )
     }
-    val done: @Composable (Modifier) -> Unit = { m ->
-        GlassButton(onClick = actions.onFinishRecital, modifier = m.semantics { contentDescription = doneDescription }) { Text(stringResource(R.string.memorize_recited)) }
-    }
-    val next: (@Composable (Modifier) -> Unit)? = if (hasHints(state)) {
-        { m ->
-            // "Next" in the bar; TalkBack still says what it opens.
-            val spoken = stringResource(R.string.memorize_reveal_next_description)
-            GlassOutlinedButton(onClick = actions.onRevealNext, enabled = state.hiddenWords.isNotEmpty(), modifier = m.semantics { contentDescription = spoken }) {
-                Text(stringResource(R.string.memorize_reveal_next))
+    val spoken = stringResource(R.string.memorize_reveal_next_description)
+    val stacked = LocalDensity.current.fontScale > STACK_FONT_SCALE
+    // Done and Next are one connected action group ("Next" in the bar; TalkBack still says what it opens).
+    val actionsRow: @Composable (Modifier) -> Unit = { m ->
+        ActionButtonGroup(m, stacked = stacked) {
+            button(
+                onClick = actions.onFinishRecital,
+                kind = ActionButtonKind.Filled,
+                modifier = Modifier.semantics { contentDescription = doneDescription },
+            ) { Text(stringResource(R.string.memorize_recited)) }
+            if (hasHints(state)) {
+                button(
+                    onClick = actions.onRevealNext,
+                    enabled = state.hiddenWords.isNotEmpty(),
+                    kind = ActionButtonKind.Tonal,
+                    modifier = Modifier.semantics { contentDescription = spoken },
+                ) { Text(stringResource(R.string.memorize_reveal_next)) }
             }
         }
-    } else {
-        null
     }
     // Play with gaps needs phrase segments and audio, like the A–B loop: hidden rather than disabled until the audio is marked.
     val play: (@Composable () -> Unit)? = if (state.segmented) {
@@ -886,11 +899,10 @@ internal fun recallBarDock(state: MemorizeUiState, actions: MemorizeActions, tog
     } else {
         null
     }
-    // Three buttons and a chevron do not fit side by side at large text: from 1.3x they stack, as the old row did.
-    if (LocalDensity.current.fontScale > STACK_FONT_SCALE) {
+    // The group and the play and settings buttons do not fit side by side at large text: from 1.3x they stack, as the old row did.
+    if (stacked) {
         Column(verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-            done(Modifier.fillMaxWidth())
-            next?.invoke(Modifier.fillMaxWidth())
+            actionsRow(Modifier.fillMaxWidth())
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                 if (play != null) play() else Spacer(Modifier.size(AdwamDimens.playerCompactButton))
                 toggle()
@@ -898,9 +910,8 @@ internal fun recallBarDock(state: MemorizeUiState, actions: MemorizeActions, tog
         }
     } else {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-            done(Modifier.weight(1f))
+            actionsRow(Modifier.weight(1f))
             play?.invoke()
-            next?.invoke(Modifier.weight(1f))
             toggle()
         }
     }
@@ -933,17 +944,14 @@ private fun recallMore(state: MemorizeUiState, actions: MemorizeActions, talkBac
     }
     if (!state.practising && (state.fade == FadeLevel.LIGHT || state.fade == FadeLevel.MEDIUM)) {
         Text(stringResource(R.string.memorize_fade_order), style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
-            FadeOrder.entries.forEach { order ->
-                FilterChip(
-                    selected = state.fadeOrder == order,
-                    onClick = { actions.onFadeOrder(order) },
-                    modifier = Modifier.heightIn(min = HahoTheme.dimens.minTouchTarget),
-                    leadingIcon = selectedCheck(state.fadeOrder == order),
-                    label = { Text(stringResource(order.labelRes())) },
-                )
-            }
-        }
+        val orders = FadeOrder.entries.toList()
+        val orderLabels = orders.map { stringResource(it.labelRes()) }
+        LiquidSegmented(
+            options = orders,
+            selected = state.fadeOrder,
+            onSelect = actions.onFadeOrder,
+            label = { orderLabels[orders.indexOf(it)] },
+        )
     }
     if (hasHints(state)) {
         FilterChip(
@@ -1022,10 +1030,10 @@ private fun checkDock(state: MemorizeUiState, actions: MemorizeActions): @Compos
         )
     }
     val today = java.time.LocalDate.now()
-    Column(Modifier.padding(top = HahoTheme.spacing.sm), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+    ListGroup(Modifier.padding(top = HahoTheme.spacing.sm)) {
         RATING_ORDER.forEach { rating ->
             val days = Leitner.INTERVALS[Leitner.rate(current, rating, today).box - 1]
-            RatingCard(rating, days, rating == suggested, onClick = { actions.onRate(rating) })
+            custom { shape -> RatingCard(rating, days, rating == suggested, shape, onClick = { actions.onRate(rating) }) }
         }
     }
 }
@@ -1034,36 +1042,24 @@ private fun checkDock(state: MemorizeUiState, actions: MemorizeActions): @Compos
 internal val RATING_ORDER = listOf(Rating.EASY, Rating.HARD, Rating.AGAIN)
 
 /**
- * One self-rating: icon, the plain-language rating and when the dua comes back, full width so the
- * words never wrap mid-word at large text. The suggested one has a thicker primary outline and says
- * so in text; TalkBack hears the label, the interval and the suggestion as one stop.
+ * One self-rating as a grouped-list row: icon, the plain-language rating and when the dua comes back, full width so the
+ * words never wrap mid-word at large text. The suggested one is tinted (`secondaryContainer`) and says so in text;
+ * TalkBack hears the label, the interval and the suggestion as one stop.
  */
 @Composable
-internal fun RatingCard(rating: Rating, days: Int, suggested: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+internal fun RatingCard(rating: Rating, days: Int, suggested: Boolean, shape: Shape, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val full = pluralStringResource(R.plurals.memorize_next_in_days, days, days)
     val sub = if (suggested) stringResource(R.string.memorize_suggested_in_days, full) else full
     val label = stringResource(rating.labelRes())
-    val scheme = MaterialTheme.colorScheme
-    Surface(
+    ListGroupItem(
+        shape = shape,
         onClick = onClick,
-        shape = WaslTileShape,
-        color = if (suggested) scheme.primaryContainer else Color.Transparent,
-        contentColor = if (suggested) scheme.onPrimaryContainer else scheme.onSurface,
-        border = BorderStroke(if (suggested) 2.dp else 1.dp, if (suggested) scheme.primary else scheme.outline),
-        modifier = modifier.fillMaxWidth().heightIn(min = 64.dp).semantics(mergeDescendants = true) { role = Role.Button },
-    ) {
-        Row(
-            Modifier.padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.sm),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
-        ) {
-            Icon(painterResource(rating.iconRes()), null, Modifier.size(HahoTheme.dimens.icon))
-            Column(Modifier.weight(1f)) {
-                Text(label, style = MaterialTheme.typography.titleSmall)
-                Text(sub, style = MaterialTheme.typography.bodySmall)
-            }
-        }
-    }
+        selected = suggested,
+        modifier = modifier.semantics(mergeDescendants = true) {},
+        headline = { Text(label) },
+        supporting = { Text(sub) },
+        leading = { Icon(painterResource(rating.iconRes()), null, Modifier.size(HahoTheme.dimens.icon)) },
+    )
 }
 
 private fun Rating.iconRes() = when (this) {
@@ -1083,10 +1079,14 @@ internal fun RatedResult(state: MemorizeUiState, rated: LeitnerState, actions: M
         }
     }
     val next = state.nextDueId
-    if (next != null) {
-        GlassButton(onClick = { actions.onNext(next) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.memorize_next_review)) }
+    ActionButtonGroup {
+        if (next != null) {
+            button(onClick = { actions.onNext(next) }, kind = ActionButtonKind.Filled) { Text(stringResource(R.string.memorize_next_review)) }
+        }
+        button(onClick = actions.onClose, kind = if (next != null) ActionButtonKind.Outlined else ActionButtonKind.Filled) {
+            Text(stringResource(R.string.action_done))
+        }
     }
-    GlassOutlinedButton(onClick = actions.onClose, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.action_done)) }
 }
 
 /** Mark the words missed in the recital; they can then be practised on their own in Recall. */
@@ -1105,9 +1105,11 @@ internal fun MarkMissed(state: MemorizeUiState, actions: MemorizeActions) {
     }
     val count = state.missedWords.size
     if (count > 0) {
-        GlassTonalButton(onClick = actions.onPractiseMissed, modifier = Modifier.fillMaxWidth()) {
-            Icon(painterResource(R.drawable.ic_replay), null, Modifier.size(HahoTheme.dimens.smallIcon))
-            Text(pluralStringResource(R.plurals.memorize_practise_missed, count, count), Modifier.padding(start = HahoTheme.spacing.sm))
+        ActionButtonGroup {
+            button(onClick = actions.onPractiseMissed, kind = ActionButtonKind.Tonal) {
+                Icon(painterResource(R.drawable.ic_replay), null, Modifier.size(HahoTheme.dimens.smallIcon))
+                Text(pluralStringResource(R.plurals.memorize_practise_missed, count, count), Modifier.padding(start = HahoTheme.spacing.sm))
+            }
         }
     }
 }

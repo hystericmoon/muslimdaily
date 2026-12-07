@@ -409,7 +409,6 @@
     <string name="data_failed">Couldn\'t save the file.</string>
 
     <!-- Memorize -->
-    <string name="memorize_session_title">Memorize</string>
     <string name="memorize_knew_it">Knew it</string>
     <string name="memorize_with_help">With help</string>
     <string name="memorize_not_yet">Not yet</string>
@@ -1110,6 +1109,7 @@
     <string name="whats_new_settings_summary">Changes in this version</string>
     <string-array name="whats_new_1_30_0">
         <item>The Dua screens use the Material 3 Expressive look: a top bar that shrinks as you scroll, grouped lists and connected buttons (dua library, search, categories, occasions, the dua page, guided reading, routines, Tasbih).</item>
+        <item>Memorize uses it too: home, dua picker, the session (Listen, Build, Recall, Check) and Listen only.</item>
     </string-array>
     <string-array name="whats_new_1_29_0">
         <item>The new Wasl look is now on every screen: the Memorize session with its step bar, Tools (Timetable, Qibla, Dhikr, Nearby masjid), Dua search, occasions, reading, routines, all of Settings, Onboarding, the Today sheets, widgets and share cards.</item>

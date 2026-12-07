@@ -400,7 +400,6 @@
     <string name="data_failed">Gagal menyimpan file.</string>
 
     <!-- Memorize -->
-    <string name="memorize_session_title">Hafalan</string>
     <string name="memorize_knew_it">Sudah hafal</string>
     <string name="memorize_with_help">Dengan bantuan</string>
     <string name="memorize_not_yet">Belum</string>
@@ -1092,6 +1091,7 @@
     <string name="whats_new_settings_summary">Perubahan di versi ini</string>
     <string-array name="whats_new_1_30_0">
         <item>Layar Doa memakai tampilan Material 3 Expressive: bilah atas yang mengecil saat digulir, daftar berkelompok, dan tombol yang menyambung (perpustakaan doa, pencarian, kategori, momen, halaman doa, bacaan berpandu, rutinitas, Tasbih).</item>
+        <item>Hafalan juga memakai tampilan ini: beranda, pilih doa, sesi (Dengar, Bangun, Ingat, Cek) dan Dengar saja.</item>
     </string-array>
     <string-array name="whats_new_1_29_0">
         <item>Tampilan baru Wasl kini ada di semua layar: sesi Hafalan dengan bilah langkahnya, Alat (Jadwal, Kiblat, Dzikir, Masjid terdekat), pencarian doa, momen, bacaan, rutinitas, semua Pengaturan, Pengenalan, lembar Hari ini, widget, dan kartu bagikan.</item>
