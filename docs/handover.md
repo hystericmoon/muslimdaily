@@ -7,13 +7,13 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 7 Dec 2026 (local Mac session: steps 4-8c merged, tab speed fixed, 8d in review).
+Last updated: 7 Dec 2026 (local Mac session: #346 merged, 1.30.0 release PR open).
 
 ## In flight
 
-- **1.30.0 nearly done (7 Dec, local Mac session)**: plan in `docs/plan-1.30.0.md`. Merged: steps 1-3 (#334-#336), dock #337, Shalat tab #338, quieter Today #339, floating pieces #340 (shots renumbered 360-369), Expressive 8a Doa #342, 8c Salat tools #343, 8b Hafalan #345, tab speed #344.
-  - #346 step 8d (Settings and the rest; deletes `HahoTopBar`, `HahoScreen`, `SettingsGroup`, `AdwamScreen`): local tests pass; CI screenshots were recording at handover. Review the shots (settings, onboarding, what's-new dialog, reading sheet), then merge when green.
-  - Then step 9, release 1.30.0 (versionCode 75): needs the owner's yes. Plan's device checks: Android 8 emulator `qa_api26_widget`, an Android 12 emulator (none on the Mac; needs a system image, ask first), the owner's phone, TalkBack on the dock. What's-new lines for 8a-8d are already in the draft strings.
+- **1.30.0 ready to ship (7 Dec)**: plan in `docs/plan-1.30.0.md`. All steps merged: 1-3 (#334-#336), dock #337, Shalat tab #338, quieter Today #339, floating pieces #340, Expressive 8a #342, 8c #343, 8b #345, 8d #346, tab speed #344.
+  - Release PR `claude/release-1-30-0`: versionCode 75, versionName 1.30.0, five what's-new lines added for steps 1-7 (themes, dock, Shalat tab, Today, glass), unused imports removed from `Scaffolding.kt`. Gate passed locally. **Merging publishes the release: needs the owner's yes.** After merge: `docs/history.md` "Shipped" entry.
+  - Device checks from the plan, not done yet: Android 8 emulator `qa_api26_widget`, an Android 12 emulator (none on the Mac; needs a system image, ask first), the owner's phone, TalkBack on the dock.
   - Tab speed cause (fixed in #344): the baseline profile was from 28 Oct and its tab taps looked for text the icon dock no longer has. New profile (emulator `qa_api37_profile`, about 20 min): Shalat slowest frame 150 ms to under 40 ms, Doa 85 to 40-57 ms (Redmi, sideload, speed-profile). Measure with the gfxinfo histogram per tab tap (dock y=2196, x=276/452/628/804). A "What's New" dialog appears on a fresh emulator; the generator does not dismiss it yet.
   - Material3 in our BOM is 1.4.0: the Expressive flexible top bars and ButtonGroup are internal or missing. 8a built `ExpressiveTopBar`/`ExpressiveScreen`, `ListGroup`, `ActionButtonGroup` in `design/.../component/` from public parts.
   - Owner's Mac overheats: Gradle `--max-workers=2`, one build at a time (helpers wait on `pgrep -f GradleDaemon`), `./gradlew --stop` after.
@@ -26,7 +26,7 @@ Last updated: 7 Dec 2026 (local Mac session: steps 4-8c merged, tab speed fixed,
 
 ## Next work
 
-1. Finish 1.30.0 (see "In flight"): review and merge #346, then the release (needs the owner's yes).
+1. Ship 1.30.0 (see "In flight"): the owner's yes, then merge the release PR.
 2. Owner's phone check of 1.29.0 (the Wasl restyle of all screens, Travel mode in the place chip, reading-screen button at large text); the owner brings screenshots and comments, fixes go in 1.29.1. Then the outstanding 1.28.0, 1.27.0 and 1.25.0 items above.
 
 ## Promo campaign (6 Nov)

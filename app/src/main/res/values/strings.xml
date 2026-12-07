@@ -1090,6 +1090,11 @@
     <string name="whats_new_settings">Apa yang baru</string>
     <string name="whats_new_settings_summary">Perubahan di versi ini</string>
     <string-array name="whats_new_1_30_0">
+        <item>Warna baru: 16 tema warna plus Warna wallpaper, dengan Monokrom sebagai bawaan. Delapan palet lama dihapus; pilihan Anda pindah ke tema baru yang paling mirip.</item>
+        <item>Bilah tab mengambang, hanya ikon. Tab sekarang Hari ini, Shalat, Doa, dan Hafalan; Alat dihapus.</item>
+        <item>Tab Shalat yang baru berisi chip tempat dengan mode Safar, jadwal lengkap, Jadwal bulanan, Kiblat, Masjid terdekat, dan Puasa. Penghitung pindah ke Doa; ketuk tanggal di Hari ini untuk kalender Islam.</item>
+        <item>Hari ini lebih tenang: tanggal, satu kartu shalat berikutnya, dan hanya yang penting saat ini.</item>
+        <item>Kaca hanya pada bagian yang mengambang (bilah tab, lembar, menu, pesan). Nyalakan Kurangi transparansi di Tampilan dan teks untuk bilah padat.</item>
         <item>Layar Doa memakai tampilan Material 3 Expressive: bilah atas yang mengecil saat digulir, daftar berkelompok, dan tombol yang menyambung (perpustakaan doa, pencarian, kategori, momen, halaman doa, bacaan berpandu, rutinitas, Tasbih).</item>
         <item>Hafalan juga memakai tampilan ini: beranda, pilih doa, sesi (Dengar, Bangun, Ingat, Cek) dan Dengar saja.</item>
         <item>Alat Shalat juga memakai tampilan Expressive: Jadwal bulanan, Kiblat, Masjid terdekat, Puasa, Lokasi, dan pengaturan perhitungan shalat.</item>
