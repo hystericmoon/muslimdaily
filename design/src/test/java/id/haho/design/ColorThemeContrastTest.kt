@@ -1,14 +1,13 @@
 package id.haho.design
 
 import androidx.compose.material3.ColorScheme
-import id.haho.design.theme.HahoPalette
+import id.haho.design.theme.ColorTheme
 import id.haho.design.theme.colorSchemeFor
-import id.haho.design.theme.seedColorScheme
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The opaque pairings checked by tools/color/generate_scheme.mjs, for every scheme the library can make. */
-class PaletteContrastTest {
+/** The opaque pairings every colour theme must meet, light and dark. */
+class ColorThemeContrastTest {
 
     private fun verify(s: ColorScheme, label: String) {
         val checks = listOf(
@@ -27,15 +26,7 @@ class PaletteContrastTest {
         for ((name, r, min) in checks) assertTrue("$label $name: %.2f:1 < $min".format(r), r >= min)
     }
 
-    @Test fun palettesMeetAa() = HahoPalette.entries.forEach { p ->
-        for (dark in listOf(false, true)) for (grey in listOf(false, true)) {
-            verify(colorSchemeFor(p, dark, grey), "${p.name} dark=$dark grey=$grey")
-        }
-    }
-
-    @Test fun customSeedsMeetAa() = SampleSeeds.forEach { seed ->
-        for (dark in listOf(false, true)) for (grey in listOf(false, true)) {
-            verify(seedColorScheme(seed, dark, grey), "seed $seed dark=$dark grey=$grey")
-        }
+    @Test fun colorThemesMeetAa() = ColorTheme.seeded.forEach { t ->
+        for (dark in listOf(false, true)) verify(colorSchemeFor(t, dark), "${t.name} dark=$dark")
     }
 }

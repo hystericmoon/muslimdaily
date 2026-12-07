@@ -8,7 +8,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import com.github.takahirom.roborazzi.captureRoboImage
 import id.haho.design.glass.GlassBackdrop
-import id.haho.design.theme.HahoPalette
+import id.haho.design.theme.ColorTheme
 import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
 import id.haho.design.theme.ThemeMode
 
@@ -49,23 +49,8 @@ fun captureSite(name: String, content: @Composable () -> Unit) {
     val context = ApplicationProvider.getApplicationContext<android.content.Context>()
     Settings.System.putString(context.contentResolver, Settings.System.TIME_12_24, "24")
     captureRoboImage("$name.png") {
-        AdwamTheme(themeMode = ThemeMode.DARK, palette = HahoPalette.FOREST) {
+        AdwamTheme(themeMode = ThemeMode.DARK, colorTheme = ColorTheme.GREEN) {
             GlassBackdrop { content() }
-        }
-    }
-}
-
-/** Captures [content] once per colour theme in light and dark, at a phone-sized viewport. */
-fun capturePalettes(name: String, content: @Composable () -> Unit) {
-    val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-    Settings.System.putString(context.contentResolver, Settings.System.TIME_12_24, "24")
-    HahoPalette.entries.forEach { palette ->
-        listOf(ThemeMode.LIGHT, ThemeMode.DARK).forEach { mode ->
-            captureRoboImage("$name-${palette.name.lowercase()}-${mode.name.lowercase()}.png") {
-                AdwamTheme(themeMode = mode, palette = palette) {
-                    GlassBackdrop { content() }
-                }
-            }
         }
     }
 }

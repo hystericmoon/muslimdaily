@@ -2,9 +2,9 @@ package id.haho.muslimdaily.screenshots
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import id.haho.design.component.SettingsGroup
-import id.haho.design.theme.HahoPalette
+import id.haho.design.theme.ColorTheme
 import id.haho.muslimdaily.feature.settings.AboutContent
-import id.haho.muslimdaily.feature.settings.PalettePicker
+import id.haho.muslimdaily.feature.settings.ColorThemePicker
 import id.haho.muslimdaily.feature.settings.DisplaySettingsContent
 import id.haho.muslimdaily.feature.settings.MethodologyContent
 import id.haho.muslimdaily.feature.settings.SettingsDestinations
@@ -33,10 +33,9 @@ import org.robolectric.annotation.GraphicsMode
 @Config(qualifiers = "id-w400dp-h1400dp-xhdpi")
 class SettingsScreenshotTest {
     @Test fun settingsHome() = captureVariants("250-settings-home") { SettingsHomeContent(TodayPreviewData.settings, SettingsDestinations()) }
-    @Test fun palettePicker() = captureVariants("251-settings-palette") {
+    @Test fun colorThemePicker() = captureVariants("251-settings-color-theme") {
         SettingsGroup("Warna") {
-            PalettePicker(selected = HahoPalette.NAVY, enabled = true, onSelect = {})
-            PalettePicker(selected = HahoPalette.ROSE, enabled = false, onSelect = {})
+            ColorThemePicker(selected = ColorTheme.BLUE, onSelect = {})
         }
     }
     @Test fun display() = captureVariants("45-settings-display") { DisplaySettingsContent(TodayPreviewData.settings) {} }

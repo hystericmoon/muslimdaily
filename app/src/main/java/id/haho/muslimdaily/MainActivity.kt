@@ -100,8 +100,7 @@ class MainActivity : ComponentActivity() {
             LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { movedTo = Handover.movedTo(this@MainActivity) }
             AdwamTheme(
                 themeMode = settings.themeMode,
-                dynamicColor = settings.dynamicColor,
-                palette = settings.palette,
+                colorTheme = settings.colorTheme,
                 arabicScale = settings.arabicScale,
                 translationScale = settings.translationScale,
                 glass = settings.glassEffect,

@@ -1,0 +1,65 @@
+package id.haho.muslimdaily.data.settings
+
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import id.haho.design.theme.ColorTheme
+import kotlinx.coroutines.test.runTest
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import kotlin.test.assertEquals
+
+@RunWith(AndroidJUnit4::class)
+class SettingsRepositoryTest {
+    private val context = ApplicationProvider.getApplicationContext<Context>()
+    private val settings = SettingsRepository(context)
+
+    @Before fun clean() = runTest { settings.restore(emptyMap()) }
+
+    private suspend fun themeFrom(vararg values: Pair<String, Pair<String, String>>): ColorTheme {
+        settings.restore(values.toMap())
+        return settings.current().colorTheme
+    }
+
+    @Test fun `no saved theme or old keys gives Monochrome`() = runTest {
+        assertEquals(ColorTheme.MONOCHROME, themeFrom())
+    }
+
+    @Test fun `old palettes map to the nearest colour theme`() = runTest {
+        val table = mapOf(
+            "TEAL" to ColorTheme.TEAL, "NAVY" to ColorTheme.BLUE, "FOREST" to ColorTheme.GREEN,
+            "SLATE" to ColorTheme.MONOCHROME, "OLIVE" to ColorTheme.SAGE, "ROSE" to ColorTheme.ROSE,
+            "LAVENDER" to ColorTheme.LAVENDER, "PEACH" to ColorTheme.PEACH,
+        )
+        for ((old, expected) in table) assertEquals(expected, themeFrom("palette" to ("string" to old)), old)
+    }
+
+    @Test fun `dynamic colour on migrates to Wallpaper over any palette`() = runTest {
+        assertEquals(
+            ColorTheme.WALLPAPER,
+            themeFrom("dynamic_color" to ("boolean" to "true"), "palette" to ("string" to "NAVY")),
+        )
+        assertEquals(
+            ColorTheme.BLUE,
+            themeFrom("dynamic_color" to ("boolean" to "false"), "palette" to ("string" to "NAVY")),
+        )
+    }
+
+    @Test fun `a saved colour theme wins over the old keys`() = runTest {
+        assertEquals(
+            ColorTheme.RED,
+            themeFrom("color_theme" to ("string" to "RED"), "palette" to ("string" to "NAVY"), "dynamic_color" to ("boolean" to "true")),
+        )
+    }
+
+    @Test fun `unknown names never crash`() = runTest {
+        assertEquals(ColorTheme.MONOCHROME, themeFrom("color_theme" to ("string" to "NEON")))
+        assertEquals(ColorTheme.MONOCHROME, themeFrom("palette" to ("string" to "NEON")))
+    }
+
+    @Test fun `a chosen colour theme is saved and read back`() = runTest {
+        settings.update { colorTheme = ColorTheme.CORAL }
+        assertEquals(ColorTheme.CORAL, settings.current().colorTheme)
+    }
+}

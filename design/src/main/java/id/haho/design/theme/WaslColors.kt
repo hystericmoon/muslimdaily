@@ -5,25 +5,24 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
-/** The six parts of the day the Wasl tints follow, in order from Subuh. */
+/** The six parts of the day. Kept for callers; every phase now has the same flat tint. */
 enum class DayPhase { DAWN, MORNING, NOON, AFTERNOON, DUSK, NIGHT }
 
 /**
- * Wasl colours Material has no role for: the gold mark (dots, rings), gold text, the warm
- * "makruh" band (forbidden prayer times) and a tint per part of the day for the Today hero.
- * Every text pair passes 4.5:1 and every line and the gold dot 3:1 on its tint
- * (`tools/prototype/check_palettes.py`, `WaslContrastTest`).
+ * Colours Material has no role for, mapped onto Material roles: the "now" mark and text are
+ * `tertiary`, the forbidden-time band is the tertiary container, and every day phase is a flat
+ * `surfaceContainer`. Pairs are checked in `WaslContrastTest`.
  */
 @Immutable
 class WaslColors(
-    /** Gold for marks and the "now" dot; not for text. */
+    /** The "now" dot and ring; not for text. */
     val gold: Color,
-    /** Gold for text and small icons. */
+    /** The "now" colour for text and small icons. */
     val goldText: Color,
     /** Background of the forbidden-time band and other cautions. */
     val warnContainer: Color,
     val onWarnContainer: Color,
-    /** Hatch lines and edges of the forbidden-time band. */
+    /** Lines and edges of the forbidden-time band. */
     val warnLine: Color,
     /** Tints in [DayPhase] order. */
     val phaseTints: List<Color>,
@@ -31,26 +30,20 @@ class WaslColors(
     fun tint(phase: DayPhase): Color = phaseTints[phase.ordinal]
 }
 
-/** Wasl colours for a seed or wallpaper scheme: the default palette's gold and warning, flat tints. */
-internal fun waslColorsFor(scheme: ColorScheme, dark: Boolean): WaslColors {
-    val base = paletteAccents(HahoPalette.Default, dark)
-    return WaslColors(
-        gold = base.gold,
-        goldText = base.goldText,
-        warnContainer = base.warnContainer,
-        onWarnContainer = base.onWarnContainer,
-        warnLine = base.warnLine,
-        phaseTints = List(DayPhase.entries.size) { scheme.surfaceContainerLow },
-    )
-}
+/** Wasl colours for any scheme (built-in theme or wallpaper): Material tertiary roles and flat tints. */
+fun waslColorsFor(scheme: ColorScheme): WaslColors = WaslColors(
+    gold = scheme.tertiary,
+    goldText = scheme.tertiary,
+    warnContainer = scheme.tertiaryContainer,
+    onWarnContainer = scheme.onTertiaryContainer,
+    warnLine = scheme.tertiary,
+    phaseTints = List(DayPhase.entries.size) { scheme.surfaceContainer },
+)
 
-/** The Wasl colours of [palette], for drawing outside Compose (share images). */
-fun waslColorsFor(palette: HahoPalette, dark: Boolean): WaslColors = paletteAccents(palette, dark)
+/** The Wasl colours of [theme], for drawing outside Compose (share images). */
+fun waslColorsFor(theme: ColorTheme, dark: Boolean): WaslColors = waslColorsFor(colorSchemeFor(theme, dark))
 
-val LocalWaslColors = staticCompositionLocalOf { paletteAccents(HahoPalette.Default, dark = false) }
+val LocalWaslColors = staticCompositionLocalOf { waslColorsFor(ColorTheme.Default, dark = false) }
 
-/** For tests in other packages of this module's test source set. */
-internal fun paletteAccentsForTest(palette: HahoPalette, dark: Boolean): WaslColors = paletteAccents(palette, dark)
-
-/** Opacity of the gold wash behind matched search text; text keeps its colour (`WaslContrastTest`). */
+/** Opacity of the wash behind matched search text; text keeps its colour (`WaslContrastTest`). */
 const val WASL_MARK_ALPHA = 0.35f

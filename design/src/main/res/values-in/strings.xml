@@ -6,6 +6,5 @@
     <string name="haho_state_checked">Dicentang</string>
     <string name="haho_state_not_checked">Belum dicentang</string>
     <string name="haho_notices_title">Pemberitahuan sumber terbuka</string>
-    <string name="haho_notices_font">Font Plus Jakarta Sans · SIL Open Font License 1.1</string>
     <string name="haho_action_close">Tutup</string>
 </resources>

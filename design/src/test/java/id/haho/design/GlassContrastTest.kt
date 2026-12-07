@@ -5,16 +5,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import id.haho.design.glass.GlassColors
 import id.haho.design.glass.glassColors
-import id.haho.design.theme.HahoPalette
+import id.haho.design.theme.ColorTheme
 import id.haho.design.theme.colorSchemeFor
-import id.haho.design.theme.seedColorScheme
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * WCAG 2.2 AA (4.5:1) for text on every glass role, composited over the worst-case point of the
- * backdrop (plain base, each glow at its centre, and all glows stacked). Covers the eight
- * palettes, the grey-surface variant and a spread of custom seeds.
+ * WCAG 2.2 AA (4.5:1) for text on every glass role, composited over the
+ * flat backdrop. Covers every colour theme, light and dark, glass on and off.
  */
 class GlassContrastTest {
 
@@ -43,7 +41,8 @@ class GlassContrastTest {
         // An alert banner inside a tinted hero card, and an alert badge on a plain card.
         check("$mode alert in hero", g.onAlert, g.tinted, g, g.alert)
         check("$mode alert badge", g.onAlert, g.card, g, g.alert)
-        check("$mode tertiary note", scheme.onTertiaryContainer, scheme.tertiaryContainer.copy(alpha = g.tinted.alpha), g, g.sheen)
+        // Content is opaque from 1.30.0, so the tertiary note is an opaque container (owner approved, 7 Dec 2026).
+        check("$mode tertiary note", scheme.onTertiaryContainer, scheme.tertiaryContainer, g)
         check("$mode primary button", g.onPrimary, g.primary, g, sheenAtText(g.sheen.copy(alpha = g.sheen.alpha * 0.6f)))
         check("$mode tonal button", g.onTonal, g.tonal, g, sheenAtText(g.sheen))
         check("$mode outlined button", scheme.primary, g.clear, g, sheenAtText(g.sheen))
@@ -57,21 +56,11 @@ class GlassContrastTest {
         }
     }
 
-    @Test fun lightGlassMeetsAa() = HahoPalette.entries.forEach { verify(colorSchemeFor(it, dark = false), dark = false, it.name) }
+    @Test fun lightGlassMeetsAa() = ColorTheme.seeded.forEach { verify(colorSchemeFor(it, dark = false), dark = false, it.name) }
 
-    @Test fun darkGlassMeetsAa() = HahoPalette.entries.forEach { verify(colorSchemeFor(it, dark = true), dark = true, it.name) }
+    @Test fun darkGlassMeetsAa() = ColorTheme.seeded.forEach { verify(colorSchemeFor(it, dark = true), dark = true, it.name) }
 
-    @Test fun glassOffMeetsAa() = HahoPalette.entries.forEach { p ->
-        for (dark in listOf(false, true)) verify(colorSchemeFor(p, dark), dark, p.name, glass = false)
-    }
-
-    @Test fun greySurfacesMeetAa() = HahoPalette.entries.forEach { p ->
-        for (dark in listOf(false, true)) verify(colorSchemeFor(p, dark, greySurfaces = true), dark, "${p.name} grey")
-    }
-
-    @Test fun customSeedsMeetAa() = SampleSeeds.forEach { seed ->
-        for (dark in listOf(false, true)) for (grey in listOf(false, true)) {
-            verify(seedColorScheme(seed, dark, greySurfaces = grey), dark, "seed $seed${if (grey) " grey" else ""}")
-        }
+    @Test fun glassOffMeetsAa() = ColorTheme.seeded.forEach { t ->
+        for (dark in listOf(false, true)) verify(colorSchemeFor(t, dark), dark, t.name, glass = false)
     }
 }

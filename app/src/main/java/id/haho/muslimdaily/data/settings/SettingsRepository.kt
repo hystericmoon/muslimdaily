@@ -15,7 +15,7 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
-import id.haho.design.theme.HahoPalette
+import id.haho.design.theme.ColorTheme
 import id.haho.design.theme.ThemeMode
 import id.haho.muslimdaily.core.model.Prayer
 import kotlinx.coroutines.flow.Flow
@@ -74,6 +74,22 @@ class SettingsRepository @Inject constructor(
                     }
                 }
             }
+        }
+    }
+
+    /** The saved colour theme; without one, the theme the old dynamic-colour switch or palette stood for. */
+    private fun Preferences.colorTheme(): ColorTheme {
+        this[K.colorTheme]?.let { return ColorTheme.fromName(it) }
+        if (this[K.legacyDynamicColor] == true) return ColorTheme.WALLPAPER
+        return when (this[K.legacyPalette]) {
+            "TEAL" -> ColorTheme.TEAL
+            "NAVY" -> ColorTheme.BLUE
+            "FOREST" -> ColorTheme.GREEN
+            "OLIVE" -> ColorTheme.SAGE
+            "ROSE" -> ColorTheme.ROSE
+            "LAVENDER" -> ColorTheme.LAVENDER
+            "PEACH" -> ColorTheme.PEACH
+            else -> ColorTheme.MONOCHROME // SLATE, none, or unknown
         }
     }
 
@@ -161,8 +177,7 @@ class SettingsRepository @Inject constructor(
         return AppSettings(
             island = island,
             themeMode = enumOr(K.theme, d.themeMode),
-            dynamicColor = this[K.dynamicColor] ?: d.dynamicColor,
-            palette = enumOr(K.palette, d.palette),
+            colorTheme = colorTheme(),
             glassEffect = this[K.glassEffect] ?: d.glassEffect,
             // Until chosen, the translation follows the app language.
             translationMode = enumOr(
@@ -219,8 +234,7 @@ class SettingsRepository @Inject constructor(
 /** Typed writes against the preferences file. */
 class SettingsEditor internal constructor(private val p: MutablePreferences) {
     var themeMode: ThemeMode by enumKey(K.theme, ThemeMode.SYSTEM)
-    var dynamicColor: Boolean by key(K.dynamicColor, false)
-    var palette: HahoPalette by enumKey(K.palette, HahoPalette.Default)
+    var colorTheme: ColorTheme by enumKey(K.colorTheme, ColorTheme.Default)
     var glassEffect: Boolean by key(K.glassEffect, true)
     var translationMode: TranslationMode by enumKey(K.translation, TranslationMode.INDONESIAN)
     var showTransliteration: Boolean by key(K.transliteration, false)
@@ -349,8 +363,10 @@ class SettingsEditor internal constructor(private val p: MutablePreferences) {
 
 internal object K {
     val theme = stringPreferencesKey("theme")
-    val dynamicColor = booleanPreferencesKey("dynamic_color")
-    val palette = stringPreferencesKey("palette")
+    val colorTheme = stringPreferencesKey("color_theme")
+    /** Read only, to migrate saved settings and old backups that have no [colorTheme]. */
+    val legacyDynamicColor = booleanPreferencesKey("dynamic_color")
+    val legacyPalette = stringPreferencesKey("palette")
     val glassEffect = booleanPreferencesKey("glass_effect")
     val translation = stringPreferencesKey("translation_mode")
     val transliteration = booleanPreferencesKey("transliteration")

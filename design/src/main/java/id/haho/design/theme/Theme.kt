@@ -13,7 +13,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import id.haho.design.glass.LocalGlass
@@ -32,56 +31,46 @@ fun ThemeMode.isDark(): Boolean = when (this) {
     ThemeMode.DARK -> true
 }
 
+/** Whether [ColorTheme.WALLPAPER] can use the wallpaper colours (Android 12 and later). */
+val wallpaperColorsAvailable: Boolean get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
 /**
- * The scheme [HahoTheme] uses: [seedColor] when set, else Android 12+ wallpaper colours when
- * [dynamicColor] is on, else [palette].
+ * The scheme [HahoTheme] uses for [colorTheme]. [ColorTheme.WALLPAPER] uses the Android 12+
+ * wallpaper colours and falls back to Monochrome below Android 12.
  */
 @Composable
-fun rememberHahoColorScheme(
-    palette: HahoPalette,
-    dark: Boolean,
-    seedColor: Color? = null,
-    dynamicColor: Boolean = false,
-    greySurfaces: Boolean = false,
-): ColorScheme {
+fun rememberHahoColorScheme(colorTheme: ColorTheme, dark: Boolean): ColorScheme {
     val context = LocalContext.current
-    return remember(palette, dark, seedColor, dynamicColor, greySurfaces) {
-        when {
-            seedColor != null -> seedColorScheme(seedColor, dark, greySurfaces)
-            dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
-                if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-            else -> colorSchemeFor(palette, dark, greySurfaces)
+    return remember(colorTheme, dark) {
+        if (colorTheme == ColorTheme.WALLPAPER && wallpaperColorsAvailable) {
+            if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        } else {
+            colorSchemeFor(colorTheme, dark)
         }
     }
 }
 
 /**
- * The haho design system: Material 3 with a palette, liquid-glass roles, Plus Jakarta Sans,
+ * The haho design system: Material 3 with a colour theme, glass roles, the default type scale,
  * spacing, dimensions and motion.
  *
- * @param palette one of the eight built-in palettes; ignored when [seedColor] is set.
+ * @param colorTheme one of the colour themes; Monochrome by default.
  * @param themeMode light, dark or follow the system.
  * @param glass frosted glass surfaces; off resolves every glass role to an opaque colour.
- * @param seedColor an app's own accent; a full light/dark scheme is generated from it.
- * @param dynamicColor use the wallpaper colours on Android 12+ (when no [seedColor]).
- * @param greySurfaces keep surfaces pure neutral grey; only the accent roles take on colour.
  * @param readingScale scales [HahoTheme.reading] for an in-app text-size setting.
- * @param typography the UI type scale; defaults to Plus Jakarta Sans.
+ * @param typography the UI type scale; defaults to the Material 3 scale.
  */
 @Composable
 fun HahoTheme(
-    palette: HahoPalette = HahoPalette.Default,
+    colorTheme: ColorTheme = ColorTheme.Default,
     themeMode: ThemeMode = ThemeMode.SYSTEM,
     glass: Boolean = true,
-    seedColor: Color? = null,
-    dynamicColor: Boolean = false,
-    greySurfaces: Boolean = false,
     readingScale: Float = 1f,
     typography: Typography = HahoTypography,
     content: @Composable () -> Unit,
 ) {
     val dark = themeMode.isDark()
-    val colorScheme = rememberHahoColorScheme(palette, dark, seedColor, dynamicColor, greySurfaces)
+    val colorScheme = rememberHahoColorScheme(colorTheme, dark)
     val context = LocalContext.current
     val inspection = LocalInspectionMode.current
     val reduceMotion = remember(context, inspection) {
@@ -92,13 +81,7 @@ fun HahoTheme(
     val reading = remember(typography, readingScale) { typography.scaled(readingScale) }
     val glassColors = remember(colorScheme, dark, glass) { glassColors(colorScheme, dark, glass) }
     val overlays = remember { OverlayState() }
-    val wasl = remember(palette, dark, colorScheme, seedColor, dynamicColor) {
-        if (seedColor == null && !(dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)) {
-            paletteAccents(palette, dark)
-        } else {
-            waslColorsFor(colorScheme, dark)
-        }
-    }
+    val wasl = remember(colorScheme) { waslColorsFor(colorScheme) }
 
     CompositionLocalProvider(
         LocalGlass provides glassColors,
@@ -138,7 +121,7 @@ object HahoTheme {
         @Composable @ReadOnlyComposable get() = LocalMotion.current
     val isDark: Boolean
         @Composable @ReadOnlyComposable get() = LocalIsDark.current
-    /** Wasl gold, forbidden-time warning and the time-of-day tints. */
+    /** The "now" colour, forbidden-time warning and the flat day tints, all from Material roles. */
     val wasl: WaslColors
         @Composable @ReadOnlyComposable get() = LocalWaslColors.current
     /** Success and warning colours; danger is `colorScheme.error`. */
