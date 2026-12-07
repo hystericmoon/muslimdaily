@@ -38,9 +38,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import id.haho.design.glass.LiquidSegmented
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -385,19 +383,13 @@ fun <T> SegmentedRow(
             }
             return@Column
         }
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-            options.forEachIndexed { i, option ->
-                val text = label(option)
-                SegmentedButton(
-                    selected = option == selected,
-                    onClick = { onSelect(option) },
-                    shape = SegmentedButtonDefaults.itemShape(i, options.size),
-                    // The segment's description is "title: option"; the visible option is not read twice.
-                    label = { Text(text, maxLines = 1, modifier = Modifier.clearAndSetSemantics {}) },
-                    colors = glassSegmentedColors(),
-                    modifier = Modifier.semantics { contentDescription = "$title: $text" },
-                )
-            }
-        }
+        val texts = options.map { label(it) }
+        LiquidSegmented(
+            options = options,
+            selected = selected,
+            onSelect = onSelect,
+            label = { texts[options.indexOf(it)] },
+            describe = { "$title: ${texts[options.indexOf(it)]}" },
+        )
     }
 }

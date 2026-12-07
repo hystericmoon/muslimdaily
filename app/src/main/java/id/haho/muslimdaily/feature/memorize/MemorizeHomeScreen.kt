@@ -33,9 +33,10 @@ import androidx.compose.material3.Icon
 import id.haho.muslimdaily.core.designsystem.component.SettingsGearButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
+import id.haho.design.glass.ToastDuration
+import id.haho.design.glass.GlassToastState
+import id.haho.design.glass.rememberGlassToastState
+import id.haho.design.glass.ToastResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -148,12 +149,12 @@ fun MemorizeHomeRoute(
     viewModel: MemorizeHomeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val snackbar = remember { SnackbarHostState() }
+    val snackbar = rememberGlassToastState()
     val scope = rememberCoroutineScope()
     val resources = LocalContext.current.resources
     AdwamScreen(
         title = stringResource(R.string.nav_memorize),
-        snackbarHostState = snackbar,
+        toastState = snackbar,
         actions = { SettingsGearButton(onOpenSettings) },
     ) {
         state?.let {
@@ -164,13 +165,13 @@ fun MemorizeHomeRoute(
                 onRemove = { id ->
                     scope.launch {
                         val removed = viewModel.remove(id)
-                        snackbar.currentSnackbarData?.dismiss()
-                        val result = snackbar.showSnackbar(
+                        snackbar.dismissAll()
+                        val result = snackbar.show(
                             resources.getString(R.string.memorize_removed),
                             actionLabel = resources.getString(R.string.memorize_undo),
-                            duration = SnackbarDuration.Long,
+                            duration = ToastDuration.Long,
                         )
-                        if (result == SnackbarResult.ActionPerformed) viewModel.restore(removed)
+                        if (result == ToastResult.ActionPerformed) viewModel.restore(removed)
                     }
                 },
                 onOpen = onOpen,

@@ -51,6 +51,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.ui.graphics.graphicsLayer
+import id.haho.design.motion.morphShape
+import id.haho.design.motion.rememberEnterMorph
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.platform.LocalDensity
@@ -64,7 +66,6 @@ import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -166,12 +167,18 @@ fun IslandOverlay(
     val toggleTick = { openTick(); onToggle() }
     val openAppTick = { openTick(); onOpen() }
     val dismissTick = { closeTick(); onDismiss() }
+    // The first pill appears as it is; every later change of mode morphs in.
+    val firstMode = remember { mode }
+    val changed = remember { booleanArrayOf(false) }
+    if (mode != firstMode) changed[0] = true
+    val morphIn = changed[0]
     CompositionLocalProvider(LocalIslandTick provides tick) {
     AnimatedContent(
         targetState = mode,
         transitionSpec = {
             ContentTransform(
-                targetContentEnter = fadeIn(tween(130)) + scaleIn(tween(160), initialScale = 0.88f, transformOrigin = TransformOrigin(0.5f, 0f)),
+                // The scale and corner radius ride the morph spring (below); this is only the fade.
+                targetContentEnter = fadeIn(tween(130)),
                 initialContentExit = fadeOut(tween(70)),
                 sizeTransform = SizeTransform(clip = false) { _, _ -> snap() },
             )
@@ -180,11 +187,24 @@ fun IslandOverlay(
         label = "island",
     ) { target ->
         when (target) {
-            IslandMode.BIG -> OpenFrame(config, IslandMode.BIG, statusBarDp) { AlertCard(texts, config, gapDp, ink, openAppTick, dismissTick) }
-            IslandMode.CARD -> OpenFrame(config, IslandMode.CARD, statusBarDp) { ArcCard(texts, config, gapDp, ink, openAppTick, dismissTick) }
-            IslandMode.PILL -> Pill(texts, config, gapDp, ink, toggleTick)
+            IslandMode.BIG -> OpenFrame(config, IslandMode.BIG, statusBarDp) { MorphIn(morphIn, 32.dp, 32.dp) { AlertCard(texts, config, gapDp, ink, openAppTick, dismissTick) } }
+            IslandMode.CARD -> OpenFrame(config, IslandMode.CARD, statusBarDp) { MorphIn(morphIn, 28.dp, 28.dp) { ArcCard(texts, config, gapDp, ink, openAppTick, dismissTick) } }
+            IslandMode.PILL -> MorphIn(morphIn, 24.dp, 24.dp) { Pill(texts, config, gapDp, ink, toggleTick) }
         }
     }
+    }
+}
+
+/**
+ * Pill to card and back, as a transform only (rule 1 of the motion skill): the content is laid out
+ * at its final size and scales in from 0.88 on the morph spring, from the top centre where the
+ * camera is. The window size still snaps. No backdrop here: the island is a window over other apps.
+ */
+@Composable
+private fun MorphIn(animate: Boolean, fromRadius: Dp, toRadius: Dp, content: @Composable () -> Unit) {
+    val morph = rememberEnterMorph(animate)
+    Box(Modifier.morphShape({ morph.progress }, fromRadius, toRadius, fromScale = 0.88f, origin = TransformOrigin(0.5f, 0f))) {
+        content()
     }
 }
 
