@@ -8,13 +8,11 @@
     <string name="nav_memorize">Hafalan</string>
     <string name="nav_settings">Pengaturan</string>
     <string name="open_islamic_calendar">Buka kalender Islam</string>
-    <string name="today_hijri_place">%1$s · %2$s</string>
     <string name="nav_salat">Shalat</string>
     <string name="salat_qibla_status">%d° dari utara</string>
     <string name="salat_mosque_status">Dalam 5\u00A0km, offline</string>
     <string name="salat_fasting_tomorrow">Besok: %s</string>
     <string name="today_fasting_today">Hari ini: %s</string>
-    <string name="today_full_schedule">Jadwal lengkap</string>
     <plurals name="review_due_badge">
         <item quantity="other">%d doa perlu diulang</item>
     </plurals>
@@ -86,6 +84,9 @@
     <string name="hijri_date">%1$d %2$s %3$d H</string>
 
     <!-- Today -->
+    <string name="today_until">hingga %s</string>
+    <string name="today_hijri_year">%d H</string>
+    <string name="today_open_schedule">Buka jadwal shalat</string>
     <string name="today_next">Berikutnya</string>
     <string name="today_tomorrow">besok</string>
     <string name="today_now_badge">Sekarang</string>

@@ -40,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import id.haho.design.component.Badge
 import id.haho.design.component.isLargeFontScale
+import id.haho.design.glass.GlassCard
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.AdwamCheckRow
@@ -319,60 +320,43 @@ private fun PrayerMeta(row: PrayerRow, data: TodayData) {
 
 private fun rawatibShort(label: String, rakah: Int): String = "$label $rakah"
 
-/** A forbidden time on the timeline: a calm red-tinted pill, the label in words and the range at the end. */
+/**
+ * A forbidden time: a calm red-tinted pill, the label in words and the range at the end. Used on the
+ * timeline and, with [end] (the info button), under the Today hero.
+ */
 @Composable
-private fun ForbiddenPill(title: String, trailing: String) {
+internal fun ForbiddenPill(title: String, trailing: String?, modifier: Modifier = Modifier, end: @Composable () -> Unit = {}) {
     val colors = MaterialTheme.colorScheme
     val stacked = isLargeFontScale()
     Surface(
         shape = MaterialTheme.shapes.extraLarge,
         color = colors.errorContainer.copy(alpha = 0.4f),
         contentColor = colors.onErrorContainer,
-        modifier = Modifier.padding(vertical = 5.dp).fillMaxWidth(),
+        modifier = modifier.padding(vertical = 5.dp).fillMaxWidth(),
     ) {
         Row(
             Modifier
                 .heightIn(min = 40.dp)
-                .padding(horizontal = HahoTheme.spacing.md, vertical = HahoTheme.spacing.sm)
-                .semantics(mergeDescendants = true) {},
+                .padding(horizontal = HahoTheme.spacing.md, vertical = HahoTheme.spacing.sm),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
         ) {
-            Icon(painterResource(R.drawable.ic_block), null, Modifier.size(textIconSize()))
-            // At large text the range goes under the label, so the label keeps the whole width.
-            Column(Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.bodyMedium)
-                if (stacked) Text(trailing, style = MaterialTheme.typography.bodyMedium)
+            // The info button stays outside the merged node so TalkBack can reach it.
+            Row(
+                Modifier.weight(1f).semantics(mergeDescendants = true) {},
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
+            ) {
+                Icon(painterResource(R.drawable.ic_block), null, Modifier.size(textIconSize()))
+                // At large text the range goes under the label, so the label keeps the whole width.
+                Column(Modifier.weight(1f)) {
+                    Text(title, style = MaterialTheme.typography.bodyMedium)
+                    if (stacked) trailing?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+                }
+                if (!stacked) trailing?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
             }
-            if (!stacked) Text(trailing, style = MaterialTheme.typography.bodyMedium)
+            end()
         }
-    }
-}
-
-/** Forbidden time, kept quiet: a thin tertiary rule on the left, then the label in words. No fill, no hatching. */
-@Composable
-internal fun HatchStrip(title: String, trailing: String?, modifier: Modifier = Modifier, end: @Composable () -> Unit = {}) {
-    val colors = MaterialTheme.colorScheme
-    val rule = colors.tertiary.copy(alpha = 0.6f)
-    val stacked = isLargeFontScale()
-    Row(
-        modifier
-            .padding(vertical = 4.dp)
-            .fillMaxWidth()
-            .height(IntrinsicSize.Min)
-            .padding(vertical = 5.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
-    ) {
-        Box(Modifier.width(3.dp).fillMaxHeight().background(rule, RoundedCornerShape(2.dp)))
-        Icon(painterResource(R.drawable.ic_block), null, Modifier.size(textIconSize()), tint = colors.onSurfaceVariant)
-        // At large text the time goes under the label, so the label keeps the whole width.
-        Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
-            if (stacked) trailing?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant) }
-        }
-        if (!stacked) trailing?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant) }
-        end()
     }
 }
 
@@ -426,13 +410,12 @@ internal fun ProhibitedNowStrip(data: TodayData, modifier: Modifier = Modifier) 
     val window = data.prohibited.firstOrNull() ?: return
     val time = rememberTimeFormatter()
     val title = stringResource(R.string.today_prohibited_title)
-    Column(modifier) {
-        HatchStrip(
-            title = "${stringResource(R.string.widget_now_prohibited_until, time.format(window.end, data.zone))} · ${stringResource(window.type.labelRes())}",
-            trailing = null,
-            end = { NoteInfoButton(title, stringResource(R.string.note_prohibited_cause)) },
-        )
-    }
+    ForbiddenPill(
+        title = "${stringResource(R.string.widget_now_prohibited_until, time.format(window.end, data.zone))} · ${stringResource(window.type.labelRes())}",
+        trailing = null,
+        modifier = modifier,
+        end = { NoteInfoButton(title, stringResource(R.string.note_prohibited_cause)) },
+    )
 }
 
 /** The last third of the night, while it is running and no adhkar window is: a quiet card under the hero. */
