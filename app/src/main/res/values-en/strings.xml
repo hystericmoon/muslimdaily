@@ -1112,6 +1112,7 @@
         <item>Memorize uses it too: home, dua picker, the session (Listen, Build, Recall, Check) and Listen only.</item>
         <item>The Shalat tools use the Expressive look too: Monthly timetable, Qibla, Nearby masjid, Fasting, Location and the prayer calculation settings.</item>
         <item>Settings and the remaining screens use the Expressive look: grouped lists and connected buttons in every setting, About, Updates, Onboarding and the empty states.</item>
+        <item>A new typeface for the app text: Google Sans Flex, the same on every phone. Arabic text is unchanged.</item>
     </string-array>
     <string-array name="whats_new_1_29_0">
         <item>The new Wasl look is now on every screen: the Memorize session with its step bar, Tools (Timetable, Qibla, Dhikr, Nearby masjid), Dua search, occasions, reading, routines, all of Settings, Onboarding, the Today sheets, widgets and share cards.</item>
