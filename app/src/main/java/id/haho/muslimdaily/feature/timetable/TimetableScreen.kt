@@ -7,6 +7,8 @@ import android.content.Context
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -64,6 +66,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -293,10 +296,12 @@ private val DATE_COLUMN = 96.dp
 @Composable
 private fun TimetableTable(state: TimetableUiState.Ready, time: TimeFormatter, modifier: Modifier = Modifier) {
     val scale = maxOf(1f, LocalDensity.current.fontScale)
-    val minTime: Dp = (if (time.is24Hour) 44.dp else 72.dp) * scale
+    // The table shows times without AM/PM (the column names the prayer), so 12-hour times fit like 24-hour ones.
+    val minTime: Dp = 44.dp * scale
     val dateWidth = DATE_COLUMN * scale
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        val timeWidth = maxOf((maxWidth - dateWidth) / SLOTS.size, minTime)
+        // Each row ends with a small spacer; leave room for it so today's band is not cut at the right edge.
+        val timeWidth = maxOf((maxWidth - dateWidth - HahoTheme.spacing.sm) / SLOTS.size, minTime)
         val scroll = rememberScrollState()
         val cardColor = MaterialTheme.colorScheme.surfaceContainerLow
         Column(Modifier.horizontalScroll(scroll)) {
@@ -314,16 +319,20 @@ private fun TimetableTable(state: TimetableUiState.Ready, time: TimeFormatter, m
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                 )
+                // Long names ("Maghrib") shrink a little to fit the narrow time column instead of being cut.
+                val header = MaterialTheme.typography.labelSmall
                 SLOTS.forEach {
-                    Text(
+                    BasicText(
                         stringResource(it.labelRes()),
                         Modifier.width(timeWidth).padding(vertical = HahoTheme.spacing.md),
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
+                        style = header.copy(
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                        ),
                         maxLines = 1,
                         softWrap = false,
+                        autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = header.fontSize),
                     )
                 }
             }
@@ -339,6 +348,7 @@ private fun TimetableLine(row: TimetableRow, state: TimetableUiState.Ready, time
     val isToday = row.date == state.today
     val hijri = stringResource(R.string.timetable_hijri_short, row.hijri.day, months[(row.hijri.month - 1).coerceIn(0, 11)])
     val times = SLOTS.map { time.format(row.schedule.time(it), state.zone) }
+    val shown = SLOTS.map { time.formatShort(row.schedule.time(it), state.zone) }
     val description = buildString {
         append(formatLongDate(row.date)).append(", ").append(hijri)
         if (isToday) append(", ").append(res.getString(R.string.timetable_today))
@@ -379,7 +389,7 @@ private fun TimetableLine(row: TimetableRow, state: TimetableUiState.Ready, time
                 style = MaterialTheme.typography.bodyMedium, fontWeight = weight, maxLines = 1, softWrap = false, color = ink,
             )
         }
-        times.forEach { t ->
+        shown.forEach { t ->
             Text(t, Modifier.width(timeWidth), style = MaterialTheme.typography.bodyMedium, fontWeight = weight, color = ink, textAlign = TextAlign.Center, maxLines = 1, softWrap = false)
         }
         Spacer(Modifier.width(HahoTheme.spacing.sm))

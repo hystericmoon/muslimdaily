@@ -43,6 +43,10 @@ fun clockPattern(is24Hour: Boolean): String = when {
 class TimeFormatter(val is24Hour: Boolean) {
     private val formatter = DateTimeFormatter.ofPattern(clockPattern(is24Hour), AppLocale)
     fun format(instant: Instant, zone: ZoneId): String = formatter.format(instant.atZone(zone))
+
+    /** Without AM/PM, for tables whose column already says the part of the day (the monthly timetable). */
+    fun formatShort(instant: Instant, zone: ZoneId): String = short.format(instant.atZone(zone))
+    private val short = DateTimeFormatter.ofPattern(clockPattern(is24Hour).removeSuffix(" a"), AppLocale)
 }
 
 @Composable
