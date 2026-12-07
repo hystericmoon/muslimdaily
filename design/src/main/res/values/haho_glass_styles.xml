@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Window animations of the glass dialog: no window entrance (the pane draws its own), the
+         library's sinking close. -->
+    <style name="haho_GlassDialogWindow">
+        <item name="android:windowEnterAnimation">@anim/haho_glass_dialog_enter</item>
+        <item name="android:windowExitAnimation">@anim/haho_glass_dialog_exit</item>
+    </style>
+    <style name="haho_GlassDialogWindowFade">
+        <item name="android:windowEnterAnimation">@anim/haho_glass_dialog_enter</item>
+        <item name="android:windowExitAnimation">@anim/haho_glass_dialog_exit_fade</item>
+    </style>
+</resources>
