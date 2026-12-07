@@ -31,8 +31,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
+import id.haho.design.glass.GlassMenu
+import id.haho.design.glass.GlassMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconToggleButton
@@ -470,9 +470,9 @@ internal fun SpeedButton(speed: Float, enabled: Boolean, onSpeed: (Float) -> Uni
         ) {
             Text(speedLabel(speed), style = MaterialTheme.typography.labelLarge)
         }
-        DropdownMenu(expanded = speedMenu, onDismissRequest = { speedMenu = false }) {
+        GlassMenu(expanded = speedMenu, onDismissRequest = { speedMenu = false }) {
             speeds.forEach { s ->
-                DropdownMenuItem(
+                GlassMenuItem(
                     text = { Text(speedLabel(s)) },
                     onClick = {
                         onSpeed(s)

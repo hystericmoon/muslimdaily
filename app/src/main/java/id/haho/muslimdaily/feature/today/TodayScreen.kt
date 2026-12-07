@@ -59,8 +59,9 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
+import id.haho.design.glass.GlassToastHost
+import id.haho.design.glass.GlassToastState
+import id.haho.design.glass.rememberGlassToastState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -163,7 +164,7 @@ fun TodayRoute(
     val routines by viewModel.routines.collectAsStateWithLifecycle()
     val places by viewModel.places.collectAsStateWithLifecycle()
     val widgetAlarmNote by viewModel.widgetAlarmNote.collectAsStateWithLifecycle()
-    val snackbar = remember { SnackbarHostState() }
+    val snackbar = rememberGlassToastState()
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -174,7 +175,7 @@ fun TodayRoute(
             LocationRepository.FixResult.NoPermission -> resources.getString(R.string.location_permission_denied)
             LocationRepository.FixResult.Unavailable -> resources.getString(R.string.location_unavailable)
         }
-        if (message != null) scope.launch { snackbar.showSnackbar(message) }
+        if (message != null) scope.launch { snackbar.show(message) }
     }
 
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -198,13 +199,13 @@ fun TodayRoute(
         val before = shownPlace
         shownPlace = place
         if (before != null && before != place && place.isNotEmpty()) {
-            snackbar.showSnackbar(resources.getString(R.string.location_prayer_times_for, place))
+            snackbar.show(resources.getString(R.string.location_prayer_times_for, place))
         }
     }
 
     TodayScreen(
         state = state,
-        snackbarHostState = snackbar,
+        toastState = snackbar,
         actions = TodayActions(
             onToggle = viewModel::toggle,
             onStartAdhkar = onStartAdhkar,
@@ -232,7 +233,7 @@ fun TodayRoute(
             },
             onDismissWidgetAlarms = {
                 viewModel.dismissWidgetAlarms()
-                scope.launch { snackbar.showSnackbar(resources.getString(R.string.today_widget_alarm_dismissed)) }
+                scope.launch { snackbar.show(resources.getString(R.string.today_widget_alarm_dismissed)) }
             },
         ),
         routines = routines,
@@ -245,7 +246,7 @@ fun TodayRoute(
 fun TodayScreen(
     state: TodayUiState,
     actions: TodayActions,
-    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
+    toastState: GlassToastState = rememberGlassToastState(),
     /** Opens a prayer's sheet at once, for previews and screenshots. */
     initialSheet: PrayerTimeSlot? = null,
     routines: List<Routine> = emptyList(),
@@ -260,7 +261,7 @@ fun TodayScreen(
             TodayUiState.NoLocation -> NoLocation(actions, routines)
             is TodayUiState.Ready -> TodayContent(state.data, actions, initialSheet, routines, widgetAlarmNote, places, initialPlaceSheet)
         }
-        SnackbarHost(snackbarHostState, Modifier.align(Alignment.BottomCenter).padding(dockContentPadding()))
+        GlassToastHost(toastState)
     }
 }
 

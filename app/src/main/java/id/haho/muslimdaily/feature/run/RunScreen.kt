@@ -25,8 +25,8 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
+import id.haho.design.glass.GlassMenu
+import id.haho.design.glass.GlassMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ButtonDefaults
@@ -465,14 +465,14 @@ private fun RunTopBar(state: RunUiState, pager: PagerState, actions: RunActions,
                 IconButton(onClick = { menu = true }) {
                     Icon(painterResource(R.drawable.ic_more_vert), stringResource(R.string.action_more))
                 }
-                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    DropdownMenuItem(
+                GlassMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    GlassMenuItem(
                         text = { Text(stringResource(R.string.run_auto_advance)) },
                         trailingIcon = { Switch(checked = state.autoAdvance, onCheckedChange = null) },
                         onClick = { actions.onAutoAdvance(!state.autoAdvance) },
                     )
                     if (state.hifz.isNotEmpty()) {
-                        DropdownMenuItem(
+                        GlassMenuItem(
                             text = { Text(stringResource(R.string.run_from_memory)) },
                             trailingIcon = { Switch(checked = state.fromMemory, onCheckedChange = null) },
                             onClick = { actions.onFromMemory(!state.fromMemory) },
@@ -481,14 +481,14 @@ private fun RunTopBar(state: RunUiState, pager: PagerState, actions: RunActions,
                     state.duas.getOrNull(pager.currentPage)?.let { dua ->
                         // Stays open after adding, so the confirmation is seen (and read by TalkBack).
                         val saved = dua.id in state.saved
-                        DropdownMenuItem(
+                        GlassMenuItem(
                             text = { Text(stringResource(if (saved) R.string.run_in_hifz else R.string.run_add_to_hifz)) },
                             leadingIcon = { Icon(painterResource(if (saved) R.drawable.ic_check else R.drawable.ic_record_voice_over), null) },
                             enabled = !saved,
                             onClick = { actions.onAddToHifz(pager.currentPage) },
                         )
                     }
-                    DropdownMenuItem(
+                    GlassMenuItem(
                         text = { Text(stringResource(R.string.run_restart)) },
                         leadingIcon = { Icon(painterResource(R.drawable.ic_restart_alt), null) },
                         onClick = {

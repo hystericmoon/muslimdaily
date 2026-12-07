@@ -45,6 +45,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.graphicsLayer
+import id.haho.design.motion.lerpFloat
+import id.haho.design.motion.rememberEnterMorph
 import id.haho.design.theme.HahoTheme
 
 /**
@@ -277,10 +280,20 @@ fun GlassAlertDialog(
     TrackOverlay()
     val g = Glass.colors
     val shape = AlertDialogDefaults.shape
+    // Enters with scale 0.92 to 1 and a fade, on the morph spring.
+    val enter = rememberEnterMorph()
     AlertDialog(
         onDismissRequest = onDismissRequest,
         confirmButton = confirmButton,
-        modifier = modifier.border(g.rimStroke(), shape),
+        modifier = modifier
+            .graphicsLayer {
+                val p = enter.progress
+                val sc = lerpFloat(0.92f, 1f, p)
+                scaleX = sc
+                scaleY = sc
+                alpha = p.coerceIn(0f, 1f)
+            }
+            .border(g.rimStroke(), shape),
         dismissButton = dismissButton,
         title = title,
         text = text,

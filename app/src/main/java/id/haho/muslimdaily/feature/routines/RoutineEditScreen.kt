@@ -23,8 +23,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
+import id.haho.design.glass.GlassMenu
+import id.haho.design.glass.GlassMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -302,9 +302,9 @@ private fun RoutineRow(
                 IconButton(onClick = { menu = true }, enabled = count > 1) {
                     Icon(painterResource(R.drawable.ic_more_vert), stringResource(R.string.routine_reorder))
                 }
-                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    if (index > 0) DropdownMenuItem(text = { Text(moveUp) }, onClick = { menu = false; actions.onMove(dua.id, -1) })
-                    if (index < count - 1) DropdownMenuItem(text = { Text(moveDown) }, onClick = { menu = false; actions.onMove(dua.id, 1) })
+                GlassMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    if (index > 0) GlassMenuItem(text = { Text(moveUp) }, onClick = { menu = false; actions.onMove(dua.id, -1) })
+                    if (index < count - 1) GlassMenuItem(text = { Text(moveDown) }, onClick = { menu = false; actions.onMove(dua.id, 1) })
                 }
             }
             IconButton(onClick = { actions.onRemove(dua.id) }) {

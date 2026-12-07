@@ -25,7 +25,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarHostState
+import id.haho.design.glass.GlassToastState
+import id.haho.design.glass.rememberGlassToastState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -136,7 +137,7 @@ fun LocationRoute(onBack: () -> Unit, viewModel: LocationViewModel = hiltViewMod
     val current by viewModel.current.collectAsStateWithLifecycle()
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val places by viewModel.places.collectAsStateWithLifecycle()
-    val snackbar = remember { SnackbarHostState() }
+    val snackbar = rememberGlassToastState()
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -145,16 +146,16 @@ fun LocationRoute(onBack: () -> Unit, viewModel: LocationViewModel = hiltViewMod
         when (result) {
             is LocationRepository.FixResult.Success -> onBack()
             LocationRepository.FixResult.NoPermission ->
-                scope.launch { snackbar.showSnackbar(resources.getString(R.string.location_permission_denied)) }
+                scope.launch { snackbar.show(resources.getString(R.string.location_permission_denied)) }
             LocationRepository.FixResult.Unavailable ->
-                scope.launch { snackbar.showSnackbar(resources.getString(R.string.location_unavailable)) }
+                scope.launch { snackbar.show(resources.getString(R.string.location_unavailable)) }
         }
     }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) viewModel.useGps(onFix) else onFix(LocationRepository.FixResult.NoPermission)
     }
 
-    AdwamScreen(title = stringResource(R.string.settings_location), onBack = onBack, snackbarHostState = snackbar) {
+    AdwamScreen(title = stringResource(R.string.settings_location), onBack = onBack, toastState = snackbar) {
         LocationContent(
             current = current,
             query = query,

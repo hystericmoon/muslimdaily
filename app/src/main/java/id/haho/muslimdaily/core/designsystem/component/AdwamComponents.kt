@@ -9,7 +9,8 @@ import androidx.compose.ui.unit.Dp
 import id.haho.design.component.CheckRow
 import id.haho.design.theme.HahoTheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarHostState
+import id.haho.design.glass.GlassToastState
+import id.haho.design.glass.rememberGlassToastState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -29,7 +30,7 @@ fun AdwamScreen(
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
     actions: @Composable RowScope.() -> Unit = {},
-    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
+    toastState: GlassToastState = rememberGlassToastState(),
     floatingActionButton: @Composable () -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
     subtitle: String? = null,
@@ -40,7 +41,7 @@ fun AdwamScreen(
     onBack = onBack,
     backContentDescription = stringResource(R.string.action_back),
     actions = actions,
-    snackbarHostState = snackbarHostState,
+    toastState = toastState,
     floatingActionButton = floatingActionButton,
     bottomBar = bottomBar,
     subtitle = subtitle,

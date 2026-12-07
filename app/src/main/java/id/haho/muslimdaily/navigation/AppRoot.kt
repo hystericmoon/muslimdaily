@@ -43,7 +43,10 @@ import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import id.haho.design.glass.DockDefaults
 import id.haho.design.glass.DockItem
 import id.haho.design.glass.LiquidDock
+import id.haho.design.glass.GlassToastLayer
+import id.haho.design.glass.GlassToastPresenter
 import id.haho.design.glass.LocalDockInset
+import id.haho.design.glass.LocalGlassToastPresenter
 import id.haho.design.glass.LocalGlassBackdrop
 import id.haho.design.motion.rememberMorph
 import id.haho.muslimdaily.R
@@ -97,6 +100,7 @@ fun AppRoot(
     // The screen content draws into this backdrop; floating chrome drawn above it (a sibling, never
     // inside the content) samples it through LocalGlassBackdrop.
     val glassBackdrop = rememberLayerBackdrop()
+    val toastPresenter = remember { GlassToastPresenter() }
     val density = LocalDensity.current
     // The dock morphs away on focus screens (scale to 0.9, fade, slide 24 dp) and back.
     val morph = rememberMorph(!immersive)
@@ -114,7 +118,7 @@ fun AppRoot(
             else -> PaddingValues(bottom = DockDefaults.bottomCover(systemBottom))
         }
         Box(Modifier.fillMaxSize()) {
-            CompositionLocalProvider(LocalDockInset provides dockInset) {
+            CompositionLocalProvider(LocalDockInset provides dockInset, LocalGlassToastPresenter provides toastPresenter) {
                 AppNavHost(
                     navController = navController,
                     modifier = Modifier
@@ -122,6 +126,10 @@ fun AppRoot(
                         .layerBackdrop(glassBackdrop)
                         .then(if (side && !immersive) Modifier.padding(start = DockDefaults.startCover(systemStart)) else Modifier),
                 )
+            }
+            // Toasts of every screen, drawn above the content so the glass samples it.
+            CompositionLocalProvider(LocalDockInset provides dockInset, LocalGlassBackdrop provides glassBackdrop) {
+                GlassToastLayer(toastPresenter, Modifier.align(Alignment.BottomCenter))
             }
             if (dockShown) {
                 CompositionLocalProvider(LocalGlassBackdrop provides glassBackdrop) {

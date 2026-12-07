@@ -28,9 +28,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import id.haho.design.glass.LiquidSegmented
 import androidx.compose.material3.Surface
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.style.TextAlign
@@ -416,30 +414,15 @@ private fun NowCard(card: NowCardState, onOpen: () -> Unit, onStart: () -> Unit)
 /** My routines / All duas as a two-part segmented control. */
 @Composable
 private fun LibraryTabs(tab: LibraryTab, onTab: (LibraryTab) -> Unit, modifier: Modifier = Modifier) {
-    SingleChoiceSegmentedButtonRow(modifier.fillMaxWidth()) {
-        LibraryTab.entries.forEachIndexed { index, t ->
-            SegmentedButton(
-                selected = t == tab,
-                onClick = { onTab(t) },
-                shape = SegmentedButtonDefaults.itemShape(index, LibraryTab.entries.size),
-                colors = SegmentedButtonDefaults.colors(
-                    activeContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                    activeContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    inactiveContainerColor = Color.Transparent,
-                    inactiveContentColor = MaterialTheme.colorScheme.onSurface,
-                    activeBorderColor = MaterialTheme.colorScheme.outline,
-                    inactiveBorderColor = MaterialTheme.colorScheme.outline,
-                ),
-                modifier = Modifier.heightIn(min = HahoTheme.dimens.minTouchTarget),
-            ) {
-                Text(
-                    stringResource(if (t == LibraryTab.MINE) R.string.library_tab_mine else R.string.library_tab_all),
-                    style = MaterialTheme.typography.labelLarge,
-                    textAlign = TextAlign.Center,
-                )
-            }
-        }
-    }
+    val mine = stringResource(R.string.library_tab_mine)
+    val all = stringResource(R.string.library_tab_all)
+    LiquidSegmented(
+        options = LibraryTab.entries,
+        selected = tab,
+        onSelect = onTab,
+        label = { if (it == LibraryTab.MINE) mine else all },
+        modifier = modifier,
+    )
 }
 
 /** One icon per category, from the Wasl design; an unknown (new) category gets the book. */
