@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.settings
 
+import id.haho.design.glass.GlassRadio
 import id.haho.design.glass.dockBottom
 import id.haho.muslimdaily.core.ui.AppLocale
 import androidx.compose.foundation.layout.PaddingValues
@@ -11,7 +12,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.ui.graphics.Shape
@@ -78,7 +78,7 @@ fun PrayerSettingsContent(
                             modifier = Modifier.semantics { selected = picked },
                             headline = { Text(stringResource(m.labelRes())) },
                             supporting = stringResource(m.descriptionRes()).let { d -> { Text(d) } },
-                            leading = { RadioButton(selected = picked, onClick = null) },
+                            leading = { GlassRadio(selected = picked, onClick = null) },
                         )
                     }
                 }
