@@ -7,17 +7,16 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 7 Dec 2026 (local Mac session: owner chose tabs B, M3 defaults, glass on the floating layer, dinggao dock; plan for 1.30.0 written).
+Last updated: 7 Dec 2026 (local Mac session: steps 4-8c merged, tab speed fixed, 8d in review).
 
 ## In flight
 
-- **1.30.0 in progress (paused 7 Dec, local Mac session)**: plan and decisions in `docs/plan-1.30.0.md` (owner approved, building). Merged: step 1 theme reset (#334), step 2 glass engine with Backdrop (#335, owner OK'd the dependency), step 3 motion (#336), step 5 Shalat tab, Alat removed, Tasbih in Doa (#338). Open PRs, merge in this order:
-  - #337 step 4 dock (`claude/dock-1-30-0`): checked on the owner's Redmi (blur, lens centred, dark arc removed). Main is merged in (4 tabs, Shalat icon); post-merge tests not run yet. Run tests, then Screenshots, then merge.
-  - Tab speed (`claude/tab-speed-1-30-0`, WIP commit on top of the dock branch, no PR yet): owner says tab switching lags. Redmi, sideload build, 12 dock taps: about 13-15% janky frames, p99 89 ms. Done: fade-through for dock tab switches (90/150 ms, shared axis kept inside a tab): no gain (13.35% to 14.40%). Glass off ("Kurangi transparansi") measured 11.65%, so the glass costs only about 3 points. Main cause from a phone trace: the first frame of Doa and Today spends about 100 ms in measure/layout (each tab composed from scratch). Note `adb install` leaves the app uncompiled (`verify`), which overstates lag. Next: `adb shell cmd package compile -m speed-profile -f id.haho.adwam.debug`, re-measure, make tab first frames cheaper, refresh the baseline profile without the owner's phone (emulator `qa_api26_widget`).
-  - #339 step 6 quieter Today (`claude/today-1-30-0`, draft): reviewed, good; main is merged in, tests not re-run. Run tests, `gh pr ready 339`, Screenshots, merge (after #337, merge main again).
-  - #340 step 7 floating pieces (`claude/floating-1-30-0`, draft): to do before ready: no 0.96 scale behind sheets over reading screens (Arabic never moves; keep dim + blur), segmented selected pill must stand out (surfaceContainerLowest/Highest + shadow, SemiBold label), merge main, full tests; screenshot shots 350-359 not recorded yet (check the number clash with #338's 350/351).
-  - Then step 8a-8d (Expressive pass), step 9 release 1.30.0 (versionCode 75, needs the owner's yes).
-  - Owner's Mac overheats: Gradle with `--max-workers=2`, one build at a time, `./gradlew --stop` after.
+- **1.30.0 nearly done (7 Dec, local Mac session)**: plan in `docs/plan-1.30.0.md`. Merged: steps 1-3 (#334-#336), dock #337, Shalat tab #338, quieter Today #339, floating pieces #340 (shots renumbered 360-369), Expressive 8a Doa #342, 8c Salat tools #343, 8b Hafalan #345, tab speed #344.
+  - #346 step 8d (Settings and the rest; deletes `HahoTopBar`, `HahoScreen`, `SettingsGroup`, `AdwamScreen`): local tests pass; CI screenshots were recording at handover. Review the shots (settings, onboarding, what's-new dialog, reading sheet), then merge when green.
+  - Then step 9, release 1.30.0 (versionCode 75): needs the owner's yes. Plan's device checks: Android 8 emulator `qa_api26_widget`, an Android 12 emulator (none on the Mac; needs a system image, ask first), the owner's phone, TalkBack on the dock. What's-new lines for 8a-8d are already in the draft strings.
+  - Tab speed cause (fixed in #344): the baseline profile was from 28 Oct and its tab taps looked for text the icon dock no longer has. New profile (emulator `qa_api37_profile`, about 20 min): Shalat slowest frame 150 ms to under 40 ms, Doa 85 to 40-57 ms (Redmi, sideload, speed-profile). Measure with the gfxinfo histogram per tab tap (dock y=2196, x=276/452/628/804). A "What's New" dialog appears on a fresh emulator; the generator does not dismiss it yet.
+  - Material3 in our BOM is 1.4.0: the Expressive flexible top bars and ButtonGroup are internal or missing. 8a built `ExpressiveTopBar`/`ExpressiveScreen`, `ListGroup`, `ActionButtonGroup` in `design/.../component/` from public parts.
+  - Owner's Mac overheats: Gradle `--max-workers=2`, one build at a time (helpers wait on `pgrep -f GradleDaemon`), `./gradlew --stop` after.
 - **References (7 Dec)**: dinggao.design/library (paid web gallery; licence forbids using its code, feel only) for motion and the dock; liquidglass.onemorethink.dev (React/WebGL2, ideas only) for how each floating component behaves. Neither runs on Android.
 - **Wasl restyle complete**: 1.26.0 to 1.29.0 (#318-#330); details in history.
 - **1.25.0 phone check: the owner's feedback has not arrived** (their message held the placeholder `[paste what you see]`). Ask once more. Item list: history, 1.25.0 entry ("Unverified until a phone") and "Shipped" 1.16.0 to 1.24.0.
@@ -27,7 +26,7 @@ Last updated: 7 Dec 2026 (local Mac session: owner chose tabs B, M3 defaults, gl
 
 ## Next work
 
-1. Finish 1.30.0 (see "In flight"): merge #337, tab speed, #339, #340, then steps 8a-8d and the release.
+1. Finish 1.30.0 (see "In flight"): review and merge #346, then the release (needs the owner's yes).
 2. Owner's phone check of 1.29.0 (the Wasl restyle of all screens, Travel mode in the place chip, reading-screen button at large text); the owner brings screenshots and comments, fixes go in 1.29.1. Then the outstanding 1.28.0, 1.27.0 and 1.25.0 items above.
 
 ## Promo campaign (6 Nov)
