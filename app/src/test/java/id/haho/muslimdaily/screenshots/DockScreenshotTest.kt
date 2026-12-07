@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kyant.backdrop.backdrops.layerBackdrop
-import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import id.haho.design.glass.rememberGlassBackdrop
 import id.haho.design.glass.DockDefaults
 import id.haho.design.glass.GlassTier
 import id.haho.design.glass.LiquidDock
@@ -47,7 +47,7 @@ class DockScreenshotTest {
 /** The app's shell in miniature: Today under a floating dock with Doa selected and 3 reviews due. */
 @Composable
 internal fun DockScene(tier: GlassTier, selectedIndex: Int = 1) {
-    val backdrop = rememberLayerBackdrop()
+    val backdrop = rememberGlassBackdrop()
     CompositionLocalProvider(LocalGlassTier provides tier) {
         Box(Modifier.fillMaxSize()) {
             CompositionLocalProvider(LocalDockInset provides PaddingValues(bottom = DockDefaults.bottomCover(0.dp))) {

@@ -39,7 +39,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.kyant.backdrop.backdrops.layerBackdrop
-import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import id.haho.design.glass.rememberGlassBackdrop
 import id.haho.design.glass.DockDefaults
 import id.haho.design.glass.DockItem
 import id.haho.design.glass.LiquidDock
@@ -99,11 +99,12 @@ fun AppRoot(
     }
     // The screen content draws into this backdrop; floating chrome drawn above it (a sibling, never
     // inside the content) samples it through LocalGlassBackdrop.
-    val glassBackdrop = rememberLayerBackdrop()
+    val glassBackdrop = rememberGlassBackdrop()
     val toastPresenter = remember { GlassToastPresenter() }
     val density = LocalDensity.current
     // The dock morphs away on focus screens (scale to 0.9, fade, slide 24 dp) and back.
     val morph = rememberMorph(!immersive)
+    val morphing by remember { derivedStateOf { morph.progress < 0.999f } }
     val dockShown by remember { derivedStateOf { !immersive || morph.progress > 0.001f } }
     BoxWithConstraints(modifier) {
         // Tablets and unfolded foldables (Material's medium width and up) get the dock vertically at
@@ -144,7 +145,7 @@ fun AppRoot(
                                     Modifier.windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom)).padding(bottom = DockDefaults.Gap)
                                 },
                             )
-                            .graphicsLayer {
+                            .then(if (!morphing) Modifier else Modifier.graphicsLayer {
                                 val p = morph.progress
                                 val scale = 0.9f + 0.1f * p
                                 scaleX = scale
@@ -152,7 +153,7 @@ fun AppRoot(
                                 alpha = p.coerceIn(0f, 1f)
                                 val away = (1f - p) * slide
                                 if (side) translationX = -away else translationY = away
-                            },
+                            }),
                     ) {
                         LiquidDock(
                             items = items,

@@ -26,7 +26,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.kyant.backdrop.backdrops.layerBackdrop
-import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import id.haho.design.glass.rememberGlassBackdrop
 import id.haho.design.glass.GlassTier
 import id.haho.design.glass.LocalDockInset
 import id.haho.design.glass.LocalGlassBackdrop
@@ -45,7 +45,7 @@ fun GlassBarHost(
     modifier: Modifier = Modifier,
     content: @Composable (barHeight: Dp) -> Unit,
 ) {
-    val backdrop = rememberLayerBackdrop()
+    val backdrop = rememberGlassBackdrop()
     var barHeightPx by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
     Box(modifier) {

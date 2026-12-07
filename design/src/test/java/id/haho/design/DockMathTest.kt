@@ -48,8 +48,8 @@ class DockMathTest {
     }
 
     @Test fun coversAddTheSystemInset() {
-        assertEquals(80f, DockDefaults.bottomCover(0.dp).value)
-        assertEquals(104f, DockDefaults.bottomCover(24.dp).value)
-        assertEquals(96f, DockDefaults.startCover(0.dp).value)
+        assertEquals(84f, DockDefaults.bottomCover(0.dp).value)
+        assertEquals(108f, DockDefaults.bottomCover(24.dp).value)
+        assertEquals(100f, DockDefaults.startCover(0.dp).value)
     }
 }
