@@ -1,29 +1,14 @@
 package id.haho.design.component
 
 import androidx.compose.foundation.layout.Arrangement
-import id.haho.design.glass.GlassButtonKind
-import id.haho.design.glass.GlassButtonGroup
-import id.haho.design.glass.glassButtonPress
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.material3.ProvideTextStyle
-import androidx.compose.runtime.remember
-import id.haho.design.glass.NoElevation
-import id.haho.design.glass.glassButtonColors
-import id.haho.design.glass.glassButtonSurface
-import id.haho.design.glass.glassOutlineBorder
 import id.haho.design.theme.SquircleShape
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,7 +22,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import id.haho.design.theme.HahoTheme
 
-/** Shapes and sizes shared by [ListGroup] and the connected [ActionButtonGroup]. */
+/** Shapes and sizes shared by [ListGroup]. */
 object ListGroupDefaults {
     /** Gap between the items of one group. */
     val ItemGap: Dp = 2.dp
@@ -148,60 +133,5 @@ fun ListGroupItem(
         ) { row() }
     } else {
         Surface(shape = shape, color = container, modifier = modifier.fillMaxWidth()) { row() }
-    }
-}
-
-/** The look of a button in an [ActionButtonGroup]. */
-enum class ActionButtonKind { Filled, Tonal, Outlined }
-
-/** Collects the buttons of an [ActionButtonGroup]. */
-class ActionButtonGroupScope internal constructor() {
-    internal class Spec(
-        val onClick: () -> Unit,
-        val modifier: Modifier,
-        val enabled: Boolean,
-        val kind: ActionButtonKind,
-        val content: @Composable RowScope.() -> Unit,
-    )
-
-    internal val buttons = mutableListOf<Spec>()
-
-    /** One button. [kind] `Filled` is the main action, `Tonal` a quieter one, `Outlined` the quietest. */
-    fun button(
-        onClick: () -> Unit,
-        modifier: Modifier = Modifier,
-        enabled: Boolean = true,
-        kind: ActionButtonKind = ActionButtonKind.Tonal,
-        content: @Composable RowScope.() -> Unit,
-    ) {
-        buttons += Spec(onClick, modifier, enabled, kind, content)
-    }
-}
-
-/**
- * Action row of 1 to 3 buttons as one body of glass (Liquid Glass UI's Button Group): the buttons
- * share a single glass lens with hairlines between them, so a press on one grows and lights the
- * whole body. At 150 % text ([stacked]) the buttons stack in a column with 16 dp corners so labels
- * keep whole words. The glass look is the strongest kind among the buttons (`Filled` if any is, `Outlined`
- * only if all are). For choose-one pickers use `LiquidSegmented`, not this.
- */
-@Composable
-fun ActionButtonGroup(
-    modifier: Modifier = Modifier,
-    stacked: Boolean = isLargeFontScale(),
-    content: ActionButtonGroupScope.() -> Unit,
-) {
-    val scope = ActionButtonGroupScope().apply(content)
-    val kinds = scope.buttons.map { it.kind }
-    val kind = when {
-        ActionButtonKind.Filled in kinds -> GlassButtonKind.Filled
-        kinds.isNotEmpty() && kinds.all { it == ActionButtonKind.Outlined } -> GlassButtonKind.Outlined
-        else -> GlassButtonKind.Tonal
-    }
-    GlassButtonGroup(modifier = modifier, vertical = stacked, fill = true, kind = kind) {
-        scope.buttons.forEachIndexed { i, b ->
-            if (i > 0) separator()
-            item(b.onClick, b.modifier, b.enabled, content = b.content)
-        }
     }
 }

@@ -1,6 +1,9 @@
 package id.haho.muslimdaily.feature.routines
 
 import id.haho.design.glass.dockBottom
+import id.haho.design.component.isLargeFontScale
+import id.haho.design.glass.GlassButtonKind
+import id.haho.design.glass.GlassButtonGroup
 import id.haho.design.glass.GlassTonalIconButton
 import androidx.compose.material3.ButtonDefaults
 import id.haho.design.glass.GlassOutlinedButton
@@ -82,8 +85,6 @@ import id.haho.muslimdaily.feature.duas.components.WaslSearchField
 import id.haho.design.glass.GlassTonalButton
 import id.haho.design.glass.chevronRotation
 import androidx.compose.ui.unit.dp
-import id.haho.design.component.ActionButtonGroup
-import id.haho.design.component.ActionButtonKind
 import id.haho.design.component.ListGroupDefaults
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
@@ -250,13 +251,14 @@ private fun EditorContent(state: RoutineEditState, actions: RoutineEditActions, 
         }
         item(key = "add") {
             Column(Modifier.padding(horizontal = gutter, vertical = HahoTheme.spacing.md), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-                ActionButtonGroup {
-                    button(onClick = { actions.onPick(true) }, kind = ActionButtonKind.Tonal) {
+                GlassButtonGroup(vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Filled) {
+                    item(onClick = { actions.onPick(true) }) {
                         Icon(painterResource(R.drawable.ic_add), null, Modifier.size(HahoTheme.dimens.smallIcon))
                         Spacer(Modifier.width(HahoTheme.spacing.sm))
                         Text(stringResource(R.string.routine_add))
                     }
-                    button(onClick = actions.onSave, enabled = state.canSave, kind = ActionButtonKind.Filled) {
+                    separator()
+                    item(onClick = actions.onSave, enabled = state.canSave) {
                         Text(stringResource(R.string.routine_save))
                     }
                 }

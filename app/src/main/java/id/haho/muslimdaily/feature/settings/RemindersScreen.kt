@@ -1,8 +1,9 @@
 package id.haho.muslimdaily.feature.settings
 
-import id.haho.design.component.ActionButtonKind
-import id.haho.design.component.ActionButtonGroup
 import id.haho.design.glass.GlassOutlinedButton
+import id.haho.design.component.isLargeFontScale
+import id.haho.design.glass.GlassButtonKind
+import id.haho.design.glass.GlassButtonGroup
 import id.haho.design.glass.dockBottom
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -406,7 +407,7 @@ internal fun PermissionCard(text: String, action: String, onClick: () -> Unit, i
     val body: @Composable () -> Unit = {
         Column(Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg)) {
             Text(text, style = MaterialTheme.typography.bodyMedium, color = wasl.onWarnContainer)
-            ActionButtonGroup(Modifier.padding(top = HahoTheme.spacing.sm)) { button(onClick, kind = ActionButtonKind.Tonal) { Text(action) } }
+            GlassButtonGroup(Modifier.padding(top = HahoTheme.spacing.sm), vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Tonal) { item(onClick) { Text(action) } }
         }
     }
     if (inGroup) {
