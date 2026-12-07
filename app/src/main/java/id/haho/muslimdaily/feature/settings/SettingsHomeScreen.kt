@@ -59,6 +59,7 @@ data class SettingsDestinations(
     val onPrayer: () -> Unit = {},
     val onLocation: () -> Unit = {},
     val onReminders: () -> Unit = {},
+    val onText: () -> Unit = {},
     val onDisplay: () -> Unit = {},
     val onAudio: () -> Unit = {},
     val onMySets: () -> Unit = {},
@@ -135,8 +136,14 @@ private fun homeRows(settings: AppSettings, d: SettingsDestinations, update: (Se
         )
         add(
             HomeRow(
+                stringResource(R.string.settings_text), stringResource(R.string.settings_text_summary),
+                stringResource(R.string.settings_kw_text), reading, R.drawable.ic_text_fields, d.onText,
+            ),
+        )
+        add(
+            HomeRow(
                 stringResource(R.string.settings_display), stringResource(R.string.settings_display_summary),
-                stringResource(R.string.settings_kw_display), reading, R.drawable.ic_text_fields, d.onDisplay,
+                stringResource(R.string.settings_kw_display), reading, R.drawable.ic_dark_mode, d.onDisplay,
             ),
         )
         add(

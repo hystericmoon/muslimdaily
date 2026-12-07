@@ -57,6 +57,7 @@ import kotlinx.serialization.Serializable
 @Serializable data object IqamahRoute
 @Serializable data object LocationRoute
 @Serializable data object RemindersRoute
+@Serializable data object TextSettingsRoute
 @Serializable data object DisplaySettingsRoute
 @Serializable data object AudioSettingsRoute
 @Serializable data object MethodologyRoute
