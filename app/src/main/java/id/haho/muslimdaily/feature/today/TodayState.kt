@@ -12,6 +12,8 @@ import id.haho.muslimdaily.data.settings.CalcMethod
 import id.haho.muslimdaily.data.settings.LocationSource
 import id.haho.muslimdaily.data.settings.PrayerOffsets
 import id.haho.design.theme.DayPhase
+import id.haho.muslimdaily.domain.fasting.FastKind
+import id.haho.muslimdaily.domain.fasting.FastingCalendar
 import id.haho.muslimdaily.domain.prayer.HijriCalendar
 import id.haho.muslimdaily.domain.prayer.HijriDate
 import id.haho.muslimdaily.domain.prayer.PrayerCalculator
@@ -75,7 +77,12 @@ data class TodayData(
     val adhanModes: Map<Prayer, AdhanMode> = emptyMap(),
     val offsets: PrayerOffsets = PrayerOffsets(),
     val iqamahMinutes: Map<Prayer, Int> = emptyMap(),
+    /** A sunnah fast today (until Maghrib) or tomorrow; null on most days, so Today shows no fasting card. */
+    val fasting: FastingNow? = null,
 )
+
+/** The sunnah fasts the fasting row names: [kinds] fall today, or tomorrow when [tomorrow] is true. */
+data class FastingNow(val tomorrow: Boolean, val kinds: List<FastKind>)
 
 /**
  * The Wasl day line: the five prayers as nodes 0..4. [position] is the gold dot's place in node
@@ -284,8 +291,18 @@ object TodayStateBuilder {
                 adhanModes = settings.reminders.adhan,
                 offsets = calc.offsets,
                 iqamahMinutes = settings.iqamahOffsets,
+                fasting = fastingNow(now, date, today, settings),
             ),
         )
+    }
+
+    /** Today's special sunnah fasts until Maghrib, then tomorrow's. Mondays and Thursdays stay off Today (they are on the Shalat tab's Puasa tile). */
+    private fun fastingNow(now: Instant, date: LocalDate, today: PrayerSchedule, settings: AppSettings): FastingNow? {
+        val adj = settings.hijriAdjustment
+        if (now.isBefore(today.maghrib)) {
+            FastingCalendar.day(date, adj).sunnah(includeWeekly = false).takeIf { it.isNotEmpty() }?.let { return FastingNow(false, it) }
+        }
+        return FastingCalendar.day(date.plusDays(1), adj).sunnah(includeWeekly = false).takeIf { it.isNotEmpty() }?.let { FastingNow(true, it) }
     }
 
     /** The months whose start Indonesia sets by isbat: Ramadan, Syawal and Zulhijah. */

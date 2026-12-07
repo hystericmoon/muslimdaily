@@ -14,7 +14,7 @@ import id.haho.muslimdaily.feature.duas.components.SourceRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Box
-import androidx.compose.material3.SnackbarHost
+import id.haho.design.glass.GlassToastHost
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import id.haho.muslimdaily.core.designsystem.component.GlassBarHost
@@ -66,8 +66,9 @@ import id.haho.muslimdaily.feature.memorize.session.STACK_FONT_SCALE
 import id.haho.muslimdaily.feature.routines.RoutineSheet
 import id.haho.muslimdaily.feature.duas.components.gradeLabel
 import id.haho.muslimdaily.feature.duas.components.sourceLabel
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.design.component.InfoNote
+import id.haho.design.component.ActionButtonGroup
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
 import id.haho.muslimdaily.core.ui.reportError
@@ -76,10 +77,11 @@ import id.haho.muslimdaily.feature.duas.components.DuaTranslations
 import id.haho.muslimdaily.feature.duas.components.PhraseLines
 import id.haho.muslimdaily.feature.duas.components.PlayerBar
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarResult
+import id.haho.design.glass.ToastDuration
+import id.haho.design.glass.ToastResult
 import id.haho.muslimdaily.feature.duas.components.ReadingPrefs
-import androidx.compose.material3.SnackbarHostState
+import id.haho.design.glass.GlassToastState
+import id.haho.design.glass.rememberGlassToastState
 import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.launch
 import androidx.compose.ui.semantics.stateDescription
@@ -113,6 +115,7 @@ fun DuaDetailRoute(
     onOpenDua: (String) -> Unit = {},
     viewModel: DuaDetailViewModel = hiltViewModel(),
 ) {
+    id.haho.design.glass.TrackReading()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -126,10 +129,10 @@ fun DuaDetailRoute(
         }
     }.orEmpty()
     // A clip that can't be played says so; the snackbar sits above the player and is announced.
-    val snackbar = remember { SnackbarHostState() }
+    val snackbar = rememberGlassToastState()
     val failedMessage = stringResource(R.string.audio_failed)
     val failed = s?.playback?.failed == true
-    LaunchedEffect(failed) { if (failed) snackbar.showSnackbar(failedMessage) }
+    LaunchedEffect(failed) { if (failed) snackbar.show(failedMessage) }
     val addedMessage = stringResource(R.string.memorize_added)
     val undoLabel = stringResource(R.string.memorize_undo)
     var confirmRemove by rememberSaveable { mutableStateOf(false) }
@@ -137,8 +140,8 @@ fun DuaDetailRoute(
     fun addToHifz() {
         viewModel.addToHifz()
         scope.launch {
-            snackbar.currentSnackbarData?.dismiss()
-            if (snackbar.showSnackbar(addedMessage, actionLabel = undoLabel, duration = SnackbarDuration.Short) == SnackbarResult.ActionPerformed) {
+            snackbar.dismissAll()
+            if (snackbar.show(addedMessage, actionLabel = undoLabel, duration = ToastDuration.Short) == ToastResult.ActionPerformed) {
                 viewModel.removeFromHifz()
             }
         }
@@ -154,8 +157,9 @@ fun DuaDetailRoute(
     }
     var readingSheet by rememberSaveable { mutableStateOf(false) }
     if (readingSheet && s != null) ReadingSheet(s.settings, viewModel::updateSettings) { readingSheet = false }
-    AdwamScreen(
+    AdwamExpressiveScreen(
         title = title,
+        compact = true,
         subtitle = s?.neighbours?.let { stringResource(R.string.event_item_position, it.position, it.total) },
         onBack = onBack,
         actions = {
@@ -207,7 +211,7 @@ fun DuaDetailRoute(
                         ),
                         bottomPadding = barHeight,
                     )
-                    SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = barHeight))
+                    GlassToastHost(snackbar, bottomOffset = barHeight, liftAboveDock = false)
                 }
             }
         }
@@ -288,35 +292,21 @@ private fun PreviousNext(neighbours: EventNeighbours, onOpen: (String) -> Unit) 
     if (previous == null && next == null) return
     val previousDescription = stringResource(R.string.dua_previous_description, neighbours.position - 1, neighbours.total)
     val nextDescription = stringResource(R.string.dua_next_description, neighbours.position + 1, neighbours.total)
-    val prevButton = @Composable {
-        TextButton(
-            onClick = { onOpen(previous!!) },
-            modifier = Modifier.heightIn(min = HahoTheme.dimens.minTouchTarget).semantics { contentDescription = previousDescription },
-        ) {
-            Icon(painterResource(R.drawable.ic_chevron_left), null, Modifier.size(HahoTheme.dimens.smallIcon))
-            Spacer(Modifier.width(HahoTheme.spacing.xs))
-            Text(stringResource(R.string.dua_previous))
+    // One connected group; a missing end leaves the other button alone, full width.
+    ActionButtonGroup {
+        if (previous != null) {
+            button(onClick = { onOpen(previous) }, modifier = Modifier.semantics { contentDescription = previousDescription }) {
+                Icon(painterResource(R.drawable.ic_chevron_left), null, Modifier.size(HahoTheme.dimens.smallIcon))
+                Spacer(Modifier.width(HahoTheme.spacing.xs))
+                Text(stringResource(R.string.dua_previous))
+            }
         }
-    }
-    val nextButton = @Composable {
-        TextButton(
-            onClick = { onOpen(next!!) },
-            modifier = Modifier.heightIn(min = HahoTheme.dimens.minTouchTarget).semantics { contentDescription = nextDescription },
-        ) {
-            Text(stringResource(R.string.dua_next))
-            Spacer(Modifier.width(HahoTheme.spacing.xs))
-            Icon(painterResource(R.drawable.ic_chevron_right), null, Modifier.size(HahoTheme.dimens.smallIcon))
-        }
-    }
-    if (isLargeFontScale()) {
-        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            if (next != null) nextButton()
-            if (previous != null) prevButton()
-        }
-    } else {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            if (previous != null) prevButton() else Spacer(Modifier)
-            if (next != null) nextButton() else Spacer(Modifier)
+        if (next != null) {
+            button(onClick = { onOpen(next) }, modifier = Modifier.semantics { contentDescription = nextDescription }) {
+                Text(stringResource(R.string.dua_next))
+                Spacer(Modifier.width(HahoTheme.spacing.xs))
+                Icon(painterResource(R.drawable.ic_chevron_right), null, Modifier.size(HahoTheme.dimens.smallIcon))
+            }
         }
     }
 }

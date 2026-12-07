@@ -49,7 +49,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.design.component.EmptyState
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.core.model.Dua
@@ -96,7 +96,7 @@ fun SearchRoute(onBack: () -> Unit, onOpenDua: (String) -> Unit, viewModel: Sear
     val query by viewModel.query.collectAsStateWithLifecycle()
     val results by viewModel.results.collectAsStateWithLifecycle()
     val prefs by viewModel.prefs.collectAsStateWithLifecycle()
-    AdwamScreen(title = stringResource(R.string.search_title), onBack = onBack) {
+    AdwamExpressiveScreen(title = stringResource(R.string.search_title), onBack = onBack) {
         SearchContent(query, results, prefs, viewModel::setQuery, onOpenDua)
     }
 }

@@ -25,8 +25,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CornerSize
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
+import id.haho.design.glass.GlassMenu
+import id.haho.design.glass.GlassMenuItem
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
@@ -159,6 +159,7 @@ fun MemorizeSessionRoute(
     onNext: (String) -> Unit,
     viewModel: MemorizeSessionViewModel = hiltViewModel(),
 ) {
+    id.haho.design.glass.TrackReading()
     val state by viewModel.state.collectAsStateWithLifecycle()
     state?.let {
         MemorizeSessionScreen(
@@ -291,8 +292,8 @@ private fun SessionTopBar(state: MemorizeUiState, actions: MemorizeActions, mean
                 IconButton(onClick = { menu = true }) {
                     Icon(painterResource(R.drawable.ic_more_vert), stringResource(R.string.memorize_session_menu))
                 }
-                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    DropdownMenuItem(
+                GlassMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    GlassMenuItem(
                         text = { Text(stringResource(R.string.memorize_switch_listen)) },
                         leadingIcon = { Icon(painterResource(R.drawable.ic_headphones), null) },
                         enabled = state.hasAudio,

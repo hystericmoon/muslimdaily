@@ -15,6 +15,7 @@ import androidx.compose.animation.slideOutHorizontally
 import id.haho.design.theme.HahoTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -57,6 +58,14 @@ import id.haho.muslimdaily.feature.islamic.IslamicCalendarRoute
 fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) {
     val back: () -> Unit = { navController.popBackStack() }
     val openSettings: () -> Unit = { navController.navigate(SettingsGraph) { launchSingleTop = true } }
+    // Same navigation as tapping the Shalat tab in the dock, so the tab keeps its state.
+    val openSalatTab: () -> Unit = {
+        navController.navigate(SalatGraph) {
+            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
     val reduced = HahoTheme.motion.reduced
     NavHost(
         navController = navController,
@@ -82,12 +91,15 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                     onOpenLocation = { navController.navigate(TodayLocationRoute) },
                     onOpenPrayerSettings = { navController.navigate(TodayPrayerSettingsRoute) },
                     onOpenCalendar = { navController.navigate(TodayIslamicCalendarRoute) },
+                    onOpenFasting = { navController.navigate(TodayFastingRoute) },
+                    onOpenSchedule = openSalatTab,
                     onStartRun = { navController.navigate(RunRoute(it)) },
                     onOpenSettings = openSettings,
                 )
             }
             composable<TodayLocationRoute> { LocationRoute(onBack = back) }
             composable<TodayIslamicCalendarRoute> { IslamicCalendarRoute(onBack = back) }
+            composable<TodayFastingRoute> { FastingRoute(onBack = back) }
             composable<TodayPrayerSettingsRoute> {
                 PrayerSettingsRoute(
                     onBack = back,

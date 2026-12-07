@@ -46,7 +46,7 @@ class DockScreenshotTest {
 
 /** The app's shell in miniature: Today under a floating dock with Doa selected and 3 reviews due. */
 @Composable
-internal fun DockScene(tier: GlassTier, selectedIndex: Int = 1) {
+internal fun DockScene(tier: GlassTier, selectedIndex: Int = 2) {
     val backdrop = rememberGlassBackdrop()
     CompositionLocalProvider(LocalGlassTier provides tier) {
         Box(Modifier.fillMaxSize()) {

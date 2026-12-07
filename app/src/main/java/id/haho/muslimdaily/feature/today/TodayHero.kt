@@ -17,10 +17,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -39,8 +37,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import id.haho.design.component.Badge
-import id.haho.design.glass.GlassTonalButton
+import id.haho.design.glass.GlassCard
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.ui.durationLabel
@@ -57,25 +54,23 @@ private const val DAYLINE_LABELS_MAX_FONT_SCALE = 1.3f
 private const val HERO_TIME_MAX_FONT_SCALE = 1.3f
 
 /**
- * The next prayer on the tint of the part of the day: its name and time, the countdown, and the
- * Wasl day line. Kiblat and Masjid stay under it until the tools tab takes them.
+ * The next prayer on one opaque card: a small "Berikutnya" label, its name and time, the countdown
+ * (plain text, it isn't tappable) and the five-prayer dot timeline.
  */
 @Composable
-internal fun NextPrayerHero(data: TodayData, actions: TodayActions, modifier: Modifier = Modifier) {
+internal fun NextPrayerHero(data: TodayData, modifier: Modifier = Modifier) {
     val time = rememberTimeFormatter()
     val next = data.next
     val name = stringResource(next.prayer.labelRes())
     val clock = time.format(next.time, data.zone)
     val countdown = stringResource(R.string.countdown_in, durationLabel(next.remaining))
     val description = stringResource(R.string.today_hero_description, stringResource(R.string.today_next), name, clock, countdown)
-    Surface(
+    GlassCard(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(28.dp),
-        color = HahoTheme.wasl.tint(data.phase),
-        contentColor = MaterialTheme.colorScheme.onSurface,
+        shape = MaterialTheme.shapes.extraLarge,
     ) {
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 16.dp)) {
-            // One TalkBack stop for the whole readout; the day line is decoration.
+            // One TalkBack stop for the whole readout; the dot timeline is decoration.
             Column(Modifier.clearAndSetSemantics { contentDescription = description }) {
                 FlowRow(
                     Modifier.fillMaxWidth(),
@@ -83,25 +78,23 @@ internal fun NextPrayerHero(data: TodayData, actions: TodayActions, modifier: Mo
                     verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs),
                     itemVerticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Badge(
+                    Text(
                         text = if (next.isTomorrow) "${stringResource(R.string.today_next)} · ${stringResource(R.string.today_tomorrow)}" else stringResource(R.string.today_next),
-                        container = MaterialTheme.colorScheme.primaryContainer,
-                        content = MaterialTheme.colorScheme.onPrimaryContainer,
-                        icon = R.drawable.ic_schedule,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     next.iqamah?.let {
                         Text(
                             stringResource(R.string.today_iqamah, time.format(it, data.zone)),
-                            style = MaterialTheme.typography.labelLarge,
+                            style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 }
                 Text(
                     name,
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(top = HahoTheme.spacing.md),
+                    style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.padding(top = HahoTheme.spacing.sm),
                 )
                 Text(clock, style = heroTimeStyle())
                 val motion = HahoTheme.motion
@@ -113,10 +106,10 @@ internal fun NextPrayerHero(data: TodayData, actions: TodayActions, modifier: Mo
                     },
                     label = "countdown",
                 ) { text ->
-                    Text(text, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                    Text(text, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            DayLine(data, Modifier.padding(top = HahoTheme.spacing.lg))
+            DayDots(data, Modifier.padding(top = HahoTheme.spacing.lg))
         }
     }
 }
@@ -135,40 +128,43 @@ private fun heroTimeStyle(): TextStyle {
     )
 }
 
-/** Where node [i] (or the gold dot, at a fractional [i]) sits across the line, as a share of its width. */
+/** Where dot [i] sits across the line, as a share of its width. */
 private fun nodeShare(i: Float): Float = (8f + (i + 1f) * (296f / 6f)) / 312f
 
 /**
- * The five prayers as nodes on a line. Passed nodes are filled, the next one is larger, a gold dot
- * shows how far the day has moved between the last prayer and the next. Decoration only: the
- * hero's description carries the facts.
+ * The five prayers as dots on a thin line: passed dots filled, the next one larger and filled in
+ * `tertiary` with its name in bold (shape and weight say "now", colour is secondary), the rest
+ * outlined. Decoration only: the card's description carries the facts.
  */
 @Composable
-private fun DayLine(data: TodayData, modifier: Modifier = Modifier) {
+private fun DayDots(data: TodayData, modifier: Modifier = Modifier) {
     val line = data.dayLine
-    val primary = MaterialTheme.colorScheme.primary
-    val tint = HahoTheme.wasl.tint(data.phase)
-    val gold = HahoTheme.wasl.gold
+    val colors = MaterialTheme.colorScheme
+    val past = colors.onSurfaceVariant
+    val now = colors.tertiary
+    val ground = colors.surfaceContainerLow
+    val rule = colors.outlineVariant
     val showLabels = LocalDensity.current.fontScale <= DAYLINE_LABELS_MAX_FONT_SCALE
     Column(modifier.fillMaxWidth().clearAndSetSemantics {}) {
         Canvas(Modifier.fillMaxWidth().height(22.dp)) {
             val cy = size.height / 2
-            val dx = nodeShare(line.position) * size.width
-            drawLine(primary.copy(alpha = 0.35f), Offset(0f, cy), Offset(size.width, cy), 2.dp.toPx(), StrokeCap.Round)
-            drawLine(primary, Offset(0f, cy), Offset(dx, cy), 2.5.dp.toPx(), StrokeCap.Round)
+            drawLine(rule, Offset(nodeShare(0f) * size.width, cy), Offset(nodeShare(4f) * size.width, cy), 1.dp.toPx(), StrokeCap.Round)
             repeat(5) { i ->
                 val passed = line.allPassed || i < line.nextIndex
-                val big = if (line.allPassed) i == 0 else i == line.nextIndex
-                val r = (if (big) 6f else 4.5f).dp.toPx()
+                val isNext = i == line.nextIndex
                 val c = Offset(nodeShare(i.toFloat()) * size.width, cy)
-                drawCircle(if (passed) primary else tint, r, c)
-                drawCircle(primary, r, c, style = Stroke(2.dp.toPx()))
+                when {
+                    isNext -> drawCircle(now, 7.dp.toPx(), c)
+                    passed -> drawCircle(past, 4.5.dp.toPx(), c)
+                    else -> {
+                        drawCircle(ground, 4.5.dp.toPx(), c)
+                        drawCircle(past, 4.5.dp.toPx(), c, style = Stroke(1.5.dp.toPx()))
+                    }
+                }
             }
-            drawCircle(tint, 7.5.dp.toPx(), Offset(dx, cy))
-            drawCircle(gold, 5.5.dp.toPx(), Offset(dx, cy))
         }
         if (showLabels) {
-            val nextIndex = if (line.allPassed) -1 else line.nextIndex
+            val nextIndex = line.nextIndex
             val labels = data.rows.map { stringResource(it.labelRes()) }
             Layout(
                 content = {
@@ -176,7 +172,7 @@ private fun DayLine(data: TodayData, modifier: Modifier = Modifier) {
                         Text(
                             label,
                             style = MaterialTheme.typography.labelMedium,
-                            fontWeight = if (i == nextIndex) FontWeight.Bold else FontWeight.SemiBold,
+                            fontWeight = if (i == nextIndex) FontWeight.Bold else FontWeight.Normal,
                             color = if (i == nextIndex) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
                             textAlign = TextAlign.Center,

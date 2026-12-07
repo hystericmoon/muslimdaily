@@ -23,8 +23,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
+import id.haho.design.glass.GlassMenu
+import id.haho.design.glass.GlassMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -61,7 +61,7 @@ import androidx.compose.ui.zIndex
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.muslimdaily.core.designsystem.component.ArabicText
 import id.haho.muslimdaily.core.designsystem.component.WordClampedText
 import androidx.compose.ui.text.AnnotatedString
@@ -76,6 +76,10 @@ import id.haho.muslimdaily.feature.duas.components.WaslTileShape
 import id.haho.muslimdaily.feature.duas.components.WaslSearchField
 import id.haho.design.glass.GlassTonalButton
 import id.haho.design.glass.chevronRotation
+import androidx.compose.ui.unit.dp
+import id.haho.design.component.ActionButtonGroup
+import id.haho.design.component.ActionButtonKind
+import id.haho.design.component.ListGroupDefaults
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
 import id.haho.muslimdaily.core.model.Dua
@@ -124,7 +128,7 @@ fun RoutineEditRoute(onBack: () -> Unit, viewModel: RoutineEditViewModel = hiltV
 @Composable
 fun RoutineEditScreen(state: RoutineEditState, onBack: () -> Unit, actions: RoutineEditActions) {
     var confirmDelete by remember { mutableStateOf(false) }
-    AdwamScreen(
+    AdwamExpressiveScreen(
         title = stringResource(
             when {
                 state.picking -> R.string.routine_pick_title
@@ -206,6 +210,8 @@ private fun EditorContent(state: RoutineEditState, actions: RoutineEditActions, 
                 dragging = dragging,
                 actions = actions,
                 modifier = Modifier
+                    .padding(horizontal = gutter)
+                    .padding(top = if (index == 0) 0.dp else ListGroupDefaults.ItemGap)
                     .animateItem(placementSpec = if (dragging) null else HahoTheme.motion.layout())
                     .zIndex(if (dragging) 1f else 0f)
                     .graphicsLayer { translationY = if (dragging) dragOffset else 0f }
@@ -236,17 +242,18 @@ private fun EditorContent(state: RoutineEditState, actions: RoutineEditActions, 
                     )
                 },
             )
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant, modifier = Modifier.animateItem())
         }
         item(key = "add") {
             Column(Modifier.padding(horizontal = gutter, vertical = HahoTheme.spacing.md), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-                GlassTonalButton(onClick = { actions.onPick(true) }, modifier = Modifier.fillMaxWidth()) {
-                    Icon(painterResource(R.drawable.ic_add), null, Modifier.size(HahoTheme.dimens.smallIcon))
-                    Spacer(Modifier.width(HahoTheme.spacing.sm))
-                    Text(stringResource(R.string.routine_add))
-                }
-                GlassButton(onClick = actions.onSave, enabled = state.canSave, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.routine_save))
+                ActionButtonGroup {
+                    button(onClick = { actions.onPick(true) }, kind = ActionButtonKind.Tonal) {
+                        Icon(painterResource(R.drawable.ic_add), null, Modifier.size(HahoTheme.dimens.smallIcon))
+                        Spacer(Modifier.width(HahoTheme.spacing.sm))
+                        Text(stringResource(R.string.routine_add))
+                    }
+                    button(onClick = actions.onSave, enabled = state.canSave, kind = ActionButtonKind.Filled) {
+                        Text(stringResource(R.string.routine_save))
+                    }
                 }
                 if (!state.canSave) {
                     InfoNote(stringResource(if (state.items.isEmpty()) R.string.routine_need_duas else R.string.routine_need_name))
@@ -276,7 +283,8 @@ private fun RoutineRow(
     val moveDown = stringResource(R.string.customize_move_down)
     val lift by animateFloatAsState(if (dragging) 1f else 0f, HahoTheme.motion.press(), label = "lift")
     Surface(
-        color = if (dragging) Glass.colors.sheet else Color.Transparent,
+        shape = ListGroupDefaults.itemShape(index, count),
+        color = if (dragging) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainer,
         shadowElevation = HahoTheme.spacing.sm * lift,
         modifier = modifier,
     ) {
@@ -302,9 +310,9 @@ private fun RoutineRow(
                 IconButton(onClick = { menu = true }, enabled = count > 1) {
                     Icon(painterResource(R.drawable.ic_more_vert), stringResource(R.string.routine_reorder))
                 }
-                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    if (index > 0) DropdownMenuItem(text = { Text(moveUp) }, onClick = { menu = false; actions.onMove(dua.id, -1) })
-                    if (index < count - 1) DropdownMenuItem(text = { Text(moveDown) }, onClick = { menu = false; actions.onMove(dua.id, 1) })
+                GlassMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    if (index > 0) GlassMenuItem(text = { Text(moveUp) }, onClick = { menu = false; actions.onMove(dua.id, -1) })
+                    if (index < count - 1) GlassMenuItem(text = { Text(moveDown) }, onClick = { menu = false; actions.onMove(dua.id, 1) })
                 }
             }
             IconButton(onClick = { actions.onRemove(dua.id) }) {
@@ -321,7 +329,7 @@ private fun DuaSummary(number: Int?, dua: Dua, eventLabel: String, modifier: Mod
         Text(
             listOfNotNull(number?.let { "$it." }, eventLabel.ifBlank { null }).joinToString(" "),
             style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.primary,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         // A cut preview ends at a whole word (audit M10); the Arabic fallback is cut the same way.
         WordClampedText(

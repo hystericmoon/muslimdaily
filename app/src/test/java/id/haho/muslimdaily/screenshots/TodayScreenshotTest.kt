@@ -15,7 +15,13 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.LocalTime
+import id.haho.muslimdaily.domain.fasting.FastKind
+import id.haho.muslimdaily.domain.fasting.FastingCalendar
+import id.haho.muslimdaily.feature.salat.SalatScreen
+import id.haho.muslimdaily.feature.salat.SalatTiles
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -86,8 +92,9 @@ class TodayScreenshotTest {
 
     @Test
     fun prayerSheet() = captureVariants("212-today-prayer-sheet") {
-        TodayScreen(
+        SalatScreen(
             TodayPreviewData.ready(at = LocalDateTime.of(2026, 10, 21, 10, 0), checked = emptySet(), progress = emptyMap()),
+            SalatTiles(LocalDate.of(2026, 10, 21), null, emptyList()),
             TodayActions(),
             initialSheet = PrayerTimeSlot.DHUHR,
         )
@@ -101,6 +108,20 @@ class TodayScreenshotTest {
     @Test
     fun heroTomorrow() = captureVariants("214-today-hero-tomorrow") {
         TodayScreen(TodayPreviewData.ready(at = LocalDateTime.of(2026, 10, 21, 21, 30), checked = setOf("fard:ISHA"), progress = emptyMap()), TodayActions())
+    }
+
+    /** Nothing active: no forbidden time, no dzikir window, no fasting. The screen must still look complete. */
+    @Test
+    fun nothingActive() = captureVariants("215-today-nothing-active") {
+        TodayScreen(TodayPreviewData.ready(at = LocalDateTime.of(2026, 10, 21, 14, 10), checked = emptySet(), progress = emptyMap()), TodayActions())
+    }
+
+    /** The afternoon before Arafah: the fasting row. */
+    @Test
+    fun fastingTomorrow() = captureVariants("216-today-fasting-tomorrow") {
+        val eve = generateSequence(LocalDate.of(2027, 4, 1)) { it.plusDays(1) }
+            .first { FastKind.ARAFAH in FastingCalendar.day(it, 0).kinds }.minusDays(1)
+        TodayScreen(TodayPreviewData.ready(at = LocalDateTime.of(eve, LocalTime.of(14, 10)), checked = emptySet(), progress = emptyMap()), TodayActions())
     }
 
     @Test

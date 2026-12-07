@@ -11,6 +11,10 @@ import com.google.android.apps.common.testing.accessibility.framework.Accessibil
 import id.haho.design.glass.GlassBackdrop
 import id.haho.design.glass.GlassTier
 import id.haho.muslimdaily.screenshots.DockScene
+import id.haho.muslimdaily.screenshots.MenuScene
+import id.haho.muslimdaily.screenshots.SearchScene
+import id.haho.muslimdaily.screenshots.SegmentedScene
+import id.haho.muslimdaily.screenshots.ToastScene
 import id.haho.design.theme.ThemeMode
 import id.haho.muslimdaily.audio.PlaybackState
 import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
@@ -84,6 +88,21 @@ class AccessibilityChecksTest {
     @Test fun dock() = check { DockScene(GlassTier.LENS) }
 
     @Test fun dockDark() = check(ThemeMode.DARK) { DockScene(GlassTier.BLUR) }
+
+    /** Floating pieces: the toast deck (with an action), the glass menu, the segmented switch and the search bar. */
+    @Test fun toast() = check { ToastScene(GlassTier.LENS, count = 2) }
+
+    @Test fun toastDark() = check(ThemeMode.DARK) { ToastScene(GlassTier.SOLID, count = 2) }
+
+    @Test fun glassMenu() = check { MenuScene() }
+
+    @Test fun glassMenuDark() = check(ThemeMode.DARK) { MenuScene() }
+
+    @Test fun segmented() = check { SegmentedScene(1) }
+
+    @Test fun segmentedDark() = check(ThemeMode.DARK) { SegmentedScene(0) }
+
+    @Test fun searchExpanded() = check { SearchScene(expanded = true) }
 
     @Test fun dockSolid() = check { DockScene(GlassTier.SOLID) }
 

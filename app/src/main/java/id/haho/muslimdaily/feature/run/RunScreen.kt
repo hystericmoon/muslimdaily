@@ -25,8 +25,8 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
+import id.haho.design.glass.GlassMenu
+import id.haho.design.glass.GlassMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ButtonDefaults
@@ -77,6 +77,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.ArabicText
+import id.haho.design.component.ActionButtonGroup
+import id.haho.design.component.ActionButtonKind
+import id.haho.design.component.ExpressiveTopBar
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.core.designsystem.component.DrawnCheck
 import id.haho.muslimdaily.core.designsystem.component.markPulse
@@ -126,6 +129,7 @@ data class RunActions(
 
 @Composable
 fun RunRoute(onClose: () -> Unit, viewModel: RunViewModel = hiltViewModel()) {
+    id.haho.design.glass.TrackReading()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val haptics = LocalHapticFeedback.current
     val hapticsOn = state?.haptics ?: true
@@ -438,66 +442,76 @@ private fun RunSummaryBar(pager: PagerState) {
 private fun RunTopBar(state: RunUiState, pager: PagerState, actions: RunActions, onReading: () -> Unit) {
     var menu by remember { mutableStateOf(false) }
     Column {
-        Row(
-            Modifier.fillMaxWidth().padding(horizontal = HahoTheme.spacing.xs),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            IconButton(onClick = actions.onClose) {
-                Icon(painterResource(R.drawable.ic_close), stringResource(R.string.action_close))
-            }
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(state.eventLabel, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
-                Text(
-                    if (pager.currentPage < state.items.size) {
-                        stringResource(R.string.run_position, pager.currentPage + 1, state.items.size)
-                    } else {
-                        stringResource(R.string.run_summary)
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                )
-            }
-            IconButton(onClick = onReading) {
-                Icon(painterResource(R.drawable.ic_text_fields), stringResource(R.string.dua_reading_settings))
-            }
-            Box {
-                IconButton(onClick = { menu = true }) {
-                    Icon(painterResource(R.drawable.ic_more_vert), stringResource(R.string.action_more))
+        // Small flexible top bar (compact): the reading keeps the room; the status bar is already padded by the screen.
+        ExpressiveTopBar(
+            title = state.eventLabel,
+            subtitle = if (pager.currentPage < state.items.size) {
+                stringResource(R.string.run_position, pager.currentPage + 1, state.items.size)
+            } else {
+                stringResource(R.string.run_summary)
+            },
+            compact = true,
+            windowInsets = WindowInsets(0),
+            navigationIcon = {
+                IconButton(onClick = actions.onClose) {
+                    Icon(painterResource(R.drawable.ic_close), stringResource(R.string.action_close))
                 }
-                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.run_auto_advance)) },
-                        trailingIcon = { Switch(checked = state.autoAdvance, onCheckedChange = null) },
-                        onClick = { actions.onAutoAdvance(!state.autoAdvance) },
-                    )
-                    if (state.hifz.isNotEmpty()) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.run_from_memory)) },
-                            trailingIcon = { Switch(checked = state.fromMemory, onCheckedChange = null) },
-                            onClick = { actions.onFromMemory(!state.fromMemory) },
+            },
+            actions = {
+                IconButton(onClick = onReading) {
+                    Icon(painterResource(R.drawable.ic_text_fields), stringResource(R.string.dua_reading_settings))
+                }
+                Box {
+                    IconButton(onClick = { menu = true }) {
+                        Icon(painterResource(R.drawable.ic_more_vert), stringResource(R.string.action_more))
+                    }
+                    GlassMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                        GlassMenuItem(
+                            text = { Text(stringResource(R.string.run_auto_advance)) },
+                            trailingIcon = { Switch(checked = state.autoAdvance, onCheckedChange = null) },
+                            onClick = { actions.onAutoAdvance(!state.autoAdvance) },
+                        )
+                        if (state.hifz.isNotEmpty()) {
+                            GlassMenuItem(
+                                text = { Text(stringResource(R.string.run_from_memory)) },
+                                trailingIcon = { Switch(checked = state.fromMemory, onCheckedChange = null) },
+                                onClick = { actions.onFromMemory(!state.fromMemory) },
+                            )
+                        }
+                        state.duas.getOrNull(pager.currentPage)?.let { dua ->
+                            // Stays open after adding, so the confirmation is seen (and read by TalkBack).
+                            val saved = dua.id in state.saved
+                            GlassMenuItem(
+                                text = { Text(stringResource(if (saved) R.string.run_in_hifz else R.string.run_add_to_hifz)) },
+                                leadingIcon = { Icon(painterResource(if (saved) R.drawable.ic_check else R.drawable.ic_record_voice_over), null) },
+                                enabled = !saved,
+                                onClick = { actions.onAddToHifz(pager.currentPage) },
+                            )
+                        }
+                        GlassMenuItem(
+                            text = { Text(stringResource(R.string.run_restart)) },
+                            leadingIcon = { Icon(painterResource(R.drawable.ic_restart_alt), null) },
+                            onClick = {
+                                menu = false
+                                actions.onRestart()
+                            },
                         )
                     }
-                    state.duas.getOrNull(pager.currentPage)?.let { dua ->
-                        // Stays open after adding, so the confirmation is seen (and read by TalkBack).
-                        val saved = dua.id in state.saved
-                        DropdownMenuItem(
-                            text = { Text(stringResource(if (saved) R.string.run_in_hifz else R.string.run_add_to_hifz)) },
-                            leadingIcon = { Icon(painterResource(if (saved) R.drawable.ic_check else R.drawable.ic_record_voice_over), null) },
-                            enabled = !saved,
-                            onClick = { actions.onAddToHifz(pager.currentPage) },
-                        )
-                    }
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.run_restart)) },
-                        leadingIcon = { Icon(painterResource(R.drawable.ic_restart_alt), null) },
-                        onClick = {
-                            menu = false
-                            actions.onRestart()
-                        },
-                    )
                 }
-            }
+            },
+        )
+        // At large text the bar drops its subtitle; the position stays readable here instead.
+        if (id.haho.design.component.isLargeFontScale()) {
+            Text(
+                if (pager.currentPage < state.items.size) {
+                    stringResource(R.string.run_position, pager.currentPage + 1, state.items.size)
+                } else {
+                    stringResource(R.string.run_summary)
+                },
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter),
+            )
         }
         RunProgressLine(state, pager.currentPage, Modifier.padding(horizontal = HahoTheme.dimens.screenGutter + HahoTheme.spacing.sm, vertical = HahoTheme.spacing.sm))
     }
@@ -631,18 +645,10 @@ private const val LARGE_TEXT_SCALE = 1.5f
 private fun RecallCheck(onAnswer: (Boolean) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
         Text(stringResource(R.string.run_recall_prompt), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-        // Side by side at normal text sizes; stacked at large ones, where a half-width
-        // a half-width answer wraps to three lines and the pill turns into a blob.
-        if (LocalDensity.current.fontScale >= LARGE_TEXT_SCALE) {
-            Column(verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-                GlassOutlinedButton(onClick = { onAnswer(false) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.memorize_not_yet)) }
-                GlassOutlinedButton(onClick = { onAnswer(true) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.memorize_knew_it)) }
-            }
-        } else {
-            Row(horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-                GlassOutlinedButton(onClick = { onAnswer(false) }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.memorize_not_yet)) }
-                GlassOutlinedButton(onClick = { onAnswer(true) }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.memorize_knew_it)) }
-            }
+        // A connected button group: side by side, stacked at large text sizes (the group switches itself).
+        ActionButtonGroup {
+            button(onClick = { onAnswer(false) }, kind = ActionButtonKind.Outlined) { Text(stringResource(R.string.memorize_not_yet)) }
+            button(onClick = { onAnswer(true) }, kind = ActionButtonKind.Tonal) { Text(stringResource(R.string.memorize_knew_it)) }
         }
     }
 }
