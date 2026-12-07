@@ -166,8 +166,11 @@ fun Modifier.glassButtonSurface(
     return surfaced.background(highlight, shape).then(rimModifier)
 }
 
-/** Library field glass (GlassSearch and GlassInput): tint 0.74, blur 3.5 px (glass-search.tsx:249-250, glass-input.tsx:180-181). */
-const val GlassFieldTintAlpha = 0.74f
+/**
+ * Field glass (GlassSearch and GlassInput). The library uses tint 0.74 (glass-search.tsx:249-250,
+ * glass-input.tsx:180-181); fields hold text, so they keep the owner's 0.78 floor ([GlassTintAlpha]).
+ */
+const val GlassFieldTintAlpha = GlassTintAlpha
 
 /** The glass of a search or input field: [glassSurface] at the library's tint and blur, with the small field shadow. */
 @Composable
