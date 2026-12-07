@@ -382,7 +382,6 @@ internal fun LastThirdNowCard(data: TodayData, modifier: Modifier = Modifier) {
     Surface(
         shape = MaterialTheme.shapes.extraLarge,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = modifier.fillMaxWidth(),
     ) {
         Row(
@@ -390,9 +389,7 @@ internal fun LastThirdNowCard(data: TodayData, modifier: Modifier = Modifier) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
         ) {
-            Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(HahoTheme.dimens.minTouchTarget)) {
-                Icon(painterResource(R.drawable.ic_dark_mode), null, Modifier.padding(HahoTheme.spacing.md))
-            }
+            Icon(painterResource(R.drawable.ic_dark_mode), null, Modifier.size(textIconSize()), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             Column {
                 Text(stringResource(R.string.today_last_third), style = MaterialTheme.typography.titleMedium)
                 Text(
