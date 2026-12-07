@@ -524,6 +524,8 @@ imported), microphone in Memorise (no), #107 (disable the old widget).
 
 ## Sessions (archive)
 
+- session_01W2ZFMsFLyhveJYKUstp4CY (5 Nov-7 Dec, Sonnet then Opus): 1.14.0 to 1.29.0, the `:design` detach, the UX audit, the Wasl prototype, palettes and overhaul (PRs #314-#331). Overnight run lost ~3 h (01:10-04:30 WIB, 4 Dec) to a usage limit. Ended with the Salat-tab/colour decision and the Material 3 + dinggao-feel idea open (handover).
+
 - session_01W2ZFMsFLyhveJYKUstp4CY (5-24 Nov, Sonnet; last: 1.25.0, then the `:design` detach #309 and the UX audit): Memorize revamp, 1.14.0 to 1.17.0, audit fixes #216-#272, widget text mode #276, Memorize review fixes #278, s3 review #282-#284 (child Opus sessions archived: Guided #202, #209, #210); 1.18.0 to 1.20.0, the island #295-#298; decision pages for prayer-time accuracy, island, free features, motion and the third accent (saved in `docs/roadmap-2026-11.md`, `docs/accent.md`, `.claude/skills/motion/`). session_01W2ZFMu64SGUJb7ZB37ryAj (3-6 Nov): promo batch 1.
   owner says they're clearing: update this file, merge it, then reply "Safe to clear" with the
   next model, a one-line reason and the prompt ("Continue from docs/handover.md." + task).
