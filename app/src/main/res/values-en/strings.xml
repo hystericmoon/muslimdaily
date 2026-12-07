@@ -1056,6 +1056,7 @@
         <item>Memorize uses it too: home, dua picker, the session (Listen, Build, Recall, Check) and Listen only.</item>
         <item>The Shalat tools use the Expressive look too: Monthly timetable, Qibla, Nearby masjid, Fasting, Location and the prayer calculation settings.</item>
         <item>Settings and the remaining screens use the Expressive look: grouped lists and connected buttons in every setting, About, Updates, Onboarding and the empty states.</item>
+        <item>A new typeface for the app text: Google Sans Flex, the same on every phone. Arabic text is unchanged.</item>
         <item>The island is removed from Adwam. A separate app, Ufuq, replaces it.</item>
     </string-array>
     <string-array name="whats_new_1_29_0">

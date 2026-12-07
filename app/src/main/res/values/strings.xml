@@ -1038,6 +1038,7 @@
         <item>Hafalan juga memakai tampilan ini: beranda, pilih doa, sesi (Dengar, Bangun, Ingat, Cek) dan Dengar saja.</item>
         <item>Alat Shalat juga memakai tampilan Expressive: Jadwal bulanan, Kiblat, Masjid terdekat, Puasa, Lokasi, dan pengaturan perhitungan shalat.</item>
         <item>Pengaturan dan layar lainnya memakai tampilan Expressive: daftar berkelompok dan tombol yang menyambung di semua pengaturan, Tentang, Pembaruan, Pengenalan, dan keadaan kosong.</item>
+        <item>Huruf baru untuk teks aplikasi: Google Sans Flex, sama di setiap ponsel. Teks Arab tidak berubah.</item>
         <item>Pulau (island) dihapus dari Adwam. Penggantinya adalah aplikasi terpisah, Ufuq.</item>
     </string-array>
     <string-array name="whats_new_1_29_0">

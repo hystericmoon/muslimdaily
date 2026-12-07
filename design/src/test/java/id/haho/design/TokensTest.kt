@@ -6,6 +6,7 @@ import id.haho.design.glass.glassColors
 import id.haho.design.theme.ColorTheme
 import id.haho.design.theme.Motion
 import id.haho.design.theme.colorSchemeFor
+import id.haho.design.theme.GoogleSansFlex
 import id.haho.design.theme.HahoTypography
 import id.haho.design.theme.scaled
 import org.junit.Assert.assertEquals
@@ -34,7 +35,8 @@ class TokensTest {
 
     @Test fun typeScaleIsTheM3Default() {
         val m3 = Typography()
-        assertEquals(m3.bodyLarge, HahoTypography.bodyLarge)
+        assertEquals(m3.bodyLarge.copy(fontFamily = GoogleSansFlex), HahoTypography.bodyLarge)
+        assertEquals(GoogleSansFlex, HahoTypography.labelSmall.fontFamily)
         assertEquals(16.sp, HahoTypography.bodyLarge.fontSize)
         assertEquals(m3.titleMedium.fontWeight, HahoTypography.titleMedium.fontWeight)
         assertEquals(m3.labelLarge.fontWeight, HahoTypography.labelLarge.fontWeight)
