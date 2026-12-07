@@ -194,7 +194,21 @@ data class IshaEnds(val thirdOfNight: Instant, val midnight: Instant, val fajr: 
             return IshaEnds(maghrib.plus(night.dividedBy(3)), maghrib.plus(night.dividedBy(2)), nextFajr)
         }
     }
+
+    /**
+     * The one end the screen shows: the nearest one still ahead of [now]. When all have passed it is
+     * the last (Subuh), flagged [IshaEnd.ended].
+     */
+    fun active(now: Instant): IshaEnd {
+        val ends = listOf(IshaEndKind.THIRD to thirdOfNight, IshaEndKind.MIDDLE to midnight, IshaEndKind.FAJR to fajr)
+        val next = ends.firstOrNull { it.second.isAfter(now) }
+        return if (next != null) IshaEnd(next.first, next.second, ended = false) else IshaEnd(IshaEndKind.FAJR, fajr, ended = true)
+    }
 }
+
+enum class IshaEndKind { THIRD, MIDDLE, FAJR }
+
+data class IshaEnd(val kind: IshaEndKind, val at: Instant, val ended: Boolean)
 
 /**
  * The last third of the night, as time arithmetic only: the night runs from Maghrib to the next

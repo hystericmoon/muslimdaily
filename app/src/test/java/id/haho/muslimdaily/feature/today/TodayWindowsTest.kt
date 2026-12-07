@@ -129,6 +129,18 @@ class TodayWindowsTest {
     }
 
     @Test
+    fun `Isya shows only the end of the range we are in`() {
+        val d = data(at(today.dhuhr, 30))
+        val e = d.ishaEnds
+        assertEquals(IshaEndKind.THIRD, e.active(e.thirdOfNight.minusSeconds(60)).kind)
+        assertEquals(IshaEndKind.MIDDLE, e.active(e.thirdOfNight.plusSeconds(60)).kind)
+        assertEquals(IshaEndKind.MIDDLE, e.active(e.midnight.minusSeconds(60)).kind)
+        assertEquals(IshaEndKind.FAJR, e.active(e.midnight.plusSeconds(60)).kind)
+        assertEquals(false, e.active(e.midnight.plusSeconds(60)).ended)
+        assertEquals(true, e.active(e.fajr.plusSeconds(60)).ended)
+    }
+
+    @Test
     fun `Isya ends are a third and half of the night from Maghrib, and the next Subuh`() {
         val d = data(at(today.dhuhr, 30))
         val nextFajr = schedule(day.plusDays(1)).fajr
