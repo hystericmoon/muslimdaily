@@ -28,7 +28,7 @@ ICONS = [
     "all_inclusive", "auto_stories", "family_restroom", "groups", "light_mode", "local_florist",
     "sentiment_satisfied", "support", "visibility",
 ]
-FILLED = ["wb_twilight", "menu_book", "record_voice_over", "bookmark_added", "explore"]
+FILLED = ["wb_twilight", "menu_book", "record_voice_over", "bookmark_added", "mosque"]
 MIRRORED = {"chevron_right", "chevron_left", "skip_next", "skip_previous", "ios_share"}
 
 TEMPLATE = """<?xml version="1.0" encoding="utf-8"?>
