@@ -118,8 +118,8 @@ Rules:
 
 ## Typography
 
-Plus Jakarta Sans (variable, 400–700, SIL OFL 1.1; licence in `licenses/`). The M3 type scale
-keeps its sizes and line heights; headlines, titles and labels are SemiBold.
+Google Sans Flex (variable, weights 400–700 used, SIL OFL 1.1; the app lists the licence in
+Settings → About). The M3 type scale keeps its default sizes, line heights and weights.
 
 | Style | Size / line | Weight | Use |
 |---|---|---|---|
@@ -202,7 +202,7 @@ Modifiers: `pressScale`, `enterReveal(index)`, `popOn(trigger)`, `chevronRotatio
 | `HahoSegmentTrack` / `HahoSegment` | Compact outlined segmented control (tab role, check mark); works off glass, e.g. photo screens |
 | `CenterZeroSlider` | Slider with zero in the middle: fills from the centre, centre tick, name + value for TalkBack, volume-key steps, reset action |
 | `HahoTextField` | Outlined text field in the medium (16dp) shape |
-| `OpenSourceNoticesDialog` | The Plus Jakarta Sans licence (plus an app's own) in a glass dialog |
+| `OpenSourceNoticesDialog` | An app's own open-source notices in a glass dialog |
 | `Badge`, `InfoNote` | Text-labelled pill; quiet note with icon |
 | `HahoPreviews`, `HahoPreviewSurface` | Light, dark and 200% font previews |
 

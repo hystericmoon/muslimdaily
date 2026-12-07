@@ -1,8 +1,8 @@
 # :design module (formerly haho-design)
 
 A Jetpack Compose design system for haho apps: frosted "liquid glass" surfaces over a soft
-aurora backdrop, eight seed palettes in light and dark (or your own seed colour), Plus Jakarta
-Sans, pill buttons, outlined chips, large rounded cards, and a "glass off" mode where every
+aurora backdrop, eight seed palettes in light and dark (or your own seed colour), Google Sans
+Flex, pill buttons, outlined chips, large rounded cards, and a "glass off" mode where every
 surface is opaque. Every text pairing is tested to WCAG 2.2 AA.
 
 This is the `:design` module of Adwam. It started as the shared haho-design library (v0.2.0, also used
@@ -19,7 +19,7 @@ screens with it are in [DESIGN.md](DESIGN.md).
 
 | Package | Contents |
 |---|---|
-| `theme` | `HahoTheme`, `ThemeMode`, `HahoPalette` (8 palettes), `StatusColors` (`HahoTheme.status`), `paletteSwatch`, `colorSchemeFor`, `seedColorScheme`, `HahoTypography` / `hahoTypography`, `PlusJakartaSans`, `HahoShapes`, `Spacing`, `Dimens`, `Motion` |
+| `theme` | `HahoTheme`, `ThemeMode`, `HahoPalette` (8 palettes), `StatusColors` (`HahoTheme.status`), `paletteSwatch`, `colorSchemeFor`, `seedColorScheme`, `HahoTypography` / `hahoTypography`, `GoogleSansFlex`, `HahoShapes`, `Spacing`, `Dimens`, `Motion` |
 | `glass` | `GlassColors` / `Glass.colors` / `glassColors`, `GlassBackdrop`, `GlassCard`, glass buttons (incl. `GlassOutlinedIconButton`), FAB, bottom sheet, dialog, `DockedBar`, segmented colours, press/enter/pop motion modifiers |
 | `component` | `ExpressiveScreen`, `ExpressiveTopBar`, `SectionHeader`, `EmptyState`, `ListGroup` / `ListGroupItem`, `ListRow`, settings rows (navigation, info, switch, radio, stepper, segmented), `CheckRow`, `HahoFilterChip`, `HahoAssistChip`, `HahoOptionChip`, `HahoSegmentTrack` / `HahoSegment`, `CenterZeroSlider`, `HahoTextField`, `OpenSourceNoticesDialog`, `Badge`, `InfoNote`, previews |
 
@@ -95,7 +95,7 @@ Religion- and Adwam-specific parts are deliberately not in this library:
 
 ## Licences
 
-- Plus Jakarta Sans: SIL Open Font License 1.1, `licenses/plus_jakarta_sans_OFL.txt`. Apps that
-  ship it should list it in their open-source notices.
+- Google Sans Flex: SIL Open Font License 1.1 (`res/font/haho_google_sans_flex.ttf`, unmodified).
+  Apps that ship it should list the licence in their open-source notices.
 - Bundled icons: Material Symbols (Apache 2.0).
 - Library code: licence not yet chosen (the repo is private).

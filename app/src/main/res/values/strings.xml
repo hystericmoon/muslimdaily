@@ -99,7 +99,6 @@
     <string name="today_change_method">Ubah perhitungan</string>
     <string name="today_location_chip">Lokasi: %s</string>
     <string name="today_location_chip_gps">Lokasi: %s, GPS, tepat</string>
-    <string name="today_gps_exact">GPS, tepat</string>
     <string name="today_places_change">Ganti lokasi</string>
     <string name="today_places_title">Pilih lokasi</string>
     <string name="today_places_gps">Lokasi saat ini (GPS)</string>
@@ -218,7 +217,6 @@
     <string name="settings_kw_prayer">metode, kemenag, mwl, umm al-qura, kustom, sudut subuh, sudut isya, ashar, standar, hanafi, bayangan, koreksi menit, penyesuaian menit, iqamah, jarak iqamah, sunnah rawatib, mode safar, qabliyah dzuhur, kalender hijriah, penyesuaian tanggal, waktu terlarang, dhuha, zawal, jadwal shalat</string>
     <string name="settings_kw_location">gps, kota, tempat tersimpan, rumah, kerja, nama tempat, cari kota, lokasi saat ini, manual, geonames</string>
     <string name="settings_kw_reminders">adzan, dzikir pagi, dzikir petang, sebelum tidur, jumat, puasa sunnah, senin kamis, tanggal islam, ramadan, notifikasi, suara, senyap, jangan ganggu, ingatkan sebelum shalat, masjid terdekat, layar kunci, alarm tepat waktu, ulang hafalan, widget</string>
-    <string name="settings_kw_island">pil, kartu, kamera, peringatan shalat, cahaya, ukuran, tinggi, lebar, posisi, kepekatan, landscape, tampil di atas aplikasi lain, hitung mundur, beta</string>
     <string name="settings_kw_display">tema, gelap, terang, sistem, warna, palet, warna wallpaper, kurangi transparansi, transparansi, ukuran teks arab, huruf arab, naskh, scheherazade, amiri, terjemahan, bahasa indonesia, bahasa inggris, transliterasi, latin, tata letak doa, frasa, bahasa aplikasi, widget, kepekatan latar, pemutar, garis kemajuan</string>
     <string name="settings_kw_audio">kecepatan, qari, pemutaran, mode baca, lanjut otomatis, getaran, haptik, hafalan, jeda, pengulangan, ulangi, kecepatan hafalan, lama jeda, otomatis, manual</string>
     <string name="settings_kw_my_sets">cadangan, backup, pulihkan, restore, ekspor, berkas, set saya, hafalan, ceklis, pengaturan, ponsel baru, drive</string>
@@ -303,6 +301,7 @@
     <string name="dua_virtue">Keutamaan</string>
     <string name="dua_no_audio">Audio untuk doa ini belum tersedia.</string>
     <string name="audio_failed">Audio tidak dapat diputar. Coba lagi; bila tetap gagal, laporkan dari halaman doa.</string>
+    <string name="dua_toggle_hint_body">Hafalkan: tambahkan doa ke Hafalan untuk diulang. Simpan: simpan doa ke rangkaian.</string>
     <string name="dua_toggle_hint_dismiss">Mengerti</string>
     <string name="memorize_add_label">Tambah ke hafalan</string>
     <string name="memorize_state_in">ada di hafalan</string>
@@ -738,61 +737,6 @@
     <string name="reminders_lead">Sebelum adzan</string>
     <string name="reminders_ongoing_title">Shalat berikutnya di layar kunci</string>
     <string name="reminders_ongoing_summary">Notifikasi senyap dengan hitung mundur. Di Android 16 tampil sebagai Live Update.</string>
-    <string name="channel_island">Island</string>
-    <string name="channel_island_desc">Menjaga island tetap jalan. Senyap dan diperkecil.</string>
-    <string name="island_notification_title">Island aktif</string>
-    <string name="island_notification_text">Ketuk untuk membuka Adwam. Matikan di Pengaturan, Pengingat.</string>
-    <string name="island_minutes">%d mnt</string>
-    <string name="island_hours_minutes">%1$d j %2$d mnt</string>
-    <string name="island_card_description">%1$s pukul %2$s, %3$s lagi. Ketuk untuk membuka Adwam, geser untuk menutup.</string>
-    <string name="island_group_card">Kartu</string>
-    <string name="island_width">Lebar</string>
-    <string name="island_seconds">Tertutup sendiri setelah</string>
-    <string name="island_card_gesture_note">Ketuk kartu untuk membuka Adwam; geser kartu untuk menutupnya.</string>
-    <string name="island_tomorrow">besok</string>
-    <string name="island_alert_opened">Terbuka %s</string>
-    <string name="island_glow_title">Cahaya di tepi kartu</string>
-    <string name="island_glow_summary">Cahaya bergerak mengelilingi tepi kartu selama kartu terbuka. Diam bila animasi sistem dimatikan.</string>
-    <string name="island_until_title">Tetap sampai waktu shalat</string>
-    <string name="island_until_summary">Peringatan tidak menutup sendiri; menutup saat waktu shalat tiba.</string>
-    <string name="island_home_summary">Pil di sekitar kamera, kartu, dan peringatan shalat</string>
-    <string name="island_group_show">Tampilkan</string>
-    <string name="island_open">Buka Adwam</string>
-    <string name="island_dismiss">Tutup</string>
-    <string name="island_description">%1$s pukul %2$s, %3$s lagi. Ketuk untuk detail.</string>
-    <string name="island_preview">Pratinjau</string>
-    <string name="island_preview_pill">Pil</string>
-    <string name="island_preview_card">Kartu</string>
-    <string name="island_preview_big">Peringatan</string>
-    <string name="island_group_size">Ukuran</string>
-    <string name="island_height">Tinggi</string>
-    <string name="island_padding">Jarak dalam</string>
-    <string name="island_font">Ukuran teks</string>
-    <string name="island_group_position">Posisi</string>
-    <string name="island_gap">Celah kamera</string>
-    <string name="island_x">Geser horizontal</string>
-    <string name="island_y">Geser vertikal</string>
-    <string name="island_gap_note">Celah dimulai dari lebar kamera yang dilaporkan Android. Tambah atau kurangi ruang sampai kamera tepat di tengah pil.</string>
-    <string name="island_follow_pill">Sama seperti pil</string>
-    <string name="island_follows_pill_note">Mengikuti letak pil. Geser untuk memberinya tempat sendiri.</string>
-    <string name="island_group_look">Tampilan</string>
-    <string name="island_opacity">Kepekatan</string>
-    <string name="island_right">Sisi kanan menampilkan</string>
-    <string name="island_right_countdown">Hitung mundur</string>
-    <string name="island_right_time">Waktu</string>
-    <string name="island_group_big">Peringatan shalat</string>
-    <string name="island_big_title">Tampilkan peringatan sebelum shalat</string>
-    <string name="island_big_summary">Terbuka sekali untuk tiap shalat.</string>
-    <string name="island_lead">Menit sebelumnya</string>
-    <string name="island_group_other">Lainnya</string>
-    <string name="island_landscape_title">Sembunyikan saat landscape</string>
-    <string name="island_landscape_summary">Saat itu kamera ada di sisi layar.</string>
-    <string name="island_reset">Kembalikan ke bawaan</string>
-    <string name="island_sample_place">Kota Anda</string>
-    <string name="reminders_island_title">Island (beta)</string>
-    <string name="reminders_island_summary">Shalat berikutnya di dekat kamera. Ketuk untuk memperluas.</string>
-    <string name="reminders_island_permission">Island belum bisa tampil sampai Anda mengizinkan \"Tampil di atas aplikasi lain\" untuk Adwam.</string>
-    <string name="reminders_island_allow">Izinkan</string>
     <string name="reminders_widget_note">Widget jadwal shalat: tekan lama layar utama, pilih Widget, lalu Adwam.</string>
 
     <!-- Nearby mosques -->
@@ -1094,6 +1038,8 @@
         <item>Hafalan juga memakai tampilan ini: beranda, pilih doa, sesi (Dengar, Bangun, Ingat, Cek) dan Dengar saja.</item>
         <item>Alat Shalat juga memakai tampilan Expressive: Jadwal bulanan, Kiblat, Masjid terdekat, Puasa, Lokasi, dan pengaturan perhitungan shalat.</item>
         <item>Pengaturan dan layar lainnya memakai tampilan Expressive: daftar berkelompok dan tombol yang menyambung di semua pengaturan, Tentang, Pembaruan, Pengenalan, dan keadaan kosong.</item>
+        <item>Huruf baru untuk teks aplikasi: Google Sans Flex, sama di setiap ponsel. Teks Arab tidak berubah.</item>
+        <item>Pulau (island) dihapus dari Adwam. Penggantinya adalah aplikasi terpisah, Ufuq.</item>
     </string-array>
     <string-array name="whats_new_1_29_0">
         <item>Tampilan baru Wasl kini ada di semua layar: sesi Hafalan dengan bilah langkahnya, Alat (Jadwal, Kiblat, Dzikir, Masjid terdekat), pencarian doa, momen, bacaan, rutinitas, semua Pengaturan, Pengenalan, lembar Hari ini, widget, dan kartu bagikan.</item>

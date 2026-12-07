@@ -78,7 +78,7 @@ data class Motion(val reduced: Boolean = false) {
     fun <T> settle(): FiniteAnimationSpec<T> =
         if (reduced) snap() else spring(dampingRatio = 0.6f, stiffness = 500f)
 
-    /** A pill growing into a larger rounded shape (pill to island, chip to sheet). */
+    /** A pill growing into a larger rounded shape (pill to card, chip to sheet). */
     fun <T> morph(): FiniteAnimationSpec<T> =
         if (reduced) snap() else spring(dampingRatio = 0.78f, stiffness = Spring.StiffnessMediumLow)
 
