@@ -1,5 +1,7 @@
 # Plan: 1.30.0, Material 3 with liquid glass
 
+*Update: the island was removed in 1.30.0 (replaced by the separate app Ufuq); mentions of it below are history.*
+
 Owner decisions (7 Dec 2026):
 
 - **Tabs: B.** Four tabs: Hari ini · Salat · Doa · Hafalan. No Alat tab.

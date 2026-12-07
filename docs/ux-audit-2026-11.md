@@ -1,5 +1,7 @@
 # UX audit, 24 Nov 2026 (input to the redesign)
 
+*Update: the island was removed in 1.30.0 (replaced by the separate app Ufuq); mentions of it below are history.*
+
 Method: a heuristic read of the navigation map (`navigation/Routes.kt`) and the recorded screenshots
 (Today, Duas library, dua detail, Memorize home, Settings home, onboarding). No usage data exists
 (the app is offline, no analytics), so everything below is a hypothesis to test on a phone, not a

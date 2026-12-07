@@ -4,6 +4,10 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import id.haho.design.theme.ColorTheme
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Test
@@ -61,5 +65,19 @@ class SettingsRepositoryTest {
     @Test fun `a chosen colour theme is saved and read back`() = runTest {
         settings.update { colorTheme = ColorTheme.CORAL }
         assertEquals(ColorTheme.CORAL, settings.current().colorTheme)
+    }
+
+    @Test fun `leftover island keys never break a read and are cleared on the next write`() = runTest {
+        // Restore skips them, so write them the way an old 1.29 file would have left them.
+        settings.store.edit {
+            it[intPreferencesKey("island_height")] = 40
+            it[stringPreferencesKey("island_right")] = "NEON"
+            it[booleanPreferencesKey("rem_next_prayer_island")] = true
+        }
+        assertEquals(ColorTheme.MONOCHROME, settings.current().colorTheme)
+        assertEquals(emptySet(), settings.export().keys)
+        settings.update { dhikrTarget = 33 }
+        assertEquals(33, settings.current().dhikrTarget)
+        assertEquals(setOf("dhikr_target"), settings.export().keys)
     }
 }
