@@ -10,7 +10,7 @@ import org.junit.Test
 class GlowContrastTest {
     private fun verify(dark: Boolean) = ColorTheme.seeded.forEach { theme ->
         val s = colorSchemeFor(theme, dark)
-        val peak = glowPeak(s.primary, s.background, dark)
+        val peak = glowPeak(s.primary, s.background, dark, listOf(s.onSurface, s.onSurfaceVariant))
         for ((n, c) in listOf("onSurface" to s.onSurface, "onSurfaceVariant" to s.onSurfaceVariant)) {
             val r = ratio(c, peak)
             assertTrue("${theme.name} dark=$dark $n on glow: %.2f:1".format(r), r >= 4.5)
