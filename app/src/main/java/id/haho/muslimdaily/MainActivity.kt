@@ -1,6 +1,8 @@
 package id.haho.muslimdaily
 
 import id.haho.muslimdaily.BuildConfig
+import id.haho.design.glass.GlassOutlinedButton
+import id.haho.design.glass.GlassButton
 import id.haho.design.glass.GlassBackdrop
 import id.haho.design.glass.frostWhenOverlayOpen
 import android.content.Context
@@ -165,14 +167,14 @@ class MainActivity : ComponentActivity() {
                             title = { Text(stringResource(R.string.crash_prompt_title)) },
                             text = { Text(stringResource(R.string.crash_prompt_body)) },
                             confirmButton = {
-                                TextButton(onClick = {
+                                GlassButton(onClick = {
                                     CrashLog.markSeen(this@MainActivity)
                                     crashPending = false
                                     crashScope.launch { sendFeedback(this@MainActivity, diagnostics.load()) }
                                 }) { Text(stringResource(R.string.crash_prompt_send)) }
                             },
                             dismissButton = {
-                                TextButton(onClick = { CrashLog.markSeen(this@MainActivity); crashPending = false }) {
+                                GlassOutlinedButton(onClick = { CrashLog.markSeen(this@MainActivity); crashPending = false }) {
                                     Text(stringResource(R.string.crash_prompt_later))
                                 }
                             },

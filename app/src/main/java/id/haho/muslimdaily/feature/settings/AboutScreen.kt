@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.settings
 
+import id.haho.design.glass.GlassButton
 import id.haho.design.glass.dockBottom
 import id.haho.design.glass.GlassAlertDialog
 import androidx.compose.foundation.layout.Arrangement
@@ -116,7 +117,7 @@ fun AboutContent(versionName: String = BuildConfig.VERSION_NAME) {
             onDismissRequest = { shown = null },
             title = { Text(license.name) },
             text = { Text(text, modifier = Modifier.verticalScroll(rememberScrollState()), style = MaterialTheme.typography.bodySmall) },
-            confirmButton = { TextButton(onClick = { shown = null }) { Text(stringResource(R.string.action_close)) } },
+            confirmButton = { GlassButton(onClick = { shown = null }) { Text(stringResource(R.string.action_close)) } },
         )
     }
 }

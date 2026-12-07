@@ -2,6 +2,7 @@ package id.haho.muslimdaily.feature.duas.detail
 
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.ButtonDefaults
+import id.haho.design.glass.GlassButton
 import id.haho.design.glass.GlassOutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.ui.draw.drawBehind
@@ -161,8 +162,8 @@ fun DuaDetailRoute(
             onDismissRequest = { confirmRemove = false },
             title = { Text(stringResource(R.string.memorize_remove_title)) },
             text = { Text(stringResource(R.string.memorize_remove_body)) },
-            confirmButton = { TextButton(onClick = { confirmRemove = false; viewModel.removeFromHifz() }) { Text(stringResource(R.string.memorize_remove)) } },
-            dismissButton = { TextButton(onClick = { confirmRemove = false }) { Text(stringResource(R.string.action_cancel)) } },
+            confirmButton = { GlassButton(onClick = { confirmRemove = false; viewModel.removeFromHifz() }) { Text(stringResource(R.string.memorize_remove)) } },
+            dismissButton = { GlassOutlinedButton(onClick = { confirmRemove = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
     var readingSheet by rememberSaveable { mutableStateOf(false) }
@@ -521,12 +522,12 @@ private fun NoteCard(note: String?, onSave: (String) -> Unit) {
                     Text(stringResource(R.string.note_private), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             },
-            confirmButton = { TextButton(onClick = { onSave(text); editing = false }) { Text(stringResource(R.string.routine_save)) } },
+            confirmButton = { GlassButton(onClick = { onSave(text); editing = false }) { Text(stringResource(R.string.routine_save)) } },
             dismissButton = {
                 if (!note.isNullOrBlank()) {
-                    TextButton(onClick = { onSave(""); editing = false }) { Text(stringResource(R.string.note_delete)) }
+                    GlassOutlinedButton(onClick = { onSave(""); editing = false }) { Text(stringResource(R.string.note_delete)) }
                 } else {
-                    TextButton(onClick = { editing = false }) { Text(stringResource(R.string.action_cancel)) }
+                    GlassOutlinedButton(onClick = { editing = false }) { Text(stringResource(R.string.action_cancel)) }
                 }
             },
         )

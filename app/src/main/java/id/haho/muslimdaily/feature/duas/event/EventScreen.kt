@@ -186,9 +186,9 @@ fun EventContent(
             title = { Text(stringResource(R.string.memorize_remove_title)) },
             text = { Text(stringResource(R.string.memorize_remove_body)) },
             confirmButton = {
-                TextButton(onClick = { confirmRemove = null; onRemoveFromHifz(id) }) { Text(stringResource(R.string.memorize_remove)) }
+                GlassButton(onClick = { confirmRemove = null; onRemoveFromHifz(id) }) { Text(stringResource(R.string.memorize_remove)) }
             },
-            dismissButton = { TextButton(onClick = { confirmRemove = null }) { Text(stringResource(R.string.action_cancel)) } },
+            dismissButton = { GlassOutlinedButton(onClick = { confirmRemove = null }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
     LazyColumn(

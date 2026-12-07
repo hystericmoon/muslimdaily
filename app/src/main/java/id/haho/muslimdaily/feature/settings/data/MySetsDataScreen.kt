@@ -93,13 +93,13 @@ fun MySetsDataRoute(onBack: () -> Unit, viewModel: MySetsDataViewModel = hiltVie
             title = { androidx.compose.material3.Text(stringResource(R.string.backup_restore_confirm_title)) },
             text = { androidx.compose.material3.Text(stringResource(R.string.backup_restore_confirm_body)) },
             confirmButton = {
-                TextButton(onClick = {
+                GlassButton(onClick = {
                     confirmRestore = false
                     openBackup.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
                 }) { androidx.compose.material3.Text(stringResource(R.string.backup_restore_choose)) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmRestore = false }) { androidx.compose.material3.Text(stringResource(R.string.action_cancel)) }
+                GlassOutlinedButton(onClick = { confirmRestore = false }) { androidx.compose.material3.Text(stringResource(R.string.action_cancel)) }
             },
         )
     }

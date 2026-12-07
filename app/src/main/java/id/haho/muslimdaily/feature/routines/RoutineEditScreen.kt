@@ -169,9 +169,9 @@ fun RoutineEditScreen(state: RoutineEditState, onBack: () -> Unit, actions: Rout
             title = { Text(stringResource(R.string.routine_delete_title, state.name)) },
             text = { Text(stringResource(R.string.routine_delete_body)) },
             confirmButton = {
-                TextButton(onClick = { confirmDelete = false; actions.onDelete() }) { Text(stringResource(R.string.routine_delete)) }
+                GlassButton(onClick = { confirmDelete = false; actions.onDelete() }) { Text(stringResource(R.string.routine_delete)) }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.action_cancel)) } },
+            dismissButton = { GlassOutlinedButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
 }

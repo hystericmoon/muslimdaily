@@ -1,5 +1,7 @@
 package id.haho.muslimdaily.feature.settings.location
 
+import id.haho.design.glass.GlassOutlinedButton
+import id.haho.design.glass.GlassButton
 import id.haho.design.glass.dockBottom
 import id.haho.design.glass.GlassTonalIconButton
 import id.haho.design.glass.GlassTonalButton
@@ -345,12 +347,12 @@ fun LocationContent(
                 )
             },
             confirmButton = {
-                TextButton(
+                GlassButton(
                     enabled = label.isNotBlank(),
                     onClick = { onSavePlace(PlaceKind.OTHER, label); naming = false },
                 ) { Text(stringResource(R.string.action_save)) }
             },
-            dismissButton = { TextButton(onClick = { naming = false }) { Text(stringResource(R.string.action_cancel)) } },
+            dismissButton = { GlassOutlinedButton(onClick = { naming = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
 }

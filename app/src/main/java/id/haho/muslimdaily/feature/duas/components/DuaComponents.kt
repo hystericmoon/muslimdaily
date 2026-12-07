@@ -2,6 +2,7 @@ package id.haho.muslimdaily.feature.duas.components
 
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.foundation.shape.CircleShape
+import id.haho.design.glass.GlassButton
 import id.haho.design.glass.glassButtonSurface
 import id.haho.design.glass.GlassButtonKind
 import id.haho.design.glass.GlassTonalIconButton
@@ -358,7 +359,7 @@ fun DuaToggleHint(show: Boolean, onDismiss: () -> Unit, modifier: Modifier = Mod
         positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
         tooltip = {
             RichTooltip(
-                action = { TextButton(onClick = { scope.launch { state.dismiss() } }) { Text(stringResource(R.string.dua_toggle_hint_dismiss)) } },
+                action = { GlassButton(onClick = { scope.launch { state.dismiss() } }) { Text(stringResource(R.string.dua_toggle_hint_dismiss)) } },
             ) { Text(stringResource(R.string.dua_toggle_hint_body)) }
         },
         state = state,
