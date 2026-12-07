@@ -44,7 +44,7 @@ import androidx.compose.ui.unit.dp
 import id.haho.design.theme.HahoTheme
 
 /**
- * Top app bar of the 1.30.0 Expressive pass, the replacement for [HahoTopBar].
+ * Top app bar of the 1.30.0 Expressive pass, the app top bar.
  *
  * By default a medium collapsing bar: a large title that shrinks on scroll, with an optional
  * [subtitle] line. With [compact] it is the small one-row `TopAppBar`, for reading views where the
@@ -142,7 +142,7 @@ fun rememberExpressiveScrollBehavior(compact: Boolean): TopAppBarScrollBehavior 
     if (compact) TopAppBarDefaults.pinnedScrollBehavior() else TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
 /**
- * Standard screen frame with the Expressive top bar: the same job as [HahoScreen] (readable width
+ * Standard screen frame with the Expressive top bar: readable width
  * on tablets, snackbar host, content above the dock) with an [ExpressiveTopBar]. Set [compact] for
  * a reading view. Put it inside a [id.haho.design.glass.GlassBackdrop].
  */

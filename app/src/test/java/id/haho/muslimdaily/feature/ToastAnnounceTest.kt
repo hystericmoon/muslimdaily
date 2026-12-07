@@ -18,7 +18,7 @@ import id.haho.design.glass.GlassToastHost
 import id.haho.design.glass.ToastDuration
 import id.haho.design.glass.ToastResult
 import id.haho.design.glass.rememberGlassToastState
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
 import java.io.File
 import kotlin.test.assertEquals
@@ -43,7 +43,7 @@ class ToastAnnounceTest {
             AdwamTheme {
                 val toasts = rememberGlassToastState()
                 LaunchedEffect(Unit) { toasts.show("Lokasi diperbarui", duration = ToastDuration.Indefinite) }
-                AdwamScreen(title = "Uji", toastState = toasts) {}
+                AdwamExpressiveScreen(title = "Uji", toastState = toasts) {}
             }
         }
         compose.onNode(polite and hasAnyDescendant(hasText("Lokasi diperbarui")), useUnmergedTree = true).assertExists()
