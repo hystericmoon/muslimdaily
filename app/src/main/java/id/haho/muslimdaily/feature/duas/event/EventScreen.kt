@@ -9,6 +9,7 @@ import id.haho.design.component.isLargeFontScale
 import androidx.compose.ui.text.style.TextAlign
 import id.haho.design.glass.enterReveal
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -49,7 +50,7 @@ import androidx.compose.ui.semantics.stateDescription
 import id.haho.muslimdaily.feature.routines.RoutineSheet
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.material3.AlertDialog
+import id.haho.design.glass.GlassAlertDialog
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -181,7 +182,7 @@ fun EventContent(
     // Removing drops the dua's review schedule, so it is confirmed as on the Hafalan page.
     var confirmRemove by rememberSaveable { mutableStateOf<String?>(null) }
     confirmRemove?.let { id ->
-        AlertDialog(
+        GlassAlertDialog(
             onDismissRequest = { confirmRemove = null },
             title = { Text(stringResource(R.string.memorize_remove_title)) },
             text = { Text(stringResource(R.string.memorize_remove_body)) },
@@ -263,7 +264,7 @@ private fun ItemHeader(
             // A reading card (a virtue hadith) has nothing to memorise or save.
             if (!resolved.form.isRecitable) return@Row
             DuaToggleHint(show = showHint, onDismiss = onDismissHint) {
-              Row {
+              Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HifzToggle(inHifz, onToggleHifz)
                 // A toggle that says whether the dua is in a routine; the snackbar or sheet says which.
                 val savedLabel = stringResource(if (saved) R.string.bookmark_state_saved else R.string.bookmark_state_not_saved)

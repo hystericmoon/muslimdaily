@@ -27,6 +27,14 @@ val robolectricRuntime: Configuration by configurations.creating {
     isCanBeConsumed = false
     isTransitive = false
 }
+// CI only: the owner's Mac must stay single-fork. Each fork is its own JVM, so locale/clock
+// state set in one test class cannot leak into another.
+if (System.getenv("CI") != null) {
+    tasks.withType<Test>().configureEach {
+        maxParallelForks = (Runtime.getRuntime().availableProcessors() / 2).coerceAtLeast(1)
+    }
+}
+
 dependencies {
     robolectricRuntime("org.robolectric:android-all-instrumented:16-robolectric-13921718-i7")
 }

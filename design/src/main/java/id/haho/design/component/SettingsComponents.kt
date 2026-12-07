@@ -39,7 +39,9 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import id.haho.design.glass.LiquidSegmented
-import androidx.compose.material3.Switch
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import id.haho.design.glass.GlassSwitch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -220,13 +222,18 @@ fun SwitchRow(
     enabled: Boolean = true,
     caption: String? = null,
 ) {
+    // The row is the toggle; the glass knob swells while the row is held.
+    val pressSource = remember { MutableInteractionSource() }
     ListRow(
         headline = title,
         supporting = summary,
         caption = caption,
         leading = icon?.let { { IconBadge(it) } },
-        trailing = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) },
-        modifier = modifier.toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange),
+        trailing = { GlassSwitch(checked = checked, onCheckedChange = null, enabled = enabled, interactionSource = pressSource) },
+        modifier = modifier.toggleable(
+            value = checked, enabled = enabled, role = Role.Switch,
+            interactionSource = pressSource, indication = LocalIndication.current, onValueChange = onCheckedChange,
+        ),
     )
 }
 

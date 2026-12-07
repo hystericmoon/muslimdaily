@@ -1,5 +1,8 @@
 package id.haho.muslimdaily.feature.today
 
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -228,7 +231,7 @@ private fun PrayerLine(row: PrayerRow, data: TodayData, onOpenPrayer: (PrayerTim
                 else -> Color.Transparent
             },
             border = when {
-                row.isCurrent -> BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
+                row.isCurrent -> BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f))
                 row.isNext -> BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                 else -> null
             },
@@ -239,7 +242,7 @@ private fun PrayerLine(row: PrayerRow, data: TodayData, onOpenPrayer: (PrayerTim
                     .clickable(onClickLabel = stringResource(R.string.today_open_prayer_sheet, name), role = Role.Button) { onOpenPrayer(row.slot) }
                     .semantics { if (fardDone) stateDescription = doneLabel }
                     .heightIn(min = HahoTheme.dimens.largeTouchTarget)
-                    .padding(start = HahoTheme.spacing.md, end = HahoTheme.spacing.md, top = 10.dp, bottom = 10.dp),
+                    .padding(start = HahoTheme.spacing.lg, end = HahoTheme.spacing.md, top = 10.dp, bottom = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
             ) {
@@ -291,26 +294,32 @@ private fun PrayerMeta(row: PrayerRow, data: TodayData) {
     when (row.slot) {
         PrayerTimeSlot.FAJR -> Text(stringResource(R.string.today_fajr_ends, time.format(data.sunrise, data.zone)), style = style, color = muted)
         PrayerTimeSlot.ISHA -> {
-            // Three ends, side by side and unranked; while Isya runs the nearest carries its countdown.
-            val limits = listOf(
-                R.string.today_isha_ends_third to data.ishaEnds.thirdOfNight,
-                R.string.today_isha_ends_middle to data.ishaEnds.midnight,
-                R.string.today_isha_ends_fajr to data.ishaEnds.fajr,
-            )
-            val nearest = if (row.isCurrent) limits.firstOrNull { it.second.isAfter(data.now) }?.second else null
-            limits.forEach { (res, at) ->
-                val formatted = time.format(at, data.zone)
-                if (row.isCurrent && !at.isAfter(data.now)) {
-                    Text(stringResource(R.string.today_isha_ended, formatted), style = style, color = muted)
-                } else {
-                    Text(stringResource(res, formatted), style = style, color = muted)
-                    if (at == nearest) {
-                        Text(
-                            stringResource(R.string.countdown_in, durationLabel(Duration.between(data.now, at))),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
+            // Only the end we are in now; the next one replaces it when its time passes (with the clock tick).
+            val end = data.ishaEnds.active(data.now)
+            // A no-break space keeps "11:05 PM" on one line.
+            val formatted = time.format(end.at, data.zone).replace(' ', '\u00A0')
+            if (row.isCurrent && end.ended) {
+                Text(stringResource(R.string.today_isha_ended, formatted), style = style, color = muted)
+            } else {
+                val res = when (end.kind) {
+                    IshaEndKind.THIRD -> R.string.today_isha_ends_third
+                    IshaEndKind.MIDDLE -> R.string.today_isha_ends_middle
+                    IshaEndKind.FAJR -> R.string.today_isha_ends_fajr
+                }
+                // One line: the label and its time shrink together rather than break.
+                BasicText(
+                    stringResource(res, formatted),
+                    style = style.copy(color = muted),
+                    maxLines = 1,
+                    softWrap = false,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = style.fontSize, stepSize = 0.5.sp),
+                )
+                if (row.isCurrent) {
+                    Text(
+                        stringResource(R.string.countdown_in, durationLabel(Duration.between(data.now, end.at))),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
                 }
             }
         }

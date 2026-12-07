@@ -375,3 +375,7 @@ opaque and keep `primary` text at 4.5:1.
 | `highlightIndicator` #c9a227 | `surface` #1a1412 | 7.53:1 pass | 3:1 | active-phrase underline |
 | `highlightIndicator` #c9a227 | `highlightFill` #584400 | 3.87:1 pass | 3:1 | underline on its own fill |
 | `onCompleteFill` #241a00 | `completeFill` #c9a227 | 7.10:1 pass | 3:1 | check glyph on count-complete fill |
+
+## Glow and grain
+
+Behind the app shell (`Modifier.glowBackground`, in `AppRoot`, inside the glass backdrop layer so the glass refracts it) sits a static soft glow of `primary`: one at the top (centre 30% from the left, 120% of the width wide, 55% of the height tall, peak alpha 0.22 dark / 0.14 light) and a weaker one at the bottom (70% from the left, alpha x0.7), plus a fine fixed-seed grey grain (about 4%) against banding. It follows the colour theme and Wallpaper colours. On the SOLID glass tier nothing is drawn. `GlowContrastTest` checks `onSurface` and `onSurfaceVariant` at the glow peak, 4.5:1.

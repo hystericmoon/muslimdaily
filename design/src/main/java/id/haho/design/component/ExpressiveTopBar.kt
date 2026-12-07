@@ -2,6 +2,11 @@ package id.haho.design.component
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.ui.graphics.ColorProducer
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,8 +15,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MediumTopAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -35,7 +40,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import id.haho.design.R
 import id.haho.design.glass.Glass
-import id.haho.design.glass.GlassActionsCapsule
 import id.haho.design.glass.GlassTopBarIconButton
 import id.haho.design.glass.GlassToastHost
 import id.haho.design.glass.GlassToastState
@@ -47,19 +51,19 @@ import id.haho.design.theme.HahoTheme
 /**
  * Top app bar of the 1.30.0 Expressive pass, the app top bar.
  *
- * By default a medium collapsing bar: a large title that shrinks on scroll, with an optional
- * [subtitle] line. With [compact] it is the small one-row `TopAppBar`, for reading views where the
- * text should keep the room. Transparent over the screen; it takes the glass chrome colour once
- * content scrolls under it. The title is a TalkBack heading. At 150 % text the subtitle is dropped
- * from the bar (the caller shows it in the body, as [ExpressiveScreen] does), because the collapsed
- * bar is too short for two lines.
+ * One row: back button, then the title ([MaterialTheme.typography] titleLarge, one line, shrunk to
+ * fit rather than cut), then the actions. Every button in it is a glass circle
+ * ([GlassTopBarIconButton]); callers put `GlassTopBarIconButton`s in [actions] and [navigationIcon].
+ * There is no large title below the bar. Transparent over the screen; it takes the glass chrome
+ * colour once content scrolls under it. The title is a TalkBack heading. An optional [subtitle]
+ * goes under the title; at 150 % text it is dropped from the bar (the caller shows it in the body,
+ * as [ExpressiveScreen] does), because the bar is too short for two lines.
  *
- * Material3 1.4.0 (our Compose BOM) marks `MediumFlexibleTopAppBar` and the subtitle `TopAppBar` as
- * internal, so this uses the public `MediumTopAppBar` / `TopAppBar` and puts the subtitle in the title
- * slot. When material3 makes the flexible bars public, swap the two calls here; callers do not change.
+ * Material3 1.4.0 (our Compose BOM) marks the subtitle `TopAppBar` as internal, so the subtitle
+ * goes in the title slot of the public `TopAppBar`.
  *
  * Pass the same [scrollBehavior] to the bar and to `Modifier.nestedScroll(...)` on the screen. Use
- * [rememberExpressiveScrollBehavior] to make one that fits the bar kind.
+ * [rememberExpressiveScrollBehavior] to make one.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -69,8 +73,7 @@ fun ExpressiveTopBar(
     subtitle: String? = null,
     onBack: (() -> Unit)? = null,
     backContentDescription: String = stringResource(R.string.haho_action_back),
-    actions: @Composable RowScope.() -> Unit = NoActions,
-    compact: Boolean = false,
+    actions: @Composable RowScope.() -> Unit = {},
     scrollBehavior: TopAppBarScrollBehavior? = null,
     windowInsets: WindowInsets = TopAppBarDefaults.windowInsets,
     colors: TopAppBarColors = expressiveTopBarColors(),
@@ -80,10 +83,15 @@ fun ExpressiveTopBar(
     val subtitleText = subtitle?.takeIf { !isLargeFontScale() }
     val titleContent: @Composable () -> Unit = {
         Column {
-            Text(
-                title,
-                maxLines = if (compact || subtitleText != null) 1 else 2,
-                overflow = TextOverflow.Ellipsis,
+            val style = MaterialTheme.typography.titleLarge
+            val color = LocalContentColor.current
+            BasicText(
+                text = title,
+                style = style,
+                color = ColorProducer { color },
+                maxLines = 1,
+                softWrap = false,
+                autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = style.fontSize, stepSize = 0.5.sp),
                 modifier = Modifier.semantics { heading() },
             )
             if (subtitleText != null) {
@@ -104,34 +112,19 @@ fun ExpressiveTopBar(
             }
         }
     }
-    val glassActions: @Composable RowScope.() -> Unit = if (actions === NoActions) NoActions else {
-        { GlassActionsCapsule { actions() } }
-    }
-    if (compact) {
-        TopAppBar(
-            title = titleContent,
-            modifier = modifier,
-            navigationIcon = navIcon,
-            actions = glassActions,
-            windowInsets = windowInsets,
-            colors = colors,
-            scrollBehavior = scrollBehavior,
-        )
-    } else {
-        MediumTopAppBar(
-            title = titleContent,
-            modifier = modifier,
-            navigationIcon = navIcon,
-            actions = actions,
-            expandedHeight = if (subtitleText != null) TopAppBarDefaults.MediumAppBarExpandedHeight + 24.dp else TopAppBarDefaults.MediumAppBarExpandedHeight,
-            windowInsets = windowInsets,
-            colors = colors,
-            scrollBehavior = scrollBehavior,
-        )
-    }
+    // The bar insets its slots 4dp and the 48dp touch box insets the 40dp glass circle 4dp more;
+    // 8dp more puts the circle's edge on the 16dp screen gutter, in line with the cards below.
+    val hasNav = navigationIcon != null || onBack != null
+    TopAppBar(
+        title = titleContent,
+        modifier = modifier,
+        navigationIcon = { if (hasNav) Box(Modifier.padding(start = HahoTheme.spacing.sm)) { navIcon() } },
+        actions = { Row(Modifier.padding(end = HahoTheme.spacing.sm), content = actions) },
+        windowInsets = windowInsets,
+        colors = colors,
+        scrollBehavior = scrollBehavior,
+    )
 }
-
-private val NoActions: @Composable RowScope.() -> Unit = {}
 
 /** Transparent bar that turns to the glass chrome colour once content scrolls under it. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -141,16 +134,14 @@ fun expressiveTopBarColors(): TopAppBarColors = TopAppBarDefaults.topAppBarColor
     scrolledContainerColor = Glass.colors.chrome,
 )
 
-/** The scroll behavior that goes with [ExpressiveTopBar]: collapses the medium bar, pins the compact one. */
+/** The scroll behavior that goes with [ExpressiveTopBar]: the bar stays pinned and takes the chrome colour on scroll. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun rememberExpressiveScrollBehavior(compact: Boolean): TopAppBarScrollBehavior =
-    if (compact) TopAppBarDefaults.pinnedScrollBehavior() else TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+fun rememberExpressiveScrollBehavior(): TopAppBarScrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 
 /**
  * Standard screen frame with the Expressive top bar: readable width
- * on tablets, snackbar host, content above the dock) with an [ExpressiveTopBar]. Set [compact] for
- * a reading view. Put it inside a [id.haho.design.glass.GlassBackdrop].
+ * on tablets, snackbar host, content above the dock) with an [ExpressiveTopBar]. Put it inside a [id.haho.design.glass.GlassBackdrop].
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -159,15 +150,14 @@ fun ExpressiveScreen(
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
     backContentDescription: String = stringResource(R.string.haho_action_back),
-    actions: @Composable RowScope.() -> Unit = NoActions,
+    actions: @Composable RowScope.() -> Unit = {},
     toastState: GlassToastState = rememberGlassToastState(),
     floatingActionButton: @Composable () -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
     subtitle: String? = null,
-    compact: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val scrollBehavior = rememberExpressiveScrollBehavior(compact)
+    val scrollBehavior = rememberExpressiveScrollBehavior()
     val large = isLargeFontScale()
     var barPx by remember { mutableIntStateOf(0) }
     Scaffold(
@@ -179,7 +169,6 @@ fun ExpressiveScreen(
                 onBack = onBack,
                 backContentDescription = backContentDescription,
                 actions = actions,
-                compact = compact,
                 scrollBehavior = scrollBehavior,
             )
         },

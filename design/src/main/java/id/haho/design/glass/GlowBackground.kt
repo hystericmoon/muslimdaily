@@ -1,0 +1,98 @@
+package id.haho.design.glass
+
+import android.graphics.Bitmap
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageShader
+import androidx.compose.ui.graphics.ShaderBrush
+import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.luminance
+import kotlin.random.Random
+
+/** Peak alpha of the top glow in dark and light themes. Calm; checked by `GlowContrastTest`. */
+const val GlowAlphaDark = 0.34f
+const val GlowAlphaLight = 0.22f
+
+/** The bottom glow (behind the dock) is a bit weaker than the top one. */
+const val GlowBottomFactor = 0.7f
+
+/** Grain strength, about 9% visible. */
+private const val GrainAlpha = 22
+
+private fun contrast(a: Color, b: Color): Float {
+    val la = a.luminance() + 0.05f
+    val lb = b.luminance() + 0.05f
+    return maxOf(la, lb) / minOf(la, lb)
+}
+
+/**
+ * The glow's peak alpha for this theme: the target strength, lowered only as far as needed so [texts]
+ * drawn straight on the background keep 4.5:1 at the glow's brightest point (pale primaries, such as
+ * Monochrome in dark, get a weaker glow).
+ */
+fun glowAlpha(primary: Color, base: Color, dark: Boolean, texts: List<Color>): Float {
+    var alpha = if (dark) GlowAlphaDark else GlowAlphaLight
+    while (alpha > 0f) {
+        val peak = primary.copy(alpha = alpha).compositeOver(base)
+        if (texts.all { contrast(it, peak) >= 4.6f }) return alpha
+        alpha -= 0.01f
+    }
+    return 0f
+}
+
+/** The colour of the glow at its brightest point, over [base]. For contrast checks. */
+fun glowPeak(primary: Color, base: Color, dark: Boolean, texts: List<Color>): Color =
+    primary.copy(alpha = glowAlpha(primary, base, dark, texts)).compositeOver(base)
+
+/** A 128x128 tile of fixed-seed grey noise, made once. */
+private val grainTile: androidx.compose.ui.graphics.ImageBitmap by lazy {
+    val rnd = Random(7)
+    val px = IntArray(128 * 128) {
+        val g = rnd.nextInt(256)
+        (GrainAlpha shl 24) or (g shl 16) or (g shl 8) or g
+    }
+    Bitmap.createBitmap(px, 128, 128, Bitmap.Config.ARGB_8888).asImageBitmap()
+}
+
+/**
+ * Soft glow behind the app so the liquid glass (dock, bars) has something to refract: a radial
+ * glow of the theme's `primary` at the top (about 30% from the left) and a weaker one at the bottom
+ * (about 70% from the left), plus a fine monochrome grain that stops banding. Static, drawn behind
+ * the content. On the SOLID glass tier (old Android, Battery Saver, Reduce transparency) it draws
+ * nothing, so the screen stays the flat base colour.
+ */
+@Composable
+fun Modifier.glowBackground(): Modifier {
+    if (LocalGlassTier.current == GlassTier.SOLID) return this
+    val primary = MaterialTheme.colorScheme.primary
+    val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val scheme = MaterialTheme.colorScheme
+    val peak = remember(primary, scheme.background, dark) {
+        glowAlpha(primary, scheme.background, dark, listOf(scheme.onSurface, scheme.onSurfaceVariant))
+    }
+    val grain = remember { ShaderBrush(ImageShader(grainTile, TileMode.Repeated, TileMode.Repeated)) }
+    return drawBehind {
+        fun glow(cx: Float, cy: Float, halfW: Float, halfH: Float, alpha: Float) {
+            val c = Offset(cx, cy)
+            val brush = Brush.radialGradient(
+                0f to primary.copy(alpha = alpha),
+                1f to primary.copy(alpha = 0f),
+                center = c,
+                radius = halfW,
+            )
+            scale(1f, halfH / halfW, pivot = c) { drawCircle(brush, radius = halfW, center = c) }
+        }
+        glow(size.width * 0.3f, 0f, size.width * 0.6f, size.height * 0.55f, peak)
+        glow(size.width * 0.7f, size.height, size.width * 0.45f, size.height * 0.15f, peak * GlowBottomFactor)
+        drawRect(grain)
+    }
+}

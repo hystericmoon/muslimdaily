@@ -25,7 +25,9 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Checkbox
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import id.haho.design.glass.GlassCheckbox
 import id.haho.design.glass.GlassMenu
 import id.haho.design.glass.GlassMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -143,7 +145,7 @@ fun RoutineEditScreen(state: RoutineEditState, onBack: () -> Unit, actions: Rout
         actions = {
             // The picker confirms in the docked bar below, within thumb reach (audit R11).
             if (!state.picking) {
-                TextButton(onClick = actions.onSave, enabled = state.canSave) { Text(stringResource(R.string.routine_save)) }
+                GlassTonalButton(onClick = actions.onSave, enabled = state.canSave) { Text(stringResource(R.string.routine_save)) }
             }
         },
         bottomBar = {
@@ -422,15 +424,16 @@ private fun PickerContent(state: RoutineEditState, actions: RoutineEditActions) 
 
 @Composable
 private fun PickRow(dua: Dua, eventLabel: String, prefs: ReadingPrefs, checked: Boolean, onToggle: () -> Unit) {
+    val pressSource = remember { MutableInteractionSource() }
     Row(
         Modifier
             .fillMaxWidth()
             .heightIn(min = HahoTheme.dimens.largeTouchTarget)
-            .toggleable(value = checked, role = Role.Checkbox, onValueChange = { onToggle() })
+            .toggleable(value = checked, role = Role.Checkbox, interactionSource = pressSource, indication = LocalIndication.current, onValueChange = { onToggle() })
             .padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Checkbox(checked = checked, onCheckedChange = null)
+        GlassCheckbox(checked = checked, onCheckedChange = null, interactionSource = pressSource)
         Spacer(Modifier.width(HahoTheme.spacing.md))
         PickSummary(dua, eventLabel, prefs, Modifier.weight(1f))
     }

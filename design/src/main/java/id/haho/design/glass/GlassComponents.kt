@@ -25,9 +25,9 @@ import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedIconButton
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ProvideTextStyle
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -51,9 +51,6 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.ui.graphics.graphicsLayer
-import id.haho.design.motion.lerpFloat
-import id.haho.design.motion.rememberEnterMorph
 import id.haho.design.theme.HahoTheme
 
 /**
@@ -114,21 +111,22 @@ fun GlassButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
+    size: GlassButtonSize = GlassButtonSize.Md,
+    contentPadding: PaddingValues = size.padding,
     content: @Composable RowScope.() -> Unit,
 ) {
     val source = remember { MutableInteractionSource() }
     val shape = ButtonDefaults.shape
     Button(
         onClick = onClick,
-        modifier = modifier.pressScale(source).glassButtonSurface(shape, GlassButtonKind.Filled, enabled),
+        modifier = modifier.heightIn(min = size.minHeight).glassButtonPress(source, shape).glassButtonSurface(shape, GlassButtonKind.Filled, enabled),
         enabled = enabled,
         shape = shape,
         colors = glassButtonColors(),
         elevation = NoElevation,
         contentPadding = contentPadding,
         interactionSource = source,
-        content = content,
+        content = { ProvideTextStyle(size.labelStyle) { content() } },
     )
 }
 
@@ -138,21 +136,22 @@ fun GlassTonalButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
+    size: GlassButtonSize = GlassButtonSize.Md,
+    contentPadding: PaddingValues = size.padding,
     content: @Composable RowScope.() -> Unit,
 ) {
     val source = remember { MutableInteractionSource() }
     val shape = ButtonDefaults.shape
     FilledTonalButton(
         onClick = onClick,
-        modifier = modifier.pressScale(source).glassButtonSurface(shape, GlassButtonKind.Tonal, enabled),
+        modifier = modifier.heightIn(min = size.minHeight).glassButtonPress(source, shape).glassButtonSurface(shape, GlassButtonKind.Tonal, enabled),
         enabled = enabled,
         shape = shape,
         colors = glassButtonColors(),
         elevation = NoElevation,
         contentPadding = contentPadding,
         interactionSource = source,
-        content = content,
+        content = { ProvideTextStyle(size.labelStyle) { content() } },
     )
 }
 
@@ -162,21 +161,22 @@ fun GlassOutlinedButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
+    size: GlassButtonSize = GlassButtonSize.Md,
+    contentPadding: PaddingValues = size.padding,
     content: @Composable RowScope.() -> Unit,
 ) {
     val source = remember { MutableInteractionSource() }
     val shape = ButtonDefaults.shape
     OutlinedButton(
         onClick = onClick,
-        modifier = modifier.pressScale(source).glassButtonSurface(shape, GlassButtonKind.Outlined, enabled, rim = false),
+        modifier = modifier.heightIn(min = size.minHeight).glassButtonPress(source, shape).glassButtonSurface(shape, GlassButtonKind.Outlined, enabled, rim = false),
         enabled = enabled,
         shape = shape,
         colors = glassButtonColors(),
         border = glassOutlineBorder(enabled),
         contentPadding = contentPadding,
         interactionSource = source,
-        content = content,
+        content = { ProvideTextStyle(size.labelStyle) { content() } },
     )
 }
 
@@ -191,7 +191,7 @@ fun GlassIconButton(
     val source = remember { MutableInteractionSource() }
     FilledIconButton(
         onClick = onClick,
-        modifier = modifier.pressScale(source).glassButtonSurface(CircleShape, GlassButtonKind.Filled, enabled),
+        modifier = modifier.glassButtonPress(source, CircleShape).glassButtonSurface(CircleShape, GlassButtonKind.Filled, enabled),
         enabled = enabled,
         colors = glassIconButtonColors(),
         interactionSource = source,
@@ -213,7 +213,7 @@ fun GlassOutlinedIconButton(
     val source = remember { MutableInteractionSource() }
     OutlinedIconButton(
         onClick = onClick,
-        modifier = modifier.size(HahoTheme.dimens.minTouchTarget).pressScale(source)
+        modifier = modifier.size(HahoTheme.dimens.minTouchTarget).glassButtonPress(source, CircleShape)
             .glassButtonSurface(CircleShape, GlassButtonKind.Outlined, enabled, rim = false),
         enabled = enabled,
         colors = glassIconButtonColors(),
@@ -238,7 +238,7 @@ fun GlassExtendedFab(
     val source = remember { MutableInteractionSource() }
     ExtendedFloatingActionButton(
         onClick = onClick,
-        modifier = modifier.pressScale(source).glassButtonSurface(ButtonDefaults.shape, GlassButtonKind.Filled),
+        modifier = modifier.glassButtonPress(source, ButtonDefaults.shape).glassButtonSurface(ButtonDefaults.shape, GlassButtonKind.Filled),
         expanded = expanded,
         shape = ButtonDefaults.shape,
         containerColor = Color.Transparent,
@@ -320,41 +320,6 @@ fun WaslBottomSheet(
     )
 }
 
-/** Alert dialog: an opaque `surfaceContainerLow` container with the rim; the screen behind blurs while it is open (Android 12+). */
-@Composable
-fun GlassAlertDialog(
-    onDismissRequest: () -> Unit,
-    confirmButton: @Composable () -> Unit,
-    modifier: Modifier = Modifier,
-    dismissButton: (@Composable () -> Unit)? = null,
-    title: (@Composable () -> Unit)? = null,
-    text: (@Composable () -> Unit)? = null,
-) {
-    TrackOverlay()
-    val g = Glass.colors
-    val shape = AlertDialogDefaults.shape
-    // Enters with scale 0.92 to 1 and a fade, on the morph spring.
-    val enter = rememberEnterMorph()
-    AlertDialog(
-        onDismissRequest = onDismissRequest,
-        confirmButton = confirmButton,
-        modifier = modifier
-            .graphicsLayer {
-                val p = enter.progress
-                val sc = lerpFloat(0.92f, 1f, p)
-                scaleX = sc
-                scaleY = sc
-                alpha = p.coerceIn(0f, 1f)
-            }
-            .border(g.rimStroke(), shape),
-        dismissButton = dismissButton,
-        title = title,
-        text = text,
-        shape = shape,
-        containerColor = g.sheet,
-    )
-}
-
 /** Segmented buttons: the stock Material 3 colours (the selected segment is `secondaryContainer`). */
 @Composable
 fun glassSegmentedColors(): SegmentedButtonColors = SegmentedButtonDefaults.colors()
@@ -433,32 +398,16 @@ fun GlassTopBarIconButton(
     val source = remember { MutableInteractionSource() }
     androidx.compose.material3.IconButton(
         onClick = onClick,
-        modifier = modifier.pressScale(source),
+        modifier = modifier,
         enabled = enabled,
         colors = glassIconButtonColors(),
         interactionSource = source,
     ) {
         Box(
-            Modifier.size(40.dp).glassButtonSurface(CircleShape, GlassButtonKind.Tonal, enabled),
+            Modifier.size(40.dp).glassButtonPress(source, CircleShape).glassButtonSurface(CircleShape, GlassButtonKind.Tonal, enabled),
             contentAlignment = Alignment.Center,
         ) { content() }
     }
-}
-
-/**
- * Wraps the screen's own top-bar actions in one glass capsule (a circle when there is a single
- * icon), so actions written with a plain `IconButton` still read as glass.
- */
-@Composable
-fun GlassActionsCapsule(content: @Composable RowScope.() -> Unit) {
-    Row(
-        Modifier
-            .padding(end = HahoTheme.spacing.xs)
-            .heightIn(min = 40.dp)
-            .glassButtonSurface(ButtonDefaults.shape, GlassButtonKind.Tonal),
-        verticalAlignment = Alignment.CenterVertically,
-        content = content,
-    )
 }
 
 /** Round secondary icon button (steppers): a glass circle with a surface tint. 48 dp by default. */
@@ -472,7 +421,7 @@ fun GlassTonalIconButton(
     val source = remember { MutableInteractionSource() }
     androidx.compose.material3.FilledTonalIconButton(
         onClick = onClick,
-        modifier = modifier.size(HahoTheme.dimens.minTouchTarget).pressScale(source)
+        modifier = modifier.size(HahoTheme.dimens.minTouchTarget).glassButtonPress(source, CircleShape)
             .glassButtonSurface(CircleShape, GlassButtonKind.Tonal, enabled),
         enabled = enabled,
         colors = glassIconButtonColors(),

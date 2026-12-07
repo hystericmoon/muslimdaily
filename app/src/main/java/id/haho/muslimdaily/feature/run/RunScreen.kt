@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.run
 
+import id.haho.design.glass.GlassTopBarIconButton
 import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.glass.GlassTonalIconButton
 import id.haho.design.glass.GlassButton
@@ -33,7 +34,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
+import id.haho.design.glass.GlassSwitch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.foundation.Canvas
@@ -450,31 +451,30 @@ private fun RunTopBar(state: RunUiState, pager: PagerState, actions: RunActions,
             } else {
                 stringResource(R.string.run_summary)
             },
-            compact = true,
             windowInsets = WindowInsets(0),
             navigationIcon = {
-                IconButton(onClick = actions.onClose) {
+                GlassTopBarIconButton(onClick = actions.onClose) {
                     Icon(painterResource(R.drawable.ic_close), stringResource(R.string.action_close))
                 }
             },
             actions = {
-                IconButton(onClick = onReading) {
+                GlassTopBarIconButton(onClick = onReading) {
                     Icon(painterResource(R.drawable.ic_text_fields), stringResource(R.string.dua_reading_settings))
                 }
                 Box {
-                    IconButton(onClick = { menu = true }) {
+                    GlassTopBarIconButton(onClick = { menu = true }) {
                         Icon(painterResource(R.drawable.ic_more_vert), stringResource(R.string.action_more))
                     }
                     GlassMenu(expanded = menu, onDismissRequest = { menu = false }) {
                         GlassMenuItem(
                             text = { Text(stringResource(R.string.run_auto_advance)) },
-                            trailingIcon = { Switch(checked = state.autoAdvance, onCheckedChange = null) },
+                            trailingIcon = { GlassSwitch(checked = state.autoAdvance, onCheckedChange = null) },
                             onClick = { actions.onAutoAdvance(!state.autoAdvance) },
                         )
                         if (state.hifz.isNotEmpty()) {
                             GlassMenuItem(
                                 text = { Text(stringResource(R.string.run_from_memory)) },
-                                trailingIcon = { Switch(checked = state.fromMemory, onCheckedChange = null) },
+                                trailingIcon = { GlassSwitch(checked = state.fromMemory, onCheckedChange = null) },
                                 onClick = { actions.onFromMemory(!state.fromMemory) },
                             )
                         }

@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.duas.detail
 
+import id.haho.design.glass.GlassTopBarIconButton
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.ButtonDefaults
 import id.haho.design.glass.GlassButton
@@ -87,7 +88,6 @@ import id.haho.muslimdaily.feature.duas.components.DuaTranslations
 import id.haho.muslimdaily.feature.duas.components.PhraseLines
 import id.haho.muslimdaily.feature.duas.components.PlayerBar
 import id.haho.muslimdaily.feature.duas.components.DuaToggleHint
-import androidx.compose.material3.AlertDialog
 import id.haho.design.glass.ToastDuration
 import id.haho.design.glass.ToastResult
 import id.haho.muslimdaily.feature.duas.components.ReadingPrefs
@@ -158,7 +158,7 @@ fun DuaDetailRoute(
         }
     }
     if (confirmRemove) {
-        AlertDialog(
+        GlassAlertDialog(
             onDismissRequest = { confirmRemove = false },
             title = { Text(stringResource(R.string.memorize_remove_title)) },
             text = { Text(stringResource(R.string.memorize_remove_body)) },
@@ -170,12 +170,11 @@ fun DuaDetailRoute(
     if (readingSheet && s != null) ReadingSheet(s.settings, viewModel::updateSettings) { readingSheet = false }
     AdwamExpressiveScreen(
         title = title,
-        compact = true,
         subtitle = s?.neighbours?.let { stringResource(R.string.event_item_position, it.position, it.total) },
         onBack = onBack,
         actions = {
             // Reading display: layout, phrase fill, translation and text size, adjusted in place.
-            IconButton(onClick = { readingSheet = true }) {
+            GlassTopBarIconButton(onClick = { readingSheet = true }) {
                 Icon(painterResource(R.drawable.ic_text_fields), stringResource(R.string.dua_reading_settings))
             }
         },

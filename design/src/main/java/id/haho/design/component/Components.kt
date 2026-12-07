@@ -7,10 +7,15 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.Checkbox
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import id.haho.design.glass.GlassCheckbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -29,7 +34,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import id.haho.design.R
-import id.haho.design.glass.popOn
 import id.haho.design.theme.HahoTheme
 
 /** True at 150% font scale and above, where layouts should stack instead of sitting side by side. */
@@ -45,14 +49,21 @@ fun Badge(
     modifier: Modifier = Modifier,
     @DrawableRes icon: Int? = null,
 ) {
-    Surface(color = container, contentColor = content, shape = MaterialTheme.shapes.small, modifier = modifier) {
+    // Liquid Glass UI glass-badge.tsx: `h-[22px] rounded-full text-xs leading-none font-semibold
+    // tracking-[-0.01em]`, px = dp. The library's scrolling marquee is not ported (no idle motion).
+    Surface(color = container, contentColor = content, shape = CircleShape, modifier = modifier) {
         Row(
-            modifier = Modifier.padding(horizontal = HahoTheme.spacing.sm, vertical = HahoTheme.spacing.xxs),
+            modifier = Modifier.heightIn(min = 22.dp).padding(horizontal = HahoTheme.spacing.sm),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs),
         ) {
             if (icon != null) Icon(painterResource(icon), null, Modifier.size(HahoTheme.dimens.smallIcon))
-            Text(text, style = MaterialTheme.typography.labelMedium)
+            Text(
+                text,
+                style = MaterialTheme.typography.labelMedium.copy(
+                    fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.12).sp,
+                ),
+            )
         }
     }
 }
@@ -80,11 +91,12 @@ fun CheckRow(
     content: @Composable RowScope.() -> Unit,
 ) {
     val state = if (checked) checkedDescription else uncheckedDescription
+    val pressSource = androidx.compose.runtime.remember { MutableInteractionSource() }
     Row(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = minHeight)
-            .toggleable(value = checked, role = Role.Checkbox, onValueChange = onCheckedChange)
+            .toggleable(value = checked, role = Role.Checkbox, interactionSource = pressSource, indication = LocalIndication.current, onValueChange = onCheckedChange)
             .semantics { stateDescription = state },
         verticalAlignment = verticalAlignment,
     ) {
@@ -92,7 +104,7 @@ fun CheckRow(
         // A display-only Checkbox has no touch size of its own; the 48dp slot puts its centre on
         // CheckRowAnchor, where titles are centred.
         Box(Modifier.size(CheckRowAnchor * 2), contentAlignment = Alignment.Center) {
-            Checkbox(checked = checked, onCheckedChange = null, modifier = Modifier.popOn(checked))
+            GlassCheckbox(checked = checked, onCheckedChange = null, interactionSource = pressSource)
         }
     }
 }

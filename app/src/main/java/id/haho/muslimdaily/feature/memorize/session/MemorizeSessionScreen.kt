@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.memorize.session
 
+import id.haho.design.glass.GlassTopBarIconButton
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import id.haho.design.glass.GlassTonalIconButton
 import id.haho.design.glass.GlassOutlinedButton
@@ -8,7 +9,18 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.role
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -298,16 +310,15 @@ private fun SessionTopBar(state: MemorizeUiState, actions: MemorizeActions, onRe
     ExpressiveTopBar(
         title = state.eventLabel,
         subtitle = positionText(state),
-        compact = true,
         navigationIcon = {
-            IconButton(onClick = actions.onClose) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.action_close)) }
+            GlassTopBarIconButton(onClick = actions.onClose) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.action_close)) }
         },
         actions = {
-            IconButton(onClick = onReading) {
+            GlassTopBarIconButton(onClick = onReading) {
                 Icon(painterResource(R.drawable.ic_text_fields), stringResource(R.string.dua_reading_settings))
             }
             Box {
-                IconButton(onClick = { menu = true }) {
+                GlassTopBarIconButton(onClick = { menu = true }) {
                     Icon(painterResource(R.drawable.ic_more_vert), stringResource(R.string.memorize_session_menu))
                 }
                 GlassMenu(expanded = menu, onDismissRequest = { menu = false }) {
@@ -371,24 +382,40 @@ internal fun Dock(
     /** Pad the gesture bar: on for a screen with no tab bar under the dock. */
     insets: Boolean = false,
 ) {
+    // Liquid Glass UI accordion motion. The card's height rides a spring of stiffness 300 and
+    // damping 20 on mass 1 (the "tiles" bounce): Compose dampingRatio = 20 / (2 * sqrt(300)) = 0.577,
+    // stiffness 300. The content leaves in 150 ms and arrives over 400 ms, rising 16 dp, 150 ms after
+    // the card began to grow (CONTENT: `delay-150 duration-[400ms] ease-out`, closed `duration-150`).
+    // Reduced motion: no spring, the content only fades.
+    val reduced = HahoTheme.motion.reduced
+    val density = LocalDensity.current
+    val easeOut = CubicBezierEasing(0f, 0f, 0.58f, 1f)
+    val grow: FiniteAnimationSpec<IntSize> = if (reduced) snap() else spring(dampingRatio = 0.577f, stiffness = 300f)
     GlassBarSurface(expanded = expanded && more != null, insets = insets) {
         Column(
             Modifier
                 .heightIn(max = maxHeight)
-                .animateContentSize()
+                .animateContentSize(grow)
                 .padding(horizontal = HahoTheme.dimens.screenGutter)
                 .padding(vertical = HahoTheme.spacing.sm),
         ) {
             collapsed()
-            if (expanded && more != null) {
-                Column(
-                    Modifier
-                        .weight(1f, fill = false)
-                        .verticalScroll(rememberScrollState())
-                        .padding(top = HahoTheme.spacing.sm),
-                    verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
-                    content = more,
-                )
+            if (more != null) {
+                AnimatedVisibility(
+                    visible = expanded,
+                    modifier = Modifier.weight(1f, fill = false),
+                    enter = fadeIn(tween(400, delayMillis = 150, easing = easeOut)) +
+                        if (reduced) EnterTransition.None else slideInVertically(tween(400, delayMillis = 150, easing = easeOut)) { with(density) { 16.dp.roundToPx() } },
+                    exit = fadeOut(tween(150, easing = easeOut)),
+                ) {
+                    Column(
+                        Modifier
+                            .verticalScroll(rememberScrollState())
+                            .padding(top = HahoTheme.spacing.sm),
+                        verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
+                        content = more,
+                    )
+                }
             }
         }
     }
