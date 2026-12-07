@@ -20,6 +20,8 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import id.haho.design.glass.glassCardContainer
+import id.haho.design.glass.glassCardSurface
 import id.haho.design.theme.HahoTheme
 
 /** Shapes and sizes shared by [ListGroup]. */
@@ -82,7 +84,7 @@ class ListGroupScope internal constructor() {
 /**
  * Material 3 Expressive grouped list, the 1.30.0 replacement for the old settings cards. Items sit
  * in one column with 2 dp gaps; the group has 16 dp outer corners and 4 dp inner corners, and each
- * item is an opaque `surfaceContainer` container. Material3 1.4.0 has no segmented list item, so
+ * item is a `surfaceContainer` card (glass over the page background, opaque on the SOLID tier). Material3 1.4.0 has no segmented list item, so
  * this builds it from [ListItem] and shapes. Gutter padding is the caller's job.
  */
 @Composable
@@ -124,14 +126,16 @@ fun ListGroupItem(
             modifier = Modifier.heightIn(min = HahoTheme.dimens.largeTouchTarget),
         )
     }
+    val fill = glassCardContainer(container)
+    val glass = Modifier.glassCardSurface(shape, container)
     if (onClick != null) {
         Surface(
             onClick = onClick,
             shape = shape,
-            color = container,
-            modifier = modifier.fillMaxWidth().semantics { role = Role.Button },
+            color = fill,
+            modifier = modifier.fillMaxWidth().then(glass).semantics { role = Role.Button },
         ) { row() }
     } else {
-        Surface(shape = shape, color = container, modifier = modifier.fillMaxWidth()) { row() }
+        Surface(shape = shape, color = fill, modifier = modifier.fillMaxWidth().then(glass)) { row() }
     }
 }

@@ -2,6 +2,7 @@ package id.haho.muslimdaily.feature.settings
 
 import id.haho.design.glass.GlassRadio
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.headerTop
 import id.haho.muslimdaily.core.ui.AppLocale
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -64,7 +65,7 @@ fun PrayerSettingsContent(
 ) {
     val calc = settings.calculation
     val gutter = HahoTheme.dimens.screenGutter
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         item { SectionHeader(stringResource(R.string.settings_method)) }
         item {
             ListGroup(Modifier.padding(horizontal = gutter).selectableGroup()) {

@@ -54,8 +54,10 @@ import androidx.compose.foundation.layout.heightIn
 import id.haho.design.theme.HahoTheme
 
 /**
- * An opaque card: `surfaceContainerLow` by default, no rim. Pass [onClick] for a tappable card;
- * it then scales slightly while pressed.
+ * A card: `surfaceContainerLow` by default. Glass (owner, 8 Dec 2026) where [cardGlassActive]: the
+ * page background blurred under a [color] tint, with a rim ([glassCardSurface]); opaque with no rim on
+ * the SOLID tier or with no backdrop. Pass [onClick] for a tappable card; it then scales slightly
+ * while pressed.
  */
 @Composable
 fun GlassCard(
@@ -66,11 +68,13 @@ fun GlassCard(
     onClick: (() -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
+    val fill = glassCardContainer(color)
+    val glass = Modifier.glassCardSurface(shape, color)
     if (onClick == null) {
         Surface(
-            modifier = modifier,
+            modifier = modifier.then(glass),
             shape = shape,
-            color = color,
+            color = fill,
             contentColor = contentColor,
             content = content,
         )
@@ -78,9 +82,9 @@ fun GlassCard(
         val source = remember { MutableInteractionSource() }
         Surface(
             onClick = onClick,
-            modifier = modifier.pressScale(source, pressed = 0.985f),
+            modifier = modifier.pressScale(source, pressed = 0.985f).then(glass),
             shape = shape,
-            color = color,
+            color = fill,
             contentColor = contentColor,
             interactionSource = source,
             content = content,
@@ -292,8 +296,10 @@ fun GlassBottomSheet(
         shape = shape,
         containerColor = g.sheet,
         contentColor = MaterialTheme.colorScheme.onSurface,
-        content = content,
-    )
+    ) {
+        // A sheet is its own window: cards inside it cannot sample the page background.
+        androidx.compose.runtime.CompositionLocalProvider(LocalCardBackdrop provides null) { content() }
+    }
 }
 
 /**
@@ -316,8 +322,10 @@ fun WaslBottomSheet(
         shape = MaterialTheme.shapes.extraLarge,
         containerColor = MaterialTheme.colorScheme.surface,
         contentColor = MaterialTheme.colorScheme.onSurface,
-        content = content,
-    )
+    ) {
+        // A sheet is its own window: cards inside it cannot sample the page background.
+        androidx.compose.runtime.CompositionLocalProvider(LocalCardBackdrop provides null) { content() }
+    }
 }
 
 /** Segmented buttons: the stock Material 3 colours (the selected segment is `secondaryContainer`). */

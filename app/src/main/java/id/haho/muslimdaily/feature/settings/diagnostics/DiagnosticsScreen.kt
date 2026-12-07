@@ -7,6 +7,7 @@ import id.haho.design.glass.GlassButtonGroup
 import id.haho.design.glass.GlassOutlinedButton
 import id.haho.muslimdaily.feature.settings.row
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.headerTop
 import android.app.usage.UsageStatsManager
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -181,7 +182,7 @@ fun DiagnosticsContent(
     onClearCrashes: () -> Unit = {},
 ) {
     val gutter = HahoTheme.dimens.screenGutter
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         item {
             SettingsSection(null, Modifier.padding(top = HahoTheme.spacing.md)) {
                 row {

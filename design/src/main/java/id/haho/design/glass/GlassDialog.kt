@@ -189,7 +189,7 @@ private fun GlassDialogBody(
     val scheme = MaterialTheme.colorScheme
     val type = MaterialTheme.typography
     // Buttons inside the dialog sample nothing: they sit on the pane, not over the page.
-    CompositionLocalProvider(LocalContentColor provides scheme.onSurface, LocalGlassBackdrop provides null) {
+    CompositionLocalProvider(LocalContentColor provides scheme.onSurface, LocalGlassBackdrop provides null, LocalCardBackdrop provides null) {
         Column(Modifier.padding(start = 14.dp, end = 14.dp, top = 23.dp, bottom = 14.dp)) {
             if (title != null) {
                 Box(Modifier.padding(horizontal = 8.dp).semantics { heading() }) {

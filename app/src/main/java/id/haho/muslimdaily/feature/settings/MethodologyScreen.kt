@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.settings
 
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.headerTop
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,7 +31,7 @@ fun MethodologyRoute(onBack: () -> Unit, viewModel: SettingsViewModel = hiltView
 
 @Composable
 fun MethodologyContent(contentVersion: Int?, versionName: String = BuildConfig.VERSION_NAME) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         Section(R.string.methodology_scope_title, R.string.methodology_scope_body)
         Section(R.string.methodology_sources_title, R.string.methodology_sources_body)
         Section(R.string.methodology_grading_title, R.string.methodology_grading_body)

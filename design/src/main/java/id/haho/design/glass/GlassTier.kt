@@ -50,6 +50,14 @@ val LocalGlassTier = staticCompositionLocalOf { GlassTier.SOLID }
  */
 val LocalGlassBackdrop = staticCompositionLocalOf<LayerBackdrop?> { null }
 
+/**
+ * What glass CARDS and in-list headers sample: only the page background (glow and grain), never the
+ * content. A card is drawn inside the content, so it cannot sample a layer that holds the content
+ * (it would sample itself); this layer holds the background alone. Null where there is none (tests,
+ * dialogs, sheets, menus): cards then keep their opaque look.
+ */
+val LocalCardBackdrop = staticCompositionLocalOf<LayerBackdrop?> { null }
+
 /** Whether Battery Saver is on; updates when it changes. */
 @Composable
 fun rememberPowerSaveMode(): Boolean {

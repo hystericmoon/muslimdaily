@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.fasting
 
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.headerTop
 import id.haho.design.glass.GlassTonalIconButton
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
@@ -203,7 +204,7 @@ fun FastingContent(
     val gutter = HahoTheme.dimens.screenGutter
     LazyColumn(
         Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl),
+        contentPadding = PaddingValues(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
         item { TodayCard(state.today, state.tomorrow, Modifier.padding(horizontal = gutter)) }

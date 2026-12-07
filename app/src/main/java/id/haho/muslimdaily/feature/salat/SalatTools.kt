@@ -23,6 +23,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.CardDefaults
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import id.haho.design.glass.cardGlassActive
+import id.haho.design.glass.glassCardSurface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -131,9 +136,13 @@ internal fun ToolRow(tools: List<SalatTool>, enabled: Boolean, modifier: Modifie
 /** One tool: icon, name and a line of status, on an outlined card. A single button for TalkBack. */
 @Composable
 private fun SalatTile(tool: SalatTool, modifier: Modifier = Modifier) {
+    val tint = MaterialTheme.colorScheme.surfaceContainerLow
+    val glass = cardGlassActive()
     OutlinedCard(
         onClick = tool.onClick,
-        modifier = modifier.heightIn(min = HahoTheme.dimens.minTouchTarget).semantics(mergeDescendants = true) { role = Role.Button },
+        modifier = modifier.heightIn(min = HahoTheme.dimens.minTouchTarget).glassCardSurface(CardDefaults.outlinedShape, tint).semantics(mergeDescendants = true) { role = Role.Button },
+        colors = if (glass) CardDefaults.outlinedCardColors(containerColor = Color.Transparent) else CardDefaults.outlinedCardColors(),
+        border = if (glass) androidx.compose.foundation.BorderStroke(0.dp, Color.Transparent) else CardDefaults.outlinedCardBorder(),
     ) {
         Column(Modifier.fillMaxSize().padding(HahoTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
             Icon(painterResource(tool.icon), null, tint = MaterialTheme.colorScheme.primary)

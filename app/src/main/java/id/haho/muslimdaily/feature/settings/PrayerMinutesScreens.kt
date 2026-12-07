@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.settings
 
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.headerTop
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -37,7 +38,7 @@ fun PrayerOffsetsRoute(onBack: () -> Unit, viewModel: SettingsViewModel = hiltVi
 
 @Composable
 fun PrayerOffsetsContent(settings: AppSettings, update: (SettingsEditor.() -> Unit) -> Unit) {
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         item {
             SectionHeader(stringResource(R.string.settings_offsets))
             Column(Modifier.padding(horizontal = HahoTheme.dimens.screenGutter), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
@@ -70,7 +71,7 @@ fun IqamahRoute(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewModel
 
 @Composable
 fun IqamahContent(settings: AppSettings, update: (SettingsEditor.() -> Unit) -> Unit) {
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         item {
             SectionHeader(stringResource(R.string.settings_iqamah))
             Column(Modifier.padding(horizontal = HahoTheme.dimens.screenGutter), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {

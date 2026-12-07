@@ -29,6 +29,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import id.haho.design.glass.glassCardContainer
+import id.haho.design.glass.glassCardSurface
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -315,10 +317,12 @@ fun OnboardingScreen(
 /** An opaque grouped card: `surfaceContainer`, 16 dp corners, no border. */
 @Composable
 private fun OnboardingCard(content: @Composable ColumnScope.() -> Unit) {
+    val shape = RoundedCornerShape(ListGroupDefaults.OuterCorner)
+    val container = MaterialTheme.colorScheme.surfaceContainer
     Surface(
-        shape = RoundedCornerShape(ListGroupDefaults.OuterCorner),
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        modifier = Modifier.fillMaxWidth(),
+        shape = shape,
+        color = glassCardContainer(container),
+        modifier = Modifier.fillMaxWidth().glassCardSurface(shape, container),
     ) { Column(content = content) }
 }
 

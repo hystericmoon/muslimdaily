@@ -2,6 +2,7 @@ package id.haho.muslimdaily.feature.settings
 
 import id.haho.design.glass.GlassRadio
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.headerTop
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.Surface
 import androidx.compose.foundation.layout.Column
@@ -58,7 +59,7 @@ private fun Float.opacityStep(delta: Float) = (((this + delta) * 20).roundToInt(
 
 @Composable
 fun DisplaySettingsContent(settings: AppSettings, update: (SettingsEditor.() -> Unit) -> Unit) {
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         item {
             SettingsSection(stringResource(R.string.display_theme)) {
                 row { SegmentedRow(
