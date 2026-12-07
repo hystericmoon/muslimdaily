@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.settings
 
+import id.haho.design.glass.dockBottom
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
@@ -214,7 +215,7 @@ fun SettingsHomeContent(
     BackHandler(enabled = query.isNotEmpty()) { query = "" }
     val rows = homeRows(settings, d, update)
     val results = filterSettings(rows, query) { it.searchText }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = HahoTheme.spacing.xxl)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         item {
             WaslSearchField(
                 query,

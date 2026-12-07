@@ -23,7 +23,7 @@ import kotlin.math.abs
 internal const val MAX_STRETCH = 0.28f
 
 /** Speed (px per second) at which the stretch reaches its maximum. */
-internal const val STRETCH_FULL_SPEED = 4000f
+internal const val STRETCH_FULL_SPEED = 2500f
 
 /** Stretch amount (0..[MAX_STRETCH]) for a speed in px per second. */
 internal fun stretchAmount(speed: Float, fullSpeed: Float = STRETCH_FULL_SPEED): Float =

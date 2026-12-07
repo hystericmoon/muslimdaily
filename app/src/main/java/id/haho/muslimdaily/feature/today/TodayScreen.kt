@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.today
 
+import id.haho.design.glass.dockBottom
 import id.haho.muslimdaily.core.designsystem.component.assistChipBorder
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.FlowRowScope
@@ -108,6 +109,7 @@ import id.haho.muslimdaily.core.designsystem.component.bidiIsolate
 import id.haho.muslimdaily.core.designsystem.component.SettingsGearButton
 import id.haho.design.component.InfoNote
 import id.haho.design.component.SectionHeader
+import id.haho.design.glass.dockContentPadding
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.core.ui.PreviewSurface
 import id.haho.design.component.HahoPreviews
@@ -252,7 +254,7 @@ fun TodayScreen(
             TodayUiState.NoLocation -> NoLocation(actions, routines)
             is TodayUiState.Ready -> TodayContent(state.data, actions, routines, widgetAlarmNote)
         }
-        SnackbarHost(snackbarHostState, Modifier.align(Alignment.BottomCenter))
+        SnackbarHost(snackbarHostState, Modifier.align(Alignment.BottomCenter).padding(dockContentPadding()))
     }
 }
 
@@ -279,7 +281,7 @@ private fun NoLocation(actions: TodayActions, routines: List<Routine>) {
     val titleFocus = rememberEntryFocus()
     LazyColumn(
         Modifier.widthIn(max = HahoTheme.dimens.maxContentWidth).fillMaxSize().statusBarsPadding(),
-        contentPadding = PaddingValues(bottom = HahoTheme.spacing.xxl),
+        contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl),
     ) {
         item(key = "settings") {
             Row(Modifier.fillMaxWidth().padding(end = HahoTheme.spacing.xs), horizontalArrangement = Arrangement.End) {
@@ -357,7 +359,7 @@ private fun TodayContent(
         // The list starts below the status bar, so scrolled content never runs under the clock.
         LazyColumn(
             Modifier.widthIn(max = HahoTheme.dimens.maxContentWidth).fillMaxSize().statusBarsPadding(),
-            contentPadding = PaddingValues(bottom = HahoTheme.spacing.xxl),
+            contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl),
         ) {
             glanceItems(data, actions, routines, widgetAlarmNote, headerFocus, gutter, gap, smallGap)
         }

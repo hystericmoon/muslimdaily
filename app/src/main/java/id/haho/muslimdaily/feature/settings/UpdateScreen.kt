@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.settings
 
+import id.haho.design.glass.dockBottom
 import android.text.format.DateUtils
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedContent
@@ -80,7 +81,7 @@ fun UpdatesRoute(onBack: () -> Unit) {
 @Composable
 fun UpdatesContent(state: UpdateUiState, actions: UpdateActions, versionName: String = BuildConfig.VERSION_NAME) {
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = HahoTheme.spacing.xxl),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = dockBottom() + HahoTheme.spacing.xxl),
     ) {
         SettingsGroup(null, Modifier.padding(top = HahoTheme.spacing.md)) {
             Column(

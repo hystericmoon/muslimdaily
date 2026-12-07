@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.routines
 
+import id.haho.design.glass.dockBottom
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -177,7 +178,7 @@ private fun EditorContent(state: RoutineEditState, actions: RoutineEditActions, 
     val heights = remember { mutableStateMapOf<String, Int>() }
     val labels = state.eventLabels
 
-    LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(bottom = HahoTheme.spacing.xxl)) {
+    LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         item(key = "name") {
             Column(Modifier.padding(horizontal = gutter, vertical = HahoTheme.spacing.sm), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
                 HahoTextField(
@@ -336,7 +337,7 @@ private fun PickerContent(state: RoutineEditState, actions: RoutineEditActions) 
     val gutter = HahoTheme.dimens.screenGutter
     val selected = state.selectedIds
     val labels = state.eventLabels
-    LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(bottom = HahoTheme.spacing.xxl)) {
+    LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         item(key = "search") {
             Column(Modifier.padding(horizontal = gutter, vertical = HahoTheme.spacing.sm), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
                 WaslSearchField(

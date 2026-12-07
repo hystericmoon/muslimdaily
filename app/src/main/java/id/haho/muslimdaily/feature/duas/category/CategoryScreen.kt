@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.duas.category
 
+import id.haho.design.glass.dockBottom
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import id.haho.design.glass.Glass
@@ -128,7 +129,7 @@ fun CategoryContent(
                     start = HahoTheme.dimens.screenGutter,
                     end = HahoTheme.dimens.screenGutter,
                     top = HahoTheme.spacing.xs,
-                    bottom = HahoTheme.spacing.xxl,
+                    bottom = dockBottom() + HahoTheme.spacing.xxl,
                 ),
             ) {
                 item(key = "list") {

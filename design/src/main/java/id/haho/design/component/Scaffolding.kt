@@ -25,7 +25,14 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onSizeChanged
+import id.haho.design.glass.LocalDockInset
+import id.haho.design.glass.liftAboveDock
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -62,6 +69,7 @@ fun HahoScreen(
 ) {
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     val large = isLargeFontScale()
+    var barPx by remember { mutableIntStateOf(0) }
     Scaffold(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
@@ -102,9 +110,20 @@ fun HahoScreen(
                 ),
             )
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        // The floating dock covers the bottom edge: a bottom bar and the snackbar sit above it.
+        snackbarHost = {
+            val lift = LocalDockInset.current.calculateBottomPadding()
+            SnackbarHost(
+                snackbarHostState,
+                Modifier.layout { measurable, constraints ->
+                    val placeable = measurable.measure(constraints)
+                    val extra = if (barPx == 0) lift.roundToPx() else 0
+                    layout(placeable.width, placeable.height + extra) { placeable.place(0, 0) }
+                },
+            )
+        },
         floatingActionButton = floatingActionButton,
-        bottomBar = bottomBar,
+        bottomBar = { Box(Modifier.liftAboveDock().onSizeChanged { barPx = it.height }) { bottomBar() } },
         contentWindowInsets = WindowInsets(0),
         containerColor = Color.Transparent,
     ) { padding ->

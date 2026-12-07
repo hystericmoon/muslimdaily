@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.islamic
 
+import id.haho.design.glass.dockBottom
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -78,7 +79,7 @@ fun IslamicCalendarScreen(state: IslamicCalendarUiState?, onBack: () -> Unit) {
 fun IslamicCalendarContent(state: IslamicCalendarUiState) {
     LazyColumn(
         Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(top = HahoTheme.spacing.sm, bottom = HahoTheme.spacing.xxl),
+        contentPadding = PaddingValues(top = HahoTheme.spacing.sm, bottom = dockBottom() + HahoTheme.spacing.xxl),
     ) {
         item(key = "dates") {
             GlassCard(Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter)) {

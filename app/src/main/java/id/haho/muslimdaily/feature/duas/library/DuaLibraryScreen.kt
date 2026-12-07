@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.duas.library
 
+import id.haho.design.glass.dockBottom
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -500,7 +501,7 @@ private fun MyRoutines(
     val gutter = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter)
     LazyColumn(
         Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(top = HahoTheme.spacing.xs, bottom = HahoTheme.spacing.xxl),
+        contentPadding = PaddingValues(top = HahoTheme.spacing.xs, bottom = dockBottom() + HahoTheme.spacing.xxl),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
         item(key = "header") { header(gutter) }
@@ -543,7 +544,7 @@ private fun CategoryGrid(categories: List<DuaCategory>, onOpen: (String) -> Unit
             start = HahoTheme.dimens.screenGutter,
             end = HahoTheme.dimens.screenGutter,
             top = HahoTheme.spacing.xs,
-            bottom = HahoTheme.spacing.xxl,
+            bottom = dockBottom() + HahoTheme.spacing.xxl,
         ),
         horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),

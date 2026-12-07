@@ -76,3 +76,5 @@ reduced motion snaps (every spec below returns `snap()`).
 | `rememberMorph(expanded)` + `Modifier.morphShape(progress, fromRadius, toRadius)` | Lay out at the final size; progress (0..1) drives scale and corner radius |
 
 Preview locally: `MOTION_STRIP=<out.png> ./gradlew :app:testDebugUnitTest --tests '*MotionLensStripPreviewTest' -Proborazzi.test.record=true` (frame strip of a lens moving across a dock; never commit the image).
+
+**Dock (1.30.0)**: `LiquidDock` in `design/.../glass/Dock.kt`. The lens uses `rememberLiquidIndicator`; stretch reaches its maximum at 2500 px/s (a one-tab hop reads about 15-20%, a three-tab hop is capped). Dragging sets the lens target to the finger and the `track()` spring follows; release selects the nearest tab. The dock hides on focus screens with `rememberMorph` (scale 0.9, fade, 24 dp slide). Preview: `DOCK_PREVIEW=1 ./gradlew :app:testDebugUnitTest --tests '*DockPreviewTest*'` (PNGs and the switch strip; never commit them).

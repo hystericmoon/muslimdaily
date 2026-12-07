@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.dhikr
 
+import id.haho.design.glass.dockPadding
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -142,7 +143,8 @@ fun DhikrContent(
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(HahoTheme.dimens.screenGutter),
+            .padding(HahoTheme.dimens.screenGutter)
+            .dockPadding(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {

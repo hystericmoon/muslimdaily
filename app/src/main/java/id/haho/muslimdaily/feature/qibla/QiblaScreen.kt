@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.qibla
 
+import id.haho.design.glass.dockPadding
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -148,7 +149,8 @@ private fun Ready(state: QiblaUiState.Ready) {
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.lg),
+            .padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.lg)
+            .dockPadding(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.lg),
     ) {

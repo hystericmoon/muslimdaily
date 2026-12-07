@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.settings.location
 
+import id.haho.design.glass.dockBottom
 import id.haho.design.glass.GlassTonalButton
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -186,7 +187,7 @@ fun LocationContent(
     onSavePlace: (PlaceKind, String) -> Unit = { _, _ -> },
 ) {
     var naming by remember { mutableStateOf(false) }
-    LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(bottom = HahoTheme.spacing.xxl)) {
+    LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         item {
             SettingsGroup(stringResource(R.string.location_current)) {
                 Column(Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs)) {
