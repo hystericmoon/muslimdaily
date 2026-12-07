@@ -7,7 +7,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import id.haho.design.glass.GlassTonalButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
@@ -32,7 +32,7 @@ fun OpenSourceNoticesDialog(onDismiss: () -> Unit, extra: List<OpenSourceNotice>
     GlassAlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = HahoTheme.dimens.minTouchTarget)) {
+            GlassTonalButton(onClick = onDismiss, modifier = Modifier.heightIn(min = HahoTheme.dimens.minTouchTarget)) {
                 Text(stringResource(R.string.haho_action_close))
             }
         },

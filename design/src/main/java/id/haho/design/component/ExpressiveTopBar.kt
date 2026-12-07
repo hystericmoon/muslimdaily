@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumTopAppBar
 import androidx.compose.material3.Scaffold
@@ -36,6 +35,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import id.haho.design.R
 import id.haho.design.glass.Glass
+import id.haho.design.glass.GlassActionsCapsule
+import id.haho.design.glass.GlassTopBarIconButton
 import id.haho.design.glass.GlassToastHost
 import id.haho.design.glass.GlassToastState
 import id.haho.design.glass.rememberGlassToastState
@@ -68,7 +69,7 @@ fun ExpressiveTopBar(
     subtitle: String? = null,
     onBack: (() -> Unit)? = null,
     backContentDescription: String = stringResource(R.string.haho_action_back),
-    actions: @Composable RowScope.() -> Unit = {},
+    actions: @Composable RowScope.() -> Unit = NoActions,
     compact: Boolean = false,
     scrollBehavior: TopAppBarScrollBehavior? = null,
     windowInsets: WindowInsets = TopAppBarDefaults.windowInsets,
@@ -98,17 +99,20 @@ fun ExpressiveTopBar(
     }
     val navIcon: @Composable () -> Unit = navigationIcon ?: {
         if (onBack != null) {
-            IconButton(onClick = onBack) {
+            GlassTopBarIconButton(onClick = onBack) {
                 Icon(painterResource(R.drawable.haho_ic_arrow_back), backContentDescription)
             }
         }
+    }
+    val glassActions: @Composable RowScope.() -> Unit = if (actions === NoActions) NoActions else {
+        { GlassActionsCapsule { actions() } }
     }
     if (compact) {
         TopAppBar(
             title = titleContent,
             modifier = modifier,
             navigationIcon = navIcon,
-            actions = actions,
+            actions = glassActions,
             windowInsets = windowInsets,
             colors = colors,
             scrollBehavior = scrollBehavior,
@@ -126,6 +130,8 @@ fun ExpressiveTopBar(
         )
     }
 }
+
+private val NoActions: @Composable RowScope.() -> Unit = {}
 
 /** Transparent bar that turns to the glass chrome colour once content scrolls under it. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -153,7 +159,7 @@ fun ExpressiveScreen(
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
     backContentDescription: String = stringResource(R.string.haho_action_back),
-    actions: @Composable RowScope.() -> Unit = {},
+    actions: @Composable RowScope.() -> Unit = NoActions,
     toastState: GlassToastState = rememberGlassToastState(),
     floatingActionButton: @Composable () -> Unit = {},
     bottomBar: @Composable () -> Unit = {},

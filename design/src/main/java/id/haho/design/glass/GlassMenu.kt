@@ -1,6 +1,7 @@
 package id.haho.design.glass
 
 import androidx.compose.animation.core.animateFloatAsState
+import id.haho.design.theme.SquircleShape
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -18,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
@@ -55,7 +55,7 @@ import id.haho.design.motion.rememberLiquidIndicator
 import id.haho.design.motion.rememberMorph
 import id.haho.design.theme.HahoTheme
 
-private val MenuShape = RoundedCornerShape(16.dp)
+private val MenuShape = SquircleShape(16.dp)
 private val ShadowRoom = 12.dp
 private const val MENU_FROM_SCALE = 0.9f
 
@@ -170,7 +170,7 @@ fun GlassMenuPanel(modifier: Modifier = Modifier, content: @Composable () -> Uni
                     .height(heightDp)
                     .graphicsLayer { this.alpha = alpha }
                     .liquidIndicator(indicator, Orientation.Vertical)
-                    .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f), RoundedCornerShape(12.dp)),
+                    .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f), SquircleShape(12.dp)),
             )
             CompositionLocalProvider(LocalMenuHighlight provides highlight) {
                 Column(Modifier.width(IntrinsicSize.Max)) { content() }
