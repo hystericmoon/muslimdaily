@@ -60,7 +60,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.design.component.EmptyState
 import id.haho.design.component.InfoNote
 import id.haho.design.theme.HahoTheme
@@ -125,7 +125,7 @@ fun EventRoute(
             }
         }
     }
-    AdwamScreen(
+    AdwamExpressiveScreen(
         title = s?.event?.label.orEmpty(),
         onBack = onBack,
         snackbarHostState = snackbar,
