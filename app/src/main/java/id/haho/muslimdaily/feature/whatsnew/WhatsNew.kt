@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import id.haho.muslimdaily.R
 import id.haho.design.component.ListGroup
 import id.haho.design.component.ListGroupItem
+import id.haho.design.glass.GlassButton
 import id.haho.design.glass.GlassAlertDialog
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.update.Versions
@@ -156,6 +157,6 @@ fun WhatsNewDialog(releases: List<WhatsNew.Release>, onDismiss: () -> Unit) {
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.whats_new_ok)) } },
+        confirmButton = { GlassButton(onClick = onDismiss) { Text(stringResource(R.string.whats_new_ok)) } },
     )
 }

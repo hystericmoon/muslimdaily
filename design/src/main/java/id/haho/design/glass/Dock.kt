@@ -325,7 +325,9 @@ private fun DockTab(
         Box(
             Modifier
                 .size(DockDefaults.Slot)
-                .selectable(selected = selected, role = Role.Tab, onClick = onClick)
+                // No ripple: it filled the whole square slot and stayed behind while the lens slid away.
+                // The lens itself (and the haptic tick) is the press feedback.
+                .selectable(selected = selected, interactionSource = null, indication = null, role = Role.Tab, onClick = onClick)
                 .semantics { contentDescription = description },
             Alignment.Center,
         ) {

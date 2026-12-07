@@ -73,4 +73,9 @@ class DockTest {
         compose.waitForIdle()
         assertEquals(listOf(3), picked)
     }
+
+    @Test fun focusRoutesIncludeTheDuaPage() {
+        org.junit.Assert.assertTrue(DuaDetailRoute::class in immersiveRoutes)
+        org.junit.Assert.assertTrue(EventRoute::class !in immersiveRoutes)
+    }
 }

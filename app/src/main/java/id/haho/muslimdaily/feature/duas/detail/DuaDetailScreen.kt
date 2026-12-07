@@ -1,6 +1,9 @@
 package id.haho.muslimdaily.feature.duas.detail
 
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.ButtonDefaults
+import id.haho.design.glass.GlassButton
+import id.haho.design.glass.GlassOutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
@@ -39,6 +42,13 @@ import id.haho.design.glass.GlassAlertDialog
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
+import id.haho.design.glass.pressScale
+import id.haho.design.glass.glassButtonSurface
+import id.haho.design.glass.GlassButtonKind
+import androidx.compose.ui.draw.clip
+import androidx.compose.material3.ripple
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.clickable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.material3.TextButton
 import androidx.compose.foundation.text.KeyboardOptions
@@ -76,6 +86,7 @@ import id.haho.muslimdaily.feature.duas.components.CountBadge
 import id.haho.muslimdaily.feature.duas.components.DuaTranslations
 import id.haho.muslimdaily.feature.duas.components.PhraseLines
 import id.haho.muslimdaily.feature.duas.components.PlayerBar
+import id.haho.muslimdaily.feature.duas.components.DuaToggleHint
 import androidx.compose.material3.AlertDialog
 import id.haho.design.glass.ToastDuration
 import id.haho.design.glass.ToastResult
@@ -151,8 +162,8 @@ fun DuaDetailRoute(
             onDismissRequest = { confirmRemove = false },
             title = { Text(stringResource(R.string.memorize_remove_title)) },
             text = { Text(stringResource(R.string.memorize_remove_body)) },
-            confirmButton = { TextButton(onClick = { confirmRemove = false; viewModel.removeFromHifz() }) { Text(stringResource(R.string.memorize_remove)) } },
-            dismissButton = { TextButton(onClick = { confirmRemove = false }) { Text(stringResource(R.string.action_cancel)) } },
+            confirmButton = { GlassButton(onClick = { confirmRemove = false; viewModel.removeFromHifz() }) { Text(stringResource(R.string.memorize_remove)) } },
+            dismissButton = { GlassOutlinedButton(onClick = { confirmRemove = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
     var readingSheet by rememberSaveable { mutableStateOf(false) }
@@ -250,7 +261,8 @@ fun DuaDetailContent(state: DuaDetailState, actions: DuaDetailActions, fullEntry
         if (!dua.isRecitable) InfoNote(stringResource(R.string.dua_reading_card), icon = R.drawable.ic_menu_book)
         DuaTranslations(dua, state.prefs)
         SourceRow(dua)
-        DuaActions(
+        DuaToggleHint(show = state.showToggleHint && dua.isRecitable, onDismiss = actions.onDismissToggleHint) {
+          DuaActions(
             recitable = dua.isRecitable,
             inHifz = state.inHifz,
             saved = state.routines.any { dua.id in it.duaIds },
@@ -258,7 +270,8 @@ fun DuaDetailContent(state: DuaDetailState, actions: DuaDetailActions, fullEntry
             onSave = { routineSheet = true },
             onShare = actions.onShare,
             onReport = actions.onReport,
-        )
+          )
+        }
         if (dua.footnote.isNotBlank()) Footnote(dua)
         if (dua.arabicFull.isNotBlank()) FullEntry(dua, state.prefs, fullEntryOpen)
         NoteCard(state.note, actions.onSaveNote)
@@ -370,21 +383,24 @@ private fun ActionTile(
     onClick: () -> Unit,
 ) {
     val on = selected == true
-    Surface(
-        onClick = onClick,
-        shape = MaterialTheme.shapes.medium,
-        color = if (on) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
-        contentColor = if (on) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
-        modifier = modifier.semantics { role = Role.Button; if (stateText != null) stateDescription = stateText },
+    val source = remember { MutableInteractionSource() }
+    val shape = MaterialTheme.shapes.medium
+    val scheme = MaterialTheme.colorScheme
+    // Glass like every button: the stronger tint while the toggle is on, the surface tint otherwise.
+    Column(
+        modifier
+            .semantics { role = Role.Button; if (stateText != null) stateDescription = stateText }
+            .pressScale(source)
+            .glassButtonSurface(shape, if (on) GlassButtonKind.Filled else GlassButtonKind.Tonal)
+            .clip(shape)
+            .clickable(interactionSource = source, indication = ripple(), role = Role.Button, onClick = onClick)
+            .heightIn(min = 68.dp)
+            .padding(horizontal = HahoTheme.spacing.xs, vertical = HahoTheme.spacing.sm),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs, Alignment.CenterVertically),
     ) {
-        Column(
-            Modifier.heightIn(min = 68.dp).padding(horizontal = HahoTheme.spacing.xs, vertical = HahoTheme.spacing.sm),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs, Alignment.CenterVertically),
-        ) {
-            Icon(painterResource(icon), null, tint = if (on) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary)
-            Text(label, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
-        }
+        Icon(painterResource(icon), null, tint = if (on) scheme.onSurface else scheme.onSurfaceVariant)
+        Text(label, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, color = scheme.onSurface)
     }
 }
 
@@ -411,7 +427,7 @@ private fun FullEntry(dua: Dua, prefs: ReadingPrefs, initiallyOpen: Boolean) {
     var open by rememberSaveable(dua.id) { mutableStateOf(initiallyOpen) }
     val stateLabel = stringResource(if (open) R.string.state_expanded else R.string.state_collapsed)
     Column(verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-        TextButton(onClick = { open = !open }, modifier = Modifier.semantics { stateDescription = stateLabel }) {
+        GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = { open = !open }, modifier = Modifier.semantics { stateDescription = stateLabel }) {
             Icon(painterResource(R.drawable.ic_keyboard_arrow_down), null, Modifier.chevronRotation(open).size(HahoTheme.dimens.smallIcon))
             Spacer(Modifier.width(HahoTheme.spacing.sm))
             Text(stringResource(if (open) R.string.dua_full_entry_hide else R.string.dua_full_entry_show))
@@ -506,12 +522,12 @@ private fun NoteCard(note: String?, onSave: (String) -> Unit) {
                     Text(stringResource(R.string.note_private), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             },
-            confirmButton = { TextButton(onClick = { onSave(text); editing = false }) { Text(stringResource(R.string.routine_save)) } },
+            confirmButton = { GlassButton(onClick = { onSave(text); editing = false }) { Text(stringResource(R.string.routine_save)) } },
             dismissButton = {
                 if (!note.isNullOrBlank()) {
-                    TextButton(onClick = { onSave(""); editing = false }) { Text(stringResource(R.string.note_delete)) }
+                    GlassOutlinedButton(onClick = { onSave(""); editing = false }) { Text(stringResource(R.string.note_delete)) }
                 } else {
-                    TextButton(onClick = { editing = false }) { Text(stringResource(R.string.action_cancel)) }
+                    GlassOutlinedButton(onClick = { editing = false }) { Text(stringResource(R.string.action_cancel)) }
                 }
             },
         )

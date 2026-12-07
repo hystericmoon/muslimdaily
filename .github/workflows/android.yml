@@ -31,14 +31,43 @@ jobs:
     name: Build, lint, test
     runs-on: ubuntu-latest
     needs: content
+    # contents: write lets the job commit re-recorded screenshots to a same-repo PR branch.
+    permissions:
+      contents: write
+    outputs:
+      shots_sha: ${{ steps.commit.outputs.sha }}
+    env:
+      # Same-repo PRs record the screenshots; main, manual runs and fork PRs only compare them.
+      RECORD: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RECORD == 'true' && github.head_ref || '' }}
       - uses: ./.github/actions/android-setup
-      # verifyRoborazziDebug runs the unit tests and compares every screenshot with
-      # docs/screenshots. Those are recorded on this runner by the Screenshots workflow; after a
-      # UI change, run it on the branch (Actions → Screenshots → Run workflow).
+      # Record mode still runs every unit test. Screenshots come from this Linux runner because
+      # renders differ between machines; the bot commit below carries them into the PR.
+      - name: Lint, unit and UI tests (Robolectric), screenshots recorded
+        if: env.RECORD == 'true'
+        run: ./gradlew :design:testDebugUnitTest :design:lintDebug :app:lintDebug :app:recordRoborazziDebug --stacktrace
       - name: Lint, unit and UI tests (Robolectric), screenshots compared
+        if: env.RECORD != 'true'
         run: ./gradlew :design:testDebugUnitTest :design:lintDebug :app:lintDebug :app:verifyRoborazziDebug --stacktrace
+      # [skip ci] keeps the bot push from starting another run (or one stuck in action_required);
+      # the status job below puts this run's result on the new head commit instead.
+      - name: Commit the recorded screenshots
+        id: commit
+        if: env.RECORD == 'true'
+        run: |
+          git add docs/screenshots
+          if git diff --cached --quiet; then
+            echo "No screenshot changed."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Record screenshots on CI [skip ci]"
+            git push
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -63,3 +92,25 @@ jobs:
           name: apks
           path: |
             app/build/outputs/apk/
+
+  # After a screenshot commit the PR head is a commit no run was started for; report this run there.
+  status:
+    name: Status on the screenshot commit
+    runs-on: ubuntu-latest
+    needs: [content, android, apks]
+    if: always() && needs.android.outputs.shots_sha != ''
+    permissions:
+      statuses: write
+    steps:
+      - name: Set commit status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.android.outputs.shots_sha }}
+          OK: ${{ needs.content.result == 'success' && needs.android.result == 'success' && needs.apks.result == 'success' }}
+        run: |
+          state=failure
+          [ "$OK" = "true" ] && state=success
+          gh api "repos/${{ github.repository }}/statuses/$SHA" \
+            -f state="$state" -f context="CI" \
+            -f description="Checked by run ${{ github.run_id }}; only screenshots changed" \
+            -f target_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

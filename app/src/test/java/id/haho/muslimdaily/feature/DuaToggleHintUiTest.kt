@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature
 
+import androidx.compose.material3.Text
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -13,19 +14,27 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
-/** Audit D7: the one-time legend names both icon toggles and can be dismissed. */
+/** Audit D7: the one-time tooltip explains both buttons and can be dismissed. */
 @RunWith(AndroidJUnit4::class)
 @Config(qualifiers = "id-w400dp-h800dp-xhdpi")
 class DuaToggleHintUiTest {
     @get:Rule val compose = createComposeRule()
 
     @Test
-    fun names_both_icons_and_dismisses() {
+    fun explains_both_buttons_and_dismisses() {
         var dismissed = 0
-        compose.setContent { AdwamTheme { DuaToggleHint(onDismiss = { dismissed++ }) } }
-        compose.onNodeWithText("Tambah ke hafalan").assertIsDisplayed()
-        compose.onNodeWithText("Simpan ke rangkaian").assertIsDisplayed()
+        compose.setContent { AdwamTheme { DuaToggleHint(show = true, onDismiss = { dismissed++ }) { Text("anchor") } } }
+        compose.waitForIdle()
+        compose.onNodeWithText("Hafalkan: tambahkan doa ke Hafalan untuk diulang. Simpan: simpan doa ke rangkaian.").assertExists()
         compose.onNodeWithText("Mengerti").performClick()
+        compose.waitForIdle()
         assertEquals(1, dismissed)
+    }
+
+    @Test
+    fun shows_nothing_once_seen() {
+        compose.setContent { AdwamTheme { DuaToggleHint(show = false, onDismiss = {}) { Text("anchor") } } }
+        compose.onNodeWithText("anchor").assertExists()
+        compose.onNodeWithText("Mengerti").assertDoesNotExist()
     }
 }

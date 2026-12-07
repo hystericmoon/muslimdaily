@@ -1,6 +1,9 @@
 package id.haho.muslimdaily.feature.duas.event
 
 import id.haho.design.glass.dockBottom
+import androidx.compose.foundation.shape.CircleShape
+import id.haho.design.glass.glassButtonSurface
+import id.haho.design.glass.GlassButtonKind
 import id.haho.design.glass.glassSegmentedColors
 import id.haho.design.component.isLargeFontScale
 import androidx.compose.ui.text.style.TextAlign
@@ -183,9 +186,9 @@ fun EventContent(
             title = { Text(stringResource(R.string.memorize_remove_title)) },
             text = { Text(stringResource(R.string.memorize_remove_body)) },
             confirmButton = {
-                TextButton(onClick = { confirmRemove = null; onRemoveFromHifz(id) }) { Text(stringResource(R.string.memorize_remove)) }
+                GlassButton(onClick = { confirmRemove = null; onRemoveFromHifz(id) }) { Text(stringResource(R.string.memorize_remove)) }
             },
-            dismissButton = { TextButton(onClick = { confirmRemove = null }) { Text(stringResource(R.string.action_cancel)) } },
+            dismissButton = { GlassOutlinedButton(onClick = { confirmRemove = null }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
     LazyColumn(
@@ -206,9 +209,8 @@ fun EventContent(
                 )
             }
         }
-        if (state.showToggleHint && state.items.any { it.form.isRecitable }) {
-            item(key = "toggle-hint") { DuaToggleHint(onDismissToggleHint) }
-        }
+        // The one-time tooltip sits on the buttons of the first dua that has them.
+        val hintIndex = if (state.showToggleHint) state.items.indexOfFirst { it.form.isRecitable } else -1
         itemsIndexed(state.items, key = { _, it -> it.item.key }) { index, resolved ->
             DuaCard(
                 dua = resolved.form,
@@ -223,6 +225,8 @@ fun EventContent(
                         inHifz = id in state.hifz,
                         // Removing drops the review schedule, so it asks first; adding is one tap.
                         onToggleHifz = { if (id in state.hifz) confirmRemove = id else onAddToHifz(id) },
+                        showHint = index == hintIndex,
+                        onDismissHint = onDismissToggleHint,
                     )
                 },
                 modifier = Modifier.animateItem().enterReveal(index),
@@ -241,6 +245,8 @@ private fun ItemHeader(
     onBookmark: () -> Unit = {},
     inHifz: Boolean = false,
     onToggleHifz: () -> Unit = {},
+    showHint: Boolean = false,
+    onDismissHint: () -> Unit = {},
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -256,19 +262,24 @@ private fun ItemHeader(
             )
             // A reading card (a virtue hadith) has nothing to memorise or save.
             if (!resolved.form.isRecitable) return@Row
-            HifzToggle(inHifz, onToggleHifz)
-            // A toggle that says whether the dua is in a routine; the snackbar or sheet says which.
-            val savedLabel = stringResource(if (saved) R.string.bookmark_state_saved else R.string.bookmark_state_not_saved)
-            IconToggleButton(
-                checked = saved,
-                onCheckedChange = { onBookmark() },
-                modifier = Modifier.semantics { stateDescription = savedLabel },
-            ) {
-                Icon(
-                    painterResource(if (saved) R.drawable.ic_bookmark_added_fill else R.drawable.ic_bookmark_add),
-                    contentDescription = stringResource(R.string.bookmark_label),
-                    tint = if (saved) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            DuaToggleHint(show = showHint, onDismiss = onDismissHint) {
+              Row {
+                HifzToggle(inHifz, onToggleHifz)
+                // A toggle that says whether the dua is in a routine; the snackbar or sheet says which.
+                val savedLabel = stringResource(if (saved) R.string.bookmark_state_saved else R.string.bookmark_state_not_saved)
+                IconToggleButton(
+                    checked = saved,
+                    onCheckedChange = { onBookmark() },
+                    modifier = Modifier.semantics { stateDescription = savedLabel }
+                        .glassButtonSurface(CircleShape, if (saved) GlassButtonKind.Filled else GlassButtonKind.Tonal),
+                ) {
+                    Icon(
+                        painterResource(if (saved) R.drawable.ic_bookmark_added_fill else R.drawable.ic_bookmark_add),
+                        contentDescription = stringResource(R.string.bookmark_label),
+                        tint = if (saved) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+              }
             }
         }
         resolved.form.count?.let { CountBadge(it) }

@@ -428,6 +428,13 @@ class RoutineScreenshotTest {
         SalatScreen(TodayPreviewData.ready(settings = manualSettings), salatTiles, TodayActions(), places = savedPlaces)
     }
 
+    /** The Shalat tab scrolled: the four tools collapsed into one row of icons. */
+    @Test
+    @Config(qualifiers = "id-w400dp-h900dp-xhdpi")
+    fun salatTabCollapsed() = captureVariants("352-salat-tab-collapsed") {
+        SalatScreen(TodayPreviewData.ready(settings = manualSettings), salatTiles, TodayActions(), places = savedPlaces, initialScrollItem = 2)
+    }
+
     /** The Islamic dates screen, opened from the date on Today. */
     @Test
     @Config(qualifiers = "id-w400dp-h1100dp-xhdpi")

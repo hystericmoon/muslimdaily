@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.settings.diagnostics
 
 import id.haho.muslimdaily.feature.settings.SettingsSection
+import id.haho.design.glass.GlassOutlinedButton
 import id.haho.muslimdaily.feature.settings.row
 import id.haho.design.component.ActionButtonGroup
 import id.haho.design.component.ActionButtonKind
@@ -208,7 +209,7 @@ fun DiagnosticsContent(
                         Column {
                             InfoNote(stringResource(R.string.diag_oem), Modifier.padding(horizontal = gutter, vertical = HahoTheme.spacing.sm))
                             val context = LocalContext.current
-                            TextButton(
+                            GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, 
                                 onClick = { context.startActivitySafely(Intent(Intent.ACTION_VIEW, "https://dontkillmyapp.com/$brand".toUri())) },
                                 modifier = Modifier.padding(horizontal = HahoTheme.spacing.sm),
                             ) { Text(stringResource(R.string.diag_oem_guide)) }
@@ -258,7 +259,7 @@ fun DiagnosticsContent(
                 }
                 if (d.crashes.isNotEmpty()) {
                     row {
-                        TextButton(onClick = onClearCrashes, modifier = Modifier.padding(horizontal = HahoTheme.spacing.sm)) {
+                        GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = onClearCrashes, modifier = Modifier.padding(horizontal = HahoTheme.spacing.sm)) {
                             Text(stringResource(R.string.diag_clear_crashes))
                         }
                     }
@@ -318,10 +319,9 @@ private fun StatusRow(item: PermissionItem) {
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         )
         if (!item.ok) {
-            TextButton(
+            GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, 
                 onClick = item.onOpen,
                 modifier = Modifier.padding(horizontal = HahoTheme.spacing.sm),
-                colors = ButtonDefaults.textButtonColors(contentColor = wasl.onWarnContainer),
             ) {
                 Text(stringResource(R.string.diag_open_settings))
             }

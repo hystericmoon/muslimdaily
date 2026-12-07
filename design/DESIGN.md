@@ -118,8 +118,8 @@ Rules:
 
 ## Typography
 
-Plus Jakarta Sans (variable, 400–700, SIL OFL 1.1; licence in `licenses/`). The M3 type scale
-keeps its sizes and line heights; headlines, titles and labels are SemiBold.
+Google Sans Flex (variable, weights 400–700 used, SIL OFL 1.1; the app lists the licence in
+Settings → About). The M3 type scale keeps its default sizes, line heights and weights.
 
 | Style | Size / line | Weight | Use |
 |---|---|---|---|
@@ -148,6 +148,8 @@ keeps its sizes and line heights; headlines, titles and labels are SemiBold.
 
 ## Shapes
 
+Every card and container uses continuous (Apple-style, Figma 60 % smoothing) corners: `SquircleShape(radius, smoothing = 0.6f)`, and `MaterialTheme.shapes` are squircles. Per-corner radii work (ListGroup 16 dp outer / 4 dp inner); a radius over half the short side is clamped. Pills and circles stay fully round.
+
 | Token | Radius | Use |
 |---|---|---|
 | extraSmall | 4dp | Small indicators |
@@ -155,7 +157,7 @@ keeps its sizes and line heights; headlines, titles and labels are SemiBold.
 | medium | 16dp | Inputs, small tiles |
 | large | 24dp | Inner cards |
 | extraLarge | 28dp | Cards, sheets (default for `GlassCard`) |
-| pill (CircleShape) | full | All buttons |
+| pill (CircleShape) | full | All buttons (glass) |
 | FAB | 20dp | Extended FAB |
 
 ## Motion
@@ -179,8 +181,9 @@ Modifiers: `pressScale`, `enterReveal(index)`, `popOn(trigger)`, `chevronRotatio
 |---|---|
 | `GlassBackdrop` | Root backdrop with the aurora glows; sets the default content colour |
 | `GlassCard` | Large rounded glass card; pass `onClick` for a tappable card with press scale |
-| `GlassButton` / `GlassTonalButton` / `GlassOutlinedButton` | Pill buttons, 48dp min height: primary, secondary, low emphasis |
-| `GlassIconButton` | Round primary button (size it via modifier, ≥ 48dp) |
+| `GlassButton` / `GlassTonalButton` / `GlassOutlinedButton` | Glass pill buttons, 48dp min height: primary (`secondaryContainer` tint, stronger), secondary, low emphasis (outline). Text is `onSurface`. Over opaque content: translucent tint, light rim, top highlight; with a backdrop: blur/lens; SOLID tier: opaque tint |
+| `GlassIconButton` / `GlassTonalIconButton` | Round glass buttons (size via modifier, ≥ 48dp) |
+| `GlassTopBarIconButton` | Glass circle (40dp in a 48dp target) for top-bar back, close, settings. `ExpressiveTopBar` also wraps its `actions` in one glass capsule (`GlassActionsCapsule`) |
 | `GlassOutlinedIconButton` | Round low-emphasis icon button, 48dp, clear glass with an outline |
 | `GlassExtendedFab` | Primary FAB whose label collapses while scrolling |
 | `GlassBottomSheet`, `GlassAlertDialog` | Frosted overlays; the screen behind blurs |
@@ -199,7 +202,7 @@ Modifiers: `pressScale`, `enterReveal(index)`, `popOn(trigger)`, `chevronRotatio
 | `HahoSegmentTrack` / `HahoSegment` | Compact outlined segmented control (tab role, check mark); works off glass, e.g. photo screens |
 | `CenterZeroSlider` | Slider with zero in the middle: fills from the centre, centre tick, name + value for TalkBack, volume-key steps, reset action |
 | `HahoTextField` | Outlined text field in the medium (16dp) shape |
-| `OpenSourceNoticesDialog` | The Plus Jakarta Sans licence (plus an app's own) in a glass dialog |
+| `OpenSourceNoticesDialog` | An app's own open-source notices in a glass dialog |
 | `Badge`, `InfoNote` | Text-labelled pill; quiet note with icon |
 | `HahoPreviews`, `HahoPreviewSurface` | Light, dark and 200% font previews |
 

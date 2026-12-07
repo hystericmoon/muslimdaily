@@ -31,6 +31,7 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
 
     fun createChannels() {
         val nm = context.getSystemService(NotificationManager::class.java)
+        NotificationManagerCompat.from(context).deleteNotificationChannel(REMOVED_CHANNEL_ISLAND)
         nm.createNotificationChannels(
             listOf(
                 NotificationChannel(CHANNEL_ADHAN, context.getString(R.string.channel_adhan), NotificationManager.IMPORTANCE_HIGH).apply {
@@ -52,10 +53,6 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
                     description = context.getString(R.string.channel_next_prayer_desc)
                     setShowBadge(false)
                     lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
-                },
-                NotificationChannel(CHANNEL_ISLAND, context.getString(R.string.channel_island), NotificationManager.IMPORTANCE_MIN).apply {
-                    description = context.getString(R.string.channel_island_desc)
-                    setShowBadge(false)
                 },
             ),
         )
@@ -187,7 +184,8 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
         const val CHANNEL_REMINDERS = "reminders"
         const val CHANNEL_PRE_PRAYER = "pre_prayer"
         const val CHANNEL_NEXT_PRAYER = "next_prayer"
-        const val CHANNEL_ISLAND = "island"
+        /** Channel of the removed island (1.30.0); deleted on startup so it leaves the system settings. */
+        private const val REMOVED_CHANNEL_ISLAND = "island"
         private const val ID_NEXT_PRAYER = 100
         const val EXTRA_DESTINATION = "destination"
     }

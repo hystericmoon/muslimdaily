@@ -1,6 +1,7 @@
 package id.haho.design.glass
 
 import androidx.compose.animation.core.Animatable
+import id.haho.design.theme.SquircleShape
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -14,7 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -226,7 +226,7 @@ fun GlassToastLayer(presenter: GlassToastPresenter, modifier: Modifier = Modifie
 
 private val EnterRise = 16.dp
 private val ExitDrop = 24.dp
-private val ToastShape = RoundedCornerShape(20.dp)
+private val ToastShape = SquircleShape(20.dp)
 private val LeaveEasing = CubicBezierEasing(0.3f, 0.0f, 0.8f, 0.15f)
 private const val ENTER_FROM_SCALE = 0.85f
 private const val EXIT_MILLIS = 140

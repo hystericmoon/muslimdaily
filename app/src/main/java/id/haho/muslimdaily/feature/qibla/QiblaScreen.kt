@@ -54,7 +54,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.design.component.EmptyState
-import androidx.compose.material3.Button
+import id.haho.design.glass.GlassButton
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.data.sensor.CompassRepository
 import id.haho.muslimdaily.data.settings.SettingsRepository
@@ -122,7 +122,7 @@ fun QiblaContent(state: QiblaUiState, onOpenLocation: () -> Unit) {
                 title = stringResource(R.string.today_no_location_title),
                 body = stringResource(R.string.qibla_no_location),
             ) {
-                Button(onClick = onOpenLocation, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.today_pick_city)) }
+                GlassButton(onClick = onOpenLocation, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.today_pick_city)) }
             }
         }
         is QiblaUiState.Ready -> Ready(state)

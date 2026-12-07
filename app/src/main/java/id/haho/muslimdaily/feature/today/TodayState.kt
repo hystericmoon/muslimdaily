@@ -79,7 +79,17 @@ data class TodayData(
     val iqamahMinutes: Map<Prayer, Int> = emptyMap(),
     /** A sunnah fast today (until Maghrib) or tomorrow; null on most days, so Today shows no fasting card. */
     val fasting: FastingNow? = null,
+    /** What the "Sekarang" island shows: the running prayer, or the named period or last prayer when none runs. */
+    val current: CurrentPeriod? = null,
 )
+
+enum class PeriodKind { PRAYER, SUNRISE, DUHA }
+
+/**
+ * The period the "Sekarang" island names, from [start] to [end]. [prayer] is set for [PeriodKind.PRAYER] (Jumat on a
+ * Friday). When no prayer time runs and no named period does, it is the last prayer, whose [end] has passed.
+ */
+data class CurrentPeriod(val kind: PeriodKind, val prayer: Prayer?, val start: Instant, val end: Instant)
 
 /** The sunnah fasts the fasting row names: [kinds] fall today, or tomorrow when [tomorrow] is true. */
 data class FastingNow(val tomorrow: Boolean, val kinds: List<FastKind>)
@@ -292,6 +302,7 @@ object TodayStateBuilder {
                 offsets = calc.offsets,
                 iqamahMinutes = settings.iqamahOffsets,
                 fasting = fastingNow(now, date, today, settings),
+                current = currentPeriod(now, isFriday, yesterday, today, tomorrow, windows),
             ),
         )
     }
@@ -358,6 +369,33 @@ object TodayStateBuilder {
         now.isBefore(s.maghrib) -> PrayerTimeSlot.ASR
         now.isBefore(s.isha) -> PrayerTimeSlot.MAGHRIB
         else -> PrayerTimeSlot.ISHA
+    }
+
+    /**
+     * The running prayer (each runs until the next starts; Subuh until sunrise, Isya until Subuh). With none running:
+     * the sunrise stretch (Terbit) or Dhuha when their window runs, else the last prayer that passed, ended.
+     */
+    private fun currentPeriod(now: Instant, isFriday: Boolean, yesterday: PrayerSchedule, today: PrayerSchedule, tomorrow: PrayerSchedule, windows: List<TimeWindow>): CurrentPeriod {
+        fun prayer(p: Prayer) = if (p == Prayer.DHUHR && isFriday) Prayer.JUMUAH else p
+        fun of(p: Prayer, start: Instant, end: Instant) = CurrentPeriod(PeriodKind.PRAYER, prayer(p), start, end)
+        fun window(type: WindowType) = windows.firstOrNull { it.type == type && now in it }
+        return when {
+            now.isBefore(today.fajr) -> of(Prayer.ISHA, yesterday.isha, today.fajr)
+            now.isBefore(today.sunrise) -> of(Prayer.FAJR, today.fajr, today.sunrise)
+            now.isBefore(today.dhuhr) -> {
+                val duha = window(WindowType.DUHA)
+                val risen = windows.firstOrNull { it.type == WindowType.PROHIBITED_AFTER_FAJR }?.end
+                when {
+                    duha != null -> CurrentPeriod(PeriodKind.DUHA, null, duha.start, duha.end)
+                    risen != null && now.isBefore(risen) -> CurrentPeriod(PeriodKind.SUNRISE, null, today.sunrise, risen)
+                    else -> of(Prayer.FAJR, today.fajr, today.sunrise)
+                }
+            }
+            now.isBefore(today.asr) -> of(Prayer.DHUHR, today.dhuhr, today.asr)
+            now.isBefore(today.maghrib) -> of(Prayer.ASR, today.asr, today.maghrib)
+            now.isBefore(today.isha) -> of(Prayer.MAGHRIB, today.maghrib, today.isha)
+            else -> of(Prayer.ISHA, today.isha, tomorrow.fajr)
+        }
     }
 
     private fun adhkarCard(active: List<TimeWindow>, progress: Map<String, RunProgress>): AdhkarCard? {

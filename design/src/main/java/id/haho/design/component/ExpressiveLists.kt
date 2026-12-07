@@ -1,13 +1,18 @@
 package id.haho.design.component
 
 import androidx.compose.foundation.layout.Arrangement
+import id.haho.design.glass.GlassButtonKind
+import id.haho.design.glass.NoElevation
+import id.haho.design.glass.glassButtonColors
+import id.haho.design.glass.glassButtonSurface
+import id.haho.design.glass.glassOutlineBorder
+import id.haho.design.theme.SquircleShape
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.CornerSize
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -46,7 +51,7 @@ object ListGroupDefaults {
     fun itemShape(index: Int, count: Int): Shape {
         val top = if (index == 0) OuterCorner else InnerCorner
         val bottom = if (index == count - 1) OuterCorner else InnerCorner
-        return RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom)
+        return SquircleShape(topStart = top, topEnd = top, bottomEnd = bottom, bottomStart = bottom)
     }
 }
 
@@ -159,9 +164,18 @@ class ActionButtonGroupScope internal constructor() {
         buttons += { shape, weight ->
             val m = weight.then(modifier).heightIn(min = HahoTheme.dimens.minTouchTarget)
             when (kind) {
-                ActionButtonKind.Filled -> Button(onClick, m, enabled, shape, content = content)
-                ActionButtonKind.Tonal -> FilledTonalButton(onClick, m, enabled, shape, content = content)
-                ActionButtonKind.Outlined -> OutlinedButton(onClick, m, enabled, shape, content = content)
+                ActionButtonKind.Filled -> Button(
+                    onClick, m.glassButtonSurface(shape, GlassButtonKind.Filled, enabled), enabled, shape,
+                    colors = glassButtonColors(), elevation = NoElevation, content = content,
+                )
+                ActionButtonKind.Tonal -> FilledTonalButton(
+                    onClick, m.glassButtonSurface(shape, GlassButtonKind.Tonal, enabled), enabled, shape,
+                    colors = glassButtonColors(), elevation = NoElevation, content = content,
+                )
+                ActionButtonKind.Outlined -> OutlinedButton(
+                    onClick, m.glassButtonSurface(shape, GlassButtonKind.Outlined, enabled, rim = false), enabled, shape,
+                    colors = glassButtonColors(), border = glassOutlineBorder(enabled), content = content,
+                )
             }
         }
     }
@@ -190,7 +204,7 @@ fun ActionButtonGroup(
     } else {
         Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
             scope.buttons.forEachIndexed { i, b ->
-                val shape = RoundedCornerShape(
+                val shape = SquircleShape(
                     topStart = if (i == 0) CornerSize(50) else CornerSize(inner),
                     topEnd = if (i == count - 1) CornerSize(50) else CornerSize(inner),
                     bottomEnd = if (i == count - 1) CornerSize(50) else CornerSize(inner),

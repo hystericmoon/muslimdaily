@@ -7,20 +7,19 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-/** Corner radii. Large and soft: cards and sheets use extraLarge (28dp); buttons are pills. */
+/** Corner radii, all continuous (squircle) corners. Large and soft: cards and sheets use extraLarge (28dp); buttons are pills. */
 val HahoShapes = Shapes(
-    extraSmall = RoundedCornerShape(4.dp),
-    small = RoundedCornerShape(8.dp), // chips, badges
-    medium = RoundedCornerShape(16.dp),
-    large = RoundedCornerShape(24.dp),
-    extraLarge = RoundedCornerShape(28.dp), // cards, sheets
+    extraSmall = SquircleShape(4.dp),
+    small = SquircleShape(8.dp), // chips, badges
+    medium = SquircleShape(16.dp),
+    large = SquircleShape(24.dp),
+    extraLarge = SquircleShape(28.dp), // cards, sheets
 )
 
 /** A 4dp-based spacing scale (with a 2dp hairline step). */
@@ -79,7 +78,7 @@ data class Motion(val reduced: Boolean = false) {
     fun <T> settle(): FiniteAnimationSpec<T> =
         if (reduced) snap() else spring(dampingRatio = 0.6f, stiffness = 500f)
 
-    /** A pill growing into a larger rounded shape (pill to island, chip to sheet). */
+    /** A pill growing into a larger rounded shape (pill to card, chip to sheet). */
     fun <T> morph(): FiniteAnimationSpec<T> =
         if (reduced) snap() else spring(dampingRatio = 0.78f, stiffness = Spring.StiffnessMediumLow)
 

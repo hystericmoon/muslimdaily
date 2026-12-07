@@ -1,10 +1,10 @@
 package id.haho.design.component
 
 import id.haho.design.glass.glassSegmentedColors
+import id.haho.design.theme.SquircleShape
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,7 +32,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.FilledTonalIconButton
+import id.haho.design.glass.GlassTonalIconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
@@ -62,7 +62,7 @@ import id.haho.design.theme.HahoTheme
 @Composable
 fun SettingsListCard(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     Surface(
-        shape = RoundedCornerShape(20.dp),
+        shape = SquircleShape(20.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         border = BorderStroke(HahoTheme.dimens.divider, MaterialTheme.colorScheme.outlineVariant),
         modifier = modifier,
@@ -308,7 +308,7 @@ private fun StepperControls(
     canIncrement: Boolean,
 ) {
     run {
-        FilledTonalIconButton(onClick = onDecrement, enabled = canDecrement, modifier = Modifier.size(HahoTheme.dimens.minTouchTarget)) {
+        GlassTonalIconButton(onClick = onDecrement, enabled = canDecrement) {
             Icon(painterResource(R.drawable.haho_ic_remove), decrementDescription)
         }
         Text(
@@ -323,7 +323,7 @@ private fun StepperControls(
                     liveRegion = LiveRegionMode.Polite
                 },
         )
-        FilledTonalIconButton(onClick = onIncrement, enabled = canIncrement, modifier = Modifier.size(HahoTheme.dimens.minTouchTarget)) {
+        GlassTonalIconButton(onClick = onIncrement, enabled = canIncrement) {
             Icon(painterResource(R.drawable.haho_ic_add), incrementDescription)
         }
     }

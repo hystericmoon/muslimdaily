@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.run
 
 import id.haho.design.glass.GlassOutlinedButton
+import id.haho.design.glass.GlassTonalIconButton
 import id.haho.design.glass.GlassButton
 import id.haho.muslimdaily.core.ui.formatLongDate
 import androidx.compose.animation.core.Animatable
@@ -247,9 +248,8 @@ private fun RunBar(state: RunUiState, actions: RunActions, onPrevious: () -> Uni
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f),
                     )
-                    TextButton(
+                    GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, 
                         onClick = actions.onDismissMarkHint,
-                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
                     ) { Text(stringResource(R.string.dua_toggle_hint_dismiss)) }
                 }
             }
@@ -427,7 +427,7 @@ private fun RunSummaryBar(pager: PagerState) {
     val scope = rememberCoroutineScope()
     GlassBarSurface(insets = true) {
         Row(Modifier.fillMaxWidth().padding(horizontal = HahoTheme.spacing.sm, vertical = HahoTheme.spacing.xs), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(
+            GlassTonalIconButton(
                 onClick = { scope.launch { pager.animateScrollToPage(pager.currentPage - 1) } },
                 enabled = pager.currentPage > 0,
                 modifier = Modifier.size(HahoTheme.dimens.largeTouchTarget),

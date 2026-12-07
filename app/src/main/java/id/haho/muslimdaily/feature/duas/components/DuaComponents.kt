@@ -1,5 +1,24 @@
 package id.haho.muslimdaily.feature.duas.components
 
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.foundation.shape.CircleShape
+import id.haho.design.glass.GlassButton
+import id.haho.design.glass.glassButtonSurface
+import id.haho.design.glass.GlassButtonKind
+import id.haho.design.glass.GlassTonalIconButton
+import androidx.compose.material3.ButtonDefaults
+import id.haho.design.glass.GlassOutlinedButton
+import androidx.compose.material3.RichTooltip
+import androidx.compose.material3.TooltipAnchorPosition
+import androidx.compose.material3.TooltipBox
+import androidx.compose.material3.TooltipDefaults
+import androidx.compose.material3.rememberTooltipState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.snapshotFlow
 import id.haho.muslimdaily.core.designsystem.component.assistChipBorder
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
@@ -303,35 +322,49 @@ fun HifzToggle(inHifz: Boolean, onToggle: () -> Unit, modifier: Modifier = Modif
     IconToggleButton(
         checked = inHifz,
         onCheckedChange = { onToggle() },
-        modifier = modifier.semantics { stateDescription = state },
+        modifier = modifier.semantics { stateDescription = state }
+            .glassButtonSurface(CircleShape, if (inHifz) GlassButtonKind.Filled else GlassButtonKind.Tonal),
     ) {
         Icon(
             painterResource(if (inHifz) R.drawable.ic_record_voice_over_fill else R.drawable.ic_record_voice_over),
             contentDescription = stringResource(R.string.memorize_add_label),
-            tint = if (inHifz) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            tint = if (inHifz) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }
 
 /**
- * A one-time legend for the two icon toggles on a dua (audit D7): they carry no visible label.
- * Shown until the reader dismisses it; the state lives in settings.
+ * A one-time rich tooltip over the memorise and save buttons (audit D7). It opens on its own while
+ * [show] is true and stays until the reader taps "Mengerti" or taps away; either way [onDismiss]
+ * runs once, which saves the flag. The popup is a real tooltip window, so TalkBack reads it.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DuaToggleHint(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
-    WaslCard(modifier.fillMaxWidth()) {
-        Column(Modifier.padding(HahoTheme.dimens.cardPadding), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
-                Icon(painterResource(R.drawable.ic_record_voice_over), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(stringResource(R.string.memorize_add_label), style = MaterialTheme.typography.bodyMedium)
-            }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
-                Icon(painterResource(R.drawable.ic_bookmark_add), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(stringResource(R.string.bookmark_label), style = MaterialTheme.typography.bodyMedium)
-            }
-            TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.dua_toggle_hint_dismiss)) }
-        }
+fun DuaToggleHint(show: Boolean, onDismiss: () -> Unit, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    if (!show) {
+        Box(modifier) { content() }
+        return
     }
+    val state = rememberTooltipState(isPersistent = true)
+    val scope = rememberCoroutineScope()
+    val currentOnDismiss by rememberUpdatedState(onDismiss)
+    // Opens once, then reports the dismissal (the button or a tap away) a single time.
+    LaunchedEffect(Unit) {
+        launch { state.show() }
+        snapshotFlow { state.isVisible }.first { it }
+        snapshotFlow { state.isVisible }.first { !it }
+        currentOnDismiss()
+    }
+    TooltipBox(
+        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
+        tooltip = {
+            RichTooltip(
+                action = { GlassButton(onClick = { scope.launch { state.dismiss() } }) { Text(stringResource(R.string.dua_toggle_hint_dismiss)) } },
+            ) { Text(stringResource(R.string.dua_toggle_hint_body)) }
+        },
+        state = state,
+        modifier = modifier,
+    ) { content() }
 }
 
 /** Repeat, previous phrase, play/pause, next phrase and speed, in one compact row. Every control is at least 48dp. */
@@ -409,7 +442,7 @@ internal fun PlayerControls(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             if (repeatControl != null) repeatControl() else RepeatToggle(repeat, enabled, onRepeat)
-            IconButton(onClick = onPreviousPhrase, enabled = enabled && canPrevious, modifier = Modifier.size(PLAYER_TARGET)) {
+            GlassTonalIconButton(onClick = onPreviousPhrase, enabled = enabled && canPrevious, modifier = Modifier.size(PLAYER_TARGET)) {
                 Icon(painterResource(R.drawable.ic_skip_previous), previousLabel)
             }
             GlassIconButton(
@@ -423,7 +456,7 @@ internal fun PlayerControls(
                     modifier = Modifier.size(HahoTheme.dimens.icon * 1.25f),
                 )
             }
-            IconButton(onClick = onNextPhrase, enabled = enabled && canNext, modifier = Modifier.size(PLAYER_TARGET)) {
+            GlassTonalIconButton(onClick = onNextPhrase, enabled = enabled && canNext, modifier = Modifier.size(PLAYER_TARGET)) {
                 Icon(painterResource(R.drawable.ic_skip_next), nextLabel)
             }
             SpeedButton(speed, enabled, onSpeed, speeds)
@@ -447,12 +480,13 @@ internal fun RepeatToggle(
         enabled = enabled,
         modifier = Modifier
             .size(PLAYER_TARGET)
-            .semantics { stateDescription = repeatState },
+            .semantics { stateDescription = repeatState }
+            .glassButtonSurface(CircleShape, if (repeat) GlassButtonKind.Filled else GlassButtonKind.Tonal, enabled),
     ) {
         Icon(
             painterResource(R.drawable.ic_repeat),
             contentDescription = description,
-            tint = if (repeat) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            tint = if (repeat) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }
@@ -463,7 +497,7 @@ internal fun SpeedButton(speed: Float, enabled: Boolean, onSpeed: (Float) -> Uni
     var speedMenu by remember { mutableStateOf(false) }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         val speedDescription = stringResource(R.string.player_speed, speedLabel(speed))
-        TextButton(
+        GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, 
             onClick = { speedMenu = true },
             enabled = enabled,
             modifier = Modifier.semantics { contentDescription = speedDescription }.size(width = PLAYER_TARGET * 1.25f, height = PLAYER_TARGET),

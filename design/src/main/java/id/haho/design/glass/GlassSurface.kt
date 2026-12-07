@@ -95,3 +95,70 @@ fun rememberGlassBackdrop(): com.kyant.backdrop.backdrops.LayerBackdrop {
     }
     return com.kyant.backdrop.backdrops.rememberLayerBackdrop(onDraw = onDraw)
 }
+
+/** The look of a glass button; see [glassButtonSurface]. */
+enum class GlassButtonKind { Filled, Tonal, Outlined }
+
+/** Tint alpha of a glass button, per kind: the main action is stronger so it still reads as the main action. */
+fun glassButtonTintAlpha(kind: GlassButtonKind): Float = when (kind) {
+    GlassButtonKind.Filled -> 0.99f
+    GlassButtonKind.Tonal -> 0.86f
+    GlassButtonKind.Outlined -> 0.78f
+}
+
+/** Strength of the white top highlight on glass buttons (included in GlassContrastTest). */
+const val GlassButtonHighlightAlpha = 0.10f
+
+/** The tint colour of a glass button: `secondaryContainer` for the main action, a surface container otherwise. */
+fun glassButtonTint(scheme: androidx.compose.material3.ColorScheme, kind: GlassButtonKind): Color = when (kind) {
+    GlassButtonKind.Filled -> scheme.secondaryContainer
+    GlassButtonKind.Tonal -> scheme.surfaceContainerHighest
+    GlassButtonKind.Outlined -> scheme.surfaceContainer
+}
+
+/**
+ * Glass for every button (owner, 7 Dec 2026), drawn behind the button and clipped by it. By [tier]:
+ * - LENS / BLUR with a [LocalGlassBackdrop]: the backdrop blurred (bent at the edges on LENS), tinted;
+ * - otherwise (most buttons sit on opaque content, nothing to sample): a translucent tint over the
+ *   surface; SOLID (Android 8-11, Battery Saver, Reduce transparency) makes that tint opaque.
+ * All of them get a light rim and a soft top highlight. Text and icons on it use `onSurface` /
+ * `onSurfaceVariant` only (checked in GlassContrastTest). A disabled button fades its tint.
+ */
+@Composable
+fun Modifier.glassButtonSurface(
+    shape: Shape,
+    kind: GlassButtonKind,
+    enabled: Boolean = true,
+    rim: Boolean = true,
+    tier: GlassTier = LocalGlassTier.current,
+): Modifier {
+    val scheme = MaterialTheme.colorScheme
+    val dark = HahoTheme.isDark
+    val backdrop = LocalGlassBackdrop.current
+    val tint = glassButtonTint(scheme, kind)
+    val fade = if (enabled) 1f else 0.5f
+    val alpha = glassButtonTintAlpha(kind) * fade
+    val shadowColor = Color.Black.copy(alpha = if (dark) 0.26f else 0.10f)
+    val base = if (kind == GlassButtonKind.Outlined) this else this.shadow(2.dp, shape, clip = false, ambientColor = shadowColor, spotColor = shadowColor)
+    val highlight = Brush.verticalGradient(
+        0f to Color.White.copy(alpha = GlassButtonHighlightAlpha * fade),
+        0.55f to Color.Transparent,
+    )
+    val rimModifier = if (rim) Modifier.border(1.dp, glassRim(dark), shape) else Modifier
+    val surfaced = when {
+        tier == GlassTier.SOLID -> base.background(tint.copy(alpha = fade), shape)
+        backdrop == null -> base.background(tint.copy(alpha = alpha), shape)
+        else -> base.drawBackdrop(
+            backdrop = backdrop,
+            shape = { shape },
+            effects = {
+                blur(BlurRadius.toPx())
+                if (tier == GlassTier.LENS && shape is CornerBasedShape) lens(LensHeight.toPx() / 2, LensAmount.toPx() / 2)
+            },
+            highlight = null,
+            shadow = null,
+            onDrawSurface = { drawRect(tint.copy(alpha = alpha)) },
+        )
+    }
+    return surfaced.background(highlight, shape).then(rimModifier)
+}

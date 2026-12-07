@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.today
 
 import androidx.compose.foundation.layout.Arrangement
+import id.haho.design.glass.GlassTonalIconButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -83,7 +84,7 @@ internal fun PrayerSheet(row: PrayerRow, data: TodayData, actions: TodayActions,
                     }
                     Text(parts.joinToString(" · "), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                IconButton(onClick = onDismiss, modifier = Modifier.size(HahoTheme.dimens.minTouchTarget)) {
+                GlassTonalIconButton(onClick = onDismiss, modifier = Modifier.size(HahoTheme.dimens.minTouchTarget)) {
                     Icon(painterResource(R.drawable.ic_close), stringResource(R.string.action_close))
                 }
             }

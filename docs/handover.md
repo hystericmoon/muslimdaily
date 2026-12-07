@@ -48,8 +48,8 @@ Not to do: the Wear OS app (owner, 31 Oct); deleting count notes inside duas (af
 - Give every time to the owner in WIB (UTC+7); tool results print UTC.
 - Work on Adwam only (owner, 31 Oct). Clearing routine: the `session-clear` skill.
 - **Opus (owner, 3 Dec)**: the owner asked to move to Opus for the overhaul. The 16 Nov "no Opus budget" note is lifted for this work; ask before assuming it for other work.
-- **Screenshots workflow**: start it right after pushing a UI change and push nothing while it runs. CI shows red until the bot's "Record screenshots on CI" commit; the workflow_dispatch Android run on that commit is the real one.
-- Last session: session_01W2ZFMsFLyhveJYKUstp4CY (5 Nov-7 Dec): 1.14.0 to 1.29.0 (PRs #314-#331). CI note: the pull_request Android run often fails on Robolectric's Maven download; trust the workflow_dispatch run on the bot's screenshot commit. Older ids: history, "Sessions (archive)".
+- **Screenshots**: CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR. Push nothing to the branch while CI runs (pull first).
+- Last session: session_01W2ZFMsFLyhveJYKUstp4CY (5 Nov-7 Dec): 1.14.0 to 1.29.0 (PRs #314-#331). Older ids: history, "Sessions (archive)".
 
 ## Session setup (cloud)
 

@@ -2,6 +2,7 @@ package id.haho.muslimdaily.feature.settings
 
 import id.haho.design.component.ActionButtonKind
 import id.haho.design.component.ActionButtonGroup
+import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.glass.dockBottom
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -110,7 +111,7 @@ class RemindersViewModel @Inject constructor(
 data class PermissionState(val notifications: Boolean, val exactAlarms: Boolean, val dnd: Boolean = true)
 
 @Composable
-fun RemindersRoute(onBack: () -> Unit, onIsland: () -> Unit = {}, viewModel: RemindersViewModel = hiltViewModel()) {
+fun RemindersRoute(onBack: () -> Unit, viewModel: RemindersViewModel = hiltViewModel()) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var permissions by remember { mutableStateOf(PermissionState(viewModel.notificationsAllowed(), viewModel.exactAllowed(), viewModel.dndAllowed())) }
@@ -145,7 +146,6 @@ fun RemindersRoute(onBack: () -> Unit, onIsland: () -> Unit = {}, viewModel: Rem
                 onAskNotifications = askNotifications,
                 onAskExact = askExact,
                 onAskDnd = askDnd,
-                onIsland = onIsland,
                 refocus = refocus,
                 update = { block ->
                     viewModel.update(block)
@@ -168,7 +168,6 @@ fun RemindersContent(
     onAskNotifications: () -> Unit,
     onAskExact: () -> Unit,
     update: (SettingsEditor.() -> Unit) -> Unit,
-    onIsland: () -> Unit = {},
     onAskDnd: () -> Unit = {},
     /** Bumped after a permission prompt closes: focus returns to the group that asked for it. */
     refocus: Int = 0,
@@ -299,14 +298,6 @@ fun RemindersContent(
                         checked = r.nextPrayerOngoing,
                         onCheckedChange = { v -> update { remOngoing = v } },
                         icon = R.drawable.ic_schedule,
-                    )
-                }
-                row {
-                    NavigationRow(
-                        title = stringResource(R.string.reminders_island_title),
-                        summary = stringResource(R.string.island_home_summary),
-                        onClick = onIsland,
-                        icon = R.drawable.ic_notifications,
                     )
                 }
                 row {
@@ -490,8 +481,8 @@ private fun TimeDialog(initial: LocalTime, onDismiss: () -> Unit, onConfirm: (Lo
     val state = rememberTimePickerState(initial.hour, initial.minute, is24Hour = true)
     GlassAlertDialog(
         onDismissRequest = onDismiss,
-        confirmButton = { TextButton(onClick = { onConfirm(LocalTime.of(state.hour, state.minute)) }) { Text(stringResource(R.string.action_save)) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
+        confirmButton = { GlassButton(onClick = { onConfirm(LocalTime.of(state.hour, state.minute)) }) { Text(stringResource(R.string.action_save)) } },
+        dismissButton = { GlassOutlinedButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
         text = { TimePicker(state) },
     )
 }

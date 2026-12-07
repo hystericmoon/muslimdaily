@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.today
 
 import id.haho.design.component.ActionButtonGroup
+import androidx.compose.material3.ButtonDefaults
 import id.haho.design.component.ActionButtonKind
 import id.haho.design.glass.dockBottom
 import id.haho.muslimdaily.core.designsystem.component.assistChipBorder
@@ -8,6 +9,8 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.FlowRowScope
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.ui.semantics.Role
@@ -139,9 +142,9 @@ data class TodayActions(
     val onOpenQibla: () -> Unit = {},
     val onOpenFasting: () -> Unit = {},
     val onOpenTimetable: () -> Unit = {},
-    /** "Jadwal lengkap": switches to the Shalat tab, like tapping it in the dock. */
+    /** The "Berikutnya" island: switches to the Shalat tab, like tapping it in the dock. */
     val onOpenSchedule: () -> Unit = {},
-    /** The date block opens the Islamic calendar. */
+    /** The Hijri date island opens the Islamic calendar. */
     val onOpenCalendar: () -> Unit = {},
     val onAnswerHijri: (HijriCheck, Boolean?) -> Unit = { _, _ -> },
     val onStartRoutine: (Routine) -> Unit = {},
@@ -363,6 +366,7 @@ private fun TodayContent(
         LazyColumn(
             Modifier.widthIn(max = HahoTheme.dimens.maxContentWidth).fillMaxSize().statusBarsPadding(),
             contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl),
+            verticalArrangement = Arrangement.spacedBy(smallGap),
         ) {
             glanceItems(data, actions, routines, widgetAlarmNote, headerFocus, gutter, gap, smallGap)
         }
@@ -370,8 +374,9 @@ private fun TodayContent(
 }
 
 /**
- * Only what matters now, in reading (and TalkBack) order: date, next prayer, the forbidden-time
- * line, dzikir, the fasting row, then the way to the full schedule on the Shalat tab.
+ * A bento of islands, in reading (and TalkBack) order: the two dates, "Sekarang" and "Berikutnya"
+ * (which opens the Shalat tab), then the full-width ones that show only while they apply: Ramadan,
+ * the forbidden time, dzikir, the last third, fasting.
  */
 private fun LazyListScope.glanceItems(
     data: TodayData,
@@ -383,9 +388,26 @@ private fun LazyListScope.glanceItems(
     gap: Dp,
     smallGap: Dp,
 ) {
-    val card = Modifier.padding(start = gutter, end = gutter, top = gap)
-    item(key = "header") { Header(data, actions, headerFocus) }
-    item(key = "next") { NextPrayerHero(data, Modifier.padding(horizontal = gutter).enterReveal(0)) }
+    val card = Modifier.padding(horizontal = gutter)
+    item(key = "settings") {
+        Row(Modifier.fillMaxWidth().padding(top = HahoTheme.spacing.sm, end = HahoTheme.spacing.xs), horizontalArrangement = Arrangement.End) {
+            SettingsGearButton(actions.onOpenSettings)
+        }
+    }
+    item(key = "dates") {
+        IslandPair(
+            card.enterReveal(0),
+            first = { WesternDateIsland(data, it.focusRequester(headerFocus).focusable()) },
+            second = { HijriDateIsland(data, actions.onOpenCalendar, it) },
+        )
+    }
+    item(key = "now-next") {
+        IslandPair(
+            card.enterReveal(0),
+            first = { NowIsland(data, it) },
+            second = { NextIsland(data, actions.onOpenSchedule, it) },
+        )
+    }
     data.ramadan?.let { r ->
         item(key = "ramadan") { RamadanCardView(r, data, { actions.onOpenEvent("iftar") }, card.enterReveal(1)) }
     }
@@ -405,7 +427,7 @@ private fun LazyListScope.glanceItems(
         item(key = "hijri") { HijriCheckCard(c, actions.onAnswerHijri, card.enterReveal(1)) }
     }
     data.travelSuggestionKm?.let { km ->
-        item(key = "travel") { TravelSuggestion(km, data.locationName, actions, Modifier.padding(gutter)) }
+        item(key = "travel") { TravelSuggestion(km, data.locationName, actions, card) }
     }
     if (widgetAlarmNote) {
         item(key = "widget-alarms") { WidgetAlarmNote(actions, card) }
@@ -423,16 +445,6 @@ private fun LazyListScope.glanceItems(
                     modifier = Modifier.padding(horizontal = gutter).enterReveal(1),
                 )
             }
-        }
-    }
-    item(key = "full-schedule") {
-        TextButton(
-            onClick = actions.onOpenSchedule,
-            modifier = Modifier.padding(start = smallGap, top = smallGap).heightIn(min = 48.dp),
-        ) {
-            Text(stringResource(R.string.today_full_schedule))
-            Spacer(Modifier.width(4.dp))
-            Icon(painterResource(R.drawable.ic_chevron_right), null, Modifier.size(20.dp))
         }
     }
 }
@@ -499,42 +511,6 @@ internal fun LazyListScope.scheduleItems(
     }
 }
 
-@Composable
-private fun Header(data: TodayData, actions: TodayActions, headerFocus: FocusRequester, modifier: Modifier = Modifier) {
-    val openCalendar = stringResource(R.string.open_islamic_calendar)
-    val place = if (data.travelMode) stringResource(R.string.today_chip_travel, data.locationName) else data.locationName
-    Row(
-        modifier = modifier.fillMaxWidth().padding(
-            start = HahoTheme.dimens.screenGutter,
-            end = HahoTheme.dimens.screenGutter,
-            top = HahoTheme.spacing.lg,
-            bottom = HahoTheme.spacing.md,
-        ),
-        verticalAlignment = Alignment.Top,
-    ) {
-        // The date block opens the Islamic calendar; the place is small text (the chip lives on the Shalat tab).
-        Column(
-            Modifier
-                .weight(1f)
-                .clip(MaterialTheme.shapes.small)
-                .clickable(onClickLabel = openCalendar, role = Role.Button, onClick = actions.onOpenCalendar)
-                .heightIn(min = 48.dp),
-        ) {
-            Text(
-                formatDayMonth(data.date),
-                style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.focusRequester(headerFocus).focusable().semantics { heading() },
-            )
-            Text(
-                stringResource(R.string.today_hijri_place, hijriLabel(data.hijri), place),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        SettingsGearButton(actions.onOpenSettings)
-    }
-}
-
 /** The small icon beside a label, growing with the system font size so it stays in step with the text (audit T2). */
 @Composable
 internal fun textIconSize(): Dp = HahoTheme.dimens.smallIcon * LocalDensity.current.fontScale.coerceIn(1f, 2f)
@@ -555,7 +531,7 @@ private fun WidgetAlarmNote(actions: TodayActions, modifier: Modifier = Modifier
                 horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm, Alignment.End),
                 modifier = Modifier.fillMaxWidth().padding(top = HahoTheme.spacing.sm),
             ) {
-                TextButton(onClick = actions.onDismissWidgetAlarms) { Text(stringResource(R.string.today_dismiss)) }
+                GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = actions.onDismissWidgetAlarms) { Text(stringResource(R.string.today_dismiss)) }
                 GlassTonalButton(onClick = actions.onAllowExactAlarms) { Text(stringResource(R.string.today_widget_alarm_allow)) }
             }
         }
@@ -577,8 +553,8 @@ private fun TravelSuggestion(km: Int, locationName: String, actions: TodayAction
                 horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm, Alignment.End),
                 modifier = Modifier.fillMaxWidth().padding(top = HahoTheme.spacing.sm),
             ) {
-                TextButton(onClick = actions.onDismissTravel) { Text(stringResource(R.string.today_dismiss)) }
-                TextButton(onClick = actions.onEnableTravelFromSuggestion) {
+                GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = actions.onDismissTravel) { Text(stringResource(R.string.today_dismiss)) }
+                GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = actions.onEnableTravelFromSuggestion) {
                     Text(stringResource(R.string.today_enable_travel))
                 }
                 GlassTonalButton(onClick = actions.onUseGps) { Text(stringResource(R.string.today_update_location)) }
@@ -596,6 +572,7 @@ private fun AdhkarCardView(card: AdhkarCard, data: TodayData, actions: TodayActi
         card.progress?.completed == true -> stringResource(R.string.adhkar_done_today)
         else -> stringResource(R.string.adhkar_active, time.format(card.end, data.zone))
     }
+    val started = card.progress?.takeIf { !it.completed && it.done > 0 && it.total > 0 }
     GlassCard(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.extraLarge,
@@ -611,25 +588,35 @@ private fun AdhkarCardView(card: AdhkarCard, data: TodayData, actions: TodayActi
                 Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
                     Text(title, style = MaterialTheme.typography.titleMedium)
                     Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    card.progress?.takeIf { !it.completed && it.done > 0 }?.let {
+                    started?.let {
                         Text(
                             stringResource(R.string.adhkar_progress, it.done, it.total),
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = HahoTheme.spacing.xs),
                         )
                     }
                 }
                 NoteInfoButton(title, stringResource(R.string.note_adhkar_window))
+            }
+            started?.let {
+                // The count above says it in words; the bar is for the eye.
+                LinearProgressIndicator(
+                    progress = { it.done.toFloat() / it.total },
+                    modifier = Modifier.fillMaxWidth().padding(top = HahoTheme.spacing.sm).height(4.dp).clearAndSetSemantics {},
+                    color = MaterialTheme.colorScheme.primary,
+                    trackColor = MaterialTheme.colorScheme.outlineVariant,
+                )
             }
             FlowRow(
                 Modifier.fillMaxWidth().padding(top = HahoTheme.spacing.md),
                 horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm, Alignment.End),
                 verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
             ) {
-                TextButton(onClick = { actions.onOpenEvent(card.eventId) }) {
+                GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = { actions.onOpenEvent(card.eventId) }) {
                     Text(stringResource(R.string.adhkar_open_list))
                 }
-                val resume = card.progress?.let { !it.completed && it.done > 0 } == true
+                val resume = started != null
                 val label = stringResource(if (resume) R.string.action_resume else R.string.action_start)
                 GlassButton(onClick = { actions.onStartAdhkar(card.eventId) }) { Text(label) }
             }
@@ -735,7 +722,7 @@ private fun HijriCheckCard(check: HijriCheck, onAnswer: (HijriCheck, Boolean?) -
             GlassTonalButton(onClick = { onAnswer(check, false) }, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.hijri_check_complete, ending))
             }
-            TextButton(onClick = { onAnswer(check, null) }, modifier = Modifier.align(Alignment.End)) {
+            GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = { onAnswer(check, null) }, modifier = Modifier.align(Alignment.End)) {
                 Text(stringResource(R.string.hijri_check_skip))
             }
         }

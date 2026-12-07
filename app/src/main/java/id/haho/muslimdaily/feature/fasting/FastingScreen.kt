@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.fasting
 
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.GlassTonalIconButton
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -282,7 +283,7 @@ private fun MonthCard(
     WaslCard(modifier.fillMaxWidth()) {
         Column(Modifier.padding(HahoTheme.spacing.md)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onPrevious) {
+                GlassTonalIconButton(onClick = onPrevious) {
                     Icon(painterResource(R.drawable.ic_chevron_right), stringResource(R.string.fasting_previous_month), Modifier.scale(scaleX = -1f, scaleY = 1f))
                 }
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -297,7 +298,7 @@ private fun MonthCard(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                IconButton(onClick = onNext) {
+                GlassTonalIconButton(onClick = onNext) {
                     Icon(painterResource(R.drawable.ic_chevron_right), stringResource(R.string.fasting_next_month))
                 }
             }

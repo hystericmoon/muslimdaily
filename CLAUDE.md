@@ -25,11 +25,7 @@ python -m unittest discover -s tools          # content pipeline
 ./gradlew :design:testDebugUnitTest :app:lintDebug :app:testDebugUnitTest
 ```
 
-- Screenshots in `docs/screenshots` are recorded on CI's Linux runner, and CI fails when a render
-  no longer matches. After a UI change, run the **Screenshots** workflow on your branch (Actions →
-  Screenshots → Run workflow, or `gh workflow run screenshots.yml --ref <branch>`): it commits the
-  new shots and re-runs CI. Start it right after pushing a UI change instead of waiting for CI to
-  fail. Shots recorded locally (`recordRoborazziDebug`) differ in fonts and
+- Screenshots in `docs/screenshots` are recorded on CI's Linux runner. CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR. Push nothing to the branch while CI runs (pull first). Shots recorded locally (`recordRoborazziDebug`) differ in fonts and
   anti-aliasing, so use them to preview only and never commit them.
 - Screenshot tests run on Robolectric pinned to Indonesian (`id-rID`); new shots are
   numbered 100+ in `RoutineScreenshotTest`.
