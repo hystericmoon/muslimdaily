@@ -29,6 +29,12 @@ import id.haho.muslimdaily.feature.onboarding.OnboardingScreen
 import id.haho.muslimdaily.feature.run.RunActions
 import id.haho.muslimdaily.feature.run.RunScreen
 import id.haho.muslimdaily.feature.run.RunUiState
+import id.haho.muslimdaily.feature.islamic.IslamicCalendarScreen
+import id.haho.muslimdaily.feature.islamic.IslamicCalendarUiState
+import id.haho.muslimdaily.feature.salat.SalatScreen
+import id.haho.muslimdaily.feature.salat.SalatTiles
+import id.haho.muslimdaily.domain.fasting.IslamicDates
+import java.time.LocalDate
 import id.haho.muslimdaily.feature.today.TodayActions
 import id.haho.muslimdaily.feature.today.TodayPreviewData
 import id.haho.muslimdaily.feature.today.TodayScreen
@@ -80,6 +86,17 @@ class AccessibilityChecksTest {
     @Test fun dockDark() = check(ThemeMode.DARK) { DockScene(GlassTier.BLUR) }
 
     @Test fun dockSolid() = check { DockScene(GlassTier.SOLID) }
+
+    private val salatTiles = SalatTiles(LocalDate.of(2026, 10, 21), 295, emptyList())
+
+    @Test fun salat() = check { SalatScreen(TodayPreviewData.ready(), salatTiles, TodayActions()) }
+
+    @Test fun salatDark() = check(ThemeMode.DARK) { SalatScreen(TodayPreviewData.ready(), salatTiles, TodayActions()) }
+
+    @Test fun islamicCalendar() = check {
+        val today = LocalDate.of(2026, 10, 21)
+        IslamicCalendarScreen(IslamicCalendarUiState(today, IslamicDates.upcoming(today, 0, limit = 12)), onBack = {})
+    }
 
     @Test fun todayWithoutLocation() = check { TodayScreen(TodayUiState.NoLocation, TodayActions()) }
 

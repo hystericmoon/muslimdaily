@@ -1,4 +1,4 @@
-package id.haho.muslimdaily.feature.today
+package id.haho.muslimdaily.feature.salat
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth

@@ -134,7 +134,8 @@ data class TodayActions(
     val onOpenQibla: () -> Unit = {},
     val onOpenFasting: () -> Unit = {},
     val onOpenTimetable: () -> Unit = {},
-    val onOpenDhikr: () -> Unit = {},
+    /** The date block opens the Islamic calendar. */
+    val onOpenCalendar: () -> Unit = {},
     val onAnswerHijri: (HijriCheck, Boolean?) -> Unit = { _, _ -> },
     val onStartRoutine: (Routine) -> Unit = {},
     val onAllowExactAlarms: () -> Unit = {},
@@ -150,18 +151,13 @@ fun TodayRoute(
     onOpenEvent: (String) -> Unit,
     onOpenLocation: () -> Unit,
     onOpenPrayerSettings: () -> Unit,
-    onOpenMosques: () -> Unit,
-    onOpenQibla: () -> Unit,
-    onOpenFasting: () -> Unit,
-    onOpenTimetable: () -> Unit = {},
-    onOpenDhikr: () -> Unit = {},
+    onOpenCalendar: () -> Unit = {},
     onStartRun: (String) -> Unit = {},
     onOpenSettings: () -> Unit = {},
     viewModel: TodayViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val routines by viewModel.routines.collectAsStateWithLifecycle()
-    val places by viewModel.places.collectAsStateWithLifecycle()
     val widgetAlarmNote by viewModel.widgetAlarmNote.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -216,11 +212,7 @@ fun TodayRoute(
             onSetTravelMode = viewModel::setTravelMode,
             onEnableTravelFromSuggestion = viewModel::enableTravelMode,
             onDismissTravel = viewModel::dismissTravel,
-            onOpenMosques = onOpenMosques,
-            onOpenQibla = onOpenQibla,
-            onOpenFasting = onOpenFasting,
-            onOpenTimetable = onOpenTimetable,
-            onOpenDhikr = onOpenDhikr,
+            onOpenCalendar = onOpenCalendar,
             onOpenSettings = onOpenSettings,
             onAnswerHijri = viewModel::answerHijri,
             onUpdateSettings = viewModel::updateSettings,
@@ -237,7 +229,6 @@ fun TodayRoute(
         ),
         routines = routines,
         widgetAlarmNote = widgetAlarmNote,
-        places = places,
     )
 }
 
@@ -250,15 +241,12 @@ fun TodayScreen(
     initialSheet: PrayerTimeSlot? = null,
     routines: List<Routine> = emptyList(),
     widgetAlarmNote: Boolean = false,
-    places: List<PlaceChoice> = emptyList(),
-    /** Opens the location sheet at once, for previews and screenshots. */
-    initialPlaceSheet: Boolean = false,
 ) {
     Box(Modifier.fillMaxSize()) {
         when (state) {
             TodayUiState.Loading -> Unit
             TodayUiState.NoLocation -> NoLocation(actions, routines)
-            is TodayUiState.Ready -> TodayContent(state.data, actions, initialSheet, routines, widgetAlarmNote, places, initialPlaceSheet)
+            is TodayUiState.Ready -> TodayContent(state.data, actions, initialSheet, routines, widgetAlarmNote)
         }
         SnackbarHost(snackbarHostState, Modifier.align(Alignment.BottomCenter).padding(dockContentPadding()))
     }
@@ -360,11 +348,8 @@ private fun TodayContent(
     initialSheet: PrayerTimeSlot?,
     routines: List<Routine>,
     widgetAlarmNote: Boolean,
-    places: List<PlaceChoice>,
-    initialPlaceSheet: Boolean,
 ) {
     var sheetFor by rememberSaveable { mutableStateOf(initialSheet) }
-    var placesOpen by rememberSaveable { mutableStateOf(initialPlaceSheet) }
     val headerFocus = rememberEntryFocus()
     // When the widget note is dismissed, focus moves on to the schedule instead of the top.
     val afterNote = remember { FocusRequester() }
@@ -379,7 +364,7 @@ private fun TodayContent(
         if (maxWidth >= TwoPaneWidth) {
             Row(Modifier.widthIn(max = 1280.dp).fillMaxSize()) {
                 LazyColumn(Modifier.weight(1f).fillMaxSize().statusBarsPadding(), contentPadding = bottom) {
-                    glanceItems(data, actions, routines, widgetAlarmNote, headerFocus) { placesOpen = true }
+                    glanceItems(data, actions, routines, widgetAlarmNote, headerFocus)
                 }
                 LazyColumn(Modifier.weight(1f).fillMaxSize().statusBarsPadding(), contentPadding = bottom) {
                     item(key = "pane-top") { Spacer(Modifier.height(HahoTheme.spacing.lg)) }
@@ -389,7 +374,7 @@ private fun TodayContent(
         } else {
             // The list starts below the status bar, so scrolled content never runs under the clock.
             LazyColumn(Modifier.widthIn(max = HahoTheme.dimens.maxContentWidth).fillMaxSize().statusBarsPadding(), contentPadding = bottom) {
-                glanceItems(data, actions, routines, widgetAlarmNote, headerFocus) { placesOpen = true }
+                glanceItems(data, actions, routines, widgetAlarmNote, headerFocus)
                 scheduleItems(data, actions, onOpenPrayer, afterNote)
             }
         }
@@ -398,18 +383,6 @@ private fun TodayContent(
         data.rows.firstOrNull { it.slot == slot }?.let { row ->
             PrayerSheet(row, data, actions) { sheetFor = null }
         }
-    }
-    if (placesOpen) {
-        PlacesSheet(
-            gps = data.gps,
-            places = places,
-            onUseGps = actions.onUseGps,
-            onSwitchPlace = actions.onSwitchPlace,
-            onManage = actions.onOpenLocation,
-            travelMode = data.travelMode,
-            onSetTravelMode = actions.onSetTravelMode,
-            onDismiss = { placesOpen = false },
-        )
     }
 }
 
@@ -420,9 +393,8 @@ private fun LazyListScope.glanceItems(
     routines: List<Routine>,
     widgetAlarmNote: Boolean,
     headerFocus: FocusRequester,
-    onOpenPlaces: () -> Unit,
 ) {
-    item(key = "header") { Header(data, actions, headerFocus, onOpenPlaces) }
+    item(key = "header") { Header(data, actions, headerFocus) }
     item(key = "next") { NextPrayerHero(data, actions, Modifier.padding(horizontal = HahoTheme.dimens.screenGutter).enterReveal(0)) }
     if (widgetAlarmNote) {
         item(key = "widget-alarms") {
@@ -470,7 +442,7 @@ private fun LazyListScope.glanceItems(
     }
 }
 
-private fun LazyListScope.scheduleItems(
+internal fun LazyListScope.scheduleItems(
     data: TodayData,
     actions: TodayActions,
     onOpenPrayer: (PrayerTimeSlot) -> Unit,
@@ -515,85 +487,37 @@ private fun LazyListScope.scheduleItems(
 }
 
 @Composable
-private fun Header(data: TodayData, actions: TodayActions, headerFocus: FocusRequester, onOpenPlaces: () -> Unit, modifier: Modifier = Modifier) {
-    val changeLocation = stringResource(R.string.today_places_change)
-    val locationDescription = stringResource(
-        when {
-            data.travelMode -> R.string.today_location_chip_travel
-            data.gps -> R.string.today_location_chip_gps
-            else -> R.string.today_location_chip
-        },
-        data.locationName,
-    )
-    Column(
+private fun Header(data: TodayData, actions: TodayActions, headerFocus: FocusRequester, modifier: Modifier = Modifier) {
+    val openCalendar = stringResource(R.string.open_islamic_calendar)
+    val place = if (data.travelMode) stringResource(R.string.today_chip_travel, data.locationName) else data.locationName
+    Row(
         modifier = modifier.fillMaxWidth().padding(
             start = HahoTheme.dimens.screenGutter,
             end = HahoTheme.dimens.screenGutter,
             top = HahoTheme.spacing.lg,
             bottom = HahoTheme.spacing.md,
         ),
+        verticalAlignment = Alignment.Top,
     ) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    formatDayMonth(data.date),
-                    style = MaterialTheme.typography.headlineSmall,
-                    modifier = Modifier.focusRequester(headerFocus).focusable().semantics { heading() },
-                )
-                Text(
-                    hijriLabel(data.hijri),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            SettingsGearButton(actions.onOpenSettings)
-        }
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
-            modifier = Modifier.padding(top = HahoTheme.spacing.sm),
+        // The date block opens the Islamic calendar; the place is small text (the chip lives on the Shalat tab).
+        Column(
+            Modifier
+                .weight(1f)
+                .clip(MaterialTheme.shapes.small)
+                .clickable(onClickLabel = openCalendar, role = Role.Button, onClick = actions.onOpenCalendar),
         ) {
-            Column {
-                // Travel mode lives in the place chip: filled, suitcase icon and "· Safar" in text.
-                AssistChip(
-                    onClick = onOpenPlaces,
-                    border = if (data.travelMode) null else assistChipBorder(),
-                    colors = if (data.travelMode) {
-                        AssistChipDefaults.assistChipColors(
-                            containerColor = MaterialTheme.colorScheme.primary,
-                            labelColor = MaterialTheme.colorScheme.onPrimary,
-                            leadingIconContentColor = MaterialTheme.colorScheme.onPrimary,
-                        )
-                    } else {
-                        AssistChipDefaults.assistChipColors()
-                    },
-                    // The chip's description already names the place; the visible name is not read twice.
-                    label = {
-                        val name = if (data.travelMode) stringResource(R.string.today_chip_travel, data.locationName) else data.locationName
-                        Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.clearAndSetSemantics {})
-                    },
-                    leadingIcon = {
-                        Icon(
-                            painterResource(if (data.travelMode) R.drawable.ic_luggage else R.drawable.ic_location_on),
-                            null,
-                            Modifier.size(textIconSize()),
-                        )
-                    },
-                    modifier = Modifier.semantics {
-                        contentDescription = locationDescription
-                        onClick(label = changeLocation) { onOpenPlaces(); true }
-                    },
-                )
-                if (data.gps) {
-                    // Part of the chip's description, so it is not read a second time.
-                    Text(
-                        stringResource(R.string.today_gps_exact),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(start = HahoTheme.spacing.sm, top = HahoTheme.spacing.xs).clearAndSetSemantics {},
-                    )
-                }
-            }
+            Text(
+                formatDayMonth(data.date),
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.focusRequester(headerFocus).focusable().semantics { heading() },
+            )
+            Text(
+                stringResource(R.string.today_hijri_place, hijriLabel(data.hijri), place),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
+        SettingsGearButton(actions.onOpenSettings)
     }
 }
 

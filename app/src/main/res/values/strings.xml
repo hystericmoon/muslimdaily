@@ -7,11 +7,12 @@
     <string name="nav_duas">Doa</string>
     <string name="nav_memorize">Hafalan</string>
     <string name="nav_settings">Pengaturan</string>
-    <string name="nav_tools">Alat</string>
-    <string name="tools_place">Untuk %s</string>
-    <string name="tools_qibla_status">%d° dari utara</string>
-    <string name="tools_mosque_status">Dalam 5\u00A0km, offline</string>
-    <string name="tools_fasting_tomorrow">Besok: %s</string>
+    <string name="open_islamic_calendar">Buka kalender Islam</string>
+    <string name="today_hijri_place">%1$s · %2$s</string>
+    <string name="nav_salat">Shalat</string>
+    <string name="salat_qibla_status">%d° dari utara</string>
+    <string name="salat_mosque_status">Dalam 5\u00A0km, offline</string>
+    <string name="salat_fasting_tomorrow">Besok: %s</string>
     <plurals name="review_due_badge">
         <item quantity="other">%d doa perlu diulang</item>
     </plurals>
@@ -1378,7 +1379,7 @@
     </string-array>
     <!-- Timetable -->
     <string name="timetable_title">Jadwal salat</string>
-    <string name="timetable_open">Jadwal</string>
+    <string name="timetable_open">Jadwal bulanan</string>
     <string name="timetable_month">Bulan</string>
     <string name="timetable_ramadan">Ramadan</string>
     <string name="timetable_ramadan_title">Imsakiyah Ramadan %d H</string>
