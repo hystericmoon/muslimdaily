@@ -323,8 +323,7 @@ fun DuaLibraryContent(
         val header = @Composable { modifier: Modifier ->
             Column(modifier, verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
                 if (nowCard != null) NowSection(nowCard, onOpen = { onOpenEvent(nowCard.event.id) }, onStart = { onStartEvent(nowCard.event.id) })
-                // In the grid the counter is a tile of its own; on the routines tab it sits here, one tile wide.
-                if (routines != null && tab == LibraryTab.MINE) TasbihTileRow(onOpenTasbih)
+                // The counter tile is hidden for now (TasbihTileRow / TasbihTile, route and data stay).
                 if (routines != null) LibraryTabs(tab, onTab)
             }
         }
@@ -336,7 +335,8 @@ fun DuaLibraryContent(
     }
 }
 
-/** The counter as one tile, the size of a grid tile, for the routines tab. */
+/** The counter as one tile, the size of a grid tile, for the routines tab. Hidden for now. */
+@Suppress("unused")
 @Composable
 private fun TasbihTileRow(onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
@@ -346,6 +346,7 @@ private fun TasbihTileRow(onClick: () -> Unit) {
 }
 
 /** The Tasbih counter: a tile like the categories, with its icon, name and hint. One button for TalkBack. */
+@Suppress("unused")
 @Composable
 private fun TasbihTile(onClick: () -> Unit, modifier: Modifier = Modifier) {
     LibraryTile(
@@ -522,7 +523,7 @@ private fun MyRoutines(
 private fun CategoryGrid(categories: List<DuaCategory>, onOpen: (String) -> Unit, onOpenTasbih: () -> Unit, header: @Composable (Modifier) -> Unit) {
     val columns = if (isLargeFontScale()) 1 else 2
     val tiles = buildList<@Composable (Modifier) -> Unit> {
-        add { m -> TasbihTile(onOpenTasbih, m) }
+        // The counter tile is hidden for now; bring it back with: add { m -> TasbihTile(onOpenTasbih, m) }
         categories.forEach { category -> add { m -> CategoryTile(category, { onOpen(category.id) }, m) } }
     }
     LazyColumn(

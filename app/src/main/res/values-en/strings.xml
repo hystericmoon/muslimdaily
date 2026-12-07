@@ -148,8 +148,8 @@
     <string name="prohibited_after_asr_short">After the Asr prayer</string>
 
     <!-- Rawatib -->
-    <string name="rawatib_before">Before</string>
-    <string name="rawatib_after">After</string>
+    <string name="rawatib_before">Qabliyah</string>
+    <string name="rawatib_after">Ba\'diyah</string>
     <string name="rawatib_fard">Fard</string>
     <string name="rawatib_between_adhan">Between the adhan and iqamah</string>
     <plurals name="rakah_count">
