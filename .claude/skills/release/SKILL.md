@@ -15,8 +15,7 @@ Sonnet is enough when the contents are known.
 4. Gate (`docs/release.md`, "Release gate"): content touched → `python3 tools/build_content.py`
    and `python3 -I tools/check_sources.py`; then
    `./gradlew :app:lintDebug :app:testDebugUnitTest`.
-5. UI changed → run the Screenshots workflow on the branch right after pushing (push first:
-   a push during the run makes its commit fail).
+5. UI changed → CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR. Push nothing to the branch while CI runs (pull first).
 6. PR to main. A `versionName` change publishes a GitHub Release on merge, so ask the owner
    before merging (CLAUDE.md, "Workflow").
 7. After merge: add the release to `docs/history.md`, "Shipped" (version, versionCode, date in
