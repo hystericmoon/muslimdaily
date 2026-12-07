@@ -16,6 +16,7 @@ import id.haho.muslimdaily.data.settings.LocationSource
 import id.haho.muslimdaily.data.run.RunSessionRepository
 import id.haho.muslimdaily.data.settings.SettingsEditor
 import id.haho.muslimdaily.data.settings.SettingsRepository
+import id.haho.muslimdaily.feature.salat.PlaceChoice
 import id.haho.muslimdaily.domain.prayer.PrayerCalculator
 import id.haho.muslimdaily.notifications.ReminderScheduler
 import id.haho.muslimdaily.widget.isWidgetPlaced

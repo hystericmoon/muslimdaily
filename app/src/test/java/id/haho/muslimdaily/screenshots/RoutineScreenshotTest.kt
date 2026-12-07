@@ -31,7 +31,7 @@ import id.haho.muslimdaily.feature.settings.SettingsDestinations
 import id.haho.muslimdaily.feature.settings.SettingsHomeContent
 import id.haho.muslimdaily.feature.settings.PrayerOffsetsContent
 import id.haho.muslimdaily.data.settings.LocationSource
-import id.haho.muslimdaily.feature.today.PlaceChoice
+import id.haho.muslimdaily.feature.salat.PlaceChoice
 import id.haho.muslimdaily.feature.today.TodayActions
 import id.haho.muslimdaily.feature.today.TodayPreviewData
 import id.haho.muslimdaily.feature.today.TodayScreen
@@ -51,9 +51,10 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import id.haho.muslimdaily.domain.fasting.FastingCalendar
 import id.haho.muslimdaily.domain.fasting.IslamicDates
-import id.haho.muslimdaily.feature.tools.ToolsActions
-import id.haho.muslimdaily.feature.tools.ToolsScreen
-import id.haho.muslimdaily.feature.tools.ToolsUiState
+import id.haho.muslimdaily.feature.islamic.IslamicCalendarScreen
+import id.haho.muslimdaily.feature.islamic.IslamicCalendarUiState
+import id.haho.muslimdaily.feature.salat.SalatScreen
+import id.haho.muslimdaily.feature.salat.SalatTiles
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -256,23 +257,6 @@ class RoutineScreenshotTest {
     @Config(qualifiers = "id-w400dp-h860dp-xhdpi")
     fun dhikrWaslReached() = captureVariants("296-dhikr-wasl-reached") { DhikrContent(DhikrState(33, 33, true), {}, {}, {}, {}) }
 
-    /** The Alat tab; the 200% variant of the same shot checks the cards grow without clipping. */
-    @Test
-    @Config(qualifiers = "id-w400dp-h1100dp-xhdpi")
-    fun toolsTab() = captureVariants("206-tools") {
-        val today = LocalDate.of(2026, 10, 21)
-        ToolsScreen(
-            ToolsUiState(
-                today = today,
-                place = "Jakarta",
-                qiblaBearing = 295,
-                tomorrowFasts = FastingCalendar.day(today.plusDays(1), 0).sunnah(),
-                islamicDates = IslamicDates.upcoming(today, 0, limit = 3),
-            ),
-            ToolsActions(),
-        )
-    }
-
     // Wasl: the Doa home with the Now card, the category grid and page, and Previous / Next.
 
     private val shotCategories = categories.map { c -> c.copy(events = c.events.map { it.copy(duaCount = maxOf(it.duaCount, 2)) }) }
@@ -392,20 +376,25 @@ class RoutineScreenshotTest {
         PlaceChoice(SavedPlaceEntity("2", "WORK", "", "Jakarta", -6.2, 106.8, "Asia/Jakarta", 8, 1, 0L), active = false),
         PlaceChoice(SavedPlaceEntity("3", "OTHER", "Rumah ibu", "Garut", -7.2, 107.9, "Asia/Jakarta", 700, 2, 0L), active = false),
     )
+    private val salatTiles = SalatTiles(
+        today = LocalDate.of(2026, 10, 21),
+        qiblaBearing = 295,
+        tomorrowFasts = FastingCalendar.day(LocalDate.of(2026, 10, 22), 0).sunnah(),
+    )
     private val manualSettings = TodayPreviewData.settings.copy(
         location = TodayPreviewData.settings.location?.copy(name = "Bandung", source = LocationSource.MANUAL),
     )
 
     @Test
     @Config(qualifiers = "id-w400dp-h900dp-xhdpi")
-    fun todayPlaceSheet() = captureVariants("275-today-place-sheet") {
-        TodayScreen(TodayPreviewData.ready(settings = manualSettings), TodayActions(), places = savedPlaces, initialPlaceSheet = true)
+    fun todayPlaceSheet() = captureVariants("275-salat-place-sheet") {
+        SalatScreen(TodayPreviewData.ready(settings = manualSettings), salatTiles, TodayActions(), places = savedPlaces, initialPlaceSheet = true)
     }
 
     @Test
     @Config(qualifiers = "id-w400dp-h900dp-xhdpi")
-    fun todayPlaceSheetEmpty() = captureVariants("276-today-place-sheet-empty") {
-        TodayScreen(TodayPreviewData.ready(), TodayActions(), initialPlaceSheet = true)
+    fun todayPlaceSheetEmpty() = captureVariants("276-salat-place-sheet-empty") {
+        SalatScreen(TodayPreviewData.ready(), salatTiles, TodayActions(), initialPlaceSheet = true)
     }
 
     @Test
@@ -416,20 +405,35 @@ class RoutineScreenshotTest {
     // Travel mode inside the place chip, shots 330-332.
 
     @Test
-    fun todayTravelChip() = captureVariants("330-today-travel-chip") {
-        TodayScreen(TodayPreviewData.ready(settings = manualSettings.copy(travelMode = true)), TodayActions(), places = savedPlaces)
+    fun todayTravelChip() = captureVariants("330-salat-travel-chip") {
+        SalatScreen(TodayPreviewData.ready(settings = manualSettings.copy(travelMode = true)), salatTiles, TodayActions(), places = savedPlaces)
     }
 
     @Test
     @Config(qualifiers = "id-w400dp-h900dp-xhdpi")
-    fun todayPlaceSheetTravelOff() = captureVariants("331-today-place-sheet-travel-off") {
-        TodayScreen(TodayPreviewData.ready(settings = manualSettings), TodayActions(), places = savedPlaces, initialPlaceSheet = true)
+    fun todayPlaceSheetTravelOff() = captureVariants("331-salat-place-sheet-travel-off") {
+        SalatScreen(TodayPreviewData.ready(settings = manualSettings), salatTiles, TodayActions(), places = savedPlaces, initialPlaceSheet = true)
     }
 
     @Test
     @Config(qualifiers = "id-w400dp-h900dp-xhdpi")
-    fun todayPlaceSheetTravelOn() = captureVariants("332-today-place-sheet-travel-on") {
-        TodayScreen(TodayPreviewData.ready(settings = manualSettings.copy(travelMode = true)), TodayActions(), places = savedPlaces, initialPlaceSheet = true)
+    fun todayPlaceSheetTravelOn() = captureVariants("332-salat-place-sheet-travel-on") {
+        SalatScreen(TodayPreviewData.ready(settings = manualSettings.copy(travelMode = true)), salatTiles, TodayActions(), places = savedPlaces, initialPlaceSheet = true)
+    }
+
+    /** The Shalat tab (Alat is gone); the 200% variant checks the tiles grow without clipping. */
+    @Test
+    @Config(qualifiers = "id-w400dp-h2200dp-xhdpi")
+    fun salatTab() = captureVariants("340-salat-tab") {
+        SalatScreen(TodayPreviewData.ready(settings = manualSettings), salatTiles, TodayActions(), places = savedPlaces)
+    }
+
+    /** The Islamic dates screen, opened from the date on Today. */
+    @Test
+    @Config(qualifiers = "id-w400dp-h1100dp-xhdpi")
+    fun islamicCalendar() = captureVariants("341-islamic-calendar") {
+        val today = LocalDate.of(2026, 10, 21)
+        IslamicCalendarScreen(IslamicCalendarUiState(today, IslamicDates.upcoming(today, 0, limit = 12)), onBack = {})
     }
 
     // Wasl restyle of the routines, search and run screens, shots 300-309.
