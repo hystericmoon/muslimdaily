@@ -50,25 +50,25 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "id-w400dp-h860dp-xhdpi")
 class FloatingScreenshotTest {
-    @Test fun toastLens() = captureVariants("350-toast-lens") { ToastScene(GlassTier.LENS, count = 1) }
+    @Test fun toastLens() = captureVariants("360-toast-lens") { ToastScene(GlassTier.LENS, count = 1) }
 
-    @Test fun toastBlur() = captureVariants("351-toast-blur") { ToastScene(GlassTier.BLUR, count = 1) }
+    @Test fun toastBlur() = captureVariants("361-toast-blur") { ToastScene(GlassTier.BLUR, count = 1) }
 
-    @Test fun toastSolid() = captureVariants("352-toast-solid") { ToastScene(GlassTier.SOLID, count = 1) }
+    @Test fun toastSolid() = captureVariants("362-toast-solid") { ToastScene(GlassTier.SOLID, count = 1) }
 
-    @Test fun toastStackedLens() = captureVariants("353-toast-stacked-lens") { ToastScene(GlassTier.LENS, count = 3) }
+    @Test fun toastStackedLens() = captureVariants("363-toast-stacked-lens") { ToastScene(GlassTier.LENS, count = 3) }
 
-    @Test fun toastStackedSolid() = captureVariants("354-toast-stacked-solid") { ToastScene(GlassTier.SOLID, count = 3) }
+    @Test fun toastStackedSolid() = captureVariants("364-toast-stacked-solid") { ToastScene(GlassTier.SOLID, count = 3) }
 
-    @Test fun menu() = captureVariants("355-glass-menu") { MenuScene() }
+    @Test fun menu() = captureVariants("365-glass-menu") { MenuScene() }
 
-    @Test fun segmentedFirst() = captureVariants("356-segmented-first") { SegmentedScene(0) }
+    @Test fun segmentedFirst() = captureVariants("366-segmented-first") { SegmentedScene(0) }
 
-    @Test fun segmentedSecond() = captureVariants("357-segmented-second") { SegmentedScene(1) }
+    @Test fun segmentedSecond() = captureVariants("367-segmented-second") { SegmentedScene(1) }
 
-    @Test fun searchExpanded() = captureVariants("358-search-expanded") { SearchScene(expanded = true) }
+    @Test fun searchExpanded() = captureVariants("368-search-expanded") { SearchScene(expanded = true) }
 
-    @Test fun searchIdle() = captureVariants("359-search-idle") { SearchScene(expanded = false) }
+    @Test fun searchIdle() = captureVariants("369-search-idle") { SearchScene(expanded = false) }
 }
 
 /** Today under the dock with [count] toasts on the deck (the newest says "Tersimpan" with an action). */
