@@ -52,9 +52,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.design.component.EmptyState
-import id.haho.design.glass.GlassButton
+import androidx.compose.material3.Button
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.data.sensor.CompassRepository
 import id.haho.muslimdaily.data.settings.SettingsRepository
@@ -107,7 +107,7 @@ private const val SPOKEN_STEP = 15
 @Composable
 fun QiblaRoute(onBack: () -> Unit, onOpenLocation: () -> Unit, viewModel: QiblaViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    AdwamScreen(title = stringResource(R.string.qibla_title), onBack = onBack) {
+    AdwamExpressiveScreen(title = stringResource(R.string.qibla_title), onBack = onBack) {
         QiblaContent(state, onOpenLocation)
     }
 }
@@ -122,7 +122,7 @@ fun QiblaContent(state: QiblaUiState, onOpenLocation: () -> Unit) {
                 title = stringResource(R.string.today_no_location_title),
                 body = stringResource(R.string.qibla_no_location),
             ) {
-                GlassButton(onClick = onOpenLocation, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.today_pick_city)) }
+                Button(onClick = onOpenLocation, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.today_pick_city)) }
             }
         }
         is QiblaUiState.Ready -> Ready(state)
@@ -208,7 +208,7 @@ private fun Ready(state: QiblaUiState.Ready) {
 private fun NoteCard(text: String) {
     WaslCard(Modifier.fillMaxWidth()) {
         Row(Modifier.padding(HahoTheme.spacing.md), horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-            Icon(painterResource(R.drawable.ic_info), null, tint = MaterialTheme.colorScheme.primary)
+            Icon(painterResource(R.drawable.ic_info), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
@@ -252,9 +252,11 @@ private fun Dial(heading: Double, bearing: Double, aligned: Boolean, modifier: M
     val colors = MaterialTheme.colorScheme
     val dialFill = colors.surfaceContainerLow
     val gold = HahoTheme.wasl.gold
+    // Tertiary is only for "aligned"; the Ka'bah marker is neutral until then.
+    val marker = if (aligned) gold else colors.secondary
     val measurer = rememberTextMeasurer()
     val labelStyle = MaterialTheme.typography.titleMedium.copy(color = colors.onSurfaceVariant)
-    val north = MaterialTheme.typography.titleMedium.copy(color = colors.primary)
+    val north = MaterialTheme.typography.titleMedium.copy(color = colors.onSurface, fontWeight = FontWeight.Bold)
     val marks = listOf("U" to 0f, "T" to 90f, "S" to 180f, "B" to 270f)
     Canvas(modifier) {
         val r = size.minDimension / 2f
@@ -277,8 +279,8 @@ private fun Dial(heading: Double, bearing: Double, aligned: Boolean, modifier: M
             // Ka'bah marker: a filled square on a line from the centre.
             rotate(bearing.toFloat(), c) {
                 val tip = c.y - r + 56.dp.toPx()
-                drawLine(gold, c, Offset(c.x, tip + 14.dp.toPx()), strokeWidth = 3.dp.toPx(), cap = StrokeCap.Round)
-                drawCircle(gold, 14.dp.toPx(), Offset(c.x, tip))
+                drawLine(marker, c, Offset(c.x, tip + 14.dp.toPx()), strokeWidth = 3.dp.toPx(), cap = StrokeCap.Round)
+                drawCircle(marker, 14.dp.toPx(), Offset(c.x, tip))
                 val s = 14.dp.toPx()
                 drawRoundRect(KaabaBlack, topLeft = Offset(c.x - s / 2, tip - s / 2), size = androidx.compose.ui.geometry.Size(s, s), cornerRadius = CornerRadius(2.dp.toPx()))
             }
@@ -308,8 +310,8 @@ private fun Dial(heading: Double, bearing: Double, aligned: Boolean, modifier: M
             lineTo(c.x - 12.dp.toPx(), c.y)
             close()
         }
-        drawPath(needle, colors.primary)
-        drawCircle(colors.primary, 8.dp.toPx(), c)
+        drawPath(needle, colors.onSurface)
+        drawCircle(colors.onSurface, 8.dp.toPx(), c)
         drawCircle(colors.surface, 3.dp.toPx(), c)
     }
 }
