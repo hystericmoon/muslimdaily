@@ -7,16 +7,17 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 7 Dec 2026 (local Mac session: #346 merged, 1.30.0 release PR open).
+Last updated: 7 Dec 2026 (local Mac session: #346-#357 merged, 1.30.0 release PR updated).
 
 ## In flight
 
 - **1.30.0 ready to ship (7 Dec)**: plan in `docs/plan-1.30.0.md`. All steps merged: 1-3 (#334-#336), dock #337, Shalat tab #338, quieter Today #339, floating pieces #340, Expressive 8a #342, 8c #343, 8b #345, 8d #346, tab speed #344.
-  - Release PR `claude/release-1-30-0`: versionCode 75, versionName 1.30.0, five what's-new lines added for steps 1-7 (themes, dock, Shalat tab, Today, glass), unused imports removed from `Scaffolding.kt`. Gate passed locally. **Merging publishes the release: needs the owner's yes.** After merge: `docs/history.md` "Shipped" entry.
+  - More merged after the plan (7 Dec): Google Sans Flex font #349 (OFL, file unmodified), CI fix #350, island removed #351 (replaced by the separate app Ufuq; old `island_*` keys dropped on write and skipped on restore), Duas #352, Today bento #353, Prayer tab #354, dock grey-square fix #355 (no ripple on dock slots), squircle corners and glass buttons #356, glass on every remaining button incl. dialogs and tips #357.
+  - Release PR `claude/release-1-30-0` (#348): versionCode 75, versionName 1.30.0, main merged in, what's-new covers all of the above (14 lines), unused imports removed from `Scaffolding.kt`. Gate passed locally. **Merging publishes the release: needs the owner's yes.** After merge: `docs/history.md` "Shipped" entry.
   - Device checks from the plan, not done yet: Android 8 emulator `qa_api26_widget`, an Android 12 emulator (none on the Mac; needs a system image, ask first), the owner's phone, TalkBack on the dock.
   - Tab speed cause (fixed in #344): the baseline profile was from 28 Oct and its tab taps looked for text the icon dock no longer has. New profile (emulator `qa_api37_profile`, about 20 min): Shalat slowest frame 150 ms to under 40 ms, Doa 85 to 40-57 ms (Redmi, sideload, speed-profile). Measure with the gfxinfo histogram per tab tap (dock y=2196, x=276/452/628/804). A "What's New" dialog appears on a fresh emulator; the generator does not dismiss it yet.
   - Material3 in our BOM is 1.4.0: the Expressive flexible top bars and ButtonGroup are internal or missing. 8a built `ExpressiveTopBar`/`ExpressiveScreen`, `ListGroup`, `ActionButtonGroup` in `design/.../component/` from public parts.
-  - Owner's Mac overheats: Gradle `--max-workers=2`, one build at a time (helpers wait on `pgrep -f GradleDaemon`), `./gradlew --stop` after.
+  - Owner's Mac overheats: Gradle `--max-workers=2`, one build at a time (wait while `./gradlew --status` shows BUSY; never `pgrep -f GradleDaemon`, it matches its own shell and idle daemons and waits forever), `./gradlew --stop` after.
 - **References (7 Dec)**: dinggao.design/library (paid web gallery; licence forbids using its code, feel only) for motion and the dock; liquidglass.onemorethink.dev (React/WebGL2, ideas only) for how each floating component behaves. Neither runs on Android.
 - **Wasl restyle complete**: 1.26.0 to 1.29.0 (#318-#330); details in history.
 - **1.25.0 phone check: the owner's feedback has not arrived** (their message held the placeholder `[paste what you see]`). Ask once more. Item list: history, 1.25.0 entry ("Unverified until a phone") and "Shipped" 1.16.0 to 1.24.0.
@@ -48,6 +49,7 @@ Not to do: the Wear OS app (owner, 31 Oct); deleting count notes inside duas (af
 - Give every time to the owner in WIB (UTC+7); tool results print UTC.
 - Work on Adwam only (owner, 31 Oct). Clearing routine: the `session-clear` skill.
 - **Opus (owner, 3 Dec)**: the owner asked to move to Opus for the overhaul. The 16 Nov "no Opus budget" note is lifted for this work; ask before assuming it for other work.
+- **CI (#350)**: on same-repo PRs android.yml records the screenshots, commits them as "Record screenshots on CI [skip ci]" and sets a "CI" status on that commit; main, manual and fork runs verify. Robolectric runs offline (pinned android-all jar). screenshots.yml is gone.
 - **Screenshots**: CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR. Push nothing to the branch while CI runs (pull first).
 - Last session: session_01W2ZFMsFLyhveJYKUstp4CY (5 Nov-7 Dec): 1.14.0 to 1.29.0 (PRs #314-#331). Older ids: history, "Sessions (archive)".
 

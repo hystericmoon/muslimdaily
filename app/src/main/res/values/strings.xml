@@ -1038,13 +1038,16 @@
         <item>Warna baru: 16 tema warna plus Warna wallpaper, dengan Monokrom sebagai bawaan. Delapan palet lama dihapus; pilihan Anda pindah ke tema baru yang paling mirip.</item>
         <item>Bilah tab mengambang, hanya ikon. Tab sekarang Hari ini, Shalat, Doa, dan Hafalan; Alat dihapus.</item>
         <item>Tab Shalat yang baru berisi chip tempat dengan mode Safar, jadwal lengkap, Jadwal bulanan, Kiblat, Masjid terdekat, dan Puasa. Penghitung pindah ke Doa; ketuk tanggal di Hari ini untuk kalender Islam.</item>
-        <item>Hari ini lebih tenang: tanggal, satu kartu shalat berikutnya, dan hanya yang penting saat ini.</item>
-        <item>Kaca hanya pada bagian yang mengambang (bilah tab, lembar, menu, pesan). Nyalakan Kurangi transparansi di Tampilan dan teks untuk bilah padat.</item>
+        <item>Hari ini berupa kartu-kartu: tanggal Masehi dan Hijriah berdampingan, Sekarang dan Berikutnya berdampingan, lalu dzikir untuk waktu ini.</item>
+        <item>Kaca pada bilah tab, lembar, menu, pesan, dan semua tombol. Sudut kartu lebih lembut. Nyalakan Kurangi transparansi di Tampilan dan teks untuk warna padat.</item>
         <item>Layar Doa memakai tampilan Material 3 Expressive: bilah atas yang mengecil saat digulir, daftar berkelompok, dan tombol yang menyambung (perpustakaan doa, pencarian, kategori, momen, halaman doa, bacaan berpandu, rutinitas, Tasbih).</item>
         <item>Hafalan juga memakai tampilan ini: beranda, pilih doa, sesi (Dengar, Bangun, Ingat, Cek) dan Dengar saja.</item>
         <item>Alat Shalat juga memakai tampilan Expressive: Jadwal bulanan, Kiblat, Masjid terdekat, Puasa, Lokasi, dan pengaturan perhitungan shalat.</item>
         <item>Pengaturan dan layar lainnya memakai tampilan Expressive: daftar berkelompok dan tombol yang menyambung di semua pengaturan, Tentang, Pembaruan, Pengenalan, dan keadaan kosong.</item>
         <item>Huruf baru untuk teks aplikasi: Google Sans Flex, sama di setiap ponsel. Teks Arab tidak berubah.</item>
+        <item>Tab Shalat menaruh empat alatnya di atas; alat mengecil menjadi satu baris saat digulir. Tempat ada di bilah atas, dan jadwal serta waktu terlarang tampil baru.</item>
+        <item>Doa: semua ubin sama tinggi, petunjuk Hafalkan dan Tambah ke rutinitas berupa tip singkat, dan halaman doa menampilkan pemutar sebagai ganti bilah tab.</item>
+        <item>Bilah tab tidak lagi menampilkan kotak abu-abu saat berpindah tab.</item>
         <item>Pulau (island) dihapus dari Adwam. Penggantinya adalah aplikasi terpisah, Ufuq.</item>
     </string-array>
     <string-array name="whats_new_1_29_0">

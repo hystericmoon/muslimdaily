@@ -1056,13 +1056,16 @@
         <item>New colours: 16 colour themes plus Wallpaper colours, with Monochrome as the default. The eight old palettes are gone; your choice moves to the closest new theme.</item>
         <item>A floating tab bar with icons only. Tabs are now Today, Prayer, Duas and Memorize; Tools is gone.</item>
         <item>The new Prayer tab holds the place chip with Travel mode, the full schedule, Monthly timetable, Qibla, Nearby masjid and Fasting. The dhikr counter moved to Duas; tap the date on Today for the Islamic calendar.</item>
-        <item>Today is quieter: the date, one next-prayer card and only what matters now.</item>
-        <item>Glass only on floating parts (tab bar, sheets, menus, messages). Turn on Reduce transparency in Display and text for solid bars.</item>
+        <item>Today is a set of cards: the Western and Islamic dates side by side, Now and Next side by side, then the adhkar for this time.</item>
+        <item>Glass on the tab bar, sheets, menus, messages and every button. Cards have softer rounded corners. Turn on Reduce transparency in Display and text for solid colours.</item>
         <item>The Dua screens use the Material 3 Expressive look: a top bar that shrinks as you scroll, grouped lists and connected buttons (dua library, search, categories, occasions, the dua page, guided reading, routines, Tasbih).</item>
         <item>Memorize uses it too: home, dua picker, the session (Listen, Build, Recall, Check) and Listen only.</item>
         <item>The Shalat tools use the Expressive look too: Monthly timetable, Qibla, Nearby masjid, Fasting, Location and the prayer calculation settings.</item>
         <item>Settings and the remaining screens use the Expressive look: grouped lists and connected buttons in every setting, About, Updates, Onboarding and the empty states.</item>
         <item>A new typeface for the app text: Google Sans Flex, the same on every phone. Arabic text is unchanged.</item>
+        <item>The Prayer tab puts its four tools at the top; they shrink to one row as you scroll. The place sits in the top bar, and the schedule and forbidden times have a new look.</item>
+        <item>Duas: all tiles have the same height, the Memorize and Add to routine hint is a short tip, and the dua page shows the player in place of the tab bar.</item>
+        <item>The tab bar no longer shows a grey square when you switch tabs.</item>
         <item>The island is removed from Adwam. A separate app, Ufuq, replaces it.</item>
     </string-array>
     <string-array name="whats_new_1_29_0">
