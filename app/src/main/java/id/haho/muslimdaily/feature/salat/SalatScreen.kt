@@ -142,7 +142,7 @@ fun SalatRoute(
     val tiles by viewModel.tiles.collectAsStateWithLifecycle()
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val resources = LocalResources.current
-    val snackbar = remember { androidx.compose.material3.SnackbarHostState() }
+    val snackbar = id.haho.design.glass.rememberGlassToastState()
 
     fun handle(result: LocationRepository.FixResult) {
         val message = when (result) {
@@ -150,7 +150,7 @@ fun SalatRoute(
             LocationRepository.FixResult.NoPermission -> resources.getString(R.string.location_permission_denied)
             LocationRepository.FixResult.Unavailable -> resources.getString(R.string.location_unavailable)
         }
-        if (message != null) scope.launch { snackbar.showSnackbar(message) }
+        if (message != null) scope.launch { snackbar.show(message) }
     }
 
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -175,7 +175,7 @@ fun SalatRoute(
             onOpenSettings = onOpenSettings,
             onUpdateSettings = todayViewModel::updateSettings,
         ),
-        snackbarHostState = snackbar,
+        toastState = snackbar,
     )
 }
 
@@ -190,7 +190,7 @@ fun SalatScreen(
     tiles: SalatTiles?,
     actions: TodayActions,
     places: List<PlaceChoice> = emptyList(),
-    snackbarHostState: androidx.compose.material3.SnackbarHostState = remember { androidx.compose.material3.SnackbarHostState() },
+    toastState: id.haho.design.glass.GlassToastState = id.haho.design.glass.rememberGlassToastState(),
     /** Opens the place sheet at once, for previews and screenshots. */
     initialPlaceSheet: Boolean = false,
 ) {
@@ -210,7 +210,7 @@ fun SalatScreen(
                 ),
             )
         },
-        snackbarHost = { androidx.compose.material3.SnackbarHost(snackbarHostState) },
+        snackbarHost = { id.haho.design.glass.GlassToastHost(toastState) },
         contentWindowInsets = WindowInsets(0),
         containerColor = Color.Transparent,
     ) { padding ->

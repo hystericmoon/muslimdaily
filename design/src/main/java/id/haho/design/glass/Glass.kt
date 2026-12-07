@@ -58,6 +58,10 @@ val LocalGlass = staticCompositionLocalOf<GlassColors> { error("GlassColors not 
 class OverlayState {
     var open by mutableIntStateOf(0)
         internal set
+
+    /** Open reading screens (dua page, guided run, Hafalan session): no depth scale behind overlays there. */
+    var reading by mutableIntStateOf(0)
+        internal set
 }
 
 val LocalOverlayState = staticCompositionLocalOf { OverlayState() }
@@ -88,7 +92,8 @@ fun Modifier.frostWhenOverlayOpen(): Modifier {
     val target = if (overlays.open > 0 && LocalGlassTier.current != GlassTier.SOLID) 18.dp else 0.dp
     val radius by animateDpAsState(target, HahoTheme.motion.fade(), label = "frost")
     // Depth: the app behind a sheet or dialog steps back to 0.96 with the morph spring (all tiers).
-    val depth = rememberMorph(overlays.open > 0)
+    // Not over a reading screen: Arabic never moves, so those keep the dim and blur only.
+    val depth = rememberMorph(overlays.open > 0 && overlays.reading == 0)
     val scaled = this.graphicsLayer {
         val s = 1f - 0.04f * depth.progress
         scaleX = s

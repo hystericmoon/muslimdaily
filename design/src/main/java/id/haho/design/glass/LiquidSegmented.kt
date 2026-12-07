@@ -2,6 +2,7 @@ package id.haho.design.glass
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -25,6 +26,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -52,7 +56,7 @@ private val TrackInset = 4.dp
 /**
  * A segmented switch as a capsule: a `surfaceContainerHigh` track with a `secondaryContainer`
  * selection pill that slides to the chosen option with the liquid indicator (stretch, then a soft
- * settle). Labels are `onSurface`, the selected one `onSecondaryContainer`. Each option is a radio
+ * settle). The selected label is `onSurface` SemiBold, the others `onSurfaceVariant` Medium. Each option is a radio
  * button (selected state, 48 dp tall); [describe] replaces its spoken name ("title: option").
  */
 @Composable
@@ -67,6 +71,10 @@ fun <T> LiquidSegmented(
     val scheme = MaterialTheme.colorScheme
     val density = LocalDensity.current
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    // The pill must read against the track: the lightest surface in light, the highest in dark, lifted by a soft shadow.
+    val dark = HahoTheme.isDark
+    val pillColor = if (dark) scheme.surfaceContainerHighest else scheme.surfaceContainerLowest
+    val shadowColor = Color.Black.copy(alpha = if (dark) 0.5f else 0.22f)
     val index = options.indexOf(selected).coerceAtLeast(0)
     var trackPx by remember { mutableIntStateOf(0) }
     val insetPx = with(density) { TrackInset.roundToPx() }
@@ -74,8 +82,7 @@ fun <T> LiquidSegmented(
     Box(
         modifier
             .fillMaxWidth()
-            .clip(CircleShape)
-            .background(scheme.surfaceContainerHigh)
+            .background(scheme.surfaceContainerHigh, CircleShape)
             .onSizeChanged { trackPx = it.width }
             .padding(TrackInset)
             .height(IntrinsicSize.Min),
@@ -89,8 +96,10 @@ fun <T> LiquidSegmented(
                         .width(with(density) { segPx.toDp() })
                         .fillMaxHeight()
                         .liquidIndicator(indicator)
-                        .clip(CircleShape)
-                        .background(scheme.secondaryContainer),
+                        .shadow(3.dp, CircleShape, ambientColor = shadowColor, spotColor = shadowColor)
+                        .background(pillColor, CircleShape)
+                        // A shadow does not show on dark: a faint rim carries the edge there.
+                        .then(if (dark) Modifier.border(1.dp, Color.White.copy(alpha = 0.18f), CircleShape) else Modifier),
                 )
             }
         }
@@ -98,7 +107,7 @@ fun <T> LiquidSegmented(
             options.forEach { option ->
                 val isSelected = option == selected
                 val ink by animateColorAsState(
-                    if (isSelected) scheme.onSecondaryContainer else scheme.onSurface,
+                    if (isSelected) scheme.onSurface else scheme.onSurfaceVariant,
                     HahoTheme.motion.fade(),
                     label = "segmentInk",
                 )
@@ -118,6 +127,7 @@ fun <T> LiquidSegmented(
                         text,
                         style = MaterialTheme.typography.labelLarge,
                         color = ink,
+                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
                         textAlign = TextAlign.Center,
                         maxLines = 2,
                         modifier = if (describe != null) Modifier.clearAndSetSemantics {} else Modifier,

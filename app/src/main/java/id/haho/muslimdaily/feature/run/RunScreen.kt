@@ -126,6 +126,7 @@ data class RunActions(
 
 @Composable
 fun RunRoute(onClose: () -> Unit, viewModel: RunViewModel = hiltViewModel()) {
+    id.haho.design.glass.TrackReading()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val haptics = LocalHapticFeedback.current
     val hapticsOn = state?.haptics ?: true

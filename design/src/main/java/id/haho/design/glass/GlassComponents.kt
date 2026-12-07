@@ -207,6 +207,16 @@ fun GlassExtendedFab(
     )
 }
 
+/** Marks the screen as one where Arabic is read; see [OverlayState.reading]. Call once at the top of it. */
+@Composable
+fun TrackReading() {
+    val overlays = LocalOverlayState.current
+    DisposableEffect(overlays) {
+        overlays.reading++
+        onDispose { overlays.reading-- }
+    }
+}
+
 /** Registers an open overlay so the app behind it frosts. */
 @Composable
 fun TrackOverlay() {

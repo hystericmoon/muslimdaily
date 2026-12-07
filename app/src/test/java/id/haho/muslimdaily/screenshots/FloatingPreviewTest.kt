@@ -16,6 +16,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import id.haho.design.glass.GlassBackdrop
 import id.haho.design.glass.GlassTier
 import id.haho.design.glass.LiquidSegmented
+import id.haho.design.theme.ThemeMode
 import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
 import java.awt.image.BufferedImage
 import java.io.File
@@ -65,7 +66,7 @@ class FloatingPreviewTest {
 
     @Test fun searchExpanded() = shot("float-search.png") { SearchScene(expanded = true) }
 
-    @Test fun segmented() = shot("float-segmented.png") {
+    private fun segmentedScene() = @androidx.compose.runtime.Composable {
         Column(Modifier.fillMaxSize().padding(16.dp)) {
             val options = listOf("Rangkaian saya", "Semua doa")
             LiquidSegmented(options, options[0], {}, { it })
@@ -75,6 +76,21 @@ class FloatingPreviewTest {
             val modes = listOf("Terang", "Gelap", "Sistem")
             LiquidSegmented(modes, modes[1], {}, { it })
         }
+    }
+
+    @Test fun segmentedLight() {
+        enabled()
+        compose.setContent { AdwamTheme(themeMode = ThemeMode.LIGHT) { GlassBackdrop { segmentedScene()() } } }
+        compose.waitForIdle()
+        save("float-segmented.png")
+        save("float-segmented-light.png")
+    }
+
+    @Test fun segmentedDark() {
+        enabled()
+        compose.setContent { AdwamTheme(themeMode = ThemeMode.DARK) { GlassBackdrop { segmentedScene()() } } }
+        compose.waitForIdle()
+        save("float-segmented-dark.png")
     }
 
     /** The pill sliding from the first option to the last: frames at 0..500 ms side by side. */

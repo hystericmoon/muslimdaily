@@ -149,6 +149,7 @@ class ListenOnlyViewModel @Inject constructor(
 
 @Composable
 fun ListenOnlyRoute(onClose: () -> Unit, viewModel: ListenOnlyViewModel = hiltViewModel()) {
+    id.haho.design.glass.TrackReading()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val s = state ?: return
     ListenOnlyContent(

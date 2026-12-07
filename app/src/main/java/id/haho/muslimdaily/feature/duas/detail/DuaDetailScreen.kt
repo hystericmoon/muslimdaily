@@ -114,6 +114,7 @@ fun DuaDetailRoute(
     onOpenDua: (String) -> Unit = {},
     viewModel: DuaDetailViewModel = hiltViewModel(),
 ) {
+    id.haho.design.glass.TrackReading()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()

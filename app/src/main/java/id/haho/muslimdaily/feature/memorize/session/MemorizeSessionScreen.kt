@@ -159,6 +159,7 @@ fun MemorizeSessionRoute(
     onNext: (String) -> Unit,
     viewModel: MemorizeSessionViewModel = hiltViewModel(),
 ) {
+    id.haho.design.glass.TrackReading()
     val state by viewModel.state.collectAsStateWithLifecycle()
     state?.let {
         MemorizeSessionScreen(
