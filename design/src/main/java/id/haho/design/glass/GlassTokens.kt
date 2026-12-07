@@ -5,16 +5,10 @@ import androidx.compose.ui.graphics.Color
 
 private val White = Color.White
 
-/** The warm third glow of the backdrop. */
-val HahoGold = Color(0xFFC9A227)
-
 /**
- * Derives the glass roles from the active colour scheme (so dynamic colour and custom seeds keep
- * working). Alphas are checked against the worst-case backdrop in GlassContrastTest.
- *
- * @param warmGlow the third backdrop glow; gold by default.
+ * Derives the glass roles from the active colour scheme (so every colour theme and wallpaper colours work). Alphas are checked against the worst-case backdrop in GlassContrastTest.
  */
-fun glassColors(scheme: ColorScheme, dark: Boolean, enabled: Boolean, warmGlow: Color = HahoGold): GlassColors {
+fun glassColors(scheme: ColorScheme, dark: Boolean, enabled: Boolean): GlassColors {
     if (!enabled) {
         return GlassColors(
             enabled = false,
@@ -41,11 +35,7 @@ fun glassColors(scheme: ColorScheme, dark: Boolean, enabled: Boolean, warmGlow: 
         GlassColors(
             enabled = true,
             base = scheme.surface,
-            glows = listOf(
-                scheme.primaryContainer to 0.55f,
-                scheme.tertiaryContainer to 0.60f,
-                warmGlow to 0.16f,
-            ),
+            glows = emptyList(),
             card = White.copy(alpha = 0.58f),
             chrome = White.copy(alpha = 0.62f),
             sheet = scheme.surfaceContainerLow.copy(alpha = 0.92f),
@@ -66,11 +56,7 @@ fun glassColors(scheme: ColorScheme, dark: Boolean, enabled: Boolean, warmGlow: 
         GlassColors(
             enabled = true,
             base = scheme.surface,
-            glows = listOf(
-                scheme.primaryContainer to 0.28f,
-                scheme.tertiaryContainer to 0.26f,
-                warmGlow to 0.06f,
-            ),
+            glows = emptyList(),
             card = White.copy(alpha = 0.07f),
             chrome = White.copy(alpha = 0.08f),
             sheet = scheme.surfaceContainerLow.copy(alpha = 0.92f),

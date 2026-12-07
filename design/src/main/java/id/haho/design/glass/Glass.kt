@@ -5,7 +5,6 @@ import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -25,7 +24,6 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
@@ -34,10 +32,9 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import id.haho.design.theme.HahoTheme
-import kotlin.math.max
 
 /**
- * Frosted "liquid glass" tokens. Surfaces are translucent fills over a soft aurora backdrop, with
+ * Frosted "liquid glass" tokens. Surfaces are translucent fills over a flat backdrop, with
  * a light rim (bright at the top edge, fading downward) and a faint specular sheen. Alphas were
  * chosen so text keeps ≥ 4.5:1 against the worst-case backdrop; see GlassContrastTest.
  *
@@ -47,7 +44,7 @@ import kotlin.math.max
 data class GlassColors(
     val enabled: Boolean,
     val base: Color,
-    /** Backdrop glows: (colour, alpha) painted as large radial gradients. */
+    /** Backdrop glows: always empty now (flat backdrop); kept until the glass engine replaces this. */
     val glows: List<Pair<Color, Float>>,
     /** Cards and grouped lists. */
     val card: Color,
@@ -100,35 +97,12 @@ object Glass {
 }
 
 /**
- * The aurora backdrop behind every screen: the surface colour with three large, very soft glows
- * (primary container, tertiary container, warm gold). Static by design; it never animates.
+ * The backdrop behind every screen: flat `surface`. It also sets the default content colour.
  */
 @Composable
 fun GlassBackdrop(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
     val g = Glass.colors
     Box(modifier.fillMaxSize().background(g.base)) {
-        if (g.enabled) {
-            Canvas(Modifier.fillMaxSize()) {
-                val anchors = listOf(
-                    Offset(size.width * 0.05f, size.height * 0.02f),
-                    Offset(size.width * 1.0f, size.height * 0.62f),
-                    Offset(size.width * 0.15f, size.height * 1.0f),
-                )
-                g.glows.forEachIndexed { i, (color, alpha) ->
-                    val center = anchors[i % anchors.size]
-                    val radius = max(size.width, size.height) * 0.62f
-                    drawCircle(
-                        brush = Brush.radialGradient(
-                            listOf(color.copy(alpha = alpha), color.copy(alpha = 0f)),
-                            center = center,
-                            radius = radius,
-                        ),
-                        radius = radius,
-                        center = center,
-                    )
-                }
-            }
-        }
         // The backdrop replaces the root Surface, so it also sets the default text colour.
         CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
             content()

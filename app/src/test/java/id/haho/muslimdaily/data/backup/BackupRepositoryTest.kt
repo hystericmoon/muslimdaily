@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import id.haho.design.theme.HahoPalette
+import id.haho.design.theme.ColorTheme
 import id.haho.muslimdaily.data.db.ChecklistEntity
 import id.haho.muslimdaily.data.db.EventItemEntity
 import id.haho.muslimdaily.data.db.EventPrefEntity
@@ -54,7 +54,7 @@ class BackupRepositoryTest {
     @Test
     fun `a backup restores settings, sets, reviews and ticks after everything is wiped`() = runTest {
         settings.update {
-            palette = HahoPalette.LAVENDER
+            colorTheme = ColorTheme.LAVENDER
             remFasting = true
             setFastingTime(LocalTime.of(21, 15))
             arabicScale = 1.3f
@@ -71,11 +71,11 @@ class BackupRepositoryTest {
 
         settings.restore(emptyMap())
         db.clearAllTables()
-        assertEquals(HahoPalette.TEAL, settings.current().palette)
+        assertEquals(ColorTheme.MONOCHROME, settings.current().colorTheme)
 
         val summary = repo.restore(text)
         val s = settings.current()
-        assertEquals(HahoPalette.LAVENDER, s.palette)
+        assertEquals(ColorTheme.LAVENDER, s.colorTheme)
         assertEquals(true, s.reminders.fasting)
         assertEquals(LocalTime.of(21, 15), s.reminders.fastingTime)
         assertEquals(1.3f, s.arabicScale)
@@ -127,6 +127,29 @@ class BackupRepositoryTest {
         repo.restore(v3)
         // A backup from before places holds none, so a restore replaces them with none.
         assertEquals(emptyList(), db.placeDao().all())
+    }
+
+    @Test
+    fun `a version 4 backup with the old palette restores as the mapped colour theme`() = runTest {
+        // A file as version 4 wrote it: the palette name and the dynamic-colour switch, no color_theme.
+        val sets = MySetRepository(db).exportJson()
+        fun v4(vararg values: Triple<String, String, String>) = buildJsonObject {
+            put("format", BackupRepository.FORMAT)
+            put("version", 4)
+            put("createdAt", "2026-12-01T00:00:00Z")
+            put("appVersion", "1.29.0")
+            put("settings", buildJsonObject {
+                for ((key, type, value) in values) put(key, buildJsonObject { put("type", type); put("value", value) })
+            })
+            put("mySets", sets)
+            put("reviews", JsonArray(emptyList()))
+            put("checklist", JsonArray(emptyList()))
+        }.toString()
+
+        repo.restore(v4(Triple("palette", "string", "FOREST")))
+        assertEquals(ColorTheme.GREEN, settings.current().colorTheme)
+        repo.restore(v4(Triple("palette", "string", "FOREST"), Triple("dynamic_color", "boolean", "true")))
+        assertEquals(ColorTheme.WALLPAPER, settings.current().colorTheme)
     }
 
     @Test

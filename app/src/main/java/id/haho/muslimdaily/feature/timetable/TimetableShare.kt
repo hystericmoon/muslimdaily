@@ -11,7 +11,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.core.content.FileProvider
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.createBitmap
-import id.haho.design.theme.HahoPalette
+import id.haho.design.theme.ColorTheme
 import id.haho.design.theme.colorSchemeFor
 import id.haho.design.theme.waslColorsFor
 import id.haho.muslimdaily.R
@@ -37,8 +37,8 @@ enum class ShareFormat(val extension: String, val mime: String) {
 
 /**
  * Draws a [TimetableSheet] as an image or a one-page A4 PDF through the existing FileProvider.
- * Drawn flat in the Wasl light surface of the user's palette, with a gold rule: it is meant to be printed or
- * forwarded, so every text is the palette's on-surface colour, never a muted one.
+ * Drawn flat in the Wasl light surface of the user's colour theme, with a gold rule: it is meant to be printed or
+ * forwarded, so every text is the theme's on-surface colour, never a muted one.
  */
 object TimetableShare {
     private const val WIDTH = 1080
@@ -53,10 +53,10 @@ object TimetableShare {
     /** The height the image needs for [rows] lines. */
     private fun imageHeight(rows: Int): Int = (TOP + HEADER_H + rows * ROW_H + FOOT).toInt()
 
-    fun render(context: Context, sheet: TimetableSheet, palette: HahoPalette, width: Int, height: Int, canvas: Canvas) {
-        val scheme = colorSchemeFor(palette, dark = false)
-        val wasl = waslColorsFor(palette, dark = false)
-        val face = ResourcesCompat.getFont(context, id.haho.design.R.font.haho_plus_jakarta_sans) ?: Typeface.SANS_SERIF
+    fun render(context: Context, sheet: TimetableSheet, colorTheme: ColorTheme, width: Int, height: Int, canvas: Canvas) {
+        val scheme = colorSchemeFor(colorTheme, dark = false)
+        val wasl = waslColorsFor(colorTheme, dark = false)
+        val face = Typeface.SANS_SERIF
         val ink = scheme.onSurface.toArgb()
         fun paint(size: Float, color: Int = ink, bold: Boolean = false, align: Paint.Align = Paint.Align.LEFT) =
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -113,7 +113,7 @@ object TimetableShare {
     }
 
     /** Draws the sheet to a file in the export cache and offers it to the share sheet. */
-    suspend fun share(context: Context, sheet: TimetableSheet, palette: HahoPalette, format: ShareFormat, name: String) {
+    suspend fun share(context: Context, sheet: TimetableSheet, colorTheme: ColorTheme, format: ShareFormat, name: String) {
         val file = withContext(Dispatchers.Default) {
             val dir = File(context.cacheDir, "export").apply { mkdirs() }
             val out = dir.resolve("$name.${format.extension}")
@@ -121,7 +121,7 @@ object TimetableShare {
                 ShareFormat.PNG -> {
                     val h = imageHeight(sheet.rows.size)
                     val bmp = createBitmap(WIDTH, h)
-                    render(context, sheet, palette, WIDTH, h, Canvas(bmp))
+                    render(context, sheet, colorTheme, WIDTH, h, Canvas(bmp))
                     withContext(Dispatchers.IO) { out.outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) } }
                     bmp.recycle()
                 }
@@ -130,7 +130,7 @@ object TimetableShare {
                     val page = doc.startPage(PdfDocument.PageInfo.Builder(PDF_W, PDF_H, 1).create())
                     val scale = PDF_W / WIDTH.toFloat()
                     page.canvas.scale(scale, scale)
-                    render(context, sheet, palette, WIDTH, (PDF_H / scale).toInt(), page.canvas)
+                    render(context, sheet, colorTheme, WIDTH, (PDF_H / scale).toInt(), page.canvas)
                     doc.finishPage(page)
                     withContext(Dispatchers.IO) { out.outputStream().use { doc.writeTo(it) } }
                     doc.close()

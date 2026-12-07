@@ -1,6 +1,6 @@
 package id.haho.muslimdaily.screenshots
 
-import id.haho.design.theme.HahoPalette
+import id.haho.design.theme.ColorTheme
 import id.haho.muslimdaily.feature.duas.components.sourceLabel
 import id.haho.muslimdaily.feature.duas.detail.DuaShareCard
 
@@ -170,15 +170,15 @@ class RealContentScreenshotTest {
     @Test
     fun shareCards() {
         val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
-        for ((name, duaId, palette) in listOf(
-            Triple("69-share-ayat-kursi", "morning_01", HahoPalette.TEAL),
-            Triple("69-share-quran-rose", "quran_16", HahoPalette.ROSE),
-            Triple("69-share-graded-navy", duas.first { it.grading != null }.id, HahoPalette.NAVY),
+        for ((name, duaId, colorTheme) in listOf(
+            Triple("69-share-ayat-kursi", "morning_01", ColorTheme.TEAL),
+            Triple("69-share-quran-rose", "quran_16", ColorTheme.ROSE),
+            Triple("69-share-graded-navy", duas.first { it.grading != null }.id, ColorTheme.BLUE),
         )) {
             val d = dua(duaId)
             val source = d.sources.joinToString("; ") { sourceLabel(it) } +
                 (d.grading?.let { " · ${it.grade.replaceFirstChar(Char::titlecase)} (${it.grader})" } ?: "")
-            val bmp = DuaShareCard.render(context, d, event(d.event).label, source, palette)
+            val bmp = DuaShareCard.render(context, d, event(d.event).label, source, colorTheme)
             java.io.File("../docs/screenshots/$name.png").outputStream().use { bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
         }
     }

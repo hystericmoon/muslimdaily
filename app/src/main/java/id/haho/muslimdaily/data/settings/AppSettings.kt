@@ -1,7 +1,7 @@
 package id.haho.muslimdaily.data.settings
 
 import id.haho.muslimdaily.core.designsystem.theme.ArabicFont
-import id.haho.design.theme.HahoPalette
+import id.haho.design.theme.ColorTheme
 import id.haho.design.theme.ThemeMode
 import id.haho.muslimdaily.core.model.Prayer
 import java.time.LocalTime
@@ -168,9 +168,8 @@ data class MemorizeSettings(
 data class AppSettings(
     val island: IslandSettings = IslandSettings(),
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    val dynamicColor: Boolean = false,
-    val palette: HahoPalette = HahoPalette.Default,
-    /** Frosted glass surfaces. Off gives solid surfaces (lighter on older phones). */
+    val colorTheme: ColorTheme = ColorTheme.Default,
+    /** Frosted glass surfaces. Off gives solid surfaces; the settings switch is "Reduce transparency" (inverted). */
     val glassEffect: Boolean = true,
     val translationMode: TranslationMode = TranslationMode.INDONESIAN,
     val showTransliteration: Boolean = false,

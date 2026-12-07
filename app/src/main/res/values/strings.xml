@@ -216,7 +216,7 @@
     <string name="settings_kw_location">gps, kota, tempat tersimpan, rumah, kerja, nama tempat, cari kota, lokasi saat ini, manual, geonames</string>
     <string name="settings_kw_reminders">adzan, dzikir pagi, dzikir petang, sebelum tidur, jumat, puasa sunnah, senin kamis, tanggal islam, ramadan, notifikasi, suara, senyap, jangan ganggu, ingatkan sebelum shalat, masjid terdekat, layar kunci, alarm tepat waktu, ulang hafalan, widget</string>
     <string name="settings_kw_island">pil, kartu, kamera, peringatan shalat, cahaya, ukuran, tinggi, lebar, posisi, kepekatan, landscape, tampil di atas aplikasi lain, hitung mundur, beta</string>
-    <string name="settings_kw_display">tema, gelap, terang, sistem, warna, palet, warna dinamis, efek kaca, ukuran teks arab, huruf arab, naskh, scheherazade, amiri, terjemahan, bahasa indonesia, bahasa inggris, transliterasi, latin, tata letak doa, frasa, bahasa aplikasi, widget, kepekatan latar, pemutar, garis kemajuan</string>
+    <string name="settings_kw_display">tema, gelap, terang, sistem, warna, palet, warna wallpaper, kurangi transparansi, transparansi, ukuran teks arab, huruf arab, naskh, scheherazade, amiri, terjemahan, bahasa indonesia, bahasa inggris, transliterasi, latin, tata letak doa, frasa, bahasa aplikasi, widget, kepekatan latar, pemutar, garis kemajuan</string>
     <string name="settings_kw_audio">kecepatan, qari, pemutaran, mode baca, lanjut otomatis, getaran, haptik, hafalan, jeda, pengulangan, ulangi, kecepatan hafalan, lama jeda, otomatis, manual</string>
     <string name="settings_kw_my_sets">cadangan, backup, pulihkan, restore, ekspor, berkas, set saya, hafalan, ceklis, pengaturan, ponsel baru, drive</string>
     <string name="settings_kw_checklist_history">ceklis, riwayat, hapus setiap hari, privasi, tidak dibagikan</string>
@@ -617,19 +617,27 @@
     <string name="display_theme_system">Sistem</string>
     <string name="display_theme_light">Terang</string>
     <string name="display_theme_dark">Gelap</string>
-    <string name="display_dynamic_color">Warna dinamis</string>
-    <string name="display_palette">Warna</string>
-    <string name="display_palette_dynamic_note">Matikan warna dinamis untuk memilih warna tema.</string>
-    <string name="palette_teal">Zellige</string>
-    <string name="palette_navy">Nila Sogan</string>
-    <string name="palette_forest">Zamrud</string>
-    <string name="palette_slate">Batu</string>
-    <string name="palette_olive">Zaitun</string>
-    <string name="palette_rose">Mawar</string>
-    <string name="palette_lavender">Ungu</string>
-    <string name="palette_peach">Terakota</string>
-    <string name="display_glass">Efek kaca</string>
-    <string name="display_glass_summary">Kartu, tombol dan panel tampil seperti kaca buram. Matikan untuk tampilan polos.</string>
+    <string name="display_color_theme">Warna</string>
+    <string name="color_theme_monochrome">Monokrom</string>
+    <string name="color_theme_green">Hijau</string>
+    <string name="color_theme_blue">Biru</string>
+    <string name="color_theme_purple">Ungu</string>
+    <string name="color_theme_red">Merah</string>
+    <string name="color_theme_burgundy">Marun</string>
+    <string name="color_theme_teal">Toska</string>
+    <string name="color_theme_mocha">Moka</string>
+    <string name="color_theme_sand">Emas pasir</string>
+    <string name="color_theme_indigo">Nila malam</string>
+    <string name="color_theme_sage">Sage</string>
+    <string name="color_theme_rose">Mawar</string>
+    <string name="color_theme_lavender">Lavender</string>
+    <string name="color_theme_peach">Persik</string>
+    <string name="color_theme_lilac">Lila</string>
+    <string name="color_theme_coral">Koral</string>
+    <string name="color_theme_wallpaper">Warna wallpaper</string>
+    <string name="color_theme_selected">dipilih</string>
+    <string name="display_glass">Kurangi transparansi</string>
+    <string name="display_glass_summary">Bilah dan lembar tampil padat</string>
     <string name="display_widget">Widget layar utama</string>
     <string name="display_widget_opacity">Kepekatan latar</string>
     <string name="display_widget_opacity_note">Makin rendah, makin tembus pandang wallpaper di belakangnya. Pada %1$d%% atau lebih, teks tetap mudah dibaca di wallpaper apa pun.</string>
@@ -637,7 +645,6 @@
     <string name="display_widget_text">Warna teks</string>
     <string name="display_widget_text_light">Terang</string>
     <string name="display_widget_text_dark">Gelap</string>
-    <string name="display_dynamic_color_summary">Ikuti warna wallpaper (Android 12+). Mati secara bawaan agar kontras teks tetap terjaga.</string>
 
     <!-- Methodology -->
     <string name="methodology_scope_title">Cakupan</string>

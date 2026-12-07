@@ -130,7 +130,7 @@ class TimetableViewModel @Inject constructor(
     fun setMode(m: TimetableMode) { mode.value = m }
     fun previousMonth() { month.value = month.value.minusMonths(1) }
     fun nextMonth() { month.value = month.value.plusMonths(1) }
-    suspend fun palette() = settings.current().palette
+    suspend fun colorTheme() = settings.current().colorTheme
 }
 
 @Composable
@@ -160,7 +160,7 @@ fun TimetableRoute(onBack: () -> Unit, onOpenLocation: () -> Unit, viewModel: Ti
                                     menu = false
                                     scope.launch {
                                         runCatching {
-                                            TimetableShare.share(context, ready.toSheet(context), viewModel.palette(), format, ready.fileName())
+                                            TimetableShare.share(context, ready.toSheet(context), viewModel.colorTheme(), format, ready.fileName())
                                         }.onFailure { snackbar.showSnackbar(failed) }
                                     }
                                 },

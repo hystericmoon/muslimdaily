@@ -30,8 +30,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -54,7 +52,6 @@ import java.time.Duration
 import java.time.Instant
 
 /** The dark text on Wasl gold: the "now" tag, in both themes. */
-private val OnGold = Color(0xFF241A00)
 
 /** The rail's line sits this far from the timeline's left edge; nodes are centred on it. */
 private val RailX = 26.dp
@@ -220,7 +217,7 @@ private fun PrayerLine(row: PrayerRow, data: TodayData, onOpenPrayer: (PrayerTim
                     ) {
                         Text(name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                         if (row.isCurrent) {
-                            Badge(stringResource(R.string.today_now_badge), container = HahoTheme.wasl.gold, content = OnGold)
+                            Badge(stringResource(R.string.today_now_badge), container = MaterialTheme.colorScheme.tertiary, content = MaterialTheme.colorScheme.onTertiary)
                         }
                         if (row.isNext) {
                             Badge(
@@ -290,48 +287,34 @@ private fun PrayerMeta(row: PrayerRow, data: TodayData) {
 
 private fun rawatibShort(label: String, rakah: Int): String = "$label $rakah"
 
-/** Forbidden time: warm diagonal hatching in the warning colours, with its label in words. */
+/** Forbidden time, kept quiet: a thin tertiary rule on the left, then the label in words. No fill, no hatching. */
 @Composable
 internal fun HatchStrip(title: String, trailing: String?, modifier: Modifier = Modifier, end: @Composable () -> Unit = {}) {
-    val wasl = HahoTheme.wasl
-    val stripe = lerp(wasl.warnContainer, wasl.warnLine, 0.45f)
+    val colors = MaterialTheme.colorScheme
+    val rule = colors.tertiary.copy(alpha = 0.6f)
     val stacked = isLargeFontScale()
-    val shape = RoundedCornerShape(14.dp)
     Row(
         modifier
             .padding(vertical = 4.dp)
             .fillMaxWidth()
-            .clip(shape)
-            .background(wasl.warnContainer)
-            .drawBehind {
-                val step = 14.dp.toPx()
-                val w = size.width
-                val h = size.height
-                clipRect {
-                    var x = -h
-                    while (x < w) {
-                        drawLine(stripe, Offset(x, h), Offset(x + h, 0f), strokeWidth = 7.dp.toPx() * 0.7f)
-                        x += step
-                    }
-                }
-            }
-            .border(1.dp, wasl.warnLine, shape)
-            .padding(horizontal = HahoTheme.spacing.md, vertical = 9.dp),
+            .height(IntrinsicSize.Min)
+            .padding(vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
     ) {
-        Icon(painterResource(R.drawable.ic_block), null, Modifier.size(textIconSize()), tint = wasl.onWarnContainer)
+        Box(Modifier.width(3.dp).fillMaxHeight().background(rule, RoundedCornerShape(2.dp)))
+        Icon(painterResource(R.drawable.ic_block), null, Modifier.size(textIconSize()), tint = colors.onSurfaceVariant)
         // At large text the time goes under the label, so the label keeps the whole width.
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.labelLarge, color = wasl.onWarnContainer)
-            if (stacked) trailing?.let { Text(it, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = wasl.onWarnContainer) }
+            Text(title, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+            if (stacked) trailing?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant) }
         }
-        if (!stacked) trailing?.let { Text(it, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = wasl.onWarnContainer) }
+        if (!stacked) trailing?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant) }
         end()
     }
 }
 
-/** A quiet tinted strip for a window that is not a prayer: the last third of the night, Dhuha. */
+/** A plain row for a window that is not a prayer: the last third of the night, Dhuha. No filled box. */
 @Composable
 private fun SoftStrip(
     icon: Int,
@@ -341,30 +324,26 @@ private fun SoftStrip(
     onCheckedChange: ((Boolean) -> Unit)? = null,
 ) {
     val stacked = isLargeFontScale()
+    val colors = MaterialTheme.colorScheme
     // Row when it fits, a column at large text: a FlowRow here is mis-measured by the timeline's intrinsic-height rows.
     val content: @Composable (Modifier) -> Unit = { m ->
         if (stacked) {
             Column(m, verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(painterResource(icon), null, Modifier.size(textIconSize()))
-                    Text(title, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
+                    Icon(painterResource(icon), null, Modifier.size(textIconSize()), tint = colors.onSurfaceVariant)
+                    Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = colors.onSurface)
                 }
-                Text(trailing, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                Text(trailing, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
             }
         } else {
             Row(m, horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm), verticalAlignment = Alignment.CenterVertically) {
-                Icon(painterResource(icon), null, Modifier.size(textIconSize()))
-                Text(title, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
-                Text(trailing, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                Icon(painterResource(icon), null, Modifier.size(textIconSize()), tint = colors.onSurfaceVariant)
+                Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = colors.onSurface)
+                Text(trailing, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
             }
         }
     }
-    Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = MaterialTheme.colorScheme.tertiaryContainer,
-        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-        modifier = Modifier.padding(vertical = 4.dp).fillMaxWidth(),
-    ) {
+    Box(Modifier.padding(vertical = 4.dp).fillMaxWidth()) {
         if (checked != null && onCheckedChange != null) {
             AdwamCheckRow(
                 checked = checked,

@@ -9,168 +9,134 @@ import com.materialkolor.dynamiccolor.ColorSpec
 import com.materialkolor.dynamiccolor.DynamicColor
 import com.materialkolor.dynamiccolor.MaterialDynamicColors
 import com.materialkolor.hct.Hct
-import com.materialkolor.palettes.TonalPalette
 import com.materialkolor.scheme.DynamicScheme
-import com.materialkolor.scheme.SchemeNeutral
-import com.materialkolor.scheme.SchemeTonalSpot
+import com.materialkolor.scheme.SchemeMonochrome
+import com.materialkolor.scheme.Variant
+import com.materialkolor.palettes.TonalPalette
 import kotlin.math.max
 
 /**
- * The Material colour scheme for [palette] in light or dark.
- *
- * With [greySurfaces] the palette keeps its accent roles but every surface, container and
- * outline is a pure neutral grey (chroma 0), for apps whose surfaces must not take on a hue.
+ * The colour themes, in picker order. The first is the default. The names are stored in
+ * settings, so they never change. Each theme is one seed colour run through the Material colour
+ * utilities ([MONOCHROME] with the monochrome variant, the rest with a tonal-spot variant that
+ * keeps the seed's own chroma). [WALLPAPER] has no seed: it uses the Android 12+ wallpaper colours
+ * and is Monochrome below Android 12.
  */
-fun colorSchemeFor(palette: HahoPalette, dark: Boolean, greySurfaces: Boolean = false): ColorScheme =
-    if (greySurfaces) {
-        // Grey surfaces from the seed pipeline; the accent roles stay the palette's own.
-        val baked = paletteTokens(palette, dark).toColorScheme(dark)
-        seedColorScheme(palette.seed, dark, greySurfaces = true, neutral = palette == HahoPalette.SLATE).copy(
-            primary = baked.primary,
-            onPrimary = baked.onPrimary,
-            primaryContainer = baked.primaryContainer,
-            onPrimaryContainer = baked.onPrimaryContainer,
-            inversePrimary = baked.inversePrimary,
-            surfaceTint = baked.surfaceTint,
-        )
-    } else {
-        paletteTokens(palette, dark).toColorScheme(dark)
+enum class ColorTheme(val seed: Color?) {
+    MONOCHROME(Color(0xFF000000)),
+    GREEN(Color(0xFF1B8A4B)),
+    BLUE(Color(0xFF1F5FBF)),
+    PURPLE(Color(0xFF6750A4)),
+    RED(Color(0xFFC62828)),
+    BURGUNDY(Color(0xFF7A1F3D)),
+    TEAL(Color(0xFF00616E)),
+    MOCHA(Color(0xFFA47864)),
+    SAND(Color(0xFFB8892B)),
+    INDIGO(Color(0xFF2F2A6B)),
+    SAGE(Color(0xFF8A9A7B)),
+    ROSE(Color(0xFFB5727E)),
+    LAVENDER(Color(0xFF9C8AC9)),
+    PEACH(Color(0xFFF2A07B)),
+    LILAC(Color(0xFFA07AA0)),
+    CORAL(Color(0xFFFF6F4A)),
+    WALLPAPER(null),
+    ;
+
+    companion object {
+        /** The default theme: the first in picker order. */
+        val Default: ColorTheme get() = entries.first()
+
+        /** The theme saved under [name]; any unknown or missing name gives [Default]. */
+        /** The themes built from a seed: every theme except [WALLPAPER]. */
+        val seeded: List<ColorTheme> get() = entries.filter { it.seed != null }
+
+        fun fromName(name: String?): ColorTheme = entries.firstOrNull { it.name == name } ?: Default
     }
+}
 
 /**
- * Chroma below which a seed is treated as grey and gets the neutral scheme variant (as Slate
- * does); above it, the tonal-spot variant.
+ * The Material colour scheme for [theme] in light or dark. [ColorTheme.WALLPAPER] needs a
+ * context (see [rememberHahoColorScheme]); here it gives Monochrome, as it does below Android 12.
  */
-const val NeutralSeedChroma: Double = 16.0
+fun colorSchemeFor(theme: ColorTheme, dark: Boolean): ColorScheme {
+    val seed = theme.seed ?: ColorTheme.MONOCHROME.seed!!
+    val monochrome = theme == ColorTheme.MONOCHROME || theme.seed == null
+    return schemeFromSeed(seed.toArgb(), dark, monochrome)
+}
 
 /**
- * Builds a full scheme from any seed colour, the same way the eight built-in palettes are
- * generated (tools/color/generate_scheme.mjs): Material tonal spot (neutral for grey seeds),
- * surfaces tinted faintly toward the seed's hue (chroma 4), container steps from a low-chroma
- * palette on that hue. Use it to give an app its own accent.
- *
- * @param neutral force the neutral variant; by default chosen from the seed's chroma.
- * @param greySurfaces make surfaces, containers and outlines pure grey (chroma 0).
+ * A tonal-spot scheme (light containers in light mode, dark in dark) whose primary keeps the seed's
+ * own chroma (at least 12), so red, coral, peach, rose and burgundy stay distinct; plain tonal spot
+ * would flatten them. Secondary, tertiary and neutral palettes keep the seed hue, so every colour of a theme stays in one family.
  */
-fun seedColorScheme(
-    seed: Color,
-    dark: Boolean,
-    greySurfaces: Boolean = false,
-    neutral: Boolean = Hct.fromInt(seed.toArgb()).chroma < NeutralSeedChroma,
-): ColorScheme = seedTokens(seed.toArgb(), dark, neutral, greySurfaces, surfaceOverride = null).toColorScheme(dark)
-
-/** Kotlin twin of build() in tools/color/generate_scheme.mjs. */
-internal fun seedTokens(
-    seedArgb: Int,
-    dark: Boolean,
-    neutral: Boolean,
-    greySurfaces: Boolean,
-    surfaceOverride: Int?,
-): ColorTokens {
-    val hct = Hct.fromInt(seedArgb)
-    val scheme: DynamicScheme = if (neutral) {
-        SchemeNeutral(hct, dark, 0.0, ColorSpec.SpecVersion.SPEC_2021)
-    } else {
-        SchemeTonalSpot(hct, dark, 0.0, ColorSpec.SpecVersion.SPEC_2021)
-    }
-    val m = MaterialDynamicColors()
-    fun DynamicColor.c() = Color(getArgb(scheme))
-
-    val surfaceArgb = surfaceOverride
-        ?: TonalPalette.fromHueAndChroma(hct.hue, if (greySurfaces) 0.0 else 4.0).tone(if (dark) 7 else 98)
-    val sHct = Hct.fromInt(surfaceArgb)
-    val n = TonalPalette.fromHueAndChroma(sHct.hue, if (greySurfaces) 0.0 else max(sHct.chroma, 2.0))
-    fun t(tone: Int) = Color(n.tone(tone))
-    val surface = Color(surfaceArgb)
-    val onSurface = t(if (dark) 90 else 10)
-
-    // Outlines follow the surfaces when they are grey, so no hue leaks into boundaries.
-    val outline = if (greySurfaces) t(if (dark) 60 else 50) else m.outline().c()
-    val outlineVariant = if (greySurfaces) t(if (dark) 30 else 80) else m.outlineVariant().c()
-    val onSurfaceVariant = if (greySurfaces) t(if (dark) 80 else 30) else m.onSurfaceVariant().c()
-
-    return ColorTokens(
-        primary = m.primary().c(),
-        onPrimary = m.onPrimary().c(),
-        primaryContainer = m.primaryContainer().c(),
-        onPrimaryContainer = m.onPrimaryContainer().c(),
-        inversePrimary = m.inversePrimary().c(),
-        secondary = m.secondary().c(),
-        onSecondary = m.onSecondary().c(),
-        secondaryContainer = m.secondaryContainer().c(),
-        onSecondaryContainer = m.onSecondaryContainer().c(),
-        tertiary = m.tertiary().c(),
-        onTertiary = m.onTertiary().c(),
-        tertiaryContainer = m.tertiaryContainer().c(),
-        onTertiaryContainer = m.onTertiaryContainer().c(),
-        error = m.error().c(),
-        onError = m.onError().c(),
-        errorContainer = m.errorContainer().c(),
-        onErrorContainer = m.onErrorContainer().c(),
-        background = surface,
-        onBackground = onSurface,
-        surface = surface,
-        onSurface = onSurface,
-        surfaceVariant = t(if (dark) 22 else 90),
-        onSurfaceVariant = onSurfaceVariant,
-        surfaceTint = m.surfaceTint().c(),
-        inverseSurface = t(if (dark) 90 else 20),
-        inverseOnSurface = t(if (dark) 20 else 95),
-        outline = outline,
-        outlineVariant = outlineVariant,
-        scrim = m.scrim().c(),
-        surfaceBright = if (dark) t(24) else surface,
-        surfaceDim = if (dark) surface else t(87),
-        surfaceContainerLowest = t(if (dark) 4 else 100),
-        surfaceContainerLow = t(if (dark) 10 else 96),
-        surfaceContainer = t(if (dark) 12 else 94),
-        surfaceContainerHigh = t(if (dark) 17 else 92),
-        surfaceContainerHighest = t(if (dark) 22 else 90),
+private fun tonalSpotScheme(hct: Hct, dark: Boolean): DynamicScheme {
+    val primaryChroma = max(hct.chroma, 12.0)
+    return DynamicScheme(
+        sourceColorHct = hct,
+        variant = Variant.TONAL_SPOT,
+        isDark = dark,
+        contrastLevel = 0.0,
+        specVersion = ColorSpec.SpecVersion.SPEC_2021,
+        primaryPalette = TonalPalette.fromHueAndChroma(hct.hue, primaryChroma),
+        secondaryPalette = TonalPalette.fromHueAndChroma(hct.hue, (primaryChroma / 3).coerceIn(12.0, 24.0)),
+        tertiaryPalette = TonalPalette.fromHueAndChroma(hct.hue, 24.0),
+        neutralPalette = TonalPalette.fromHueAndChroma(hct.hue, 6.0),
+        neutralVariantPalette = TonalPalette.fromHueAndChroma(hct.hue, 8.0),
     )
 }
 
-internal fun ColorTokens.toColorScheme(dark: Boolean): ColorScheme = if (dark) {
-    darkColorScheme(
-        primary = primary, onPrimary = onPrimary,
-        primaryContainer = primaryContainer, onPrimaryContainer = onPrimaryContainer,
-        inversePrimary = inversePrimary,
-        secondary = secondary, onSecondary = onSecondary,
-        secondaryContainer = secondaryContainer, onSecondaryContainer = onSecondaryContainer,
-        tertiary = tertiary, onTertiary = onTertiary,
-        tertiaryContainer = tertiaryContainer, onTertiaryContainer = onTertiaryContainer,
-        background = background, onBackground = onBackground,
-        surface = surface, onSurface = onSurface,
-        surfaceVariant = surfaceVariant, onSurfaceVariant = onSurfaceVariant,
-        surfaceTint = surfaceTint,
-        inverseSurface = inverseSurface, inverseOnSurface = inverseOnSurface,
-        error = error, onError = onError,
-        errorContainer = errorContainer, onErrorContainer = onErrorContainer,
-        outline = outline, outlineVariant = outlineVariant, scrim = scrim,
-        surfaceBright = surfaceBright, surfaceContainer = surfaceContainer,
-        surfaceContainerHigh = surfaceContainerHigh, surfaceContainerHighest = surfaceContainerHighest,
-        surfaceContainerLow = surfaceContainerLow, surfaceContainerLowest = surfaceContainerLowest,
-        surfaceDim = surfaceDim,
-    )
-} else {
-    lightColorScheme(
-        primary = primary, onPrimary = onPrimary,
-        primaryContainer = primaryContainer, onPrimaryContainer = onPrimaryContainer,
-        inversePrimary = inversePrimary,
-        secondary = secondary, onSecondary = onSecondary,
-        secondaryContainer = secondaryContainer, onSecondaryContainer = onSecondaryContainer,
-        tertiary = tertiary, onTertiary = onTertiary,
-        tertiaryContainer = tertiaryContainer, onTertiaryContainer = onTertiaryContainer,
-        background = background, onBackground = onBackground,
-        surface = surface, onSurface = onSurface,
-        surfaceVariant = surfaceVariant, onSurfaceVariant = onSurfaceVariant,
-        surfaceTint = surfaceTint,
-        inverseSurface = inverseSurface, inverseOnSurface = inverseOnSurface,
-        error = error, onError = onError,
-        errorContainer = errorContainer, onErrorContainer = onErrorContainer,
-        outline = outline, outlineVariant = outlineVariant, scrim = scrim,
-        surfaceBright = surfaceBright, surfaceContainer = surfaceContainer,
-        surfaceContainerHigh = surfaceContainerHigh, surfaceContainerHighest = surfaceContainerHighest,
-        surfaceContainerLow = surfaceContainerLow, surfaceContainerLowest = surfaceContainerLowest,
-        surfaceDim = surfaceDim,
-    )
+private fun schemeFromSeed(seedArgb: Int, dark: Boolean, monochrome: Boolean): ColorScheme {
+    val hct = Hct.fromInt(seedArgb)
+    val scheme: DynamicScheme = if (monochrome) {
+        SchemeMonochrome(hct, dark, 0.0, ColorSpec.SpecVersion.SPEC_2021)
+    } else {
+        tonalSpotScheme(hct, dark)
+    }
+    val m = MaterialDynamicColors()
+    fun DynamicColor.c() = Color(getArgb(scheme))
+    return if (dark) {
+        darkColorScheme(
+            primary = m.primary().c(), onPrimary = m.onPrimary().c(),
+            primaryContainer = m.primaryContainer().c(), onPrimaryContainer = m.onPrimaryContainer().c(),
+            inversePrimary = m.inversePrimary().c(),
+            secondary = m.secondary().c(), onSecondary = m.onSecondary().c(),
+            secondaryContainer = m.secondaryContainer().c(), onSecondaryContainer = m.onSecondaryContainer().c(),
+            tertiary = m.tertiary().c(), onTertiary = m.onTertiary().c(),
+            tertiaryContainer = m.tertiaryContainer().c(), onTertiaryContainer = m.onTertiaryContainer().c(),
+            background = m.background().c(), onBackground = m.onBackground().c(),
+            surface = m.surface().c(), onSurface = m.onSurface().c(),
+            surfaceVariant = m.surfaceVariant().c(), onSurfaceVariant = m.onSurfaceVariant().c(),
+            surfaceTint = m.surfaceTint().c(),
+            inverseSurface = m.inverseSurface().c(), inverseOnSurface = m.inverseOnSurface().c(),
+            error = m.error().c(), onError = m.onError().c(),
+            errorContainer = m.errorContainer().c(), onErrorContainer = m.onErrorContainer().c(),
+            outline = m.outline().c(), outlineVariant = m.outlineVariant().c(), scrim = m.scrim().c(),
+            surfaceBright = m.surfaceBright().c(), surfaceDim = m.surfaceDim().c(),
+            surfaceContainerLowest = m.surfaceContainerLowest().c(), surfaceContainerLow = m.surfaceContainerLow().c(),
+            surfaceContainer = m.surfaceContainer().c(), surfaceContainerHigh = m.surfaceContainerHigh().c(),
+            surfaceContainerHighest = m.surfaceContainerHighest().c(),
+        )
+    } else {
+        lightColorScheme(
+            primary = m.primary().c(), onPrimary = m.onPrimary().c(),
+            primaryContainer = m.primaryContainer().c(), onPrimaryContainer = m.onPrimaryContainer().c(),
+            inversePrimary = m.inversePrimary().c(),
+            secondary = m.secondary().c(), onSecondary = m.onSecondary().c(),
+            secondaryContainer = m.secondaryContainer().c(), onSecondaryContainer = m.onSecondaryContainer().c(),
+            tertiary = m.tertiary().c(), onTertiary = m.onTertiary().c(),
+            tertiaryContainer = m.tertiaryContainer().c(), onTertiaryContainer = m.onTertiaryContainer().c(),
+            background = m.background().c(), onBackground = m.onBackground().c(),
+            surface = m.surface().c(), onSurface = m.onSurface().c(),
+            surfaceVariant = m.surfaceVariant().c(), onSurfaceVariant = m.onSurfaceVariant().c(),
+            surfaceTint = m.surfaceTint().c(),
+            inverseSurface = m.inverseSurface().c(), inverseOnSurface = m.inverseOnSurface().c(),
+            error = m.error().c(), onError = m.onError().c(),
+            errorContainer = m.errorContainer().c(), onErrorContainer = m.onErrorContainer().c(),
+            outline = m.outline().c(), outlineVariant = m.outlineVariant().c(), scrim = m.scrim().c(),
+            surfaceBright = m.surfaceBright().c(), surfaceDim = m.surfaceDim().c(),
+            surfaceContainerLowest = m.surfaceContainerLowest().c(), surfaceContainerLow = m.surfaceContainerLow().c(),
+            surfaceContainer = m.surfaceContainer().c(), surfaceContainerHigh = m.surfaceContainerHigh().c(),
+            surfaceContainerHighest = m.surfaceContainerHighest().c(),
+        )
+    }
 }

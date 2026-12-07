@@ -4,7 +4,7 @@ import android.content.res.Configuration
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import id.haho.design.glass.GlassBackdrop
-import id.haho.design.theme.HahoPalette
+import id.haho.design.theme.ColorTheme
 import id.haho.design.theme.HahoTheme
 import id.haho.design.theme.ThemeMode
 
@@ -23,12 +23,12 @@ annotation class HahoPreviews
 /** Wraps preview content in [HahoTheme] over the glass backdrop. */
 @Composable
 fun HahoPreviewSurface(
-    palette: HahoPalette = HahoPalette.Default,
+    colorTheme: ColorTheme = ColorTheme.Default,
     themeMode: ThemeMode = ThemeMode.SYSTEM,
     glass: Boolean = true,
     content: @Composable () -> Unit,
 ) {
-    HahoTheme(palette = palette, themeMode = themeMode, glass = glass) {
+    HahoTheme(colorTheme = colorTheme, themeMode = themeMode, glass = glass) {
         GlassBackdrop { content() }
     }
 }

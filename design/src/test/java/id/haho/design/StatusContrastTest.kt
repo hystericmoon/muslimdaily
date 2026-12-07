@@ -4,9 +4,8 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import id.haho.design.glass.glassColors
-import id.haho.design.theme.HahoPalette
+import id.haho.design.theme.ColorTheme
 import id.haho.design.theme.colorSchemeFor
-import id.haho.design.theme.seedColorScheme
 import id.haho.design.theme.statusColors
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -14,7 +13,7 @@ import org.junit.Test
 /**
  * WCAG 2.2 AA (4.5:1) for the status colours as text on every surface they can sit on: the opaque
  * surface steps, glass cards over each backdrop extreme, the bare backdrop, and sheets over black
- * and white. Every palette, light and dark, glass on and off, grey surfaces and the sample seeds.
+ * and white. Every colour theme, light and dark, glass on and off.
  */
 class StatusContrastTest {
 
@@ -49,16 +48,9 @@ class StatusContrastTest {
     private fun assertNone() =
         assertTrue(failures.joinToString("\n", prefix = "${failures.size} failing pairs:\n"), failures.isEmpty())
 
-    @Test fun palettesMeetAa() {
-        for (p in HahoPalette.entries) for (dark in listOf(false, true)) for (grey in listOf(false, true)) {
-            verify(colorSchemeFor(p, dark, greySurfaces = grey), dark, p.name + if (grey) " grey" else "")
-        }
-        assertNone()
-    }
-
-    @Test fun customSeedsMeetAa() {
-        for (seed in SampleSeeds) for (dark in listOf(false, true)) {
-            verify(seedColorScheme(seed, dark), dark, "seed $seed")
+    @Test fun colorThemesMeetAa() {
+        for (t in ColorTheme.seeded) for (dark in listOf(false, true)) {
+            verify(colorSchemeFor(t, dark), dark, t.name)
         }
         assertNone()
     }

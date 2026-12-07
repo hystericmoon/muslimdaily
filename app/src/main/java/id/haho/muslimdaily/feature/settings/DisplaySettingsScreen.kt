@@ -2,7 +2,6 @@ package id.haho.muslimdaily.feature.settings
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.Surface
-import android.os.Build
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -103,24 +102,17 @@ fun DisplaySettingsContent(settings: AppSettings, update: (SettingsEditor.() -> 
                 SwitchRow(
                     title = stringResource(R.string.display_glass),
                     summary = stringResource(R.string.display_glass_summary),
-                    checked = settings.glassEffect,
-                    onCheckedChange = { v -> update { glassEffect = v } },
+                    // "Reduce transparency" is the glass setting turned around.
+                    checked = !settings.glassEffect,
+                    onCheckedChange = { v -> update { glassEffect = !v } },
                 )
             }
         }
         item {
-            SettingsGroup(stringResource(R.string.display_palette)) {
-                PalettePicker(
-                    selected = settings.palette,
-                    enabled = !settings.dynamicColor,
-                    onSelect = { p -> update { palette = p } },
-                )
-                SwitchRow(
-                    title = stringResource(R.string.display_dynamic_color),
-                    summary = stringResource(R.string.display_dynamic_color_summary),
-                    checked = settings.dynamicColor,
-                    enabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
-                    onCheckedChange = { v -> update { dynamicColor = v } },
+            SettingsGroup(stringResource(R.string.display_color_theme)) {
+                ColorThemePicker(
+                    selected = settings.colorTheme,
+                    onSelect = { t -> update { colorTheme = t } },
                 )
             }
         }

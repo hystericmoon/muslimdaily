@@ -219,7 +219,7 @@
     <string name="settings_kw_location">gps, city, saved places, home, work, place name, search city, current location, manual, geonames</string>
     <string name="settings_kw_reminders">adhan, azan, morning adhkar, evening adhkar, before sleep, friday, jumuah, voluntary fasting, monday thursday, islamic dates, ramadan, notifications, sound, silent, do not disturb, remind before prayer, nearest mosque, lock screen, exact alarm, memorization review, widget</string>
     <string name="settings_kw_island">pill, card, camera, notch, prayer alert, glow, size, height, width, position, opacity, landscape, display over other apps, overlay, countdown, beta</string>
-    <string name="settings_kw_display">theme, dark, light, system, color, colour, palette, dynamic color, glass effect, arabic text size, arabic font, naskh, scheherazade, amiri, translation, indonesian, english, transliteration, latin, phrase layout, phrase, app language, widget, background opacity, player, progress line</string>
+    <string name="settings_kw_display">theme, dark, light, system, color, colour, colour theme, wallpaper colours, reduce transparency, transparency, arabic text size, arabic font, naskh, scheherazade, amiri, translation, indonesian, english, transliteration, latin, phrase layout, phrase, app language, widget, background opacity, player, progress line</string>
     <string name="settings_kw_audio">speed, reciter, qari, playback, reading mode, auto advance, vibration, haptics, memorization, pause, repeat, loop, memorization speed, pause length, automatic, manual</string>
     <string name="settings_kw_my_sets">backup, restore, export, import, file, my sets, memorization, checklist, settings, new phone, drive</string>
     <string name="settings_kw_checklist_history">checklist, history, cleared every day, privacy, never shared</string>
@@ -632,19 +632,27 @@
     <string name="display_theme_system">System</string>
     <string name="display_theme_light">Light</string>
     <string name="display_theme_dark">Dark</string>
-    <string name="display_dynamic_color">Dynamic color</string>
-    <string name="display_palette">Color</string>
-    <string name="display_palette_dynamic_note">Turn off dynamic color to choose a theme color.</string>
-    <string name="palette_teal">Zellige</string>
-    <string name="palette_navy">Sogan Indigo</string>
-    <string name="palette_forest">Emerald</string>
-    <string name="palette_slate">Stone</string>
-    <string name="palette_olive">Olive</string>
-    <string name="palette_rose">Rose</string>
-    <string name="palette_lavender">Violet</string>
-    <string name="palette_peach">Terracotta</string>
-    <string name="display_glass">Glass effect</string>
-    <string name="display_glass_summary">Cards, buttons and panels look like frosted glass. Turn off for a plain look.</string>
+    <string name="display_color_theme">Colour</string>
+    <string name="color_theme_monochrome">Monochrome</string>
+    <string name="color_theme_green">Green</string>
+    <string name="color_theme_blue">Blue</string>
+    <string name="color_theme_purple">Purple</string>
+    <string name="color_theme_red">Red</string>
+    <string name="color_theme_burgundy">Burgundy</string>
+    <string name="color_theme_teal">Teal</string>
+    <string name="color_theme_mocha">Mocha</string>
+    <string name="color_theme_sand">Sand gold</string>
+    <string name="color_theme_indigo">Night indigo</string>
+    <string name="color_theme_sage">Sage</string>
+    <string name="color_theme_rose">Dusty rose</string>
+    <string name="color_theme_lavender">Lavender</string>
+    <string name="color_theme_peach">Peach</string>
+    <string name="color_theme_lilac">Lilac</string>
+    <string name="color_theme_coral">Coral</string>
+    <string name="color_theme_wallpaper">Wallpaper colours</string>
+    <string name="color_theme_selected">selected</string>
+    <string name="display_glass">Reduce transparency</string>
+    <string name="display_glass_summary">Bars and sheets appear solid</string>
     <string name="display_widget">Home screen widgets</string>
     <string name="display_widget_opacity">Background opacity</string>
     <string name="display_widget_opacity_note">Lower lets more of the wallpaper show through. At %1$d%% or more, text stays easy to read on any wallpaper.</string>
@@ -652,7 +660,6 @@
     <string name="display_widget_text">Text colour</string>
     <string name="display_widget_text_light">Light</string>
     <string name="display_widget_text_dark">Dark</string>
-    <string name="display_dynamic_color_summary">Follow wallpaper colors (Android 12+). Off by default to keep text contrast.</string>
 
     <!-- Methodology -->
     <string name="methodology_scope_title">Scope</string>
