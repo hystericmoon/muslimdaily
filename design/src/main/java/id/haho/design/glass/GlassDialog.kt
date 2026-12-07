@@ -165,7 +165,7 @@ fun GlassAlertDialog(
                     .pointerInput(Unit) { detectTapGestures { } }
                     .then(modifier),
             ) {
-                val glass = if (painter != null) {
+                val glass = if (painter != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                     Modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawBehind {
                         with(painter) { drawGlass(LiquidGlassMaterial.Dialog, dark, GlassDialogCorner.toPx(), paneOnScreen, scale.value) }
                     }
