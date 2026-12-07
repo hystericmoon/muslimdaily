@@ -557,7 +557,7 @@ private fun DockLensGlass(backdrop: com.kyant.backdrop.backdrops.LayerBackdrop, 
     val colors = MaterialTheme.colorScheme
     // A lens that holds a label is a wide pill: magnifying it pushes the icon and the label's end into
     // the bent rim, so the pill shows the tab at its own size with a thinner rim.
-    val pill = horizontal && extent > DockDefaults.InactiveTab * 1.1f
+    val pill = horizontal && extent - DockDefaults.OptionGap > DockDefaults.InactiveTab * 1.1f
     val magnify = if (pill) 1f else DockDefaults.Magnify
     val bend = if (pill) 4.dp else 9.dp
     Box(Modifier.lensSlot(horizontal, extent)) {
