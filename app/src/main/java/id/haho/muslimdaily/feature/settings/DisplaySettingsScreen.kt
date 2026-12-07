@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.settings
 
+import id.haho.design.glass.GlassRadio
 import id.haho.design.glass.dockBottom
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.Surface
@@ -17,7 +18,6 @@ import id.haho.muslimdaily.core.designsystem.theme.ArabicFont
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.Alignment
 import androidx.compose.runtime.remember
-import androidx.compose.material3.RadioButton
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.width
@@ -235,7 +235,7 @@ private fun ArabicFontPicker(selected: ArabicFont, scale: Float, onSelect: (Arab
                     .padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                RadioButton(selected = isSelected, onClick = null)
+                GlassRadio(selected = isSelected, onClick = null)
                 Spacer(Modifier.width(HahoTheme.spacing.md))
                 Column(Modifier.weight(1f)) {
                     Text(font.displayName(), style = MaterialTheme.typography.bodyLarge)

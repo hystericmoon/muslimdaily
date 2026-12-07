@@ -274,14 +274,15 @@ Shared glass shader numbers (all canvas controls): controls/glass/runtime.ts:140
 - Height spring is stepped per frame with dt clamped to 1/30 s (:428); goal = 48 + results height when open (:407); held at >= 0.85*48 px even if it overshoots (:432).
 - Typing while droplets out: field waits meltMs 91 ms before opening (:142).
 - Row style: min-h-11 rows, gap-3, rounded-2xl, px 10, py 6; label 15 px medium; description 12 px (opacity 0.6); layer label 12 px opacity 0.5 (:175-182).
-- Adwam today: `WaslSearchField` (WaslSearch.kt:70) is a 56 dp Surface pill with its own focus morph (corners 28 dp -> 20 dp, scale 1.02, colour lerp surfaceContainerHigh -> surfaceContainerHighest, outlineVariant -> outline) via `rememberMorph` (WE/design/src/main/java/id/haho/design/motion/Liquid.kt:131); that morph is Adwam's own, not from the library (the library field has no focus animation).
+- Android (done): `WaslSearchField` is a 48 dp pill in `glassFieldSurface` (tint 0.74, blur 3.5 dp). The clear button is a separate round glass droplet that pinches off the field end while text exists (room 48 + 8 dp), on dropletOut (k25, 0.72) and dropletIn (k169, 0.7) springs; its cross arrives 0.7 to 0.99 of the way, scale from 0.4. Not 1:1: no metaball neck, no results layers/bud-off, no marquee, no height spring, no mirror/caustic shader. Reduced motion: drop lands at once. `WaslSearchButton` and the Memorize picker search use the same look.
+- Before this port: `WaslSearchField` (WaslSearch.kt:70) was a 56 dp Surface pill with its own focus morph (corners 28 dp -> 20 dp, scale 1.02, colour lerp surfaceContainerHigh -> surfaceContainerHighest, outlineVariant -> outline) via `rememberMorph` (WE/design/src/main/java/id/haho/design/motion/Liquid.kt:131); that morph is Adwam's own, not from the library (the library field has no focus animation).
 
 ## Input details
 - Source: LG/glass-input.tsx. Line numbers above for the shake (:122), error (:129), springCurve (:142-152), cross/droplet transitions (:277,:294) were checked in source.
 - Clear button: pinches off the field end as a droplet while text exists; width of room = height*1.25 - pad/2 (:277). Droplet melts back in only when text is gone.
 - Spring for error pill is motion's `bounce`/`visualDuration`: stiffness = (2*pi/(1.2*visualDuration))^2 = 685.4; damping = 2*(1-bounce)*sqrt(stiffness) = 41.9; mass 1 (:138-141). ratio = 0.8.
 - Error pill classes: rounded-full, px 14, py 6, text 14 px, tracking 0.02em, backdrop blur 3 px (:245 relative + 199).
-- Android: Adwam `HahoTextField` is Material `OutlinedTextField` (shape medium 16 dp per its doc, TextField.kt:12-17), not a glass pill. No Adwam error-pill composable found.
+- Android (done): `HahoTextField` is a `BasicTextField` in a glass field (`glassFieldSurface`: tint 0.74, blur 3.5 dp, the three tiers; pill when one line, 24 dp corners when taller). 1:1: tint, blur, shake, error pill colours, padding and 14 sp tracking 0.02em, pill-in spring (685.4, 0.8), pill-out (300 ms, up 20, scale 1.4). Not 1:1: no blur on the pill enter/exit, no clear droplet (no callback), pill stays while the value is wrong (library hides after 2 s), no 0.6 opacity on slots or 50% hint (WCAG), label sits above the field (library has none), added focus ring (2 dp primary) and error ring (1.5 dp), no mirror/caustic/saturation shader.
 
 ## Not in source / open
 - Corner radius for the Switch/Slider thumb is derived: radius = min(lerp(rest.h/2, cornerRadius, press), min(hx,hy)-1) (physics.ts:132). Switch cornerRadius 999, Slider 126.
@@ -289,3 +290,6 @@ Shared glass shader numbers (all canvas controls): controls/glass/runtime.ts:140
 - Hover state for Switch/Checkbox/Slider thumb: not in source (HOVER_X/HOVER_Y springs exist in physics.ts:38-39 but are not used by these three components).
 - `useGlassCanvas` (imported by all three) is not in lg-src; its details (e.g. how `unit`/redraw loop work) are "not in source". The runtime it calls is runtime.ts.
 - Several "line" numbers for glass-search.tsx lines >= 330 were computed as (grep line in sed 330..688) + 329; for glass-input.tsx lines >= 200 as +199. The ones I re-checked: input :277, :290, :294, :325; search :550, :157.
+
+## GlassRadio (not in source)
+- The library has no radio. `GlassRadio` (GlassControls.kt) is the round `GlassCheckbox`: same well, 1.5 dp unselected ring (WCAG), accent fill (omega 18, zeta 1), dot (0.19 of the size) growing with the fill, clear glass cap swelling 1.18x on press (press omega 16, zeta 0.6). Replaces Material `RadioButton` in SettingsComponents, DisplaySettingsScreen, PrayerSettingsScreen. Rows keep `selectable(role = Role.RadioButton)`; the radio is display-only (`onClick = null`).

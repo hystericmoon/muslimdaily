@@ -10,6 +10,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.blur
@@ -52,12 +53,14 @@ fun Modifier.glassSurface(
     shape: Shape,
     tier: GlassTier = LocalGlassTier.current,
     tintAlpha: Float = GlassTintAlpha,
+    blurRadius: Dp = BlurRadius,
+    elevation: Dp = Elevation,
 ): Modifier {
     val container = MaterialTheme.colorScheme.surfaceContainer
     val backdrop = LocalGlassBackdrop.current
     val dark = HahoTheme.isDark
     val shadowColor = Color.Black.copy(alpha = if (dark) 0.30f else 0.14f)
-    val withShadow = this.shadow(Elevation, shape, clip = false, ambientColor = shadowColor, spotColor = shadowColor)
+    val withShadow = this.shadow(elevation, shape, clip = false, ambientColor = shadowColor, spotColor = shadowColor)
     val rim = Modifier.border(1.dp, glassRim(dark), shape)
     if (tier == GlassTier.SOLID || backdrop == null) {
         return withShadow.background(container, shape).then(rim)
@@ -68,7 +71,7 @@ fun Modifier.glassSurface(
             backdrop = backdrop,
             shape = { shape },
             effects = {
-                blur(BlurRadius.toPx())
+                blur(blurRadius.toPx())
                 if (lens) lens(LensHeight.toPx(), LensAmount.toPx())
             },
             highlight = null,
@@ -162,3 +165,11 @@ fun Modifier.glassButtonSurface(
     }
     return surfaced.background(highlight, shape).then(rimModifier)
 }
+
+/** Library field glass (GlassSearch and GlassInput): tint 0.74, blur 3.5 px (glass-search.tsx:249-250, glass-input.tsx:180-181). */
+const val GlassFieldTintAlpha = 0.74f
+
+/** The glass of a search or input field: [glassSurface] at the library's tint and blur, with the small field shadow. */
+@Composable
+fun Modifier.glassFieldSurface(shape: Shape, tier: GlassTier = LocalGlassTier.current): Modifier =
+    glassSurface(shape, tier, tintAlpha = GlassFieldTintAlpha, blurRadius = 3.5.dp, elevation = 2.dp)
