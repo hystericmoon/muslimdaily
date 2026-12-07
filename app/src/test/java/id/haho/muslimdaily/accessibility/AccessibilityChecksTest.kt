@@ -9,6 +9,8 @@ import com.github.takahirom.roborazzi.RoborazziATFAccessibilityChecker
 import com.github.takahirom.roborazzi.checkRoboAccessibility
 import com.google.android.apps.common.testing.accessibility.framework.AccessibilityCheckPreset
 import id.haho.design.glass.GlassBackdrop
+import id.haho.design.glass.GlassTier
+import id.haho.muslimdaily.screenshots.DockScene
 import id.haho.design.theme.ThemeMode
 import id.haho.muslimdaily.audio.PlaybackState
 import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
@@ -77,6 +79,13 @@ class AccessibilityChecksTest {
     @Test fun today() = check { TodayScreen(TodayPreviewData.ready(), TodayActions()) }
 
     @Test fun todayDark() = check(ThemeMode.DARK) { TodayScreen(TodayPreviewData.ready(), TodayActions()) }
+
+    /** The floating dock (icons only): tab targets, names and contrast, over Today, light and dark. */
+    @Test fun dock() = check { DockScene(GlassTier.LENS) }
+
+    @Test fun dockDark() = check(ThemeMode.DARK) { DockScene(GlassTier.BLUR) }
+
+    @Test fun dockSolid() = check { DockScene(GlassTier.SOLID) }
 
     private val salatTiles = SalatTiles(LocalDate.of(2026, 10, 21), 295, emptyList())
 

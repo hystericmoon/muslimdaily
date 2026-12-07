@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.settings
 
+import id.haho.design.glass.dockBottom
 import id.haho.design.glass.GlassAlertDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -66,7 +67,7 @@ fun AboutRoute(onBack: () -> Unit) {
 fun AboutContent(versionName: String = BuildConfig.VERSION_NAME) {
     val context = LocalContext.current
     var shown by remember { mutableStateOf<License?>(null) }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = HahoTheme.spacing.xxl)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         SettingsGroup(null, Modifier.padding(top = HahoTheme.spacing.md)) {
             Column(
                 Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg),

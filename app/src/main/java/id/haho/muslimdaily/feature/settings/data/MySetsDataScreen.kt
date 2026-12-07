@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.settings.data
 
+import id.haho.design.glass.dockBottom
 import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.glass.GlassButton
 import android.content.Context
@@ -105,7 +106,7 @@ fun MySetsDataContent(
     onBackup: () -> Unit = {},
     onRestore: () -> Unit = {},
 ) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = HahoTheme.spacing.xxl)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         SettingsGroup(stringResource(R.string.backup_title)) {
             Column(
                 Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg),

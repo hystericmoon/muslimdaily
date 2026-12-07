@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.settings
 
+import id.haho.design.glass.dockBottom
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
@@ -32,7 +33,7 @@ fun AudioSettingsRoute(onBack: () -> Unit, viewModel: SettingsViewModel = hiltVi
 
 @Composable
 fun AudioSettingsContent(settings: AppSettings, update: (SettingsEditor.() -> Unit) -> Unit) {
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = HahoTheme.spacing.xxl)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         item {
             SettingsGroup(stringResource(R.string.settings_audio_playback)) {
                 val title = stringResource(R.string.settings_audio_speed)

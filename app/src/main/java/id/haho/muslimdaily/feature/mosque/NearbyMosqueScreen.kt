@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.mosque
 
+import id.haho.design.glass.dockBottom
 import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -187,7 +188,7 @@ private fun MosqueList(state: MosqueUiState.Ready, header: MosqueHeader?, canOpe
     val gutter = HahoTheme.dimens.screenGutter
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(bottom = HahoTheme.spacing.xxl),
+        contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
         header?.let { h ->

@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.settings
 
+import id.haho.design.glass.dockBottom
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -186,7 +187,7 @@ fun RemindersContent(
     }
     fun inGroup(key: String): (SettingsEditor.() -> Unit) -> Unit = { block -> lastGroup = key; update(block) }
     fun titleFocus(key: String) = Modifier.focusRequester(groupFocus.getValue(key)).focusable()
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = HahoTheme.spacing.xxl)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         // Stable keys: when a permission card goes away, the groups below keep their identity, so
         // TalkBack's focus stays where it was instead of jumping back to the top.
         item(key = "intro") {

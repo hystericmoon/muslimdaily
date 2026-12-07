@@ -77,3 +77,21 @@ fun Modifier.glassSurface(
         )
         .then(rim)
 }
+
+/**
+ * The backdrop for a screen's content: it records the page colour under the content, so the blurred
+ * layer is opaque. Without that the layer is clear where nothing is drawn and the real, sharp content
+ * under a glass surface shows through its tint.
+ */
+@Composable
+fun rememberGlassBackdrop(): com.kyant.backdrop.backdrops.LayerBackdrop {
+    val base = Glass.colors.base
+    val onDraw = androidx.compose.runtime.remember(base) {
+        val draw: androidx.compose.ui.graphics.drawscope.ContentDrawScope.() -> Unit = {
+            drawRect(base)
+            drawContent()
+        }
+        draw
+    }
+    return com.kyant.backdrop.backdrops.rememberLayerBackdrop(onDraw = onDraw)
+}
