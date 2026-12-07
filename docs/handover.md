@@ -7,11 +7,21 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 7 Dec 2026 (local Mac session: #346-#357 merged, 1.30.0 release PR updated).
+Last updated: 7 Dec 2026 (glass port: #359-#370 merged or merging; 1.30.0 still on hold).
 
 ## In flight
 
 - **1.30.0 ON HOLD (owner, 7 Dec): do not ship. The owner wants the app perfect first.** Release PR #348 is a draft; ask the owner what to fix next.
+- **Glass port, 7 Dec (1.30.0 still ON HOLD; #348 stays draft; never merge #348 without the owner's yes; the owner wants the app "perfect" first)**:
+  - Merged: #359 details, #360 chrome (one date card, mark top-left, place chip and gear apart, one-row top bar), #361 soft glow and fine grain background, #362 faster CI (PRs build sideload only; test forks only on CI), #363 dock single label, pill lens, subtle current-card border, stronger glow with per-theme contrast cap, #365 GlassSwitch/GlassCheckbox/GlassSlider, #367 Liquid Glass material (AGSL, Android 13+) + GlassDialog + MIT credit in About + `docs/liquid-glass-port.md`, #368 top bar back/action buttons on the 16dp gutter, #370 GlassMenu 1:1.
+  - Merged: #369 dock/tabs LiquidLens motion (56dp tabs, 64dp capsule). Its lens once stuck swollen on the A55: a snap from appear()/reset() interrupted the open/close driver's animation and the uncaught interruption ended the driver. Fixed: each open/close runs in its own child coroutine, plus a kick counter. Owner has not yet confirmed the fix on device.
+  - Last to merge: #364 buttons (sizes, press grow, press light, badge, GlassActionButton droplet/pending/success, GlassButtonGroup) now also carries #366 GlassToast 1:1 + partial input/search/accordion, so both land in one merge.
+  - Source: liquidglass.onemorethink.dev, github.com/bilalgursen/liquid-glass, MIT. Credit required in About (done in #367).
+  - Not 1:1 yet: dialog rim mirror, 0.1px dark outline, alert width, library button looks in dialogs; glass is a still snapshot taken when the dialog opens; light theme of the glass unchecked; switch/slider lens does not refract; menu frosted material and trigger label handover; toast page-lean, blur-away, open-list view; input still Material outlined; search has no droplets; dock label recolour clip and lens width while dragging; button droplet bridge is an approximation; Popover/Select/Dropdown not ported (Adwam has none).
+  - Device checks open: Android 8 and Android 12 emulators (SOLID and BLUR tiers), TalkBack on the dock, light theme on all new glass.
+  - Owner's notes: `notes-1-30-0.md` in the owner's project folder, items 1-12.
+  - Working rules: build sideload locally and `adb install` to the owner's A55 (serial RRCX5049JQF) instead of waiting for CI; one Gradle at a time (wait while `./gradlew --status` shows BUSY, no pgrep, no `--stop` while helpers build); a branch made before a fix can bring old bugs back on device, so merge origin/main before building for the owner; screenshot PNG conflicts: keep the branch side, CI re-records.
+  - Next: update the What's New lines and #348 for all of the above, then the device checks, then ask the owner before shipping.
 - **1.30.0 contents (7 Dec)**: plan in `docs/plan-1.30.0.md`. All steps merged: 1-3 (#334-#336), dock #337, Shalat tab #338, quieter Today #339, floating pieces #340, Expressive 8a #342, 8c #343, 8b #345, 8d #346, tab speed #344.
   - More merged after the plan (7 Dec): Google Sans Flex font #349 (OFL, file unmodified), CI fix #350, island removed #351 (replaced by the separate app Ufuq; old `island_*` keys dropped on write and skipped on restore), Duas #352, Today bento #353, Prayer tab #354, dock grey-square fix #355 (no ripple on dock slots), squircle corners and glass buttons #356, glass on every remaining button incl. dialogs and tips #357.
   - Release PR `claude/release-1-30-0` (#348): versionCode 75, versionName 1.30.0, main merged in, what's-new covers all of the above (14 lines), unused imports removed from `Scaffolding.kt`. Gate passed locally. **Merging publishes the release: needs the owner's yes.** After merge: `docs/history.md` "Shipped" entry.
