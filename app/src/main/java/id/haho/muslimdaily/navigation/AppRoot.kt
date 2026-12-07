@@ -39,6 +39,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.kyant.backdrop.backdrops.layerBackdrop
+import id.haho.design.glass.glowBackground
 import id.haho.design.glass.rememberGlassBackdrop
 import id.haho.design.glass.DockDefaults
 import id.haho.design.glass.DockItem
@@ -128,6 +129,7 @@ fun AppRoot(
                     modifier = Modifier
                         .fillMaxSize()
                         .layerBackdrop(glassBackdrop)
+                        .glowBackground() // inside the recorded layer, so the glass refracts it
                         .then(if (side && !immersive) Modifier.padding(start = DockDefaults.startCover(systemStart)) else Modifier),
                 )
             }
