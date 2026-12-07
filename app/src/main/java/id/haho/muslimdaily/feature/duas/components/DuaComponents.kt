@@ -512,7 +512,7 @@ internal fun SpeedButton(speed: Float, enabled: Boolean, onSpeed: (Float) -> Uni
                         onSpeed(s)
                         speedMenu = false
                     },
-                    leadingIcon = if (s == speed) { { Icon(painterResource(R.drawable.ic_check), null) } } else null,
+                    checked = s == speed,
                 )
             }
         }

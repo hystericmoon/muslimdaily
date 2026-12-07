@@ -50,7 +50,7 @@ import androidx.compose.ui.semantics.stateDescription
 import id.haho.muslimdaily.feature.routines.RoutineSheet
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.material3.AlertDialog
+import id.haho.design.glass.GlassAlertDialog
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -182,7 +182,7 @@ fun EventContent(
     // Removing drops the dua's review schedule, so it is confirmed as on the Hafalan page.
     var confirmRemove by rememberSaveable { mutableStateOf<String?>(null) }
     confirmRemove?.let { id ->
-        AlertDialog(
+        GlassAlertDialog(
             onDismissRequest = { confirmRemove = null },
             title = { Text(stringResource(R.string.memorize_remove_title)) },
             text = { Text(stringResource(R.string.memorize_remove_body)) },
