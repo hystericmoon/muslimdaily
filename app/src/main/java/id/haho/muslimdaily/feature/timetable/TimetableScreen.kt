@@ -42,6 +42,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.zIndex
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
@@ -279,21 +287,28 @@ private fun periodTitle(state: TimetableUiState.Ready): String = when (state.mod
 
 private fun monthTitle(month: YearMonth): String = month.format(DateTimeFormatter.ofPattern("LLLL yyyy", AppLocale)).replaceFirstChar { it.uppercase(AppLocale) }
 
-private val DATE_COLUMN = 80.dp
+private val DATE_COLUMN = 96.dp
 
 /** Columns keep a readable width: at large text or 12-hour clocks the table scrolls sideways. */
 @Composable
 private fun TimetableTable(state: TimetableUiState.Ready, time: TimeFormatter, modifier: Modifier = Modifier) {
     val scale = maxOf(1f, LocalDensity.current.fontScale)
-    val minTime: Dp = (if (time.is24Hour) 48.dp else 72.dp) * scale
+    val minTime: Dp = (if (time.is24Hour) 44.dp else 72.dp) * scale
     val dateWidth = DATE_COLUMN * scale
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val timeWidth = maxOf((maxWidth - dateWidth) / SLOTS.size, minTime)
-        Column(Modifier.horizontalScroll(rememberScrollState())) {
+        val scroll = rememberScrollState()
+        val cardColor = MaterialTheme.colorScheme.surfaceContainerLow
+        Column(Modifier.horizontalScroll(scroll)) {
             Row(Modifier.clearAndSetSemantics {}, verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     stringResource(R.string.timetable_date),
-                    Modifier.width(dateWidth).padding(horizontal = HahoTheme.spacing.sm),
+                    Modifier
+                        .zIndex(1f)
+                        .offset { IntOffset(scroll.value, 0) }
+                        .background(cardColor)
+                        .width(dateWidth)
+                        .padding(horizontal = HahoTheme.spacing.sm, vertical = HahoTheme.spacing.md),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -302,7 +317,7 @@ private fun TimetableTable(state: TimetableUiState.Ready, time: TimeFormatter, m
                 SLOTS.forEach {
                     Text(
                         stringResource(it.labelRes()),
-                        Modifier.width(timeWidth),
+                        Modifier.width(timeWidth).padding(vertical = HahoTheme.spacing.md),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -312,13 +327,13 @@ private fun TimetableTable(state: TimetableUiState.Ready, time: TimeFormatter, m
                     )
                 }
             }
-            state.rows.forEach { row -> TimetableLine(row, state, time, dateWidth, timeWidth) }
+            state.rows.forEach { row -> TimetableLine(row, state, time, dateWidth, timeWidth, scroll.value, cardColor) }
         }
     }
 }
 
 @Composable
-private fun TimetableLine(row: TimetableRow, state: TimetableUiState.Ready, time: TimeFormatter, dateWidth: Dp, timeWidth: Dp) {
+private fun TimetableLine(row: TimetableRow, state: TimetableUiState.Ready, time: TimeFormatter, dateWidth: Dp, timeWidth: Dp, scrollX: Int, cardColor: Color) {
     val res = LocalResources.current
     val months = stringArrayResource(R.array.hijri_months)
     val isToday = row.date == state.today
@@ -333,7 +348,7 @@ private fun TimetableLine(row: TimetableRow, state: TimetableUiState.Ready, time
     val weight = if (isToday) FontWeight.Bold else FontWeight.Normal
     val ink = if (isToday) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSurface
     // Today (a "now" mark) is a rounded tertiary-container band; other rows are separated by a hairline.
-    if (!isToday) HorizontalDivider(Modifier.width(dateWidth + timeWidth * SLOTS.size), color = MaterialTheme.colorScheme.outlineVariant)
+    if (!isToday) HorizontalDivider(Modifier.width(dateWidth + timeWidth * SLOTS.size + HahoTheme.spacing.sm), color = MaterialTheme.colorScheme.outlineVariant)
     Row(
         Modifier
             .then(if (isToday) Modifier.clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.tertiaryContainer) else Modifier)
@@ -342,17 +357,32 @@ private fun TimetableLine(row: TimetableRow, state: TimetableUiState.Ready, time
             .padding(vertical = HahoTheme.spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(Modifier.width(dateWidth).padding(horizontal = HahoTheme.spacing.sm)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs)) {
-                // The one gold mark of the table: the current day.
-                if (isToday) Box(Modifier.size(7.dp).clip(CircleShape).background(HahoTheme.wasl.gold))
-                Text(shortDay(row.date), style = MaterialTheme.typography.bodyMedium, fontWeight = weight, maxLines = 1, color = ink)
-            }
-            Text(row.hijri.day.toString(), style = MaterialTheme.typography.bodySmall, color = if (isToday) ink else MaterialTheme.colorScheme.onSurfaceVariant)
+        // The date column stays put while the times scroll under it. One line: "Tue 1 · 21" (Hijri day muted).
+        val muted = if (isToday) ink else MaterialTheme.colorScheme.onSurfaceVariant
+        Row(
+            Modifier
+                .zIndex(1f)
+                .offset { IntOffset(scrollX, 0) }
+                .background(if (isToday) MaterialTheme.colorScheme.tertiaryContainer else cardColor)
+                .width(dateWidth)
+                .padding(horizontal = HahoTheme.spacing.sm),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs),
+        ) {
+            // The one gold mark of the table: the current day.
+            if (isToday) Box(Modifier.size(7.dp).clip(CircleShape).background(HahoTheme.wasl.gold))
+            Text(
+                buildAnnotatedString {
+                    append(shortDay(row.date))
+                    withStyle(SpanStyle(color = muted, fontWeight = FontWeight.Normal)) { append(" \u00B7 ${row.hijri.day}") }
+                },
+                style = MaterialTheme.typography.bodyMedium, fontWeight = weight, maxLines = 1, softWrap = false, color = ink,
+            )
         }
         times.forEach { t ->
-            Text(t, Modifier.width(timeWidth), style = MaterialTheme.typography.bodyMedium, fontWeight = weight, color = ink, textAlign = TextAlign.Center)
+            Text(t, Modifier.width(timeWidth), style = MaterialTheme.typography.bodyMedium, fontWeight = weight, color = ink, textAlign = TextAlign.Center, maxLines = 1, softWrap = false)
         }
+        Spacer(Modifier.width(HahoTheme.spacing.sm))
     }
 }
 

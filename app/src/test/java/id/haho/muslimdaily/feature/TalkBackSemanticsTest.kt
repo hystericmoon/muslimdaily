@@ -127,14 +127,14 @@ class TalkBackSemanticsTest {
     }
 
     @Test
-    fun `Isya's end times are one stop`() {
+    fun `Isya shows only the end of the range we are in, as one stop`() {
         compose.setContent {
             AdwamTheme {
                 SalatScreen(TodayPreviewData.ready(at = LocalDateTime.of(2026, 10, 21, 20, 30)), tiles, TodayActions())
             }
         }
         compose.onAllNodesWithText("Hingga sepertiga malam", substring = true).onFirst()
-            .assert(hasText("Hingga tengah malam", substring = true))
-            .assert(hasText("Hingga Subuh", substring = true))
+            .assert(hasText("Hingga sepertiga malam", substring = true))
+        compose.onAllNodesWithText("Hingga tengah malam", substring = true).assertCountEquals(0)
     }
 }

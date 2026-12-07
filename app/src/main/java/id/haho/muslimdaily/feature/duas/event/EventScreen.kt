@@ -9,6 +9,7 @@ import id.haho.design.component.isLargeFontScale
 import androidx.compose.ui.text.style.TextAlign
 import id.haho.design.glass.enterReveal
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -263,7 +264,7 @@ private fun ItemHeader(
             // A reading card (a virtue hadith) has nothing to memorise or save.
             if (!resolved.form.isRecitable) return@Row
             DuaToggleHint(show = showHint, onDismiss = onDismissHint) {
-              Row {
+              Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HifzToggle(inHifz, onToggleHifz)
                 // A toggle that says whether the dua is in a routine; the snackbar or sheet says which.
                 val savedLabel = stringResource(if (saved) R.string.bookmark_state_saved else R.string.bookmark_state_not_saved)
