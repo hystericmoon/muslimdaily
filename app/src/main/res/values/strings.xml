@@ -85,7 +85,6 @@
 
     <!-- Today -->
     <string name="today_until">hingga %s</string>
-    <string name="today_hijri_day_month">%1$d %2$s</string>
     <string name="today_hijri_year">%d H</string>
     <string name="today_open_schedule">Buka jadwal shalat</string>
     <string name="today_next">Berikutnya</string>
