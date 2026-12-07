@@ -262,7 +262,7 @@ fun SalatScreen(
                                 // page background (like a card); opaque chrome on the SOLID tier.
                                 .then(
                                     if (cardGlassActive()) {
-                                        Modifier.glassCardSurface(RectangleShape, MaterialTheme.colorScheme.surfaceContainer, elevation = 2.dp)
+                                        Modifier.glassCardSurface(RectangleShape, MaterialTheme.colorScheme.surfaceContainer, elevation = 2.dp, blur = true)
                                     } else {
                                         Modifier.background(Glass.colors.chrome)
                                     },

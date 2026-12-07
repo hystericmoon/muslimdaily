@@ -99,7 +99,8 @@ fun glassCardContainer(color: Color): Color = if (cardGlassActive()) Color.Trans
  * Glass for in-content surfaces (cards, grouped list rows, in-list sticky headers), owner 8 Dec 2026.
  * Same blur, tint alpha ([GlassTintAlpha]) and rim as [glassSurface], with a softer shadow (cards are
  * many), sampling [LocalCardBackdrop] (the page background only; a card cannot sample the content it
- * sits in). [tint] is the card's own container colour, so a coloured card keeps its colour. Where
+ * sits in). Without [blur] (the default) the card is only the tint and rim, see the comment in the body; pass
+ * `blur = true` for one that has other content behind it (a pinned row over a list). [tint] is the card's own container colour, so a coloured card keeps its colour. Where
  * [cardGlassActive] is false (SOLID tier, no backdrop) this adds nothing: pair it with
  * [glassCardContainer] on the `Surface` and the card stays opaque exactly as before.
  */
@@ -111,9 +112,21 @@ fun Modifier.glassCardSurface(
     tintAlpha: Float = GlassTintAlpha,
     elevation: Dp = CardElevation,
     rim: Boolean = true,
+    blur: Boolean = false,
 ): Modifier {
     val backdrop = LocalCardBackdrop.current
     if (tier == GlassTier.SOLID || backdrop == null) return this
+    if (!blur) {
+        // Page background only sits behind a card, and it is smooth (glow, faint grain): blurring it
+        // changes nothing visible, so the card is the tint and the rim over what is already drawn, at no
+        // cost. (Many blurred cards dropped frames on Settings: 15% janky against 4.7% on main.)
+        val dark = HahoTheme.isDark
+        val shadowColor = Color.Black.copy(alpha = if (dark) 0.30f else 0.14f)
+        return this
+            .shadow(elevation, shape, clip = false, ambientColor = shadowColor, spotColor = shadowColor)
+            .background(tint.copy(alpha = tintAlpha), shape)
+            .then(if (rim) Modifier.border(1.dp, glassRim(dark), shape) else Modifier)
+    }
     return glassSurface(shape, tier, tintAlpha, CardBlurRadius, elevation, backdrop, tint, lensEnabled = CardLens, rim = rim)
 }
 
