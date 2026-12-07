@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.duas.detail
 
 import id.haho.design.glass.GlassTopBarIconButton
+import id.haho.design.glass.GlassButtonGroup
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.ButtonDefaults
 import id.haho.design.glass.GlassButton
@@ -79,7 +80,6 @@ import id.haho.muslimdaily.feature.duas.components.gradeLabel
 import id.haho.muslimdaily.feature.duas.components.sourceLabel
 import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.design.component.InfoNote
-import id.haho.design.component.ActionButtonGroup
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
 import id.haho.muslimdaily.core.ui.reportError
@@ -305,16 +305,17 @@ private fun PreviousNext(neighbours: EventNeighbours, onOpen: (String) -> Unit) 
     val previousDescription = stringResource(R.string.dua_previous_description, neighbours.position - 1, neighbours.total)
     val nextDescription = stringResource(R.string.dua_next_description, neighbours.position + 1, neighbours.total)
     // One connected group; a missing end leaves the other button alone, full width.
-    ActionButtonGroup {
+    GlassButtonGroup(vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Tonal) {
         if (previous != null) {
-            button(onClick = { onOpen(previous) }, modifier = Modifier.semantics { contentDescription = previousDescription }) {
+            item(onClick = { onOpen(previous) }, modifier = Modifier.semantics { contentDescription = previousDescription }) {
                 Icon(painterResource(R.drawable.ic_chevron_left), null, Modifier.size(HahoTheme.dimens.smallIcon))
                 Spacer(Modifier.width(HahoTheme.spacing.xs))
                 Text(stringResource(R.string.dua_previous))
             }
         }
         if (next != null) {
-            button(onClick = { onOpen(next) }, modifier = Modifier.semantics { contentDescription = nextDescription }) {
+            if (previous != null) separator()
+            item(onClick = { onOpen(next) }, modifier = Modifier.semantics { contentDescription = nextDescription }) {
                 Text(stringResource(R.string.dua_next))
                 Spacer(Modifier.width(HahoTheme.spacing.xs))
                 Icon(painterResource(R.drawable.ic_chevron_right), null, Modifier.size(HahoTheme.dimens.smallIcon))

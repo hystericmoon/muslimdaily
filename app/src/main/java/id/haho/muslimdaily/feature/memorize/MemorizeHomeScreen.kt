@@ -1,6 +1,9 @@
 package id.haho.muslimdaily.feature.memorize
 
 import id.haho.design.glass.dockBottom
+import id.haho.design.component.isLargeFontScale
+import id.haho.design.glass.GlassButtonKind
+import id.haho.design.glass.GlassButtonGroup
 import androidx.compose.foundation.layout.Box
 import id.haho.design.glass.enterReveal
 import id.haho.design.glass.GlassBottomSheet
@@ -56,8 +59,6 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
-import id.haho.design.component.ActionButtonGroup
-import id.haho.design.component.ActionButtonKind
 import id.haho.design.component.ListGroup
 import id.haho.design.component.ListGroupItem
 import id.haho.design.glass.GlassButton
@@ -252,8 +253,8 @@ fun MemorizeHomeContent(
             }
         }
         item(key = "add") {
-            ActionButtonGroup {
-                button(onClick = onPick, kind = ActionButtonKind.Tonal) {
+            GlassButtonGroup(vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Tonal) {
+                item(onClick = onPick) {
                     Icon(painterResource(R.drawable.ic_add), null, Modifier.size(HahoTheme.dimens.smallIcon))
                     Text(stringResource(R.string.memorize_add), Modifier.padding(start = HahoTheme.spacing.sm))
                 }

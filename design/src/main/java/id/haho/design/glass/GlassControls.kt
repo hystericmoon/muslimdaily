@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -530,6 +531,67 @@ fun GlassSlider(
                 shadowSoft = 34f * u, shadowOffset = 22f * u,
                 stretchX = 1f + abs(stretch), stretchY = 1f - abs(stretch) * 0.45f,
             )
+        }
+    }
+}
+
+// ----------------------------------------------------------------------------------------------
+// Radio
+// ----------------------------------------------------------------------------------------------
+
+/**
+ * Glass radio. Not in the library (it has no radio): the round version of [GlassCheckbox], with the
+ * same recessed well, accent fill, fill spring (omega 18, zeta 1), clear glass cap that swells 1.18x
+ * while pressed, and a dot that grows in with the fill where the checkbox draws a check. With
+ * [onClick] == null it is display-only (the row around it is the target, as with Material's
+ * RadioButton): pass the row's [interactionSource] for the press swell. The row keeps the
+ * `selectable(role = Role.RadioButton)` semantics; interactive use adds them here. 48dp target.
+ */
+@Composable
+fun GlassRadio(
+    selected: Boolean,
+    onClick: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    size: Dp = GlassCheckboxSize.Md,
+    interactionSource: MutableInteractionSource? = null,
+) {
+    val reduced = HahoTheme.motion.reduced
+    val scheme = MaterialTheme.colorScheme
+    val dark = HahoTheme.isDark
+    val source = interactionSource ?: remember { MutableInteractionSource() }
+    val pressed = source.collectIsPressedAsState().value && enabled
+    val fill = remember { Animatable(if (selected) 1f else 0f) }
+    val press = remember { Animatable(0f) }
+    LaunchedEffect(selected, reduced) { fill.animateTo(if (selected) 1f else 0f, ctlSpring(18f, 1f, reduced)) }
+    LaunchedEffect(pressed, reduced) { press.animateTo(if (pressed) 1f else 0f, ctlSpring(PRESS_OMEGA, PRESS_ZETA, reduced)) }
+
+    val accent = scheme.primary
+    val dot = scheme.onPrimary
+    val outline = scheme.outline
+    val tap = if (onClick != null && enabled) {
+        Modifier.selectable(selected = selected, enabled = true, role = Role.RadioButton, interactionSource = source, indication = null, onClick = onClick)
+    } else Modifier
+    Box(
+        modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).alpha(if (enabled) 1f else 0.4f).then(tap),
+        contentAlignment = Alignment.Center,
+    ) {
+        Canvas(Modifier.size(size)) {
+            val b = size.toPx()
+            val u = b / CB_BOX
+            val c = Offset(this.size.width / 2f, this.size.height / 2f)
+            val well = if (dark) Color.White.copy(alpha = 0.06f) else Color.Black.copy(alpha = 0.055f)
+            drawCircle(well, b / 2f, c)
+            val p = saturate(fill.value)
+            // Not in the library: a 1.5dp ring while unselected so the radio meets 3:1 (WCAG 1.4.11).
+            if (p < 1f) drawCircle(outline, b / 2f - 0.75.dp.toPx(), c, alpha = 1f - p, style = Stroke(1.5.dp.toPx()))
+            if (p > 0f) {
+                drawCircle(accent, b / 2f, c, alpha = p)
+                drawCircle(dot, b * 0.19f * p, c, alpha = p)
+            }
+            val g = pressedLens(press.value, CB_BOX * CB_CAP, CB_BOX * CB_CAP, CB_BOX * CB_CAP * CB_SWELL, CB_BOX * CB_CAP * CB_SWELL, 0f, 999f)
+            val cap = LensGeo(g.hx * u, g.hy * u, g.hy * u, 0f, g.rim, g.shadow)
+            drawLens(c.x, c.y, cap, shadowSoft = 34f * (CB_BOX * CB_CAP * CB_SWELL / 120f) * u, shadowOffset = 22f * (CB_BOX * CB_CAP * CB_SWELL / 120f) * u)
         }
     }
 }

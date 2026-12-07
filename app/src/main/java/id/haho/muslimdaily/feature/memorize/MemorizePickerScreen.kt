@@ -51,7 +51,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
-import id.haho.design.component.HahoTextField
+import id.haho.muslimdaily.feature.duas.components.WaslSearchField
 
 data class PickerGroup(val label: String, val duas: List<Dua>)
 
@@ -107,15 +107,15 @@ fun MemorizePickerContent(
             verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
         ) {
             item {
-                HahoTextField(
-                    value = query,
-                    onValueChange = onQuery,
-                    label = { Text(stringResource(R.string.search_hint)) },
-                    supportingText = { Text(stringResource(R.string.search_supporting)) },
-                    leadingIcon = { Icon(painterResource(R.drawable.ic_search), null) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs)) {
+                    WaslSearchField(query, onQuery, stringResource(R.string.search_hint), stringResource(R.string.action_clear))
+                    Text(
+                        stringResource(R.string.search_supporting),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = HahoTheme.spacing.lg),
+                    )
+                }
             }
             groups.orEmpty().forEach { group ->
                 if (group.label.isNotBlank()) {
