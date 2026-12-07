@@ -40,21 +40,13 @@ class TokensTest {
         assertEquals(m3.labelLarge.fontWeight, HahoTypography.labelLarge.fontWeight)
     }
 
-    @Test fun glassOffIsFullyOpaque() {
+    @Test fun glassRolesAreOpaque() {
         for (t in ColorTheme.seeded) for (dark in listOf(false, true)) {
-            val g = glassColors(colorSchemeFor(t, dark), dark, enabled = false)
-            for (c in listOf(g.base, g.card, g.chrome, g.sheet, g.tinted, g.alert, g.primary, g.tonal)) {
+            val g = glassColors(colorSchemeFor(t, dark), dark)
+            for (c in listOf(g.base, g.chrome, g.sheet, g.tinted)) {
                 assertEquals("${t.name} dark=$dark", 1f, c.alpha)
             }
-            assertEquals(0f, g.sheen.alpha)
-            assertEquals(0f, g.rimTop.alpha)
         }
-    }
-
-    @Test fun glassOnHasATranslucentCardAndNoGlows() {
-        val g = glassColors(colorSchemeFor(ColorTheme.Default, false), dark = false, enabled = true)
-        assertTrue(g.glows.isEmpty())
-        assertTrue(g.card.alpha < 1f)
         assertEquals(ColorTheme.MONOCHROME, ColorTheme.Default)
     }
 }
