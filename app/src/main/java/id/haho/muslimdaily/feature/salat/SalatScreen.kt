@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.salat
 
+import id.haho.design.glass.dockBottom
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -222,7 +223,7 @@ fun SalatScreen(
                     val focus = remember { FocusRequester() }
                     LazyColumn(
                         Modifier.widthIn(max = HahoTheme.dimens.maxContentWidth).fillMaxSize(),
-                        contentPadding = PaddingValues(bottom = HahoTheme.spacing.xxl),
+                        contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl),
                     ) {
                         item(key = "place") { PlaceChip(state.data) { placesOpen = true } }
                         scheduleItems(state.data, actions, { sheetFor = it }, focus)
@@ -253,7 +254,7 @@ fun SalatScreen(
 
 @Composable
 private fun NoLocation(actions: TodayActions) {
-    LazyColumn(Modifier.widthIn(max = HahoTheme.dimens.maxContentWidth).fillMaxSize()) {
+    LazyColumn(Modifier.widthIn(max = HahoTheme.dimens.maxContentWidth).fillMaxSize(), contentPadding = PaddingValues(bottom = dockBottom())) {
         item(key = "location") {
             EmptyState(
                 icon = R.drawable.ic_location_on,

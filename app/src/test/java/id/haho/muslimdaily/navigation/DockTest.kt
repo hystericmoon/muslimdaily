@@ -52,11 +52,11 @@ class DockTest {
         show()
         compose.onNodeWithContentDescription("Doa").performClick()
         compose.waitForIdle()
-        assertEquals(listOf(1), picked)
+        assertEquals(listOf(2), picked)
     }
 
     @Test fun tabsAreTabsWithTheLabelAndSelectedState() {
-        show(index = 1)
+        show(index = 2)
         val isTab = SemanticsMatcher("is Tab") { it.config.getOrNull(SemanticsProperties.Role) == Role.Tab }
         compose.onNodeWithContentDescription("Doa").assert(isTab).assertIsSelected()
         compose.onNodeWithContentDescription("Hari ini").assert(isTab).assertIsNotSelected()
