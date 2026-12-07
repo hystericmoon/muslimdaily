@@ -65,9 +65,19 @@ what's-new draft. Model per `CLAUDE.md`: cross-module work Opus, specified UI wo
 7. **Floating pieces** (design + app, Sonnet from a brief). Toast and undo bar, bottom sheets
    and dialogs (the app behind them dims and blurs), menus and popovers, search bar, segmented
    switches, island. All on `GlassLayer`, all with the dinggao motion.
-8. **Expressive pass on the other screens** (app, Sonnet from a brief). Doa, Hafalan, Settings
-   and the tool screens: M3 Expressive top bars, button groups and lists, opaque, 16 dp grid,
-   same colour rule.
+8. **Expressive pass on every other screen** (app, Sonnet from a brief), split in four PRs so
+   each screenshot diff stays reviewable. M3 Expressive top bars, button groups and lists,
+   opaque, 16 dp grid, same colour rule. No screen is left out:
+   - 8a Doa: library, search, category, occasion, dua page (reading view and the Aa sheet),
+     guided run, routine editor, Tasbih (moved here in step 5).
+   - 8b Hafalan: home, picker, session (Listen/Build/Cek), listen-only.
+   - 8c Salat tools: Jadwal bulanan, Kiblat, Masjid, Puasa, place and prayer-calculation
+     screens.
+   - 8d Settings and the rest: settings home, prayer, offsets, iqamah, location, reminders,
+     island, display, audio, methodology, my sets and data, about, diagnostics, updates,
+     what's new, onboarding, empty and no-location states.
+   The home-screen widget is out of scope: it is drawn by the launcher (Glance), not by
+   Compose Material, and keeps its own look.
 9. **Release 1.30.0** (`release` skill). Version 1.30.0, versionCode 75, what's-new entry,
    device check on the Android 8 emulator (`qa_api26_widget`), an Android 12 emulator and the
    owner's phone (Android 17), TalkBack on the dock.
