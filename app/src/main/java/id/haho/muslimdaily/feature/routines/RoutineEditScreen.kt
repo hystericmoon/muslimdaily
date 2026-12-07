@@ -143,7 +143,7 @@ fun RoutineEditScreen(state: RoutineEditState, onBack: () -> Unit, actions: Rout
         actions = {
             // The picker confirms in the docked bar below, within thumb reach (audit R11).
             if (!state.picking) {
-                TextButton(onClick = actions.onSave, enabled = state.canSave) { Text(stringResource(R.string.routine_save)) }
+                GlassTonalButton(onClick = actions.onSave, enabled = state.canSave) { Text(stringResource(R.string.routine_save)) }
             }
         },
         bottomBar = {

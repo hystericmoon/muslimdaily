@@ -87,7 +87,6 @@
 
     <!-- Today -->
     <string name="today_until">until %s</string>
-    <string name="today_hijri_year">%d AH</string>
     <string name="today_open_schedule">Open prayer times</string>
     <string name="today_next">Next</string>
     <string name="today_tomorrow">tomorrow</string>

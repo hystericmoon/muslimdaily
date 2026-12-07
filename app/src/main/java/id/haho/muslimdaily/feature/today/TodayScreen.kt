@@ -290,9 +290,7 @@ private fun NoLocation(actions: TodayActions, routines: List<Routine>) {
         contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl),
     ) {
         item(key = "settings") {
-            Row(Modifier.fillMaxWidth().padding(end = HahoTheme.spacing.xs), horizontalArrangement = Arrangement.End) {
-                SettingsGearButton(actions.onOpenSettings)
-            }
+            TodayTopBar(actions.onOpenSettings)
         }
         item(key = "location") {
             EmptyState(
@@ -373,8 +371,26 @@ private fun TodayContent(
     }
 }
 
+/** The Adwam mark (no name) at the left, the settings gear at the right. */
+@Composable
+private fun TodayTopBar(onOpenSettings: () -> Unit, modifier: Modifier = Modifier) {
+    Row(
+        modifier.fillMaxWidth().padding(start = HahoTheme.dimens.screenGutter, end = HahoTheme.spacing.xs),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            painterResource(R.drawable.ic_notification),
+            stringResource(R.string.app_name),
+            Modifier.size(24.dp),
+            tint = MaterialTheme.colorScheme.onSurface,
+        )
+        SettingsGearButton(onOpenSettings)
+    }
+}
+
 /**
- * A bento of islands, in reading (and TalkBack) order: the two dates, "Sekarang" and "Berikutnya"
+ * A bento of islands, in reading (and TalkBack) order: the date card, "Sekarang" and "Berikutnya"
  * (which opens the Shalat tab), then the full-width ones that show only while they apply: Ramadan,
  * the forbidden time, dzikir, the last third, fasting.
  */
@@ -390,16 +406,10 @@ private fun LazyListScope.glanceItems(
 ) {
     val card = Modifier.padding(horizontal = gutter)
     item(key = "settings") {
-        Row(Modifier.fillMaxWidth().padding(top = HahoTheme.spacing.sm, end = HahoTheme.spacing.xs), horizontalArrangement = Arrangement.End) {
-            SettingsGearButton(actions.onOpenSettings)
-        }
+        TodayTopBar(actions.onOpenSettings, Modifier.padding(top = HahoTheme.spacing.sm))
     }
     item(key = "dates") {
-        IslandPair(
-            card.enterReveal(0),
-            first = { WesternDateIsland(data, it.focusRequester(headerFocus).focusable()) },
-            second = { HijriDateIsland(data, actions.onOpenCalendar, it) },
-        )
+        DateIsland(data, actions.onOpenCalendar, card.enterReveal(0).focusRequester(headerFocus).focusable())
     }
     item(key = "now-next") {
         IslandPair(

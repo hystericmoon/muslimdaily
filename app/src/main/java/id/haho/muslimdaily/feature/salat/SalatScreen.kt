@@ -5,6 +5,12 @@ import id.haho.design.component.ActionButtonKind
 import id.haho.design.glass.dockBottom
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
+import id.haho.design.glass.GlassButtonKind
+import id.haho.design.glass.glassButtonSurface
+import id.haho.design.glass.pressScale
+import id.haho.design.glass.rememberPressSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.derivedStateOf
@@ -35,8 +41,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LargeTopAppBar
@@ -78,7 +82,6 @@ import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.SettingsGearButton
-import id.haho.muslimdaily.core.designsystem.component.assistChipBorder
 import id.haho.muslimdaily.core.model.PrayerTimeSlot
 import id.haho.muslimdaily.core.ui.AppLocale
 import id.haho.muslimdaily.data.location.LocationRepository
@@ -214,7 +217,6 @@ fun SalatScreen(
     var sheetFor by rememberSaveable { mutableStateOf(initialSheet) }
     ExpressiveScreen(
         title = stringResource(R.string.nav_salat),
-        compact = true,
         toastState = toastState,
         actions = {
             (state as? TodayUiState.Ready)?.let { PlaceChip(it.data) { placesOpen = true } }
@@ -320,33 +322,46 @@ private fun PlaceChip(data: TodayData, onOpenPlaces: () -> Unit) {
         },
         data.locationName,
     )
-    AssistChip(
-        onClick = onOpenPlaces,
-        border = if (data.travelMode) null else assistChipBorder(),
-        colors = if (data.travelMode) {
-            AssistChipDefaults.assistChipColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                labelColor = MaterialTheme.colorScheme.onPrimary,
-                leadingIconContentColor = MaterialTheme.colorScheme.onPrimary,
-            )
-        } else {
-            AssistChipDefaults.assistChipColors()
-        },
-        // The chip's description already names the place; the visible name is not read twice.
-        label = {
-            val name = if (data.travelMode) stringResource(R.string.today_chip_travel, data.locationName) else data.locationName
-            Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.clearAndSetSemantics {})
-        },
-        leadingIcon = {
+    // A glass pill of its own, level with the gear beside it: 40 dp visible, a 48 dp touch target.
+    val travel = data.travelMode
+    val interaction = rememberPressSource()
+    val contentColor = if (travel) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface
+    Box(
+        Modifier
+            .widthIn(max = 170.dp)
+            .heightIn(min = 48.dp)
+            .pressScale(interaction)
+            .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onOpenPlaces)
+            // The description already names the place; the visible name is not read twice.
+            .semantics {
+                contentDescription = description
+                onClick(label = changeLocation) { onOpenPlaces(); true }
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(
+            Modifier
+                .height(40.dp)
+                .glassButtonSurface(CircleShape, if (travel) GlassButtonKind.Filled else GlassButtonKind.Tonal)
+                .padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
             Icon(
-                painterResource(if (data.travelMode) R.drawable.ic_luggage else R.drawable.ic_location_on),
+                painterResource(if (travel) R.drawable.ic_luggage else R.drawable.ic_location_on),
                 null,
                 Modifier.size(textIconSize()),
+                tint = contentColor,
             )
-        },
-        modifier = Modifier.widthIn(max = 170.dp).semantics {
-            contentDescription = description
-            onClick(label = changeLocation) { onOpenPlaces(); true }
-        },
-    )
+            val name = if (travel) stringResource(R.string.today_chip_travel, data.locationName) else data.locationName
+            Text(
+                name,
+                style = MaterialTheme.typography.labelLarge,
+                color = contentColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false).clearAndSetSemantics {},
+            )
+        }
+    }
 }
