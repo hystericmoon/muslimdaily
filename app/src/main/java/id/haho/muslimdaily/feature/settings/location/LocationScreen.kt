@@ -1,7 +1,10 @@
 package id.haho.muslimdaily.feature.settings.location
 
+import id.haho.design.glass.GlassOutlinedButton
+import id.haho.design.glass.GlassButton
 import id.haho.design.glass.dockBottom
-import androidx.compose.material3.FilledTonalButton
+import id.haho.design.glass.GlassTonalIconButton
+import id.haho.design.glass.GlassTonalButton
 import id.haho.design.component.ListGroup
 import id.haho.design.component.ListGroupItem
 import id.haho.design.component.SectionHeader
@@ -216,7 +219,7 @@ fun LocationContent(
                         )
                     }
                 }
-                FilledTonalButton(onClick = onUseGps, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
+                GlassTonalButton(onClick = onUseGps, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
                     Icon(painterResource(R.drawable.ic_my_location), null)
                     Spacer(Modifier.width(HahoTheme.spacing.sm))
                     Text(stringResource(if (busy) R.string.location_locating else R.string.today_use_gps))
@@ -252,7 +255,7 @@ fun LocationContent(
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             // The place in use now: the "now" accent, not a tap colour.
                                             if (active) Text(stringResource(R.string.place_active), style = MaterialTheme.typography.labelLarge, color = HahoTheme.wasl.goldText)
-                                            IconButton(onClick = { onRemovePlace(place) }) {
+                                            GlassTonalIconButton(onClick = { onRemovePlace(place) }) {
                                                 Icon(painterResource(R.drawable.ic_delete), stringResource(R.string.place_remove, name))
                                             }
                                         }
@@ -344,12 +347,12 @@ fun LocationContent(
                 )
             },
             confirmButton = {
-                TextButton(
+                GlassButton(
                     enabled = label.isNotBlank(),
                     onClick = { onSavePlace(PlaceKind.OTHER, label); naming = false },
                 ) { Text(stringResource(R.string.action_save)) }
             },
-            dismissButton = { TextButton(onClick = { naming = false }) { Text(stringResource(R.string.action_cancel)) } },
+            dismissButton = { GlassOutlinedButton(onClick = { naming = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
 }

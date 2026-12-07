@@ -1,6 +1,8 @@
 package id.haho.muslimdaily.feature.duas.components
 
 import androidx.compose.foundation.clickable
+import androidx.compose.material3.ButtonDefaults
+import id.haho.design.glass.GlassOutlinedButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -413,7 +415,7 @@ private fun PhraseFocus(
         // digit by digit. Each item keeps its own width; when they don't fit on one line, Next
         // moves to a second line at the end, so Back stays left and Next stays right.
         BackCounterNext(Modifier.fillMaxWidth()) {
-            TextButton(onClick = { shown -= 1 }, enabled = shown > 0) {
+            GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = { shown -= 1 }, enabled = shown > 0) {
                 Icon(painterResource(R.drawable.ic_chevron_left), null, Modifier.size(HahoTheme.dimens.smallIcon))
                 Text(stringResource(R.string.dua_phrase_back), Modifier.padding(start = HahoTheme.spacing.xs))
             }
@@ -430,7 +432,7 @@ private fun PhraseFocus(
                     liveRegion = LiveRegionMode.Polite
                 },
             )
-            TextButton(onClick = { shown += 1 }, enabled = shown < phrases.lastIndex) {
+            GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = { shown += 1 }, enabled = shown < phrases.lastIndex) {
                 Text(stringResource(R.string.dua_phrase_next), Modifier.padding(end = HahoTheme.spacing.xs))
                 Icon(painterResource(R.drawable.ic_chevron_right), null, Modifier.size(HahoTheme.dimens.smallIcon))
             }

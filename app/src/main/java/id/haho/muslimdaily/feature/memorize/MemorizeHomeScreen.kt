@@ -60,7 +60,7 @@ import id.haho.design.component.ActionButtonGroup
 import id.haho.design.component.ActionButtonKind
 import id.haho.design.component.ListGroup
 import id.haho.design.component.ListGroupItem
-import androidx.compose.material3.Button
+import id.haho.design.glass.GlassButton
 import id.haho.design.component.EmptyState
 import id.haho.design.component.InfoNote
 import id.haho.design.theme.HahoTheme
@@ -287,7 +287,7 @@ private fun ContinueCard(state: MemorizeHomeState, onOpen: (String, Boolean) -> 
                     )
                     Text(next.eventLabel, style = MaterialTheme.typography.bodyMedium)
                 }
-                Button(
+                GlassButton(
                     onClick = { onOpen(next.dua.id, next.due) },
                     modifier = Modifier.padding(top = HahoTheme.spacing.md).heightIn(min = HahoTheme.dimens.minTouchTarget),
                 ) {

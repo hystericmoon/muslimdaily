@@ -1,6 +1,9 @@
 package id.haho.muslimdaily.feature.today
 
 import androidx.compose.foundation.selection.toggleable
+import id.haho.design.glass.GlassTonalIconButton
+import androidx.compose.material3.ButtonDefaults
+import id.haho.design.glass.GlassOutlinedButton
 import java.time.Duration
 import id.haho.design.component.checkRowTitleInset
 import id.haho.design.component.CheckRowAnchor
@@ -202,7 +205,7 @@ private fun TimelineStepRow(
                         )
                     }
                     if (hasEvidence) {
-                        TextButton(onClick = { onShowEvidence(sunnah.line) }) {
+                        GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = { onShowEvidence(sunnah.line) }) {
                             Icon(painterResource(R.drawable.ic_format_list_numbered), null, Modifier.size(HahoTheme.dimens.smallIcon))
                             Text(stringResource(R.string.rawatib_evidence), Modifier.padding(start = HahoTheme.spacing.xs))
                         }
@@ -348,7 +351,7 @@ private fun variantLabel(label: String): String = when (label) {
 @Composable
 internal fun NoteInfoButton(cardTitle: String, note: String, modifier: Modifier = Modifier) {
     var open by remember { mutableStateOf(false) }
-    IconButton(onClick = { open = true }, modifier = modifier) {
+    GlassTonalIconButton(onClick = { open = true }, modifier = modifier) {
         Icon(
             painterResource(R.drawable.ic_info),
             contentDescription = stringResource(R.string.today_note_open, cardTitle),

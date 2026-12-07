@@ -1,6 +1,9 @@
 package id.haho.muslimdaily.feature.duas.event
 
 import id.haho.design.glass.dockBottom
+import androidx.compose.foundation.shape.CircleShape
+import id.haho.design.glass.glassButtonSurface
+import id.haho.design.glass.GlassButtonKind
 import id.haho.design.glass.glassSegmentedColors
 import id.haho.design.component.isLargeFontScale
 import androidx.compose.ui.text.style.TextAlign
@@ -183,9 +186,9 @@ fun EventContent(
             title = { Text(stringResource(R.string.memorize_remove_title)) },
             text = { Text(stringResource(R.string.memorize_remove_body)) },
             confirmButton = {
-                TextButton(onClick = { confirmRemove = null; onRemoveFromHifz(id) }) { Text(stringResource(R.string.memorize_remove)) }
+                GlassButton(onClick = { confirmRemove = null; onRemoveFromHifz(id) }) { Text(stringResource(R.string.memorize_remove)) }
             },
-            dismissButton = { TextButton(onClick = { confirmRemove = null }) { Text(stringResource(R.string.action_cancel)) } },
+            dismissButton = { GlassOutlinedButton(onClick = { confirmRemove = null }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
     LazyColumn(
@@ -267,12 +270,13 @@ private fun ItemHeader(
                 IconToggleButton(
                     checked = saved,
                     onCheckedChange = { onBookmark() },
-                    modifier = Modifier.semantics { stateDescription = savedLabel },
+                    modifier = Modifier.semantics { stateDescription = savedLabel }
+                        .glassButtonSurface(CircleShape, if (saved) GlassButtonKind.Filled else GlassButtonKind.Tonal),
                 ) {
                     Icon(
                         painterResource(if (saved) R.drawable.ic_bookmark_added_fill else R.drawable.ic_bookmark_add),
                         contentDescription = stringResource(R.string.bookmark_label),
-                        tint = if (saved) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        tint = if (saved) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
               }

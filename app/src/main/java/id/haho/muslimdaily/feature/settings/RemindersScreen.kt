@@ -2,6 +2,7 @@ package id.haho.muslimdaily.feature.settings
 
 import id.haho.design.component.ActionButtonKind
 import id.haho.design.component.ActionButtonGroup
+import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.glass.dockBottom
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -480,8 +481,8 @@ private fun TimeDialog(initial: LocalTime, onDismiss: () -> Unit, onConfirm: (Lo
     val state = rememberTimePickerState(initial.hour, initial.minute, is24Hour = true)
     GlassAlertDialog(
         onDismissRequest = onDismiss,
-        confirmButton = { TextButton(onClick = { onConfirm(LocalTime.of(state.hour, state.minute)) }) { Text(stringResource(R.string.action_save)) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
+        confirmButton = { GlassButton(onClick = { onConfirm(LocalTime.of(state.hour, state.minute)) }) { Text(stringResource(R.string.action_save)) } },
+        dismissButton = { GlassOutlinedButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
         text = { TimePicker(state) },
     )
 }

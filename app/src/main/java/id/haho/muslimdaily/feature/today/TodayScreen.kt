@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.today
 
 import id.haho.design.component.ActionButtonGroup
+import androidx.compose.material3.ButtonDefaults
 import id.haho.design.component.ActionButtonKind
 import id.haho.design.glass.dockBottom
 import id.haho.muslimdaily.core.designsystem.component.assistChipBorder
@@ -530,7 +531,7 @@ private fun WidgetAlarmNote(actions: TodayActions, modifier: Modifier = Modifier
                 horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm, Alignment.End),
                 modifier = Modifier.fillMaxWidth().padding(top = HahoTheme.spacing.sm),
             ) {
-                TextButton(onClick = actions.onDismissWidgetAlarms) { Text(stringResource(R.string.today_dismiss)) }
+                GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = actions.onDismissWidgetAlarms) { Text(stringResource(R.string.today_dismiss)) }
                 GlassTonalButton(onClick = actions.onAllowExactAlarms) { Text(stringResource(R.string.today_widget_alarm_allow)) }
             }
         }
@@ -552,8 +553,8 @@ private fun TravelSuggestion(km: Int, locationName: String, actions: TodayAction
                 horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm, Alignment.End),
                 modifier = Modifier.fillMaxWidth().padding(top = HahoTheme.spacing.sm),
             ) {
-                TextButton(onClick = actions.onDismissTravel) { Text(stringResource(R.string.today_dismiss)) }
-                TextButton(onClick = actions.onEnableTravelFromSuggestion) {
+                GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = actions.onDismissTravel) { Text(stringResource(R.string.today_dismiss)) }
+                GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = actions.onEnableTravelFromSuggestion) {
                     Text(stringResource(R.string.today_enable_travel))
                 }
                 GlassTonalButton(onClick = actions.onUseGps) { Text(stringResource(R.string.today_update_location)) }
@@ -612,7 +613,7 @@ private fun AdhkarCardView(card: AdhkarCard, data: TodayData, actions: TodayActi
                 horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm, Alignment.End),
                 verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
             ) {
-                TextButton(onClick = { actions.onOpenEvent(card.eventId) }) {
+                GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = { actions.onOpenEvent(card.eventId) }) {
                     Text(stringResource(R.string.adhkar_open_list))
                 }
                 val resume = started != null
@@ -721,7 +722,7 @@ private fun HijriCheckCard(check: HijriCheck, onAnswer: (HijriCheck, Boolean?) -
             GlassTonalButton(onClick = { onAnswer(check, false) }, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.hijri_check_complete, ending))
             }
-            TextButton(onClick = { onAnswer(check, null) }, modifier = Modifier.align(Alignment.End)) {
+            GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = { onAnswer(check, null) }, modifier = Modifier.align(Alignment.End)) {
                 Text(stringResource(R.string.hijri_check_skip))
             }
         }

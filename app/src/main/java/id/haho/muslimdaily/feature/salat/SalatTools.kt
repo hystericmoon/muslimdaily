@@ -1,6 +1,14 @@
 package id.haho.muslimdaily.feature.salat
 
 import androidx.annotation.DrawableRes
+import id.haho.design.glass.pressScale
+import id.haho.design.glass.glassButtonSurface
+import id.haho.design.glass.GlassButtonKind
+import androidx.compose.runtime.remember
+import androidx.compose.ui.draw.clip
+import androidx.compose.material3.ripple
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -100,17 +108,21 @@ internal fun ToolRow(tools: List<SalatTool>, enabled: Boolean, modifier: Modifie
     ) {
         tools.forEach { tool ->
             val description = if (tool.status.isEmpty()) tool.label else "${tool.label}, ${tool.status}"
-            OutlinedCard(
-                onClick = tool.onClick,
-                enabled = enabled,
-                modifier = Modifier
+            val source = remember { MutableInteractionSource() }
+            val shape = MaterialTheme.shapes.medium
+            // An icon-only action: glass like every button.
+            Box(
+                Modifier
                     .weight(1f)
                     .height(HahoTheme.dimens.minTouchTarget)
-                    .semantics(mergeDescendants = true) { role = Role.Button; contentDescription = description },
+                    .semantics(mergeDescendants = true) { role = Role.Button; contentDescription = description }
+                    .pressScale(source)
+                    .glassButtonSurface(shape, GlassButtonKind.Tonal, enabled)
+                    .clip(shape)
+                    .clickable(interactionSource = source, indication = ripple(), enabled = enabled, role = Role.Button, onClick = tool.onClick),
+                contentAlignment = Alignment.Center,
             ) {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Icon(painterResource(tool.icon), null, tint = MaterialTheme.colorScheme.primary)
-                }
+                Icon(painterResource(tool.icon), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

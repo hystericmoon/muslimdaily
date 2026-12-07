@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.routines
 
 import androidx.compose.foundation.layout.Arrangement
+import id.haho.design.glass.GlassTonalIconButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -90,7 +91,7 @@ fun RoutinesCard(
                         )
                     }
                     if (!compact) {
-                        IconButton(onClick = { onEdit(r) }) {
+                        GlassTonalIconButton(onClick = { onEdit(r) }) {
                             Icon(painterResource(R.drawable.ic_edit), stringResource(R.string.routine_edit_named, r.name))
                         }
                     }
@@ -145,7 +146,7 @@ fun RoutineCard(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                IconButton(onClick = onEdit) {
+                GlassTonalIconButton(onClick = onEdit) {
                     Icon(painterResource(R.drawable.ic_edit), stringResource(R.string.routine_edit_named, routine.name))
                 }
                 GlassButton(onClick = onStart, enabled = routine.duaIds.isNotEmpty()) {

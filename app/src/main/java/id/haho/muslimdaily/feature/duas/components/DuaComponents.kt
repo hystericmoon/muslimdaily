@@ -1,6 +1,13 @@
 package id.haho.muslimdaily.feature.duas.components
 
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.foundation.shape.CircleShape
+import id.haho.design.glass.GlassButton
+import id.haho.design.glass.glassButtonSurface
+import id.haho.design.glass.GlassButtonKind
+import id.haho.design.glass.GlassTonalIconButton
+import androidx.compose.material3.ButtonDefaults
+import id.haho.design.glass.GlassOutlinedButton
 import androidx.compose.material3.RichTooltip
 import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TooltipBox
@@ -315,12 +322,13 @@ fun HifzToggle(inHifz: Boolean, onToggle: () -> Unit, modifier: Modifier = Modif
     IconToggleButton(
         checked = inHifz,
         onCheckedChange = { onToggle() },
-        modifier = modifier.semantics { stateDescription = state },
+        modifier = modifier.semantics { stateDescription = state }
+            .glassButtonSurface(CircleShape, if (inHifz) GlassButtonKind.Filled else GlassButtonKind.Tonal),
     ) {
         Icon(
             painterResource(if (inHifz) R.drawable.ic_record_voice_over_fill else R.drawable.ic_record_voice_over),
             contentDescription = stringResource(R.string.memorize_add_label),
-            tint = if (inHifz) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            tint = if (inHifz) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }
@@ -351,7 +359,7 @@ fun DuaToggleHint(show: Boolean, onDismiss: () -> Unit, modifier: Modifier = Mod
         positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
         tooltip = {
             RichTooltip(
-                action = { TextButton(onClick = { scope.launch { state.dismiss() } }) { Text(stringResource(R.string.dua_toggle_hint_dismiss)) } },
+                action = { GlassButton(onClick = { scope.launch { state.dismiss() } }) { Text(stringResource(R.string.dua_toggle_hint_dismiss)) } },
             ) { Text(stringResource(R.string.dua_toggle_hint_body)) }
         },
         state = state,
@@ -434,7 +442,7 @@ internal fun PlayerControls(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             if (repeatControl != null) repeatControl() else RepeatToggle(repeat, enabled, onRepeat)
-            IconButton(onClick = onPreviousPhrase, enabled = enabled && canPrevious, modifier = Modifier.size(PLAYER_TARGET)) {
+            GlassTonalIconButton(onClick = onPreviousPhrase, enabled = enabled && canPrevious, modifier = Modifier.size(PLAYER_TARGET)) {
                 Icon(painterResource(R.drawable.ic_skip_previous), previousLabel)
             }
             GlassIconButton(
@@ -448,7 +456,7 @@ internal fun PlayerControls(
                     modifier = Modifier.size(HahoTheme.dimens.icon * 1.25f),
                 )
             }
-            IconButton(onClick = onNextPhrase, enabled = enabled && canNext, modifier = Modifier.size(PLAYER_TARGET)) {
+            GlassTonalIconButton(onClick = onNextPhrase, enabled = enabled && canNext, modifier = Modifier.size(PLAYER_TARGET)) {
                 Icon(painterResource(R.drawable.ic_skip_next), nextLabel)
             }
             SpeedButton(speed, enabled, onSpeed, speeds)
@@ -472,12 +480,13 @@ internal fun RepeatToggle(
         enabled = enabled,
         modifier = Modifier
             .size(PLAYER_TARGET)
-            .semantics { stateDescription = repeatState },
+            .semantics { stateDescription = repeatState }
+            .glassButtonSurface(CircleShape, if (repeat) GlassButtonKind.Filled else GlassButtonKind.Tonal, enabled),
     ) {
         Icon(
             painterResource(R.drawable.ic_repeat),
             contentDescription = description,
-            tint = if (repeat) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            tint = if (repeat) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }
@@ -488,7 +497,7 @@ internal fun SpeedButton(speed: Float, enabled: Boolean, onSpeed: (Float) -> Uni
     var speedMenu by remember { mutableStateOf(false) }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         val speedDescription = stringResource(R.string.player_speed, speedLabel(speed))
-        TextButton(
+        GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, 
             onClick = { speedMenu = true },
             enabled = enabled,
             modifier = Modifier.semantics { contentDescription = speedDescription }.size(width = PLAYER_TARGET * 1.25f, height = PLAYER_TARGET),

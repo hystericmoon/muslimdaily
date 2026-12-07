@@ -1,6 +1,8 @@
 package id.haho.muslimdaily.feature.memorize.session
 
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import id.haho.design.glass.GlassTonalIconButton
+import id.haho.design.glass.GlassOutlinedButton
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.Role
@@ -396,7 +398,7 @@ internal fun Dock(
 internal fun DockToggle(expanded: Boolean, onClick: () -> Unit) {
     val state = stringResource(if (expanded) R.string.memorize_dock_state_expanded else R.string.memorize_dock_state_collapsed)
     // Icon only: the label is spoken, and the 48 dp button sits centred on the main button.
-    IconButton(onClick = onClick, modifier = Modifier.semantics { stateDescription = state }) {
+    GlassTonalIconButton(onClick = onClick, modifier = Modifier.semantics { stateDescription = state }) {
         Icon(
             painterResource(if (expanded) R.drawable.ic_keyboard_arrow_down else R.drawable.ic_keyboard_arrow_up),
             stringResource(if (expanded) R.string.memorize_dock_less else R.string.memorize_dock_more),
@@ -492,7 +494,7 @@ private fun StepProgress(step: Step) {
 
 @Composable
 internal fun RestartButton(onStart: () -> Unit) {
-    TextButton(onClick = onStart) {
+    GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = onStart) {
         Icon(painterResource(R.drawable.ic_replay), null, Modifier.size(HahoTheme.dimens.smallIcon))
         Text(stringResource(R.string.memorize_restart), Modifier.padding(start = HahoTheme.spacing.xs))
     }
@@ -558,12 +560,12 @@ private fun ListenRepeatButton(mode: ListenRepeat, enabled: Boolean, onCycle: ()
             ListenRepeat.ONCE -> R.string.memorize_repeat_once
         },
     )
-    IconButton(onClick = onCycle, enabled = enabled, modifier = Modifier.size(HahoTheme.dimens.minTouchTarget).semantics { stateDescription = state }) {
+    GlassTonalIconButton(onClick = onCycle, enabled = enabled, modifier = Modifier.size(HahoTheme.dimens.minTouchTarget).semantics { stateDescription = state }) {
         Box(contentAlignment = Alignment.Center) {
             Icon(
                 painterResource(R.drawable.ic_repeat),
                 stringResource(R.string.player_repeat),
-                tint = if (mode == ListenRepeat.ONCE) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary,
+                tint = if (mode == ListenRepeat.ONCE) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
             )
             val badge = when (mode) {
                 ListenRepeat.TWICE -> "2"
@@ -699,7 +701,7 @@ private fun AbLoop(state: MemorizeUiState, actions: MemorizeActions, awaitingSec
                 style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
-            TextButton(onClick = { actions.onSetAb(whole); onAwaiting(false) }, enabled = state.ab != whole) {
+            GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = { actions.onSetAb(whole); onAwaiting(false) }, enabled = state.ab != whole) {
                 Text(stringResource(R.string.memorize_ab_whole))
             }
         }

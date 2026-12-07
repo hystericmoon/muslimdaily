@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.onboarding
 
 import android.Manifest
+import androidx.compose.material3.ButtonDefaults
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
@@ -292,7 +293,7 @@ fun OnboardingScreen(
                     }
                     if (prayerOn && !exactAllowed && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                         InfoNote(stringResource(R.string.onboarding_exact_body))
-                        TextButton(onClick = actions.onAllowExact) { Text(stringResource(R.string.onboarding_exact_allow)) }
+                        GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = actions.onAllowExact) { Text(stringResource(R.string.onboarding_exact_allow)) }
                     }
                 }
             }

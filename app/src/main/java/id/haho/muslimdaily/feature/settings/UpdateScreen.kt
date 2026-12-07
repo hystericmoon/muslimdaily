@@ -238,12 +238,12 @@ fun UpdatePromptDialog(state: UpdateUiState, actions: UpdateActions, onDismiss: 
         },
         confirmButton = {
             when (status) {
-                is UpdateStatus.Ready -> TextButton(onClick = actions.onInstall) { Text(stringResource(R.string.update_install)) }
+                is UpdateStatus.Ready -> GlassButton(onClick = actions.onInstall) { Text(stringResource(R.string.update_install)) }
                 is UpdateStatus.Downloading -> {}
-                is UpdateStatus.Failed -> TextButton(onClick = actions.onDownload) { Text(stringResource(R.string.action_retry)) }
-                else -> TextButton(onClick = actions.onDownload) { Text(stringResource(R.string.update_download)) }
+                is UpdateStatus.Failed -> GlassButton(onClick = actions.onDownload) { Text(stringResource(R.string.action_retry)) }
+                else -> GlassButton(onClick = actions.onDownload) { Text(stringResource(R.string.update_download)) }
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.update_later)) } },
+        dismissButton = { GlassOutlinedButton(onClick = onDismiss) { Text(stringResource(R.string.update_later)) } },
     )
 }
