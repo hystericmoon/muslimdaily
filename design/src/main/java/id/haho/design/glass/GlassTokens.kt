@@ -3,76 +3,16 @@ package id.haho.design.glass
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 
-private val White = Color.White
-
 /**
- * Derives the glass roles from the active colour scheme (so every colour theme and wallpaper colours work). Alphas are checked against the worst-case backdrop in GlassContrastTest.
+ * Derives the glass roles from the active colour scheme (so every colour theme and wallpaper
+ * colours work). All roles are opaque; the rim is the one translucent colour.
  */
-fun glassColors(scheme: ColorScheme, dark: Boolean, enabled: Boolean): GlassColors {
-    if (!enabled) {
-        return GlassColors(
-            enabled = false,
-            base = scheme.surface,
-            glows = emptyList(),
-            card = scheme.surfaceContainerLow,
-            chrome = scheme.surfaceContainer,
-            sheet = scheme.surfaceContainerLow,
-            tinted = scheme.secondaryContainer,
-            onTinted = scheme.onSecondaryContainer,
-            alert = scheme.errorContainer,
-            onAlert = scheme.onErrorContainer,
-            primary = scheme.primary,
-            onPrimary = scheme.onPrimary,
-            tonal = scheme.secondaryContainer,
-            onTonal = scheme.onSecondaryContainer,
-            clear = Color.Transparent,
-            rimTop = Color.Transparent,
-            rimBottom = Color.Transparent,
-            sheen = Color.Transparent,
-        )
-    }
-    return if (!dark) {
-        GlassColors(
-            enabled = true,
-            base = scheme.surface,
-            glows = emptyList(),
-            card = White.copy(alpha = 0.58f),
-            chrome = White.copy(alpha = 0.62f),
-            sheet = scheme.surfaceContainerLow.copy(alpha = 0.92f),
-            tinted = scheme.secondaryContainer.copy(alpha = 0.72f),
-            onTinted = scheme.onSecondaryContainer,
-            alert = scheme.errorContainer,
-            onAlert = scheme.onErrorContainer,
-            primary = scheme.primary.copy(alpha = 0.90f),
-            onPrimary = scheme.onPrimary,
-            tonal = scheme.secondaryContainer.copy(alpha = 0.70f),
-            onTonal = scheme.onSecondaryContainer,
-            clear = White.copy(alpha = 0.34f),
-            rimTop = White.copy(alpha = 0.95f),
-            rimBottom = White.copy(alpha = 0.30f),
-            sheen = White.copy(alpha = 0.32f),
-        )
-    } else {
-        GlassColors(
-            enabled = true,
-            base = scheme.surface,
-            glows = emptyList(),
-            card = White.copy(alpha = 0.07f),
-            chrome = White.copy(alpha = 0.08f),
-            sheet = scheme.surfaceContainerLow.copy(alpha = 0.92f),
-            tinted = scheme.secondaryContainer.copy(alpha = 0.62f),
-            onTinted = scheme.onSecondaryContainer,
-            // An opaque errorContainer slab outweighs the hero card in dark; a wash keeps it a note.
-            alert = scheme.errorContainer.copy(alpha = 0.55f),
-            onAlert = scheme.onErrorContainer,
-            primary = scheme.primary.copy(alpha = 0.88f),
-            onPrimary = scheme.onPrimary,
-            tonal = scheme.secondaryContainer.copy(alpha = 0.66f),
-            onTonal = scheme.onSecondaryContainer,
-            clear = White.copy(alpha = 0.05f),
-            rimTop = White.copy(alpha = 0.24f),
-            rimBottom = White.copy(alpha = 0.05f),
-            sheen = White.copy(alpha = 0.07f),
-        )
-    }
-}
+fun glassColors(scheme: ColorScheme, dark: Boolean): GlassColors = GlassColors(
+    base = scheme.surface,
+    chrome = scheme.surfaceContainer,
+    sheet = scheme.surfaceContainerLow,
+    tinted = scheme.secondaryContainer,
+    onTinted = scheme.onSecondaryContainer,
+    rimTop = Color.White.copy(alpha = if (dark) 0.14f else 0.5f),
+    rimBottom = Color.White.copy(alpha = if (dark) 0.14f else 0.1f),
+)

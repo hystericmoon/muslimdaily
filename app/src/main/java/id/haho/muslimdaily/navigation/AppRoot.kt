@@ -10,10 +10,12 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.kyant.backdrop.backdrops.layerBackdrop
+import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import id.haho.design.glass.Glass
+import id.haho.design.glass.LocalGlassBackdrop
 import id.haho.design.theme.HahoTheme
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
@@ -34,6 +36,8 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRail
@@ -45,7 +49,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -104,6 +107,9 @@ fun AppRoot(
             restoreState = true
         }
     }
+    // The screen content draws into this backdrop; floating chrome drawn above it (a sibling, never
+    // inside the content) samples it through LocalGlassBackdrop.
+    val glassBackdrop = rememberLayerBackdrop()
     BoxWithConstraints(modifier) {
         // Tablets and unfolded foldables (Material's medium width and up) get a rail at the side;
         // a bottom bar there puts the tabs far from the content and stretches them.
@@ -114,9 +120,11 @@ fun AppRoot(
                     enter = slideInHorizontally(motion.layout()) { -it } + fadeIn(motion.fade()),
                     exit = slideOutHorizontally(motion.layout()) { -it } + fadeOut(motion.fade()),
                 ) {
-                    AppNavigationRail(destination, reviewDueCount, onSelect)
+                    CompositionLocalProvider(LocalGlassBackdrop provides glassBackdrop) {
+                        AppNavigationRail(destination, reviewDueCount, onSelect)
+                    }
                 }
-                AppNavHost(navController = navController, modifier = Modifier.weight(1f).fillMaxHeight())
+                AppNavHost(navController = navController, modifier = Modifier.weight(1f).fillMaxHeight().layerBackdrop(glassBackdrop))
             }
         } else {
             Scaffold(
@@ -128,13 +136,15 @@ fun AppRoot(
                         enter = slideInVertically(motion.layout()) { it } + fadeIn(motion.fade()),
                         exit = slideOutVertically(motion.layout()) { it } + fadeOut(motion.fade()),
                     ) {
-                        AppNavigationBar(destination, reviewDueCount, onSelect)
+                        CompositionLocalProvider(LocalGlassBackdrop provides glassBackdrop) {
+                            AppNavigationBar(destination, reviewDueCount, onSelect)
+                        }
                     }
                 },
             ) { padding ->
                 AppNavHost(
                     navController = navController,
-                    modifier = Modifier.padding(padding).consumeWindowInsets(padding),
+                    modifier = Modifier.padding(padding).consumeWindowInsets(padding).layerBackdrop(glassBackdrop),
                 )
             }
         }
@@ -153,7 +163,7 @@ private fun AppNavigationRail(
     NavigationRail(
         containerColor = g.chrome,
         modifier = Modifier.fillMaxHeight().drawBehind {
-            if (g.enabled) drawLine(g.rimTop, Offset(size.width, 0f), Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+            drawLine(g.rimTop, Offset(size.width, 0f), Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
         },
     ) {
         Spacer(Modifier.weight(1f))
@@ -192,10 +202,7 @@ private fun AppNavigationBar(
         containerColor = g.chrome,
         tonalElevation = 0.dp,
         modifier = Modifier.drawBehind {
-            if (g.enabled) {
-                drawRect(Brush.verticalGradient(0f to g.sheen, 0.6f to Color.Transparent))
-                drawLine(g.rimTop, Offset(0f, 0f), Offset(size.width, 0f), strokeWidth = 1.dp.toPx())
-            }
+            drawLine(g.rimTop, Offset(0f, 0f), Offset(size.width, 0f), strokeWidth = 1.dp.toPx())
         },
     ) {
         TopLevelDestination.entries.forEach { item ->

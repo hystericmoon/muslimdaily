@@ -3,6 +3,7 @@ package id.haho.muslimdaily.core.designsystem
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.compositeOver
+import id.haho.design.glass.GlassTintAlpha
 import id.haho.design.glass.glassColors
 import id.haho.design.theme.ColorTheme
 import id.haho.design.theme.colorSchemeFor
@@ -75,14 +76,14 @@ class ExtendedColorsContrastTest {
             check("$mode onAccent/accent", c.onAccent, c.accent, 4.5)
             // AA (4.5:1), the project rule; the old 7:1 bar suited the generated accent (owner approved, 7 Dec 2026).
             check("$mode onAccentContainer/accentContainer", c.onAccentContainer, c.accentContainer, 4.5)
-            // Glass: the Next card (tinted, with the sheen) and a prayer row (card) over the worst backdrop.
-            val g = glassColors(scheme, dark, enabled = true)
-            for (bg in g.backdropExtremes()) {
-                for ((name, fill) in listOf("tinted" to g.tinted, "card" to g.card)) {
-                    val surface = g.sheen.compositeOver(fill.compositeOver(bg))
-                    check("$mode accent/glass $name over $bg", c.accent, surface, 4.5)
-                }
+            // Floating glass over black and white, and the opaque sheet.
+            val g = glassColors(scheme, dark)
+            for (behind in listOf(Color.Black, Color.White)) {
+                val glass = scheme.surfaceContainer.copy(alpha = GlassTintAlpha).compositeOver(behind)
+                check("$mode accent/glass over $behind", c.accent, glass, 4.5)
             }
+            check("$mode accent/sheet", c.accent, g.sheet, 4.5)
+            check("$mode accent/tinted", c.accent, g.tinted, 4.5)
         }
         assertTrue(misses.joinToString("\n"), misses.isEmpty())
     }

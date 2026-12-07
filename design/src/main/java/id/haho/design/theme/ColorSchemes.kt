@@ -14,6 +14,7 @@ import com.materialkolor.scheme.SchemeMonochrome
 import com.materialkolor.scheme.Variant
 import com.materialkolor.palettes.TonalPalette
 import kotlin.math.max
+import kotlin.math.min
 
 /**
  * The colour themes, in picker order. The first is the default. The names are stored in
@@ -85,6 +86,8 @@ private fun tonalSpotScheme(hct: Hct, dark: Boolean): DynamicScheme {
     )
 }
 
+private const val CONTAINER_CHROMA_CAP = 16.0
+
 private fun schemeFromSeed(seedArgb: Int, dark: Boolean, monochrome: Boolean): ColorScheme {
     val hct = Hct.fromInt(seedArgb)
     val scheme: DynamicScheme = if (monochrome) {
@@ -94,15 +97,22 @@ private fun schemeFromSeed(seedArgb: Int, dark: Boolean, monochrome: Boolean): C
     }
     val m = MaterialDynamicColors()
     fun DynamicColor.c() = Color(getArgb(scheme))
+    // Containers come from a calmer palette of the same hue (chroma capped at 16), so soft tints
+    // read as tints and not neon. Monochrome keeps its own scheme. Accents stay on the full palette.
+    val calm = if (monochrome) null else TonalPalette.fromHueAndChroma(hct.hue, min(hct.chroma, CONTAINER_CHROMA_CAP))
+    val containerTone = if (dark) 30 else 90
+    val onContainerTone = if (dark) 90 else 10
+    fun DynamicColor.container(): Color = calm?.let { Color(it.tone(containerTone)) } ?: c()
+    fun DynamicColor.onContainer(): Color = calm?.let { Color(it.tone(onContainerTone)) } ?: c()
     return if (dark) {
         darkColorScheme(
             primary = m.primary().c(), onPrimary = m.onPrimary().c(),
-            primaryContainer = m.primaryContainer().c(), onPrimaryContainer = m.onPrimaryContainer().c(),
+            primaryContainer = m.primaryContainer().container(), onPrimaryContainer = m.onPrimaryContainer().onContainer(),
             inversePrimary = m.inversePrimary().c(),
             secondary = m.secondary().c(), onSecondary = m.onSecondary().c(),
-            secondaryContainer = m.secondaryContainer().c(), onSecondaryContainer = m.onSecondaryContainer().c(),
+            secondaryContainer = m.secondaryContainer().container(), onSecondaryContainer = m.onSecondaryContainer().onContainer(),
             tertiary = m.tertiary().c(), onTertiary = m.onTertiary().c(),
-            tertiaryContainer = m.tertiaryContainer().c(), onTertiaryContainer = m.onTertiaryContainer().c(),
+            tertiaryContainer = m.tertiaryContainer().container(), onTertiaryContainer = m.onTertiaryContainer().onContainer(),
             background = m.background().c(), onBackground = m.onBackground().c(),
             surface = m.surface().c(), onSurface = m.onSurface().c(),
             surfaceVariant = m.surfaceVariant().c(), onSurfaceVariant = m.onSurfaceVariant().c(),
@@ -119,12 +129,12 @@ private fun schemeFromSeed(seedArgb: Int, dark: Boolean, monochrome: Boolean): C
     } else {
         lightColorScheme(
             primary = m.primary().c(), onPrimary = m.onPrimary().c(),
-            primaryContainer = m.primaryContainer().c(), onPrimaryContainer = m.onPrimaryContainer().c(),
+            primaryContainer = m.primaryContainer().container(), onPrimaryContainer = m.onPrimaryContainer().onContainer(),
             inversePrimary = m.inversePrimary().c(),
             secondary = m.secondary().c(), onSecondary = m.onSecondary().c(),
-            secondaryContainer = m.secondaryContainer().c(), onSecondaryContainer = m.onSecondaryContainer().c(),
+            secondaryContainer = m.secondaryContainer().container(), onSecondaryContainer = m.onSecondaryContainer().onContainer(),
             tertiary = m.tertiary().c(), onTertiary = m.onTertiary().c(),
-            tertiaryContainer = m.tertiaryContainer().c(), onTertiaryContainer = m.onTertiaryContainer().c(),
+            tertiaryContainer = m.tertiaryContainer().container(), onTertiaryContainer = m.onTertiaryContainer().onContainer(),
             background = m.background().c(), onBackground = m.onBackground().c(),
             surface = m.surface().c(), onSurface = m.onSurface().c(),
             surfaceVariant = m.surfaceVariant().c(), onSurfaceVariant = m.onSurfaceVariant().c(),

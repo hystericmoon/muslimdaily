@@ -21,20 +21,19 @@ class StatusContrastTest {
 
     private fun verify(scheme: ColorScheme, dark: Boolean, label: String) {
         val status = statusColors(dark)
-        for (glass in listOf(true, false)) {
-            val g = glassColors(scheme, dark, glass)
-            val mode = "$label ${if (dark) "dark" else "light"}${if (glass) "" else " glass-off"}"
+        run {
+            val g = glassColors(scheme, dark)
+            val mode = "$label ${if (dark) "dark" else "light"}"
             val surfaces = buildList {
                 add("surface" to scheme.surface)
                 add("containerLow" to scheme.surfaceContainerLow)
                 add("container" to scheme.surfaceContainer)
                 add("containerHigh" to scheme.surfaceContainerHigh)
-                g.backdropExtremes().forEachIndexed { i, bg ->
-                    add("backdrop#$i" to bg)
-                    add("card#$i" to g.sheen.compositeOver(g.card.compositeOver(bg)))
-                    add("chrome#$i" to g.chrome.compositeOver(bg))
+                add("sheet" to g.sheet)
+                // Status text is not drawn on the floating layer; its solid tier is surfaceContainer (above).
+                for (behind in listOf(Color.Black, Color.White)) {
+                    add("sheet/$behind" to g.sheet.compositeOver(behind))
                 }
-                for (behind in listOf(Color.Black, Color.White)) add("sheet/$behind" to g.sheet.compositeOver(behind))
             }
             for ((s, bg) in surfaces) {
                 for ((name, fg) in listOf("success" to status.success, "warning" to status.warning, "error" to scheme.error)) {

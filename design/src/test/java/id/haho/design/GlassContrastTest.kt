@@ -3,7 +3,8 @@ package id.haho.design
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
-import id.haho.design.glass.GlassColors
+import id.haho.design.glass.GlassTier
+import id.haho.design.glass.GlassTintAlpha
 import id.haho.design.glass.glassColors
 import id.haho.design.theme.ColorTheme
 import id.haho.design.theme.colorSchemeFor
@@ -11,56 +12,47 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * WCAG 2.2 AA (4.5:1) for text on every glass role, composited over the
- * flat backdrop. Covers every colour theme, light and dark, glass on and off.
+ * WCAG 2.2 AA (4.5:1) for text on the floating layer and on opaque containers. Covers every colour
+ * theme (not wallpaper), light and dark, every [GlassTier].
+ *
+ * Floating glass is a `surfaceContainer` tint of [GlassTintAlpha] over the blurred backdrop. The blur
+ * and lens only move the backdrop's own colours around, so LENS and BLUR are modelled as the tint
+ * over a pure black and a pure white backdrop (the extremes); SOLID is the opaque container.
  */
 class GlassContrastTest {
 
-    /** Text sits at about 30% of a button's height; the sheen there is partly faded. */
-    private fun sheenAtText(sheen: Color, stop: Float = 0.38f, at: Float = 0.3f): Color =
-        sheen.copy(alpha = sheen.alpha * (1f - at / stop).coerceAtLeast(0f))
+    private val textRoles: (ColorScheme) -> List<Pair<String, Color>> = {
+        listOf("onSurface" to it.onSurface, "onSurfaceVariant" to it.onSurfaceVariant, "primary" to it.primary)
+    }
 
-    private fun check(name: String, text: Color, fill: Color, g: GlassColors, extra: Color = Color.Transparent) {
-        for (bg in g.backdropExtremes()) {
-            val surface = extra.compositeOver(fill.compositeOver(bg))
-            val r = ratio(text.compositeOver(surface), surface)
-            assertTrue("$name: %.2f:1 over $bg".format(r), r >= 4.5)
+    private fun floatingSurfaces(scheme: ColorScheme, tier: GlassTier): List<Pair<String, Color>> = when (tier) {
+        GlassTier.SOLID -> listOf("solid" to scheme.surfaceContainer)
+        GlassTier.LENS, GlassTier.BLUR -> listOf(Color.Black, Color.White).map { behind ->
+            "over $behind" to scheme.surfaceContainer.copy(alpha = GlassTintAlpha).compositeOver(behind)
         }
     }
 
-    private fun verify(scheme: ColorScheme, dark: Boolean, label: String, glass: Boolean = true) {
-        val g = glassColors(scheme, dark, enabled = glass)
-        val mode = "$label " + (if (dark) "dark" else "light") + (if (glass) "" else " glass-off")
-        for ((name, text) in listOf("onSurface" to scheme.onSurface, "onSurfaceVariant" to scheme.onSurfaceVariant, "primary" to scheme.primary)) {
-            check("$mode card/$name", text, g.card, g, g.sheen)
-            check("$mode chrome/$name", text, g.chrome, g, g.sheen)
-            check("$mode backdrop/$name", text, Color.Transparent, g)
-        }
-        check("$mode tinted/onTinted", g.onTinted, g.tinted, g, g.sheen)
-        check("$mode selected row", scheme.onSurface, g.card, g, g.tinted)
-        // An alert banner inside a tinted hero card, and an alert badge on a plain card.
-        check("$mode alert in hero", g.onAlert, g.tinted, g, g.alert)
-        check("$mode alert badge", g.onAlert, g.card, g, g.alert)
-        // Content is opaque from 1.30.0, so the tertiary note is an opaque container (owner approved, 7 Dec 2026).
-        check("$mode tertiary note", scheme.onTertiaryContainer, scheme.tertiaryContainer, g)
-        check("$mode primary button", g.onPrimary, g.primary, g, sheenAtText(g.sheen.copy(alpha = g.sheen.alpha * 0.6f)))
-        check("$mode tonal button", g.onTonal, g.tonal, g, sheenAtText(g.sheen))
-        check("$mode outlined button", scheme.primary, g.clear, g, sheenAtText(g.sheen))
-        // Sheets cover arbitrary content: check against black and white behind them.
-        for (behind in listOf(Color.Black, Color.White)) {
-            val s = g.sheet.compositeOver(behind)
-            for (text in listOf(scheme.onSurface, scheme.onSurfaceVariant, scheme.primary)) {
-                val r = ratio(text.compositeOver(s), s)
-                assertTrue("$mode sheet over $behind: %.2f:1".format(r), r >= 4.5)
+    private fun verify(scheme: ColorScheme, dark: Boolean, label: String) {
+        val mode = "$label " + if (dark) "dark" else "light"
+        for (tier in GlassTier.entries) {
+            for ((where, surface) in floatingSurfaces(scheme, tier)) {
+                for ((name, text) in textRoles(scheme)) {
+                    val r = ratio(text, surface)
+                    assertTrue("$mode $tier floating/$name $where: %.2f:1".format(r), r >= 4.5)
+                }
             }
         }
+        // Sheets and dialogs are opaque (own window, nothing to sample).
+        val g = glassColors(scheme, dark)
+        for ((name, text) in textRoles(scheme)) {
+            val r = ratio(text, g.sheet)
+            assertTrue("$mode sheet/$name: %.2f:1".format(r), r >= 4.5)
+        }
+        val tinted = ratio(g.onTinted, g.tinted)
+        assertTrue("$mode tinted/onTinted: %.2f:1".format(tinted), tinted >= 4.5)
     }
 
-    @Test fun lightGlassMeetsAa() = ColorTheme.seeded.forEach { verify(colorSchemeFor(it, dark = false), dark = false, it.name) }
+    @Test fun lightMeetsAa() = ColorTheme.seeded.forEach { verify(colorSchemeFor(it, dark = false), dark = false, it.name) }
 
-    @Test fun darkGlassMeetsAa() = ColorTheme.seeded.forEach { verify(colorSchemeFor(it, dark = true), dark = true, it.name) }
-
-    @Test fun glassOffMeetsAa() = ColorTheme.seeded.forEach { t ->
-        for (dark in listOf(false, true)) verify(colorSchemeFor(t, dark), dark, t.name, glass = false)
-    }
+    @Test fun darkMeetsAa() = ColorTheme.seeded.forEach { verify(colorSchemeFor(it, dark = true), dark = true, it.name) }
 }

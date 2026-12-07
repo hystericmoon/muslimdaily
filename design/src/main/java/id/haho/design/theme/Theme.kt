@@ -15,10 +15,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
+import id.haho.design.glass.GlassTier
 import id.haho.design.glass.LocalGlass
+import id.haho.design.glass.LocalGlassTier
 import id.haho.design.glass.LocalOverlayState
 import id.haho.design.glass.OverlayState
 import id.haho.design.glass.glassColors
+import id.haho.design.glass.glassTier
+import id.haho.design.glass.rememberPowerSaveMode
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
@@ -56,7 +60,7 @@ fun rememberHahoColorScheme(colorTheme: ColorTheme, dark: Boolean): ColorScheme 
  *
  * @param colorTheme one of the colour themes; Monochrome by default.
  * @param themeMode light, dark or follow the system.
- * @param glass frosted glass surfaces; off resolves every glass role to an opaque colour.
+ * @param glass floating glass on; false is "Reduce transparency" and gives the solid tier.
  * @param readingScale scales [HahoTheme.reading] for an in-app text-size setting.
  * @param typography the UI type scale; defaults to the Material 3 scale.
  */
@@ -79,12 +83,19 @@ fun HahoTheme(
         ) == 0f
     }
     val reading = remember(typography, readingScale) { typography.scaled(readingScale) }
-    val glassColors = remember(colorScheme, dark, glass) { glassColors(colorScheme, dark, glass) }
+    val glassColors = remember(colorScheme, dark) { glassColors(colorScheme, dark) }
+    val powerSave = rememberPowerSaveMode()
+    // Previews and layout inspection use BLUR (no shaders); "Reduce transparency" still wins.
+    val tier = when {
+        inspection -> if (glass) GlassTier.BLUR else GlassTier.SOLID
+        else -> glassTier(Build.VERSION.SDK_INT, powerSave, reduceTransparency = !glass)
+    }
     val overlays = remember { OverlayState() }
     val wasl = remember(colorScheme) { waslColorsFor(colorScheme) }
 
     CompositionLocalProvider(
         LocalGlass provides glassColors,
+        LocalGlassTier provides tier,
         LocalOverlayState provides overlays,
         LocalReadingTypography provides reading,
         LocalIsDark provides dark,

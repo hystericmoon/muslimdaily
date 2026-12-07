@@ -1,7 +1,5 @@
 package id.haho.design.glass
 
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
@@ -15,70 +13,42 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import id.haho.design.theme.HahoTheme
 
 /**
- * Frosted "liquid glass" tokens. Surfaces are translucent fills over a flat backdrop, with
- * a light rim (bright at the top edge, fading downward) and a faint specular sheen. Alphas were
- * chosen so text keeps ≥ 4.5:1 against the worst-case backdrop; see GlassContrastTest.
- *
- * When glass is off (an app setting) every role resolves to an opaque colour.
+ * Colours for the surfaces that are not the floating layer: the screen backdrop, bars, and the
+ * opaque containers of sheets and dialogs. The floating layer itself draws through [glassSurface].
+ * Contrast is checked in GlassContrastTest.
  */
 @Immutable
 data class GlassColors(
-    val enabled: Boolean,
     val base: Color,
-    /** Backdrop glows: always empty now (flat backdrop); kept until the glass engine replaces this. */
-    val glows: List<Pair<Color, Float>>,
-    /** Cards and grouped lists. */
-    val card: Color,
-    /** Chrome: nav bar and top bar when scrolled. Only ever sits over the backdrop. */
+    /** Navigation and top bars: opaque `surfaceContainer`. */
     val chrome: Color,
-    /** Bottom sheets and dialogs. Nearly opaque: on Android 11 and older nothing behind is blurred. */
+    /** Bottom sheets and dialogs: opaque `surfaceContainerLow`. */
     val sheet: Color,
-    /** Tinted hero glass: the one card a screen leads with, selected segments. */
+    /** Selected items and tinted chips. */
     val tinted: Color,
     val onTinted: Color,
-    /** Warnings: soft in light, a translucent red wash in dark. */
-    val alert: Color,
-    val onAlert: Color,
-    /** Primary actions: accent glass. */
-    val primary: Color,
-    val onPrimary: Color,
-    /** Secondary (tonal) actions. */
-    val tonal: Color,
-    val onTonal: Color,
-    /** Outlined / clear actions. */
-    val clear: Color,
     val rimTop: Color,
     val rimBottom: Color,
-    val sheen: Color,
 ) {
     val rim: Brush get() = Brush.verticalGradient(listOf(rimTop, rimBottom))
     fun rimStroke(width: Dp = 1.dp) = BorderStroke(width, rim)
-
-    /** The darkest/brightest backdrop a glass surface can sit on, for contrast checks. */
-    fun backdropExtremes(): List<Color> {
-        val each = glows.map { (c, a) -> c.copy(alpha = a).compositeOver(base) }
-        val stacked = glows.fold(base) { acc, (c, a) -> c.copy(alpha = a).compositeOver(acc) }
-        return listOf(base) + each + stacked
-    }
 }
 
 val LocalGlass = staticCompositionLocalOf<GlassColors> { error("GlassColors not provided") }
@@ -114,28 +84,9 @@ fun GlassBackdrop(modifier: Modifier = Modifier, content: @Composable BoxScope.(
 @Composable
 fun Modifier.frostWhenOverlayOpen(): Modifier {
     val overlays = LocalOverlayState.current
-    val target = if (overlays.open > 0 && Glass.colors.enabled) 18.dp else 0.dp
+    val target = if (overlays.open > 0 && LocalGlassTier.current != GlassTier.SOLID) 18.dp else 0.dp
     val radius by animateDpAsState(target, HahoTheme.motion.fade(), label = "frost")
     return if (radius > 0.dp) this.blur(radius) else this
-}
-
-/**
- * Paints a glass fill behind content: the translucent [fill] plus a specular sheen (a soft white
- * wash at the top of [shape] that fades out by [sheenStop] of the height). Text drawn on top keeps
- * its contrast because the sheen only ever lightens what is behind it.
- */
-fun Modifier.glassFill(
-    shape: Shape,
-    fill: Color,
-    colors: GlassColors,
-    sheen: Color = colors.sheen,
-    sheenStop: Float = 0.5f,
-): Modifier = drawBehind {
-    val outline = shape.createOutline(size, layoutDirection, this)
-    drawOutline(outline, fill)
-    if (colors.enabled && sheen.alpha > 0f) {
-        drawOutline(outline, Brush.verticalGradient(0f to sheen, sheenStop to sheen.copy(alpha = 0f)))
-    }
 }
 
 /**

@@ -51,6 +51,7 @@ private val Licenses = listOf(
     License("Bulan di widget: NASA CGI Moon Kit", "NASA's Scientific Visualization Studio, peta warna LRO LROC. Domain publik.", null),
     License("Matahari di widget: NASA/SDO", "Courtesy of NASA/SDO and the HMI science team.", null),
     License("Jetpack Glance", "Apache License 2.0", null),
+    License("Backdrop (Kyant0), kaca cair", "Apache License 2.0", null),
     License("adhan-kotlin (Batoul Apps)", "MIT License", null),
     License("AndroidX, Media3, Hilt, kotlinx", "Apache License 2.0", null),
 )

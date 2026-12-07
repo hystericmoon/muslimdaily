@@ -28,6 +28,9 @@ uiautomator = "2.4.0"
 # Used by the :design module (seed-colour schemes). 4.1.1 is the newest built on Kotlin 2.3.
 materialColorUtilities = "4.1.1"
 
+# Glass engine of the :design module (lens/blur backdrop). Apache 2.0, minSdk 21. 2.0.2 needs Compose 1.13 and compileSdk 37.2.
+backdrop = "2.0.1"
+
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
@@ -83,6 +86,7 @@ roborazzi-compose = { module = "io.github.takahirom.roborazzi:roborazzi-compose"
 roborazzi-junit-rule = { module = "io.github.takahirom.roborazzi:roborazzi-junit-rule", version.ref = "roborazzi" }
 roborazzi-accessibility-check = { module = "io.github.takahirom.roborazzi:roborazzi-accessibility-check", version.ref = "roborazzi" }
 material-color-utilities = { module = "com.materialkolor:material-color-utilities", version.ref = "materialColorUtilities" }
+backdrop = { module = "io.github.kyant0:backdrop", version.ref = "backdrop" }
 
 [plugins]
 android-library = { id = "com.android.library", version.ref = "agp" }
