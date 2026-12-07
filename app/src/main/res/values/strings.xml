@@ -13,6 +13,8 @@
     <string name="salat_qibla_status">%d° dari utara</string>
     <string name="salat_mosque_status">Dalam 5\u00A0km, offline</string>
     <string name="salat_fasting_tomorrow">Besok: %s</string>
+    <string name="today_fasting_today">Hari ini: %s</string>
+    <string name="today_full_schedule">Jadwal lengkap</string>
     <plurals name="review_due_badge">
         <item quantity="other">%d doa perlu diulang</item>
     </plurals>
