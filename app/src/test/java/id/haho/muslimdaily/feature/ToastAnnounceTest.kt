@@ -69,7 +69,7 @@ class ToastAnnounceTest {
     }
 
     @Test
-    fun `a toast times out like the snackbar it replaced`() {
+    fun `a toast times out after the library's 5 seconds`() {
         var result: ToastResult? = null
         compose.mainClock.autoAdvance = false
         compose.setContent {
@@ -79,7 +79,8 @@ class ToastAnnounceTest {
                 GlassToastHost(toasts)
             }
         }
-        compose.mainClock.advanceTimeBy(3_000)
+        // Library default: a toast stays 5 s.
+        compose.mainClock.advanceTimeBy(4_500)
         assertEquals(null, result)
         compose.mainClock.advanceTimeBy(1_500)
         assertEquals(ToastResult.Dismissed, result)

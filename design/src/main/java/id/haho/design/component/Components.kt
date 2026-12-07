@@ -7,6 +7,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
@@ -46,14 +49,21 @@ fun Badge(
     modifier: Modifier = Modifier,
     @DrawableRes icon: Int? = null,
 ) {
-    Surface(color = container, contentColor = content, shape = MaterialTheme.shapes.small, modifier = modifier) {
+    // Liquid Glass UI glass-badge.tsx: `h-[22px] rounded-full text-xs leading-none font-semibold
+    // tracking-[-0.01em]`, px = dp. The library's scrolling marquee is not ported (no idle motion).
+    Surface(color = container, contentColor = content, shape = CircleShape, modifier = modifier) {
         Row(
-            modifier = Modifier.padding(horizontal = HahoTheme.spacing.sm, vertical = HahoTheme.spacing.xxs),
+            modifier = Modifier.heightIn(min = 22.dp).padding(horizontal = HahoTheme.spacing.sm),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs),
         ) {
             if (icon != null) Icon(painterResource(icon), null, Modifier.size(HahoTheme.dimens.smallIcon))
-            Text(text, style = MaterialTheme.typography.labelMedium)
+            Text(
+                text,
+                style = MaterialTheme.typography.labelMedium.copy(
+                    fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.12).sp,
+                ),
+            )
         }
     }
 }
