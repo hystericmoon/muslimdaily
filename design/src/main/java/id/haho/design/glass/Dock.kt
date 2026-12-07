@@ -395,7 +395,7 @@ private fun DockLensGlass(backdrop: com.kyant.backdrop.backdrops.LayerBackdrop, 
                     backdrop = backdrop,
                     shape = { CircleShape },
                     effects = {
-                        lens(refractionHeight = 14.dp.toPx(), refractionAmount = 20.dp.toPx())
+                        lens(refractionHeight = 9.dp.toPx(), refractionAmount = 9.dp.toPx())
                     },
                     highlight = null,
                     shadow = null,
