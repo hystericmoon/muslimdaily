@@ -1111,6 +1111,7 @@
     <string-array name="whats_new_1_30_0">
         <item>The Dua screens use the Material 3 Expressive look: a top bar that shrinks as you scroll, grouped lists and connected buttons (dua library, search, categories, occasions, the dua page, guided reading, routines, Tasbih).</item>
         <item>The Shalat tools use the Expressive look too: Monthly timetable, Qibla, Nearby masjid, Fasting, Location and the prayer calculation settings.</item>
+        <item>Settings and the remaining screens use the Expressive look: grouped lists and connected buttons in every setting, About, Updates, Onboarding and the empty states.</item>
     </string-array>
     <string-array name="whats_new_1_29_0">
         <item>The new Wasl look is now on every screen: the Memorize session with its step bar, Tools (Timetable, Qibla, Dhikr, Nearby masjid), Dua search, occasions, reading, routines, all of Settings, Onboarding, the Today sheets, widgets and share cards.</item>

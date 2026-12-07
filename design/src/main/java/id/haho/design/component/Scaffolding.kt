@@ -3,6 +3,10 @@ package id.haho.design.component
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.platform.LocalDensity
@@ -185,12 +189,18 @@ fun EmptyState(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
-        Icon(
-            painterResource(icon),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(HahoTheme.dimens.largeTouchTarget),
-        )
+        // A tonal circle behind the icon (opaque, decorative): `primary` is kept for things you tap.
+        Box(
+            Modifier.size(72.dp).clip(CircleShape).background(MaterialTheme.colorScheme.secondaryContainer),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painterResource(icon),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                modifier = Modifier.size(HahoTheme.dimens.icon + 8.dp),
+            )
+        }
         Text(
             title,
             style = MaterialTheme.typography.titleLarge,
@@ -212,7 +222,13 @@ fun EmptyState(
  * of the line; from 150 % text it drops under the title so neither is squeezed.
  */
 @Composable
-fun SectionHeader(text: String, modifier: Modifier = Modifier, trailing: (@Composable RowScope.() -> Unit)? = null) {
+fun SectionHeader(
+    text: String,
+    modifier: Modifier = Modifier,
+    trailing: (@Composable RowScope.() -> Unit)? = null,
+    /** Applied to the title text itself, e.g. a focus requester. */
+    titleModifier: Modifier = Modifier,
+) {
     val padding = PaddingValues(
         start = HahoTheme.dimens.screenGutter,
         end = HahoTheme.spacing.sm,
@@ -223,8 +239,8 @@ fun SectionHeader(text: String, modifier: Modifier = Modifier, trailing: (@Compo
         Text(
             text,
             style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = it.semantics { heading() },
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = it.then(titleModifier).semantics { heading() },
         )
     }
     if (trailing != null && LocalDensity.current.fontScale >= 1.5f) {

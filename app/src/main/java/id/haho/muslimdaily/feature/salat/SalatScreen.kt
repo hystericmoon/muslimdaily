@@ -1,5 +1,7 @@
 package id.haho.muslimdaily.feature.salat
 
+import id.haho.design.component.ActionButtonGroup
+import id.haho.design.component.ActionButtonKind
 import id.haho.design.glass.dockBottom
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -263,9 +265,7 @@ private fun NoLocation(actions: TodayActions) {
                 title = stringResource(R.string.today_no_location_title),
                 body = stringResource(R.string.today_no_location_body),
             ) {
-                GlassOutlinedButton(onClick = actions.onOpenLocation, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.today_pick_city))
-                }
+                ActionButtonGroup { button(actions.onOpenLocation, kind = ActionButtonKind.Filled) { Text(stringResource(R.string.today_pick_city)) } }
             }
         }
     }

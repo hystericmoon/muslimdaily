@@ -207,12 +207,6 @@ fun PrayerSettingsContent(
     }
 }
 
-/** One opaque row of a [ListGroup] that holds an existing settings row (stepper, switch, segmented). */
-@Composable
-private fun GroupRow(shape: Shape, content: @Composable () -> Unit) {
-    Surface(shape = shape, color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) { content() }
-}
-
 internal fun PrayerOffsets.of(slot: PrayerTimeSlot): Int = when (slot) {
     PrayerTimeSlot.FAJR -> fajr
     PrayerTimeSlot.SUNRISE -> sunrise

@@ -1,5 +1,9 @@
 package id.haho.muslimdaily.feature.settings.data
 
+import id.haho.muslimdaily.feature.settings.SettingsSection
+import id.haho.muslimdaily.feature.settings.row
+import id.haho.design.component.ActionButtonKind
+import id.haho.design.component.ActionButtonGroup
 import id.haho.design.glass.dockBottom
 import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.glass.GlassButton
@@ -29,9 +33,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.design.component.InfoNote
-import id.haho.design.component.SettingsGroup
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.data.backup.BackupRepository
 import id.haho.design.glass.GlassAlertDialog
@@ -78,7 +81,7 @@ fun MySetsDataRoute(onBack: () -> Unit, viewModel: MySetsDataViewModel = hiltVie
     }
     var confirmRestore by remember { mutableStateOf(false) }
 
-    AdwamScreen(title = stringResource(R.string.settings_my_sets), onBack = onBack, toastState = snackbar) {
+    AdwamExpressiveScreen(title = stringResource(R.string.settings_my_sets), onBack = onBack, toastState = snackbar) {
         MySetsDataContent(
             onBackup = { saveBackup.launch("muslimdaily-cadangan-${LocalDate.now()}.json") },
             onRestore = { confirmRestore = true },
@@ -108,21 +111,25 @@ fun MySetsDataContent(
     onRestore: () -> Unit = {},
 ) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
-        SettingsGroup(stringResource(R.string.backup_title)) {
-            Column(
-                Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg),
-                verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
-            ) {
-                InfoNote(stringResource(R.string.backup_intro))
-                GlassButton(onClick = onBackup, modifier = Modifier.fillMaxWidth()) {
-                    Icon(painterResource(R.drawable.ic_backup), null)
-                    Spacer(Modifier.width(HahoTheme.spacing.sm))
-                    Text(stringResource(R.string.backup_create))
-                }
-                GlassOutlinedButton(onClick = onRestore, modifier = Modifier.fillMaxWidth()) {
-                    Icon(painterResource(R.drawable.ic_settings_backup_restore), null)
-                    Spacer(Modifier.width(HahoTheme.spacing.sm))
-                    Text(stringResource(R.string.backup_restore))
+        SettingsSection(stringResource(R.string.backup_title)) {
+            row {
+                Column(
+                    Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg),
+                    verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
+                ) {
+                    InfoNote(stringResource(R.string.backup_intro))
+                    ActionButtonGroup(stacked = true) {
+                        button(onBackup, kind = ActionButtonKind.Filled) {
+                            Icon(painterResource(R.drawable.ic_backup), null)
+                            Spacer(Modifier.width(HahoTheme.spacing.sm))
+                            Text(stringResource(R.string.backup_create))
+                        }
+                        button(onRestore, kind = ActionButtonKind.Outlined) {
+                            Icon(painterResource(R.drawable.ic_settings_backup_restore), null)
+                            Spacer(Modifier.width(HahoTheme.spacing.sm))
+                            Text(stringResource(R.string.backup_restore))
+                        }
+                    }
                 }
             }
         }

@@ -188,9 +188,9 @@ Modifiers: `pressScale`, `enterReveal(index)`, `popOn(trigger)`, `chevronRotatio
 | `glassSegmentedColors()` | Segmented buttons on glass (clear unselected, tinted selected) |
 | `HahoScreen` | Scaffold: transparent top bar turning to chrome on scroll, back button, snackbar, width cap |
 | `HahoTopBar` | The same transparent top bar without the Scaffold, for screens with their own layout |
-| `SectionHeader` | titleSmall in `primary`, a TalkBack heading |
+| `SectionHeader` | titleSmall in `onSurfaceVariant` (`primary` is for things you tap), a TalkBack heading |
 | `EmptyState` | Centred icon, title (heading), body and optional action |
-| `SettingsGroup` | Section header + glass card of rows |
+| `ListGroup` / `ListGroupItem` | Expressive grouped list: opaque `surfaceContainer` items, 16 dp outer and 4 dp inner corners |
 | `ListRow` | Generic row: leading, headline, supporting, trailing; slots stay centred |
 | `NavigationRow`, `InfoRow`, `SwitchRow`, `RadioGroup`, `StepperRow`, `SegmentedRow` | Settings rows; whole row is the target |
 | `CheckRow` | Whole-row checkbox with named states |

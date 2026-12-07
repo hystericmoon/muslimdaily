@@ -1,5 +1,9 @@
 package id.haho.muslimdaily.feature.settings.diagnostics
 
+import id.haho.muslimdaily.feature.settings.SettingsSection
+import id.haho.muslimdaily.feature.settings.row
+import id.haho.design.component.ActionButtonGroup
+import id.haho.design.component.ActionButtonKind
 import id.haho.design.glass.dockBottom
 import android.app.usage.UsageStatsManager
 import android.content.ActivityNotFoundException
@@ -48,10 +52,9 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import id.haho.muslimdaily.BuildConfig
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.design.component.InfoNote
 import id.haho.design.component.InfoRow
-import id.haho.design.component.SettingsGroup
 import id.haho.design.glass.GlassButton
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.core.diagnostics.CrashLog
@@ -142,7 +145,7 @@ fun DiagnosticsRoute(onBack: () -> Unit, viewModel: DiagnosticsViewModel = hiltV
     var reload by remember { mutableStateOf(0) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { reload++ }
     androidx.compose.runtime.LaunchedEffect(reload) { state = viewModel.load() }
-    AdwamScreen(title = stringResource(R.string.diag_title), onBack = onBack) {
+    AdwamExpressiveScreen(title = stringResource(R.string.diag_title), onBack = onBack) {
         state?.let { d ->
             DiagnosticsContent(
                 d = d,
@@ -178,56 +181,66 @@ fun DiagnosticsContent(
     val gutter = HahoTheme.dimens.screenGutter
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         item {
-            SettingsGroup(null, Modifier.padding(top = HahoTheme.spacing.md)) {
-                Column(Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
-                    InfoNote(stringResource(R.string.diag_intro), icon = R.drawable.ic_lock)
-                    GlassButton(onClick = onSend, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.diag_send)) }
-                }
-            }
-        }
-        item {
-            SettingsGroup(stringResource(R.string.diag_permissions)) {
-                // Failing items first, so the problem is the first thing the reader sees.
-                buildList {
-                    add(PermissionItem(R.string.diag_notifications, d.notifications, onOpenNotifications))
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) add(PermissionItem(R.string.diag_exact, d.exact, onOpenExact))
-                    add(PermissionItem(R.string.diag_battery, !d.batteryRestricted, onOpenBattery, R.string.diag_battery_free, R.string.diag_battery_restricted))
-                }.sortedBy { it.ok }.forEach { StatusRow(it) }
-                if (d.mutedChannels.isNotEmpty()) {
-                    InfoNote(stringResource(R.string.diag_muted, d.mutedChannels.joinToString()), Modifier.padding(horizontal = gutter, vertical = HahoTheme.spacing.sm))
-                }
-                oemHint(d.manufacturer)?.let {
-                    InfoNote(stringResource(R.string.diag_oem), Modifier.padding(horizontal = gutter, vertical = HahoTheme.spacing.sm))
-                    val context = LocalContext.current
-                    TextButton(
-                        onClick = { context.startActivitySafely(Intent(Intent.ACTION_VIEW, "https://dontkillmyapp.com/$it".toUri())) },
-                        modifier = Modifier.padding(horizontal = HahoTheme.spacing.sm),
-                    ) { Text(stringResource(R.string.diag_oem_guide)) }
-                }
-            }
-        }
-        item {
-            SettingsGroup(stringResource(R.string.diag_next)) {
-                if (d.planned.isEmpty()) {
-                    InfoRow(stringResource(R.string.diag_none_planned))
-                } else {
-                    d.planned.take(8).forEach { p ->
-                        InfoRow(typeLabel(p.type), summary = dateTime(p.at, d.zone, time))
+            SettingsSection(null, Modifier.padding(top = HahoTheme.spacing.md)) {
+                row {
+                    Column(Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
+                        InfoNote(stringResource(R.string.diag_intro), icon = R.drawable.ic_lock)
+                        ActionButtonGroup { button(onSend, kind = ActionButtonKind.Filled) { Text(stringResource(R.string.diag_send)) } }
                     }
                 }
             }
         }
         item {
-            SettingsGroup(stringResource(R.string.diag_recent)) {
+            SettingsSection(stringResource(R.string.diag_permissions)) {
+                // Failing items first, so the problem is the first thing the reader sees.
+                buildList {
+                    add(PermissionItem(R.string.diag_notifications, d.notifications, onOpenNotifications))
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) add(PermissionItem(R.string.diag_exact, d.exact, onOpenExact))
+                    add(PermissionItem(R.string.diag_battery, !d.batteryRestricted, onOpenBattery, R.string.diag_battery_free, R.string.diag_battery_restricted))
+                }.sortedBy { it.ok }.forEach { item -> row { StatusRow(item) } }
+                if (d.mutedChannels.isNotEmpty()) {
+                    row {
+                        InfoNote(stringResource(R.string.diag_muted, d.mutedChannels.joinToString()), Modifier.padding(horizontal = gutter, vertical = HahoTheme.spacing.sm))
+                    }
+                }
+                oemHint(d.manufacturer)?.let { brand ->
+                    row {
+                        Column {
+                            InfoNote(stringResource(R.string.diag_oem), Modifier.padding(horizontal = gutter, vertical = HahoTheme.spacing.sm))
+                            val context = LocalContext.current
+                            TextButton(
+                                onClick = { context.startActivitySafely(Intent(Intent.ACTION_VIEW, "https://dontkillmyapp.com/$brand".toUri())) },
+                                modifier = Modifier.padding(horizontal = HahoTheme.spacing.sm),
+                            ) { Text(stringResource(R.string.diag_oem_guide)) }
+                        }
+                    }
+                }
+            }
+        }
+        item {
+            SettingsSection(stringResource(R.string.diag_next)) {
+                if (d.planned.isEmpty()) {
+                    row { InfoRow(stringResource(R.string.diag_none_planned)) }
+                } else {
+                    d.planned.take(8).forEach { p ->
+                        row { InfoRow(typeLabel(p.type), summary = dateTime(p.at, d.zone, time)) }
+                    }
+                }
+            }
+        }
+        item {
+            SettingsSection(stringResource(R.string.diag_recent)) {
                 if (d.fired.isEmpty()) {
-                    InfoRow(stringResource(R.string.diag_none_fired))
+                    row { InfoRow(stringResource(R.string.diag_none_fired)) }
                 } else {
                     d.fired.take(10).forEach { e ->
-                        val type = runCatching { ReminderType.valueOf(e.type) }.getOrNull()
-                        InfoRow(
-                            title = type?.let { typeLabel(it) } ?: e.type,
-                            summary = stringResource(R.string.diag_fired_at, dateTime(e.due, d.zone, time), lateLabel(e.late)),
-                        )
+                        row {
+                            val type = runCatching { ReminderType.valueOf(e.type) }.getOrNull()
+                            InfoRow(
+                                title = type?.let { typeLabel(it) } ?: e.type,
+                                summary = stringResource(R.string.diag_fired_at, dateTime(e.due, d.zone, time), lateLabel(e.late)),
+                            )
+                        }
                     }
                 }
             }
@@ -236,14 +249,18 @@ fun DiagnosticsContent(
             item { WidgetGroup(w, d.zone, time) }
         }
         item {
-            SettingsGroup(stringResource(R.string.diag_crashes)) {
-                InfoRow(
-                    if (d.crashes.isEmpty()) stringResource(R.string.diag_no_crashes) else stringResource(R.string.diag_crash_count, d.crashes.size),
-                    summary = d.crashes.firstOrNull()?.let { stringResource(R.string.diag_crash_latest, dateTime(Instant.ofEpochMilli(it.name.removePrefix("crash-").removeSuffix(".txt").toLongOrNull() ?: 0), d.zone, time)) },
-                )
+            SettingsSection(stringResource(R.string.diag_crashes)) {
+                row {
+                    InfoRow(
+                        if (d.crashes.isEmpty()) stringResource(R.string.diag_no_crashes) else stringResource(R.string.diag_crash_count, d.crashes.size),
+                        summary = d.crashes.firstOrNull()?.let { stringResource(R.string.diag_crash_latest, dateTime(Instant.ofEpochMilli(it.name.removePrefix("crash-").removeSuffix(".txt").toLongOrNull() ?: 0), d.zone, time)) },
+                    )
+                }
                 if (d.crashes.isNotEmpty()) {
-                    TextButton(onClick = onClearCrashes, modifier = Modifier.padding(horizontal = HahoTheme.spacing.sm)) {
-                        Text(stringResource(R.string.diag_clear_crashes))
+                    row {
+                        TextButton(onClick = onClearCrashes, modifier = Modifier.padding(horizontal = HahoTheme.spacing.sm)) {
+                            Text(stringResource(R.string.diag_clear_crashes))
+                        }
                     }
                 }
             }
@@ -253,23 +270,27 @@ fun DiagnosticsContent(
 
 @Composable
 private fun WidgetGroup(w: WidgetDiagnostics, zone: ZoneId, time: TimeFormatter) {
-    SettingsGroup(stringResource(R.string.diag_widget)) {
-        InfoRow(
-            stringResource(R.string.diag_widget_drawn),
-            summary = w.lastDrawn?.let { dateTime(it, zone, time) } ?: stringResource(R.string.diag_widget_never),
-        )
+    SettingsSection(stringResource(R.string.diag_widget)) {
+        row {
+            InfoRow(
+                stringResource(R.string.diag_widget_drawn),
+                summary = w.lastDrawn?.let { dateTime(it, zone, time) } ?: stringResource(R.string.diag_widget_never),
+            )
+        }
         val prayer = w.log.filter { it.kind == WidgetLog.Kind.PRAYER }
         if (prayer.isEmpty()) {
-            InfoRow(stringResource(R.string.diag_widget_prayer), summary = stringResource(R.string.diag_widget_none))
+            row { InfoRow(stringResource(R.string.diag_widget_prayer), summary = stringResource(R.string.diag_widget_none)) }
         } else {
             prayer.take(5).forEach { e ->
-                InfoRow(stringResource(R.string.diag_widget_prayer), summary = stringResource(R.string.diag_fired_at, dateTime(e.due, zone, time), lateLabel(e.late)))
+                row { InfoRow(stringResource(R.string.diag_widget_prayer), summary = stringResource(R.string.diag_fired_at, dateTime(e.due, zone, time), lateLabel(e.late))) }
             }
         }
         w.log.filter { it.kind == WidgetLog.Kind.TICK }.take(3).forEach { e ->
-            InfoRow(stringResource(R.string.diag_widget_gap), summary = stringResource(R.string.diag_widget_gap_span, dateTime(e.due, zone, time), time.format(e.fired, zone)))
+            row { InfoRow(stringResource(R.string.diag_widget_gap), summary = stringResource(R.string.diag_widget_gap_span, dateTime(e.due, zone, time), time.format(e.fired, zone))) }
         }
-        InfoNote(stringResource(R.string.diag_widget_note), Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm))
+        row {
+            InfoNote(stringResource(R.string.diag_widget_note), Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm))
+        }
     }
 }
 

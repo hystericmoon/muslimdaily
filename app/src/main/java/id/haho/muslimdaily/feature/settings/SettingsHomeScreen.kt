@@ -45,13 +45,11 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.haho.design.component.NavigationRow
-import id.haho.design.component.SettingsGroup
-import id.haho.design.component.SettingsListCard
 import id.haho.design.component.SwitchRow
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.BuildConfig
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.muslimdaily.core.ui.labelRes
 import id.haho.muslimdaily.core.ui.reportError
 import id.haho.muslimdaily.data.settings.AppSettings
@@ -77,7 +75,7 @@ fun SettingsHomeRoute(destinations: SettingsDestinations, onBack: (() -> Unit)? 
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val version by viewModel.contentVersion.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    AdwamScreen(title = stringResource(R.string.nav_settings), onBack = onBack) {
+    AdwamExpressiveScreen(title = stringResource(R.string.nav_settings), onBack = onBack) {
         settings?.let {
             SettingsHomeContent(it, destinations.copy(onReportError = { reportError(context, null, version) }), viewModel::update)
         }
@@ -228,7 +226,7 @@ fun SettingsHomeContent(
         if (query.isBlank()) {
             rows.groupBy { it.group }.forEach { (group, groupRows) ->
                 item(key = group) {
-                    SettingsGroup(group) { groupRows.forEach { HomeRowItem(it) } }
+                    SettingsSection(group) { groupRows.forEach { r -> row { HomeRowItem(r) } } }
                 }
             }
             item {
@@ -254,10 +252,8 @@ fun SettingsHomeContent(
             }
         } else {
             item {
-                SettingsListCard(
-                    Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm),
-                ) {
-                    results.forEach { HomeRowItem(it, caption = it.group) }
+                SettingsSection(null, Modifier.padding(vertical = HahoTheme.spacing.sm)) {
+                    results.forEach { r -> row { HomeRowItem(r, caption = r.group) } }
                 }
             }
         }

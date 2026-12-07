@@ -1,5 +1,7 @@
 package id.haho.muslimdaily.feature.settings
 
+import id.haho.design.component.ActionButtonKind
+import id.haho.design.component.ActionButtonGroup
 import id.haho.design.glass.dockBottom
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -51,11 +53,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.design.component.InfoNote
 import id.haho.design.component.NavigationRow
 import id.haho.design.component.SegmentedRow
-import id.haho.design.component.SettingsGroup
 import id.haho.design.component.StepperRow
 import id.haho.design.component.SwitchRow
 import id.haho.design.theme.HahoTheme
@@ -136,7 +137,7 @@ fun RemindersRoute(onBack: () -> Unit, onIsland: () -> Unit = {}, viewModel: Rem
         }
     }
     val askDnd = { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) }
-    AdwamScreen(title = stringResource(R.string.settings_reminders), onBack = onBack) {
+    AdwamExpressiveScreen(title = stringResource(R.string.settings_reminders), onBack = onBack) {
         settings?.let { s ->
             RemindersContent(
                 settings = s,
@@ -204,140 +205,178 @@ fun RemindersContent(
         }
         item(key = "adhan") {
             val update = inGroup("adhan")
-            SettingsGroup(stringResource(R.string.reminders_adhan), titleModifier = titleFocus("adhan")) {
+            SettingsSection(stringResource(R.string.reminders_adhan), titleModifier = titleFocus("adhan")) {
                 if (settings.location == null) {
-                    InfoNote(stringResource(R.string.reminders_need_location), Modifier.padding(HahoTheme.dimens.screenGutter))
+                    row {
+                        InfoNote(stringResource(R.string.reminders_need_location), Modifier.padding(HahoTheme.dimens.screenGutter))
+                    }
                 }
                 FIVE_PRAYERS.forEach { prayer ->
-                    SegmentedRow(
-                        title = stringResource(prayer.labelRes()),
-                        options = AdhanMode.entries,
-                        selected = r.adhan[prayer] ?: AdhanMode.OFF,
-                        onSelect = { mode -> update { setAdhan(prayer, mode) } },
-                        label = {
-                            stringResource(
-                                when (it) {
-                                    AdhanMode.OFF -> R.string.settings_off
-                                    AdhanMode.SOUND -> R.string.reminders_sound
-                                    AdhanMode.SILENT -> R.string.reminders_silent
-                                },
-                            )
-                        },
+                    row {
+                        SegmentedRow(
+                            title = stringResource(prayer.labelRes()),
+                            options = AdhanMode.entries,
+                            selected = r.adhan[prayer] ?: AdhanMode.OFF,
+                            onSelect = { mode -> update { setAdhan(prayer, mode) } },
+                            label = {
+                                stringResource(
+                                    when (it) {
+                                        AdhanMode.OFF -> R.string.settings_off
+                                        AdhanMode.SOUND -> R.string.reminders_sound
+                                        AdhanMode.SILENT -> R.string.reminders_silent
+                                    },
+                                )
+                            },
+                        )
+                    }
+                }
+                row {
+                    InfoNote(stringResource(R.string.reminders_adhan_note), Modifier.padding(HahoTheme.dimens.screenGutter))
+                }
+                row {
+                    SwitchRow(
+                        title = stringResource(R.string.reminders_silence_title),
+                        summary = stringResource(R.string.reminders_silence_summary),
+                        checked = r.silence,
+                        onCheckedChange = { v -> update { remSilence = v } },
+                        icon = R.drawable.ic_notifications_off,
                     )
                 }
-                InfoNote(stringResource(R.string.reminders_adhan_note), Modifier.padding(HahoTheme.dimens.screenGutter))
-                SwitchRow(
-                    title = stringResource(R.string.reminders_silence_title),
-                    summary = stringResource(R.string.reminders_silence_summary),
-                    checked = r.silence,
-                    onCheckedChange = { v -> update { remSilence = v } },
-                    icon = R.drawable.ic_notifications_off,
-                )
                 if (r.silence) {
-                    SilenceStepper(r.silenceMinutes) { v -> update { remSilenceMinutes = v } }
+                    row {
+                        SilenceStepper(r.silenceMinutes) { v -> update { remSilenceMinutes = v } }
+                    }
                     if (!permissions.dnd) {
-                        PermissionCard(stringResource(R.string.reminders_silence_permission), stringResource(R.string.reminders_silence_allow), onAskDnd, inGroup = true)
+                        row {
+                            PermissionCard(stringResource(R.string.reminders_silence_permission), stringResource(R.string.reminders_silence_allow), onAskDnd, inGroup = true)
+                        }
                     }
                 }
             }
         }
         item(key = "adhkar") {
             val update = inGroup("adhkar")
-            SettingsGroup(stringResource(R.string.reminders_adhkar), titleModifier = titleFocus("adhkar")) {
-                SwitchRow(
-                    title = stringResource(R.string.adhkar_morning),
-                    summary = stringResource(R.string.reminders_after_fajr, r.morningOffsetMinutes),
-                    checked = r.morningAdhkar,
-                    onCheckedChange = { v -> update { remMorning = v } },
-                    icon = R.drawable.ic_wb_sunny,
-                )
-                if (r.morningAdhkar) OffsetStepper(r.morningOffsetMinutes) { v -> update { remMorningOffset = v } }
-                SwitchRow(
-                    title = stringResource(R.string.adhkar_evening),
-                    summary = stringResource(R.string.reminders_after_asr, r.eveningOffsetMinutes),
-                    checked = r.eveningAdhkar,
-                    onCheckedChange = { v -> update { remEvening = v } },
-                    icon = R.drawable.ic_wb_twilight,
-                )
-                if (r.eveningAdhkar) OffsetStepper(r.eveningOffsetMinutes) { v -> update { remEveningOffset = v } }
+            SettingsSection(stringResource(R.string.reminders_adhkar), titleModifier = titleFocus("adhkar")) {
+                row {
+                    SwitchRow(
+                        title = stringResource(R.string.adhkar_morning),
+                        summary = stringResource(R.string.reminders_after_fajr, r.morningOffsetMinutes),
+                        checked = r.morningAdhkar,
+                        onCheckedChange = { v -> update { remMorning = v } },
+                        icon = R.drawable.ic_wb_sunny,
+                    )
+                }
+                if (r.morningAdhkar) row { OffsetStepper(r.morningOffsetMinutes) { v -> update { remMorningOffset = v } } }
+                row {
+                    SwitchRow(
+                        title = stringResource(R.string.adhkar_evening),
+                        summary = stringResource(R.string.reminders_after_asr, r.eveningOffsetMinutes),
+                        checked = r.eveningAdhkar,
+                        onCheckedChange = { v -> update { remEvening = v } },
+                        icon = R.drawable.ic_wb_twilight,
+                    )
+                }
+                if (r.eveningAdhkar) row { OffsetStepper(r.eveningOffsetMinutes) { v -> update { remEveningOffset = v } } }
             }
         }
         item(key = "glance") {
             val update = inGroup("glance")
-            SettingsGroup(stringResource(R.string.reminders_glance), titleModifier = titleFocus("glance")) {
-                SwitchRow(
-                    title = stringResource(R.string.reminders_mosque_title),
-                    summary = stringResource(R.string.reminders_mosque_summary, r.mosqueBeforeMinutes),
-                    checked = r.mosqueBefore,
-                    onCheckedChange = { v -> update { remMosque = v } },
-                    icon = R.drawable.ic_mosque,
-                )
-                if (r.mosqueBefore) LeadStepper(r.mosqueBeforeMinutes) { v -> update { remMosqueMinutes = v } }
-                SwitchRow(
-                    title = stringResource(R.string.reminders_ongoing_title),
-                    summary = stringResource(R.string.reminders_ongoing_summary),
-                    checked = r.nextPrayerOngoing,
-                    onCheckedChange = { v -> update { remOngoing = v } },
-                    icon = R.drawable.ic_schedule,
-                )
-                NavigationRow(
-                    title = stringResource(R.string.reminders_island_title),
-                    summary = stringResource(R.string.island_home_summary),
-                    onClick = onIsland,
-                    icon = R.drawable.ic_notifications,
-                )
-                InfoNote(stringResource(R.string.reminders_widget_note), Modifier.padding(HahoTheme.dimens.screenGutter))
+            SettingsSection(stringResource(R.string.reminders_glance), titleModifier = titleFocus("glance")) {
+                row {
+                    SwitchRow(
+                        title = stringResource(R.string.reminders_mosque_title),
+                        summary = stringResource(R.string.reminders_mosque_summary, r.mosqueBeforeMinutes),
+                        checked = r.mosqueBefore,
+                        onCheckedChange = { v -> update { remMosque = v } },
+                        icon = R.drawable.ic_mosque,
+                    )
+                }
+                if (r.mosqueBefore) row { LeadStepper(r.mosqueBeforeMinutes) { v -> update { remMosqueMinutes = v } } }
+                row {
+                    SwitchRow(
+                        title = stringResource(R.string.reminders_ongoing_title),
+                        summary = stringResource(R.string.reminders_ongoing_summary),
+                        checked = r.nextPrayerOngoing,
+                        onCheckedChange = { v -> update { remOngoing = v } },
+                        icon = R.drawable.ic_schedule,
+                    )
+                }
+                row {
+                    NavigationRow(
+                        title = stringResource(R.string.reminders_island_title),
+                        summary = stringResource(R.string.island_home_summary),
+                        onClick = onIsland,
+                        icon = R.drawable.ic_notifications,
+                    )
+                }
+                row {
+                    InfoNote(stringResource(R.string.reminders_widget_note), Modifier.padding(HahoTheme.dimens.screenGutter))
+                }
             }
         }
         item(key = "other") {
             val update = inGroup("other")
-            SettingsGroup(stringResource(R.string.reminders_other), titleModifier = titleFocus("other")) {
-                SwitchRow(
-                    title = stringResource(R.string.notif_sleep_title),
-                    checked = r.beforeSleep,
-                    onCheckedChange = { v -> update { remSleep = v } },
-                    icon = R.drawable.ic_bedtime,
-                )
-                if (r.beforeSleep) TimeRow(r.beforeSleepTime) { timeDialog = TimeTarget.SLEEP }
-                SwitchRow(
-                    title = stringResource(R.string.notif_friday_title),
-                    summary = stringResource(R.string.notif_friday_text),
-                    checked = r.friday,
-                    onCheckedChange = { v -> update { remFriday = v } },
-                    icon = R.drawable.ic_mosque,
-                )
-                if (r.friday) TimeRow(r.fridayTime) { timeDialog = TimeTarget.FRIDAY }
-                SwitchRow(
-                    title = stringResource(R.string.reminders_fasting_title),
-                    summary = stringResource(R.string.reminders_fasting_summary),
-                    checked = r.fasting,
-                    onCheckedChange = { v -> update { remFasting = v } },
-                    icon = R.drawable.ic_calendar_month,
-                )
-                if (r.fasting) {
-                    TimeRow(r.fastingTime) { timeDialog = TimeTarget.FASTING }
+            SettingsSection(stringResource(R.string.reminders_other), titleModifier = titleFocus("other")) {
+                row {
                     SwitchRow(
-                        title = stringResource(R.string.reminders_fasting_weekly),
-                        checked = r.fastingWeekly,
-                        onCheckedChange = { v -> update { remFastingWeekly = v } },
+                        title = stringResource(R.string.notif_sleep_title),
+                        checked = r.beforeSleep,
+                        onCheckedChange = { v -> update { remSleep = v } },
+                        icon = R.drawable.ic_bedtime,
                     )
                 }
-                SwitchRow(
-                    title = stringResource(R.string.reminders_islamic_title),
-                    summary = stringResource(R.string.reminders_islamic_summary),
-                    checked = r.islamicDates,
-                    onCheckedChange = { v -> update { remIslamicDates = v } },
-                    icon = R.drawable.ic_event,
-                )
-                if (r.islamicDates) TimeRow(r.islamicDatesTime) { timeDialog = TimeTarget.ISLAMIC }
-                SwitchRow(
-                    title = stringResource(R.string.notif_review_title),
-                    summary = stringResource(R.string.reminders_review_summary),
-                    checked = r.reviewQueue,
-                    onCheckedChange = { v -> update { remReview = v } },
-                    icon = R.drawable.ic_record_voice_over,
-                )
-                if (r.reviewQueue) TimeRow(r.reviewTime) { timeDialog = TimeTarget.REVIEW }
+                if (r.beforeSleep) row { TimeRow(r.beforeSleepTime) { timeDialog = TimeTarget.SLEEP } }
+                row {
+                    SwitchRow(
+                        title = stringResource(R.string.notif_friday_title),
+                        summary = stringResource(R.string.notif_friday_text),
+                        checked = r.friday,
+                        onCheckedChange = { v -> update { remFriday = v } },
+                        icon = R.drawable.ic_mosque,
+                    )
+                }
+                if (r.friday) row { TimeRow(r.fridayTime) { timeDialog = TimeTarget.FRIDAY } }
+                row {
+                    SwitchRow(
+                        title = stringResource(R.string.reminders_fasting_title),
+                        summary = stringResource(R.string.reminders_fasting_summary),
+                        checked = r.fasting,
+                        onCheckedChange = { v -> update { remFasting = v } },
+                        icon = R.drawable.ic_calendar_month,
+                    )
+                }
+                if (r.fasting) {
+                    row {
+                        TimeRow(r.fastingTime) { timeDialog = TimeTarget.FASTING }
+                    }
+                    row {
+                        SwitchRow(
+                            title = stringResource(R.string.reminders_fasting_weekly),
+                            checked = r.fastingWeekly,
+                            onCheckedChange = { v -> update { remFastingWeekly = v } },
+                        )
+                    }
+                }
+                row {
+                    SwitchRow(
+                        title = stringResource(R.string.reminders_islamic_title),
+                        summary = stringResource(R.string.reminders_islamic_summary),
+                        checked = r.islamicDates,
+                        onCheckedChange = { v -> update { remIslamicDates = v } },
+                        icon = R.drawable.ic_event,
+                    )
+                }
+                if (r.islamicDates) row { TimeRow(r.islamicDatesTime) { timeDialog = TimeTarget.ISLAMIC } }
+                row {
+                    SwitchRow(
+                        title = stringResource(R.string.notif_review_title),
+                        summary = stringResource(R.string.reminders_review_summary),
+                        checked = r.reviewQueue,
+                        onCheckedChange = { v -> update { remReview = v } },
+                        icon = R.drawable.ic_record_voice_over,
+                    )
+                }
+                if (r.reviewQueue) row { TimeRow(r.reviewTime) { timeDialog = TimeTarget.REVIEW } }
             }
         }
     }
@@ -376,7 +415,7 @@ internal fun PermissionCard(text: String, action: String, onClick: () -> Unit, i
     val body: @Composable () -> Unit = {
         Column(Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg)) {
             Text(text, style = MaterialTheme.typography.bodyMedium, color = wasl.onWarnContainer)
-            GlassButton(onClick = onClick, modifier = Modifier.padding(top = HahoTheme.spacing.sm)) { Text(action) }
+            ActionButtonGroup(Modifier.padding(top = HahoTheme.spacing.sm)) { button(onClick, kind = ActionButtonKind.Tonal) { Text(action) } }
         }
     }
     if (inGroup) {

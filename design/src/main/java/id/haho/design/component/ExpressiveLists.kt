@@ -85,7 +85,7 @@ class ListGroupScope internal constructor() {
 }
 
 /**
- * Material 3 Expressive grouped list, the 1.30.0 replacement for [SettingsGroup] cards. Items sit
+ * Material 3 Expressive grouped list, the 1.30.0 replacement for the old settings cards. Items sit
  * in one column with 2 dp gaps; the group has 16 dp outer corners and 4 dp inner corners, and each
  * item is an opaque `surfaceContainer` container. Material3 1.4.0 has no segmented list item, so
  * this builds it from [ListItem] and shapes. Gutter padding is the caller's job.

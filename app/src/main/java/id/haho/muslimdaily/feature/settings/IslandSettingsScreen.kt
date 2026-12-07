@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import id.haho.muslimdaily.core.ui.rememberTimeFormatter
 import id.haho.muslimdaily.island.offsetX
@@ -52,11 +51,10 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.haho.design.component.InfoNote
 import id.haho.design.component.SegmentedRow
-import id.haho.design.component.SettingsGroup
 import id.haho.design.component.SwitchRow
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.muslimdaily.core.model.Prayer
 import id.haho.muslimdaily.core.ui.labelRes
 import id.haho.muslimdaily.data.settings.AppSettings
@@ -82,7 +80,7 @@ fun IslandSettingsRoute(onBack: () -> Unit, viewModel: RemindersViewModel = hilt
         overlay = Settings.canDrawOverlays(context)
         viewModel.reschedule()
     }
-    AdwamScreen(
+    AdwamExpressiveScreen(
         title = stringResource(R.string.reminders_island_title),
         onBack = onBack,
         // Docked above the system bar: the mode being edited stays in reach and in view while a slider moves.
@@ -140,17 +138,19 @@ fun IslandSettingsContent(
         }
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(bottom = HahoTheme.spacing.xxl)) {
             item(key = "show") {
-                SettingsGroup(stringResource(R.string.island_group_show)) {
-                    SwitchRow(
-                        title = stringResource(R.string.reminders_island_title),
-                        summary = stringResource(R.string.reminders_island_summary),
-                        checked = settings.reminders.nextPrayerIsland,
-                        onCheckedChange = { v ->
-                            update { remIsland = v }
-                            if (v && !overlayAllowed) onAskOverlay()
-                        },
-                        icon = R.drawable.ic_notifications,
-                    )
+                SettingsSection(stringResource(R.string.island_group_show)) {
+                    row {
+                        SwitchRow(
+                            title = stringResource(R.string.reminders_island_title),
+                            summary = stringResource(R.string.reminders_island_summary),
+                            checked = settings.reminders.nextPrayerIsland,
+                            onCheckedChange = { v ->
+                                update { remIsland = v }
+                                if (v && !overlayAllowed) onAskOverlay()
+                            },
+                            icon = R.drawable.ic_notifications,
+                        )
+                    }
                 }
             }
             if (settings.reminders.nextPrayerIsland && !overlayAllowed) {
@@ -164,42 +164,50 @@ fun IslandSettingsContent(
                 IslandMode.BIG -> bigSettings(c, update)
             }
             item(key = "look") {
-                SettingsGroup(stringResource(R.string.island_group_look)) {
-                    SliderRow(stringResource(R.string.island_opacity), c.opacityPercent, IslandSettings.OPACITY, "%") { v -> update { islandOpacity = v } }
-                    SwitchRow(
-                        title = stringResource(R.string.island_glow_title),
-                        summary = stringResource(R.string.island_glow_summary),
-                        checked = c.glow,
-                        onCheckedChange = { v -> update { islandGlow = v } },
-                        icon = R.drawable.ic_notifications,
-                    )
+                SettingsSection(stringResource(R.string.island_group_look)) {
+                    row {
+                        SliderRow(stringResource(R.string.island_opacity), c.opacityPercent, IslandSettings.OPACITY, "%") { v -> update { islandOpacity = v } }
+                    }
+                    row {
+                        SwitchRow(
+                            title = stringResource(R.string.island_glow_title),
+                            summary = stringResource(R.string.island_glow_summary),
+                            checked = c.glow,
+                            onCheckedChange = { v -> update { islandGlow = v } },
+                            icon = R.drawable.ic_notifications,
+                        )
+                    }
                 }
             }
             item(key = "other") {
-                SettingsGroup(stringResource(R.string.island_group_other)) {
-                    SwitchRow(
-                        title = stringResource(R.string.island_landscape_title),
-                        summary = stringResource(R.string.island_landscape_summary),
-                        checked = c.hideInLandscape,
-                        onCheckedChange = { v -> update { islandLandscape = v } },
-                        icon = R.drawable.ic_schedule,
-                    )
-                    TextButton(
-                        onClick = {
-                            update {
-                                val d = IslandSettings()
-                                islandHeight = d.heightDp; islandPadding = d.paddingDp; islandFont = d.fontSp
-                                islandGap = d.gapAdjustDp; islandX = d.offsetXDp; islandY = d.offsetYDp
-                                islandOpacity = d.opacityPercent; islandRight = d.right
-                                islandBig = d.bigCard; islandLead = d.bigCardLeadMinutes; islandLandscape = d.hideInLandscape
-                                islandCardWidth = d.cardWidthDp; islandCardFont = d.cardFontSp; islandCardSeconds = d.cardSeconds
-                                islandBigWidth = d.bigWidthDp; islandBigFont = d.bigFontSp; islandBigSeconds = d.bigSeconds
-                                islandBigUntil = d.bigUntilPrayer; islandGlow = d.glow
-                                setIslandCardPosition(null, null); setIslandBigPosition(null, null)
-                            }
-                        },
-                        modifier = Modifier.padding(horizontal = HahoTheme.spacing.sm),
-                    ) { Text(stringResource(R.string.island_reset)) }
+                SettingsSection(stringResource(R.string.island_group_other)) {
+                    row {
+                        SwitchRow(
+                            title = stringResource(R.string.island_landscape_title),
+                            summary = stringResource(R.string.island_landscape_summary),
+                            checked = c.hideInLandscape,
+                            onCheckedChange = { v -> update { islandLandscape = v } },
+                            icon = R.drawable.ic_schedule,
+                        )
+                    }
+                    row {
+                        TextButton(
+                            onClick = {
+                                update {
+                                    val d = IslandSettings()
+                                    islandHeight = d.heightDp; islandPadding = d.paddingDp; islandFont = d.fontSp
+                                    islandGap = d.gapAdjustDp; islandX = d.offsetXDp; islandY = d.offsetYDp
+                                    islandOpacity = d.opacityPercent; islandRight = d.right
+                                    islandBig = d.bigCard; islandLead = d.bigCardLeadMinutes; islandLandscape = d.hideInLandscape
+                                    islandCardWidth = d.cardWidthDp; islandCardFont = d.cardFontSp; islandCardSeconds = d.cardSeconds
+                                    islandBigWidth = d.bigWidthDp; islandBigFont = d.bigFontSp; islandBigSeconds = d.bigSeconds
+                                    islandBigUntil = d.bigUntilPrayer; islandGlow = d.glow
+                                    setIslandCardPosition(null, null); setIslandBigPosition(null, null)
+                                }
+                            },
+                            modifier = Modifier.padding(horizontal = HahoTheme.spacing.sm),
+                        ) { Text(stringResource(R.string.island_reset)) }
+                    }
                 }
             }
         }
@@ -208,86 +216,134 @@ fun IslandSettingsContent(
 
 private fun LazyListScope.pillSettings(c: IslandSettings, update: (SettingsEditor.() -> Unit) -> Unit) {
     item(key = "size") {
-        SettingsGroup(stringResource(R.string.island_group_size)) {
-            SliderRow(stringResource(R.string.island_height), c.heightDp, IslandSettings.HEIGHT, "dp") { v -> update { islandHeight = v } }
-            SliderRow(stringResource(R.string.island_padding), c.paddingDp, IslandSettings.PADDING, "dp") { v -> update { islandPadding = v } }
-            SliderRow(stringResource(R.string.island_font), c.fontSp, IslandSettings.FONT, "sp") { v -> update { islandFont = v } }
-            SegmentedRow(
-                title = stringResource(R.string.island_right),
-                options = IslandRight.entries,
-                selected = c.right,
-                onSelect = { v -> update { islandRight = v } },
-                label = {
-                    stringResource(if (it == IslandRight.COUNTDOWN) R.string.island_right_countdown else R.string.island_right_time)
-                },
-            )
+        SettingsSection(stringResource(R.string.island_group_size)) {
+            row {
+                SliderRow(stringResource(R.string.island_height), c.heightDp, IslandSettings.HEIGHT, "dp") { v -> update { islandHeight = v } }
+            }
+            row {
+                SliderRow(stringResource(R.string.island_padding), c.paddingDp, IslandSettings.PADDING, "dp") { v -> update { islandPadding = v } }
+            }
+            row {
+                SliderRow(stringResource(R.string.island_font), c.fontSp, IslandSettings.FONT, "sp") { v -> update { islandFont = v } }
+            }
+            row {
+                SegmentedRow(
+                    title = stringResource(R.string.island_right),
+                    options = IslandRight.entries,
+                    selected = c.right,
+                    onSelect = { v -> update { islandRight = v } },
+                    label = {
+                        stringResource(if (it == IslandRight.COUNTDOWN) R.string.island_right_countdown else R.string.island_right_time)
+                    },
+                )
+            }
         }
     }
     item(key = "position") {
-        SettingsGroup(stringResource(R.string.island_group_position)) {
-            SliderRow(stringResource(R.string.island_gap), c.gapAdjustDp, IslandSettings.GAP, "dp", signed = true) { v -> update { islandGap = v } }
-            SliderRow(stringResource(R.string.island_x), c.offsetXDp, IslandSettings.OFFSET_X, "dp", signed = true) { v -> update { islandX = v } }
-            SliderRow(stringResource(R.string.island_y), c.offsetYDp, IslandSettings.OFFSET_Y, "dp", signed = true) { v -> update { islandY = v } }
-            InfoNote(stringResource(R.string.island_gap_note), Modifier.padding(HahoTheme.dimens.screenGutter))
+        SettingsSection(stringResource(R.string.island_group_position)) {
+            row {
+                SliderRow(stringResource(R.string.island_gap), c.gapAdjustDp, IslandSettings.GAP, "dp", signed = true) { v -> update { islandGap = v } }
+            }
+            row {
+                SliderRow(stringResource(R.string.island_x), c.offsetXDp, IslandSettings.OFFSET_X, "dp", signed = true) { v -> update { islandX = v } }
+            }
+            row {
+                SliderRow(stringResource(R.string.island_y), c.offsetYDp, IslandSettings.OFFSET_Y, "dp", signed = true) { v -> update { islandY = v } }
+            }
+            row {
+                InfoNote(stringResource(R.string.island_gap_note), Modifier.padding(HahoTheme.dimens.screenGutter))
+            }
         }
     }
 }
 
 private fun LazyListScope.cardSettings(c: IslandSettings, update: (SettingsEditor.() -> Unit) -> Unit) {
     item(key = "card") {
-        SettingsGroup(stringResource(R.string.island_group_card)) {
-            SliderRow(stringResource(R.string.island_width), c.cardWidthDp, IslandSettings.CARD_WIDTH, "dp") { v -> update { islandCardWidth = v } }
-            SliderRow(stringResource(R.string.island_font), c.cardFontSp, IslandSettings.CARD_FONT, "sp") { v -> update { islandCardFont = v } }
-            SliderRow(stringResource(R.string.island_seconds), c.cardSeconds, IslandSettings.CARD_SECONDS, " s") { v -> update { islandCardSeconds = v } }
-            InfoNote(stringResource(R.string.island_card_gesture_note), Modifier.padding(HahoTheme.dimens.screenGutter))
+        SettingsSection(stringResource(R.string.island_group_card)) {
+            row {
+                SliderRow(stringResource(R.string.island_width), c.cardWidthDp, IslandSettings.CARD_WIDTH, "dp") { v -> update { islandCardWidth = v } }
+            }
+            row {
+                SliderRow(stringResource(R.string.island_font), c.cardFontSp, IslandSettings.CARD_FONT, "sp") { v -> update { islandCardFont = v } }
+            }
+            row {
+                SliderRow(stringResource(R.string.island_seconds), c.cardSeconds, IslandSettings.CARD_SECONDS, " s") { v -> update { islandCardSeconds = v } }
+            }
+            row {
+                InfoNote(stringResource(R.string.island_card_gesture_note), Modifier.padding(HahoTheme.dimens.screenGutter))
+            }
         }
     }
     item(key = "card-position") {
-        SettingsGroup(stringResource(R.string.island_group_position)) {
+        SettingsSection(stringResource(R.string.island_group_position)) {
             val x = c.offsetX(IslandMode.CARD)
             val y = c.offsetY(IslandMode.CARD)
-            SliderRow(stringResource(R.string.island_x), x, IslandSettings.OFFSET_X, "dp", signed = true) { v -> update { setIslandCardPosition(v, y) } }
-            SliderRow(stringResource(R.string.island_y), y, IslandSettings.OFFSET_Y, "dp", signed = true) { v -> update { setIslandCardPosition(x, v) } }
-            FollowPill(own = c.cardOffsetXDp != null || c.cardOffsetYDp != null) { update { setIslandCardPosition(null, null) } }
+            row {
+                SliderRow(stringResource(R.string.island_x), x, IslandSettings.OFFSET_X, "dp", signed = true) { v -> update { setIslandCardPosition(v, y) } }
+            }
+            row {
+                SliderRow(stringResource(R.string.island_y), y, IslandSettings.OFFSET_Y, "dp", signed = true) { v -> update { setIslandCardPosition(x, v) } }
+            }
+            row {
+                FollowPill(own = c.cardOffsetXDp != null || c.cardOffsetYDp != null) { update { setIslandCardPosition(null, null) } }
+            }
         }
     }
 }
 
 private fun LazyListScope.bigSettings(c: IslandSettings, update: (SettingsEditor.() -> Unit) -> Unit) {
     item(key = "big") {
-        SettingsGroup(stringResource(R.string.island_group_big)) {
-            SwitchRow(
-                title = stringResource(R.string.island_big_title),
-                summary = stringResource(R.string.island_big_summary),
-                checked = c.bigCard,
-                onCheckedChange = { v -> update { islandBig = v } },
-                icon = R.drawable.ic_notifications,
-            )
-            if (c.bigCard) {
-                SliderRow(stringResource(R.string.island_lead), c.bigCardLeadMinutes, IslandSettings.LEAD, " min") { v -> update { islandLead = v } }
-                SliderRow(stringResource(R.string.island_width), c.bigWidthDp, IslandSettings.BIG_WIDTH, "dp") { v -> update { islandBigWidth = v } }
-                SliderRow(stringResource(R.string.island_font), c.bigFontSp, IslandSettings.BIG_FONT, "sp") { v -> update { islandBigFont = v } }
+        SettingsSection(stringResource(R.string.island_group_big)) {
+            row {
                 SwitchRow(
-                    title = stringResource(R.string.island_until_title),
-                    summary = stringResource(R.string.island_until_summary),
-                    checked = c.bigUntilPrayer,
-                    onCheckedChange = { v -> update { islandBigUntil = v } },
-                    icon = R.drawable.ic_schedule,
+                    title = stringResource(R.string.island_big_title),
+                    summary = stringResource(R.string.island_big_summary),
+                    checked = c.bigCard,
+                    onCheckedChange = { v -> update { islandBig = v } },
+                    icon = R.drawable.ic_notifications,
                 )
+            }
+            if (c.bigCard) {
+                row {
+                    SliderRow(stringResource(R.string.island_lead), c.bigCardLeadMinutes, IslandSettings.LEAD, " min") { v -> update { islandLead = v } }
+                }
+                row {
+                    SliderRow(stringResource(R.string.island_width), c.bigWidthDp, IslandSettings.BIG_WIDTH, "dp") { v -> update { islandBigWidth = v } }
+                }
+                row {
+                    SliderRow(stringResource(R.string.island_font), c.bigFontSp, IslandSettings.BIG_FONT, "sp") { v -> update { islandBigFont = v } }
+                }
+                row {
+                    SwitchRow(
+                        title = stringResource(R.string.island_until_title),
+                        summary = stringResource(R.string.island_until_summary),
+                        checked = c.bigUntilPrayer,
+                        onCheckedChange = { v -> update { islandBigUntil = v } },
+                        icon = R.drawable.ic_schedule,
+                    )
+                }
                 if (!c.bigUntilPrayer) {
-                    SliderRow(stringResource(R.string.island_seconds), c.bigSeconds, IslandSettings.BIG_SECONDS, " s") { v -> update { islandBigSeconds = v } }
+                    row {
+                        SliderRow(stringResource(R.string.island_seconds), c.bigSeconds, IslandSettings.BIG_SECONDS, " s") { v -> update { islandBigSeconds = v } }
+                    }
                 }
             }
         }
     }
     if (c.bigCard) {
         item(key = "big-position") {
-            SettingsGroup(stringResource(R.string.island_group_position)) {
+            SettingsSection(stringResource(R.string.island_group_position)) {
                 val x = c.offsetX(IslandMode.BIG)
                 val y = c.offsetY(IslandMode.BIG)
-                SliderRow(stringResource(R.string.island_x), x, IslandSettings.OFFSET_X, "dp", signed = true) { v -> update { setIslandBigPosition(v, y) } }
-                SliderRow(stringResource(R.string.island_y), y, IslandSettings.OFFSET_Y, "dp", signed = true) { v -> update { setIslandBigPosition(x, v) } }
-                FollowPill(own = c.bigOffsetXDp != null || c.bigOffsetYDp != null) { update { setIslandBigPosition(null, null) } }
+                row {
+                    SliderRow(stringResource(R.string.island_x), x, IslandSettings.OFFSET_X, "dp", signed = true) { v -> update { setIslandBigPosition(v, y) } }
+                }
+                row {
+                    SliderRow(stringResource(R.string.island_y), y, IslandSettings.OFFSET_Y, "dp", signed = true) { v -> update { setIslandBigPosition(x, v) } }
+                }
+                row {
+                    FollowPill(own = c.bigOffsetXDp != null || c.bigOffsetYDp != null) { update { setIslandBigPosition(null, null) } }
+                }
             }
         }
     }
@@ -319,7 +375,7 @@ private fun IslandPreview(c: IslandSettings, mode: IslandMode) {
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(Brush.linearGradient(listOf(Color(0xFF3B5547), Color(0xFF1E2824), Color(0xFF34423A))))
+            .background(Color(0xFF2A3A32))
             .padding(bottom = 12.dp)
             // The preview repeats the real island; TalkBack gets the real one.
             .clearAndSetSemantics { },
