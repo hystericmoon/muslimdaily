@@ -19,18 +19,39 @@ import androidx.compose.ui.graphics.luminance
 import kotlin.random.Random
 
 /** Peak alpha of the top glow in dark and light themes. Calm; checked by `GlowContrastTest`. */
-const val GlowAlphaDark = 0.22f
-const val GlowAlphaLight = 0.14f
+const val GlowAlphaDark = 0.34f
+const val GlowAlphaLight = 0.22f
 
 /** The bottom glow (behind the dock) is a bit weaker than the top one. */
 const val GlowBottomFactor = 0.7f
 
-/** Grain strength, about 4% visible. */
-private const val GrainAlpha = 10
+/** Grain strength, about 9% visible. */
+private const val GrainAlpha = 22
+
+private fun contrast(a: Color, b: Color): Float {
+    val la = a.luminance() + 0.05f
+    val lb = b.luminance() + 0.05f
+    return maxOf(la, lb) / minOf(la, lb)
+}
+
+/**
+ * The glow's peak alpha for this theme: the target strength, lowered only as far as needed so [texts]
+ * drawn straight on the background keep 4.5:1 at the glow's brightest point (pale primaries, such as
+ * Monochrome in dark, get a weaker glow).
+ */
+fun glowAlpha(primary: Color, base: Color, dark: Boolean, texts: List<Color>): Float {
+    var alpha = if (dark) GlowAlphaDark else GlowAlphaLight
+    while (alpha > 0f) {
+        val peak = primary.copy(alpha = alpha).compositeOver(base)
+        if (texts.all { contrast(it, peak) >= 4.6f }) return alpha
+        alpha -= 0.01f
+    }
+    return 0f
+}
 
 /** The colour of the glow at its brightest point, over [base]. For contrast checks. */
-fun glowPeak(primary: Color, base: Color, dark: Boolean): Color =
-    primary.copy(alpha = if (dark) GlowAlphaDark else GlowAlphaLight).compositeOver(base)
+fun glowPeak(primary: Color, base: Color, dark: Boolean, texts: List<Color>): Color =
+    primary.copy(alpha = glowAlpha(primary, base, dark, texts)).compositeOver(base)
 
 /** A 128x128 tile of fixed-seed grey noise, made once. */
 private val grainTile: androidx.compose.ui.graphics.ImageBitmap by lazy {
@@ -54,7 +75,10 @@ fun Modifier.glowBackground(): Modifier {
     if (LocalGlassTier.current == GlassTier.SOLID) return this
     val primary = MaterialTheme.colorScheme.primary
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val peak = if (dark) GlowAlphaDark else GlowAlphaLight
+    val scheme = MaterialTheme.colorScheme
+    val peak = remember(primary, scheme.background, dark) {
+        glowAlpha(primary, scheme.background, dark, listOf(scheme.onSurface, scheme.onSurfaceVariant))
+    }
     val grain = remember { ShaderBrush(ImageShader(grainTile, TileMode.Repeated, TileMode.Repeated)) }
     return drawBehind {
         fun glow(cx: Float, cy: Float, halfW: Float, halfH: Float, alpha: Float) {
