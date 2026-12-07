@@ -5,24 +5,20 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -36,6 +32,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.audio.AudioEngine
 import id.haho.muslimdaily.audio.PlaybackState
+import id.haho.design.component.ExpressiveTopBar
 import id.haho.design.component.InfoNote
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
@@ -179,19 +176,21 @@ fun ListenOnlyContent(
 ) {
     var readingSheet by rememberSaveable { mutableStateOf(false) }
     if (readingSheet) ReadingSheet(s.settings, onUpdateReading) { readingSheet = false }
-    Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        Row(Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onClose) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.action_close)) }
-            Text(
-                stringResource(R.string.memorize_listen_only),
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.weight(1f).semantics { heading() },
-            )
-            // The same Reading display as every other dua screen: layout, progress line, translation, text size.
-            IconButton(onClick = { readingSheet = true }) {
-                Icon(painterResource(R.drawable.ic_text_fields), stringResource(R.string.dua_reading_settings))
-            }
-        }
+    Column(Modifier.fillMaxSize()) {
+        // A reading view: the compact bar keeps the room for the text. The close button replaces the back arrow.
+        ExpressiveTopBar(
+            title = stringResource(R.string.memorize_listen_only),
+            compact = true,
+            navigationIcon = {
+                IconButton(onClick = onClose) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.action_close)) }
+            },
+            actions = {
+                // The same Reading display as every other dua screen: layout, progress line, translation, text size.
+                IconButton(onClick = { readingSheet = true }) {
+                    Icon(painterResource(R.drawable.ic_text_fields), stringResource(R.string.dua_reading_settings))
+                }
+            },
+        )
         val loaded = s.playback.sequenceIndex >= 0 && !s.playback.ended
         // The text scrolls under the glass bar and pads its end by the bar's height, so a long dua is never cut off by the controls.
         GlassBarHost(

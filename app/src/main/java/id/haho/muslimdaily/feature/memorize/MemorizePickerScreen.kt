@@ -1,18 +1,8 @@
 package id.haho.muslimdaily.feature.memorize
 
 import id.haho.design.glass.dockBottom
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Surface
-import androidx.compose.runtime.key
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.dp
 import id.haho.muslimdaily.core.designsystem.component.ArabicText
 import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
 import androidx.compose.foundation.layout.PaddingValues
@@ -30,6 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.onClick as semanticsOnClick
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.semantics
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
@@ -37,7 +29,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
+import id.haho.design.component.ListGroup
+import id.haho.design.component.ListGroupItem
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.core.model.Dua
 import id.haho.muslimdaily.data.content.ContentRepository
@@ -93,7 +87,7 @@ fun MemorizePickerRoute(onBack: () -> Unit, onPick: (String) -> Unit, viewModel:
     val query by viewModel.query.collectAsStateWithLifecycle()
     val groups by viewModel.groups.collectAsStateWithLifecycle()
     val prefs by viewModel.prefs.collectAsStateWithLifecycle()
-    AdwamScreen(title = stringResource(R.string.memorize_pick_title), onBack = onBack) {
+    AdwamExpressiveScreen(title = stringResource(R.string.memorize_pick_title), onBack = onBack) {
         MemorizePickerContent(query, groups, prefs, viewModel::setQuery, onPick)
     }
 }
@@ -134,19 +128,9 @@ fun MemorizePickerContent(
                     }
                 }
                 item(key = "g:" + group.label) {
-                    Surface(
-                        shape = MaterialTheme.shapes.large,
-                        color = MaterialTheme.colorScheme.surfaceContainerLow,
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                        modifier = Modifier.fillMaxWidth().animateItem(),
-                    ) {
-                        Column {
-                            group.duas.forEachIndexed { i, dua ->
-                                key(dua.id) {
-                                    if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                                    PickerRow(dua, prefs) { onPick(dua.id) }
-                                }
-                            }
+                    ListGroup(Modifier.animateItem()) {
+                        group.duas.forEach { dua ->
+                            custom { shape -> PickerRow(dua, prefs, shape) { onPick(dua.id) } }
                         }
                     }
                 }
@@ -157,22 +141,18 @@ fun MemorizePickerContent(
 
 /** One dua to pick: the Arabic's first lines and the translation, one tap, one TalkBack stop. */
 @Composable
-private fun PickerRow(dua: Dua, prefs: ReadingPrefs, onClick: () -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = 64.dp)
-            .clickable(role = Role.Button, onClickLabel = stringResource(R.string.dua_open), onClick = onClick)
-            .padding(start = HahoTheme.spacing.lg, end = HahoTheme.spacing.md, top = HahoTheme.spacing.md, bottom = HahoTheme.spacing.md),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(
-            Modifier.weight(1f).padding(end = HahoTheme.spacing.md).semantics(mergeDescendants = true) {},
-            verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs),
-        ) {
-            ArabicText(dua.arabic, style = AdwamTheme.arabic.body(dua.isQuran), maxLines = 2, clampToWords = true)
-            DuaTranslations(dua, prefs, maxLines = 2)
-        }
-        Icon(painterResource(R.drawable.ic_chevron_right), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
+private fun PickerRow(dua: Dua, prefs: ReadingPrefs, shape: Shape, onClick: () -> Unit) {
+    val open = stringResource(R.string.dua_open)
+    ListGroupItem(
+        shape = shape,
+        onClick = onClick,
+        modifier = Modifier.semantics(mergeDescendants = true) { semanticsOnClick(label = open, action = null) },
+        headline = {
+            Column(verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs)) {
+                ArabicText(dua.arabic, style = AdwamTheme.arabic.body(dua.isQuran), maxLines = 2, clampToWords = true)
+                DuaTranslations(dua, prefs, maxLines = 2)
+            }
+        },
+        trailing = { Icon(painterResource(R.drawable.ic_chevron_right), null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+    )
 }

@@ -6,13 +6,13 @@ import id.haho.design.glass.enterReveal
 import id.haho.design.glass.GlassBottomSheet
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.ui.graphics.Shape
+import id.haho.design.component.ListGroupScope
+import androidx.compose.ui.semantics.onClick as semanticsOnClick
 import androidx.compose.ui.graphics.Color
 import id.haho.muslimdaily.core.designsystem.component.ArabicText
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -23,9 +23,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Surface
-import androidx.compose.runtime.key
 import androidx.compose.ui.unit.dp
 import id.haho.muslimdaily.core.ui.formatDayMonth
 import androidx.compose.foundation.lazy.LazyColumn
@@ -49,7 +47,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -58,7 +55,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.designsystem.component.AdwamScreen
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
+import id.haho.design.component.ActionButtonGroup
+import id.haho.design.component.ActionButtonKind
+import id.haho.design.component.ListGroup
+import id.haho.design.component.ListGroupItem
+import androidx.compose.material3.Button
 import id.haho.design.component.EmptyState
 import id.haho.design.component.InfoNote
 import id.haho.design.theme.HahoTheme
@@ -152,7 +154,7 @@ fun MemorizeHomeRoute(
     val snackbar = rememberGlassToastState()
     val scope = rememberCoroutineScope()
     val resources = LocalContext.current.resources
-    AdwamScreen(
+    AdwamExpressiveScreen(
         title = stringResource(R.string.nav_memorize),
         toastState = snackbar,
         actions = { SettingsGearButton(onOpenSettings) },
@@ -242,46 +244,34 @@ fun MemorizeHomeContent(
                 }
             }
             item(key = "rows") {
-                Surface(
-                    shape = MaterialTheme.shapes.large,
-                    color = MaterialTheme.colorScheme.surfaceContainerLow,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Column {
-                        state.sorted.forEachIndexed { i, entry ->
-                            key(entry.item.duaId) {
-                                if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                                HifzRow(entry) { sheetFor = entry }
-                            }
-                        }
+                ListGroup {
+                    state.sorted.forEach { entry ->
+                        custom { shape -> HifzRow(entry, shape) { sheetFor = entry } }
                     }
                 }
             }
         }
         item(key = "add") {
-            OutlinedButton(
-                onClick = onPick,
-                border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-            ) {
-                Icon(painterResource(R.drawable.ic_add), null, Modifier.size(HahoTheme.dimens.smallIcon))
-                Text(stringResource(R.string.memorize_add), Modifier.padding(start = HahoTheme.spacing.sm))
+            ActionButtonGroup {
+                button(onClick = onPick, kind = ActionButtonKind.Tonal) {
+                    Icon(painterResource(R.drawable.ic_add), null, Modifier.size(HahoTheme.dimens.smallIcon))
+                    Text(stringResource(R.string.memorize_add), Modifier.padding(start = HahoTheme.spacing.sm))
+                }
             }
         }
         item(key = "note") { InfoNote(stringResource(R.string.memorize_no_streaks)) }
     }
 }
 
-/** The review card: solid primary, the next dua named, one button that starts it. */
+/** The review card: "now" (tertiary container), the next dua named, one primary button that starts it. */
 @Composable
 private fun ContinueCard(state: MemorizeHomeState, onOpen: (String, Boolean) -> Unit) {
     val next = state.next
     val scheme = MaterialTheme.colorScheme
     Surface(
         shape = MaterialTheme.shapes.extraLarge,
-        color = scheme.primary,
-        contentColor = scheme.onPrimary,
+        color = scheme.tertiaryContainer,
+        contentColor = scheme.onTertiaryContainer,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(HahoTheme.dimens.cardPadding), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs)) {
@@ -297,24 +287,15 @@ private fun ContinueCard(state: MemorizeHomeState, onOpen: (String, Boolean) -> 
                     )
                     Text(next.eventLabel, style = MaterialTheme.typography.bodyMedium)
                 }
-                Surface(
+                Button(
                     onClick = { onOpen(next.dua.id, next.due) },
-                    shape = CircleShape,
-                    color = scheme.onPrimary,
-                    contentColor = scheme.primary,
-                    modifier = Modifier.padding(top = HahoTheme.spacing.md).heightIn(min = 48.dp),
+                    modifier = Modifier.padding(top = HahoTheme.spacing.md).heightIn(min = HahoTheme.dimens.minTouchTarget),
                 ) {
-                    Row(
-                        Modifier.padding(horizontal = 22.dp, vertical = HahoTheme.spacing.sm),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
-                    ) {
-                        Icon(painterResource(R.drawable.ic_play_arrow), null, Modifier.size(HahoTheme.dimens.smallIcon))
-                        Text(
-                            stringResource(if (next.due) R.string.memorize_review_start else R.string.memorize_start_learning),
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                    }
+                    Icon(painterResource(R.drawable.ic_play_arrow), null, Modifier.size(HahoTheme.dimens.smallIcon))
+                    Text(
+                        stringResource(if (next.due) R.string.memorize_review_start else R.string.memorize_start_learning),
+                        modifier = Modifier.padding(start = HahoTheme.spacing.sm),
+                    )
                 }
             }
         }
@@ -328,28 +309,24 @@ private fun ContinueCard(state: MemorizeHomeState, onOpen: (String, Boolean) -> 
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun HifzRow(entry: HifzEntry, onClick: () -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = 64.dp)
-            .clickable(role = Role.Button, onClickLabel = stringResource(R.string.memorize_open), onClick = onClick)
-            .padding(start = HahoTheme.spacing.lg, end = HahoTheme.spacing.md, top = HahoTheme.spacing.sm, bottom = HahoTheme.spacing.sm),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(
-            Modifier
-                .weight(1f)
-                .padding(end = HahoTheme.spacing.md)
-                .semantics(mergeDescendants = true) {},
-        ) {
-            Text(entry.eventLabel, style = MaterialTheme.typography.titleSmall)
-            ArabicText(
-                entry.dua.arabic,
-                style = AdwamTheme.arabic.arabicSmall,
-                maxLines = 1,
-                clampToWords = true,
-            )
+private fun HifzRow(entry: HifzEntry, shape: Shape, onClick: () -> Unit) {
+    val open = stringResource(R.string.memorize_open)
+    ListGroupItem(
+        shape = shape,
+        onClick = onClick,
+        modifier = Modifier.semantics(mergeDescendants = true) { semanticsOnClick(label = open, action = null) },
+        headline = {
+            Column {
+                Text(entry.eventLabel, style = MaterialTheme.typography.titleSmall)
+                ArabicText(
+                    entry.dua.arabic,
+                    style = AdwamTheme.arabic.arabicSmall,
+                    maxLines = 1,
+                    clampToWords = true,
+                )
+            }
+        },
+        supporting = {
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
                 verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs),
@@ -365,9 +342,9 @@ private fun HifzRow(entry: HifzEntry, onClick: () -> Unit) {
                     )
                 }
             }
-        }
-        Icon(painterResource(R.drawable.ic_chevron_right), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
+        },
+        trailing = { Icon(painterResource(R.drawable.ic_chevron_right), null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+    )
 }
 
 /** The prototype's tag: a pill with an icon and the status in words. Colours are palette pairs. */
@@ -377,9 +354,9 @@ private fun StatusTag(status: HifzStatus) {
     val wasl = HahoTheme.wasl
     val tag = when (status) {
         HifzStatus.DUE -> Tag(wasl.warnContainer, wasl.onWarnContainer, R.drawable.ic_event_repeat, R.string.memorize_due_badge)
-        HifzStatus.LEARNING -> Tag(scheme.tertiaryContainer, scheme.onTertiaryContainer, R.drawable.ic_schedule, R.string.memorize_tag_learning)
-        HifzStatus.MEMORIZED -> Tag(scheme.primaryContainer, scheme.onPrimaryContainer, R.drawable.ic_verified, R.string.memorize_memorized)
-        HifzStatus.NOT_STARTED -> Tag(scheme.surfaceContainerHigh, scheme.onSurface, R.drawable.ic_record_voice_over, R.string.memorize_tag_new)
+        HifzStatus.LEARNING -> Tag(scheme.secondaryContainer, scheme.onSecondaryContainer, R.drawable.ic_schedule, R.string.memorize_tag_learning)
+        HifzStatus.MEMORIZED -> Tag(scheme.surfaceContainerHighest, scheme.onSurface, R.drawable.ic_verified, R.string.memorize_memorized)
+        HifzStatus.NOT_STARTED -> Tag(scheme.surfaceContainerHigh, scheme.onSurfaceVariant, R.drawable.ic_record_voice_over, R.string.memorize_tag_new)
     }
     Surface(shape = CircleShape, color = tag.container, contentColor = tag.content) {
         Row(
@@ -395,48 +372,45 @@ private fun StatusTag(status: HifzStatus) {
 
 private class Tag(val container: Color, val content: Color, @DrawableRes val icon: Int, @StringRes val label: Int)
 
-/** Starting a dua: pick how to learn it, or remove it. Each choice is one 48 dp+ row with what it gives. */
+/** Starting a dua: pick how to learn it, or remove it. Each choice is one grouped-list row with what it gives. */
 @Composable
 private fun StartSheet(entry: HifzEntry, onChoose: (StartMode) -> Unit, onRemove: () -> Unit, onDismiss: () -> Unit) {
     GlassBottomSheet(onDismissRequest = onDismiss) {
-        Column(Modifier.padding(bottom = HahoTheme.spacing.xxl)) {
+        Column(
+            Modifier.padding(horizontal = HahoTheme.dimens.screenGutter).padding(bottom = HahoTheme.spacing.xxl),
+            verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
+        ) {
             Text(
                 entry.eventLabel,
                 style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm).semantics { heading() },
+                modifier = Modifier.padding(vertical = HahoTheme.spacing.sm).semantics { heading() },
             )
-            ModeRow(R.string.memorize_mode_advanced, R.string.memorize_advanced_body) { onChoose(StartMode.ADVANCED) }
-            ModeRow(R.string.memorize_mode_listen, R.string.memorize_mode_listen_body) { onChoose(StartMode.LISTEN) }
-            HorizontalDivider(Modifier.padding(vertical = HahoTheme.spacing.sm))
-            Text(
-                stringResource(R.string.memorize_remove_menu),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.error,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = HahoTheme.dimens.largeTouchTarget)
-                    .clickable(role = Role.Button, onClick = onRemove)
-                    .padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.md),
-            )
+            ListGroup {
+                modeItem(R.string.memorize_mode_advanced, R.string.memorize_advanced_body) { onChoose(StartMode.ADVANCED) }
+                modeItem(R.string.memorize_mode_listen, R.string.memorize_mode_listen_body) { onChoose(StartMode.LISTEN) }
+            }
+            ListGroup {
+                custom { shape ->
+                    ListGroupItem(
+                        shape = shape,
+                        onClick = onRemove,
+                        headline = { Text(stringResource(R.string.memorize_remove_menu), color = MaterialTheme.colorScheme.error) },
+                    )
+                }
+            }
         }
     }
 }
 
-@Composable
-private fun ModeRow(@StringRes title: Int, @StringRes body: Int, onClick: () -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = HahoTheme.dimens.largeTouchTarget)
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.md),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
-            Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
-            Text(stringResource(body), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        Icon(painterResource(R.drawable.ic_chevron_right), null, Modifier.padding(start = HahoTheme.spacing.md), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+private fun ListGroupScope.modeItem(@StringRes title: Int, @StringRes body: Int, onClick: () -> Unit) {
+    custom { shape ->
+        ListGroupItem(
+            shape = shape,
+            onClick = onClick,
+            modifier = Modifier.semantics(mergeDescendants = true) {},
+            headline = { Text(stringResource(title)) },
+            supporting = { Text(stringResource(body)) },
+            trailing = { Icon(painterResource(R.drawable.ic_chevron_right), null) },
+        )
     }
 }
-

@@ -409,7 +409,6 @@
     <string name="data_failed">Couldn\'t save the file.</string>
 
     <!-- Memorize -->
-    <string name="memorize_session_title">Memorize</string>
     <string name="memorize_knew_it">Knew it</string>
     <string name="memorize_with_help">With help</string>
     <string name="memorize_not_yet">Not yet</string>
@@ -1110,6 +1109,7 @@
     <string name="whats_new_settings_summary">Changes in this version</string>
     <string-array name="whats_new_1_30_0">
         <item>The Dua screens use the Material 3 Expressive look: a top bar that shrinks as you scroll, grouped lists and connected buttons (dua library, search, categories, occasions, the dua page, guided reading, routines, Tasbih).</item>
+        <item>Memorize uses it too: home, dua picker, the session (Listen, Build, Recall, Check) and Listen only.</item>
         <item>The Shalat tools use the Expressive look too: Monthly timetable, Qibla, Nearby masjid, Fasting, Location and the prayer calculation settings.</item>
         <item>Settings and the remaining screens use the Expressive look: grouped lists and connected buttons in every setting, About, Updates, Onboarding and the empty states.</item>
     </string-array>

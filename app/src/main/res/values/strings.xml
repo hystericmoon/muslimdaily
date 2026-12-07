@@ -400,7 +400,6 @@
     <string name="data_failed">Gagal menyimpan file.</string>
 
     <!-- Memorize -->
-    <string name="memorize_session_title">Hafalan</string>
     <string name="memorize_knew_it">Sudah hafal</string>
     <string name="memorize_with_help">Dengan bantuan</string>
     <string name="memorize_not_yet">Belum</string>
@@ -1092,6 +1091,7 @@
     <string name="whats_new_settings_summary">Perubahan di versi ini</string>
     <string-array name="whats_new_1_30_0">
         <item>Layar Doa memakai tampilan Material 3 Expressive: bilah atas yang mengecil saat digulir, daftar berkelompok, dan tombol yang menyambung (perpustakaan doa, pencarian, kategori, momen, halaman doa, bacaan berpandu, rutinitas, Tasbih).</item>
+        <item>Hafalan juga memakai tampilan ini: beranda, pilih doa, sesi (Dengar, Bangun, Ingat, Cek) dan Dengar saja.</item>
         <item>Alat Shalat juga memakai tampilan Expressive: Jadwal bulanan, Kiblat, Masjid terdekat, Puasa, Lokasi, dan pengaturan perhitungan shalat.</item>
         <item>Pengaturan dan layar lainnya memakai tampilan Expressive: daftar berkelompok dan tombol yang menyambung di semua pengaturan, Tentang, Pembaruan, Pengenalan, dan keadaan kosong.</item>
     </string-array>
