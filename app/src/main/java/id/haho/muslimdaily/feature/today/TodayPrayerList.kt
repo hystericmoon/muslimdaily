@@ -74,7 +74,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import id.haho.muslimdaily.R
-import id.haho.design.component.Badge
 import id.haho.muslimdaily.core.designsystem.component.AdwamCheckRow
 import id.haho.design.component.InfoNote
 import id.haho.muslimdaily.core.designsystem.component.TierBadge

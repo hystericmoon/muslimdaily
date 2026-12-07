@@ -41,7 +41,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import id.haho.design.component.Badge
+import id.haho.design.glass.GlassBadge
 import id.haho.design.component.isLargeFontScale
 import id.haho.design.glass.GlassCard
 import id.haho.design.theme.HahoTheme
@@ -253,10 +253,10 @@ private fun PrayerLine(row: PrayerRow, data: TodayData, onOpenPrayer: (PrayerTim
                     ) {
                         Text(name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = textColor)
                         if (row.isCurrent) {
-                            Badge(stringResource(R.string.today_now_badge), container = MaterialTheme.colorScheme.tertiary, content = MaterialTheme.colorScheme.onTertiary)
+                            GlassBadge(stringResource(R.string.today_now_badge), container = MaterialTheme.colorScheme.tertiary, content = MaterialTheme.colorScheme.onTertiary)
                         }
                         if (row.isNext) {
-                            Badge(
+                            GlassBadge(
                                 stringResource(R.string.today_next),
                                 container = MaterialTheme.colorScheme.primaryContainer,
                                 content = MaterialTheme.colorScheme.onPrimaryContainer,
