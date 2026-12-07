@@ -1092,6 +1092,7 @@
     <string-array name="whats_new_1_30_0">
         <item>Layar Doa memakai tampilan Material 3 Expressive: bilah atas yang mengecil saat digulir, daftar berkelompok, dan tombol yang menyambung (perpustakaan doa, pencarian, kategori, momen, halaman doa, bacaan berpandu, rutinitas, Tasbih).</item>
         <item>Hafalan juga memakai tampilan ini: beranda, pilih doa, sesi (Dengar, Bangun, Ingat, Cek) dan Dengar saja.</item>
+        <item>Alat Shalat juga memakai tampilan Expressive: Jadwal bulanan, Kiblat, Masjid terdekat, Puasa, Lokasi, dan pengaturan perhitungan shalat.</item>
     </string-array>
     <string-array name="whats_new_1_29_0">
         <item>Tampilan baru Wasl kini ada di semua layar: sesi Hafalan dengan bilah langkahnya, Alat (Jadwal, Kiblat, Dzikir, Masjid terdekat), pencarian doa, momen, bacaan, rutinitas, semua Pengaturan, Pengenalan, lembar Hari ini, widget, dan kartu bagikan.</item>
