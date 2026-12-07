@@ -749,7 +749,7 @@ function targetSheet(){return`<div class="shd"><div class="tx"><h2 class="h2">${
 /* Settings */
 function scrSettings(){const g=(t,rows)=>`<div class="cap" style="margin:20px 4px 8px">${t}</div><div class="list">${rows.map(([ic,l,s,a])=>`<button class="row" data-a="${a?'go':'toast'}" data-x="${a||'Halaman ini mengikuti pola yang sama'}"><span class="ico">${I(ic)}</span><div class="tx"><b>${l}</b><span>${s}</span></div>${I('chevron_right')}</button>`).join('')}</div>`;
   return{body:appbar(S('nav_settings'))+`<div class="pad"><label class="search">${I('search')}<input placeholder="Cari pengaturan" aria-label="Cari pengaturan"></label>
-  ${g(S('settings_group_prayer'),[['calculate',S('settings_prayer'),'Kemenag RI · Ashar standar'],['location_on',S('settings_location'),'Jakarta · Rumah, Kantor'],['notifications',S('settings_reminders'),S('settings_reminders_summary')],['phone_android','Island (beta)','Pil di sekitar kamera depan']])}
+  ${g(S('settings_group_prayer'),[['calculate',S('settings_prayer'),'Kemenag RI · Ashar standar'],['location_on',S('settings_location'),'Jakarta · Rumah, Kantor'],['notifications',S('settings_reminders'),S('settings_reminders_summary')]])}
   ${g(S('settings_group_reading'),[['text_fields',S('settings_display'),S('settings_display_summary'),'display'],['graphic_eq',S('settings_audio'),S('settings_audio_summary')]])}
   ${g(S('settings_group_data'),[['backup',S('settings_my_sets'),S('settings_my_sets_summary')]])}
   ${g(S('settings_group_trust'),[['verified',S('settings_methodology'),S('settings_methodology_summary')],['flag',S('settings_report'),S('settings_report_summary')],['bug_report',S('settings_feedback'),'Diagnostik pengingat']])}
