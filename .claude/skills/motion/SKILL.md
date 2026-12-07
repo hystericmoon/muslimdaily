@@ -57,3 +57,22 @@ Spring.StiffnessMediumLow)`. Keep these as shared constants in one file under
 6. **Listen and Routine**: the gold phrase highlight glides to the next phrase (scroll already follows).
 
 Status of each: `docs/handover.md`. Related decisions: `docs/roadmap-2026-11.md`.
+
+## Liquid motion (1.30.0, dinggao feel)
+
+Our own code in `design/.../motion/Liquid.kt` and `Motion` (`theme/Tokens.kt`); feel only from
+dinggao.design, never their code. Rule 1 stays: size snaps in layout, the visible change is
+`graphicsLayer`. "Springs only for physical things" now includes the glass floating layer (dock lens,
+segmented switches, toasts, island, sheets). Not for app screens: no idle loops, Arabic never moves,
+reduced motion snaps (every spec below returns `snap()`).
+
+| Spec / helper | Use |
+|---|---|
+| `track()` spring(0.85, 380) | A selection or lens follows its target: damped, no visible overshoot |
+| `settle()` spring(0.6, 500) | The one soft droplet wobble after a stretch |
+| `morph()` spring(0.78, MediumLow) | Pill to island, chip to sheet |
+| `press()` spring(0.7, 700) | Soft squash on press (`pressScale`) |
+| `rememberLiquidIndicator(targetPx)` + `Modifier.liquidIndicator(state, orientation)` | Dock lens, segmented switch thumb. Offset follows with `track()`, stretches up to 1.28x along travel and thins across (1 - 0.4 x stretch) by speed, settles with `settle()`. Horizontal or vertical. Position is in px. |
+| `rememberMorph(expanded)` + `Modifier.morphShape(progress, fromRadius, toRadius)` | Lay out at the final size; progress (0..1) drives scale and corner radius |
+
+Preview locally: `MOTION_STRIP=<out.png> ./gradlew :app:testDebugUnitTest --tests '*MotionLensStripPreviewTest' -Proborazzi.test.record=true` (frame strip of a lens moving across a dock; never commit the image).
