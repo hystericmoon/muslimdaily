@@ -13,6 +13,8 @@
     <string name="salat_qibla_status">%d° from north</string>
     <string name="salat_mosque_status">Within 5\u00A0km, offline</string>
     <string name="salat_fasting_tomorrow">Tomorrow: %s</string>
+    <string name="today_fasting_today">Today: %s</string>
+    <string name="today_full_schedule">Full schedule</string>
     <plurals name="review_due_badge">
         <item quantity="one">%d dua due for review</item>
         <item quantity="other">%d duas due for review</item>

@@ -102,6 +102,21 @@ class TalkBackSemanticsTest {
     }
 
     @Test
+    fun `the full schedule link is a button that switches tabs`() {
+        var opened = 0
+        compose.setContent { AdwamTheme { TodayScreen(TodayPreviewData.ready(), TodayActions(onOpenSchedule = { opened++ })) } }
+        val link = compose.onNode(hasText("Jadwal lengkap").and(hasRole(Role.Button)))
+        link.assertExists().performClick()
+        assertEquals(1, opened)
+    }
+
+    @Test
+    fun `Today no longer lists the schedule`() {
+        compose.setContent { AdwamTheme { TodayScreen(TodayPreviewData.ready(), TodayActions()) } }
+        compose.onAllNodesWithText("Jadwal shalat").assertCountEquals(0)
+    }
+
+    @Test
     fun `a saved place or city has no GPS label`() {
         val manual = TodayPreviewData.settings.copy(location = TodayPreviewData.settings.location?.copy(source = LocationSource.MANUAL))
         compose.setContent { AdwamTheme { SalatScreen(TodayPreviewData.ready(settings = manual), tiles, TodayActions()) } }
@@ -113,7 +128,7 @@ class TalkBackSemanticsTest {
     fun `Isya's end times are one stop`() {
         compose.setContent {
             AdwamTheme {
-                TodayScreen(TodayPreviewData.ready(at = LocalDateTime.of(2026, 10, 21, 20, 30)), TodayActions())
+                SalatScreen(TodayPreviewData.ready(at = LocalDateTime.of(2026, 10, 21, 20, 30)), tiles, TodayActions())
             }
         }
         compose.onAllNodesWithText("Hingga sepertiga malam", substring = true).onFirst()

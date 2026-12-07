@@ -194,10 +194,12 @@ fun SalatScreen(
     toastState: id.haho.design.glass.GlassToastState = id.haho.design.glass.rememberGlassToastState(),
     /** Opens the place sheet at once, for previews and screenshots. */
     initialPlaceSheet: Boolean = false,
+    /** Opens a prayer's sheet at once, for previews and screenshots. */
+    initialSheet: PrayerTimeSlot? = null,
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     var placesOpen by rememberSaveable { mutableStateOf(initialPlaceSheet) }
-    var sheetFor by rememberSaveable { mutableStateOf<PrayerTimeSlot?>(null) }
+    var sheetFor by rememberSaveable { mutableStateOf(initialSheet) }
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {

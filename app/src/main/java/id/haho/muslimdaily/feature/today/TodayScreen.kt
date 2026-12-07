@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.font.FontWeight
+import id.haho.muslimdaily.feature.fasting.labelRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -135,6 +137,8 @@ data class TodayActions(
     val onOpenQibla: () -> Unit = {},
     val onOpenFasting: () -> Unit = {},
     val onOpenTimetable: () -> Unit = {},
+    /** "Jadwal lengkap": switches to the Shalat tab, like tapping it in the dock. */
+    val onOpenSchedule: () -> Unit = {},
     /** The date block opens the Islamic calendar. */
     val onOpenCalendar: () -> Unit = {},
     val onAnswerHijri: (HijriCheck, Boolean?) -> Unit = { _, _ -> },
@@ -153,6 +157,8 @@ fun TodayRoute(
     onOpenLocation: () -> Unit,
     onOpenPrayerSettings: () -> Unit,
     onOpenCalendar: () -> Unit = {},
+    onOpenFasting: () -> Unit = {},
+    onOpenSchedule: () -> Unit = {},
     onStartRun: (String) -> Unit = {},
     onOpenSettings: () -> Unit = {},
     viewModel: TodayViewModel = hiltViewModel(),
@@ -214,6 +220,8 @@ fun TodayRoute(
             onEnableTravelFromSuggestion = viewModel::enableTravelMode,
             onDismissTravel = viewModel::dismissTravel,
             onOpenCalendar = onOpenCalendar,
+            onOpenFasting = onOpenFasting,
+            onOpenSchedule = onOpenSchedule,
             onOpenSettings = onOpenSettings,
             onAnswerHijri = viewModel::answerHijri,
             onUpdateSettings = viewModel::updateSettings,
@@ -238,8 +246,6 @@ fun TodayScreen(
     state: TodayUiState,
     actions: TodayActions,
     toastState: GlassToastState = rememberGlassToastState(),
-    /** Opens a prayer's sheet at once, for previews and screenshots. */
-    initialSheet: PrayerTimeSlot? = null,
     routines: List<Routine> = emptyList(),
     widgetAlarmNote: Boolean = false,
 ) {
@@ -247,7 +253,7 @@ fun TodayScreen(
         when (state) {
             TodayUiState.Loading -> Unit
             TodayUiState.NoLocation -> NoLocation(actions, routines)
-            is TodayUiState.Ready -> TodayContent(state.data, actions, initialSheet, routines, widgetAlarmNote)
+            is TodayUiState.Ready -> TodayContent(state.data, actions, routines, widgetAlarmNote)
         }
         GlassToastHost(toastState)
     }
@@ -339,92 +345,68 @@ private fun AdhkarStartButton(@StringRes label: Int, @DrawableRes icon: Int, onC
     }
 }
 
-/** Two columns from this width (Material's expanded class): today at a glance beside the schedule. */
-private val TwoPaneWidth = 840.dp
-
 @Composable
 private fun TodayContent(
     data: TodayData,
     actions: TodayActions,
-    initialSheet: PrayerTimeSlot?,
     routines: List<Routine>,
     widgetAlarmNote: Boolean,
 ) {
-    var sheetFor by rememberSaveable { mutableStateOf(initialSheet) }
     val headerFocus = rememberEntryFocus()
-    // When the widget note is dismissed, focus moves on to the schedule instead of the top.
-    val afterNote = remember { FocusRequester() }
-    var noteShown by remember { mutableStateOf(widgetAlarmNote) }
-    LaunchedEffect(widgetAlarmNote) {
-        if (noteShown && !widgetAlarmNote) runCatching { afterNote.requestFocus() }
-        noteShown = widgetAlarmNote
-    }
-    val onOpenPrayer: (PrayerTimeSlot) -> Unit = { sheetFor = it }
-    BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-        val bottom = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)
-        if (maxWidth >= TwoPaneWidth) {
-            Row(Modifier.widthIn(max = 1280.dp).fillMaxSize()) {
-                LazyColumn(Modifier.weight(1f).fillMaxSize().statusBarsPadding(), contentPadding = bottom) {
-                    glanceItems(data, actions, routines, widgetAlarmNote, headerFocus)
-                }
-                LazyColumn(Modifier.weight(1f).fillMaxSize().statusBarsPadding(), contentPadding = bottom) {
-                    item(key = "pane-top") { Spacer(Modifier.height(HahoTheme.spacing.lg)) }
-                    scheduleItems(data, actions, onOpenPrayer, afterNote)
-                }
-            }
-        } else {
-            // The list starts below the status bar, so scrolled content never runs under the clock.
-            LazyColumn(Modifier.widthIn(max = HahoTheme.dimens.maxContentWidth).fillMaxSize().statusBarsPadding(), contentPadding = bottom) {
-                glanceItems(data, actions, routines, widgetAlarmNote, headerFocus)
-                scheduleItems(data, actions, onOpenPrayer, afterNote)
-            }
-        }
-    }
-    sheetFor?.let { slot ->
-        data.rows.firstOrNull { it.slot == slot }?.let { row ->
-            PrayerSheet(row, data, actions) { sheetFor = null }
+    val gutter = HahoTheme.dimens.screenGutter
+    val gap = HahoTheme.spacing.md
+    val smallGap = HahoTheme.spacing.sm
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        // The list starts below the status bar, so scrolled content never runs under the clock.
+        LazyColumn(
+            Modifier.widthIn(max = HahoTheme.dimens.maxContentWidth).fillMaxSize().statusBarsPadding(),
+            contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl),
+        ) {
+            glanceItems(data, actions, routines, widgetAlarmNote, headerFocus, gutter, gap, smallGap)
         }
     }
 }
 
-/** Header, next prayer and the cards that matter right now. */
+/**
+ * Only what matters now, in reading (and TalkBack) order: date, next prayer, the forbidden-time
+ * line, dzikir, the fasting row, then the way to the full schedule on the Shalat tab.
+ */
 private fun LazyListScope.glanceItems(
     data: TodayData,
     actions: TodayActions,
     routines: List<Routine>,
     widgetAlarmNote: Boolean,
     headerFocus: FocusRequester,
+    gutter: Dp,
+    gap: Dp,
+    smallGap: Dp,
 ) {
+    val card = Modifier.padding(start = gutter, end = gutter, top = gap)
     item(key = "header") { Header(data, actions, headerFocus) }
-    item(key = "next") { NextPrayerHero(data, actions, Modifier.padding(horizontal = HahoTheme.dimens.screenGutter).enterReveal(0)) }
-    if (widgetAlarmNote) {
-        item(key = "widget-alarms") {
-            WidgetAlarmNote(actions, Modifier.padding(start = HahoTheme.dimens.screenGutter, end = HahoTheme.dimens.screenGutter, top = HahoTheme.spacing.md))
-        }
-    }
-    data.adhkar?.let { card ->
-        item(key = "adhkar") {
-            AdhkarCardView(card, data, actions, Modifier.padding(start = HahoTheme.dimens.screenGutter, end = HahoTheme.dimens.screenGutter, top = HahoTheme.spacing.md).enterReveal(1))
-        }
-    }
-    if (data.adhkar == null && data.lastThird?.let { data.now >= it.start && data.now < it.end } == true) {
-        item(key = "last-third") { LastThirdNowCard(data, Modifier.padding(start = HahoTheme.dimens.screenGutter, end = HahoTheme.dimens.screenGutter, top = HahoTheme.spacing.md).enterReveal(1)) }
+    item(key = "next") { NextPrayerHero(data, Modifier.padding(horizontal = gutter).enterReveal(0)) }
+    data.ramadan?.let { r ->
+        item(key = "ramadan") { RamadanCardView(r, data, { actions.onOpenEvent("iftar") }, card.enterReveal(1)) }
     }
     if (data.prohibited.isNotEmpty()) {
-        item(key = "prohibited") { ProhibitedNowStrip(data, Modifier.padding(start = HahoTheme.dimens.screenGutter, end = HahoTheme.dimens.screenGutter, top = HahoTheme.spacing.md).enterReveal(1)) }
+        item(key = "prohibited") { ProhibitedNowStrip(data, card.enterReveal(1)) }
+    }
+    data.adhkar?.let { adhkar ->
+        item(key = "adhkar") { AdhkarCardView(adhkar, data, actions, card.enterReveal(1)) }
+    }
+    if (data.adhkar == null && data.lastThird?.let { data.now >= it.start && data.now < it.end } == true) {
+        item(key = "last-third") { LastThirdNowCard(data, card.enterReveal(1)) }
+    }
+    data.fasting?.let { fasting ->
+        item(key = "fasting") { FastingRow(fasting, actions.onOpenFasting, card.enterReveal(1)) }
     }
     data.hijriCheck?.let { c ->
-        item(key = "hijri") {
-            HijriCheckCard(c, actions.onAnswerHijri, Modifier.padding(start = HahoTheme.dimens.screenGutter, end = HahoTheme.dimens.screenGutter, top = HahoTheme.spacing.md).enterReveal(1))
-        }
-    }
-    data.ramadan?.let { r ->
-        item(key = "ramadan") {
-            RamadanCardView(r, data, { actions.onOpenEvent("iftar") }, Modifier.padding(start = HahoTheme.dimens.screenGutter, end = HahoTheme.dimens.screenGutter, top = HahoTheme.spacing.md).enterReveal(1))
-        }
+        item(key = "hijri") { HijriCheckCard(c, actions.onAnswerHijri, card.enterReveal(1)) }
     }
     data.travelSuggestionKm?.let { km ->
-        item(key = "travel") { TravelSuggestion(km, data.locationName, actions, Modifier.padding(HahoTheme.dimens.screenGutter)) }
+        item(key = "travel") { TravelSuggestion(km, data.locationName, actions, Modifier.padding(gutter)) }
+    }
+    if (widgetAlarmNote) {
+        item(key = "widget-alarms") { WidgetAlarmNote(actions, card) }
     }
     if (routines.isNotEmpty()) {
         item(key = "routines") {
@@ -436,9 +418,37 @@ private fun LazyListScope.glanceItems(
                     onEdit = {},
                     onNew = {},
                     compact = true,
-                    modifier = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter).enterReveal(1),
+                    modifier = Modifier.padding(horizontal = gutter).enterReveal(1),
                 )
             }
+        }
+    }
+    item(key = "full-schedule") {
+        TextButton(
+            onClick = actions.onOpenSchedule,
+            modifier = Modifier.padding(start = smallGap, top = smallGap).heightIn(min = 48.dp),
+        ) {
+            Text(stringResource(R.string.today_full_schedule))
+            Spacer(Modifier.width(4.dp))
+            Icon(painterResource(R.drawable.ic_chevron_right), null, Modifier.size(20.dp))
+        }
+    }
+}
+
+/** "Besok: Puasa Arafah" and a chevron: one tappable row that opens the fasting calendar. */
+@Composable
+private fun FastingRow(fasting: FastingNow, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val resources = LocalResources.current
+    val names = fasting.kinds.joinToString(", ") { resources.getString(it.labelRes()) }
+    val text = stringResource(if (fasting.tomorrow) R.string.salat_fasting_tomorrow else R.string.today_fasting_today, names)
+    GlassCard(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, onClick = onClick) {
+        Row(
+            Modifier.heightIn(min = 56.dp).padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.md),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
+        ) {
+            Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            Icon(painterResource(R.drawable.ic_chevron_right), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -505,16 +515,17 @@ private fun Header(data: TodayData, actions: TodayActions, headerFocus: FocusReq
             Modifier
                 .weight(1f)
                 .clip(MaterialTheme.shapes.small)
-                .clickable(onClickLabel = openCalendar, role = Role.Button, onClick = actions.onOpenCalendar),
+                .clickable(onClickLabel = openCalendar, role = Role.Button, onClick = actions.onOpenCalendar)
+                .heightIn(min = 48.dp),
         ) {
             Text(
                 formatDayMonth(data.date),
-                style = MaterialTheme.typography.headlineSmall,
+                style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.focusRequester(headerFocus).focusable().semantics { heading() },
             )
             Text(
                 stringResource(R.string.today_hijri_place, hijriLabel(data.hijri), place),
-                style = MaterialTheme.typography.bodyLarge,
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -532,12 +543,10 @@ private fun WidgetAlarmNote(actions: TodayActions, modifier: Modifier = Modifier
     GlassCard(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
-        color = Glass.colors.tinted,
-        contentColor = Glass.colors.onTinted,
     ) {
         Column(Modifier.padding(HahoTheme.spacing.lg)) {
             Row(horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
-                Icon(painterResource(R.drawable.ic_schedule), null)
+                Icon(painterResource(R.drawable.ic_schedule), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(stringResource(R.string.today_widget_alarm_note), style = MaterialTheme.typography.bodyMedium)
             }
             FlowRow(
@@ -556,12 +565,10 @@ private fun TravelSuggestion(km: Int, locationName: String, actions: TodayAction
     GlassCard(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
-        color = Glass.colors.tinted,
-        contentColor = Glass.colors.onTinted,
     ) {
         Column(Modifier.padding(HahoTheme.spacing.lg)) {
             Row(horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
-                Icon(painterResource(R.drawable.ic_travel_explore), null)
+                Icon(painterResource(R.drawable.ic_travel_explore), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(stringResource(R.string.today_travel_suggestion, km, bidiIsolate(locationName)), style = MaterialTheme.typography.bodyMedium)
             }
             FlowRow(
@@ -593,18 +600,12 @@ private fun AdhkarCardView(card: AdhkarCard, data: TodayData, actions: TodayActi
     ) {
         Column(Modifier.padding(HahoTheme.spacing.lg)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
-                Surface(
-                    shape = CircleShape,
-                    color = MaterialTheme.colorScheme.primaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.size(HahoTheme.dimens.minTouchTarget),
-                ) {
-                    Icon(
-                        painterResource(if (isMorning) R.drawable.ic_wb_sunny else R.drawable.ic_wb_twilight),
-                        contentDescription = null,
-                        modifier = Modifier.padding(HahoTheme.spacing.md),
-                    )
-                }
+                Icon(
+                    painterResource(if (isMorning) R.drawable.ic_wb_sunny else R.drawable.ic_wb_twilight),
+                    contentDescription = null,
+                    modifier = Modifier.size(textIconSize()),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
                     Text(title, style = MaterialTheme.typography.titleMedium)
                     Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -612,7 +613,7 @@ private fun AdhkarCardView(card: AdhkarCard, data: TodayData, actions: TodayActi
                         Text(
                             stringResource(R.string.adhkar_progress, it.done, it.total),
                             style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.primary,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 }
@@ -654,7 +655,7 @@ private fun RamadanCardView(r: RamadanCard, data: TodayData, onIftarDua: () -> U
     GlassCard(modifier.fillMaxWidth()) {
         Column(Modifier.padding(HahoTheme.dimens.cardPadding), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-                Icon(painterResource(R.drawable.ic_dark_mode), null, tint = AdwamTheme.colors.goldMark, modifier = Modifier.size(HahoTheme.dimens.icon))
+                Icon(painterResource(R.drawable.ic_dark_mode), null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(HahoTheme.dimens.icon))
                 Text(
                     stringResource(R.string.ramadan_day, r.day),
                     style = MaterialTheme.typography.titleLarge,
@@ -679,17 +680,29 @@ private fun RamadanCardView(r: RamadanCard, data: TodayData, onIftarDua: () -> U
     }
 }
 
+/** Suhur or iftar. The one that is next carries a filled `tertiary` dot and bold text; no fill behind it. */
 @Composable
 private fun RamadanTime(label: String, clock: String, active: Boolean, modifier: Modifier = Modifier) {
     Column(
         modifier
-            .clip(MaterialTheme.shapes.large)
-            .background(if (active) Glass.colors.tinted else androidx.compose.ui.graphics.Color.Transparent)
-            .padding(HahoTheme.spacing.md)
+            .padding(vertical = HahoTheme.spacing.xs)
             .semantics(mergeDescendants = true) {},
     ) {
-        Text(label, style = MaterialTheme.typography.labelLarge, color = if (active) Glass.colors.onTinted else MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(clock, style = MaterialTheme.typography.headlineMedium, color = if (active) Glass.colors.onTinted else MaterialTheme.colorScheme.onSurface)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+            if (active) Box(Modifier.size(10.dp).background(MaterialTheme.colorScheme.tertiary, CircleShape))
+            Text(
+                label,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = if (active) FontWeight.Bold else null,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Text(
+            clock,
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = if (active) FontWeight.Bold else null,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
     }
 }
 
@@ -702,7 +715,7 @@ private fun HijriCheckCard(check: HijriCheck, onAnswer: (HijriCheck, Boolean?) -
     GlassCard(modifier.fillMaxWidth()) {
         Column(Modifier.padding(HahoTheme.dimens.cardPadding), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-                Icon(painterResource(R.drawable.ic_dark_mode), null, tint = AdwamTheme.colors.goldMark, modifier = Modifier.size(HahoTheme.dimens.icon))
+                Icon(painterResource(R.drawable.ic_dark_mode), null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(HahoTheme.dimens.icon))
                 Text(
                     stringResource(R.string.hijri_check_title, next),
                     style = MaterialTheme.typography.titleMedium,

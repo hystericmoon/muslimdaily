@@ -16,6 +16,8 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.time.LocalDateTime
+import id.haho.muslimdaily.feature.salat.SalatScreen
+import id.haho.muslimdaily.feature.salat.SalatTiles
 
 /** Onboarding, the per-prayer sheet with Witir and the handover screens in the Wasl look (320-329). */
 @RunWith(AndroidJUnit4::class)
@@ -29,8 +31,9 @@ class WaslSheetsScreenshotTest {
 
     @Test
     fun prayerSheetIsha() = captureVariants("321-wasl-prayer-sheet-isha") {
-        TodayScreen(
+        SalatScreen(
             TodayPreviewData.ready(at = LocalDateTime.of(2026, 10, 21, 20, 0), checked = emptySet(), progress = emptyMap()),
+            SalatTiles(java.time.LocalDate.of(2026, 10, 21), null, emptyList()),
             TodayActions(),
             initialSheet = PrayerTimeSlot.ISHA,
         )
