@@ -17,8 +17,6 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.sp
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -59,7 +57,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -74,8 +71,13 @@ import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.lens
-import id.haho.design.motion.LiquidIndicatorState
-import id.haho.design.motion.rememberLiquidIndicator
+import id.haho.design.motion.rememberTabLens
+import id.haho.design.motion.tabLensGestures
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.snap
+import androidx.compose.ui.text.font.FontWeight
+import id.haho.design.motion.lensSlide
 import id.haho.design.theme.HahoTheme
 import kotlin.math.abs
 import kotlin.math.floor
@@ -128,29 +130,35 @@ fun Modifier.liftAboveDock(): Modifier {
 }
 
 object DockDefaults {
-    /** One tab: a square target, larger than the 48 dp minimum. */
-    val Slot = 64.dp
+    /**
+     * One tab's option (its glass lens fills it, as in GlassLens): a square target, above the 48 dp
+     * minimum. The tab's layout box is this plus [OptionGap] along the dock.
+     */
+    val Slot = 56.dp
 
-    /** One inactive tab on a phone: icon only, still above the 48 dp minimum. */
-    val InactiveTab = 56.dp
+    /** One inactive tab on a phone: icon only, one [Slot] wide. */
+    val InactiveTab = Slot
+
+    /** Gap between two options: the library's `gap-1` (4 px). */
+    val OptionGap = 4.dp
 
     /** Space at each side of the icon in a tab (the icon is centred in an inactive tab). */
     val IconPad = (InactiveTab - 24.dp) / 2
 
-    /** The glass droplet on the selected tab. */
-    val LensSize = 52.dp
+    /** Padding on the other axis: the track's `p-1`. */
+    val CrossPadding = 4.dp
 
-    /** The capsule's thickness: the 64 dp slots with 2 dp each side, so the lens has 8 dp above and below. */
-    val Thickness = 68.dp
+    /** The lens's thickness: it fills the option, like the highlight of GlassTabs. */
+    val LensSize = Slot
+
+    /** The capsule's thickness: the 56 dp options with the track's `p-1` (4 dp) each side. */
+    val Thickness = Slot + CrossPadding * 2
 
     /** Space between the dock and the screen edge or system bar. */
     val Gap = 16.dp
 
-    /** Inner padding at the two ends of the capsule. */
-    val EndPadding = 8.dp
-
-    /** Padding on the other axis. */
-    val CrossPadding = 2.dp
+    /** Inner padding at the two ends of the capsule: the track's 4 dp less the half gap each tab holds. */
+    val EndPadding = 4.dp - OptionGap / 2
 
     /** How much the lens magnifies the icon under it (LENS tier). */
     const val Magnify = 1.15f
@@ -166,11 +174,14 @@ object DockDefaults {
 }
 
 private val IconSize = 24.dp
-private val HaloSize = 64.dp
 private val LabelGap = 6.dp
 private val LabelMaxWidth = 72.dp
 private const val LabelMaxScale = 1.3f
 private const val RimAlpha = 0.6f
+
+/** The tab label: the library's `text-[13px] font-semibold` (GlassTabs md). */
+@Composable
+private fun dockLabelStyle() = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
 
 /** Start offset (px) of each tab, given each tab's extent along the dock. */
 internal fun dockStarts(extents: List<Float>): List<Float> {
@@ -206,9 +217,12 @@ internal fun dockCoverage(lensOffset: Float, lensExtent: Float, slotStart: Float
  * The floating tab bar: a glass capsule of icon-only tabs with a round glass lens on the selected
  * one. Horizontal on a phone, [Orientation.Vertical] on a tablet.
  *
- * - Tap a tab: the lens slides there with a stretch and a small wobble ([rememberLiquidIndicator]).
- * - Press and drag along the dock: the lens follows the finger (damped); on release it snaps to the
- *   nearest tab and selects it.
+ * The lens is the one of Liquid Glass UI's GlassTabs / GlassLens ([rememberTabLens]): it fills its tab,
+ * and swells (+12 % along, +35 % across) while it travels, with the library's springs.
+ *
+ * - Tap a tab: the lens slides there (slide spring), swells on the way and settles with a wobble.
+ * - Press the selected tab: the lens opens in place. Press another and hold 100 ms: glass grows out of
+ *   the press. Drag: the lens follows the finger; on release it selects the nearest tab.
  * - LENS tier: the lens refracts the dock's own icons (magnified 1.15x) and bends their edge. BLUR: a
  *   translucent white droplet under the icon, which grows 1.12x. SOLID: an opaque `secondaryContainer` circle.
  * - One light haptic tick when the lens lands on a different tab, when [haptics] is on.
@@ -239,7 +253,7 @@ fun LiquidDock(
 
     // Width of the selected tab with its label (phone dock only; the side dock stays icon only).
     val measurer = rememberTextMeasurer()
-    val labelStyle = MaterialTheme.typography.labelMedium
+    val labelStyle = dockLabelStyle()
     val labels = items.map { it.label }
     val labelWidths: List<Dp> = remember(labels, labelStyle, density.density, density.fontScale, horizontal) {
         if (!horizontal) {
@@ -253,20 +267,27 @@ fun LiquidDock(
         }
     }
     fun activeExtent(index: Int): Dp = DockDefaults.IconPad * 2 + IconSize + LabelGap + labelWidths[index]
-    fun restingExtent(index: Int): Dp = when {
+    // A tab's box is its option plus the gap to the next one.
+    fun restingExtent(index: Int): Dp = DockDefaults.OptionGap + when {
         !horizontal -> DockDefaults.Slot
         index == activeIndex -> activeExtent(index)
         else -> DockDefaults.InactiveTab
     }
-    // The selected tab grows to hold its label; the others give the room back.
-    val extents: List<Dp> = items.indices.map { animateDpAsState(restingExtent(it), motion.layout(), label = "dockTab$it").value }
+    // The selected tab grows to hold its label; the others give the room back. It grows with the
+    // lens's own slide spring, so the lens and the tab it fills move as one.
+    val extents: List<Dp> = items.indices.map {
+        animateDpAsState(restingExtent(it), if (motion.reduced) snap() else lensSlide(), label = "dockTab$it").value
+    }
     val targetPx = items.indices.map { with(density) { restingExtent(it).toPx() } }
     val startsPx = dockStarts(with(density) { extents.map { it.toPx() } })
+    val gapPx = with(density) { DockDefaults.OptionGap.toPx() }
 
-    // Finger position along the dock while dragging, px from its first tab's edge.
-    var finger by remember { mutableStateOf<Float?>(null) }
-    val target = finger?.let { dockLensOffset(it, targetPx, slot) } ?: dockStarts(targetPx).getOrElse(slot) { 0f }
-    val lens = rememberLiquidIndicator(target)
+    // The lens rests on its tab's start edge; a finger drags it, kept inside the dock.
+    val lens = rememberTabLens(
+        rest = dockStarts(targetPx).getOrElse(slot) { 0f },
+        extent = targetPx.getOrElse(slot) { 0f } - gapPx,
+        fingerOffset = { dockLensOffset(it, targetPx, slot) },
+    )
     val lensAlpha by animateFloatAsState(if (selectedIndex >= 0) 1f else 0f, motion.fade(), label = "dockLens")
     val lensExtent = extents.getOrElse(slot) { DockDefaults.Slot }
     val lensExtentPx = with(density) { lensExtent.toPx() }
@@ -279,12 +300,14 @@ fun LiquidDock(
 
     val select: (Int) -> Unit = { index ->
         slot = index
+        // Glass that appeared under the press is the selection's lens from here on.
+        lens.settle()
         onSelect(index)
     }
     val iconBackdrop = rememberLayerBackdrop()
     val lensTier = tier == GlassTier.LENS
     val lensBlock: GraphicsLayerScope.() -> Unit = {
-        alpha = lensAlpha
+        alpha = lensAlpha * lens.alpha
         if (horizontal) translationX = lens.offset else translationY = lens.offset
         scaleX = lens.scaleX(orientation)
         scaleY = lens.scaleY(orientation)
@@ -295,28 +318,15 @@ fun LiquidDock(
 
     Box(modifier.glassSurface(CircleShape, tier = tier).then(ends)) {
         Box(
-            sized.pointerInput(targetPx, horizontal) {
-                val start: (Offset) -> Unit = { finger = (if (horizontal) it.x else it.y) }
-                val end: () -> Unit = {
-                    val at = finger
-                    finger = null
-                    if (at != null) {
-                        val landed = dockSlotFor(at, targetPx)
-                        if (landed != slot) select(landed) else slot = landed
-                    }
-                }
-                if (horizontal) {
-                    detectHorizontalDragGestures(start, end, { finger = null }) { change, amount ->
-                        change.consume()
-                        finger = (finger ?: change.position.x) + amount
-                    }
-                } else {
-                    detectVerticalDragGestures(start, end, { finger = null }) { change, amount ->
-                        change.consume()
-                        finger = (finger ?: change.position.y) + amount
-                    }
-                }
-            },
+            sized.tabLensGestures(
+                lens = lens,
+                horizontal = horizontal,
+                slotAt = { dockSlotFor(it, targetPx) },
+                selected = { slot },
+                fingerOffset = { dockLensOffset(it, targetPx, slot) },
+                rest = { dockStarts(targetPx).getOrElse(slot) { 0f } },
+                onSelect = select,
+            ),
         ) {
             if (lensTier) {
                 // The lens samples this copy of the icons (selected style), recorded but never drawn.
@@ -347,7 +357,7 @@ fun LiquidDock(
                         extent = extents[index],
                         labelWidth = labelWidths.getOrElse(index) { 0.dp },
                         fadeUnderLens = if (lensTier) {
-                            { 1f - dockCoverage(lens.offset, lensExtentPx, startsPx[index], with(density) { extents[index].toPx() }) * lensAlpha }
+                            { 1f - dockCoverage(lens.offset, lensExtentPx - gapPx, startsPx[index], with(density) { extents[index].toPx() } - gapPx) * lensAlpha }
                         } else {
                             null
                         },
@@ -362,7 +372,7 @@ fun LiquidDock(
                     Box(Modifier.dockTabSize(horizontal, extents[index])) {
                         if (item.badge > 0) {
                             val badgeModifier = if (horizontal) {
-                                Modifier.align(Alignment.TopStart).padding(top = 10.dp, start = DockDefaults.IconPad + IconSize - 8.dp)
+                                Modifier.align(Alignment.TopStart).padding(top = 10.dp, start = DockDefaults.OptionGap / 2 + DockDefaults.IconPad + IconSize - 8.dp)
                             } else {
                                 Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = 12.dp)
                             }
@@ -377,10 +387,10 @@ fun LiquidDock(
 
 /** 0 at the icon-only width, 1 at the full width of a tab holding its label. */
 private fun labelProgress(extent: Dp): Float =
-    ((extent - DockDefaults.InactiveTab) / (DockDefaults.InactiveTab * 0.5f)).coerceIn(0f, 1f)
+    ((extent - DockDefaults.OptionGap - DockDefaults.InactiveTab) / (DockDefaults.InactiveTab * 0.5f)).coerceIn(0f, 1f)
 
 private fun Modifier.dockTabSize(horizontal: Boolean, extent: Dp): Modifier =
-    if (horizontal) size(extent, DockDefaults.Slot) else size(DockDefaults.Slot)
+    if (horizontal) size(extent, DockDefaults.Slot) else size(DockDefaults.Slot, extent)
 
 @Composable
 private fun DockAxis(horizontal: Boolean, modifier: Modifier, content: @Composable () -> Unit) {
@@ -409,7 +419,7 @@ private fun DockTabContent(
     }
     Box(modifier.clipToBounds(), Alignment.CenterStart) {
         Row(
-            Modifier.padding(start = DockDefaults.IconPad).wrapContentWidth(Alignment.Start, unbounded = true),
+            Modifier.padding(start = DockDefaults.OptionGap / 2 + DockDefaults.IconPad).wrapContentWidth(Alignment.Start, unbounded = true),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(painterResource(icon), null, iconModifier.size(IconSize), tint = tint)
@@ -418,7 +428,7 @@ private fun DockTabContent(
                 CompositionLocalProvider(
                     LocalDensity provides Density(labelDensity.density, fontScale = labelDensity.fontScale.coerceAtMost(LabelMaxScale)),
                 ) {
-                    val style = MaterialTheme.typography.labelMedium
+                    val style = dockLabelStyle()
                     BasicText(
                         text = label,
                         style = style,
@@ -451,7 +461,12 @@ private fun DockTab(
 ) {
     val colors = MaterialTheme.colorScheme
     val motion = HahoTheme.motion
-    val tint by animateColorAsState(if (lensOn) colors.onSurface else colors.onSurfaceVariant, motion.fade(), label = "dockTint")
+    // `transition-colors duration-200` (Tailwind's default ease, cubic-bezier(0.4, 0, 0.2, 1)).
+    val tint by animateColorAsState(
+        if (lensOn) colors.onSurface else colors.onSurfaceVariant,
+        if (motion.reduced) snap() else tween(200, easing = FastOutSlowInEasing),
+        label = "dockTint",
+    )
     val scale by animateFloatAsState(
         if (lensOn && tier == GlassTier.BLUR) DockDefaults.BlurIconScale else 1f,
         motion.track(),
@@ -509,11 +524,11 @@ private fun rimBrush() = Brush.verticalGradient(listOf(Color.White.copy(alpha = 
 
 /** The wrapper a lens sits in: one tab wide (the selected tab with its label on the phone dock). */
 private fun Modifier.lensSlot(horizontal: Boolean, extent: Dp): Modifier =
-    if (horizontal) size(extent, DockDefaults.Slot) else size(DockDefaults.Slot)
+    if (horizontal) size(extent, DockDefaults.Slot) else size(DockDefaults.Slot, extent)
 
-/** Width of the droplet inside a tab of [extent]: 6 dp clear at each end, never below the round lens. */
+/** The lens fills its option, the tab's box less the gap to the next one (GlassLens: the lens is the highlight's box). */
 private fun lensWidth(horizontal: Boolean, extent: Dp): Dp =
-    if (horizontal) (extent - 12.dp).coerceAtLeast(DockDefaults.LensSize) else DockDefaults.LensSize
+    if (horizontal) (extent - DockDefaults.OptionGap).coerceAtLeast(DockDefaults.LensSize) else DockDefaults.LensSize
 
 /** BLUR and SOLID tiers: a droplet under the icons, no refraction. */
 @Composable
@@ -524,7 +539,7 @@ private fun DockLens(tier: GlassTier, horizontal: Boolean, extent: Dp, lensBlock
         else -> Color.White.copy(alpha = if (HahoTheme.isDark) 0.12f else 0.45f)
     }
     Box(Modifier.lensSlot(horizontal, extent)) {
-        Box(Modifier.align(Alignment.Center).size(if (horizontal) lensWidth(true, extent) + 12.dp else HaloSize, HaloSize).graphicsLayer(lensBlock).dockHalo(colors.primary))
+        Box(Modifier.align(Alignment.Center).size(lensWidth(horizontal, extent), DockDefaults.LensSize).graphicsLayer(lensBlock).dockHalo(colors.primary))
         Box(
             Modifier
                 .align(Alignment.Center)
@@ -542,11 +557,11 @@ private fun DockLensGlass(backdrop: com.kyant.backdrop.backdrops.LayerBackdrop, 
     val colors = MaterialTheme.colorScheme
     // A lens that holds a label is a wide pill: magnifying it pushes the icon and the label's end into
     // the bent rim, so the pill shows the tab at its own size with a thinner rim.
-    val pill = horizontal && extent > DockDefaults.InactiveTab * 1.1f
+    val pill = horizontal && extent - DockDefaults.OptionGap > DockDefaults.InactiveTab * 1.1f
     val magnify = if (pill) 1f else DockDefaults.Magnify
     val bend = if (pill) 4.dp else 9.dp
     Box(Modifier.lensSlot(horizontal, extent)) {
-        Box(Modifier.align(Alignment.Center).size(if (horizontal) lensWidth(true, extent) + 12.dp else HaloSize, HaloSize).graphicsLayer(lensBlock).dockHalo(colors.primary))
+        Box(Modifier.align(Alignment.Center).size(lensWidth(horizontal, extent), DockDefaults.LensSize).graphicsLayer(lensBlock).dockHalo(colors.primary))
         Box(
             Modifier
                 .align(Alignment.Center)
