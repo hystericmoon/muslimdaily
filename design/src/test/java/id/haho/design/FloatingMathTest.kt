@@ -35,9 +35,11 @@ class FloatingMathTest {
 
     @Test fun deckBehindIsSmallerAndLifted() {
         assertEquals(1f, deckScale(0))
-        assertEquals(0.94f, deckScale(1))
-        assertEquals(0f, deckLiftDp(0))
-        assertEquals(8f, deckLiftDp(1))
+        assertEquals(0.95f, deckScale(1), 0.0001f)
+        assertEquals(20f, deckLiftDp(0, 3))
+        assertEquals(10f, deckLiftDp(1, 3))
+        assertEquals(0f, deckLiftDp(2, 3))
+        assertEquals(0f, deckLiftDp(0, 1))
     }
 
     @Test fun segmentMaths() {
