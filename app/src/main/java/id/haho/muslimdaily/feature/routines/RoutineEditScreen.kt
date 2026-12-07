@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.routines
 
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.headerTop
 import id.haho.design.component.isLargeFontScale
 import id.haho.design.glass.GlassButtonKind
 import id.haho.design.glass.GlassButtonGroup
@@ -41,6 +42,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import id.haho.design.glass.glassCardContainer
+import id.haho.design.glass.glassCardSurface
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -188,7 +191,7 @@ private fun EditorContent(state: RoutineEditState, actions: RoutineEditActions, 
     val heights = remember { mutableStateMapOf<String, Int>() }
     val labels = state.eventLabels
 
-    LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
+    LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         item(key = "name") {
             Column(Modifier.padding(horizontal = gutter, vertical = HahoTheme.spacing.sm), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
                 HahoTextField(
@@ -289,11 +292,14 @@ private fun RoutineRow(
     val moveUp = stringResource(R.string.customize_move_up)
     val moveDown = stringResource(R.string.customize_move_down)
     val lift by animateFloatAsState(if (dragging) 1f else 0f, HahoTheme.motion.press(), label = "lift")
+    val itemShape = ListGroupDefaults.itemShape(index, count)
+    val itemTint = MaterialTheme.colorScheme.surfaceContainer
+    // Glass at rest; a row being dragged is opaque so it reads as lifted.
     Surface(
-        shape = ListGroupDefaults.itemShape(index, count),
-        color = if (dragging) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainer,
+        shape = itemShape,
+        color = if (dragging) MaterialTheme.colorScheme.surfaceContainerHighest else glassCardContainer(itemTint),
         shadowElevation = HahoTheme.spacing.sm * lift,
-        modifier = modifier,
+        modifier = if (dragging) modifier else modifier.glassCardSurface(itemShape, itemTint),
     ) {
         Row(
             Modifier
@@ -352,7 +358,7 @@ private fun PickerContent(state: RoutineEditState, actions: RoutineEditActions) 
     val gutter = HahoTheme.dimens.screenGutter
     val selected = state.selectedIds
     val labels = state.eventLabels
-    LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
+    LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         item(key = "search") {
             Column(Modifier.padding(horizontal = gutter, vertical = HahoTheme.spacing.sm), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
                 WaslSearchField(

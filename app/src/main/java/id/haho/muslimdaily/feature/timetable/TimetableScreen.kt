@@ -2,6 +2,7 @@ package id.haho.muslimdaily.feature.timetable
 
 import id.haho.design.glass.GlassTopBarIconButton
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.headerTop
 import id.haho.design.glass.GlassTonalIconButton
 import android.content.Context
 import androidx.annotation.StringRes
@@ -211,7 +212,7 @@ fun TimetableContent(
     val time = rememberTimeFormatter()
     LazyColumn(
         Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl),
+        contentPadding = PaddingValues(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
         item {
@@ -227,7 +228,8 @@ fun TimetableContent(
         }
         item { PeriodHeader(state, onPrevious, onNext, Modifier.padding(horizontal = gutter)) }
         item {
-            WaslCard(Modifier.fillMaxWidth().padding(horizontal = gutter)) {
+            // Opaque: the sticky date column hides the times scrolling under it.
+            WaslCard(Modifier.fillMaxWidth().padding(horizontal = gutter), glass = false) {
                 TimetableTable(state, time, Modifier.padding(vertical = HahoTheme.spacing.sm))
             }
         }

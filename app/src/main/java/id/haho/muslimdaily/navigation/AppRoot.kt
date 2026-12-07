@@ -48,6 +48,7 @@ import id.haho.design.glass.GlassToastLayer
 import id.haho.design.glass.GlassToastPresenter
 import id.haho.design.glass.LocalDockInset
 import id.haho.design.glass.LocalGlassToastPresenter
+import id.haho.design.glass.LocalCardBackdrop
 import id.haho.design.glass.LocalGlassBackdrop
 import id.haho.design.motion.rememberMorph
 import id.haho.muslimdaily.R
@@ -104,6 +105,7 @@ fun AppRoot(
     // The screen content draws into this backdrop; floating chrome drawn above it (a sibling, never
     // inside the content) samples it through LocalGlassBackdrop.
     val glassBackdrop = rememberGlassBackdrop()
+    val backgroundBackdrop = rememberGlassBackdrop()
     val toastPresenter = remember { GlassToastPresenter() }
     val density = LocalDensity.current
     // The dock morphs away on focus screens (scale to 0.9, fade, slide 24 dp) and back.
@@ -123,15 +125,23 @@ fun AppRoot(
             else -> PaddingValues(bottom = DockDefaults.bottomCover(systemBottom))
         }
         Box(Modifier.fillMaxSize()) {
-            CompositionLocalProvider(LocalDockInset provides dockInset, LocalGlassToastPresenter provides toastPresenter) {
-                AppNavHost(
-                    navController = navController,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .layerBackdrop(glassBackdrop)
-                        .glowBackground() // inside the recorded layer, so the glass refracts it
-                        .then(if (side && !immersive) Modifier.padding(start = DockDefaults.startCover(systemStart)) else Modifier),
-                )
+            // Layers: `glassBackdrop` (the dock's) records glow + content, exactly as before. Inside it the
+            // glow is drawn in its own layer, `backgroundBackdrop`, which cards and in-list headers sample
+            // (they sit in the content and must not sample a layer that holds themselves).
+            Box(Modifier.fillMaxSize().layerBackdrop(glassBackdrop)) {
+                Box(Modifier.fillMaxSize().layerBackdrop(backgroundBackdrop).glowBackground())
+                CompositionLocalProvider(
+                    LocalDockInset provides dockInset,
+                    LocalGlassToastPresenter provides toastPresenter,
+                    LocalCardBackdrop provides backgroundBackdrop,
+                ) {
+                    AppNavHost(
+                        navController = navController,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .then(if (side && !immersive) Modifier.padding(start = DockDefaults.startCover(systemStart)) else Modifier),
+                    )
+                }
             }
             // Toasts of every screen, drawn above the content so the glass samples it.
             CompositionLocalProvider(LocalDockInset provides dockInset, LocalGlassBackdrop provides glassBackdrop) {

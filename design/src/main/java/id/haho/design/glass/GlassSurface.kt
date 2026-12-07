@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.kyant.backdrop.backdrops.LayerBackdrop
 import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.blur
 import com.kyant.backdrop.effects.lens
@@ -55,17 +56,19 @@ fun Modifier.glassSurface(
     tintAlpha: Float = GlassTintAlpha,
     blurRadius: Dp = BlurRadius,
     elevation: Dp = Elevation,
+    backdrop: com.kyant.backdrop.Backdrop? = LocalGlassBackdrop.current,
+    container: Color = MaterialTheme.colorScheme.surfaceContainer,
+    lensEnabled: Boolean = true,
+    rim: Boolean = true,
 ): Modifier {
-    val container = MaterialTheme.colorScheme.surfaceContainer
-    val backdrop = LocalGlassBackdrop.current
     val dark = HahoTheme.isDark
     val shadowColor = Color.Black.copy(alpha = if (dark) 0.30f else 0.14f)
     val withShadow = this.shadow(elevation, shape, clip = false, ambientColor = shadowColor, spotColor = shadowColor)
-    val rim = Modifier.border(1.dp, glassRim(dark), shape)
+    val rimModifier = if (rim) Modifier.border(1.dp, glassRim(dark), shape) else Modifier
     if (tier == GlassTier.SOLID || backdrop == null) {
-        return withShadow.background(container, shape).then(rim)
+        return withShadow.background(container, shape).then(rimModifier)
     }
-    val lens = tier == GlassTier.LENS && shape is CornerBasedShape
+    val lens = lensEnabled && tier == GlassTier.LENS && shape is CornerBasedShape
     return withShadow
         .drawBackdrop(
             backdrop = backdrop,
@@ -78,8 +81,45 @@ fun Modifier.glassSurface(
             shadow = null,
             onDrawSurface = { drawRect(container.copy(alpha = tintAlpha)) },
         )
-        .then(rim)
+        .then(rimModifier)
 }
+
+private val CardElevation = 1.dp
+
+/** Whether cards draw as glass now: not the SOLID tier, and a [LocalCardBackdrop] to sample. */
+@Composable
+fun cardGlassActive(tier: GlassTier = LocalGlassTier.current): Boolean =
+    tier != GlassTier.SOLID && LocalCardBackdrop.current != null
+
+/** The container colour to give a card's `Surface`: clear when the glass modifier draws the fill, else [color]. */
+@Composable
+fun glassCardContainer(color: Color): Color = if (cardGlassActive()) Color.Transparent else color
+
+/**
+ * Glass for in-content surfaces (cards, grouped list rows, in-list sticky headers), owner 8 Dec 2026.
+ * Same blur, tint alpha ([GlassTintAlpha]) and rim as [glassSurface], with a softer shadow (cards are
+ * many), sampling [LocalCardBackdrop] (the page background only; a card cannot sample the content it
+ * sits in). [tint] is the card's own container colour, so a coloured card keeps its colour. Where
+ * [cardGlassActive] is false (SOLID tier, no backdrop) this adds nothing: pair it with
+ * [glassCardContainer] on the `Surface` and the card stays opaque exactly as before.
+ */
+@Composable
+fun Modifier.glassCardSurface(
+    shape: Shape,
+    tint: Color,
+    tier: GlassTier = LocalGlassTier.current,
+    tintAlpha: Float = GlassTintAlpha,
+    elevation: Dp = CardElevation,
+    rim: Boolean = true,
+): Modifier {
+    val backdrop = LocalCardBackdrop.current
+    if (tier == GlassTier.SOLID || backdrop == null) return this
+    return glassSurface(shape, tier, tintAlpha, CardBlurRadius, elevation, backdrop, tint, lensEnabled = CardLens, rim = rim)
+}
+
+/** Cards blur like floating glass; no edge lens on cards (cost of many lensed cards in a list). */
+private val CardBlurRadius = BlurRadius
+private const val CardLens = false
 
 /**
  * The backdrop for a screen's content: it records the page colour under the content, so the blurred

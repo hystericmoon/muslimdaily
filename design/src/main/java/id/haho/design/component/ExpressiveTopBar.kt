@@ -39,6 +39,25 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import id.haho.design.R
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.height
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
+import com.kyant.backdrop.backdrops.layerBackdrop
+import com.kyant.backdrop.backdrops.rememberCombinedBackdrop
+import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import id.haho.design.glass.GlassTier
+import id.haho.design.glass.LocalCardBackdrop
+import id.haho.design.glass.LocalGlassTier
+import id.haho.design.glass.LocalHeaderCover
+import id.haho.design.glass.glassRim
+import id.haho.design.glass.glassSurface
 import id.haho.design.glass.Glass
 import id.haho.design.glass.GlassTopBarIconButton
 import id.haho.design.glass.GlassToastHost
@@ -142,6 +161,13 @@ fun rememberExpressiveScrollBehavior(): TopAppBarScrollBehavior = TopAppBarDefau
 /**
  * Standard screen frame with the Expressive top bar: readable width
  * on tablets, snackbar host, content above the dock) with an [ExpressiveTopBar]. Put it inside a [id.haho.design.glass.GlassBackdrop].
+ *
+ * Glass header (owner, 8 Dec 2026): on the LENS and BLUR tiers with a page backdrop, the content
+ * fills the whole screen and runs under the bar. The bar is a sibling drawn above, with a glass fill
+ * (the page background plus the scrolling content, blurred) that fades in once content is under it.
+ * The top-most scrolling list pads its start with `headerTop()` so its first item starts below the
+ * bar. On the SOLID tier (or with no backdrop) nothing changes: the content sits below an opaque
+ * bar that takes the chrome colour on scroll.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -160,28 +186,12 @@ fun ExpressiveScreen(
     val scrollBehavior = rememberExpressiveScrollBehavior()
     val large = isLargeFontScale()
     var barPx by remember { mutableIntStateOf(0) }
-    Scaffold(
-        modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        topBar = {
-            ExpressiveTopBar(
-                title = title,
-                subtitle = subtitle,
-                onBack = onBack,
-                backContentDescription = backContentDescription,
-                actions = actions,
-                scrollBehavior = scrollBehavior,
-            )
-        },
-        // The floating dock covers the bottom edge: a bottom bar and the toasts sit above it.
-        snackbarHost = { GlassToastHost(toastState, liftAboveDock = barPx == 0) },
-        floatingActionButton = floatingActionButton,
-        bottomBar = { Box(Modifier.liftAboveDock().onSizeChanged { barPx = it.height }) { bottomBar() } },
-        contentWindowInsets = WindowInsets(0),
-        containerColor = Color.Transparent,
-    ) { padding ->
+    val cardBackdrop = LocalCardBackdrop.current
+    val glass = LocalGlassTier.current != GlassTier.SOLID && cardBackdrop != null
+    val body: @Composable (PaddingValues, Boolean) -> Unit = { padding, subtitleInBody ->
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
             Column(Modifier.widthIn(max = HahoTheme.dimens.maxContentWidth).fillMaxSize()) {
-                if (subtitle != null && large) {
+                if (subtitle != null && large && subtitleInBody) {
                     Text(
                         subtitle,
                         style = MaterialTheme.typography.bodyMedium,
@@ -190,6 +200,80 @@ fun ExpressiveScreen(
                     )
                 }
                 Box(Modifier.weight(1f).fillMaxWidth()) { content() }
+            }
+        }
+    }
+    if (!glass) {
+        Scaffold(
+            modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+            topBar = {
+                ExpressiveTopBar(
+                    title = title,
+                    subtitle = subtitle,
+                    onBack = onBack,
+                    backContentDescription = backContentDescription,
+                    actions = actions,
+                    scrollBehavior = scrollBehavior,
+                )
+            },
+            // The floating dock covers the bottom edge: a bottom bar and the toasts sit above it.
+            snackbarHost = { GlassToastHost(toastState, liftAboveDock = barPx == 0) },
+            floatingActionButton = floatingActionButton,
+            bottomBar = { Box(Modifier.liftAboveDock().onSizeChanged { barPx = it.height }) { bottomBar() } },
+            contentWindowInsets = WindowInsets(0),
+            containerColor = Color.Transparent,
+        ) { padding -> body(padding, true) }
+        return
+    }
+
+    // The scrolling content is recorded here; the header (a sibling above, never inside) samples it.
+    val contentBackdrop = rememberLayerBackdrop()
+    val headerBackdrop = rememberCombinedBackdrop(cardBackdrop!!, contentBackdrop)
+    val density = LocalDensity.current
+    var headerPx by remember { mutableIntStateOf(0) }
+    val scrolled by remember { derivedStateOf { scrollBehavior.state.overlappedFraction > 0.01f } }
+    val glassAlpha by animateFloatAsState(if (scrolled) 1f else 0f, tween(150), label = "headerGlass")
+    val dark = HahoTheme.isDark
+    Box(modifier.nestedScroll(scrollBehavior.nestedScrollConnection)) {
+        Box(Modifier.fillMaxSize().layerBackdrop(contentBackdrop)) {
+            CompositionLocalProvider(LocalHeaderCover provides with(density) { headerPx.toDp() }) {
+                Scaffold(
+                    modifier = Modifier.fillMaxSize(),
+                    snackbarHost = { GlassToastHost(toastState, liftAboveDock = barPx == 0) },
+                    floatingActionButton = floatingActionButton,
+                    bottomBar = { Box(Modifier.liftAboveDock().onSizeChanged { barPx = it.height }) { bottomBar() } },
+                    contentWindowInsets = WindowInsets(0),
+                    containerColor = Color.Transparent,
+                ) { padding -> body(padding, false) }
+            }
+        }
+        Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().onSizeChanged { headerPx = it.height }) {
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .graphicsLayer { alpha = glassAlpha }
+                    .glassSurface(RectangleShape, backdrop = headerBackdrop, elevation = 2.dp, rim = false),
+            ) {
+                Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(1.dp).background(glassRim(dark)))
+            }
+            Column {
+                ExpressiveTopBar(
+                    title = title,
+                    subtitle = subtitle,
+                    onBack = onBack,
+                    backContentDescription = backContentDescription,
+                    actions = actions,
+                    scrollBehavior = scrollBehavior,
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, scrolledContainerColor = Color.Transparent),
+                )
+                if (subtitle != null && large) {
+                    Text(
+                        subtitle,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter),
+                    )
+                }
             }
         }
     }

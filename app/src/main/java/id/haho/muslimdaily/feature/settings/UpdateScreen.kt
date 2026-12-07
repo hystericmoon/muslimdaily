@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.settings
 
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.headerTop
 import id.haho.design.component.isLargeFontScale
 import id.haho.design.glass.GlassActionButton
 import id.haho.design.glass.GlassActionState
@@ -85,7 +86,7 @@ fun UpdatesRoute(onBack: () -> Unit) {
 @Composable
 fun UpdatesContent(state: UpdateUiState, actions: UpdateActions, versionName: String = BuildConfig.VERSION_NAME) {
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = dockBottom() + HahoTheme.spacing.xxl),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl),
     ) {
         SettingsSection(null, Modifier.padding(top = HahoTheme.spacing.md)) {
             row {

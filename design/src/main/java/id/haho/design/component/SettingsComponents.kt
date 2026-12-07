@@ -58,16 +58,23 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import id.haho.design.R
+import id.haho.design.glass.cardGlassActive
+import id.haho.design.glass.glassCardContainer
+import id.haho.design.glass.glassCardSurface
 import id.haho.design.theme.HahoTheme
 
 /** The flat card itself, for lists that are not a titled group (search results). */
 @Composable
 fun SettingsListCard(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    val shape = SquircleShape(20.dp)
+    val container = MaterialTheme.colorScheme.surfaceContainerLow
+    val glass = cardGlassActive()
     Surface(
-        shape = SquircleShape(20.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        border = BorderStroke(HahoTheme.dimens.divider, MaterialTheme.colorScheme.outlineVariant),
-        modifier = modifier,
+        shape = shape,
+        color = glassCardContainer(container),
+        // Glass draws its own rim.
+        border = if (glass) null else BorderStroke(HahoTheme.dimens.divider, MaterialTheme.colorScheme.outlineVariant),
+        modifier = modifier.glassCardSurface(shape, container),
     ) { DividedColumn(content) }
 }
 

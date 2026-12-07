@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import id.haho.design.glass.headerTop
 import androidx.compose.material3.Icon
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
@@ -152,6 +153,7 @@ fun DhikrContent(
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
+            .padding(top = headerTop())
             .padding(HahoTheme.dimens.screenGutter)
             .dockPadding(),
         horizontalAlignment = Alignment.CenterHorizontally,

@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.duas.category
 
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.headerTop
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -126,7 +127,7 @@ fun CategoryContent(
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(
                     start = HahoTheme.dimens.screenGutter,
                     end = HahoTheme.dimens.screenGutter,
-                    top = HahoTheme.spacing.xs,
+                    top = headerTop() + HahoTheme.spacing.xs,
                     bottom = dockBottom() + HahoTheme.spacing.xxl,
                 ),
             ) {

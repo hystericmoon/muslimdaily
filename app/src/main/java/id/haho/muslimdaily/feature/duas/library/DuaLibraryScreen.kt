@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.duas.library
 
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.headerTop
 import androidx.compose.material3.ButtonDefaults
 import id.haho.design.glass.GlassOutlinedButton
 import androidx.annotation.DrawableRes
@@ -9,6 +10,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import id.haho.design.glass.GlassButton
 import androidx.compose.material3.OutlinedCard
+import id.haho.design.glass.cardGlassActive
+import id.haho.design.glass.glassCardContainer
+import id.haho.design.glass.glassCardSurface
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import id.haho.design.component.isLargeFontScale
@@ -384,11 +388,13 @@ private fun NowCard(card: NowCardState, onOpen: () -> Unit, onStart: () -> Unit)
     val description = stringResource(R.string.library_now_description, card.event.label, count)
     // "Now" is the tertiary role (colour rule of 1.30.0); the Start button inside stays primary, as it is tapped.
     val onContainer = MaterialTheme.colorScheme.onTertiaryContainer
+    val nowShape = RoundedCornerShape(24.dp)
+    val nowTint = MaterialTheme.colorScheme.tertiaryContainer
     Surface(
-        shape = RoundedCornerShape(24.dp),
-        color = MaterialTheme.colorScheme.tertiaryContainer,
+        shape = nowShape,
+        color = glassCardContainer(nowTint),
         contentColor = onContainer,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().glassCardSurface(nowShape, nowTint),
     ) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
             Column(
@@ -482,7 +488,7 @@ private fun MyRoutines(
     val gutter = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter)
     LazyColumn(
         Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(top = HahoTheme.spacing.xs, bottom = dockBottom() + HahoTheme.spacing.xxl),
+        contentPadding = PaddingValues(top = headerTop() + HahoTheme.spacing.xs, bottom = dockBottom() + HahoTheme.spacing.xxl),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
         item(key = "header") { header(gutter) }
@@ -531,7 +537,7 @@ private fun CategoryGrid(categories: List<DuaCategory>, onOpen: (String) -> Unit
         contentPadding = PaddingValues(
             start = HahoTheme.dimens.screenGutter,
             end = HahoTheme.dimens.screenGutter,
-            top = HahoTheme.spacing.xs,
+            top = headerTop() + HahoTheme.spacing.xs,
             bottom = dockBottom() + HahoTheme.spacing.xxl,
         ),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
@@ -567,12 +573,14 @@ private fun CategoryTile(category: DuaCategory, onClick: () -> Unit, modifier: M
 /** One tile of the library grid: icon, title and a muted line. Text wraps; the tile grows, never clips. */
 @Composable
 private fun LibraryTile(@DrawableRes icon: Int, title: String, meta: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val container = MaterialTheme.colorScheme.surfaceContainerLow
+    val glass = cardGlassActive()
     Surface(
         onClick = onClick,
         shape = WaslTileShape,
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        border = BorderStroke(HahoTheme.dimens.divider, MaterialTheme.colorScheme.outlineVariant),
-        modifier = modifier.fillMaxWidth().semantics(mergeDescendants = true) { role = Role.Button },
+        color = glassCardContainer(container),
+        border = if (glass) null else BorderStroke(HahoTheme.dimens.divider, MaterialTheme.colorScheme.outlineVariant),
+        modifier = modifier.fillMaxWidth().glassCardSurface(WaslTileShape, container).semantics(mergeDescendants = true) { role = Role.Button },
     ) {
         Column(
             Modifier.fillMaxHeight().heightIn(min = 112.dp).padding(HahoTheme.spacing.lg),

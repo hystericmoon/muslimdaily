@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.memorize
 
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.headerTop
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import id.haho.muslimdaily.core.designsystem.component.ArabicText
@@ -103,7 +104,7 @@ fun MemorizePickerContent(
     run {
         LazyColumn(
             Modifier.fillMaxSize().imePadding(),
-            contentPadding = PaddingValues(start = HahoTheme.dimens.screenGutter, end = HahoTheme.dimens.screenGutter, bottom = dockBottom() + HahoTheme.spacing.xxl),
+            contentPadding = PaddingValues(top = headerTop(), start = HahoTheme.dimens.screenGutter, end = HahoTheme.dimens.screenGutter, bottom = dockBottom() + HahoTheme.spacing.xxl),
             verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
         ) {
             item {

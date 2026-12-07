@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import id.haho.design.glass.headerTop
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -237,6 +238,7 @@ fun DuaDetailContent(state: DuaDetailState, actions: DuaDetailActions, fullEntry
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
+            .padding(top = headerTop())
             .padding(horizontal = HahoTheme.dimens.screenGutter)
             .padding(bottom = HahoTheme.spacing.xxl + bottomPadding),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.lg),

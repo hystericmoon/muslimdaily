@@ -17,10 +17,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import id.haho.design.glass.headerTop
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import id.haho.design.glass.glassCardContainer
+import id.haho.design.glass.glassCardSurface
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -149,6 +152,7 @@ private fun Ready(state: QiblaUiState.Ready) {
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
+            .padding(top = headerTop())
             .padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.lg)
             .dockPadding(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -221,7 +225,8 @@ private fun CalibrateWarning() {
     Row(
         Modifier
             .fillMaxWidth()
-            .background(wasl.warnContainer, MaterialTheme.shapes.large)
+            .glassCardSurface(MaterialTheme.shapes.large, wasl.warnContainer, rim = false)
+            .background(glassCardContainer(wasl.warnContainer), MaterialTheme.shapes.large)
             .border(HahoTheme.dimens.divider, wasl.warnLine, MaterialTheme.shapes.large)
             .padding(HahoTheme.spacing.md),
         horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),

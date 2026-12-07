@@ -32,25 +32,33 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import id.haho.design.theme.HahoTheme
+import id.haho.design.glass.cardGlassActive
+import id.haho.design.glass.glassCardSurface
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.model.Dua
 
 /** The 20dp corner of the Wasl list card and the category tiles (`.list`, `.cat`). */
 val WaslTileShape = RoundedCornerShape(20.dp)
 
-/** A solid card with a hairline, as in the Wasl design (the lists and the Arabic block). */
+/**
+ * A card with a hairline, as in the Wasl design (the lists and the Arabic block). Glass over the page
+ * background (rim instead of the hairline) unless [glass] is false or the tier is SOLID. Pass false
+ * where content inside needs an opaque fill (the timetable's sticky date column).
+ */
 @Composable
 fun WaslCard(
     modifier: Modifier = Modifier,
     color: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.surfaceContainerLow,
     shape: androidx.compose.ui.graphics.Shape = MaterialTheme.shapes.large,
+    glass: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val glassOn = glass && cardGlassActive()
     Surface(
         shape = shape,
-        color = color,
-        border = BorderStroke(HahoTheme.dimens.divider, MaterialTheme.colorScheme.outlineVariant),
-        modifier = modifier,
+        color = if (glassOn) androidx.compose.ui.graphics.Color.Transparent else color,
+        border = if (glassOn) null else BorderStroke(HahoTheme.dimens.divider, MaterialTheme.colorScheme.outlineVariant),
+        modifier = if (glassOn) modifier.glassCardSurface(shape, color) else modifier,
     ) { Column(content = content) }
 }
 

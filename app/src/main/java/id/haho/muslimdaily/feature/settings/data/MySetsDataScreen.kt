@@ -5,6 +5,7 @@ import id.haho.design.glass.GlassButtonKind
 import id.haho.design.glass.GlassButtonGroup
 import id.haho.muslimdaily.feature.settings.row
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.headerTop
 import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.glass.GlassButton
 import android.content.Context
@@ -110,7 +111,7 @@ fun MySetsDataContent(
     onBackup: () -> Unit = {},
     onRestore: () -> Unit = {},
 ) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         SettingsSection(stringResource(R.string.backup_title)) {
             row {
                 Column(
