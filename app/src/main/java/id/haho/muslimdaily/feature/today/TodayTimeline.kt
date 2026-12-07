@@ -1,5 +1,8 @@
 package id.haho.muslimdaily.feature.today
 
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -228,7 +231,7 @@ private fun PrayerLine(row: PrayerRow, data: TodayData, onOpenPrayer: (PrayerTim
                 else -> Color.Transparent
             },
             border = when {
-                row.isCurrent -> BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
+                row.isCurrent -> BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f))
                 row.isNext -> BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                 else -> null
             },
@@ -239,7 +242,7 @@ private fun PrayerLine(row: PrayerRow, data: TodayData, onOpenPrayer: (PrayerTim
                     .clickable(onClickLabel = stringResource(R.string.today_open_prayer_sheet, name), role = Role.Button) { onOpenPrayer(row.slot) }
                     .semantics { if (fardDone) stateDescription = doneLabel }
                     .heightIn(min = HahoTheme.dimens.largeTouchTarget)
-                    .padding(start = HahoTheme.spacing.md, end = HahoTheme.spacing.md, top = 10.dp, bottom = 10.dp),
+                    .padding(start = HahoTheme.spacing.lg, end = HahoTheme.spacing.md, top = 10.dp, bottom = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
             ) {
@@ -303,7 +306,14 @@ private fun PrayerMeta(row: PrayerRow, data: TodayData) {
                     IshaEndKind.MIDDLE -> R.string.today_isha_ends_middle
                     IshaEndKind.FAJR -> R.string.today_isha_ends_fajr
                 }
-                Text(stringResource(res, formatted), style = style, color = muted)
+                // One line: the label and its time shrink together rather than break.
+                BasicText(
+                    stringResource(res, formatted),
+                    style = style.copy(color = muted),
+                    maxLines = 1,
+                    softWrap = false,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = style.fontSize, stepSize = 0.5.sp),
+                )
                 if (row.isCurrent) {
                     Text(
                         stringResource(R.string.countdown_in, durationLabel(Duration.between(data.now, end.at))),
