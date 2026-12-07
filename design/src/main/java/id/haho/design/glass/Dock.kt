@@ -411,6 +411,7 @@ private fun DockTabContent(
     horizontal: Boolean,
     modifier: Modifier = Modifier,
     iconModifier: Modifier = Modifier,
+    labelFade: () -> Float = { 1f },
 ) {
     if (!horizontal) {
         Box(modifier, Alignment.Center) { Icon(painterResource(icon), null, iconModifier.size(IconSize), tint = tint) }
@@ -438,7 +439,7 @@ private fun DockTabContent(
                         modifier = Modifier
                             .padding(start = LabelGap)
                             .width(labelWidth)
-                            .graphicsLayer { alpha = labelAlpha },
+                            .graphicsLayer { alpha = labelAlpha * labelFade() },
                     )
                 }
             }
@@ -490,6 +491,8 @@ private fun DockTab(
                 scaleY = scale
                 alpha = fadeUnderLens?.invoke() ?: 1f
             },
+            // The label fades under the lens too; otherwise the lens's magnified copy doubles it.
+            labelFade = { fadeUnderLens?.invoke() ?: 1f },
             modifier = Modifier
                 .dockTabSize(horizontal, extent)
                 // No ripple: it filled the whole square slot and stayed behind while the lens slid away.
@@ -552,6 +555,11 @@ private fun DockLens(tier: GlassTier, horizontal: Boolean, extent: Dp, lensBlock
 @Composable
 private fun DockLensGlass(backdrop: com.kyant.backdrop.backdrops.LayerBackdrop, horizontal: Boolean, extent: Dp, lensBlock: GraphicsLayerScope.() -> Unit) {
     val colors = MaterialTheme.colorScheme
+    // A lens that holds a label is a wide pill: magnifying it pushes the icon and the label's end into
+    // the bent rim, so the pill shows the tab at its own size with a thinner rim.
+    val pill = horizontal && extent > DockDefaults.InactiveTab * 1.1f
+    val magnify = if (pill) 1f else DockDefaults.Magnify
+    val bend = if (pill) 4.dp else 9.dp
     Box(Modifier.lensSlot(horizontal, extent)) {
         Box(Modifier.align(Alignment.Center).size(lensWidth(horizontal, extent), DockDefaults.LensSize).graphicsLayer(lensBlock).dockHalo(colors.primary))
         Box(
@@ -562,13 +570,13 @@ private fun DockLensGlass(backdrop: com.kyant.backdrop.backdrops.LayerBackdrop, 
                     backdrop = backdrop,
                     shape = { CircleShape },
                     effects = {
-                        lens(refractionHeight = 9.dp.toPx(), refractionAmount = 9.dp.toPx())
+                        lens(refractionHeight = bend.toPx(), refractionAmount = bend.toPx())
                     },
                     highlight = null,
                     shadow = null,
                     layerBlock = lensBlock,
                     onDrawBackdrop = { draw ->
-                        withTransform({ scale(DockDefaults.Magnify, DockDefaults.Magnify, Offset(size.width / 2f, size.height / 2f)) }) { draw() }
+                        withTransform({ scale(magnify, magnify, Offset(size.width / 2f, size.height / 2f)) }) { draw() }
                     },
                     onDrawSurface = {
                         // A faint inner highlight, brightest at the top.
