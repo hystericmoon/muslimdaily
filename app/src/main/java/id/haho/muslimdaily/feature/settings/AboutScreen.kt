@@ -35,6 +35,7 @@ import id.haho.design.theme.HahoTheme
 private data class License(val name: String, val detail: String, val asset: String?)
 
 private val Licenses = listOf(
+    License("Google Sans Flex", "Google Sans Flex, Copyright 2025 The Google Sans Flex Project Authors, SIL OFL 1.1", "licenses/google_sans_flex_OFL.txt"),
     License("Noto Naskh Arabic", "SIL Open Font License 1.1", "licenses/noto_naskh_arabic_OFL.txt"),
     License("Scheherazade New", "SIL Open Font License 1.1", "licenses/scheherazade_new_OFL.txt"),
     License("Amiri", "SIL Open Font License 1.1", "licenses/amiri_OFL.txt"),

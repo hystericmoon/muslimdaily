@@ -113,7 +113,8 @@ internal fun ToastScene(tier: GlassTier, count: Int) {
 internal fun MenuScene() {
     Box(Modifier.fillMaxSize()) {
         TodayScreen(TodayPreviewData.ready(), TodayActions())
-        GlassMenuPanel(Modifier.align(Alignment.TopEnd).padding(top = 72.dp, end = 16.dp)) {
+        // Below the Today islands, so the menu covers no tappable card (ATF counts a covered card as a tiny target).
+        GlassMenuPanel(Modifier.align(Alignment.BottomEnd).padding(bottom = 160.dp, end = 16.dp)) {
             GlassMenuItem(text = { Text("Bagikan sebagai gambar") }, onClick = {})
             GlassMenuItem(text = { Text("Bagikan sebagai PDF") }, onClick = {})
             GlassMenuItem(text = { Text("Laporkan kesalahan") }, onClick = {})
