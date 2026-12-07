@@ -101,6 +101,9 @@ private val PanelMaxWidth = 280.dp
 
 /** glass-menu.tsx ROW: `h-10 gap-2.5 rounded-2xl px-3.5 font-medium`, icons `size-4`. */
 private val RowHeight = 40.dp
+
+/** The row's touch slot is 48 dp (Adwam's rule); the 40 dp of the library is the pill drawn inside it. */
+private val RowSlot = 48.dp
 private val RowRadius = 16.dp
 private val RowPadding = 14.dp
 private val RowGap = 10.dp
@@ -167,6 +170,7 @@ internal class MenuHighlight {
     var lightY by mutableFloatStateOf(0f)
     var pressed by mutableStateOf(false)
     var padPx by mutableFloatStateOf(0f)
+    var slackPx by mutableFloatStateOf(0f)
 }
 
 internal val LocalMenuHighlight = staticCompositionLocalOf<MenuHighlight?> { null }
@@ -217,7 +221,7 @@ fun GlassMenuItem(
     Row(
         modifier
             .fillMaxWidth()
-            .height(RowHeight)
+            .height(RowSlot)
             .onGloballyPositioned { top = it.positionInParent().y }
             .pointerInput(enabled) {
                 if (!enabled) return@pointerInput
@@ -225,16 +229,17 @@ fun GlassMenuItem(
                     val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
                     if (highlight != null) {
                         highlight.lightX = down.position.x + highlight.padPx
-                        highlight.lightY = top + down.position.y + highlight.padPx
+                        highlight.lightY = top + down.position.y + highlight.padPx - highlight.slackPx
                         highlight.pressed = true
                     }
                     waitForUpOrCancellation(PointerEventPass.Initial)
                     highlight?.pressed = false
                 }
             }
-            .background(onSurface.copy(alpha = tint), RoundedCornerShape(RowRadius))
             .clickable(interactionSource = source, indication = null, enabled = enabled, onClick = onClick)
             .graphicsLayer { alpha = if (enabled) 1f else DISABLED_ALPHA }
+            .padding(vertical = (RowSlot - RowHeight) / 2)
+            .background(onSurface.copy(alpha = tint), RoundedCornerShape(RowRadius))
             .padding(horizontal = RowPadding),
         horizontalArrangement = Arrangement.spacedBy(RowGap),
         verticalAlignment = Alignment.CenterVertically,
@@ -339,6 +344,7 @@ internal fun MenuBody(modifier: Modifier, grow: MenuGrow?, content: @Composable 
     val highlight = remember { MenuHighlight() }
     val density = LocalDensity.current
     highlight.padPx = with(density) { PanelPadding.toPx() }
+    highlight.slackPx = with(density) { ((RowSlot - RowHeight) / 2).toPx() }
     val shadowColor = Color.Black.copy(alpha = if (dark) 0.30f else 0.14f)
     val surface = MaterialTheme.colorScheme.surfaceContainer
     val rim = glassRim(dark)
@@ -408,7 +414,7 @@ internal fun MenuBody(modifier: Modifier, grow: MenuGrow?, content: @Composable 
         ) {
             Box(
                 Modifier
-                    .padding(PanelPadding)
+                    .padding(horizontal = PanelPadding, vertical = PanelPadding - (RowSlot - RowHeight) / 2)
                     .widthIn(min = PanelMinWidth, max = PanelMaxWidth)
                     .width(IntrinsicSize.Max)
                     .verticalScroll(rememberScrollState()),
