@@ -67,7 +67,7 @@ fun colorSchemeFor(theme: ColorTheme, dark: Boolean): ColorScheme {
 /**
  * A tonal-spot scheme (light containers in light mode, dark in dark) whose primary keeps the seed's
  * own chroma (at least 12), so red, coral, peach, rose and burgundy stay distinct; plain tonal spot
- * would flatten them. Secondary, tertiary (hue + 60) and neutral palettes follow the tonal-spot rule.
+ * would flatten them. Secondary, tertiary and neutral palettes keep the seed hue, so every colour of a theme stays in one family.
  */
 private fun tonalSpotScheme(hct: Hct, dark: Boolean): DynamicScheme {
     val primaryChroma = max(hct.chroma, 12.0)
@@ -79,7 +79,7 @@ private fun tonalSpotScheme(hct: Hct, dark: Boolean): DynamicScheme {
         specVersion = ColorSpec.SpecVersion.SPEC_2021,
         primaryPalette = TonalPalette.fromHueAndChroma(hct.hue, primaryChroma),
         secondaryPalette = TonalPalette.fromHueAndChroma(hct.hue, (primaryChroma / 3).coerceIn(12.0, 24.0)),
-        tertiaryPalette = TonalPalette.fromHueAndChroma((hct.hue + 60.0) % 360.0, 24.0),
+        tertiaryPalette = TonalPalette.fromHueAndChroma(hct.hue, 24.0),
         neutralPalette = TonalPalette.fromHueAndChroma(hct.hue, 6.0),
         neutralVariantPalette = TonalPalette.fromHueAndChroma(hct.hue, 8.0),
     )
