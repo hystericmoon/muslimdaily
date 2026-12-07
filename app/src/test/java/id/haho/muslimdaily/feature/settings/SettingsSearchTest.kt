@@ -6,7 +6,7 @@ import org.junit.Test
 class SettingsSearchTest {
     private val rows = listOf(
         SettingsSearchText("Perhitungan waktu shalat", "Kemenag RI", "metode, ashar, hanafi, koreksi menit, iqamah"),
-        SettingsSearchText("Tampilan dan teks", "Terjemahan, tema", "gelap, terang, palet, Jumu’ah"),
+        SettingsSearchText("Teks", "Terjemahan, tema", "gelap, terang, palet, Jumu’ah"),
         SettingsSearchText("Lokasi", null, "GPS, kota"),
     )
 
@@ -19,7 +19,7 @@ class SettingsSearchTest {
 
     @Test fun matchesTitleSummaryAndKeywords() {
         assertEquals(listOf("Lokasi"), search("lokasi"))
-        assertEquals(listOf("Tampilan dan teks"), search("terjemahan"))
+        assertEquals(listOf("Teks"), search("terjemahan"))
         assertEquals(listOf("Perhitungan waktu shalat"), search("hanafi"))
     }
 
@@ -27,7 +27,7 @@ class SettingsSearchTest {
         assertEquals(listOf("Lokasi"), search("GPS"))
         assertEquals(listOf("Lokasi"), search("LÓKASI"))
         assertEquals(listOf("Perhitungan waktu shalat"), search("pérhitungan"))
-        assertEquals(listOf("Tampilan dan teks"), search("jumuah"))
+        assertEquals(listOf("Teks"), search("jumuah"))
     }
 
     @Test fun allWordsMustMatch() {
@@ -36,6 +36,6 @@ class SettingsSearchTest {
     }
 
     @Test fun keepsOriginalOrder() {
-        assertEquals(listOf("Perhitungan waktu shalat", "Tampilan dan teks"), search("e"))
+        assertEquals(listOf("Perhitungan waktu shalat", "Teks"), search("e"))
     }
 }

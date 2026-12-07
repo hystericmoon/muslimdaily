@@ -40,6 +40,7 @@ import id.haho.muslimdaily.feature.run.RunUiState
 import id.haho.muslimdaily.feature.settings.AboutContent
 import id.haho.muslimdaily.feature.settings.AudioSettingsContent
 import id.haho.muslimdaily.feature.settings.DisplaySettingsContent
+import id.haho.muslimdaily.feature.settings.TextSettingsContent
 import id.haho.muslimdaily.feature.settings.MethodologyContent
 import id.haho.muslimdaily.feature.settings.PermissionState
 import id.haho.muslimdaily.feature.settings.PrayerSettingsContent
@@ -132,6 +133,9 @@ private fun RemindersPreview() = PreviewSurface { RemindersContent(settings, Per
 
 @HahoPreviews @Composable
 private fun DisplayPreview() = PreviewSurface { DisplaySettingsContent(settings) {} }
+
+@HahoPreviews @Composable
+private fun TextPreview() = PreviewSurface { TextSettingsContent(settings) {} }
 
 @HahoPreviews @Composable
 private fun AudioPreview() = PreviewSurface { AudioSettingsContent(settings) {} }

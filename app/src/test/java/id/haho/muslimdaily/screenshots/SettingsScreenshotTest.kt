@@ -7,6 +7,7 @@ import id.haho.design.theme.ColorTheme
 import id.haho.muslimdaily.feature.settings.AboutContent
 import id.haho.muslimdaily.feature.settings.ColorThemePicker
 import id.haho.muslimdaily.feature.settings.DisplaySettingsContent
+import id.haho.muslimdaily.feature.settings.TextSettingsContent
 import id.haho.muslimdaily.feature.settings.MethodologyContent
 import id.haho.muslimdaily.feature.settings.SettingsDestinations
 import id.haho.muslimdaily.feature.settings.SettingsHomeContent
@@ -40,6 +41,7 @@ class SettingsScreenshotTest {
         }
     }
     @Test fun display() = captureVariants("45-settings-display") { DisplaySettingsContent(TodayPreviewData.settings) {} }
+    @Test fun text() = captureVariants("252-settings-text") { TextSettingsContent(TodayPreviewData.settings) {} }
     @Test fun methodology() = captureVariants("46-settings-methodology") { MethodologyContent(3, versionName = "1.0.0") }
     @Test fun about() = captureVariants("47-settings-about") { AboutContent(versionName = "1.0.0") }
     @Test fun mySetsData() = captureVariants("48-settings-mysets-data") { MySetsDataContent() }

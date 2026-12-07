@@ -15,7 +15,7 @@ Settings → About.
 ## Choosing the Arabic typeface (0.5.3)
 
 Readers found Amiri hard to read on a phone. The app now offers three OFL Naskh faces in
-Settings → Tampilan dan teks → Huruf Arab, each previewed in its own face, and the share image
+Settings → Teks → Huruf Arab, each previewed in its own face, and the share image
 follows the choice.
 
 | Face | Why it is offered | Trade-off |
