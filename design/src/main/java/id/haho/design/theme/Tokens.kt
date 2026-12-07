@@ -69,7 +69,19 @@ data class Motion(val reduced: Boolean = false) {
 
     /** Press feedback on buttons and cards. */
     fun <T> press(): FiniteAnimationSpec<T> =
-        if (reduced) snap() else spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMediumLow * 2)
+        if (reduced) snap() else spring(dampingRatio = 0.7f, stiffness = 700f)
+
+    /** Damped tracking: a lens or selection follows its target, no visible overshoot. */
+    fun <T> track(): FiniteAnimationSpec<T> =
+        if (reduced) snap() else spring(dampingRatio = 0.85f, stiffness = 380f)
+
+    /** The soft droplet wobble after a liquid stretch. */
+    fun <T> settle(): FiniteAnimationSpec<T> =
+        if (reduced) snap() else spring(dampingRatio = 0.6f, stiffness = 500f)
+
+    /** A pill growing into a larger rounded shape (pill to island, chip to sheet). */
+    fun <T> morph(): FiniteAnimationSpec<T> =
+        if (reduced) snap() else spring(dampingRatio = 0.78f, stiffness = Spring.StiffnessMediumLow)
 
     /** Colour and opacity changes. */
     fun <T> fade(): FiniteAnimationSpec<T> = if (reduced) snap() else tween(220, easing = FastOutSlowInEasing)
