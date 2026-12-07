@@ -9,7 +9,10 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.Checkbox
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.runtime.remember
+import id.haho.design.glass.GlassCheckbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -46,15 +49,16 @@ fun RoutineSheet(
             SettingsListCard(Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter)) {
             routines.forEach { routine ->
                 val checked = duaId in routine.duaIds
+                val pressSource = remember { MutableInteractionSource() }
                 Row(
                     Modifier
                         .fillMaxWidth()
                         .heightIn(min = HahoTheme.dimens.largeTouchTarget)
-                        .toggleable(value = checked, role = Role.Checkbox, onValueChange = { onSetIncluded(routine.id, it) })
+                        .toggleable(value = checked, role = Role.Checkbox, interactionSource = pressSource, indication = LocalIndication.current, onValueChange = { onSetIncluded(routine.id, it) })
                         .padding(horizontal = HahoTheme.spacing.lg),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Checkbox(checked = checked, onCheckedChange = null)
+                    GlassCheckbox(checked = checked, onCheckedChange = null, interactionSource = pressSource)
                     Spacer(Modifier.width(HahoTheme.spacing.md))
                     Text(routine.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                 }
