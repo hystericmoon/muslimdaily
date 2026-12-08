@@ -1061,11 +1061,26 @@
     <string name="whats_new_settings">What\'s new</string>
     <string name="whats_new_settings_summary">Changes in this version</string>
     <string-array name="whats_new_1_30_0">
+        <item>New colours: 16 colour themes plus Wallpaper colours, with Monochrome as the default. The eight old palettes are gone; your choice moves to the closest new theme.</item>
+        <item>A floating tab bar with icons only; the tab you are on shows its name. Tabs are now Today, Prayer, Duas and Memorize; Tools is gone.</item>
+        <item>The new Prayer tab holds the place chip with Travel mode, the full schedule, Monthly timetable, Qibla, Nearby masjid and Fasting. Tap the date on Today for the Islamic calendar.</item>
+        <item>Today is a set of cards: one date card with the Adwam mark and both dates, Now and Next side by side, then the adhkar for this time.</item>
+        <item>A new liquid glass look for dialogs, menus, switches, sliders, checkboxes, buttons, messages, text fields, search, radio buttons, badges and hints. Android 13 and newer get the full glass. Cards and top bars are see-through, so the glow shows behind them, and have softer rounded corners. Turn on Reduce transparency in Display for solid colours.</item>
+        <item>A soft glowing background with a fine grain.</item>
+        <item>Every screen shows its title in the top bar.</item>
         <item>The Dua screens use the Material 3 Expressive look: a top bar that shrinks as you scroll, grouped lists and connected buttons (dua library, search, categories, occasions, the dua page, guided reading, routines, Tasbih).</item>
         <item>Memorize uses it too: home, dua picker, the session (Listen, Build, Recall, Check) and Listen only.</item>
-        <item>The Shalat tools use the Expressive look too: Monthly timetable, Qibla, Nearby masjid, Fasting, Location and the prayer calculation settings.</item>
-        <item>Settings and the remaining screens use the Expressive look: grouped lists and connected buttons in every setting, About, Updates, Onboarding and the empty states.</item>
+        <item>The Shalat tools use the Expressive look too: a clearer Monthly timetable, Qibla, Nearby masjid, Fasting, Location and the prayer calculation settings.</item>
+        <item>Settings and the remaining screens use the Expressive look: grouped lists and connected buttons in every setting, About, Updates, Onboarding and the empty states. Side-by-side buttons have a gap between them.</item>
         <item>A new typeface for the app text: Google Sans Flex, the same on every phone. Arabic text is unchanged.</item>
+        <item>The Prayer tab puts its four tools at the top; they shrink to one row as you scroll. The place and the settings are separate buttons in the top bar. The schedule and forbidden times have a new look, the rawatib show as Qabliyah and Ba\'diyah, and Isha shows only its current time range.</item>
+        <item>Duas: all tiles have the same height, the Memorize and Add to routine hint is a short tip, and the dua page shows the player in place of the tab bar. The counter tile is hidden for now.</item>
+        <item>The tab bar no longer shows a grey square when you switch tabs.</item>
+        <item>Settings has separate pages for Text and Display.</item>
+        <item>The Monthly timetable fits all six columns on one screen. On phones with a 12-hour clock it leaves out AM and PM; TalkBack still reads the full time.</item>
+        <item>Fixes for Android 8: the Use my location button shows its label, and today\'s row in the timetable is no longer cut.</item>
+        <item>The Monthly timetable keeps its column names at the top while you scroll.</item>
+        <item>On Android 12, the top bar and the tab bar blur what is behind them. The Duas search and the Text settings start below the top bar again; the Qibla compass letters follow the app language.</item>
         <item>The island is removed from Adwam. A separate app, Ufuq, replaces it.</item>
     </string-array>
     <string-array name="whats_new_1_29_0">
