@@ -1042,6 +1042,10 @@
     <string name="whats_new_ok">Oke</string>
     <string name="whats_new_settings">Apa yang baru</string>
     <string name="whats_new_settings_summary">Perubahan di versi ini</string>
+    <string-array name="whats_new_1_30_1">
+        <item>Kaca lebih jernih di Android 13 ke atas: warna di baliknya lebih kaya, tepi bercahaya lembut, lengkung tepi lebih dalam, dan garis pelangi tipis.</item>
+        <item>Penggeser kaca kini menampilkan tombol putih di semua ponsel.</item>
+    </string-array>
     <string-array name="whats_new_1_30_0">
         <item>Warna baru: 16 tema warna plus Warna wallpaper, dengan Monokrom sebagai bawaan. Delapan palet lama dihapus; pilihan Anda pindah ke tema baru yang paling mirip.</item>
         <item>Bilah tab mengambang, hanya ikon; tab yang aktif menampilkan namanya. Tab sekarang Hari ini, Shalat, Doa, dan Hafalan; Alat dihapus.</item>
