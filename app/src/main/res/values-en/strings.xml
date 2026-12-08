@@ -1060,6 +1060,10 @@
     <string name="whats_new_ok">OK</string>
     <string name="whats_new_settings">What\'s new</string>
     <string name="whats_new_settings_summary">Changes in this version</string>
+    <string-array name="whats_new_1_30_1">
+        <item>Clearer glass on Android 13 and newer: richer colour behind it, a soft lit edge, a deeper bend at the rim and a thin rainbow fringe.</item>
+        <item>Glass sliders now show a white thumb on every phone.</item>
+    </string-array>
     <string-array name="whats_new_1_30_0">
         <item>New colours: 16 colour themes plus Wallpaper colours, with Monochrome as the default. The eight old palettes are gone; your choice moves to the closest new theme.</item>
         <item>A floating tab bar with icons only; the tab you are on shows its name. Tabs are now Today, Prayer, Duas and Memorize; Tools is gone.</item>
