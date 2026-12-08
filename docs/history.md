@@ -193,6 +193,16 @@ words; #84 reading view (one phrase per line, tap to play from a phrase, muted b
 
 ## Finished work, details (was "In flight")
 
+### Glass port and 1.30.0 details (moved from handover, 8 Dec 2026)
+
+- Merged: #359 details, #360 chrome (one date card, mark top-left, place chip and gear apart, one-row top bar), #361 soft glow and fine grain background, #362 faster CI (PRs build sideload only; test forks only on CI), #363 dock single label, pill lens, subtle current-card border, stronger glow with per-theme contrast cap, #365 GlassSwitch/GlassCheckbox/GlassSlider, #367 Liquid Glass material (AGSL, Android 13+) + GlassDialog + MIT credit in About + `docs/liquid-glass-port.md`, #368 top bar back/action buttons on the 16dp gutter, #370 GlassMenu 1:1.
+- Merged: #369 dock/tabs LiquidLens motion (56dp tabs, 64dp capsule). Its lens once stuck swollen on the A55: a snap from appear()/reset() interrupted the open/close driver's animation and the uncaught interruption ended the driver. Fixed: each open/close runs in its own child coroutine, plus a kick counter. Owner has not yet confirmed the fix on device.
+- Last to merge: #364 buttons (sizes, press grow, press light, badge, GlassActionButton droplet/pending/success, GlassButtonGroup) now also carries #366 GlassToast 1:1 + partial input/search/accordion, so both land in one merge.
+- **1.30.0 contents (7 Dec)**: plan in `docs/plan-1.30.0.md`. All steps merged: 1-3 (#334-#336), dock #337, Shalat tab #338, quieter Today #339, floating pieces #340, Expressive 8a #342, 8c #343, 8b #345, 8d #346, tab speed #344.
+- More merged after the plan (7 Dec): Google Sans Flex font #349 (OFL, file unmodified), CI fix #350, island removed #351 (replaced by the separate app Ufuq; old `island_*` keys dropped on write and skipped on restore), Duas #352, Today bento #353, Prayer tab #354, dock grey-square fix #355 (no ripple on dock slots), squircle corners and glass buttons #356, glass on every remaining button incl. dialogs and tips #357.
+- Tab speed cause (fixed in #344): the baseline profile was from 28 Oct and its tab taps looked for text the icon dock no longer has. New profile (emulator `qa_api37_profile`, about 20 min): Shalat slowest frame 150 ms to under 40 ms, Doa 85 to 40-57 ms (Redmi, sideload, speed-profile). Measure with the gfxinfo histogram per tab tap (dock y=2196, x=276/452/628/804). A "What's New" dialog appears on a fresh emulator; the generator does not dismiss it yet.
+- Material3 in our BOM is 1.4.0: the Expressive flexible top bars and ButtonGroup are internal or missing. 8a built `ExpressiveTopBar`/`ExpressiveScreen`, `ListGroup`, `ActionButtonGroup` in `design/.../component/` from public parts.
+
 - **Memorize polish, 14-15 Nov (Sonnet)**: "Kata berikutnya" is now "Buka kata" (#205). Check ratings docked in one row, option C (#207, owner chose it
   15 Nov; page https://claude.ai/artifact/FSxKFgGjG6SeKML9KGX3Wt): stacks from 1.15x font, suggested rating filled and named in
   text; Guided already docked its ratings. Rating card drops "Kotak N" (box number is internal; "Hafal" stays when memorized);
