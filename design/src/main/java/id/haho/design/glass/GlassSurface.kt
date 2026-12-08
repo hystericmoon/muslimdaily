@@ -5,6 +5,17 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.graphics.BlurEffect
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onPlaced
+import com.kyant.backdrop.Backdrop
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
@@ -68,6 +79,9 @@ fun Modifier.glassSurface(
     if (tier == GlassTier.SOLID || backdrop == null) {
         return withShadow.background(container, shape).then(rimModifier)
     }
+    if (tier == GlassTier.BLUR) {
+        return withShadow.blurTierBackdrop(backdrop, shape, blurRadius, container.copy(alpha = tintAlpha)).then(rimModifier)
+    }
     val lens = lensEnabled && tier == GlassTier.LENS && shape is CornerBasedShape
     return withShadow
         .drawBackdrop(
@@ -82,6 +96,32 @@ fun Modifier.glassSurface(
             onDrawSurface = { drawRect(container.copy(alpha = tintAlpha)) },
         )
         .then(rimModifier)
+}
+
+/**
+ * Android 12 ([GlassTier.BLUR]): the library's backdrop layer drew nothing there, neither blur nor
+ * tint (emulator, API 31, 8 Dec 2026), so the header and dock showed sharp text through them. Here
+ * the backdrop is drawn into our own layer with a blur effect, clipped to [shape], then [tint] on top.
+ */
+@Composable
+private fun Modifier.blurTierBackdrop(backdrop: Backdrop, shape: Shape, radius: Dp, tint: Color): Modifier {
+    val placed = remember { arrayOfNulls<LayoutCoordinates>(1) }
+    return this
+        .onPlaced { placed[0] = it }
+        .drawWithCache {
+            val layer = obtainGraphicsLayer()
+            val r = radius.toPx()
+            layer.renderEffect = if (r > 0f) BlurEffect(r, r, TileMode.Clamp) else null
+            val clip = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
+            onDrawBehind {
+                val coordinates = placed[0]
+                if (coordinates != null && coordinates.isAttached) {
+                    layer.record { val scope = this; with(backdrop) { scope.drawBackdrop(scope, coordinates, null) } }
+                    clipPath(clip) { drawLayer(layer) }
+                }
+                drawPath(clip, tint)
+            }
+        }
 }
 
 private val CardElevation = 1.dp

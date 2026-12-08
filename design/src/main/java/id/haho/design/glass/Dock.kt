@@ -376,7 +376,11 @@ fun LiquidDock(
                             } else {
                                 Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = 12.dp)
                             }
-                            Badge(badgeModifier) { Text(item.badge.toString()) }
+                            // Capped like the labels: at 200% text the badge grew over the icon and label.
+                            val density = LocalDensity.current
+                            CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(LabelMaxScale))) {
+                                Badge(badgeModifier) { Text(item.badge.toString()) }
+                            }
                         }
                     }
                 }

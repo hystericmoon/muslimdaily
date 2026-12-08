@@ -24,6 +24,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
 import id.haho.design.glass.GlassMenu
 import id.haho.design.glass.GlassMenuItem
@@ -49,6 +54,7 @@ import androidx.compose.ui.zIndex
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.foundation.layout.Spacer
@@ -210,8 +216,23 @@ fun TimetableContent(
 ) {
     val gutter = HahoTheme.dimens.screenGutter
     val time = rememberTimeFormatter()
+    val list = rememberLazyListState()
+    val scroll = rememberScrollState()
+    val widths = rememberColumnWidths(state, time)
+    val density = LocalDensity.current
+    // Once the table's own column names pass under the top bar, a copy stays pinned below it,
+    // until only the last rows are left.
+    val pinned by remember(list, density) {
+        derivedStateOf {
+            val table = list.layoutInfo.visibleItemsInfo.firstOrNull { it.key == TABLE_KEY } ?: return@derivedStateOf false
+            val rows = with(density) { 120.dp.roundToPx() }
+            table.offset < 0 && table.offset + table.size > rows
+        }
+    }
+    Box(Modifier.fillMaxSize()) {
     LazyColumn(
         Modifier.fillMaxSize(),
+        state = list,
         contentPadding = PaddingValues(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
@@ -227,10 +248,11 @@ fun TimetableContent(
             )
         }
         item { PeriodHeader(state, onPrevious, onNext, Modifier.padding(horizontal = gutter)) }
-        item {
+        item(key = TABLE_KEY) {
             // Opaque: the sticky date column hides the times scrolling under it.
             WaslCard(Modifier.fillMaxWidth().padding(horizontal = gutter), glass = false) {
-                TimetableTable(state, time, Modifier.padding(vertical = HahoTheme.spacing.sm))
+                // Inset, so today's rounded band sits inside the card instead of on its edges.
+                TimetableTable(state, time, widths, scroll, Modifier.padding(horizontal = HahoTheme.spacing.sm, vertical = HahoTheme.spacing.sm))
             }
         }
         item {
@@ -239,6 +261,88 @@ fun TimetableContent(
                 if (state.mode == TimetableMode.RAMADAN) InfoNote(ramadanNote())
             }
         }
+    }
+    if (pinned) PinnedHeadings(widths, scroll, Modifier.padding(top = headerTop()).padding(horizontal = gutter))
+    }
+}
+
+private const val TABLE_KEY = "table"
+
+/** The date column's width and the narrowest a time column may be. */
+private data class ColumnWidths(val date: Dp, val minTime: Dp) {
+    // 1 dp spare: rounding each column to whole pixels must not make the row wider than the card.
+    fun time(tableWidth: Dp, end: Dp): Dp = maxOf((tableWidth - date - end - 1.dp) / SLOTS.size, minTime)
+}
+
+/** Widths come from the text itself (measured in bold, as today's row is drawn). */
+@Composable
+private fun rememberColumnWidths(state: TimetableUiState.Ready, time: TimeFormatter): ColumnWidths {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val body = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold)
+    val pad = HahoTheme.spacing.sm
+    val gap = HahoTheme.spacing.xs
+    val dotRoom = 7.dp + gap
+    return remember(state.rows, state.zone, time, body, density, pad, gap) {
+        // The widest date label of the period, plus its padding and today's dot.
+        val widestDate = state.rows.maxOf { measurer.measure(dateLabel(it), body, maxLines = 1).size.width }
+        // The widest time of the period (no AM/PM: the column names the prayer), plus a small gap.
+        val widestTime = state.rows.maxOf { row -> SLOTS.maxOf { measurer.measure(time.formatShort(row.schedule.time(it), state.zone), body, maxLines = 1).size.width } }
+        with(density) { ColumnWidths(widestDate.toDp() + pad * 2 + dotRoom + 1.dp, widestTime.toDp() + gap) }
+    }
+}
+
+/** The column names, pinned under the top bar; the time names follow the table's sideways scroll. */
+@Composable
+private fun PinnedHeadings(widths: ColumnWidths, scroll: ScrollState, modifier: Modifier = Modifier) {
+    val cardColor = MaterialTheme.colorScheme.surfaceContainerLow
+    // Hidden from TalkBack: every row already reads its own column names.
+    Column(modifier.fillMaxWidth().background(cardColor).clearAndSetSemantics {}) {
+        BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = HahoTheme.spacing.sm)) {
+            val timeWidth = widths.time(maxWidth, HahoTheme.spacing.sm)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                DateHeading(Modifier.width(widths.date))
+                Box(Modifier.weight(1f).clipToBounds()) {
+                    Row(
+                        Modifier.wrapContentWidth(Alignment.Start, unbounded = true).offset { IntOffset(-scroll.value, 0) },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) { TimeHeadings(timeWidth) }
+                }
+            }
+        }
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    }
+}
+
+@Composable
+private fun DateHeading(modifier: Modifier = Modifier) {
+    Text(
+        stringResource(R.string.timetable_date),
+        modifier.padding(horizontal = HahoTheme.spacing.sm, vertical = HahoTheme.spacing.md),
+        style = MaterialTheme.typography.labelSmall,
+        fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 1,
+    )
+}
+
+@Composable
+private fun TimeHeadings(timeWidth: Dp) {
+    // Long names ("Maghrib") shrink a little to fit the narrow time column instead of being cut.
+    val header = MaterialTheme.typography.labelSmall
+    SLOTS.forEach {
+        BasicText(
+            stringResource(it.labelRes()),
+            Modifier.width(timeWidth).padding(vertical = HahoTheme.spacing.md),
+            style = header.copy(
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            ),
+            maxLines = 1,
+            softWrap = false,
+            autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = header.fontSize),
+        )
     }
 }
 
@@ -292,65 +396,39 @@ private fun periodTitle(state: TimetableUiState.Ready): String = when (state.mod
 
 private fun monthTitle(month: YearMonth): String = month.format(DateTimeFormatter.ofPattern("LLLL yyyy", AppLocale)).replaceFirstChar { it.uppercase(AppLocale) }
 
-private val DATE_COLUMN = 96.dp
-
-/** Columns keep a readable width: at large text or 12-hour clocks the table scrolls sideways. */
+/** All six times fit on a phone as narrow as 360 dp; only at large text does the table scroll sideways. */
 @Composable
-private fun TimetableTable(state: TimetableUiState.Ready, time: TimeFormatter, modifier: Modifier = Modifier) {
-    val scale = maxOf(1f, LocalDensity.current.fontScale)
-    // The table shows times without AM/PM (the column names the prayer), so 12-hour times fit like 24-hour ones.
-    val minTime: Dp = 44.dp * scale
-    val dateWidth = DATE_COLUMN * scale
+private fun TimetableTable(state: TimetableUiState.Ready, time: TimeFormatter, widths: ColumnWidths, scroll: ScrollState, modifier: Modifier = Modifier) {
+    val dateWidth = widths.date
     BoxWithConstraints(modifier.fillMaxWidth()) {
         // Each row ends with a small spacer; leave room for it so today's band is not cut at the right edge.
-        val timeWidth = maxOf((maxWidth - dateWidth - HahoTheme.spacing.sm) / SLOTS.size, minTime)
-        val scroll = rememberScrollState()
+        val timeWidth = widths.time(maxWidth, HahoTheme.spacing.sm)
         val cardColor = MaterialTheme.colorScheme.surfaceContainerLow
         Column(Modifier.horizontalScroll(scroll)) {
             Row(Modifier.clearAndSetSemantics {}, verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    stringResource(R.string.timetable_date),
+                DateHeading(
                     Modifier
                         .zIndex(1f)
                         .offset { IntOffset(scroll.value, 0) }
                         .background(cardColor)
-                        .width(dateWidth)
-                        .padding(horizontal = HahoTheme.spacing.sm, vertical = HahoTheme.spacing.md),
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
+                        .width(dateWidth),
                 )
-                // Long names ("Maghrib") shrink a little to fit the narrow time column instead of being cut.
-                val header = MaterialTheme.typography.labelSmall
-                SLOTS.forEach {
-                    BasicText(
-                        stringResource(it.labelRes()),
-                        Modifier.width(timeWidth).padding(vertical = HahoTheme.spacing.md),
-                        style = header.copy(
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center,
-                        ),
-                        maxLines = 1,
-                        softWrap = false,
-                        autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = header.fontSize),
-                    )
-                }
+                TimeHeadings(timeWidth)
             }
-            state.rows.forEach { row -> TimetableLine(row, state, time, dateWidth, timeWidth, scroll.value, cardColor) }
+            // The scroll position is read inside each row's offset lambda (layout only), never in composition.
+            state.rows.forEach { row -> TimetableLine(row, state, time, dateWidth, timeWidth, scroll, cardColor) }
         }
     }
 }
 
 @Composable
-private fun TimetableLine(row: TimetableRow, state: TimetableUiState.Ready, time: TimeFormatter, dateWidth: Dp, timeWidth: Dp, scrollX: Int, cardColor: Color) {
+private fun TimetableLine(row: TimetableRow, state: TimetableUiState.Ready, time: TimeFormatter, dateWidth: Dp, timeWidth: Dp, scroll: ScrollState, cardColor: Color) {
     val res = LocalResources.current
     val months = stringArrayResource(R.array.hijri_months)
     val isToday = row.date == state.today
     val hijri = stringResource(R.string.timetable_hijri_short, row.hijri.day, months[(row.hijri.month - 1).coerceIn(0, 11)])
-    val times = SLOTS.map { time.format(row.schedule.time(it), state.zone) }
-    val shown = SLOTS.map { time.formatShort(row.schedule.time(it), state.zone) }
+    val times = remember(row, state.zone, time) { SLOTS.map { time.format(row.schedule.time(it), state.zone) } }
+    val shown = remember(row, state.zone, time) { SLOTS.map { time.formatShort(row.schedule.time(it), state.zone) } }
     val description = buildString {
         append(formatLongDate(row.date)).append(", ").append(hijri)
         if (isToday) append(", ").append(res.getString(R.string.timetable_today))
@@ -374,7 +452,7 @@ private fun TimetableLine(row: TimetableRow, state: TimetableUiState.Ready, time
         Row(
             Modifier
                 .zIndex(1f)
-                .offset { IntOffset(scrollX, 0) }
+                .offset { IntOffset(scroll.value, 0) }
                 .background(if (isToday) MaterialTheme.colorScheme.tertiaryContainer else cardColor)
                 .width(dateWidth)
                 .padding(horizontal = HahoTheme.spacing.sm),
@@ -384,10 +462,7 @@ private fun TimetableLine(row: TimetableRow, state: TimetableUiState.Ready, time
             // The one gold mark of the table: the current day.
             if (isToday) Box(Modifier.size(7.dp).clip(CircleShape).background(HahoTheme.wasl.gold))
             Text(
-                buildAnnotatedString {
-                    append(shortDay(row.date))
-                    withStyle(SpanStyle(color = muted, fontWeight = FontWeight.Normal)) { append(" \u00B7 ${row.hijri.day}") }
-                },
+                dateLabel(row, muted),
                 style = MaterialTheme.typography.bodyMedium, fontWeight = weight, maxLines = 1, softWrap = false, color = ink,
             )
         }
@@ -396,6 +471,12 @@ private fun TimetableLine(row: TimetableRow, state: TimetableUiState.Ready, time
         }
         Spacer(Modifier.width(HahoTheme.spacing.sm))
     }
+}
+
+/** "Tue 1 · 21": the weekday and day, then the Hijri day (muted, regular weight). */
+private fun dateLabel(row: TimetableRow, muted: Color = Color.Unspecified) = buildAnnotatedString {
+    append(shortDay(row.date))
+    withStyle(SpanStyle(color = muted, fontWeight = FontWeight.Normal)) { append(" \u00B7 ${row.hijri.day}") }
 }
 
 private val ShortDate get() = DateTimeFormatter.ofPattern("EEE d MMM", AppLocale)

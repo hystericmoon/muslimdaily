@@ -925,7 +925,7 @@
     <string name="hijri_check_complete">%1$s completes 30 days</string>
     <string name="hijri_check_skip">Keep the calculated date</string>
     <string name="diag_title">Feedback and diagnostics</string>
-    <string name="diag_summary">Send beta feedback, check why a reminder didn\'t ring</string>
+    <string name="diag_summary">Send feedback, check why a reminder didn\'t ring</string>
     <string name="diag_intro">The data on this screen stays on the device. Nothing is sent unless you tap Send feedback and send the email yourself.</string>
     <string name="diag_send">Send feedback</string>
     <string name="diag_permissions">Permissions and battery</string>
@@ -970,7 +970,7 @@
     <string name="diag_type_pre_prayer">Before prayer</string>
     <string name="diag_type_fasting">Sunnah fast</string>
     <string name="diag_type_other">Other</string>
-    <string name="diag_email_subject">Adwam %1$s beta feedback</string>
+    <string name="diag_email_subject">Adwam %1$s feedback</string>
     <string name="diag_email_template">What happened?\n\n\nWhat did you expect?\n\n\nSteps before it happened:\n1.\n2.\n\n(The data below helps find the cause. Delete any part you don\'t want to send.)</string>
     <string name="crash_prompt_title">The app stopped unexpectedly</string>
     <string name="crash_prompt_body">A crash report was saved on the device. Send it to the developer so it can be fixed? You\'ll see its contents in the email before sending.</string>
@@ -1010,6 +1010,12 @@
     <string name="routine_new_title">New routine</string>
     <string name="routine_edit_title">Edit routine</string>
     <string name="routine_edit_named">Edit %1$s</string>
+    <string name="routine_start_named">Start %1$s</string>
+    <!-- Compass points on the Qibla dial: north, east, south, west. -->
+    <string name="compass_north">N</string>
+    <string name="compass_east">E</string>
+    <string name="compass_south">S</string>
+    <string name="compass_west">W</string>
     <string name="routine_pick_title">Choose duas</string>
     <string name="routine_pick_done">Done</string>
     <string name="routine_save">Save</string>

@@ -323,9 +323,11 @@ fun DuaLibraryContent(
     onOpenEvent: (String) -> Unit,
 ) {
     Column(Modifier.fillMaxSize()) {
-        if (onSearch != null) WaslSearchButton(stringResource(R.string.search_hint), onSearch, Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm))
+        // The search field is the list's first item, so it starts below the see-through header (#378)
+        // and scrolls with the page; outside the list it slid under the status bar.
         val header = @Composable { modifier: Modifier ->
             Column(modifier, verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
+                if (onSearch != null) WaslSearchButton(stringResource(R.string.search_hint), onSearch)
                 if (nowCard != null) NowSection(nowCard, onOpen = { onOpenEvent(nowCard.event.id) }, onStart = { onStartEvent(nowCard.event.id) })
                 // The counter tile is hidden for now (TasbihTileRow / TasbihTile, route and data stay).
                 if (routines != null) LibraryTabs(tab, onTab)
