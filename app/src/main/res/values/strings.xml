@@ -1043,11 +1043,26 @@
     <string name="whats_new_settings">Apa yang baru</string>
     <string name="whats_new_settings_summary">Perubahan di versi ini</string>
     <string-array name="whats_new_1_30_0">
+        <item>Warna baru: 16 tema warna plus Warna wallpaper, dengan Monokrom sebagai bawaan. Delapan palet lama dihapus; pilihan Anda pindah ke tema baru yang paling mirip.</item>
+        <item>Bilah tab mengambang, hanya ikon; tab yang aktif menampilkan namanya. Tab sekarang Hari ini, Shalat, Doa, dan Hafalan; Alat dihapus.</item>
+        <item>Tab Shalat yang baru berisi chip tempat dengan mode Safar, jadwal lengkap, Jadwal bulanan, Kiblat, Masjid terdekat, dan Puasa. Ketuk tanggal di Hari ini untuk kalender Islam.</item>
+        <item>Hari ini berupa kartu-kartu: satu kartu tanggal dengan logo Adwam dan kedua tanggal, Sekarang dan Berikutnya berdampingan, lalu dzikir untuk waktu ini.</item>
+        <item>Tampilan kaca cair yang baru untuk dialog, menu, sakelar, penggeser, kotak centang, tombol, pesan, kolom teks, pencarian, tombol pilihan, lencana, dan petunjuk. Android 13 ke atas mendapat kaca penuh. Kartu dan bilah atas tembus pandang sehingga pendar terlihat di belakangnya, dan sudutnya lebih lembut. Nyalakan Kurangi transparansi di Tampilan untuk warna padat.</item>
+        <item>Latar belakang berpendar lembut dengan butiran halus.</item>
+        <item>Setiap layar menampilkan judulnya di bilah atas.</item>
         <item>Layar Doa memakai tampilan Material 3 Expressive: bilah atas yang mengecil saat digulir, daftar berkelompok, dan tombol yang menyambung (perpustakaan doa, pencarian, kategori, momen, halaman doa, bacaan berpandu, rutinitas, Tasbih).</item>
         <item>Hafalan juga memakai tampilan ini: beranda, pilih doa, sesi (Dengar, Bangun, Ingat, Cek) dan Dengar saja.</item>
-        <item>Alat Shalat juga memakai tampilan Expressive: Jadwal bulanan, Kiblat, Masjid terdekat, Puasa, Lokasi, dan pengaturan perhitungan shalat.</item>
-        <item>Pengaturan dan layar lainnya memakai tampilan Expressive: daftar berkelompok dan tombol yang menyambung di semua pengaturan, Tentang, Pembaruan, Pengenalan, dan keadaan kosong.</item>
+        <item>Alat Shalat juga memakai tampilan Expressive: Jadwal bulanan yang lebih jelas, Kiblat, Masjid terdekat, Puasa, Lokasi, dan pengaturan perhitungan shalat.</item>
+        <item>Pengaturan dan layar lainnya memakai tampilan Expressive: daftar berkelompok dan tombol yang menyambung di semua pengaturan, Tentang, Pembaruan, Pengenalan, dan keadaan kosong. Tombol yang berdampingan diberi jarak.</item>
         <item>Huruf baru untuk teks aplikasi: Google Sans Flex, sama di setiap ponsel. Teks Arab tidak berubah.</item>
+        <item>Tab Shalat menaruh empat alatnya di atas; alat mengecil menjadi satu baris saat digulir. Tempat dan pengaturan adalah tombol terpisah di bilah atas. Jadwal dan waktu terlarang tampil baru, shalat rawatib tampil sebagai Qabliyah dan Ba\'diyah, dan Isya hanya menampilkan rentang waktu yang sedang berjalan.</item>
+        <item>Doa: semua ubin sama tinggi, petunjuk Hafalkan dan Tambah ke rutinitas berupa tip singkat, dan halaman doa menampilkan pemutar sebagai ganti bilah tab. Ubin penghitung disembunyikan untuk sementara.</item>
+        <item>Bilah tab tidak lagi menampilkan kotak abu-abu saat berpindah tab.</item>
+        <item>Pengaturan punya halaman terpisah untuk Teks dan Tampilan.</item>
+        <item>Jadwal bulanan memuat keenam kolom dalam satu layar. Di ponsel dengan jam 12 jam, AM dan PM tidak ditampilkan; TalkBack tetap membacakan waktu lengkap.</item>
+        <item>Perbaikan untuk Android 8: tombol Gunakan lokasi saya menampilkan labelnya, dan baris hari ini di jadwal tidak lagi terpotong.</item>
+        <item>Jadwal Bulanan menjaga nama kolom tetap di atas saat Anda menggulir.</item>
+        <item>Di Android 12, bilah atas dan bilah tab memburamkan isi di belakangnya. Pencarian Doa dan pengaturan Teks kembali dimulai di bawah bilah atas; huruf kompas Kiblat mengikuti bahasa aplikasi.</item>
         <item>Pulau (island) dihapus dari Adwam. Penggantinya adalah aplikasi terpisah, Ufuq.</item>
     </string-array>
     <string-array name="whats_new_1_29_0">
