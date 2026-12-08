@@ -1061,6 +1061,8 @@
         <item>Pengaturan punya halaman terpisah untuk Teks dan Tampilan.</item>
         <item>Jadwal bulanan memuat keenam kolom dalam satu layar. Di ponsel dengan jam 12 jam, AM dan PM tidak ditampilkan; TalkBack tetap membacakan waktu lengkap.</item>
         <item>Perbaikan untuk Android 8: tombol Gunakan lokasi saya menampilkan labelnya, dan baris hari ini di jadwal tidak lagi terpotong.</item>
+        <item>Jadwal Bulanan menjaga nama kolom tetap di atas saat Anda menggulir.</item>
+        <item>Di Android 12, bilah atas dan bilah tab memburamkan isi di belakangnya. Pencarian Doa dan pengaturan Teks kembali dimulai di bawah bilah atas; huruf kompas Kiblat mengikuti bahasa aplikasi.</item>
         <item>Pulau (island) dihapus dari Adwam. Penggantinya adalah aplikasi terpisah, Ufuq.</item>
     </string-array>
     <string-array name="whats_new_1_29_0">
