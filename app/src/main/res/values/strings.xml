@@ -1391,4 +1391,16 @@
     <string name="dua_action_saved">Tersimpan</string>
     <string name="dua_action_share">Bagikan</string>
     <string name="dua_action_report">Laporkan</string>
+    <string name="glass_lab_title">Lab kaca</string>
+    <string name="glass_lab_summary">Atur kaca (khusus versi uji)</string>
+    <string name="settings_kw_glass_lab">kaca, glass, lab, saturasi, blur, tepi, pelangi, uji</string>
+    <string name="glass_lab_saturation">Saturasi</string>
+    <string name="glass_lab_dispersion">Tepi pelangi</string>
+    <string name="glass_lab_edge_width">Lebar cahaya tepi</string>
+    <string name="glass_lab_edge_alpha">Kekuatan cahaya tepi</string>
+    <string name="glass_lab_lens_height">Tinggi lengkung</string>
+    <string name="glass_lab_lens_amount">Kekuatan lengkung</string>
+    <string name="glass_lab_blur">Blur</string>
+    <string name="glass_lab_tint">Warna dasar</string>
+    <string name="glass_lab_reset">Atur ulang</string>
 </resources>

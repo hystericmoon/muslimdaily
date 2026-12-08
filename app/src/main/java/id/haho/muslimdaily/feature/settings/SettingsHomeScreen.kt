@@ -69,6 +69,7 @@ data class SettingsDestinations(
     val onDiagnostics: () -> Unit = {},
     val onAbout: () -> Unit = {},
     val onUpdates: () -> Unit = {},
+    val onGlassLab: () -> Unit = {},
 )
 
 @Composable
@@ -195,6 +196,12 @@ private fun homeRows(settings: AppSettings, d: SettingsDestinations, update: (Se
                 HomeRow(
                     stringResource(R.string.update_title), stringResource(R.string.update_summary),
                     stringResource(R.string.settings_kw_updates), app, R.drawable.ic_download, d.onUpdates,
+                ),
+            )
+            add(
+                HomeRow(
+                    stringResource(R.string.glass_lab_title), stringResource(R.string.glass_lab_summary),
+                    stringResource(R.string.settings_kw_glass_lab), app, R.drawable.ic_light_mode, d.onGlassLab,
                 ),
             )
         }

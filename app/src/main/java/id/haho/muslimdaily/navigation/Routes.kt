@@ -66,6 +66,7 @@ import kotlinx.serialization.Serializable
 @Serializable data object DiagnosticsRoute
 
 @Serializable data object UpdatesRoute
+@Serializable data object GlassLabRoute
 
 enum class TopLevelDestination(
     val graph: Any,

@@ -564,6 +564,8 @@ private fun DockLensGlass(backdrop: com.kyant.backdrop.backdrops.LayerBackdrop, 
     val pill = horizontal && extent - DockDefaults.OptionGap > DockDefaults.InactiveTab * 1.1f
     val magnify = if (pill) 1f else DockDefaults.Magnify
     val bend = if (pill) 4.dp else 9.dp
+    val dispersion = GlassTuning.dispersion
+    val edge = GlassTuning.edge()
     Box(Modifier.lensSlot(horizontal, extent)) {
         Box(Modifier.align(Alignment.Center).size(lensWidth(horizontal, extent), DockDefaults.LensSize).graphicsLayer(lensBlock).dockHalo(colors.primary))
         Box(
@@ -574,9 +576,9 @@ private fun DockLensGlass(backdrop: com.kyant.backdrop.backdrops.LayerBackdrop, 
                     backdrop = backdrop,
                     shape = { CircleShape },
                     effects = {
-                        lens(refractionHeight = bend.toPx(), refractionAmount = bend.toPx())
+                        lens(refractionHeight = bend.toPx(), refractionAmount = bend.toPx(), chromaticAberration = dispersion)
                     },
-                    highlight = null,
+                    highlight = { edge },
                     shadow = null,
                     layerBlock = lensBlock,
                     onDrawBackdrop = { draw ->
