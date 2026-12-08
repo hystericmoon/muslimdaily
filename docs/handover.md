@@ -7,19 +7,19 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 8 Dec 2026, ~15:40 WIB (1.30.0 shipped; glass tuning PR #383 open with a Glass lab).
+Last updated: 8 Dec 2026, ~16:50 WIB (1.30.1 shipped with the owner's Glass lab values).
 
 ## In flight
 
-- **1.30.0 shipped 8 Dec** (owner's yes; history "Shipped"). The A55 still runs the sideload build from before the release.
+- **1.30.1 shipped 8 Dec** (glass in the owner's Glass lab values; history "Shipped"). 1.30.0 shipped earlier the same day.
 - **Glass is the owner's top priority** ("really obsessed with liquid glass", 8 Dec): match liquidglass.onemorethink.dev as closely as Android allows. Port notes and reference values: `docs/liquid-glass-port.md`.
-  - **PR #383 (`claude/glass-edge-light`), open, not merged: waits for the owner to look on the A55.** Android 13+ glass gets colour richness (saturation 1.5), rainbow rim (library `chromaticAberration`), lit edge 1.2 dp (`Highlight`), deeper bend 12/20 dp; dock lens gets edge + rainbow. `design/.../glass/GlassTuning.kt` holds the live values; hidden **Settings > Glass lab** (sideload only, `GlassLabRoute`) changes them with sliders, nothing saved. Gate passed; not seen on any phone yet (A55 unplugged, `Medium_Phone_API_37.0` emulator overloaded: system watchdog restarts, not the app).
-  - Next: owner tunes in the Glass lab, then bake the chosen numbers into `GlassTuning` defaults; decide whether the lab stays. Tint floor 0.78 is the owner's text rule: change only on their word.
+  - Live values: `design/.../glass/GlassTuning.kt` (owner's numbers since #383). Hidden **Settings > Glass lab** (sideload only, `GlassLabRoute`) changes them live; nothing saved. To take new numbers: read them off the phone with `adb shell uiautomator dump` and set the defaults.
+  - Tint is 0.58 by the owner's choice (8 Dec), below the old 0.78 text floor; input fields keep 0.78. Watch text contrast on cards (WCAG AA).
   - Still not 1:1 (from the port): dialog rim mirror and 0.1 px outline; dialog glass is a still snapshot; switch/slider lens does not refract; cards have no blur or lens (speed); badge has no refraction; Accordion has no home (owner to pick). Android 12 blurs but never bends; Android 8-11 is solid.
   - TalkBack by ear not done (owner or a person).
   - Owner's notes: `notes-1-30-0.md` in the owner's project folder. Audit: `docs/audit-1-30-0.md` (P0/P1 fixed in #382).
-  - Working rules: build sideload locally and `adb install` to the owner's A55 (serial RRCX5049JQF; for a phone that has 1.30.0, bump versionCode to 76 locally and revert) instead of waiting for CI; one Gradle at a time; merge origin/main before building for the owner; screenshot PNG conflicts: keep the branch side, CI re-records. Owner's Redmi Note 10 Pro (serial f03d9e46, Android 17) is the second test phone.
-  - Emulators on the Mac: `qa_api26_widget` (Android 8), `qa_api31_blur` (Android 12, made 8 Dec), `qa_api37_profile` (Android 17, has TalkBack).
+  - Working rules: build sideload locally and `adb install` to the owner's A55 (serial RRCX5049JQF; main is versionCode 76 and the A55 has a 76 sideload, so build at 76 or bump to 77 locally and revert) instead of waiting for CI; one Gradle at a time; merge origin/main before building for the owner; screenshot PNG conflicts: keep the branch side, CI re-records. Owner's Redmi Note 10 Pro (serial f03d9e46, Android 17) is the second test phone.
+  - Emulators on the Mac: `qa_api26_widget` (Android 8), `qa_api31_blur` (Android 12, made 8 Dec), `qa_api37_profile` (Android 17, has TalkBack). `Medium_Phone_API_37.0` overloads the Mac (system watchdog restarts, 8 Dec): avoid.
   - Owner's Mac overheats: Gradle `--max-workers=2`, one build at a time (wait while `./gradlew --status` shows BUSY; never `pgrep -f GradleDaemon`, it matches its own shell and idle daemons and waits forever), `./gradlew --stop` after.
 - **References (7 Dec)**: dinggao.design/library (paid web gallery; licence forbids using its code, feel only) for motion and the dock; liquidglass.onemorethink.dev (React/WebGL2, ideas only) for how each floating component behaves. Neither runs on Android.
 - **Wasl restyle complete**: 1.26.0 to 1.29.0 (#318-#330); details in history.
@@ -30,7 +30,7 @@ Last updated: 8 Dec 2026, ~15:40 WIB (1.30.0 shipped; glass tuning PR #383 open 
 
 ## Next work
 
-1. Glass: owner checks PR #383 on the A55 with the Glass lab; bake the chosen values; merge.
+1. Glass: keep closing the gaps below with the owner, tuned in the Glass lab on the A55.
 2. Owner's phone check of 1.29.0 (the Wasl restyle of all screens, Travel mode in the place chip, reading-screen button at large text); the owner brings screenshots and comments, fixes go in 1.29.1. Then the outstanding 1.28.0, 1.27.0 and 1.25.0 items above.
 
 ## Promo campaign (6 Nov)
