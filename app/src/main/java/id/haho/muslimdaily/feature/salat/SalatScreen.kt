@@ -1,8 +1,12 @@
 package id.haho.muslimdaily.feature.salat
 
-import id.haho.design.component.ActionButtonGroup
-import id.haho.design.component.ActionButtonKind
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.headerTop
+import id.haho.design.glass.cardGlassActive
+import id.haho.design.glass.glassCardSurface
+import androidx.compose.ui.graphics.RectangleShape
+import id.haho.design.component.isLargeFontScale
+import id.haho.design.glass.GlassButtonGroup
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -249,18 +253,27 @@ fun SalatScreen(
                             modifier = Modifier
                                 .align(Alignment.TopCenter)
                                 .zIndex(1f)
+                                .padding(top = headerTop())
                                 .graphicsLayer {
                                     alpha = progress.value
                                     translationY = (progress.value - 1f) * 12.dp.toPx()
                                 }
-                                .background(Glass.colors.chrome)
+                                // A header inside the content cannot sample the list, so as glass it samples the
+                                // page background (like a card); opaque chrome on the SOLID tier.
+                                .then(
+                                    if (cardGlassActive()) {
+                                        Modifier.glassCardSurface(RectangleShape, MaterialTheme.colorScheme.surfaceContainer, elevation = 2.dp, blur = true)
+                                    } else {
+                                        Modifier.background(Glass.colors.chrome)
+                                    },
+                                )
                                 .then(if (collapsed) Modifier else Modifier.clearAndSetSemantics {}),
                         )
                     }
                     LazyColumn(
                         Modifier.fillMaxSize(),
                         state = listState,
-                        contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl),
+                        contentPadding = PaddingValues(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl),
                     ) {
                         item(key = "tools") {
                             ToolGrid(
@@ -297,14 +310,14 @@ fun SalatScreen(
 
 @Composable
 private fun NoLocation(actions: TodayActions) {
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = dockBottom())) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = headerTop(), bottom = dockBottom())) {
         item(key = "location") {
             EmptyState(
                 icon = R.drawable.ic_location_on,
                 title = stringResource(R.string.today_no_location_title),
                 body = stringResource(R.string.today_no_location_body),
             ) {
-                ActionButtonGroup { button(actions.onOpenLocation, kind = ActionButtonKind.Filled) { Text(stringResource(R.string.today_pick_city)) } }
+                GlassButtonGroup(vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Filled) { item(actions.onOpenLocation) { Text(stringResource(R.string.today_pick_city)) } }
             }
         }
     }

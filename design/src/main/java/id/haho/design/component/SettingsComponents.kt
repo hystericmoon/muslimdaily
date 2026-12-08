@@ -1,5 +1,6 @@
 package id.haho.design.component
 
+import id.haho.design.glass.GlassRadio
 import id.haho.design.glass.glassSegmentedColors
 import id.haho.design.theme.SquircleShape
 import androidx.annotation.DrawableRes
@@ -37,7 +38,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import id.haho.design.glass.LiquidSegmented
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -58,16 +58,23 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import id.haho.design.R
+import id.haho.design.glass.cardGlassActive
+import id.haho.design.glass.glassCardContainer
+import id.haho.design.glass.glassCardSurface
 import id.haho.design.theme.HahoTheme
 
 /** The flat card itself, for lists that are not a titled group (search results). */
 @Composable
 fun SettingsListCard(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    val shape = SquircleShape(20.dp)
+    val container = MaterialTheme.colorScheme.surfaceContainerLow
+    val glass = cardGlassActive()
     Surface(
-        shape = SquircleShape(20.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        border = BorderStroke(HahoTheme.dimens.divider, MaterialTheme.colorScheme.outlineVariant),
-        modifier = modifier,
+        shape = shape,
+        color = glassCardContainer(container),
+        // Glass draws its own rim.
+        border = if (glass) null else BorderStroke(HahoTheme.dimens.divider, MaterialTheme.colorScheme.outlineVariant),
+        modifier = modifier.glassCardSurface(shape, container),
     ) { DividedColumn(content) }
 }
 
@@ -253,7 +260,7 @@ fun <T> RadioGroup(
             ListRow(
                 headline = label(option),
                 supporting = description?.invoke(option),
-                leading = { RadioButton(selected = option == selected, onClick = null) },
+                leading = { GlassRadio(selected = option == selected, onClick = null) },
                 modifier = Modifier.selectable(selected = option == selected, role = Role.RadioButton, onClick = { onSelect(option) }),
             )
         }
@@ -365,7 +372,7 @@ fun <T> SegmentedRow(
                             .semantics { contentDescription = "$title: $text" },
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        RadioButton(selected = option == selected, onClick = null)
+                        GlassRadio(selected = option == selected, onClick = null)
                         Text(text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = HahoTheme.spacing.sm).clearAndSetSemantics {})
                     }
                 }

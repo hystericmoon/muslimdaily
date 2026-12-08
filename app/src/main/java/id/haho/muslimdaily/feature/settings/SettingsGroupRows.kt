@@ -9,14 +9,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import id.haho.design.component.ListGroup
+import id.haho.design.glass.glassCardContainer
+import id.haho.design.glass.glassCardSurface
 import id.haho.design.component.ListGroupScope
 import id.haho.design.component.SectionHeader
 import id.haho.design.theme.HahoTheme
 
-/** One opaque row of a [ListGroup] that holds an existing settings row (stepper, switch, segmented, text). */
+/** One row (glass, opaque on the SOLID tier) of a [ListGroup] that holds an existing settings row (stepper, switch, segmented, text). */
 @Composable
 internal fun GroupRow(shape: Shape, content: @Composable () -> Unit) {
-    Surface(shape = shape, color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) { content() }
+    val container = MaterialTheme.colorScheme.surfaceContainer
+    Surface(shape = shape, color = glassCardContainer(container), modifier = Modifier.fillMaxWidth().glassCardSurface(shape, container)) { content() }
 }
 
 /** Adds a [GroupRow] to a [ListGroup]. */

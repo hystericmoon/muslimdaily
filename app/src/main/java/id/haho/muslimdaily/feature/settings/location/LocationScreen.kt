@@ -3,6 +3,7 @@ package id.haho.muslimdaily.feature.settings.location
 import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.glass.GlassButton
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.headerTop
 import id.haho.design.glass.GlassTonalIconButton
 import id.haho.design.glass.GlassActionButton
 import id.haho.design.glass.GlassActionState
@@ -196,7 +197,7 @@ fun LocationContent(
     onSavePlace: (PlaceKind, String) -> Unit = { _, _ -> },
 ) {
     var naming by remember { mutableStateOf(false) }
-    LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
+    LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         item { SectionHeader(stringResource(R.string.location_current)) }
         item {
             val gutter = HahoTheme.dimens.screenGutter

@@ -201,8 +201,10 @@
     <string name="settings_location">Location</string>
     <string name="settings_reminders">Reminders</string>
     <string name="settings_reminders_summary">Adhan, morning and evening adhkar, before sleep, Jumu\'ah</string>
-    <string name="settings_display">Display and text</string>
-    <string name="settings_display_summary">Translation, transliteration, text size, theme</string>
+    <string name="settings_text">Text</string>
+    <string name="settings_text_summary">Language, Arabic typeface, text size, translation, transliteration</string>
+    <string name="settings_display">Display</string>
+    <string name="settings_display_summary">Theme, colours, transparency, widget</string>
     <string name="settings_audio">Audio and memorization</string>
     <string name="settings_audio_summary">Speed, repetition, pauses</string>
     <string name="settings_my_sets">Backup</string>
@@ -220,7 +222,8 @@
     <string name="settings_kw_prayer">method, kemenag, mwl, umm al-qura, custom, fajr angle, isha angle, asr, standard, hanafi, shadow, minute offset, adjust minutes, iqamah, sunnah rawatib, travel mode, dhuhr, hijri calendar, date adjustment, forbidden times, duha, zawal, timetable</string>
     <string name="settings_kw_location">gps, city, saved places, home, work, place name, search city, current location, manual, geonames</string>
     <string name="settings_kw_reminders">adhan, azan, morning adhkar, evening adhkar, before sleep, friday, jumuah, voluntary fasting, monday thursday, islamic dates, ramadan, notifications, sound, silent, do not disturb, remind before prayer, nearest mosque, lock screen, exact alarm, memorization review, widget</string>
-    <string name="settings_kw_display">theme, dark, light, system, color, colour, colour theme, wallpaper colours, reduce transparency, transparency, arabic text size, arabic font, naskh, scheherazade, amiri, translation, indonesian, english, transliteration, latin, phrase layout, phrase, app language, widget, background opacity, player, progress line</string>
+    <string name="settings_kw_text">arabic text size, arabic font, arabic typeface, naskh, scheherazade, amiri, translation, indonesian, english, transliteration, latin, phrase layout, phrase colour, phrase color, app language</string>
+    <string name="settings_kw_display">theme, dark, light, system, color, colour, colour theme, wallpaper colours, reduce transparency, transparency, widget, background opacity, widget text colour, player, progress line</string>
     <string name="settings_kw_audio">speed, reciter, qari, playback, reading mode, auto advance, vibration, haptics, memorization, pause, repeat, loop, memorization speed, pause length, automatic, manual</string>
     <string name="settings_kw_my_sets">backup, restore, export, import, file, my sets, memorization, checklist, settings, new phone, drive</string>
     <string name="settings_kw_checklist_history">checklist, history, cleared every day, privacy, never shared</string>
@@ -1148,7 +1151,7 @@
         <item>Memorize, Listen: uses the same player as the dua page, with previous and next phrase and speed. The Repeat button cycles between playing twice (as before), looping, and playing once. The text can show one phrase at a time, one phrase per line, or flowing, and the choice applies to every dua.</item>
     </string-array>
     <string-array name="whats_new_1_16_0">
-        <item>Widgets: the glass can now be much more transparent (down to 10%), with a Text colour setting (Light or Dark) in Settings, Display and text, for light wallpapers. Below 85%, readability depends on your wallpaper. Short and narrow widgets no longer cut off the time or the prayer name at large text.</item>
+        <item>Widgets: the glass can now be much more transparent (down to 10%), with a Text colour setting (Light or Dark) in Settings, Display, for light wallpapers. Below 85%, readability depends on your wallpaper. Short and narrow widgets no longer cut off the time or the prayer name at large text.</item>
         <item>Memorize: tapping a dua opens a sheet to start in Easy, Advanced or Listen mode, or to remove it. The dua\'s name is now the heading, with its position and Meaning below it. In Listen, the speed is in the start button, and Advanced always shows its controls. The menu has \"Switch to Listen mode\" and one row to switch between Easy and Advanced. The top card says Start when a dua has not been started.</item>
         <item>Listen mode: a long dua now scrolls, so the play button is no longer squashed.</item>
     </string-array>
@@ -1350,7 +1353,7 @@
         <item>This screen appears once after each update.</item>
     </string-array>
     <string-array name="whats_new_0_5_3">
-        <item>Choose the Arabic typeface in Display and text. The default is now Noto Naskh Arabic, clearer on phone screens.</item>
+        <item>Choose the Arabic typeface in Text. The default is now Noto Naskh Arabic, clearer on phone screens.</item>
         <item>The audio player and Start reading now sit neatly on top of the bottom menu.</item>
         <item>One Adjust button to choose and reorder duas.</item>
     </string-array>

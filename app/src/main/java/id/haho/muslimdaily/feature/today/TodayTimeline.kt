@@ -27,6 +27,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import id.haho.design.glass.cardGlassActive
+import id.haho.design.glass.glassCardContainer
+import id.haho.design.glass.glassCardSurface
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -41,7 +44,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import id.haho.design.component.Badge
+import id.haho.design.glass.GlassBadge
 import id.haho.design.component.isLargeFontScale
 import id.haho.design.glass.GlassCard
 import id.haho.design.theme.HahoTheme
@@ -223,19 +226,22 @@ private fun PrayerLine(row: PrayerRow, data: TodayData, onOpenPrayer: (PrayerTim
     val doneLabel = stringResource(R.string.check_state_done)
     val stacked = isLargeFontScale()
     TimelineRow(kind) {
+        val nextGlass = row.isNext && !row.isCurrent && cardGlassActive()
+        val nextTint = MaterialTheme.colorScheme.surfaceContainerLow
         Surface(
             shape = MaterialTheme.shapes.large,
             color = when {
                 row.isCurrent -> MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f)
-                row.isNext -> MaterialTheme.colorScheme.surfaceContainerLow
+                row.isNext -> glassCardContainer(nextTint)
                 else -> Color.Transparent
             },
             border = when {
                 row.isCurrent -> BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f))
+                nextGlass -> null // the glass rim
                 row.isNext -> BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                 else -> null
             },
-            modifier = Modifier.padding(vertical = 3.dp).fillMaxWidth(),
+            modifier = Modifier.padding(vertical = 3.dp).fillMaxWidth().then(if (nextGlass) Modifier.glassCardSurface(MaterialTheme.shapes.large, nextTint) else Modifier),
         ) {
             Row(
                 Modifier
@@ -253,10 +259,10 @@ private fun PrayerLine(row: PrayerRow, data: TodayData, onOpenPrayer: (PrayerTim
                     ) {
                         Text(name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = textColor)
                         if (row.isCurrent) {
-                            Badge(stringResource(R.string.today_now_badge), container = MaterialTheme.colorScheme.tertiary, content = MaterialTheme.colorScheme.onTertiary)
+                            GlassBadge(stringResource(R.string.today_now_badge), container = MaterialTheme.colorScheme.tertiary, content = MaterialTheme.colorScheme.onTertiary)
                         }
                         if (row.isNext) {
-                            Badge(
+                            GlassBadge(
                                 stringResource(R.string.today_next),
                                 container = MaterialTheme.colorScheme.primaryContainer,
                                 content = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -433,10 +439,11 @@ internal fun LastThirdNowCard(data: TodayData, modifier: Modifier = Modifier) {
     val third = data.lastThird ?: return
     if (data.now.isBefore(third.start) || !data.now.isBefore(third.end)) return
     val time = rememberTimeFormatter()
+    val tint = MaterialTheme.colorScheme.surfaceContainerLow
     Surface(
         shape = MaterialTheme.shapes.extraLarge,
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        modifier = modifier.fillMaxWidth(),
+        color = glassCardContainer(tint),
+        modifier = modifier.fillMaxWidth().glassCardSurface(MaterialTheme.shapes.extraLarge, tint),
     ) {
         Row(
             Modifier.padding(HahoTheme.spacing.lg).semantics(mergeDescendants = true) {},

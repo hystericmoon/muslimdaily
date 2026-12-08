@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.duas.event
 
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.headerTop
 import androidx.compose.foundation.shape.CircleShape
 import id.haho.design.glass.glassButtonSurface
 import id.haho.design.glass.GlassButtonKind
@@ -195,6 +196,7 @@ fun EventContent(
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(
+            top = headerTop(),
             start = HahoTheme.dimens.screenGutter,
             end = HahoTheme.dimens.screenGutter,
             bottom = dockBottom() + HahoTheme.spacing.xxxl * 2,

@@ -1,9 +1,11 @@
 package id.haho.muslimdaily.feature.settings
 
-import id.haho.design.component.ActionButtonKind
-import id.haho.design.component.ActionButtonGroup
 import id.haho.design.glass.GlassOutlinedButton
+import id.haho.design.component.isLargeFontScale
+import id.haho.design.glass.GlassButtonKind
+import id.haho.design.glass.GlassButtonGroup
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.headerTop
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -32,6 +34,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
+import id.haho.design.glass.glassCardContainer
+import id.haho.design.glass.glassCardSurface
 import kotlinx.coroutines.delay
 import androidx.compose.foundation.focusable
 import androidx.compose.ui.focus.focusRequester
@@ -187,7 +191,7 @@ fun RemindersContent(
     }
     fun inGroup(key: String): (SettingsEditor.() -> Unit) -> Unit = { block -> lastGroup = key; update(block) }
     fun titleFocus(key: String) = Modifier.focusRequester(groupFocus.getValue(key)).focusable()
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         // Stable keys: when a permission card goes away, the groups below keep their identity, so
         // TalkBack's focus stays where it was instead of jumping back to the top.
         item(key = "intro") {
@@ -406,17 +410,19 @@ internal fun PermissionCard(text: String, action: String, onClick: () -> Unit, i
     val body: @Composable () -> Unit = {
         Column(Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg)) {
             Text(text, style = MaterialTheme.typography.bodyMedium, color = wasl.onWarnContainer)
-            ActionButtonGroup(Modifier.padding(top = HahoTheme.spacing.sm)) { button(onClick, kind = ActionButtonKind.Tonal) { Text(action) } }
+            GlassButtonGroup(Modifier.padding(top = HahoTheme.spacing.sm), vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Tonal) { item(onClick) { Text(action) } }
         }
     }
     if (inGroup) {
         Box(Modifier.fillMaxWidth().background(wasl.warnContainer)) { body() }
     } else {
+        val warnShape = RoundedCornerShape(20.dp)
         Surface(
-            shape = RoundedCornerShape(20.dp),
-            color = wasl.warnContainer,
+            shape = warnShape,
+            color = glassCardContainer(wasl.warnContainer),
             border = BorderStroke(HahoTheme.dimens.divider, wasl.warnLine),
-            modifier = Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm)
+                .glassCardSurface(warnShape, wasl.warnContainer, rim = false),
         ) { body() }
     }
 }

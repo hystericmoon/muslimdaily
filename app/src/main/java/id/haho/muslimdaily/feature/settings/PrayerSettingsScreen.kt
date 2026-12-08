@@ -1,6 +1,8 @@
 package id.haho.muslimdaily.feature.settings
 
+import id.haho.design.glass.GlassRadio
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.headerTop
 import id.haho.muslimdaily.core.ui.AppLocale
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,7 +13,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.ui.graphics.Shape
@@ -64,7 +65,7 @@ fun PrayerSettingsContent(
 ) {
     val calc = settings.calculation
     val gutter = HahoTheme.dimens.screenGutter
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         item { SectionHeader(stringResource(R.string.settings_method)) }
         item {
             ListGroup(Modifier.padding(horizontal = gutter).selectableGroup()) {
@@ -78,7 +79,7 @@ fun PrayerSettingsContent(
                             modifier = Modifier.semantics { selected = picked },
                             headline = { Text(stringResource(m.labelRes())) },
                             supporting = stringResource(m.descriptionRes()).let { d -> { Text(d) } },
-                            leading = { RadioButton(selected = picked, onClick = null) },
+                            leading = { GlassRadio(selected = picked, onClick = null) },
                         )
                     }
                 }

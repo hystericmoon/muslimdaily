@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.settings
 
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.headerTop
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
@@ -59,6 +60,7 @@ data class SettingsDestinations(
     val onPrayer: () -> Unit = {},
     val onLocation: () -> Unit = {},
     val onReminders: () -> Unit = {},
+    val onText: () -> Unit = {},
     val onDisplay: () -> Unit = {},
     val onAudio: () -> Unit = {},
     val onMySets: () -> Unit = {},
@@ -135,8 +137,14 @@ private fun homeRows(settings: AppSettings, d: SettingsDestinations, update: (Se
         )
         add(
             HomeRow(
+                stringResource(R.string.settings_text), stringResource(R.string.settings_text_summary),
+                stringResource(R.string.settings_kw_text), reading, R.drawable.ic_text_fields, d.onText,
+            ),
+        )
+        add(
+            HomeRow(
                 stringResource(R.string.settings_display), stringResource(R.string.settings_display_summary),
-                stringResource(R.string.settings_kw_display), reading, R.drawable.ic_text_fields, d.onDisplay,
+                stringResource(R.string.settings_kw_display), reading, R.drawable.ic_dark_mode, d.onDisplay,
             ),
         )
         add(
@@ -206,7 +214,7 @@ fun SettingsHomeContent(
     BackHandler(enabled = query.isNotEmpty()) { query = "" }
     val rows = homeRows(settings, d, update)
     val results = filterSettings(rows, query) { it.searchText }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         item {
             WaslSearchField(
                 query,

@@ -1,6 +1,8 @@
 package id.haho.muslimdaily.feature.dhikr
 
 import id.haho.design.glass.dockPadding
+import id.haho.design.component.isLargeFontScale
+import id.haho.design.glass.GlassButtonGroup
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
@@ -14,6 +16,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import id.haho.design.glass.headerTop
 import androidx.compose.material3.Icon
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
@@ -71,8 +74,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.design.component.HahoTextField
-import id.haho.design.component.ActionButtonGroup
-import id.haho.design.component.ActionButtonKind
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
@@ -152,6 +153,7 @@ fun DhikrContent(
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
+            .padding(top = headerTop())
             .padding(HahoTheme.dimens.screenGutter)
             .dockPadding(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -223,13 +225,14 @@ fun DhikrContent(
         } else {
             Text(tapLabel, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant, modifier = Modifier.clearAndSetSemantics {}.alpha(if (state.target > 0) 1f else 0f))
         }
-        ActionButtonGroup {
-            button(onClick = onBack, enabled = state.count > 0, kind = ActionButtonKind.Tonal) {
+        GlassButtonGroup(vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Tonal) {
+            item(onClick = onBack, enabled = state.count > 0) {
                 Icon(painterResource(R.drawable.ic_remove), null, Modifier.size(18.dp))
                 Spacer(Modifier.width(HahoTheme.spacing.xs))
                 Text(stringResource(R.string.dhikr_minus))
             }
-            button(onClick = onReset, enabled = state.count > 0, kind = ActionButtonKind.Tonal) {
+            separator()
+            item(onClick = onReset, enabled = state.count > 0) {
                 Icon(painterResource(R.drawable.ic_restart_alt), null, Modifier.size(18.dp))
                 Spacer(Modifier.width(HahoTheme.spacing.xs))
                 Text(stringResource(R.string.dhikr_reset))

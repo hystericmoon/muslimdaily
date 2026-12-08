@@ -29,6 +29,7 @@ import id.haho.muslimdaily.feature.duas.search.SearchRoute
 import id.haho.muslimdaily.feature.settings.AboutRoute
 import id.haho.muslimdaily.feature.settings.diagnostics.DiagnosticsRoute
 import id.haho.muslimdaily.feature.settings.DisplaySettingsRoute
+import id.haho.muslimdaily.feature.settings.TextSettingsRoute
 import id.haho.muslimdaily.feature.settings.MethodologyRoute
 import id.haho.muslimdaily.feature.settings.IqamahRoute
 import id.haho.muslimdaily.feature.settings.PrayerOffsetsRoute
@@ -212,6 +213,7 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                         onMySets = { navController.navigate(MySetsDataRoute) },
                         onAudio = { navController.navigate(AudioSettingsRoute) },
                         onReminders = { navController.navigate(RemindersRoute) },
+                        onText = { navController.navigate(TextSettingsRoute) },
                         onDisplay = { navController.navigate(DisplaySettingsRoute) },
                         onMethodology = { navController.navigate(MethodologyRoute) },
                         onAbout = { navController.navigate(AboutRoute) },
@@ -233,6 +235,7 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
             composable<MySetsDataRoute> { MySetsDataRoute(onBack = back) }
             composable<AudioSettingsRoute> { AudioSettingsRoute(onBack = back) }
             composable<RemindersRoute> { RemindersRoute(onBack = back) }
+            composable<TextSettingsRoute> { TextSettingsRoute(onBack = back) }
             composable<DisplaySettingsRoute> { DisplaySettingsRoute(onBack = back) }
             composable<MethodologyRoute> { MethodologyRoute(onBack = back) }
             composable<AboutRoute> { AboutRoute(onBack = back) }

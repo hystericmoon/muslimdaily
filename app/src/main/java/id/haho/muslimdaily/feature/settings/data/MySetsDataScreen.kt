@@ -1,10 +1,11 @@
 package id.haho.muslimdaily.feature.settings.data
 
 import id.haho.muslimdaily.feature.settings.SettingsSection
+import id.haho.design.glass.GlassButtonKind
+import id.haho.design.glass.GlassButtonGroup
 import id.haho.muslimdaily.feature.settings.row
-import id.haho.design.component.ActionButtonKind
-import id.haho.design.component.ActionButtonGroup
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.headerTop
 import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.glass.GlassButton
 import android.content.Context
@@ -110,7 +111,7 @@ fun MySetsDataContent(
     onBackup: () -> Unit = {},
     onRestore: () -> Unit = {},
 ) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         SettingsSection(stringResource(R.string.backup_title)) {
             row {
                 Column(
@@ -118,13 +119,14 @@ fun MySetsDataContent(
                     verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
                 ) {
                     InfoNote(stringResource(R.string.backup_intro))
-                    ActionButtonGroup(stacked = true) {
-                        button(onBackup, kind = ActionButtonKind.Filled) {
+                    GlassButtonGroup(vertical = true, fill = true, kind = GlassButtonKind.Filled) {
+                        item(onBackup) {
                             Icon(painterResource(R.drawable.ic_backup), null)
                             Spacer(Modifier.width(HahoTheme.spacing.sm))
                             Text(stringResource(R.string.backup_create))
                         }
-                        button(onRestore, kind = ActionButtonKind.Outlined) {
+                        separator()
+                        item(onRestore) {
                             Icon(painterResource(R.drawable.ic_settings_backup_restore), null)
                             Spacer(Modifier.width(HahoTheme.spacing.sm))
                             Text(stringResource(R.string.backup_restore))

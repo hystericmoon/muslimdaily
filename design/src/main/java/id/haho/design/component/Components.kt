@@ -40,34 +40,6 @@ import id.haho.design.theme.HahoTheme
 @Composable
 fun isLargeFontScale(): Boolean = LocalDensity.current.fontScale >= 1.5f
 
-/** A small text label on a tinted pill. Always text, so it never relies on colour alone. */
-@Composable
-fun Badge(
-    text: String,
-    container: Color,
-    content: Color,
-    modifier: Modifier = Modifier,
-    @DrawableRes icon: Int? = null,
-) {
-    // Liquid Glass UI glass-badge.tsx: `h-[22px] rounded-full text-xs leading-none font-semibold
-    // tracking-[-0.01em]`, px = dp. The library's scrolling marquee is not ported (no idle motion).
-    Surface(color = container, contentColor = content, shape = CircleShape, modifier = modifier) {
-        Row(
-            modifier = Modifier.heightIn(min = 22.dp).padding(horizontal = HahoTheme.spacing.sm),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs),
-        ) {
-            if (icon != null) Icon(painterResource(icon), null, Modifier.size(HahoTheme.dimens.smallIcon))
-            Text(
-                text,
-                style = MaterialTheme.typography.labelMedium.copy(
-                    fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.12).sp,
-                ),
-            )
-        }
-    }
-}
-
 /**
  * A whole-row toggle with a trailing checkbox. The row is the touch target (at least 48dp) and
  * TalkBack reads it as one checkbox.

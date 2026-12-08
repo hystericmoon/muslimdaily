@@ -167,17 +167,18 @@ fun GlassActionButton(
     ) {
         CompositionLocalProvider(LocalContentColor provides tint) {
             Box(contentAlignment = Alignment.CenterStart) {
+                // The body. Drawn before the label: on the solid tier (Android 8-12, Reduce
+                // transparency) its surface is opaque and would hide a label drawn under it.
+                Box(
+                    Modifier.matchParentSize().padding(end = inset)
+                        .glassButtonSurface(CircleShape, kind, enabled, rim = kind != GlassButtonKind.Outlined),
+                )
                 Row(Modifier.height(h), verticalAlignment = Alignment.CenterVertically) {
                     Spacer(Modifier.width(padStart))
                     SpelledLabel(shown, touched && !reduced, size, Modifier.clearAndSetSemantics {})
                     Spacer(Modifier.width(spacer))
                     Spacer(Modifier.width(merged))
                 }
-                // The body.
-                Box(
-                    Modifier.matchParentSize().padding(end = inset)
-                        .glassButtonSurface(CircleShape, kind, enabled, rim = kind != GlassButtonKind.Outlined),
-                )
                 // The neck: a small glass pill that bridges body and droplet while they part or melt.
                 val neck = kotlin.math.sin(Math.PI * p.coerceIn(0f, 1f)).toFloat()
                 if (neck > 0.02f) {

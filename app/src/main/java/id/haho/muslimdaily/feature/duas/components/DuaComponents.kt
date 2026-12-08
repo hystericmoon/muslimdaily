@@ -51,6 +51,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AssistChip
 import id.haho.design.glass.GlassMenu
+import id.haho.design.glass.GlassPopover
 import id.haho.design.glass.GlassMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -78,7 +79,7 @@ import androidx.compose.ui.semantics.stateDescription
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.ArabicText
 import id.haho.muslimdaily.core.designsystem.component.withBookNotes
-import id.haho.design.component.Badge
+import id.haho.design.glass.GlassBadge
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.core.designsystem.component.WordClampedText
 import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
@@ -266,7 +267,7 @@ private fun SheetSection(title: String, content: @Composable () -> Unit) {
 
 @Composable
 fun CountBadge(count: Int, modifier: Modifier = Modifier) {
-    Badge(
+    GlassBadge(
         text = pluralStringResource(R.plurals.dua_count, count, count),
         container = MaterialTheme.colorScheme.secondaryContainer,
         content = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -334,37 +335,31 @@ fun HifzToggle(inHifz: Boolean, onToggle: () -> Unit, modifier: Modifier = Modif
 }
 
 /**
- * A one-time rich tooltip over the memorise and save buttons (audit D7). It opens on its own while
- * [show] is true and stays until the reader taps "Mengerti" or taps away; either way [onDismiss]
- * runs once, which saves the flag. The popup is a real tooltip window, so TalkBack reads it.
+ * A one-time popover (Liquid Glass UI's GlassPopover) over the memorise and save buttons (audit D7).
+ * It opens on its own while [show] is true and stays until the reader taps "Mengerti" or taps away;
+ * either way [onDismiss] runs once, which saves the flag. TalkBack reads it as it opens.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DuaToggleHint(show: Boolean, onDismiss: () -> Unit, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    if (!show) {
-        Box(modifier) { content() }
-        return
-    }
-    val state = rememberTooltipState(isPersistent = true)
-    val scope = rememberCoroutineScope()
+    var closed by remember { mutableStateOf(false) }
     val currentOnDismiss by rememberUpdatedState(onDismiss)
-    // Opens once, then reports the dismissal (the button or a tap away) a single time.
-    LaunchedEffect(Unit) {
-        launch { state.show() }
-        snapshotFlow { state.isVisible }.first { it }
-        snapshotFlow { state.isVisible }.first { !it }
-        currentOnDismiss()
+    Box(modifier) {
+        content()
+        // Kept while it closes, so it can play its exit even after the flag is saved.
+        if (show || closed) {
+            GlassPopover(
+                expanded = show && !closed,
+                onDismissRequest = {
+                    if (!closed) {
+                        closed = true
+                        currentOnDismiss()
+                    }
+                },
+                description = stringResource(R.string.dua_toggle_hint_body),
+                closeLabel = stringResource(R.string.dua_toggle_hint_dismiss),
+            )
+        }
     }
-    TooltipBox(
-        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-        tooltip = {
-            RichTooltip(
-                action = { GlassButton(onClick = { scope.launch { state.dismiss() } }) { Text(stringResource(R.string.dua_toggle_hint_dismiss)) } },
-            ) { Text(stringResource(R.string.dua_toggle_hint_body)) }
-        },
-        state = state,
-        modifier = modifier,
-    ) { content() }
 }
 
 /** Repeat, previous phrase, play/pause, next phrase and speed, in one compact row. Every control is at least 48dp. */

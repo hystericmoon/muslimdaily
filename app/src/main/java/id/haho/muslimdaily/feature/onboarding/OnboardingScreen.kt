@@ -1,6 +1,9 @@
 package id.haho.muslimdaily.feature.onboarding
 
 import android.Manifest
+import id.haho.design.component.isLargeFontScale
+import id.haho.design.glass.GlassButtonKind
+import id.haho.design.glass.GlassButtonGroup
 import androidx.compose.material3.ButtonDefaults
 import android.content.Intent
 import android.os.Build
@@ -26,6 +29,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import id.haho.design.glass.glassCardContainer
+import id.haho.design.glass.glassCardSurface
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -54,8 +59,6 @@ import id.haho.muslimdaily.R
 import id.haho.design.component.InfoNote
 import id.haho.design.component.SwitchRow
 import id.haho.design.glass.GlassButton
-import id.haho.design.component.ActionButtonGroup
-import id.haho.design.component.ActionButtonKind
 import id.haho.design.component.ListGroup
 import id.haho.design.component.ListGroupDefaults
 import id.haho.muslimdaily.feature.settings.GroupRow
@@ -261,9 +264,10 @@ fun OnboardingScreen(
                     InfoNote(stringResource(R.string.onboarding_location_set, location.name), icon = R.drawable.ic_location_on)
                 } else {
                     // Filled: the main choice. Tonal measured 1.11:1 on its card and read as disabled next to the outlined fallback.
-                    ActionButtonGroup(stacked = true) {
-                        button(actions.onUseLocation, kind = ActionButtonKind.Filled) { Text(stringResource(R.string.onboarding_location_use)) }
-                        button(actions.onPickCity, kind = ActionButtonKind.Outlined) { Text(stringResource(R.string.today_pick_city)) }
+                    GlassButtonGroup(vertical = true, fill = true, kind = GlassButtonKind.Filled) {
+                        item(actions.onUseLocation) { Text(stringResource(R.string.onboarding_location_use)) }
+                        separator()
+                        item(actions.onPickCity) { Text(stringResource(R.string.today_pick_city)) }
                     }
                     InfoNote(locationMessage ?: stringResource(R.string.onboarding_location_later))
                 }
@@ -305,7 +309,7 @@ fun OnboardingScreen(
                 .fillMaxWidth()
                 .padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.md),
         ) {
-            ActionButtonGroup { button(actions.onFinish, kind = ActionButtonKind.Filled) { Text(stringResource(R.string.onboarding_start)) } }
+            GlassButtonGroup(vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Filled) { item(actions.onFinish) { Text(stringResource(R.string.onboarding_start)) } }
         }
     }
 }
@@ -313,10 +317,12 @@ fun OnboardingScreen(
 /** An opaque grouped card: `surfaceContainer`, 16 dp corners, no border. */
 @Composable
 private fun OnboardingCard(content: @Composable ColumnScope.() -> Unit) {
+    val shape = RoundedCornerShape(ListGroupDefaults.OuterCorner)
+    val container = MaterialTheme.colorScheme.surfaceContainer
     Surface(
-        shape = RoundedCornerShape(ListGroupDefaults.OuterCorner),
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        modifier = Modifier.fillMaxWidth(),
+        shape = shape,
+        color = glassCardContainer(container),
+        modifier = Modifier.fillMaxWidth().glassCardSurface(shape, container),
     ) { Column(content = content) }
 }
 

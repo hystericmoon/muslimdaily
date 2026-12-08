@@ -1,6 +1,10 @@
 package id.haho.muslimdaily.feature.memorize
 
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.headerTop
+import id.haho.design.component.isLargeFontScale
+import id.haho.design.glass.GlassButtonKind
+import id.haho.design.glass.GlassButtonGroup
 import androidx.compose.foundation.layout.Box
 import id.haho.design.glass.enterReveal
 import id.haho.design.glass.GlassBottomSheet
@@ -36,6 +40,8 @@ import id.haho.design.glass.GlassToastState
 import id.haho.design.glass.rememberGlassToastState
 import id.haho.design.glass.ToastResult
 import androidx.compose.runtime.Composable
+import id.haho.design.glass.glassCardContainer
+import id.haho.design.glass.glassCardSurface
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -56,8 +62,6 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
-import id.haho.design.component.ActionButtonGroup
-import id.haho.design.component.ActionButtonKind
 import id.haho.design.component.ListGroup
 import id.haho.design.component.ListGroupItem
 import id.haho.design.glass.GlassButton
@@ -210,7 +214,7 @@ fun MemorizeHomeContent(
     }
     LazyColumn(
         Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = HahoTheme.dimens.screenGutter, end = HahoTheme.dimens.screenGutter, bottom = dockBottom() + HahoTheme.spacing.xxxl * 2),
+        contentPadding = PaddingValues(top = headerTop(), start = HahoTheme.dimens.screenGutter, end = HahoTheme.dimens.screenGutter, bottom = dockBottom() + HahoTheme.spacing.xxxl * 2),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
         item(key = "queue") { Box(Modifier.enterReveal(0)) { ContinueCard(state, onOpen) } }
@@ -252,8 +256,8 @@ fun MemorizeHomeContent(
             }
         }
         item(key = "add") {
-            ActionButtonGroup {
-                button(onClick = onPick, kind = ActionButtonKind.Tonal) {
+            GlassButtonGroup(vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Tonal) {
+                item(onClick = onPick) {
                     Icon(painterResource(R.drawable.ic_add), null, Modifier.size(HahoTheme.dimens.smallIcon))
                     Text(stringResource(R.string.memorize_add), Modifier.padding(start = HahoTheme.spacing.sm))
                 }
@@ -270,9 +274,9 @@ private fun ContinueCard(state: MemorizeHomeState, onOpen: (String, Boolean) -> 
     val scheme = MaterialTheme.colorScheme
     Surface(
         shape = MaterialTheme.shapes.extraLarge,
-        color = scheme.tertiaryContainer,
+        color = glassCardContainer(scheme.tertiaryContainer),
         contentColor = scheme.onTertiaryContainer,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().glassCardSurface(MaterialTheme.shapes.extraLarge, scheme.tertiaryContainer),
     ) {
         Column(Modifier.padding(HahoTheme.dimens.cardPadding), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs)) {
             Text(stringResource(R.string.memorize_review_title), style = MaterialTheme.typography.labelLarge, modifier = Modifier.semantics { heading() })

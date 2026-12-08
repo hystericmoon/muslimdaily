@@ -1,11 +1,13 @@
 package id.haho.muslimdaily.feature.settings.diagnostics
 
 import id.haho.muslimdaily.feature.settings.SettingsSection
+import id.haho.design.component.isLargeFontScale
+import id.haho.design.glass.GlassButtonKind
+import id.haho.design.glass.GlassButtonGroup
 import id.haho.design.glass.GlassOutlinedButton
 import id.haho.muslimdaily.feature.settings.row
-import id.haho.design.component.ActionButtonGroup
-import id.haho.design.component.ActionButtonKind
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.headerTop
 import android.app.usage.UsageStatsManager
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -180,13 +182,13 @@ fun DiagnosticsContent(
     onClearCrashes: () -> Unit = {},
 ) {
     val gutter = HahoTheme.dimens.screenGutter
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         item {
             SettingsSection(null, Modifier.padding(top = HahoTheme.spacing.md)) {
                 row {
                     Column(Modifier.fillMaxWidth().padding(HahoTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
                         InfoNote(stringResource(R.string.diag_intro), icon = R.drawable.ic_lock)
-                        ActionButtonGroup { button(onSend, kind = ActionButtonKind.Filled) { Text(stringResource(R.string.diag_send)) } }
+                        GlassButtonGroup(vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Filled) { item(onSend) { Text(stringResource(R.string.diag_send)) } }
                     }
                 }
             }

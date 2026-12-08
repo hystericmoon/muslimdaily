@@ -15,7 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import id.haho.design.component.Badge
+import id.haho.design.glass.GlassBadge
 import id.haho.design.component.ExpressiveScreen
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.model.Tier
@@ -71,13 +71,13 @@ fun AdwamCheckRow(
 @Composable
 fun TierBadge(tier: Tier, modifier: Modifier = Modifier) {
     when (tier) {
-        Tier.MUAKKADAH -> Badge(
+        Tier.MUAKKADAH -> GlassBadge(
             text = stringResource(R.string.tier_muakkadah),
             container = MaterialTheme.colorScheme.tertiaryContainer,
             content = MaterialTheme.colorScheme.onTertiaryContainer,
             modifier = modifier,
         )
-        Tier.GHAIRU_MUAKKADAH -> Badge(
+        Tier.GHAIRU_MUAKKADAH -> GlassBadge(
             text = stringResource(R.string.tier_ghairu),
             container = MaterialTheme.colorScheme.surfaceContainerHighest,
             content = MaterialTheme.colorScheme.onSurfaceVariant,

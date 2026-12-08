@@ -198,8 +198,10 @@
     <string name="settings_location">Lokasi</string>
     <string name="settings_reminders">Pengingat</string>
     <string name="settings_reminders_summary">Adzan, dzikir pagi dan petang, sebelum tidur, Jumat</string>
-    <string name="settings_display">Tampilan dan teks</string>
-    <string name="settings_display_summary">Terjemahan, transliterasi, ukuran teks, tema</string>
+    <string name="settings_text">Teks</string>
+    <string name="settings_text_summary">Bahasa, huruf Arab, ukuran teks, terjemahan, transliterasi</string>
+    <string name="settings_display">Tampilan</string>
+    <string name="settings_display_summary">Tema, warna, transparansi, widget</string>
     <string name="settings_audio">Audio dan hafalan</string>
     <string name="settings_audio_summary">Kecepatan, pengulangan, jeda</string>
     <string name="settings_my_sets">Cadangan</string>
@@ -217,7 +219,8 @@
     <string name="settings_kw_prayer">metode, kemenag, mwl, umm al-qura, kustom, sudut subuh, sudut isya, ashar, standar, hanafi, bayangan, koreksi menit, penyesuaian menit, iqamah, jarak iqamah, sunnah rawatib, mode safar, qabliyah dzuhur, kalender hijriah, penyesuaian tanggal, waktu terlarang, dhuha, zawal, jadwal shalat</string>
     <string name="settings_kw_location">gps, kota, tempat tersimpan, rumah, kerja, nama tempat, cari kota, lokasi saat ini, manual, geonames</string>
     <string name="settings_kw_reminders">adzan, dzikir pagi, dzikir petang, sebelum tidur, jumat, puasa sunnah, senin kamis, tanggal islam, ramadan, notifikasi, suara, senyap, jangan ganggu, ingatkan sebelum shalat, masjid terdekat, layar kunci, alarm tepat waktu, ulang hafalan, widget</string>
-    <string name="settings_kw_display">tema, gelap, terang, sistem, warna, palet, warna wallpaper, kurangi transparansi, transparansi, ukuran teks arab, huruf arab, naskh, scheherazade, amiri, terjemahan, bahasa indonesia, bahasa inggris, transliterasi, latin, tata letak doa, frasa, bahasa aplikasi, widget, kepekatan latar, pemutar, garis kemajuan</string>
+    <string name="settings_kw_text">ukuran teks arab, huruf arab, naskh, scheherazade, amiri, terjemahan, bahasa indonesia, bahasa inggris, transliterasi, latin, tata letak doa, frasa, warna frasa, bahasa aplikasi</string>
+    <string name="settings_kw_display">tema, gelap, terang, sistem, warna, palet, warna wallpaper, kurangi transparansi, transparansi, widget, kepekatan latar, warna teks widget, pemutar, garis kemajuan</string>
     <string name="settings_kw_audio">kecepatan, qari, pemutaran, mode baca, lanjut otomatis, getaran, haptik, hafalan, jeda, pengulangan, ulangi, kecepatan hafalan, lama jeda, otomatis, manual</string>
     <string name="settings_kw_my_sets">cadangan, backup, pulihkan, restore, ekspor, berkas, set saya, hafalan, ceklis, pengaturan, ponsel baru, drive</string>
     <string name="settings_kw_checklist_history">ceklis, riwayat, hapus setiap hari, privasi, tidak dibagikan</string>
@@ -1130,7 +1133,7 @@
         <item>Hafalan, Dengar: memakai pemutar yang sama seperti di halaman doa, dengan frasa sebelumnya dan berikutnya serta kecepatan. Tombol Ulangi bergantian antara putar dua kali (seperti sebelumnya), ulangi terus, dan putar sekali. Teks bisa ditampilkan satu frasa sekaligus, satu frasa per baris, atau mengalir, dan pilihan itu berlaku untuk semua doa.</item>
     </string-array>
     <string-array name="whats_new_1_16_0">
-        <item>Widget: kaca kini bisa jauh lebih transparan (sampai 10%), dengan pengaturan Warna teks (Terang atau Gelap) di Pengaturan, Tampilan dan teks, untuk wallpaper yang terang. Di bawah 85%, keterbacaan bergantung pada wallpaper. Widget yang pendek atau sempit tidak lagi memotong waktu atau nama shalat di teks besar.</item>
+        <item>Widget: kaca kini bisa jauh lebih transparan (sampai 10%), dengan pengaturan Warna teks (Terang atau Gelap) di Pengaturan, Tampilan, untuk wallpaper yang terang. Di bawah 85%, keterbacaan bergantung pada wallpaper. Widget yang pendek atau sempit tidak lagi memotong waktu atau nama shalat di teks besar.</item>
         <item>Hafalan: mengetuk satu doa membuka lembar untuk mulai di mode Mudah, Lanjutan, atau Dengar, atau menghapusnya. Nama doa kini menjadi judul, dengan posisi dan Arti di bawahnya. Di Dengar, kecepatan ada di tombol mulai, dan mode Lanjutan selalu menampilkan kontrolnya. Menu punya \"Beralih ke mode dengar\" dan satu baris untuk beralih antara Mudah dan Lanjutan. Kartu teratas bertuliskan Mulai bila doa belum dimulai.</item>
         <item>Mode dengar: doa yang panjang kini bisa digulir, sehingga tombol putar tidak lagi tergencet.</item>
     </string-array>
@@ -1332,7 +1335,7 @@
         <item>Layar ini muncul sekali setiap kali ada pembaruan.</item>
     </string-array>
     <string-array name="whats_new_0_5_3">
-        <item>Pilih huruf Arab di Tampilan dan teks. Bawaannya kini Noto Naskh Arabic, yang lebih jelas di layar ponsel.</item>
+        <item>Pilih huruf Arab di Teks. Bawaannya kini Noto Naskh Arabic, yang lebih jelas di layar ponsel.</item>
         <item>Pemutar audio dan tombol Mulai baca kini menempel rapi di atas menu bawah.</item>
         <item>Satu tombol Sesuaikan untuk memilih dan mengurutkan doa.</item>
     </string-array>
