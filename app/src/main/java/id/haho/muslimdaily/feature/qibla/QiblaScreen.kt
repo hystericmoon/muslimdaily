@@ -262,7 +262,12 @@ private fun Dial(heading: Double, bearing: Double, aligned: Boolean, modifier: M
     val measurer = rememberTextMeasurer()
     val labelStyle = MaterialTheme.typography.titleMedium.copy(color = colors.onSurfaceVariant)
     val north = MaterialTheme.typography.titleMedium.copy(color = colors.onSurface, fontWeight = FontWeight.Bold)
-    val marks = listOf("U" to 0f, "T" to 90f, "S" to 180f, "B" to 270f)
+    val marks = listOf(
+        stringResource(R.string.compass_north) to 0f,
+        stringResource(R.string.compass_east) to 90f,
+        stringResource(R.string.compass_south) to 180f,
+        stringResource(R.string.compass_west) to 270f,
+    )
     Canvas(modifier) {
         val r = size.minDimension / 2f
         val c = center
