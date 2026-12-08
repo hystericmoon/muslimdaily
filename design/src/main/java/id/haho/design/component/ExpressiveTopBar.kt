@@ -232,14 +232,10 @@ fun ExpressiveScreen(
     val density = LocalDensity.current
     var headerPx by remember { mutableIntStateOf(0) }
     val scrolled by remember { derivedStateOf { scrollBehavior.state.overlappedFraction > 0.01f } }
-    val glassAlphaState = animateFloatAsState(if (scrolled) 1f else 0f, tween(150), label = "headerGlass")
-    val glassAlpha by glassAlphaState
-    // At rest the header is clear and samples nothing: record the content only while the glass shows
-    // (recording every frame cost Settings 2-4% more janky frames on the A55).
-    val recording by remember { derivedStateOf { glassAlphaState.value > 0f } }
+    val glassAlpha by animateFloatAsState(if (scrolled) 1f else 0f, tween(150), label = "headerGlass")
     val dark = HahoTheme.isDark
     Box(modifier.nestedScroll(scrollBehavior.nestedScrollConnection)) {
-        Box(Modifier.fillMaxSize().then(if (recording) Modifier.layerBackdrop(contentBackdrop) else Modifier)) {
+        Box(Modifier.fillMaxSize().layerBackdrop(contentBackdrop)) {
             CompositionLocalProvider(LocalHeaderCover provides with(density) { headerPx.toDp() }) {
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
@@ -256,7 +252,7 @@ fun ExpressiveScreen(
                 Modifier
                     .matchParentSize()
                     .graphicsLayer { alpha = glassAlpha }
-                    .then(if (recording) Modifier.glassSurface(RectangleShape, backdrop = headerBackdrop, elevation = 2.dp, rim = false) else Modifier),
+                    .glassSurface(RectangleShape, backdrop = headerBackdrop, elevation = 2.dp, rim = false),
             ) {
                 Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(1.dp).background(glassRim(dark)))
             }
