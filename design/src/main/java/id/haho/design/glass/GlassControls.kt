@@ -176,7 +176,7 @@ private class LensRect(val cx: Float, val cy: Float, val hx: Float, val hy: Floa
  * Same recipe as the dock lens (`DockLensGlass`).
  */
 @Composable
-private fun GlassLensOverlay(backdrop: LayerBackdrop, modifier: Modifier, clear: () -> Float, rect: (w: Float, h: Float, density: Float) -> LensRect) {
+private fun GlassLensOverlay(backdrop: LayerBackdrop, modifier: Modifier, clear: () -> Float, corner: Int = 50, rect: (w: Float, h: Float, density: Float) -> LensRect) {
     val dispersion = GlassTuning.dispersion
     val edge = GlassTuning.edge()
     Box(modifier) {
@@ -191,7 +191,7 @@ private fun GlassLensOverlay(backdrop: LayerBackdrop, modifier: Modifier, clear:
                 }
                 .drawBackdrop(
                     backdrop = backdrop,
-                    shape = { RoundedCornerShape(50) },
+                    shape = { RoundedCornerShape(corner) },
                     effects = {
                         val k = clear()
                         val bend = (size.height * 0.28f * k).coerceAtLeast(0.5f)
@@ -435,7 +435,16 @@ fun GlassCheckbox(
         modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).alpha(if (enabled) 1f else 0.4f).then(tap),
         contentAlignment = Alignment.Center,
     ) {
-        Canvas(Modifier.size(box)) {
+        val capDp = box * (CB_CAP * CB_SWELL)
+        val backdrop = rememberLayerBackdrop()
+        val lensOn by remember { derivedStateOf { press.value > 0.01f } }
+        val lens = LocalGlassTier.current == GlassTier.LENS
+        fun capGeo(u: Float): LensGeo {
+            val g = pressedLens(press.value, CB_BOX * CB_CAP, CB_BOX * CB_CAP, CB_BOX * CB_CAP * CB_SWELL, CB_BOX * CB_CAP * CB_SWELL, 0f, 30f * CB_CAP * CB_SWELL)
+            // lens.radius = radius * (lens.hy / 50), as in the library
+            return LensGeo(g.hx * u, g.hy * u, 30f * (g.hy / (CB_BOX / 2)) * u, 0f, g.rim, g.shadow)
+        }
+        fun DrawScope.drawCbBox() {
             val b = box.toPx()
             val u = b / CB_BOX
             val x = (size.width - b) / 2f
@@ -463,10 +472,26 @@ fun GlassCheckbox(
                     drawPath(seg, mark, alpha = p, style = Stroke(b * 0.13f, cap = StrokeCap.Round, join = StrokeJoin.Round))
                 }
             }
-            val g = pressedLens(press.value, CB_BOX * CB_CAP, CB_BOX * CB_CAP, CB_BOX * CB_CAP * CB_SWELL, CB_BOX * CB_CAP * CB_SWELL, 0f, 30f * CB_CAP * CB_SWELL)
-            // lens.radius = radius * (lens.hy / 50), as in the library
-            val cap = LensGeo(g.hx * u, g.hy * u, 30f * (g.hy / (CB_BOX / 2)) * u, 0f, g.rim, g.shadow)
-            drawLens(x + b / 2, y + b / 2, cap, shadowSoft = 34f * (CB_BOX * CB_CAP * CB_SWELL / 120f) * u, shadowOffset = 22f * (CB_BOX * CB_CAP * CB_SWELL / 120f) * u)
+        }
+        fun DrawScope.drawCbCap(lensMode: Boolean) {
+            val b = box.toPx()
+            val u = b / CB_BOX
+            val s = CB_BOX * CB_CAP * CB_SWELL / 120f
+            drawLens(size.width / 2f, size.height / 2f, capGeo(u), shadowSoft = 34f * s * u, shadowOffset = 22f * s * u, lensMode = lensMode)
+        }
+        if (!lens) {
+            Canvas(Modifier.size(box)) { drawCbBox(); drawCbCap(false) }
+        } else {
+            // Layers are sized to the cap (1.416x the box) so nothing is clipped.
+            val layerMod = Modifier.size(capDp)
+            Canvas(layerMod.layerBackdrop(backdrop)) { drawCbBox() }
+            if (lensOn) {
+                GlassLensOverlay(backdrop, layerMod, clear = { saturate(press.value) }, corner = 30) { w, h, d ->
+                    val g = capGeo(box.value * d / CB_BOX)
+                    LensRect(w / 2f, h / 2f, g.hx, g.hy, g.radius)
+                }
+            }
+            Canvas(layerMod) { drawCbCap(true) }
         }
     }
 }
@@ -689,9 +714,16 @@ fun GlassRadio(
         modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).alpha(if (enabled) 1f else 0.4f).then(tap),
         contentAlignment = Alignment.Center,
     ) {
-        Canvas(Modifier.size(size)) {
+        val capDp = size * (CB_CAP * CB_SWELL)
+        val backdrop = rememberLayerBackdrop()
+        val lensOn by remember { derivedStateOf { press.value > 0.01f } }
+        val lens = LocalGlassTier.current == GlassTier.LENS
+        fun capGeo(u: Float): LensGeo {
+            val g = pressedLens(press.value, CB_BOX * CB_CAP, CB_BOX * CB_CAP, CB_BOX * CB_CAP * CB_SWELL, CB_BOX * CB_CAP * CB_SWELL, 0f, 999f)
+            return LensGeo(g.hx * u, g.hy * u, g.hy * u, 0f, g.rim, g.shadow)
+        }
+        fun DrawScope.drawRadioWell() {
             val b = size.toPx()
-            val u = b / CB_BOX
             val c = Offset(this.size.width / 2f, this.size.height / 2f)
             val well = if (dark) Color.White.copy(alpha = 0.06f) else Color.Black.copy(alpha = 0.055f)
             drawCircle(well, b / 2f, c)
@@ -702,9 +734,24 @@ fun GlassRadio(
                 drawCircle(accent, b / 2f, c, alpha = p)
                 drawCircle(dot, b * 0.19f * p, c, alpha = p)
             }
-            val g = pressedLens(press.value, CB_BOX * CB_CAP, CB_BOX * CB_CAP, CB_BOX * CB_CAP * CB_SWELL, CB_BOX * CB_CAP * CB_SWELL, 0f, 999f)
-            val cap = LensGeo(g.hx * u, g.hy * u, g.hy * u, 0f, g.rim, g.shadow)
-            drawLens(c.x, c.y, cap, shadowSoft = 34f * (CB_BOX * CB_CAP * CB_SWELL / 120f) * u, shadowOffset = 22f * (CB_BOX * CB_CAP * CB_SWELL / 120f) * u)
+        }
+        fun DrawScope.drawRadioCap(lensMode: Boolean) {
+            val u = size.toPx() / CB_BOX
+            val s = CB_BOX * CB_CAP * CB_SWELL / 120f
+            drawLens(this.size.width / 2f, this.size.height / 2f, capGeo(u), shadowSoft = 34f * s * u, shadowOffset = 22f * s * u, lensMode = lensMode)
+        }
+        if (!lens) {
+            Canvas(Modifier.size(size)) { drawRadioWell(); drawRadioCap(false) }
+        } else {
+            val layerMod = Modifier.size(capDp)
+            Canvas(layerMod.layerBackdrop(backdrop)) { drawRadioWell() }
+            if (lensOn) {
+                GlassLensOverlay(backdrop, layerMod, clear = { saturate(press.value) }) { w, h, d ->
+                    val g = capGeo(size.value * d / CB_BOX)
+                    LensRect(w / 2f, h / 2f, g.hx, g.hy, g.radius)
+                }
+            }
+            Canvas(layerMod) { drawRadioCap(true) }
         }
     }
 }
