@@ -29,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.haho.muslimdaily.R
+import id.haho.design.glass.headerTop
 import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.muslimdaily.core.designsystem.component.ArabicText
 import id.haho.design.component.SegmentedRow
@@ -60,7 +61,7 @@ private fun Float.step(delta: Float) = (((this + delta) * 10).roundToInt() / 10f
 
 @Composable
 fun TextSettingsContent(settings: AppSettings, update: (SettingsEditor.() -> Unit) -> Unit) {
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         item {
             SettingsSection(stringResource(R.string.display_language)) {
                 row { LanguageRow() }

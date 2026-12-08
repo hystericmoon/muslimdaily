@@ -911,7 +911,7 @@
     <string name="language_indonesian" translatable="false">Bahasa Indonesia</string>
     <string name="language_english" translatable="false">English</string>
     <string name="diag_title">Masukan dan diagnosa</string>
-    <string name="diag_summary">Kirim masukan uji coba, cek mengapa pengingat tidak berbunyi</string>
+    <string name="diag_summary">Kirim masukan, cek mengapa pengingat tidak berbunyi</string>
     <string name="diag_intro">Data di layar ini tetap di perangkat. Tidak ada yang dikirim kecuali Anda menekan Kirim masukan dan mengirim emailnya sendiri.</string>
     <string name="diag_send">Kirim masukan</string>
     <string name="diag_permissions">Izin dan baterai</string>
@@ -956,7 +956,7 @@
     <string name="diag_type_pre_prayer">Sebelum shalat</string>
     <string name="diag_type_fasting">Puasa sunnah</string>
     <string name="diag_type_other">Lainnya</string>
-    <string name="diag_email_subject">Masukan uji coba Adwam %1$s</string>
+    <string name="diag_email_subject">Masukan Adwam %1$s</string>
     <string name="diag_email_template">Apa yang terjadi?\n\n\nApa yang Anda harapkan?\n\n\nLangkah sebelum itu terjadi:\n1.\n2.\n\n(Data di bawah membantu mencari penyebabnya. Hapus bagian mana pun yang tidak ingin Anda kirim.)</string>
     <string name="crash_prompt_title">Aplikasi berhenti mendadak</string>
     <string name="crash_prompt_body">Laporan kerusakan tersimpan di perangkat. Kirim ke pengembang agar bisa diperbaiki? Anda akan melihat isinya di email sebelum mengirim.</string>
@@ -994,6 +994,12 @@
     <string name="routine_new_title">Rangkaian baru</string>
     <string name="routine_edit_title">Ubah rangkaian</string>
     <string name="routine_edit_named">Ubah %1$s</string>
+    <string name="routine_start_named">Mulai %1$s</string>
+    <!-- Compass points on the Qibla dial: north, east, south, west. -->
+    <string name="compass_north">U</string>
+    <string name="compass_east">T</string>
+    <string name="compass_south">S</string>
+    <string name="compass_west">B</string>
     <string name="routine_pick_title">Pilih doa</string>
     <string name="routine_pick_done">Selesai</string>
     <string name="routine_save">Simpan</string>

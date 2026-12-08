@@ -24,6 +24,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import id.haho.muslimdaily.R
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
@@ -97,7 +98,8 @@ fun RoutinesCard(
                         }
                         Spacer(Modifier.width(8.dp))
                     }
-                    GlassButton(onClick = { onStart(r) }, enabled = r.duaIds.isNotEmpty()) {
+                    val startLabelR = stringResource(R.string.routine_start_named, r.name)
+                    GlassButton(onClick = { onStart(r) }, enabled = r.duaIds.isNotEmpty(), modifier = Modifier.semantics { contentDescription = startLabelR }) {
                         Icon(painterResource(R.drawable.ic_play_arrow), null, Modifier.size(HahoTheme.dimens.smallIcon))
                         Spacer(Modifier.width(HahoTheme.spacing.xs))
                         Text(stringResource(R.string.action_start))
@@ -152,7 +154,8 @@ fun RoutineCard(
                     Icon(painterResource(R.drawable.ic_edit), stringResource(R.string.routine_edit_named, routine.name))
                 }
                 Spacer(Modifier.width(8.dp))
-                GlassButton(onClick = onStart, enabled = routine.duaIds.isNotEmpty()) {
+                val startLabelRoutine = stringResource(R.string.routine_start_named, routine.name)
+                GlassButton(onClick = onStart, enabled = routine.duaIds.isNotEmpty(), modifier = Modifier.semantics { contentDescription = startLabelRoutine }) {
                     Icon(painterResource(R.drawable.ic_play_arrow), null, Modifier.size(HahoTheme.dimens.smallIcon))
                     Spacer(Modifier.width(HahoTheme.spacing.xs))
                     Text(stringResource(R.string.action_start))
