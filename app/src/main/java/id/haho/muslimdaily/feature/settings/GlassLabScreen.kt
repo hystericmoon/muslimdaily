@@ -13,8 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -24,6 +22,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import id.haho.design.glass.GlassButton
 import id.haho.design.glass.GlassCard
+import id.haho.design.glass.GlassSlider
+import id.haho.design.glass.GlassSwitch
 import id.haho.design.glass.GlassTonalButton
 import id.haho.design.glass.GlassTuning
 import id.haho.design.glass.dockBottom
@@ -45,7 +45,7 @@ private fun LabSlider(label: String, value: Float, range: ClosedFloatingPointRan
             Text(label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
             Text("%.2f".format(value), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Slider(value = value, onValueChange = onChange, valueRange = range)
+        GlassSlider(value = value, onValueChange = onChange, name = label, valueDescription = "%.2f".format(value), modifier = Modifier.fillMaxWidth(), valueRange = range)
     }
 }
 
@@ -60,7 +60,7 @@ fun GlassLabContent() {
         LabSlider(stringResource(R.string.glass_lab_saturation), g.saturation, 1f..2.5f) { g.saturation = it }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.glass_lab_dispersion), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
-            Switch(checked = g.dispersion, onCheckedChange = { g.dispersion = it })
+            GlassSwitch(checked = g.dispersion, onCheckedChange = { g.dispersion = it })
         }
         LabSlider(stringResource(R.string.glass_lab_edge_width), g.edgeWidth, 0f..4f) { g.edgeWidth = it }
         LabSlider(stringResource(R.string.glass_lab_edge_alpha), g.edgeAlpha, 0f..1f) { g.edgeAlpha = it }

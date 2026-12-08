@@ -39,6 +39,7 @@ import androidx.compose.ui.graphics.PathMeasure
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.pointerInput
@@ -129,10 +130,11 @@ private fun DrawScope.drawLens(cx: Float, cy: Float, g: LensGeo, shadowSoft: Flo
         }
     }
     if (g.frost > 0.001f) {
-        drawRoundRect(
-            Brush.verticalGradient(listOf(Color.White, Color(0xFFE9EBEF)), startY = tl.y, endY = tl.y + sz.height),
-            tl, sz, r, alpha = saturate(g.frost),
-        )
+        // Flat fills, no gradient: on the A55 (Samsung, 8 Dec 2026) the white-to-grey gradient drew the
+        // slider thumb solid black. The pale grey band keeps the library's slightly darker lower half.
+        val a = saturate(g.frost)
+        drawRoundRect(Color.White, tl, sz, r, alpha = a)
+        clipRect(top = tl.y + sz.height * 0.5f) { drawRoundRect(Color(0xFFE9EBEF), tl, sz, r, alpha = a * 0.6f) }
     }
     val clear = 1f - saturate(g.frost)
     if (clear > 0.001f) {
