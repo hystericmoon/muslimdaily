@@ -257,11 +257,15 @@ fun <T> RadioGroup(
     Column(modifier.selectableGroup()) {
         options.forEachIndexed { i, option ->
             if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            val press = remember { MutableInteractionSource() }
             ListRow(
                 headline = label(option),
                 supporting = description?.invoke(option),
-                leading = { GlassRadio(selected = option == selected, onClick = null) },
-                modifier = Modifier.selectable(selected = option == selected, role = Role.RadioButton, onClick = { onSelect(option) }),
+                leading = { GlassRadio(selected = option == selected, onClick = null, interactionSource = press) },
+                modifier = Modifier.selectable(
+                    selected = option == selected, role = Role.RadioButton, interactionSource = press,
+                    indication = LocalIndication.current, onClick = { onSelect(option) },
+                ),
             )
         }
     }
@@ -364,15 +368,19 @@ fun <T> SegmentedRow(
             Column(Modifier.selectableGroup()) {
                 options.forEach { option ->
                     val text = label(option)
+                    val press = remember { MutableInteractionSource() }
                     Row(
                         Modifier
                             .fillMaxWidth()
                             .heightIn(min = HahoTheme.dimens.minTouchTarget)
-                            .selectable(selected = option == selected, role = Role.RadioButton, onClick = { onSelect(option) })
+                            .selectable(
+                                selected = option == selected, role = Role.RadioButton, interactionSource = press,
+                                indication = LocalIndication.current, onClick = { onSelect(option) },
+                            )
                             .semantics { contentDescription = "$title: $text" },
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        GlassRadio(selected = option == selected, onClick = null)
+                        GlassRadio(selected = option == selected, onClick = null, interactionSource = press)
                         Text(text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = HahoTheme.spacing.sm).clearAndSetSemantics {})
                     }
                 }

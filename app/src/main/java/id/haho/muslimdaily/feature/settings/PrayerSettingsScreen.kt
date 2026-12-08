@@ -1,5 +1,7 @@
 package id.haho.muslimdaily.feature.settings
 
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import id.haho.design.glass.GlassRadio
 import id.haho.design.glass.dockBottom
 import id.haho.design.glass.headerTop
@@ -72,6 +74,7 @@ fun PrayerSettingsContent(
                 CalcMethod.entries.forEach { m ->
                     custom { shape ->
                         val picked = m == calc.method
+                        val press = remember { MutableInteractionSource() }
                         ListGroupItem(
                             shape = shape,
                             selected = picked,
@@ -79,7 +82,8 @@ fun PrayerSettingsContent(
                             modifier = Modifier.semantics { selected = picked },
                             headline = { Text(stringResource(m.labelRes())) },
                             supporting = stringResource(m.descriptionRes()).let { d -> { Text(d) } },
-                            leading = { GlassRadio(selected = picked, onClick = null) },
+                            leading = { GlassRadio(selected = picked, onClick = null, interactionSource = press) },
+                            interactionSource = press,
                         )
                     }
                 }

@@ -1,5 +1,7 @@
 package id.haho.muslimdaily.feature.settings
 
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import id.haho.design.glass.GlassRadio
 import id.haho.design.glass.dockBottom
 import androidx.compose.foundation.BorderStroke
@@ -143,15 +145,16 @@ private fun ArabicFontPicker(selected: ArabicFont, scale: Float, onSelect: (Arab
     Column(Modifier.selectableGroup()) {
         ArabicFont.entries.forEach { font ->
             val isSelected = font == selected
+            val press = remember { MutableInteractionSource() }
             val style = remember(font, scale) { ArabicTypography.of(font).scaled(scale).arabicBody }
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .selectable(selected = isSelected, role = Role.RadioButton, onClick = { onSelect(font) })
+                    .selectable(selected = isSelected, role = Role.RadioButton, interactionSource = press, indication = LocalIndication.current, onClick = { onSelect(font) })
                     .padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                GlassRadio(selected = isSelected, onClick = null)
+                GlassRadio(selected = isSelected, onClick = null, interactionSource = press)
                 Spacer(Modifier.width(HahoTheme.spacing.md))
                 Column(Modifier.weight(1f)) {
                     Text(font.displayName(), style = MaterialTheme.typography.bodyLarge)

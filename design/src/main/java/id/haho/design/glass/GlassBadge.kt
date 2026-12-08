@@ -38,6 +38,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.blur
+import com.kyant.backdrop.effects.colorControls
+import com.kyant.backdrop.effects.lens
 import id.haho.design.theme.HahoTheme
 
 /*
@@ -76,6 +78,10 @@ fun GlassBadge(
     val dark = HahoTheme.isDark
     val density = LocalDensity.current
     val shape = CircleShape
+    val isLens = tier == GlassTier.LENS
+    val saturation = GlassTuning.saturation
+    val dispersion = GlassTuning.dispersion
+    val edge = GlassTuning.edge()
     val shadowColor = Color.Black.copy(alpha = 0.10f)
     val base = modifier
         .height(BadgeHeight)
@@ -86,8 +92,12 @@ fun GlassBadge(
         else -> base.drawBackdrop(
             backdrop = backdrop,
             shape = { shape },
-            effects = { blur(2.dp.toPx()) },
-            highlight = null,
+            effects = {
+                if (isLens && saturation != 1f) colorControls(saturation = saturation)
+                blur(2.dp.toPx())
+                if (isLens) lens(8.dp.toPx(), 10.dp.toPx(), chromaticAberration = dispersion)
+            },
+            highlight = if (isLens) ({ edge }) else null,
             shadow = null,
             onDrawSurface = { drawRect(container.copy(alpha = BADGE_TINT)) },
         )

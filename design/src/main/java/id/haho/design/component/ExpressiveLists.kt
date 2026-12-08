@@ -1,5 +1,6 @@
 package id.haho.design.component
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import id.haho.design.theme.SquircleShape
 import androidx.compose.foundation.layout.Column
@@ -114,6 +115,7 @@ fun ListGroupItem(
     supporting: (@Composable () -> Unit)? = null,
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
+    interactionSource: MutableInteractionSource? = null,
 ) {
     val container = if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainer
     val row = @Composable {
@@ -133,6 +135,7 @@ fun ListGroupItem(
             onClick = onClick,
             shape = shape,
             color = fill,
+            interactionSource = interactionSource,
             modifier = modifier.fillMaxWidth().then(glass).semantics { role = Role.Button },
         ) { row() }
     } else {

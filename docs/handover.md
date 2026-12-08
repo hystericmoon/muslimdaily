@@ -7,7 +7,7 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 8 Dec 2026, ~17:30 WIB (glass gaps: pressed slider/switch lens, dialog rim mirror and outline; on main, not released).
+Last updated: 8 Dec 2026, ~17:30 WIB (glass gaps: lens under pressed controls, dialog rim mirror and outline, badge refraction; on main, not released).
 
 ## In flight
 
@@ -16,7 +16,8 @@ Last updated: 8 Dec 2026, ~17:30 WIB (glass gaps: pressed slider/switch lens, di
   - Live values: `design/.../glass/GlassTuning.kt` (owner's numbers since #383). Hidden **Settings > Glass lab** (sideload only, `GlassLabRoute`) changes them live; nothing saved. To take new numbers: read them off the phone with `adb shell uiautomator dump` and set the defaults.
   - Tint is 0.58 by the owner's choice (8 Dec), below the old 0.78 text floor; input fields keep 0.78. Watch text contrast on cards (WCAG AA).
   - Closed 8 Dec (after 1.30.1, unreleased): pressed slider/switch knob bends and magnifies the track (`GlassLensOverlay`, LENS only); dialog/popover rim mirror and dark-theme outline in `LiquidGlassMaterial` (shader creation guarded, falls back to an opaque pane). Checked on the A55.
-  - Still not 1:1 (from the port): dialog glass is a still snapshot; checkbox/radio caps have no lens; cards have no blur or lens (speed); badge has no refraction; Accordion has no home (owner to pick). Android 12 blurs but never bends; Android 8-11 is solid.
+  - Also closed 8 Dec: checkbox/radio cap bends the box while pressed (same overlay); badge refracts on LENS (lens 8/10 dp, dispersion, edge light). Radio rows now pass their press to the radio (before, the cap never swelled in Settings lists).
+  - Still not 1:1 (from the port): dialog glass is a still snapshot; cards have no blur or lens (speed); badge has no refraction; Accordion has no home (owner to pick). Android 12 blurs but never bends; Android 8-11 is solid.
   - TalkBack by ear not done (owner or a person).
   - Owner's notes: `notes-1-30-0.md` in the owner's project folder. Audit: `docs/audit-1-30-0.md` (P0/P1 fixed in #382).
   - Working rules: build sideload locally and `adb install` to the owner's A55 (serial RRCX5049JQF; main is versionCode 76 and the A55 has a 76 sideload, so build at 76 or bump to 77 locally and revert) instead of waiting for CI; one Gradle at a time; merge origin/main before building for the owner; screenshot PNG conflicts: keep the branch side, CI re-records. Owner's Redmi Note 10 Pro (serial f03d9e46, Android 17) is the second test phone.
