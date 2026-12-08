@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import com.kyant.backdrop.backdrops.LayerBackdrop
 import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.blur
+import com.kyant.backdrop.effects.colorControls
 import com.kyant.backdrop.effects.lens
 import id.haho.design.theme.HahoTheme
 
@@ -36,9 +37,6 @@ import id.haho.design.theme.HahoTheme
  */
 const val GlassTintAlpha = 0.78f
 
-private val BlurRadius = 20.dp
-private val LensHeight = 8.dp
-private val LensAmount = 12.dp
 private val Elevation = 8.dp
 
 /** The rim: light is white 50% at the top fading down; dark is a flat white 14%. */
@@ -64,8 +62,8 @@ fun glassRim(dark: Boolean): Brush =
 fun Modifier.glassSurface(
     shape: Shape,
     tier: GlassTier = LocalGlassTier.current,
-    tintAlpha: Float = GlassTintAlpha,
-    blurRadius: Dp = BlurRadius,
+    tintAlpha: Float = GlassTuning.tint,
+    blurRadius: Dp = GlassTuning.blur.dp,
     elevation: Dp = Elevation,
     backdrop: com.kyant.backdrop.Backdrop? = LocalGlassBackdrop.current,
     container: Color = MaterialTheme.colorScheme.surfaceContainer,
@@ -83,19 +81,26 @@ fun Modifier.glassSurface(
         return withShadow.blurTierBackdrop(backdrop, shape, blurRadius, container.copy(alpha = tintAlpha)).then(rimModifier)
     }
     val lens = lensEnabled && tier == GlassTier.LENS && shape is CornerBasedShape
+    val saturation = GlassTuning.saturation
+    val dispersion = GlassTuning.dispersion
+    val lensHeight = GlassTuning.lensHeight.dp
+    val lensAmount = GlassTuning.lensAmount.dp
+    val edge = GlassTuning.edge()
     return withShadow
         .drawBackdrop(
             backdrop = backdrop,
             shape = { shape },
             effects = {
+                if (saturation != 1f) colorControls(saturation = saturation)
                 blur(blurRadius.toPx())
-                if (lens) lens(LensHeight.toPx(), LensAmount.toPx())
+                if (lens) lens(lensHeight.toPx(), lensAmount.toPx(), chromaticAberration = dispersion)
             },
-            highlight = null,
+            // The lit edge of Liquid Glass (Android 13+): it replaces the flat rim there.
+            highlight = if (tier == GlassTier.LENS && rim) ({ edge }) else null,
             shadow = null,
             onDrawSurface = { drawRect(container.copy(alpha = tintAlpha)) },
         )
-        .then(rimModifier)
+        .then(if (tier == GlassTier.LENS) Modifier else rimModifier)
 }
 
 /**
@@ -149,7 +154,7 @@ fun Modifier.glassCardSurface(
     shape: Shape,
     tint: Color,
     tier: GlassTier = LocalGlassTier.current,
-    tintAlpha: Float = GlassTintAlpha,
+    tintAlpha: Float = GlassTuning.tint,
     elevation: Dp = CardElevation,
     rim: Boolean = true,
     blur: Boolean = false,
@@ -167,11 +172,10 @@ fun Modifier.glassCardSurface(
             .background(tint.copy(alpha = tintAlpha), shape)
             .then(if (rim) Modifier.border(1.dp, glassRim(dark), shape) else Modifier)
     }
-    return glassSurface(shape, tier, tintAlpha, CardBlurRadius, elevation, backdrop, tint, lensEnabled = CardLens, rim = rim)
+    return glassSurface(shape, tier, tintAlpha, GlassTuning.blur.dp, elevation, backdrop, tint, lensEnabled = CardLens, rim = rim)
 }
 
-/** Cards blur like floating glass; no edge lens on cards (cost of many lensed cards in a list). */
-private val CardBlurRadius = BlurRadius
+/** Cards blur like floating glass ([GlassTuning.blur]); no edge lens on cards (cost of many lensed cards in a list). */
 private const val CardLens = false
 
 /**
@@ -241,6 +245,12 @@ fun Modifier.glassButtonSurface(
         0.55f to Color.Transparent,
     )
     val rimModifier = if (rim) Modifier.border(1.dp, glassRim(dark), shape) else Modifier
+    val saturation = GlassTuning.saturation
+    val dispersion = GlassTuning.dispersion
+    val blurRadius = GlassTuning.blur.dp
+    val lensHeight = GlassTuning.lensHeight.dp
+    val lensAmount = GlassTuning.lensAmount.dp
+    val edge = GlassTuning.edge()
     val surfaced = when {
         tier == GlassTier.SOLID -> base.background(tint.copy(alpha = fade), shape)
         backdrop == null -> base.background(tint.copy(alpha = alpha), shape)
@@ -248,15 +258,17 @@ fun Modifier.glassButtonSurface(
             backdrop = backdrop,
             shape = { shape },
             effects = {
-                blur(BlurRadius.toPx())
-                if (tier == GlassTier.LENS && shape is CornerBasedShape) lens(LensHeight.toPx() / 2, LensAmount.toPx() / 2)
+                if (saturation != 1f) colorControls(saturation = saturation)
+                blur(blurRadius.toPx())
+                if (tier == GlassTier.LENS && shape is CornerBasedShape) lens(lensHeight.toPx() / 2, lensAmount.toPx() / 2, chromaticAberration = dispersion)
             },
-            highlight = null,
+            highlight = if (tier == GlassTier.LENS && rim) ({ edge }) else null,
             shadow = null,
             onDrawSurface = { drawRect(tint.copy(alpha = alpha)) },
         )
     }
-    return surfaced.background(highlight, shape).then(rimModifier)
+    val litEdge = tier == GlassTier.LENS && backdrop != null
+    return surfaced.background(highlight, shape).then(if (litEdge) Modifier else rimModifier)
 }
 
 /**

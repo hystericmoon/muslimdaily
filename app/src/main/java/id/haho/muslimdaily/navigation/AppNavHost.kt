@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.navigation
 
 import id.haho.muslimdaily.feature.settings.UpdatesRoute
+import id.haho.muslimdaily.feature.settings.GlassLabRoute
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.FastOutLinearInEasing
@@ -219,6 +220,7 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                         onAbout = { navController.navigate(AboutRoute) },
                         onDiagnostics = { navController.navigate(DiagnosticsRoute) },
                         onUpdates = { navController.navigate(UpdatesRoute) },
+                        onGlassLab = { navController.navigate(GlassLabRoute) },
                     ),
                 )
             }
@@ -241,6 +243,7 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
             composable<AboutRoute> { AboutRoute(onBack = back) }
             composable<DiagnosticsRoute> { DiagnosticsRoute(onBack = back) }
             composable<UpdatesRoute> { UpdatesRoute(onBack = back) }
+            composable<GlassLabRoute> { GlassLabRoute(onBack = back) }
         }
     }
 }
