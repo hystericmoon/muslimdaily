@@ -8,6 +8,7 @@ import android.graphics.BitmapShader
 import android.graphics.RuntimeShader
 import android.graphics.Shader
 import android.os.Build
+import kotlin.math.max
 import android.os.Handler
 import android.os.Looper
 import android.view.PixelCopy
@@ -30,7 +31,8 @@ import kotlin.coroutines.resume
  * page towards the centre, the frost blurs the bent picture (taps outside the glass left out),
  * a share of the sharp bend shows through, then saturation, tint and the rim line. Card and
  * Dialog have `light: 0`, so the engine's rim light, fresnel, inner shading, top reflection and
- * caustic are zero there and are not ported here. See docs/liquid-glass-port.md.
+ * caustic are zero there and are not ported here. The rim mirror and the dark outline are (8 Dec
+ * 2026). See docs/liquid-glass-port.md.
  */
 
 /**
@@ -62,6 +64,16 @@ data class LiquidGlassMaterial(
     val lineLight: Color,
     val lineDark: Color,
     val lineWidth: Float,
+    /** A hairline on the very edge (library `outline`): dark glass only, black 17%, 0.1 px. */
+    val outlineDark: Color = Color.Black.copy(alpha = 0.17f),
+    val outlineWidth: Float = 0.1f,
+    /**
+     * The rim mirror (library step 9): the last [mirrorWidth] dp inside the rim show the page just
+     * outside the glass, flipped across the edge, at [mirror] strength. Colourful neighbours light
+     * the rim. 0 = off.
+     */
+    val mirror: Float = 0.3f,
+    val mirrorWidth: Float = 6f,
 ) {
     companion object {
         /** GlassCard: 3 px frost, 85% white (62% #282828 on dark), saturation 1.5, the radial bend. */
@@ -161,6 +173,7 @@ class LiquidGlassPainter(private val snapshot: PageSnapshot) {
         val viewH = snapshot.sharp.height.toFloat()
         val tint = if (dark) material.tintDark else material.tintLight
         val line = if (dark) material.lineDark else material.lineLight
+        val outline = if (dark) material.outlineDark else Color.Transparent
         shader.apply {
             setFloatUniform("paneSize", size.width, size.height)
             setFloatUniform("paneOrigin", page.x, page.y)
@@ -179,6 +192,11 @@ class LiquidGlassPainter(private val snapshot: PageSnapshot) {
             setFloatUniform("tint", tint.red, tint.green, tint.blue, material.tint)
             setFloatUniform("line", line.red, line.green, line.blue, line.alpha)
             setFloatUniform("lineWidth", material.lineWidth * css)
+            setFloatUniform("outline", outline.red, outline.green, outline.blue, outline.alpha)
+            // Never thinner than a device pixel's worth of coverage, or it vanishes.
+            setFloatUniform("outlineWidth", max(material.outlineWidth * css, 0.75f))
+            setFloatUniform("mirror", material.mirror)
+            setFloatUniform("mirrorWidth", material.mirrorWidth * css)
         }
         drawRect(brush)
     }
@@ -208,6 +226,10 @@ uniform float cssPx;
 uniform float4 tint;
 uniform float4 line;
 uniform float lineWidth;
+uniform float4 outline;
+uniform float outlineWidth;
+uniform float mirror;
+uniform float mirrorWidth;
 
 float roundRect(float2 p, float2 b, float r) {
   float2 q = abs(p) - b + r;
@@ -253,8 +275,19 @@ half4 main(float2 fc) {
   half3 frosted = total > 1e-4 ? sum / total : frostAt(onPage(q, radialBend(q, d)));
   half3 glass = frostMix < 1.0 ? mix(bentSharp, frosted, frostMix) : frosted;
   if (saturation != 1.0) glass = max(mix(half3(dot(glass, half3(0.2126, 0.7152, 0.0722))), glass, saturation), 0.0);
+  // Mirror: near the rim, the page just outside the glass, flipped across the edge (before the tint,
+  // so it reads as light caught in the glass, not paint on it).
+  if (mirror > 0.0 && -d < mirrorWidth) {
+    float2 e = float2(0.5, 0.0);
+    float2 n = normalize(float2(shapeOf(q + e.xy) - shapeOf(q - e.xy), shapeOf(q + e.yx) - shapeOf(q - e.yx)) + 1e-5);
+    float2 outside = q + n * (-2.0 * d + 2.0 * cssPx);
+    half3 seen = sharpAt(onPage(outside, float2(0.0)));
+    float w = 1.0 - (-d) / mirrorWidth;
+    glass = mix(glass, seen, mirror * w * w);
+  }
   glass = mix(glass, half3(tint.rgb), tint.a);
   glass = mix(glass, half3(line.rgb), smoothstep(-lineWidth - aa, -lineWidth + aa, d) * line.a);
+  glass = mix(glass, half3(outline.rgb), (1.0 - smoothstep(0.0, outlineWidth, -d)) * outline.a);
   return half4(clamp(glass, 0.0, 1.0) * mask, mask);
 }
 """

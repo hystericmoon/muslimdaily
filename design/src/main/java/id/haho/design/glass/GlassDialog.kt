@@ -135,7 +135,7 @@ fun GlassAlertDialog(
         val g = Glass.colors
         val painter = remember(snapshot) {
             val s = snapshot
-            if (s != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) LiquidGlassPainter(s) else null
+            if (s != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) runCatching { LiquidGlassPainter(s) }.onFailure { android.util.Log.w("LiquidGlass", "glass shader failed, opaque pane instead", it) }.getOrNull() else null
         }
         var paneOnScreen by remember { mutableStateOf(Offset.Zero) }
         Box(

@@ -253,7 +253,7 @@ private fun PopoverBody(
     val shadowColor = Color.Black.copy(alpha = if (dark) 0.34f else 0.14f)
     val painter = remember(snapshot) {
         val s = snapshot
-        if (s != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) LiquidGlassPainter(s) else null
+        if (s != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) runCatching { LiquidGlassPainter(s) }.onFailure { android.util.Log.w("LiquidGlass", "glass shader failed, opaque pane instead", it) }.getOrNull() else null
     }
     var onScreen by remember { mutableStateOf(Offset.Zero) }
     val screenWidth = LocalConfiguration.current.screenWidthDp.dp

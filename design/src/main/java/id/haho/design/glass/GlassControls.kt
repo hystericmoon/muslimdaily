@@ -40,6 +40,19 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.ClipOp
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.drawscope.withTransform
+import com.kyant.backdrop.backdrops.LayerBackdrop
+import com.kyant.backdrop.backdrops.layerBackdrop
+import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import com.kyant.backdrop.drawBackdrop
+import com.kyant.backdrop.effects.lens
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.pointerInput
@@ -112,13 +125,17 @@ private fun pressedLens(press: Float, restW: Float, restH: Float, lensW: Float, 
 }
 
 /** Draws the thumb: a flat white pill at rest, clear glass (rim, highlight, soft shadow) when held. */
-private fun DrawScope.drawLens(cx: Float, cy: Float, g: LensGeo, shadowSoft: Float, shadowOffset: Float, stretchX: Float = 1f, stretchY: Float = 1f) {
+private fun DrawScope.drawLens(cx: Float, cy: Float, g: LensGeo, shadowSoft: Float, shadowOffset: Float, stretchX: Float = 1f, stretchY: Float = 1f, lensMode: Boolean = false) {
     val hx = g.hx * stretchX
     val hy = g.hy * stretchY
     val tl = Offset(cx - hx, cy - hy)
     val sz = Size(hx * 2, hy * 2)
     val r = CornerRadius(g.radius * stretchY.coerceAtLeast(0.01f))
     if (g.shadow > 0.001f) {
+      // LENS tier: the refracting glass sits over the thumb, so the shadow stays outside its outline.
+      val keepOut = Path().apply { addRoundRect(androidx.compose.ui.geometry.RoundRect(tl.x, tl.y, tl.x + sz.width, tl.y + sz.height, r)) }
+      val clipOutside: DrawScope.(DrawScope.() -> Unit) -> Unit = { body -> if (lensMode) clipPath(keepOut, ClipOp.Difference) { body() } else body() }
+      clipOutside {
         for (i in 1..4) {
             val grow = shadowSoft * i / 4f / 2f
             drawRoundRect(
@@ -128,6 +145,7 @@ private fun DrawScope.drawLens(cx: Float, cy: Float, g: LensGeo, shadowSoft: Flo
                 CornerRadius(r.x + grow),
             )
         }
+      }
     }
     if (g.frost > 0.001f) {
         // Flat fills, no gradient: on the A55 (Samsung, 8 Dec 2026) the white-to-grey gradient drew the
@@ -137,7 +155,7 @@ private fun DrawScope.drawLens(cx: Float, cy: Float, g: LensGeo, shadowSoft: Flo
         clipRect(top = tl.y + sz.height * 0.5f) { drawRoundRect(Color(0xFFE9EBEF), tl, sz, r, alpha = a * 0.6f) }
     }
     val clear = 1f - saturate(g.frost)
-    if (clear > 0.001f) {
+    if (clear > 0.001f && !lensMode) {
         drawRoundRect(Color.White.copy(alpha = 0.14f * clear), tl, sz, r)
         drawRoundRect(
             Brush.verticalGradient(
@@ -145,6 +163,48 @@ private fun DrawScope.drawLens(cx: Float, cy: Float, g: LensGeo, shadowSoft: Flo
                 startY = tl.y, endY = tl.y + sz.height,
             ),
             tl, sz, r, style = Stroke(width = max(1f, g.hy * 0.06f)), alpha = min(1f, g.rim * 1.6f),
+        )
+    }
+}
+
+/** Where the lens sits inside its control, in px, plus how clear (pressed) it is. */
+private class LensRect(val cx: Float, val cy: Float, val hx: Float, val hy: Float, val radius: Float)
+
+/**
+ * LENS tier: clear glass over the thumb that bends and magnifies [backdrop] (a hidden copy of the
+ * track). [rect] gives the thumb's box from the control's size in px; [clear] is 0 at rest, 1 when held.
+ * Same recipe as the dock lens (`DockLensGlass`).
+ */
+@Composable
+private fun GlassLensOverlay(backdrop: LayerBackdrop, modifier: Modifier, clear: () -> Float, rect: (w: Float, h: Float, density: Float) -> LensRect) {
+    val dispersion = GlassTuning.dispersion
+    val edge = GlassTuning.edge()
+    Box(modifier) {
+        Box(
+            Modifier
+                .layout { m, c ->
+                    val r = rect(c.maxWidth.toFloat(), c.maxHeight.toFloat(), density)
+                    val w = (r.hx * 2f).roundToInt().coerceAtLeast(1)
+                    val h = (r.hy * 2f).roundToInt().coerceAtLeast(1)
+                    val pl = m.measure(Constraints.fixed(w, h))
+                    layout(c.maxWidth, c.maxHeight) { pl.place((r.cx - r.hx).roundToInt(), (r.cy - r.hy).roundToInt()) }
+                }
+                .drawBackdrop(
+                    backdrop = backdrop,
+                    shape = { RoundedCornerShape(50) },
+                    effects = {
+                        val k = clear()
+                        val bend = (size.height * 0.28f * k).coerceAtLeast(0.5f)
+                        lens(refractionHeight = bend, refractionAmount = bend, chromaticAberration = dispersion)
+                    },
+                    highlight = { edge },
+                    shadow = null,
+                    layerBlock = { alpha = clear() },
+                    onDrawBackdrop = { draw ->
+                        val m = 1f + 0.12f * clear()
+                        withTransform({ scale(m, m, Offset(size.width / 2f, size.height / 2f)) }) { draw() }
+                    },
+                ),
         )
     }
 }
@@ -276,25 +336,50 @@ fun GlassSwitch(
             .focusable()
     } else base
 
+    val lens = LocalGlassTier.current == GlassTier.LENS
+    val backdrop = rememberLayerBackdrop()
+    val lensOn by remember { derivedStateOf { press.value > 0.01f } }
+    val canvasMod = Modifier.size((SW_TRACK_W * unitDp).dp, trackHeight)
+    fun lensGeo(u: Float): LensGeo {
+        val g = pressedLens(
+            press.value, SW_KNOB_W, SW_KNOB_H, SW_KNOB_W * SW_LENS_SCALE, SW_KNOB_H * SW_LENS_SCALE, 1f, 999f,
+        )
+        return LensGeo(g.hx * u, g.hy * u, g.radius * u, g.frost, g.rim, g.shadow)
+    }
+    fun DrawScope.knobCx(left: Float, u: Float) = left + (SW_PAD + SW_KNOB_W / 2 + pos.value * travelUnits) * u
+    fun DrawScope.drawSwitchTrack() {
+        val u = unitDp * density
+        val w = SW_TRACK_W * u
+        val h = SW_TRACK_H * u
+        val left = (size.width - w) / 2f
+        val top = (size.height - h) / 2f
+        drawRoundRect(track, Offset(left, top), Size(w, h), CornerRadius(h / 2))
+        val fa = saturate(pos.value)
+        if (fa > 0f) drawRoundRect(accent, Offset(left, top), Size(w, h), CornerRadius(h / 2), alpha = fa)
+    }
+    fun DrawScope.drawSwitchKnob(lensMode: Boolean) {
+        val u = unitDp * density
+        val h = SW_TRACK_H * u
+        val left = (size.width - SW_TRACK_W * u) / 2f
+        val top = (size.height - h) / 2f
+        val k = (SW_KNOB_H * SW_LENS_SCALE) / 120f
+        drawLens(knobCx(left, u), top + h / 2, lensGeo(u), shadowSoft = 34f * k * u, shadowOffset = 22f * k * u, lensMode = lensMode)
+    }
     Box(input, contentAlignment = Alignment.Center) {
-        Canvas(Modifier.size((SW_TRACK_W * unitDp).dp, trackHeight)) {
-            val u = unitDp * density
-            val w = SW_TRACK_W * u
-            val h = SW_TRACK_H * u
-            val left = (size.width - w) / 2f
-            val top = (size.height - h) / 2f
-            val p = pos.value
-            drawRoundRect(track, Offset(left, top), Size(w, h), CornerRadius(h / 2))
-            val fa = saturate(p)
-            if (fa > 0f) drawRoundRect(accent, Offset(left, top), Size(w, h), CornerRadius(h / 2), alpha = fa)
-            val k = (SW_KNOB_H * SW_LENS_SCALE) / 120f
-            val g = pressedLens(
-                press.value, SW_KNOB_W, SW_KNOB_H, SW_KNOB_W * SW_LENS_SCALE, SW_KNOB_H * SW_LENS_SCALE, 1f, 999f,
-            )
-            val cx = left + (SW_PAD + SW_KNOB_W / 2 + p * travelUnits) * u
-            val cy = top + h / 2
-            val scaled = LensGeo(g.hx * u, g.hy * u, g.radius * u, g.frost, g.rim, g.shadow)
-            drawLens(cx, cy, scaled, shadowSoft = 34f * k * u, shadowOffset = 22f * k * u)
+        if (!lens) {
+            Canvas(canvasMod) { drawSwitchTrack(); drawSwitchKnob(false) }
+        } else {
+            Canvas(canvasMod.layerBackdrop(backdrop)) { drawSwitchTrack() }
+            if (lensOn) {
+                GlassLensOverlay(backdrop, canvasMod, clear = { saturate(press.value) }) { w, h, d ->
+                    val u = unitDp * d
+                    val g = lensGeo(u)
+                    val left = (w - SW_TRACK_W * u) / 2f
+                    val top = (h - SW_TRACK_H * u) / 2f
+                    LensRect(left + (SW_PAD + SW_KNOB_W / 2 + pos.value * travelUnits) * u, top + SW_TRACK_H * u / 2, g.hx, g.hy, g.radius)
+                }
+            }
+            Canvas(canvasMod) { drawSwitchKnob(true) }
         }
     }
 }
@@ -503,11 +588,14 @@ fun GlassSlider(
             .focusable(enabled),
         contentAlignment = Alignment.Center,
     ) {
-        Canvas(Modifier.fillMaxWidth().heightIn(min = areaH)) {
+        val lens = LocalGlassTier.current == GlassTier.LENS
+        val backdrop = rememberLayerBackdrop()
+        val lensOn by remember { derivedStateOf { press.value > 0.01f } }
+        val canvasMod = Modifier.fillMaxWidth().heightIn(min = areaH)
+        fun DrawScope.drawSliderTrack() {
             val u = unitDp * density
             val h = SL_TRACK * u
             val cy = size.height / 2
-            val length = max(size.width / u, 1f)
             val a = anim.value
             drawRoundRect(track, Offset(0f, cy - h / 2), Size(size.width, h), CornerRadius(h / 2))
             if (centerZero) {
@@ -520,19 +608,42 @@ fun GlassSlider(
                 val end = max(h, a * size.width)
                 drawRoundRect(accent, Offset(0f, cy - h / 2), Size(end, h), CornerRadius(h / 2))
             }
+        }
+        // The thumb's box in px for a control [w] px wide, [h] px tall (shared by the drawing and the lens).
+        fun thumbBox(w: Float, h: Float, u: Float): Pair<LensGeo, LensRect> {
+            val length = max(w / u, 1f)
             val pv = press.value
             val g = pressedLens(pv, SL_REST_W, SL_REST_H, SL_LENS_W, SL_LENS_H, 1f, 126f)
             val pc = saturate(pv)
             val inset = g.hx * (1 - 0.44f * pc)
-            val gx = min(length - inset, max(inset, a * length - SL_PRESS_LEAD * pc))
+            val gx = min(length - inset, max(inset, anim.value * length - SL_PRESS_LEAD * pc))
             // Velocity squash and stretch (library: speed * 3e-5 * motionStretch(3), clamped to 0.04).
             val stretch = if (reduced) 0f else (anim.velocity * length * 3e-5f * 3f).coerceIn(-0.04f, 0.04f)
             val s = LensGeo(g.hx * u, g.hy * u, g.radius * u, g.frost, g.rim, g.shadow)
+            val cx = gx * u + stretch * -60f * u
+            val sx = 1f + abs(stretch)
+            val sy = 1f - abs(stretch) * 0.45f
+            return s to LensRect(cx, h / 2, s.hx * sx, s.hy * sy, s.radius * sy)
+        }
+        fun DrawScope.drawSliderThumb(lensMode: Boolean) {
+            val u = unitDp * density
+            val (s, r) = thumbBox(size.width, size.height, u)
             drawLens(
-                gx * u + stretch * -60f * u, cy, s,
+                r.cx, r.cy, s,
                 shadowSoft = 34f * u, shadowOffset = 22f * u,
-                stretchX = 1f + abs(stretch), stretchY = 1f - abs(stretch) * 0.45f,
+                stretchX = r.hx / s.hx, stretchY = r.hy / s.hy, lensMode = lensMode,
             )
+        }
+        if (!lens) {
+            Canvas(canvasMod) { drawSliderTrack(); drawSliderThumb(false) }
+        } else {
+            Canvas(canvasMod.layerBackdrop(backdrop)) { drawSliderTrack() }
+            if (lensOn) {
+                GlassLensOverlay(backdrop, Modifier.matchParentSize(), clear = { saturate(press.value) }) { w, h, d ->
+                    thumbBox(w, h, unitDp * d).second
+                }
+            }
+            Canvas(canvasMod) { drawSliderThumb(true) }
         }
     }
 }
