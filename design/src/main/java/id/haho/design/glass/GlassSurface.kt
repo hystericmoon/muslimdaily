@@ -27,6 +27,7 @@ import com.kyant.backdrop.backdrops.LayerBackdrop
 import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.blur
 import com.kyant.backdrop.effects.lens
+import com.kyant.backdrop.highlight.Highlight
 import id.haho.design.theme.HahoTheme
 
 /**
@@ -91,11 +92,12 @@ fun Modifier.glassSurface(
                 blur(blurRadius.toPx())
                 if (lens) lens(LensHeight.toPx(), LensAmount.toPx())
             },
-            highlight = null,
+            // The lit edge of Liquid Glass (Android 13+): it replaces the flat rim there.
+            highlight = if (tier == GlassTier.LENS && rim) ({ Highlight.Default }) else null,
             shadow = null,
             onDrawSurface = { drawRect(container.copy(alpha = tintAlpha)) },
         )
-        .then(rimModifier)
+        .then(if (tier == GlassTier.LENS) Modifier else rimModifier)
 }
 
 /**
@@ -251,12 +253,13 @@ fun Modifier.glassButtonSurface(
                 blur(BlurRadius.toPx())
                 if (tier == GlassTier.LENS && shape is CornerBasedShape) lens(LensHeight.toPx() / 2, LensAmount.toPx() / 2)
             },
-            highlight = null,
+            highlight = if (tier == GlassTier.LENS && rim) ({ Highlight.Default }) else null,
             shadow = null,
             onDrawSurface = { drawRect(tint.copy(alpha = alpha)) },
         )
     }
-    return surfaced.background(highlight, shape).then(rimModifier)
+    val litEdge = tier == GlassTier.LENS && backdrop != null
+    return surfaced.background(highlight, shape).then(if (litEdge) Modifier else rimModifier)
 }
 
 /**
