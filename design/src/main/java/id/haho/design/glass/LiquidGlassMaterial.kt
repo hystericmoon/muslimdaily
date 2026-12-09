@@ -13,6 +13,15 @@ import android.os.Handler
 import android.os.Looper
 import android.view.PixelCopy
 import android.view.View
+import android.view.ViewTreeObserver
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withTimeoutOrNull
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.geometry.Offset
@@ -145,6 +154,43 @@ suspend fun capturePage(view: View): PageSnapshot? {
     return PageSnapshot(sharp, frost, Offset(location[0].toFloat(), location[1].toFloat()))
 }
 
+/**
+ * A live picture of the activity window behind an overlay in its own window (the dialog): taken once
+ * at start (within [firstTimeoutMs]), then again whenever the page behind draws a new frame, at most
+ * every [minGapMs]. A still page is never copied again, so it costs nothing; a ticking countdown or
+ * a list that loads shows through the glass as it changes (library `live`, owner 9 Dec 2026).
+ * Only for overlays drawn in another window: an overlay in the page's own window would see itself.
+ * The picture is null until the first one, and always on Android 12 and older.
+ */
+@Composable
+fun rememberLivePageSnapshot(host: View, enabled: Boolean, firstTimeoutMs: Long = 300, minGapMs: Long = 100): LivePage {
+    val state = remember { mutableStateOf<PageSnapshot?>(null) }
+    val ready = remember { mutableStateOf(!enabled) }
+    if (enabled) {
+        LaunchedEffect(host) {
+            state.value = withTimeoutOrNull(firstTimeoutMs) { capturePage(host) }
+            ready.value = true
+            val decor = host.context.findActivity()?.window?.decorView ?: return@LaunchedEffect
+            val dirty = Channel<Unit>(Channel.CONFLATED)
+            val listener = ViewTreeObserver.OnDrawListener { dirty.trySend(Unit) }
+            decor.viewTreeObserver.addOnDrawListener(listener)
+            try {
+                for (signal in dirty) {
+                    delay(minGapMs)
+                    dirty.tryReceive()
+                    capturePage(host)?.let { state.value = it }
+                }
+            } finally {
+                if (decor.viewTreeObserver.isAlive) decor.viewTreeObserver.removeOnDrawListener(listener)
+            }
+        }
+    }
+    return remember(state, ready) { LivePage(state, ready) }
+}
+
+/** [snapshot]: the latest picture of the page. [ready]: the first picture is in (or timed out), the pane may open. */
+class LivePage(val snapshot: State<PageSnapshot?>, val ready: State<Boolean>)
+
 private tailrec fun Context.findActivity(): Activity? = when (this) {
     is Activity -> this
     is ContextWrapper -> baseContext.findActivity()
@@ -153,12 +199,22 @@ private tailrec fun Context.findActivity(): Activity? = when (this) {
 
 /** Draws a [LiquidGlassMaterial] pane; one per pane, it keeps its shader. Android 13+ only. */
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-class LiquidGlassPainter(private val snapshot: PageSnapshot) {
-    private val shader = RuntimeShader(LiquidGlassShader).apply {
-        setInputShader("page", BitmapShader(snapshot.sharp, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply { filterMode = BitmapShader.FILTER_MODE_LINEAR })
-        setInputShader("frost", BitmapShader(snapshot.frost, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply { filterMode = BitmapShader.FILTER_MODE_LINEAR })
-    }
+class LiquidGlassPainter(snapshot: PageSnapshot) {
+    private val shader = RuntimeShader(LiquidGlassShader)
     private val brush = ShaderBrush(shader)
+    private var snapshot: PageSnapshot = snapshot
+    init { use(snapshot) }
+
+    /** Swaps in a newer picture of the page (a live pane), keeping the compiled shader. */
+    fun update(next: PageSnapshot) {
+        if (next !== snapshot) use(next)
+    }
+
+    private fun use(s: PageSnapshot) {
+        snapshot = s
+        shader.setInputShader("page", BitmapShader(s.sharp, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply { filterMode = BitmapShader.FILTER_MODE_LINEAR })
+        shader.setInputShader("frost", BitmapShader(s.frost, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply { filterMode = BitmapShader.FILTER_MODE_LINEAR })
+    }
 
     /**
      * Draws the glass over this scope's size. [paneOnScreen] is the pane's top-left on screen,

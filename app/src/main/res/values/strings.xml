@@ -1423,5 +1423,6 @@
     <string name="glass_lab_lens_amount">Kekuatan lengkung</string>
     <string name="glass_lab_blur">Blur</string>
     <string name="glass_lab_tint">Warna dasar</string>
+    <string name="glass_lab_card_glass">Kartu kaca penuh (blur dan lengkung)</string>
     <string name="glass_lab_reset">Atur ulang</string>
 </resources>

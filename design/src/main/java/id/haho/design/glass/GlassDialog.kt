@@ -59,7 +59,6 @@ import androidx.compose.ui.window.DialogWindowProvider
 import id.haho.design.R
 import id.haho.design.theme.HahoTheme
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
 
 /*
  * GlassDialog of Liquid Glass UI (github.com/bilalgursen/liquid-glass, MIT, Copyright (c) 2026
@@ -105,14 +104,10 @@ fun GlassAlertDialog(
     if (!lens) TrackOverlay()
     val reduced = HahoTheme.motion.reduced
     val host = LocalView.current
-    var snapshot by remember { mutableStateOf<PageSnapshot?>(null) }
-    var ready by remember { mutableStateOf(!lens) }
-    if (lens) {
-        LaunchedEffect(host) {
-            snapshot = withTimeoutOrNull(300) { capturePage(host) }
-            ready = true
-        }
-    }
+    // Live: the glass re-pictures the page whenever it draws a new frame behind the dialog.
+    val live = rememberLivePageSnapshot(host, enabled = lens)
+    val snapshot = live.snapshot.value
+    val ready = live.ready.value
     Dialog(
         onDismissRequest = onDismissRequest,
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
@@ -133,7 +128,8 @@ fun GlassAlertDialog(
         val shape = RoundedCornerShape(GlassDialogCorner)
         val dark = HahoTheme.isDark
         val g = Glass.colors
-        val painter = remember(snapshot) {
+        // One shader for the dialog's life; each new picture is swapped in.
+        val painter = remember(snapshot != null) {
             val s = snapshot
             if (s != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) runCatching { LiquidGlassPainter(s) }.onFailure { android.util.Log.w("LiquidGlass", "glass shader failed, opaque pane instead", it) }.getOrNull() else null
         }
@@ -167,6 +163,8 @@ fun GlassAlertDialog(
             ) {
                 val glass = if (painter != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                     Modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawBehind {
+                        // Read in the draw phase: a new picture redraws the pane without recomposing.
+                        live.snapshot.value?.let { painter.update(it) }
                         with(painter) { drawGlass(LiquidGlassMaterial.Dialog, dark, GlassDialogCorner.toPx(), paneOnScreen, scale.value) }
                     }
                 } else {

@@ -43,6 +43,14 @@ object GlassTuning {
     const val DefaultTint = 0.58f
     var tint by mutableFloatStateOf(DefaultTint)
 
+    /**
+     * Cards as full glass: blur and the bent rim over the page behind ([glassCardSurface]). Off by
+     * default: the page behind a card is a still, smooth glow, so it costs frames (15% janky on Settings,
+     * 8 Dec) for little to see. A Glass lab switch so the owner can judge it on the phone (9 Dec 2026).
+     */
+    const val DefaultCardGlass = false
+    var cardGlass by mutableStateOf(DefaultCardGlass)
+
     /** The lit edge for the current values. */
     fun edge(): Highlight = Highlight(width = edgeWidth.dp, blurRadius = (edgeWidth / 2f).dp, alpha = edgeAlpha)
 
@@ -55,5 +63,6 @@ object GlassTuning {
         lensAmount = DefaultLensAmount
         blur = DefaultBlur
         tint = DefaultTint
+        cardGlass = DefaultCardGlass
     }
 }
