@@ -344,14 +344,15 @@ internal fun ForbiddenPill(title: String, trailing: String?, modifier: Modifier 
     val colors = MaterialTheme.colorScheme
     val stacked = isLargeFontScale()
     val shape = MaterialTheme.shapes.extraLarge
-    // Glass like the other cards (owner, 9 Dec 2026), tinted with the error container; opaque on SOLID.
+    // Glass like the other cards (owner, 9 Dec 2026), tinted with the error container. Where glass is
+    // off (SOLID tier) it keeps the old flat 0.4 tint: the full container was a heavy red in dark mode.
     val tint = colors.errorContainer
     // The info button's 48 dp touch box already holds 12 dp around its 24 dp icon, so the end padding
     // drops by that much and the icon sits as far from the edge as the block icon at the start.
     val endPad = if (end != null) HahoTheme.spacing.md - (HahoTheme.dimens.minTouchTarget - HahoTheme.dimens.icon) / 2 else HahoTheme.spacing.md
     Surface(
         shape = shape,
-        color = glassCardContainer(tint),
+        color = glassCardContainer(tint.copy(alpha = 0.4f)),
         contentColor = colors.onErrorContainer,
         modifier = modifier.padding(vertical = 5.dp).fillMaxWidth().glassCardSurface(shape, tint),
     ) {
