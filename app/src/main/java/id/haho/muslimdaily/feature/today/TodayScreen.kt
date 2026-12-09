@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.today
 
+import id.haho.design.glass.glassIconWell
 import androidx.compose.material3.ButtonDefaults
 import id.haho.design.glass.GlassButtonKind
 import id.haho.design.glass.GlassButtonGroup
@@ -580,7 +581,7 @@ private fun TravelSuggestion(km: Int, locationName: String, actions: TodayAction
         Box {
             Column(Modifier.padding(HahoTheme.spacing.lg)) {
                 Box(
-                    Modifier.size(44.dp).clip(CircleShape).background(scheme.secondaryContainer),
+                    Modifier.size(44.dp).clip(CircleShape).background(glassIconWell(scheme)),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(painterResource(R.drawable.ic_location_on), null, tint = scheme.onSecondaryContainer)

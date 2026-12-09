@@ -1,5 +1,6 @@
 package id.haho.design.component
 
+import id.haho.design.glass.glassIconWell
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -48,7 +49,7 @@ fun EmptyState(
     ) {
         // A tonal circle behind the icon (opaque, decorative): `primary` is kept for things you tap.
         Box(
-            Modifier.size(72.dp).clip(CircleShape).background(MaterialTheme.colorScheme.secondaryContainer),
+            Modifier.size(72.dp).clip(CircleShape).background(glassIconWell(MaterialTheme.colorScheme)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
