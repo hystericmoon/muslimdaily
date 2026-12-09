@@ -2,9 +2,6 @@ package id.haho.muslimdaily.feature.salat
 
 import id.haho.design.glass.dockBottom
 import id.haho.design.glass.headerTop
-import id.haho.design.glass.cardGlassActive
-import id.haho.design.glass.glassCardSurface
-import androidx.compose.ui.graphics.RectangleShape
 import id.haho.design.component.isLargeFontScale
 import id.haho.design.glass.GlassButtonGroup
 import androidx.compose.animation.core.animateFloatAsState
@@ -20,9 +17,9 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.zIndex
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.layout.layout
 import id.haho.design.component.ExpressiveScreen
-import id.haho.design.glass.Glass
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -219,6 +216,18 @@ fun SalatScreen(
 ) {
     var placesOpen by rememberSaveable { mutableStateOf(initialPlaceSheet) }
     var sheetFor by rememberSaveable { mutableStateOf(initialSheet) }
+    val listState = rememberLazyListState(initialFirstVisibleItemIndex = initialScrollItem)
+    val tools = salatTools(tiles, actions)
+    val motion = HahoTheme.motion
+    // Scroll-driven 0..1; the spring smooths it, and snaps when animations are off.
+    val raw by remember {
+        derivedStateOf {
+            val gridHeight = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 0 }?.size ?: 0
+            collapseProgress(listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset, gridHeight * COLLAPSE_RANGE_SHARE)
+        }
+    }
+    val progress = animateFloatAsState(raw, motion.track(), label = "salat tools collapse")
+    val collapsed by remember { derivedStateOf { raw > 0.5f } }
     ExpressiveScreen(
         title = stringResource(R.string.nav_salat),
         toastState = toastState,
@@ -226,50 +235,32 @@ fun SalatScreen(
             (state as? TodayUiState.Ready)?.let { PlaceChip(it.data) { placesOpen = true } }
             SettingsGearButton(actions.onOpenSettings)
         },
+        // The compact row sits in the header, on its glass, and grows in as the 2x2 grid scrolls away.
+        headerBelow = if (state is TodayUiState.Ready) {
+            {
+                if (progress.value > 0.01f) {
+                    ToolRow(
+                        tools,
+                        enabled = collapsed,
+                        modifier = Modifier
+                            .clipToBounds()
+                            .layout { measurable, constraints ->
+                                val p = measurable.measure(constraints)
+                                val h = (p.height * progress.value).roundToInt()
+                                layout(p.width, h) { p.placeRelativeWithLayer(0, h - p.height) { alpha = progress.value } }
+                            }
+                            .then(if (collapsed) Modifier else Modifier.clearAndSetSemantics {}),
+                    )
+                }
+            }
+        } else null,
     ) {
         when (state) {
             TodayUiState.Loading -> Unit
             TodayUiState.NoLocation -> NoLocation(actions)
             is TodayUiState.Ready -> {
                 val focus = remember { FocusRequester() }
-                val listState = rememberLazyListState(initialFirstVisibleItemIndex = initialScrollItem)
-                val tools = salatTools(tiles, actions)
-                val motion = HahoTheme.motion
-                // Scroll-driven 0..1; the spring smooths it, and snaps when animations are off.
-                val raw by remember {
-                    derivedStateOf {
-                        val gridHeight = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 0 }?.size ?: 0
-                        collapseProgress(listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset, gridHeight * COLLAPSE_RANGE_SHARE)
-                    }
-                }
-                val progress = animateFloatAsState(raw, motion.track(), label = "salat tools collapse")
-                val collapsed by remember { derivedStateOf { raw > 0.5f } }
                 Box(Modifier.fillMaxSize()) {
-                    // The compact row floats over the list; the 2x2 grid (the list's first item) fades out as it fills in.
-                    if (progress.value > 0.01f) {
-                        ToolRow(
-                            tools,
-                            enabled = collapsed,
-                            modifier = Modifier
-                                .align(Alignment.TopCenter)
-                                .zIndex(1f)
-                                .padding(top = headerTop())
-                                .graphicsLayer {
-                                    alpha = progress.value
-                                    translationY = (progress.value - 1f) * 12.dp.toPx()
-                                }
-                                // A header inside the content cannot sample the list, so as glass it samples the
-                                // page background (like a card); opaque chrome on the SOLID tier.
-                                .then(
-                                    if (cardGlassActive()) {
-                                        Modifier.glassCardSurface(RectangleShape, MaterialTheme.colorScheme.surfaceContainer, elevation = 2.dp, blur = true)
-                                    } else {
-                                        Modifier.background(Glass.colors.chrome)
-                                    },
-                                )
-                                .then(if (collapsed) Modifier else Modifier.clearAndSetSemantics {}),
-                        )
-                    }
                     LazyColumn(
                         Modifier.fillMaxSize(),
                         state = listState,

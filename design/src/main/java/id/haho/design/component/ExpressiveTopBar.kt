@@ -42,6 +42,7 @@ import id.haho.design.R
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.ui.zIndex
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.CompositionLocalProvider
@@ -181,6 +182,12 @@ fun ExpressiveScreen(
     floatingActionButton: @Composable () -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
     subtitle: String? = null,
+    /**
+     * A strip under the bar that shares the header's glass and bottom line (the Shalat tab's tool
+     * row, owner 9 Dec 2026). It does not count in [headerTop]: it floats over the list's top. On the
+     * SOLID tier it floats over the content on the chrome colour. Size it 0 tall while hidden.
+     */
+    headerBelow: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
     val scrollBehavior = rememberExpressiveScrollBehavior()
@@ -200,6 +207,11 @@ fun ExpressiveScreen(
                     )
                 }
                 Box(Modifier.weight(1f).fillMaxWidth()) { content() }
+            }
+            if (!glass && headerBelow != null) {
+                Box(Modifier.align(Alignment.TopCenter).widthIn(max = HahoTheme.dimens.maxContentWidth).fillMaxWidth().zIndex(1f).background(Glass.colors.chrome)) {
+                    headerBelow()
+                }
             }
         }
     }
@@ -247,7 +259,7 @@ fun ExpressiveScreen(
                 ) { padding -> body(padding, false) }
             }
         }
-        Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().onSizeChanged { headerPx = it.height }) {
+        Box(Modifier.align(Alignment.TopCenter).fillMaxWidth()) {
             Box(
                 Modifier
                     .matchParentSize()
@@ -257,6 +269,7 @@ fun ExpressiveScreen(
                 Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(1.dp).background(glassRim(dark)))
             }
             Column {
+                Column(Modifier.onSizeChanged { headerPx = it.height }) {
                 ExpressiveTopBar(
                     title = title,
                     subtitle = subtitle,
@@ -274,6 +287,8 @@ fun ExpressiveScreen(
                         modifier = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter),
                     )
                 }
+                }
+                headerBelow?.let { Box(Modifier.align(Alignment.CenterHorizontally).widthIn(max = HahoTheme.dimens.maxContentWidth).fillMaxWidth()) { it() } }
             }
         }
     }
