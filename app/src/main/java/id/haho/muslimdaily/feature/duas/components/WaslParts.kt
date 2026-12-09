@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.duas.components
 
+import id.haho.design.glass.glassIconWell
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -68,7 +69,8 @@ fun IconTile(@DrawableRes icon: Int, modifier: Modifier = Modifier) {
     Box(
         modifier
             .size(40.dp)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.medium),
+            // Light mode: white, like the glass around it (owner, 9 Dec 2026).
+            .background(glassIconWell(MaterialTheme.colorScheme, MaterialTheme.colorScheme.surfaceContainerHigh), MaterialTheme.shapes.medium),
         contentAlignment = Alignment.Center,
     ) {
         Icon(painterResource(icon), null, tint = MaterialTheme.colorScheme.primary)

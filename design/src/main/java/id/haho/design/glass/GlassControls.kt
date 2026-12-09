@@ -132,10 +132,10 @@ private fun DrawScope.drawLens(cx: Float, cy: Float, g: LensGeo, shadowSoft: Flo
     val sz = Size(hx * 2, hy * 2)
     val r = CornerRadius(g.radius * stretchY.coerceAtLeast(0.01f))
     if (g.shadow > 0.001f) {
-      // LENS tier: the refracting glass sits over the thumb, so the shadow stays outside its outline.
+      // The shadow stays outside the glass's outline: under see-through glass it read as a grey disc
+      // (owner, 9 Dec 2026), and on the LENS tier the refracting glass sits over the thumb.
       val keepOut = Path().apply { addRoundRect(androidx.compose.ui.geometry.RoundRect(tl.x, tl.y, tl.x + sz.width, tl.y + sz.height, r)) }
-      val clipOutside: DrawScope.(DrawScope.() -> Unit) -> Unit = { body -> if (lensMode) clipPath(keepOut, ClipOp.Difference) { body() } else body() }
-      clipOutside {
+      clipPath(keepOut, ClipOp.Difference) {
         for (i in 1..4) {
             val grow = shadowSoft * i / 4f / 2f
             drawRoundRect(
