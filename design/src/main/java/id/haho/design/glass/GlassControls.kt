@@ -124,6 +124,12 @@ private fun pressedLens(press: Float, restW: Float, restH: Float, lensW: Float, 
     )
 }
 
+/**
+ * How far a checkbox or radio cap's shadow spreads: a tight 20% at rest, the library's full shadow
+ * only while pressed. At rest the full one read as a grey smudge under the box (owner, 9 Dec 2026).
+ */
+private fun capLift(press: Float): Float = lerp(0.2f, 1f, saturate(press))
+
 /** Draws the thumb: a flat white pill at rest, clear glass (rim, highlight, soft shadow) when held. */
 private fun DrawScope.drawLens(cx: Float, cy: Float, g: LensGeo, shadowSoft: Float, shadowOffset: Float, stretchX: Float = 1f, stretchY: Float = 1f, lensMode: Boolean = false) {
     val hx = g.hx * stretchX
@@ -132,10 +138,10 @@ private fun DrawScope.drawLens(cx: Float, cy: Float, g: LensGeo, shadowSoft: Flo
     val sz = Size(hx * 2, hy * 2)
     val r = CornerRadius(g.radius * stretchY.coerceAtLeast(0.01f))
     if (g.shadow > 0.001f) {
-      // LENS tier: the refracting glass sits over the thumb, so the shadow stays outside its outline.
+      // The shadow stays outside the glass's outline: under see-through glass it read as a grey disc
+      // (owner, 9 Dec 2026), and on the LENS tier the refracting glass sits over the thumb.
       val keepOut = Path().apply { addRoundRect(androidx.compose.ui.geometry.RoundRect(tl.x, tl.y, tl.x + sz.width, tl.y + sz.height, r)) }
-      val clipOutside: DrawScope.(DrawScope.() -> Unit) -> Unit = { body -> if (lensMode) clipPath(keepOut, ClipOp.Difference) { body() } else body() }
-      clipOutside {
+      clipPath(keepOut, ClipOp.Difference) {
         for (i in 1..4) {
             val grow = shadowSoft * i / 4f / 2f
             drawRoundRect(
@@ -474,7 +480,7 @@ fun GlassCheckbox(
             val b = box.toPx()
             val u = b / CB_BOX
             val s = CB_BOX * CB_CAP * CB_SWELL / 120f
-            drawLens(size.width / 2f, size.height / 2f, capGeo(u), shadowSoft = 34f * s * u, shadowOffset = 22f * s * u, lensMode = lensMode)
+            drawLens(size.width / 2f, size.height / 2f, capGeo(u), shadowSoft = 34f * s * u * capLift(press.value), shadowOffset = 22f * s * u * capLift(press.value), lensMode = lensMode)
         }
         if (!lens) {
             Canvas(Modifier.size(box)) { drawCbBox(); drawCbCap(false) }
@@ -733,7 +739,7 @@ fun GlassRadio(
         fun DrawScope.drawRadioCap(lensMode: Boolean) {
             val u = size.toPx() / CB_BOX
             val s = CB_BOX * CB_CAP * CB_SWELL / 120f
-            drawLens(this.size.width / 2f, this.size.height / 2f, capGeo(u), shadowSoft = 34f * s * u, shadowOffset = 22f * s * u, lensMode = lensMode)
+            drawLens(this.size.width / 2f, this.size.height / 2f, capGeo(u), shadowSoft = 34f * s * u * capLift(press.value), shadowOffset = 22f * s * u * capLift(press.value), lensMode = lensMode)
         }
         if (!lens) {
             Canvas(Modifier.size(size)) { drawRadioWell(); drawRadioCap(false) }

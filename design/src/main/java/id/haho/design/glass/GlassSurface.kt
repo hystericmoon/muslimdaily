@@ -8,7 +8,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.BlurEffect
+import androidx.compose.ui.graphics.ClipOp
+import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.drawscope.clipPath
@@ -17,7 +20,6 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onPlaced
 import com.kyant.backdrop.Backdrop
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
@@ -39,6 +41,31 @@ import id.haho.design.theme.HahoTheme
 const val GlassTintAlpha = 0.78f
 
 private val Elevation = 8.dp
+
+/**
+ * A soft shadow drawn only outside [shape]. A platform shadow (`Modifier.shadow`) also darkens the
+ * area under the surface, and a see-through glass fill shows that as a grey box inside it.
+ * [elevation] sets the blur ([elevation] + 1 dp) and the drop (half of it).
+ */
+fun Modifier.outerShadow(shape: Shape, elevation: Dp, color: Color): Modifier = drawWithCache {
+    val path = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
+    val blur = (elevation + 1.dp).toPx()
+    val drop = (elevation / 2).toPx()
+    val paint = Paint().apply {
+        this.color = color
+        asFrameworkPaint().maskFilter = android.graphics.BlurMaskFilter(blur, android.graphics.BlurMaskFilter.Blur.NORMAL)
+    }
+    onDrawBehind {
+        clipPath(path, ClipOp.Difference) {
+            drawIntoCanvas { canvas ->
+                canvas.save()
+                canvas.translate(0f, drop)
+                canvas.drawPath(path, paint)
+                canvas.restore()
+            }
+        }
+    }
+}
 
 /** The rim: light is white 50% at the top fading down; dark is a flat white 14%. */
 fun glassRim(dark: Boolean): Brush =
@@ -73,7 +100,7 @@ fun Modifier.glassSurface(
 ): Modifier {
     val dark = HahoTheme.isDark
     val shadowColor = Color.Black.copy(alpha = if (dark) 0.30f else 0.14f)
-    val withShadow = this.shadow(elevation, shape, clip = false, ambientColor = shadowColor, spotColor = shadowColor)
+    val withShadow = this.outerShadow(shape, elevation, shadowColor)
     val rimModifier = if (rim) Modifier.border(1.dp, glassRim(dark), shape) else Modifier
     if (tier == GlassTier.SOLID || backdrop == null) {
         return withShadow.background(container, shape).then(rimModifier)
@@ -170,7 +197,7 @@ fun Modifier.glassCardSurface(
         val dark = HahoTheme.isDark
         val shadowColor = Color.Black.copy(alpha = if (dark) 0.30f else 0.14f)
         return this
-            .shadow(elevation, shape, clip = false, ambientColor = shadowColor, spotColor = shadowColor)
+            .outerShadow(shape, elevation, shadowColor)
             .background(tint.copy(alpha = tintAlpha), shape)
             .then(if (rim) Modifier.border(1.dp, glassRim(dark), shape) else Modifier)
     }
@@ -208,22 +235,37 @@ fun glassButtonTintAlpha(kind: GlassButtonKind): Float = when (kind) {
     GlassButtonKind.Outlined -> 0.78f
 }
 
+/** Light mode tint alpha of a glass button: see-through white, the main action a little more solid. */
+fun glassButtonLightAlpha(kind: GlassButtonKind): Float = when (kind) {
+    GlassButtonKind.Filled -> 0.72f
+    GlassButtonKind.Tonal -> 0.62f
+    GlassButtonKind.Outlined -> 0.5f
+}
+
 /** Strength of the white top highlight on glass buttons (included in GlassContrastTest). */
 const val GlassButtonHighlightAlpha = 0.10f
 
 /** Light schemes: the floating glass is white, as in Liquid Glass UI (owner, 9 Dec 2026), not the grey surface containers. */
 private fun androidx.compose.material3.ColorScheme.isLight(): Boolean = surface.luminance() > 0.5f
 
+/** Light mode: the circle or tile behind a leading icon is see-through white glass (owner, 9 Dec 2026). */
+const val GlassIconWellAlpha = 0.7f
+
+/** The circle behind a leading icon: see-through white in light mode, [dark] (a container colour) in dark mode. */
+fun glassIconWell(scheme: androidx.compose.material3.ColorScheme, dark: Color = scheme.secondaryContainer): Color =
+    if (scheme.isLight()) Color.White.copy(alpha = GlassIconWellAlpha) else dark
+
 /** The tint of floating glass (header, dock, chips): white in light mode, `surfaceContainer` in dark. */
 fun glassChromeTint(scheme: androidx.compose.material3.ColorScheme): Color =
     if (scheme.isLight()) Color.White else scheme.surfaceContainer
 
 /**
- * The tint colour of a glass button: `secondaryContainer` for the main action. The others are white
- * glass in light mode and a surface container in dark mode.
+ * The tint colour of a glass button. Light mode: every kind is see-through white glass
+ * ([glassButtonLightAlpha]; owner, 9 Dec 2026). Dark mode: `secondaryContainer` for the main action,
+ * a surface container for the others.
  */
 fun glassButtonTint(scheme: androidx.compose.material3.ColorScheme, kind: GlassButtonKind): Color = when (kind) {
-    GlassButtonKind.Filled -> scheme.secondaryContainer
+    GlassButtonKind.Filled -> if (scheme.isLight()) Color.White else scheme.secondaryContainer
     GlassButtonKind.Tonal -> if (scheme.isLight()) Color.White else scheme.surfaceContainerHighest
     GlassButtonKind.Outlined -> if (scheme.isLight()) Color.White else scheme.surfaceContainer
 }
@@ -249,9 +291,9 @@ fun Modifier.glassButtonSurface(
     val backdrop = LocalGlassBackdrop.current
     val tint = glassButtonTint(scheme, kind)
     val fade = if (enabled) 1f else 0.5f
-    val alpha = glassButtonTintAlpha(kind) * fade
+    val alpha = (if (dark) glassButtonTintAlpha(kind) else glassButtonLightAlpha(kind)) * fade
     val shadowColor = Color.Black.copy(alpha = if (dark) 0.26f else 0.10f)
-    val base = if (kind == GlassButtonKind.Outlined) this else this.shadow(2.dp, shape, clip = false, ambientColor = shadowColor, spotColor = shadowColor)
+    val base = if (kind == GlassButtonKind.Outlined) this else this.outerShadow(shape, 2.dp, shadowColor)
     val highlight = Brush.verticalGradient(
         0f to Color.White.copy(alpha = GlassButtonHighlightAlpha * fade),
         0.55f to Color.Transparent,

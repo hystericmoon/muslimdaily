@@ -1,5 +1,6 @@
 package id.haho.design.component
 
+import id.haho.design.glass.glassIconWell
 import id.haho.design.glass.GlassRadio
 import id.haho.design.glass.glassSegmentedColors
 import id.haho.design.theme.SquircleShape
@@ -134,7 +135,7 @@ private fun GroupCaption(text: String, modifier: Modifier = Modifier) {
 @Composable
 private fun IconBadge(@DrawableRes icon: Int) {
     Box(
-        Modifier.size(40.dp).clip(CircleShape).background(MaterialTheme.colorScheme.secondaryContainer),
+        Modifier.size(40.dp).clip(CircleShape).background(glassIconWell(MaterialTheme.colorScheme)),
         contentAlignment = Alignment.Center,
     ) {
         Icon(painterResource(icon), null, tint = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.size(HahoTheme.dimens.icon))
