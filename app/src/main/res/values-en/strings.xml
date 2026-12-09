@@ -1071,6 +1071,7 @@
         <item>Today: a new header with the Adwam name, and a new distance card when you are far from home.</item>
         <item>Prayer: the tools row blends into the header, and the monthly timetable highlights today with rounded ends.</item>
         <item>Methodology: sections fold open and closed.</item>
+        <item>Fixes: the play and pause button in the dua player and the Build tab in Memorize work again, and changing the language no longer flashes black.</item>
     </string-array>
     <string-array name="whats_new_1_30_1">
         <item>Clearer glass on Android 13 and newer: richer colour behind it, a soft lit edge, a deeper bend at the rim and a thin rainbow fringe.</item>

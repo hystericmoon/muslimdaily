@@ -1053,6 +1053,7 @@
         <item>Hari ini: header baru dengan nama Adwam, dan kartu jarak baru saat Anda jauh dari rumah.</item>
         <item>Shalat: baris alat menyatu dengan header, dan jadwal bulanan menyorot hari ini dengan ujung membulat.</item>
         <item>Metodologi: bagian dapat dibuka dan ditutup.</item>
+        <item>Perbaikan: tombol putar dan jeda di pemutar doa serta tab Bangun di Hafalan berfungsi lagi, dan mengganti bahasa tidak lagi berkedip hitam.</item>
     </string-array>
     <string-array name="whats_new_1_30_1">
         <item>Kaca lebih jernih di Android 13 ke atas: warna di baliknya lebih kaya, tepi bercahaya lembut, lengkung tepi lebih dalam, dan garis pelangi tipis.</item>
