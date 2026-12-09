@@ -76,6 +76,7 @@ class DockTest {
 
     @Test fun focusRoutesIncludeTheDuaPage() {
         org.junit.Assert.assertTrue(DuaDetailRoute::class in immersiveRoutes)
-        org.junit.Assert.assertTrue(EventRoute::class !in immersiveRoutes)
+        // The occasion page hides the dock too: its floating start button takes that place (owner, 9 Dec 2026).
+        org.junit.Assert.assertTrue(EventRoute::class in immersiveRoutes)
     }
 }
