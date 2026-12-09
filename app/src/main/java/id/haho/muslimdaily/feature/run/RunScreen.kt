@@ -584,8 +584,10 @@ private fun RunCard(state: RunUiState, page: Int, actions: RunActions, barHeight
         val xl = HahoTheme.spacing.xl
         Column(Modifier.fillMaxSize().padding(start = xl, top = xl, end = xl, bottom = if (pinRecall) barHeight + xl else 0.dp)) {
             val scroll = rememberScrollState()
-            // The text scrolls to the phrase that plays, on next, previous and as the audio moves on.
-            val follow = rememberFollowPhrase(scroll, if (isCurrent) playback.activePhrase else -1)
+            // The text scrolls to the phrase that plays, on next, previous and as the audio moves on. Unless
+            // the answers are pinned, the text runs under the bar, so the bar's height is left out of the
+            // window: a phrase behind it counts as out of view (owner, 9 Dec 2026: it never scrolled).
+            val follow = rememberFollowPhrase(scroll, if (isCurrent) playback.activePhrase else -1, if (pinRecall) 0.dp else barHeight)
             Column(
                 Modifier.weight(1f).then(follow.viewportModifier).verticalScroll(scroll),
                 verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.lg),
