@@ -1065,6 +1065,13 @@
     <string name="whats_new_ok">OK</string>
     <string name="whats_new_settings">What\'s new</string>
     <string name="whats_new_settings_summary">Changes in this version</string>
+    <string-array name="whats_new_1_31_0">
+        <item>The fasting calendar is easier to browse: one clear mark for each kind of day, a Today button, swipe between months, day details right in the calendar, and each kind of fast listed once.</item>
+        <item>Liquid glass everywhere: dialogs show the live page behind them, glass is white in light mode, and the switch, checkbox and radio button match the glass reference.</item>
+        <item>Today: a new header with the Adwam name, and a new distance card when you are far from home.</item>
+        <item>Prayer: the tools row blends into the header, and the monthly timetable highlights today with rounded ends.</item>
+        <item>Methodology: sections fold open and closed.</item>
+    </string-array>
     <string-array name="whats_new_1_30_1">
         <item>Clearer glass on Android 13 and newer: richer colour behind it, a soft lit edge, a deeper bend at the rim and a thin rainbow fringe.</item>
         <item>Glass sliders now show a white thumb on every phone.</item>
