@@ -1047,6 +1047,14 @@
     <string name="whats_new_ok">Oke</string>
     <string name="whats_new_settings">Apa yang baru</string>
     <string name="whats_new_settings_summary">Perubahan di versi ini</string>
+    <string-array name="whats_new_1_31_0">
+        <item>Kalender puasa lebih mudah dijelajahi: satu tanda jelas untuk tiap jenis hari, tombol Hari ini, geser antarbulan, rincian hari langsung di kalender, dan tiap jenis puasa tercantum sekali.</item>
+        <item>Kaca cair di mana-mana: dialog menampilkan halaman di belakangnya secara langsung, kaca putih di mode terang, dan sakelar, kotak centang, serta tombol pilihan mengikuti tampilan kaca acuan.</item>
+        <item>Hari ini: header baru dengan nama Adwam, dan kartu jarak baru saat Anda jauh dari rumah.</item>
+        <item>Shalat: baris alat menyatu dengan header, dan jadwal bulanan menyorot hari ini dengan ujung membulat.</item>
+        <item>Metodologi: bagian dapat dibuka dan ditutup.</item>
+        <item>Perbaikan: tombol putar dan jeda di pemutar doa serta tab Bangun di Hafalan berfungsi lagi, dan mengganti bahasa tidak lagi berkedip hitam.</item>
+    </string-array>
     <string-array name="whats_new_1_30_1">
         <item>Kaca lebih jernih di Android 13 ke atas: warna di baliknya lebih kaya, tepi bercahaya lembut, lengkung tepi lebih dalam, dan garis pelangi tipis.</item>
         <item>Penggeser kaca kini menampilkan tombol putih di semua ponsel.</item>
