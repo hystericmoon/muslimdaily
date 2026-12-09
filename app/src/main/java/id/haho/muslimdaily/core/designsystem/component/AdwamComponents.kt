@@ -10,9 +10,6 @@ import id.haho.design.theme.HahoTheme
 import androidx.compose.material3.MaterialTheme
 import id.haho.design.glass.GlassToastState
 import id.haho.design.glass.GlassTopBarIconButton
-import id.haho.design.glass.LocalCardBackdrop
-import id.haho.design.glass.LocalGlassBackdrop
-import androidx.compose.runtime.CompositionLocalProvider
 import id.haho.design.glass.rememberGlassToastState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -89,16 +86,10 @@ fun TierBadge(tier: Tier, modifier: Modifier = Modifier) {
     }
 }
 
-/**
- * The gear in the title bar of each tab root; it opens Settings. IconButton is a 48 dp target. In the page
- * there is no glass backdrop, so a glass button draws only its flat tint; the gear samples the page
- * background (the layer the glass cards use) and gets the blur and lit edge (owner, 9 Dec 2026).
- */
+/** The gear in the title bar of each tab root; it opens Settings. IconButton is a 48 dp target. */
 @Composable
 fun SettingsGearButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    CompositionLocalProvider(LocalGlassBackdrop provides (LocalGlassBackdrop.current ?: LocalCardBackdrop.current)) {
-        GlassTopBarIconButton(onClick = onClick, modifier = modifier) {
-            Icon(painterResource(R.drawable.ic_settings), stringResource(R.string.nav_settings))
-        }
+    GlassTopBarIconButton(onClick = onClick, modifier = modifier) {
+        Icon(painterResource(R.drawable.ic_settings), stringResource(R.string.nav_settings))
     }
 }
