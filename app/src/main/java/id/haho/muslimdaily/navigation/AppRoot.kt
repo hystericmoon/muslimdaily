@@ -111,7 +111,10 @@ fun AppRoot(
     // The dock morphs away on focus screens (scale to 0.9, fade, slide 24 dp) and back.
     val morph = rememberMorph(!immersive)
     val morphing by remember { derivedStateOf { morph.progress < 0.999f } }
-    val dockShown by remember { derivedStateOf { !immersive || morph.progress > 0.001f } }
+    // Keyed on `immersive`: a plain value read inside derivedStateOf is not tracked, so without the key
+    // the first screen's value stuck, and on focus screens the faded-out dock stayed and took taps
+    // at the bottom (the dua player's play button, Memorize's Build tab; owner, 9 Dec 2026).
+    val dockShown by remember(immersive) { derivedStateOf { !immersive || morph.progress > 0.001f } }
     BoxWithConstraints(modifier) {
         // Tablets and unfolded foldables (Material's medium width and up) get the dock vertically at
         // the start edge; a bottom dock there puts the tabs far from the content and stretches them.
