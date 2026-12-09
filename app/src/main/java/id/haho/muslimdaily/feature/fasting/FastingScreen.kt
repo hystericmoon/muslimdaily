@@ -179,7 +179,11 @@ class FastingViewModel @Inject constructor(settings: SettingsRepository, private
             month = month,
             selected = FastingCalendar.day(sel, adj),
             upcoming = FastingCalendar.upcomingGroups(todayDate, adj, limit = UPCOMING_SCAN)
-                .distinctBy { run -> run.first().kinds.filter { !it.weekly } }
+                .let { runs ->
+                    // Each kind once: a run is shown only if it brings a kind not listed yet.
+                    val seen = mutableSetOf<FastKind>()
+                    runs.filter { run -> run.first().kinds.filter { !it.weekly }.let { k -> k.isNotEmpty() && seen.addAll(k) } }
+                }
                 .take(UPCOMING_KINDS),
             islamicDates = IslamicDates.upcoming(todayDate, adj, limit = 4),
         )
