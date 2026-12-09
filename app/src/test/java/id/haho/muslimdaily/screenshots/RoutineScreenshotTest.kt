@@ -33,6 +33,7 @@ import id.haho.muslimdaily.feature.settings.PrayerOffsetsContent
 import id.haho.muslimdaily.data.settings.LocationSource
 import id.haho.muslimdaily.feature.salat.PlaceChoice
 import id.haho.muslimdaily.feature.today.TodayActions
+import id.haho.muslimdaily.feature.today.TodayUiState
 import id.haho.muslimdaily.feature.today.TodayPreviewData
 import id.haho.muslimdaily.feature.today.TodayScreen
 import androidx.compose.foundation.layout.height
@@ -193,6 +194,14 @@ class RoutineScreenshotTest {
     @Config(qualifiers = "id-w400dp-h2400dp-xhdpi")
     fun todayQuiet() = captureVariants("120-today-quiet") {
         TodayScreen(TodayPreviewData.ready(at = LocalDateTime.of(2026, 10, 21, 13, 0), checked = emptySet(), progress = emptyMap()), TodayActions())
+    }
+
+    /** The distance card (Design A, 9 Dec 2026): the device is 51 km from the saved place. */
+    @Test
+    @Config(qualifiers = "id-w400dp-h2400dp-xhdpi")
+    fun todayTravelCard() = captureVariants("297-today-travel-card") {
+        val ready = TodayPreviewData.ready(at = LocalDateTime.of(2026, 10, 21, 13, 0), checked = emptySet(), progress = emptyMap()) as TodayUiState.Ready
+        TodayScreen(TodayUiState.Ready(ready.data.copy(travelSuggestionKm = 51)), TodayActions())
     }
 
     private fun run(): RunUiState {

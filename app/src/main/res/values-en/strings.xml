@@ -115,6 +115,8 @@
     <string name="today_pick_city">Choose city</string>
     <string name="today_adhkar_header">Daily adhkar</string>
     <string name="today_travel_suggestion">Your device is about %1$d km from %2$s. Update the location or turn on travel mode?</string>
+    <string name="today_travel_km">%1$d km</string>
+    <string name="today_travel_from">from %1$s. Are you travelling?</string>
     <string name="today_update_location">Update location</string>
     <string name="today_enable_travel">Travel mode</string>
     <string name="today_dismiss">Dismiss</string>
