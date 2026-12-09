@@ -7,15 +7,17 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 9 Dec 2026, afternoon WIB (1.31.0 released; owner checked the fixes on the A55).
+Last updated: 9 Dec 2026, evening WIB (A55 glass round merged as #402, NOT released; next PR `claude/full-glass-cards` open).
 
 ## In flight
 
-- **1.30.1 shipped 8 Dec** (glass in the owner's Glass lab values; history "Shipped"). 1.30.0 shipped earlier the same day.
 - **Glass is the owner's top priority** ("really obsessed with liquid glass", 8 Dec): match liquidglass.onemorethink.dev as closely as Android allows. Port notes and reference values: `docs/liquid-glass-port.md`.
   - Live values: `design/.../glass/GlassTuning.kt` (owner's numbers since #383). Hidden **Settings > Glass lab** (sideload only, `GlassLabRoute`) changes them live; nothing saved. To take new numbers: read them off the phone with `adb shell uiautomator dump` and set the defaults.
-  - Tint is 0.58 by the owner's choice (8 Dec), below the old 0.78 text floor; input fields keep 0.78. Watch text contrast on cards (WCAG AA).
+  - Tint is 0.58 by the owner's choice (8 Dec). Card text measured AA at 0.58 over the page and glow in all 15 themes, light and dark (9 Dec; lowest: primary 4.65 on RED light, onSurfaceVariant 5.11 MONOCHROME dark). GlassContrastTest does not cover cards yet: a cheap guard to add. Input fields keep 0.78.
   - **1.31.0 shipped 9 Dec** (all glass gaps #387-#401; history "Shipped"). Light mode glass is see-through white; shadows stay outside glass (`outerShadow`).
+  - **Merged after 1.31.0, NOT released (ship as 1.31.1 or 1.32.0)**: #402: note info button without circle (card's colour); Today dhikr card "Lihat daftar" white glass, main glass button mixes 0.22 primary in light mode (`GlassMainButtonPrimaryMix`); travel mode its own card in the places sheet; Run: dua card runs under the glass bar; occasion page (`EventRoute`) is immersive (no dock) with a floating Lg "Mulai baca" glass button in `GlassBarHost`; dua share image has the Adwam mark + github.io link, share text has "Unduh Adwam: <link>" (`share_download`); crash fix "Padding must be non-negative" (`GlassActionButton` spring below 0); report/diagnostics email start the mailto intent directly (chooser showed "No apps can perform this action"). All seen on the A55; the owner confirmed the update crash is fixed.
+  - **Open PR branch `claude/full-glass-cards`** (on top of #402): full glass cards ON by default (`DefaultCardGlass`; costs frames, 15% janky on Settings 8 Dec) and a thin primary border on main glass buttons in light mode (`GlassMainButtonBorderAlpha` 0.35; the glow melted the edge). Both on the A55; the border not yet judged by the owner.
+  - Checked on the A55 9 Dec: switch knob after flips (#396) and Methodology fold-out (#395) pass.
   - Still not 1:1, by platform: Android 12 blurs but never bends; Android 8-11 is solid.
   - TalkBack by ear not done (owner or a person).
   - Owner's notes: `notes-1-30-0.md` in the owner's project folder. Audit: `docs/audit-1-30-0.md` (P0/P1 fixed in #382).
@@ -30,8 +32,9 @@ Last updated: 9 Dec 2026, afternoon WIB (1.31.0 released; owner checked the fixe
 
 ## Next work
 
-1. Ask the owner what to tune next in the glass (compare with liquidglass.onemorethink.dev on the A55).
-2. Owner's phone check of 1.29.0 (the Wasl restyle of all screens, Travel mode in the place chip, reading-screen button at large text); the owner brings screenshots and comments, fixes go in 1.29.1. Then the outstanding 1.28.0, 1.27.0 and 1.25.0 items above.
+1. Owner judges the main-button border on the A55; then merge `claude/full-glass-cards` (PR) and release (say the version first; versionCode 78).
+2. Ask the owner what to tune next in the glass (compare with liquidglass.onemorethink.dev on the A55). Smoothness with full glass cards on the Redmi (second phone) is unchecked.
+3. Owner's phone check of 1.29.0 (the Wasl restyle of all screens, Travel mode in the place chip, reading-screen button at large text); the owner brings screenshots and comments, fixes go in 1.29.1. Then the outstanding 1.28.0, 1.27.0 and 1.25.0 items above.
 
 ## Promo campaign (6 Nov)
 
@@ -54,7 +57,7 @@ Not to do: the Wear OS app (owner, 31 Oct); deleting count notes inside duas (af
 - **Opus (owner, 3 Dec)**: the owner asked to move to Opus for the overhaul. The 16 Nov "no Opus budget" note is lifted for this work; ask before assuming it for other work.
 - **CI (#350)**: on same-repo PRs android.yml records the screenshots, commits them as "Record screenshots on CI [skip ci]" and sets a "CI" status on that commit; main, manual and fork runs verify. Robolectric runs offline (pinned android-all jar). screenshots.yml is gone.
 - **Screenshots**: CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR. Push nothing to the branch while CI runs (pull first).
-- Last session: local Mac, 9 Dec: glass gaps closed, PRs #390-#401, 1.31.0 shipped. Before: local Mac, 8 Dec evening: What's New on #348, audit, Android 12 check. Before: local_e90ddfde-7fb6-4ef0-9920-99d1f20249af (local Mac, 7-8 Dec): 1.30.0 polish, PRs #372-#379. Before: session_01W2ZFMsFLyhveJYKUstp4CY (5 Nov-7 Dec): 1.14.0 to 1.29.0 (PRs #314-#331). Older ids: history, "Sessions (archive)".
+- Last session: local Mac, 9 Dec evening: A55 glass round #402, full glass cards PR. Before: local Mac, 9 Dec: glass gaps closed, PRs #390-#401, 1.31.0 shipped. Before: local Mac, 8 Dec evening: What's New on #348, audit, Android 12 check. Before: local_e90ddfde-7fb6-4ef0-9920-99d1f20249af (local Mac, 7-8 Dec): 1.30.0 polish, PRs #372-#379. Before: session_01W2ZFMsFLyhveJYKUstp4CY (5 Nov-7 Dec): 1.14.0 to 1.29.0 (PRs #314-#331). Older ids: history, "Sessions (archive)".
 
 ## Session setup (cloud)
 
