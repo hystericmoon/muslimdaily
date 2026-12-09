@@ -292,7 +292,10 @@ fun Modifier.glassButtonSurface(
 ): Modifier {
     val scheme = MaterialTheme.colorScheme
     val dark = HahoTheme.isDark
-    val backdrop = LocalGlassBackdrop.current
+    // In a bar or the dock the button samples what scrolls behind it. On the page there is no such layer, so
+    // it samples the page background, the layer the glass cards use: without it a page button drew only
+    // its flat tint, with no blur or lit edge (owner, 9 Dec 2026: make them like the bar's button).
+    val backdrop = LocalGlassBackdrop.current ?: LocalCardBackdrop.current
     val tint = glassButtonTint(scheme, kind)
     val fade = if (enabled) 1f else 0.5f
     val alpha = (if (dark) glassButtonTintAlpha(kind) else glassButtonLightAlpha(kind)) * fade
