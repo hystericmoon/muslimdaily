@@ -263,6 +263,9 @@ fun glassChromeTint(scheme: androidx.compose.material3.ColorScheme): Color =
 /** Light mode: how much of the primary colour the main glass button takes, so it stands out from the white ones (owner, 9 Dec 2026). */
 const val GlassMainButtonPrimaryMix = 0.22f
 
+/** Light mode: a thin primary border on the main glass button, so its edge does not melt into a card's glow (owner, 9 Dec 2026). */
+const val GlassMainButtonBorderAlpha = 0.35f
+
 /**
  * The tint colour of a glass button. Light mode: every kind is see-through white glass
  * ([glassButtonLightAlpha]; owner, 9 Dec 2026). Dark mode: `secondaryContainer` for the main action,
@@ -326,7 +329,12 @@ fun Modifier.glassButtonSurface(
         )
     }
     val litEdge = tier == GlassTier.LENS && backdrop != null
-    return surfaced.background(highlight, shape).then(if (litEdge) Modifier else rimModifier)
+    val mainEdge = if (!dark && kind == GlassButtonKind.Filled) {
+        Modifier.border(1.dp, scheme.primary.copy(alpha = GlassMainButtonBorderAlpha * fade), shape)
+    } else {
+        Modifier
+    }
+    return surfaced.background(highlight, shape).then(if (litEdge) Modifier else rimModifier).then(mainEdge)
 }
 
 /**
