@@ -507,8 +507,13 @@ private fun DockTab(
     }
 }
 
-/** The soft halo around the lens, in `primary` at 12%: a round glow, or a pill behind a lens that holds a label. */
-private fun Modifier.dockHalo(primary: Color): Modifier = drawBehind {
+/** The soft halo around the lens, in `primary` at 12% (dark mode; light mode gets a white bed): a round glow, or a pill behind a lens that holds a label. */
+private fun Modifier.dockHalo(primary: Color, dark: Boolean): Modifier = drawBehind {
+    // Light mode: a near-white bed under the lens (the lens itself only bends the icons).
+    if (!dark) {
+        drawRoundRect(Color.White.copy(alpha = LightLensWhite), cornerRadius = CornerRadius(size.height / 2f))
+        return@drawBehind
+    }
     if (size.width > size.height * 1.05f) {
         drawRoundRect(primary.copy(alpha = 0.12f), cornerRadius = CornerRadius(size.height / 2f))
     } else {
@@ -523,6 +528,9 @@ private fun Modifier.dockHalo(primary: Color): Modifier = drawBehind {
         )
     }
 }
+
+/** Light mode: the lens sits on near-white, so the selected tab reads white on the dock, not grey. */
+private const val LightLensWhite = 0.85f
 
 private fun rimBrush() = Brush.verticalGradient(listOf(Color.White.copy(alpha = RimAlpha), Color.White.copy(alpha = 0.08f)))
 
@@ -540,10 +548,10 @@ private fun DockLens(tier: GlassTier, horizontal: Boolean, extent: Dp, lensBlock
     val colors = MaterialTheme.colorScheme
     val fill = when (tier) {
         GlassTier.SOLID -> colors.secondaryContainer
-        else -> Color.White.copy(alpha = if (HahoTheme.isDark) 0.12f else 0.45f)
+        else -> Color.White.copy(alpha = if (HahoTheme.isDark) 0.12f else LightLensWhite)
     }
     Box(Modifier.lensSlot(horizontal, extent)) {
-        Box(Modifier.align(Alignment.Center).size(lensWidth(horizontal, extent), DockDefaults.LensSize).graphicsLayer(lensBlock).dockHalo(colors.primary))
+        Box(Modifier.align(Alignment.Center).size(lensWidth(horizontal, extent), DockDefaults.LensSize).graphicsLayer(lensBlock).dockHalo(colors.primary, HahoTheme.isDark))
         Box(
             Modifier
                 .align(Alignment.Center)
@@ -567,7 +575,7 @@ private fun DockLensGlass(backdrop: com.kyant.backdrop.backdrops.LayerBackdrop, 
     val dispersion = GlassTuning.dispersion
     val edge = GlassTuning.edge()
     Box(Modifier.lensSlot(horizontal, extent)) {
-        Box(Modifier.align(Alignment.Center).size(lensWidth(horizontal, extent), DockDefaults.LensSize).graphicsLayer(lensBlock).dockHalo(colors.primary))
+        Box(Modifier.align(Alignment.Center).size(lensWidth(horizontal, extent), DockDefaults.LensSize).graphicsLayer(lensBlock).dockHalo(colors.primary, HahoTheme.isDark))
         Box(
             Modifier
                 .align(Alignment.Center)
