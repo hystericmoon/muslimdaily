@@ -16,7 +16,11 @@ Last updated: 9 Dec 2026, evening WIB (A55 glass round merged as #402, NOT relea
   - Tint is 0.58 by the owner's choice (8 Dec). Card text measured AA at 0.58 over the page and glow in all 15 themes, light and dark (9 Dec; lowest: primary 4.65 on RED light, onSurfaceVariant 5.11 MONOCHROME dark). GlassContrastTest does not cover cards yet: a cheap guard to add. Input fields keep 0.78.
   - **1.31.0 shipped 9 Dec** (all glass gaps #387-#401; history "Shipped"). Light mode glass is see-through white; shadows stay outside glass (`outerShadow`).
   - **Merged after 1.31.0, NOT released (ship as 1.31.1 or 1.32.0)**: #402: note info button without circle (card's colour); Today dhikr card "Lihat daftar" white glass, main glass button mixes 0.22 primary in light mode (`GlassMainButtonPrimaryMix`); travel mode its own card in the places sheet; Run: dua card runs under the glass bar; occasion page (`EventRoute`) is immersive (no dock) with a floating Lg "Mulai baca" glass button in `GlassBarHost`; dua share image has the Adwam mark + github.io link, share text has "Unduh Adwam: <link>" (`share_download`); crash fix "Padding must be non-negative" (`GlassActionButton` spring below 0); report/diagnostics email start the mailto intent directly (chooser showed "No apps can perform this action"). All seen on the A55; the owner confirmed the update crash is fixed.
-  - **Open PR branch `claude/full-glass-cards`** (on top of #402): full glass cards ON by default (`DefaultCardGlass`; costs frames, 15% janky on Settings 8 Dec) and a thin primary border on main glass buttons in light mode (`GlassMainButtonBorderAlpha` 0.35; the glow melted the edge). Both on the A55; the border not yet judged by the owner.
+  - **Open PR #403 `claude/full-glass-cards`** (on top of #402): full glass cards ON by default (`DefaultCardGlass`; costs frames, 15% janky on Settings 8 Dec) and a thin pale border on main glass buttons in light mode (white + 0.2 primary at 0.9, `GlassMainButtonBorderMix`; primary at 0.35 was "too dark, too green"). Pale border on the A55, not yet judged.
+  - **Owner's open notes (9 Dec evening, screenshots in chat), not started**:
+    1. Forbidden-time strip (`ForbiddenPill`, TodayTimeline.kt, `ProhibitedNowStrip`): left and right padding look unequal (the info button's 48 dp touch box adds space on the right). Balance them.
+    2. Same strip: make it see-through glass like the other cards (now `errorContainer` at 0.4 alpha, flat).
+    3. Main glass button with an icon ("▷ Mulai", e.g. Today cards): top, right and bottom padding look unequal around the label. Check `GlassButtonFrame` / content padding with a leading icon.
   - Checked on the A55 9 Dec: switch knob after flips (#396) and Methodology fold-out (#395) pass.
   - Still not 1:1, by platform: Android 12 blurs but never bends; Android 8-11 is solid.
   - TalkBack by ear not done (owner or a person).
@@ -32,7 +36,7 @@ Last updated: 9 Dec 2026, evening WIB (A55 glass round merged as #402, NOT relea
 
 ## Next work
 
-1. Owner judges the main-button border on the A55; then merge `claude/full-glass-cards` (PR) and release (say the version first; versionCode 78).
+1. Do the three owner notes above on #403's branch; owner judges the pale border; then merge #403 and release (say the version first; versionCode 78).
 2. Ask the owner what to tune next in the glass (compare with liquidglass.onemorethink.dev on the A55). Smoothness with full glass cards on the Redmi (second phone) is unchecked.
 3. Owner's phone check of 1.29.0 (the Wasl restyle of all screens, Travel mode in the place chip, reading-screen button at large text); the owner brings screenshots and comments, fixes go in 1.29.1. Then the outstanding 1.28.0, 1.27.0 and 1.25.0 items above.
 
