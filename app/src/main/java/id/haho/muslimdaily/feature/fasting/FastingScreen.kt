@@ -24,15 +24,24 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.input.pointer.pointerInput
+import id.haho.design.glass.GlassAlertDialog
+import id.haho.design.glass.GlassButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -145,8 +154,11 @@ data class FastingUiState(
     val islamicDates: List<IslamicDay> = emptyList(),
 )
 
+private const val UPCOMING_SCAN = 40
+private const val UPCOMING_KINDS = 6
+
 @HiltViewModel
-class FastingViewModel @Inject constructor(settings: SettingsRepository, clock: Clock) : ViewModel() {
+class FastingViewModel @Inject constructor(settings: SettingsRepository, private val clock: Clock) : ViewModel() {
     private val anchor = MutableStateFlow(LocalDate.now(clock))
     private val selected = MutableStateFlow(LocalDate.now(clock))
 
@@ -166,7 +178,9 @@ class FastingViewModel @Inject constructor(settings: SettingsRepository, clock: 
             tomorrow = FastingCalendar.day(todayDate.plusDays(1), adj),
             month = month,
             selected = FastingCalendar.day(sel, adj),
-            upcoming = FastingCalendar.upcomingGroups(todayDate, adj, limit = 6),
+            upcoming = FastingCalendar.upcomingGroups(todayDate, adj, limit = UPCOMING_SCAN)
+                .distinctBy { run -> run.first().kinds.filter { !it.weekly } }
+                .take(UPCOMING_KINDS),
             islamicDates = IslamicDates.upcoming(todayDate, adj, limit = 4),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
@@ -181,6 +195,12 @@ class FastingViewModel @Inject constructor(settings: SettingsRepository, clock: 
         anchor.value = last.plusDays(1)
     }
 
+    fun goToToday() {
+        val now = LocalDate.now(clock)
+        anchor.value = now
+        selected.value = now
+    }
+
     fun select(date: LocalDate) {
         selected.value = date
     }
@@ -190,7 +210,7 @@ class FastingViewModel @Inject constructor(settings: SettingsRepository, clock: 
 fun FastingRoute(onBack: () -> Unit, viewModel: FastingViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     AdwamExpressiveScreen(title = stringResource(R.string.fasting_title), onBack = onBack) {
-        state?.let { FastingContent(it, viewModel::previousMonth, viewModel::nextMonth, viewModel::select) }
+        state?.let { FastingContent(it, viewModel::previousMonth, viewModel::nextMonth, viewModel::select, viewModel::goToToday) }
     }
 }
 
@@ -200,6 +220,7 @@ fun FastingContent(
     onPrevious: () -> Unit,
     onNext: () -> Unit,
     onSelect: (LocalDate) -> Unit,
+    onToday: () -> Unit = {},
 ) {
     val gutter = HahoTheme.dimens.screenGutter
     LazyColumn(
@@ -208,8 +229,7 @@ fun FastingContent(
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
         item { TodayCard(state.today, state.tomorrow, Modifier.padding(horizontal = gutter)) }
-        item { MonthCard(state, onPrevious, onNext, onSelect, Modifier.padding(horizontal = gutter)) }
-        item { DayDetails(state.selected, Modifier.padding(horizontal = gutter)) }
+        item { MonthCard(state, onPrevious, onNext, onSelect, onToday, Modifier.padding(horizontal = gutter)) }
         item { SectionHeader(stringResource(R.string.fasting_upcoming)) }
         item {
             ListGroup(Modifier.padding(horizontal = gutter)) {
@@ -222,12 +242,6 @@ fun FastingContent(
                 ListGroup(Modifier.padding(horizontal = gutter)) {
                     state.islamicDates.forEach { day -> custom { shape -> IslamicDateItem(day, state.today.date, shape) } }
                 }
-            }
-        }
-        item {
-            Column(Modifier.padding(horizontal = gutter), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-                InfoNote(stringResource(R.string.fasting_hijri_note))
-                InfoNote(stringResource(R.string.fasting_friday_note))
             }
         }
     }
@@ -269,6 +283,7 @@ private fun TodayCard(today: FastDay, tomorrow: FastDay, modifier: Modifier = Mo
 
 private val DAY_CELL_MIN_HEIGHT = 56.dp
 private const val ONE_LETTER_FONT_SCALE = 1.5f
+private const val SWIPE_DP = 48
 
 @Composable
 private fun MonthCard(
@@ -276,9 +291,13 @@ private fun MonthCard(
     onPrevious: () -> Unit,
     onNext: () -> Unit,
     onSelect: (LocalDate) -> Unit,
+    onToday: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    var showNotes by remember { mutableStateOf(false) }
     val first = state.month.first()
+    val onCurrentMonth = state.month.any { it.date == state.today.date }
+    val showToday = !onCurrentMonth || state.selected.date != state.today.date
     val months = stringArrayResource(R.array.hijri_months)
     val range = DateTimeFormatter.ofPattern("d MMM", AppLocale)
     WaslCard(modifier.fillMaxWidth()) {
@@ -303,6 +322,27 @@ private fun MonthCard(
                     Icon(painterResource(R.drawable.ic_chevron_right), stringResource(R.string.fasting_next_month))
                 }
             }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+                if (showToday) TextButton(onClick = onToday) { Text(stringResource(R.string.fasting_today)) }
+                IconButton(onClick = { showNotes = true }) {
+                    Icon(painterResource(R.drawable.ic_info), stringResource(R.string.fasting_notes_button))
+                }
+            }
+            val onPreviousState by rememberUpdatedState(onPrevious)
+            val onNextState by rememberUpdatedState(onNext)
+            val swipeThreshold = with(LocalDensity.current) { SWIPE_DP.dp.toPx() }
+            Column(
+                Modifier.pointerInput(swipeThreshold) {
+                    var total = 0f
+                    detectHorizontalDragGestures(
+                        onDragStart = { total = 0f },
+                        onDragEnd = {
+                            if (total > swipeThreshold) onPreviousState() else if (total < -swipeThreshold) onNextState()
+                        },
+                        onHorizontalDrag = { _, delta -> total += delta },
+                    )
+                },
+            ) {
             // Week starts on Monday, as Indonesian calendars print it.
             // From 1.5x text the three-letter names no longer fit a column ("Kam" splits), so use one letter.
             val oneLetter = LocalDensity.current.fontScale >= ONE_LETTER_FONT_SCALE
@@ -330,8 +370,24 @@ private fun MonthCard(
                     repeat(7 - week.size) { Box(Modifier.weight(1f)) }
                 }
             }
+            }
             Legend(Modifier.padding(top = HahoTheme.spacing.sm))
+            HorizontalDivider(Modifier.padding(vertical = HahoTheme.spacing.md))
+            DayDetails(state.selected, Modifier.padding(horizontal = HahoTheme.spacing.xs))
         }
+    }
+    if (showNotes) {
+        GlassAlertDialog(
+            onDismissRequest = { showNotes = false },
+            title = { Text(stringResource(R.string.fasting_notes_title)) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+                    InfoNote(stringResource(R.string.fasting_hijri_note))
+                    InfoNote(stringResource(R.string.fasting_friday_note))
+                }
+            },
+            confirmButton = { GlassButton(onClick = { showNotes = false }) { Text(stringResource(R.string.action_close)) } },
+        )
     }
 }
 
@@ -342,21 +398,20 @@ private fun DayCell(day: FastDay, isToday: Boolean, selected: Boolean, onClick: 
     val description = formatLongDate(day.date) + ", " + hijriText(day.hijri) + ". " + kindsText(day)
     val special = day.kinds.any { !it.weekly && !it.forbidden && !it.obligatory }
     val weekly = day.kinds.any { it.weekly }
-    // Forbidden days are hatched in the warm band, special fasts fill with the secondary container (primary is for taps, tertiary for today),
-    // weekly ones get a ring: three marks that differ by pattern, not only by colour.
+    // One mark per meaning: sunnah = soft fill, Monday/Thursday = dot, forbidden = red date and red dot,
+    // today = ring, selected = solid primary.
     val fill = when {
-        day.forbidden -> wasl.warnContainer
-        special -> colors.secondaryContainer
+        selected -> colors.primary
+        special && !day.forbidden -> colors.secondaryContainer
         day.ramadan -> colors.surfaceContainerHigh
         else -> Color.Transparent
     }
     val ink = when {
-        day.forbidden -> wasl.onWarnContainer
+        selected -> colors.onPrimary
+        day.forbidden -> colors.error
         special -> colors.onSecondaryContainer
-        day.ramadan -> colors.onSurface
         else -> colors.onSurface
     }
-    val hatch = wasl.warnLine
     val shape = MaterialTheme.shapes.medium
     Column(
         Modifier
@@ -364,9 +419,7 @@ private fun DayCell(day: FastDay, isToday: Boolean, selected: Boolean, onClick: 
             .padding(1.dp)
             .clip(shape)
             .background(fill)
-            .then(if (day.forbidden) Modifier.drawBehind { hatchLines(hatch) } else Modifier)
-            .then(if (selected) Modifier.background(colors.primary.copy(alpha = 0.12f)) else Modifier)
-            .then(if (isToday) Modifier.border(2.dp, colors.tertiary, shape) else if (selected) Modifier.border(2.dp, colors.primary, shape) else Modifier)
+            .then(if (isToday) Modifier.border(2.dp, colors.tertiary, shape) else Modifier)
             .selectable(selected = selected, role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) { contentDescription = description },
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -378,42 +431,19 @@ private fun DayCell(day: FastDay, isToday: Boolean, selected: Boolean, onClick: 
             fontWeight = if (isToday) FontWeight.Bold else FontWeight.SemiBold,
             color = ink,
         )
-        Text(day.hijri.day.toString(), style = MaterialTheme.typography.labelSmall, color = if (fill == Color.Transparent) colors.onSurfaceVariant else ink)
-        Row(Modifier.padding(top = 2.dp).heightIn(min = 7.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-            if (special) Dot(ink, DiamondShape)
-            if (weekly) Ring(colors.onSurfaceVariant)
+        Text(day.hijri.day.toString(), style = MaterialTheme.typography.labelSmall, color = if (fill == Color.Transparent && !day.forbidden) colors.onSurfaceVariant else ink)
+        Row(Modifier.padding(top = 2.dp).heightIn(min = 6.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            if (day.forbidden) Dot(if (selected) colors.onPrimary else colors.error)
+            else if (weekly) Dot(if (selected) colors.onPrimary else colors.onSurfaceVariant)
         }
     }
 }
 
-/** Diagonal lines over the cell, the "forbidden time" hatch of the prototype. */
-private fun DrawScope.hatchLines(color: Color) {
-    val step = 8.dp.toPx()
-    var x = -size.height
-    while (x < size.width) {
-        drawLine(color.copy(alpha = 0.55f), androidx.compose.ui.geometry.Offset(x, size.height), androidx.compose.ui.geometry.Offset(x + size.height, 0f), strokeWidth = 1.dp.toPx())
-        x += step
-    }
-}
-
-/** One mark per kind, so the kinds differ by shape and not only by colour: diamond (special), ring (weekly). */
 @Composable
-private fun Dot(color: Color, shape: Shape) = Box(Modifier.size(7.dp).clip(shape).background(color))
-
-@Composable
-private fun Ring(color: Color) = Box(Modifier.size(7.dp).border(1.5.dp, color, CircleShape))
-
-private val DiamondShape = GenericShape { size, _ ->
-    moveTo(size.width / 2f, 0f)
-    lineTo(size.width, size.height / 2f)
-    lineTo(size.width / 2f, size.height)
-    lineTo(0f, size.height / 2f)
-    close()
-}
+private fun Dot(color: Color) = Box(Modifier.size(6.dp).clip(CircleShape).background(color))
 
 @Composable
 private fun Legend(modifier: Modifier = Modifier) {
-    val wasl = HahoTheme.wasl
     val colors = MaterialTheme.colorScheme
     FlowRow(
         modifier.fillMaxWidth(),
@@ -422,20 +452,16 @@ private fun Legend(modifier: Modifier = Modifier) {
     ) {
         val swatch = Modifier.size(14.dp)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Box(swatch.clip(RoundedCornerShape(4.dp)).background(colors.secondaryContainer), contentAlignment = Alignment.Center) { Dot(colors.onSecondaryContainer, DiamondShape) }
+            Box(swatch.clip(RoundedCornerShape(4.dp)).background(colors.secondaryContainer))
             LegendText(R.string.fasting_legend_special)
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Box(swatch.border(1.5.dp, colors.onSurfaceVariant, CircleShape))
+            Box(swatch, contentAlignment = Alignment.Center) { Dot(colors.onSurfaceVariant) }
             LegendText(R.string.fasting_legend_weekly)
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            val hatch = wasl.warnLine
-            Box(
-                swatch.clip(RoundedCornerShape(4.dp)).background(wasl.warnContainer).drawBehind { hatchLines(hatch) }
-                    .border(1.dp, wasl.warnLine, RoundedCornerShape(4.dp)),
-            )
-            LegendText(R.string.fasting_legend_forbidden)
+            Box(swatch, contentAlignment = Alignment.Center) { Dot(colors.error) }
+            Text(stringResource(R.string.fasting_legend_forbidden), style = MaterialTheme.typography.labelSmall, color = colors.error)
         }
     }
 }
@@ -446,8 +472,8 @@ private fun LegendText(@StringRes res: Int) =
 
 @Composable
 private fun DayDetails(day: FastDay, modifier: Modifier = Modifier) {
-    WaslCard(modifier.fillMaxWidth()) {
-        Column(Modifier.padding(HahoTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+    run {
+        Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
             Text(formatLongDate(day.date), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             Text(hijriText(day.hijri), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (day.kinds.isEmpty()) {
@@ -510,7 +536,8 @@ private fun UpcomingItem(run: List<FastDay>, shape: Shape, onClick: () -> Unit) 
             )
         },
         supporting = {
-            Text(if (run.size > 1) formatDateRange(day.date, run.last().date) else formatLongDate(day.date) + " · " + hijriText(day.hijri))
+            val dates = if (run.size > 1) formatDateRange(day.date, run.last().date) else formatLongDate(day.date) + " · " + hijriText(day.hijri)
+            Text(if (FastKind.WHITE_DAYS in day.kinds) dates + " · " + stringResource(R.string.fasting_every_month) else dates)
         },
     )
 }
