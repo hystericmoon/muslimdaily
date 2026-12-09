@@ -17,7 +17,7 @@ Last updated: 9 Dec 2026, evening WIB (A55 glass round merged as #402, NOT relea
   - **1.31.0 shipped 9 Dec** (all glass gaps #387-#401; history "Shipped"). Light mode glass is see-through white; shadows stay outside glass (`outerShadow`).
   - **Merged after 1.31.0, NOT released (ship as 1.31.1 or 1.32.0)**: #402: note info button without circle (card's colour); Today dhikr card "Lihat daftar" white glass, main glass button mixes 0.22 primary in light mode (`GlassMainButtonPrimaryMix`); travel mode its own card in the places sheet; Run: dua card runs under the glass bar; occasion page (`EventRoute`) is immersive (no dock) with a floating Lg "Mulai baca" glass button in `GlassBarHost`; dua share image has the Adwam mark + github.io link, share text has "Unduh Adwam: <link>" (`share_download`); crash fix "Padding must be non-negative" (`GlassActionButton` spring below 0); report/diagnostics email start the mailto intent directly (chooser showed "No apps can perform this action"). All seen on the A55; the owner confirmed the update crash is fixed.
   - **Open PR #403 `claude/full-glass-cards`** (on top of #402): full glass cards ON by default (`DefaultCardGlass`; costs frames, 15% janky on Settings 8 Dec) and a thin pale border on main glass buttons in light mode (white + 0.2 primary at 0.9, `GlassMainButtonBorderMix`; primary at 0.35 was "too dark, too green"). Pale border on the A55, not yet judged.
-  - **Owner's open notes (9 Dec evening), done on #403, waiting for the A55 check**: forbidden strip (`ForbiddenPill`) is now card glass tinted `errorContainer`, and its end padding drops 12 dp when the info button is there so both icons sit ~14 dp from the edge; glass buttons with a leading icon use `GlassButtonSize.iconPadding` (Md start 10 / end 16 dp) on the "▷ Mulai" buttons (routines, library, memorize). Tonal buttons with icons (Rangkaian baru, iftar dua) left as they were.
+  - **Owner's open notes (9 Dec evening), done on #403, waiting for the A55 check**: forbidden strip (`ForbiddenPill`) is now card glass tinted `errorContainer`, and its end padding drops 12 dp when the info button is there so both icons sit ~14 dp from the edge; glass buttons with a leading icon use `GlassButtonSize.iconPadding` (Md start 8 / end 14 dp, after the A55 check) on the "▷ Mulai" buttons (routines, library, memorize). Tonal buttons with icons (Rangkaian baru, iftar dua) left as they were.
   - Checked on the A55 9 Dec: switch knob after flips (#396) and Methodology fold-out (#395) pass.
   - Still not 1:1, by platform: Android 12 blurs but never bends; Android 8-11 is solid.
   - TalkBack by ear not done (owner or a person).
@@ -33,7 +33,7 @@ Last updated: 9 Dec 2026, evening WIB (A55 glass round merged as #402, NOT relea
 
 ## Next work
 
-1. Owner checks the three notes and the pale border on the A55; then merge #403 and release (say the version first; versionCode 78).
+1. Pale main-button border removed (owner, 9 Dec: it clashed); owner re-checks Mulai padding on the A55; then merge #403 and release (say the version first; versionCode 78).
 2. Ask the owner what to tune next in the glass (compare with liquidglass.onemorethink.dev on the A55). Smoothness with full glass cards on the Redmi (second phone) is unchecked.
 3. Owner's phone check of 1.29.0 (the Wasl restyle of all screens, Travel mode in the place chip, reading-screen button at large text); the owner brings screenshots and comments, fixes go in 1.29.1. Then the outstanding 1.28.0, 1.27.0 and 1.25.0 items above.
 
