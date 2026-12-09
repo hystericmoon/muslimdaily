@@ -124,6 +124,12 @@ private fun pressedLens(press: Float, restW: Float, restH: Float, lensW: Float, 
     )
 }
 
+/**
+ * How far a checkbox or radio cap's shadow spreads: a tight 20% at rest, the library's full shadow
+ * only while pressed. At rest the full one read as a grey smudge under the box (owner, 9 Dec 2026).
+ */
+private fun capLift(press: Float): Float = lerp(0.2f, 1f, saturate(press))
+
 /** Draws the thumb: a flat white pill at rest, clear glass (rim, highlight, soft shadow) when held. */
 private fun DrawScope.drawLens(cx: Float, cy: Float, g: LensGeo, shadowSoft: Float, shadowOffset: Float, stretchX: Float = 1f, stretchY: Float = 1f, lensMode: Boolean = false) {
     val hx = g.hx * stretchX
@@ -474,7 +480,7 @@ fun GlassCheckbox(
             val b = box.toPx()
             val u = b / CB_BOX
             val s = CB_BOX * CB_CAP * CB_SWELL / 120f
-            drawLens(size.width / 2f, size.height / 2f, capGeo(u), shadowSoft = 34f * s * u, shadowOffset = 22f * s * u, lensMode = lensMode)
+            drawLens(size.width / 2f, size.height / 2f, capGeo(u), shadowSoft = 34f * s * u * capLift(press.value), shadowOffset = 22f * s * u * capLift(press.value), lensMode = lensMode)
         }
         if (!lens) {
             Canvas(Modifier.size(box)) { drawCbBox(); drawCbCap(false) }
@@ -733,7 +739,7 @@ fun GlassRadio(
         fun DrawScope.drawRadioCap(lensMode: Boolean) {
             val u = size.toPx() / CB_BOX
             val s = CB_BOX * CB_CAP * CB_SWELL / 120f
-            drawLens(this.size.width / 2f, this.size.height / 2f, capGeo(u), shadowSoft = 34f * s * u, shadowOffset = 22f * s * u, lensMode = lensMode)
+            drawLens(this.size.width / 2f, this.size.height / 2f, capGeo(u), shadowSoft = 34f * s * u * capLift(press.value), shadowOffset = 22f * s * u * capLift(press.value), lensMode = lensMode)
         }
         if (!lens) {
             Canvas(Modifier.size(size)) { drawRadioWell(); drawRadioCap(false) }
