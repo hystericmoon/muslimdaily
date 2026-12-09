@@ -372,20 +372,32 @@ private fun TodayContent(
     }
 }
 
-/** The Adwam mark (no name) at the left, the settings gear at the right. */
+/**
+ * The Adwam mark and name at the left, the settings gear at the right. The gear's glass circle
+ * (40 dp inside a 48 dp touch area) lines up with the cards' right edge: end padding = gutter - 4 dp.
+ */
 @Composable
 private fun TodayTopBar(onOpenSettings: () -> Unit, modifier: Modifier = Modifier) {
     Row(
-        modifier.fillMaxWidth().padding(start = HahoTheme.dimens.screenGutter, end = HahoTheme.spacing.xs),
+        modifier.fillMaxWidth().padding(start = HahoTheme.dimens.screenGutter, end = HahoTheme.dimens.screenGutter - 4.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(
-            painterResource(R.drawable.ic_notification),
-            stringResource(R.string.app_name),
-            Modifier.size(24.dp),
-            tint = MaterialTheme.colorScheme.onSurface,
-        )
+        Row(Modifier.semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                painterResource(R.drawable.ic_notification),
+                null,
+                Modifier.size(32.dp),
+                tint = MaterialTheme.colorScheme.onSurface,
+            )
+            Spacer(Modifier.width(HahoTheme.spacing.sm))
+            Text(
+                stringResource(R.string.app_name),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+        }
         SettingsGearButton(onOpenSettings)
     }
 }

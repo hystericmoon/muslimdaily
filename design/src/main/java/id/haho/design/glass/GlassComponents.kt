@@ -35,6 +35,9 @@ import androidx.compose.material3.SheetState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -109,6 +112,20 @@ internal fun glassButtonColors(): androidx.compose.material3.ButtonColors {
 
 internal val NoElevation @Composable get() = ButtonDefaults.buttonElevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp)
 
+/**
+ * Holds a 40 dp glass button inside its 48 dp touch area. Material's button grows its own layout to
+ * 48 dp and centres the shape in it, so glass drawn by the button's modifier covered the whole 48 dp
+ * and showed as a dark strip above and below the outline (owner, 9 Dec 2026). Here the outer box
+ * keeps the 48 dp, the button inside is only as tall as its shape, and the glass fits the shape.
+ * Taps in the 4 dp margins still reach the button (Compose widens small touch targets to 48 dp).
+ */
+@Composable
+internal fun GlassButtonFrame(modifier: Modifier, button: @Composable () -> Unit) {
+    Box(modifier.minimumInteractiveComponentSize(), contentAlignment = Alignment.Center, propagateMinConstraints = true) {
+        CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) { button() }
+    }
+}
+
 /** Primary action: a glass button with the stronger `secondaryContainer` tint. */
 @Composable
 fun GlassButton(
@@ -121,9 +138,9 @@ fun GlassButton(
 ) {
     val source = remember { MutableInteractionSource() }
     val shape = ButtonDefaults.shape
-    Button(
+    GlassButtonFrame(modifier) { Button(
         onClick = onClick,
-        modifier = modifier.heightIn(min = size.minHeight).glassButtonPress(source, shape).glassButtonSurface(shape, GlassButtonKind.Filled, enabled),
+        modifier = Modifier.heightIn(min = size.minHeight).glassButtonPress(source, shape).glassButtonSurface(shape, GlassButtonKind.Filled, enabled),
         enabled = enabled,
         shape = shape,
         colors = glassButtonColors(),
@@ -131,7 +148,7 @@ fun GlassButton(
         contentPadding = contentPadding,
         interactionSource = source,
         content = { ProvideTextStyle(size.labelStyle) { content() } },
-    )
+    ) }
 }
 
 /** Secondary action: a glass button with a surface tint. */
@@ -146,9 +163,9 @@ fun GlassTonalButton(
 ) {
     val source = remember { MutableInteractionSource() }
     val shape = ButtonDefaults.shape
-    FilledTonalButton(
+    GlassButtonFrame(modifier) { FilledTonalButton(
         onClick = onClick,
-        modifier = modifier.heightIn(min = size.minHeight).glassButtonPress(source, shape).glassButtonSurface(shape, GlassButtonKind.Tonal, enabled),
+        modifier = Modifier.heightIn(min = size.minHeight).glassButtonPress(source, shape).glassButtonSurface(shape, GlassButtonKind.Tonal, enabled),
         enabled = enabled,
         shape = shape,
         colors = glassButtonColors(),
@@ -156,7 +173,7 @@ fun GlassTonalButton(
         contentPadding = contentPadding,
         interactionSource = source,
         content = { ProvideTextStyle(size.labelStyle) { content() } },
-    )
+    ) }
 }
 
 /** Low-emphasis action: a light glass button with an outline. */
@@ -171,9 +188,9 @@ fun GlassOutlinedButton(
 ) {
     val source = remember { MutableInteractionSource() }
     val shape = ButtonDefaults.shape
-    OutlinedButton(
+    GlassButtonFrame(modifier) { OutlinedButton(
         onClick = onClick,
-        modifier = modifier.heightIn(min = size.minHeight).glassButtonPress(source, shape).glassButtonSurface(shape, GlassButtonKind.Outlined, enabled, rim = false),
+        modifier = Modifier.heightIn(min = size.minHeight).glassButtonPress(source, shape).glassButtonSurface(shape, GlassButtonKind.Outlined, enabled, rim = false),
         enabled = enabled,
         shape = shape,
         colors = glassButtonColors(),
@@ -181,7 +198,7 @@ fun GlassOutlinedButton(
         contentPadding = contentPadding,
         interactionSource = source,
         content = { ProvideTextStyle(size.labelStyle) { content() } },
-    )
+    ) }
 }
 
 /** Round primary button (play / pause, a main action): a glass icon button with the stronger tint. Size it with [modifier]. */
