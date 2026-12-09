@@ -1,5 +1,10 @@
 package id.haho.muslimdaily.feature.timetable
 
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.drawOutline
 import id.haho.design.glass.GlassTopBarIconButton
 import id.haho.design.glass.dockBottom
 import id.haho.design.glass.headerTop
@@ -403,6 +408,7 @@ private fun TimetableTable(state: TimetableUiState.Ready, time: TimeFormatter, w
     BoxWithConstraints(modifier.fillMaxWidth()) {
         // Each row ends with a small spacer; leave room for it so today's band is not cut at the right edge.
         val timeWidth = widths.time(maxWidth, HahoTheme.spacing.sm)
+        val viewport = maxWidth
         val cardColor = MaterialTheme.colorScheme.surfaceContainerLow
         Column(Modifier.horizontalScroll(scroll)) {
             Row(Modifier.clearAndSetSemantics {}, verticalAlignment = Alignment.CenterVertically) {
@@ -416,13 +422,16 @@ private fun TimetableTable(state: TimetableUiState.Ready, time: TimeFormatter, w
                 TimeHeadings(timeWidth)
             }
             // The scroll position is read inside each row's offset lambda (layout only), never in composition.
-            state.rows.forEach { row -> TimetableLine(row, state, time, dateWidth, timeWidth, scroll, cardColor) }
+            state.rows.forEachIndexed { i, row ->
+                val afterToday = i > 0 && state.rows[i - 1].date == state.today
+                TimetableLine(row, state, time, dateWidth, timeWidth, scroll, cardColor, viewport, afterToday)
+            }
         }
     }
 }
 
 @Composable
-private fun TimetableLine(row: TimetableRow, state: TimetableUiState.Ready, time: TimeFormatter, dateWidth: Dp, timeWidth: Dp, scroll: ScrollState, cardColor: Color) {
+private fun TimetableLine(row: TimetableRow, state: TimetableUiState.Ready, time: TimeFormatter, dateWidth: Dp, timeWidth: Dp, scroll: ScrollState, cardColor: Color, viewport: Dp, afterToday: Boolean) {
     val res = LocalResources.current
     val months = stringArrayResource(R.array.hijri_months)
     val isToday = row.date == state.today
@@ -437,11 +446,26 @@ private fun TimetableLine(row: TimetableRow, state: TimetableUiState.Ready, time
     }
     val weight = if (isToday) FontWeight.Bold else FontWeight.Normal
     val ink = if (isToday) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSurface
-    // Today (a "now" mark) is a rounded tertiary-container band; other rows are separated by a hairline.
-    if (!isToday) HorizontalDivider(Modifier.width(dateWidth + timeWidth * SLOTS.size + HahoTheme.spacing.sm), color = MaterialTheme.colorScheme.outlineVariant)
+    // Today (a "now" mark) is a rounded tertiary-container band; other rows are separated by a hairline
+    // (none right under the band). The band covers only the part of the row in view, so both ends stay
+    // round even when the row is wider than the card and scrolls (owner, 9 Dec 2026).
+    val band = MaterialTheme.colorScheme.tertiaryContainer
+    val bandShape = MaterialTheme.shapes.medium
+    if (!isToday && !afterToday) HorizontalDivider(Modifier.width(dateWidth + timeWidth * SLOTS.size + HahoTheme.spacing.sm), color = MaterialTheme.colorScheme.outlineVariant)
     Row(
         Modifier
-            .then(if (isToday) Modifier.clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.tertiaryContainer) else Modifier)
+            .then(
+                if (isToday) {
+                    Modifier.drawBehind {
+                        val left = scroll.value.toFloat()
+                        val width = minOf(size.width - left, viewport.toPx())
+                        val outline = bandShape.createOutline(Size(width, size.height), layoutDirection, this)
+                        translate(left = left) { drawOutline(outline, band) }
+                    }
+                } else {
+                    Modifier
+                },
+            )
             .semantics(mergeDescendants = true) { contentDescription = description }
             .heightIn(min = 48.dp)
             .padding(vertical = HahoTheme.spacing.xs),
@@ -453,7 +477,17 @@ private fun TimetableLine(row: TimetableRow, state: TimetableUiState.Ready, time
             Modifier
                 .zIndex(1f)
                 .offset { IntOffset(scroll.value, 0) }
-                .background(if (isToday) MaterialTheme.colorScheme.tertiaryContainer else cardColor)
+                // Today: the band's own rounded start, cut straight at the cell's end (times scroll under it).
+                .then(
+                    if (isToday) {
+                        Modifier.drawBehind {
+                            val outline = bandShape.createOutline(Size(size.width * 2f, size.height), layoutDirection, this)
+                            clipRect { drawOutline(outline, band) }
+                        }
+                    } else {
+                        Modifier.background(cardColor)
+                    },
+                )
                 .width(dateWidth)
                 .padding(horizontal = HahoTheme.spacing.sm),
             verticalAlignment = Alignment.CenterVertically,
