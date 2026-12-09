@@ -68,6 +68,10 @@ fun GlassLabContent() {
         LabSlider(stringResource(R.string.glass_lab_lens_amount), g.lensAmount, 0f..48f) { g.lensAmount = it }
         LabSlider(stringResource(R.string.glass_lab_blur), g.blur, 0f..40f) { g.blur = it }
         LabSlider(stringResource(R.string.glass_lab_tint), g.tint, 0.4f..1f) { g.tint = it }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.glass_lab_card_glass), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
+            GlassSwitch(checked = g.cardGlass, onCheckedChange = { g.cardGlass = it })
+        }
         GlassTonalButton(onClick = { g.reset() }) { Text(stringResource(R.string.glass_lab_reset)) }
 
         Box(Modifier.fillMaxWidth().padding(top = HahoTheme.spacing.md)) {

@@ -1439,5 +1439,6 @@
     <string name="glass_lab_lens_amount">Bend amount</string>
     <string name="glass_lab_blur">Blur</string>
     <string name="glass_lab_tint">Tint</string>
+    <string name="glass_lab_card_glass">Full glass cards (blur and bend)</string>
     <string name="glass_lab_reset">Reset</string>
 </resources>

@@ -161,7 +161,8 @@ fun Modifier.glassCardSurface(
 ): Modifier {
     val backdrop = LocalCardBackdrop.current
     if (tier == GlassTier.SOLID || backdrop == null) return this
-    if (!blur) {
+    val full = GlassTuning.cardGlass
+    if (!blur && !full) {
         // Page background only sits behind a card, and it is smooth (glow, faint grain): blurring it
         // changes nothing visible, so the card is the tint and the rim over what is already drawn, at no
         // cost. (Many blurred cards dropped frames on Settings: 15% janky against 4.7% on main.)
@@ -172,7 +173,7 @@ fun Modifier.glassCardSurface(
             .background(tint.copy(alpha = tintAlpha), shape)
             .then(if (rim) Modifier.border(1.dp, glassRim(dark), shape) else Modifier)
     }
-    return glassSurface(shape, tier, tintAlpha, GlassTuning.blur.dp, elevation, backdrop, tint, lensEnabled = CardLens, rim = rim)
+    return glassSurface(shape, tier, tintAlpha, GlassTuning.blur.dp, elevation, backdrop, tint, lensEnabled = CardLens || full, rim = rim)
 }
 
 /** Cards blur like floating glass ([GlassTuning.blur]); no edge lens on cards (cost of many lensed cards in a list). */
