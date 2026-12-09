@@ -113,6 +113,8 @@
     <string name="today_pick_city">Pilih kota</string>
     <string name="today_adhkar_header">Dzikir harian</string>
     <string name="today_travel_suggestion">Perangkat Anda sekitar %1$d km dari %2$s. Perbarui lokasi atau aktifkan mode safar?</string>
+    <string name="today_travel_km">%1$d km</string>
+    <string name="today_travel_from">dari %1$s. Sedang bepergian?</string>
     <string name="today_update_location">Perbarui lokasi</string>
     <string name="today_enable_travel">Mode safar</string>
     <string name="today_dismiss">Abaikan</string>

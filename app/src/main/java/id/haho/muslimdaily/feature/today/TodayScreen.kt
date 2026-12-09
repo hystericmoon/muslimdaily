@@ -99,6 +99,9 @@ import androidx.compose.ui.draw.clip
 import java.time.Duration
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import id.haho.design.glass.GlassButtonSize
+import id.haho.design.glass.GlassTopBarIconButton
+import id.haho.design.component.isLargeFontScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -561,26 +564,68 @@ private fun WidgetAlarmNote(actions: TodayActions, modifier: Modifier = Modifier
     }
 }
 
+/**
+ * Design A (owner, 9 Dec 2026): a pin in a tinted circle, the distance big, one short line, then
+ * "Travel mode" and "Update location" side by side at equal width (stacked at large text). Dismiss
+ * is a close button in the corner. TalkBack reads the full sentence once.
+ */
 @Composable
 private fun TravelSuggestion(km: Int, locationName: String, actions: TodayActions, modifier: Modifier = Modifier) {
+    val scheme = MaterialTheme.colorScheme
+    val sentence = stringResource(R.string.today_travel_suggestion, km, bidiIsolate(locationName))
     GlassCard(
         modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
+        shape = MaterialTheme.shapes.extraLarge,
     ) {
-        Column(Modifier.padding(HahoTheme.spacing.lg)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
-                Icon(painterResource(R.drawable.ic_travel_explore), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(stringResource(R.string.today_travel_suggestion, km, bidiIsolate(locationName)), style = MaterialTheme.typography.bodyMedium)
-            }
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm, Alignment.End),
-                modifier = Modifier.fillMaxWidth().padding(top = HahoTheme.spacing.sm),
-            ) {
-                GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = actions.onDismissTravel) { Text(stringResource(R.string.today_dismiss)) }
-                GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = actions.onEnableTravelFromSuggestion) {
-                    Text(stringResource(R.string.today_enable_travel))
+        Box {
+            Column(Modifier.padding(HahoTheme.spacing.lg)) {
+                Box(
+                    Modifier.size(44.dp).clip(CircleShape).background(scheme.secondaryContainer),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(painterResource(R.drawable.ic_location_on), null, tint = scheme.onSecondaryContainer)
                 }
-                GlassTonalButton(onClick = actions.onUseGps) { Text(stringResource(R.string.today_update_location)) }
+                Column(
+                    Modifier.padding(top = HahoTheme.spacing.md, end = HahoTheme.dimens.minTouchTarget).clearAndSetSemantics { contentDescription = sentence },
+                ) {
+                    Text(
+                        stringResource(R.string.today_travel_km, km),
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    Text(
+                        stringResource(R.string.today_travel_from, bidiIsolate(locationName)),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = scheme.onSurfaceVariant,
+                    )
+                }
+                val travel: @Composable (Modifier) -> Unit = { m ->
+                    GlassOutlinedButton(onClick = actions.onEnableTravelFromSuggestion, modifier = m, size = GlassButtonSize.Lg) {
+                        Text(stringResource(R.string.today_enable_travel), maxLines = 1)
+                    }
+                }
+                val update: @Composable (Modifier) -> Unit = { m ->
+                    GlassButton(onClick = actions.onUseGps, modifier = m, size = GlassButtonSize.Lg) {
+                        Text(stringResource(R.string.today_update_location), maxLines = 1)
+                    }
+                }
+                if (isLargeFontScale()) {
+                    Column(Modifier.padding(top = HahoTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+                        update(Modifier.fillMaxWidth())
+                        travel(Modifier.fillMaxWidth())
+                    }
+                } else {
+                    Row(Modifier.padding(top = HahoTheme.spacing.lg), horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+                        travel(Modifier.weight(1f))
+                        update(Modifier.weight(1f))
+                    }
+                }
+            }
+            GlassTopBarIconButton(
+                onClick = actions.onDismissTravel,
+                modifier = Modifier.align(Alignment.TopEnd).padding(HahoTheme.spacing.sm),
+            ) {
+                Icon(painterResource(R.drawable.ic_close), stringResource(R.string.today_dismiss))
             }
         }
     }
