@@ -427,7 +427,6 @@ fun GlassCheckbox(
 
     val accent = scheme.primary
     val mark = scheme.onPrimary
-    val outline = scheme.outline
     val interactive = onCheckedChange != null && enabled
     val tap = if (interactive) {
         Modifier.toggleable(value = checked, enabled = true, role = Role.Checkbox, interactionSource = source, indication = null, onValueChange = onCheckedChange!!)
@@ -454,10 +453,7 @@ fun GlassCheckbox(
             val well = if (dark) Color.White.copy(alpha = 0.06f) else Color.Black.copy(alpha = 0.055f)
             drawRoundRect(well, Offset(x, y), Size(b, b), CornerRadius(radius))
             val p = saturate(fill.value)
-            // Not in the library: a 1.5dp outline while unchecked so the box meets 3:1 (WCAG 1.4.11) without a coloured fill.
-            if (p < 1f) {
-                drawRoundRect(outline, Offset(x + 0.75.dp.toPx(), y + 0.75.dp.toPx()), Size(b - 1.5.dp.toPx(), b - 1.5.dp.toPx()), CornerRadius(radius), style = Stroke(1.5.dp.toPx()), alpha = 1f - p)
-            }
+            // As the library: no outline while unchecked, only the well under the glass cap (owner, 9 Dec 2026).
             if (p > 0f) {
                 drawRoundRect(accent, Offset(x, y), Size(b, b), CornerRadius(radius), alpha = p)
                 if (p > 0.02f) {
@@ -707,7 +703,6 @@ fun GlassRadio(
 
     val accent = scheme.primary
     val dot = scheme.onPrimary
-    val outline = scheme.outline
     val tap = if (onClick != null && enabled) {
         Modifier.selectable(selected = selected, enabled = true, role = Role.RadioButton, interactionSource = source, indication = null, onClick = onClick)
     } else Modifier
@@ -729,8 +724,7 @@ fun GlassRadio(
             val well = if (dark) Color.White.copy(alpha = 0.06f) else Color.Black.copy(alpha = 0.055f)
             drawCircle(well, b / 2f, c)
             val p = saturate(fill.value)
-            // Not in the library: a 1.5dp ring while unselected so the radio meets 3:1 (WCAG 1.4.11).
-            if (p < 1f) drawCircle(outline, b / 2f - 0.75.dp.toPx(), c, alpha = 1f - p, style = Stroke(1.5.dp.toPx()))
+            // As the library: no ring while unselected, only the well under the glass cap (owner, 9 Dec 2026).
             if (p > 0f) {
                 drawCircle(accent, b / 2f, c, alpha = p)
                 drawCircle(dot, b * 0.19f * p, c, alpha = p)

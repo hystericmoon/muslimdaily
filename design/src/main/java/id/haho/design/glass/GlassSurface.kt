@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -66,7 +67,7 @@ fun Modifier.glassSurface(
     blurRadius: Dp = GlassTuning.blur.dp,
     elevation: Dp = Elevation,
     backdrop: com.kyant.backdrop.Backdrop? = LocalGlassBackdrop.current,
-    container: Color = MaterialTheme.colorScheme.surfaceContainer,
+    container: Color = glassChromeTint(MaterialTheme.colorScheme),
     lensEnabled: Boolean = true,
     rim: Boolean = true,
 ): Modifier {
@@ -210,11 +211,21 @@ fun glassButtonTintAlpha(kind: GlassButtonKind): Float = when (kind) {
 /** Strength of the white top highlight on glass buttons (included in GlassContrastTest). */
 const val GlassButtonHighlightAlpha = 0.10f
 
-/** The tint colour of a glass button: `secondaryContainer` for the main action, a surface container otherwise. */
+/** Light schemes: the floating glass is white, as in Liquid Glass UI (owner, 9 Dec 2026), not the grey surface containers. */
+private fun androidx.compose.material3.ColorScheme.isLight(): Boolean = surface.luminance() > 0.5f
+
+/** The tint of floating glass (header, dock, chips): white in light mode, `surfaceContainer` in dark. */
+fun glassChromeTint(scheme: androidx.compose.material3.ColorScheme): Color =
+    if (scheme.isLight()) Color.White else scheme.surfaceContainer
+
+/**
+ * The tint colour of a glass button: `secondaryContainer` for the main action. The others are white
+ * glass in light mode and a surface container in dark mode.
+ */
 fun glassButtonTint(scheme: androidx.compose.material3.ColorScheme, kind: GlassButtonKind): Color = when (kind) {
     GlassButtonKind.Filled -> scheme.secondaryContainer
-    GlassButtonKind.Tonal -> scheme.surfaceContainerHighest
-    GlassButtonKind.Outlined -> scheme.surfaceContainer
+    GlassButtonKind.Tonal -> if (scheme.isLight()) Color.White else scheme.surfaceContainerHighest
+    GlassButtonKind.Outlined -> if (scheme.isLight()) Color.White else scheme.surfaceContainer
 }
 
 /**

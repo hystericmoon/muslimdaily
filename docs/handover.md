@@ -7,7 +7,7 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 8 Dec 2026, ~18:00 WIB (glass gaps #387, #388 merged, not released; owner cleared to resume tomorrow).
+Last updated: 9 Dec 2026, ~12:30 WIB (all glass gaps closed and merged, NOT released; owner left with the phone, release 1.31.0 when back).
 
 ## In flight
 
@@ -15,8 +15,9 @@ Last updated: 8 Dec 2026, ~18:00 WIB (glass gaps #387, #388 merged, not released
 - **Glass is the owner's top priority** ("really obsessed with liquid glass", 8 Dec): match liquidglass.onemorethink.dev as closely as Android allows. Port notes and reference values: `docs/liquid-glass-port.md`.
   - Live values: `design/.../glass/GlassTuning.kt` (owner's numbers since #383). Hidden **Settings > Glass lab** (sideload only, `GlassLabRoute`) changes them live; nothing saved. To take new numbers: read them off the phone with `adb shell uiautomator dump` and set the defaults.
   - Tint is 0.58 by the owner's choice (8 Dec), below the old 0.78 text floor; input fields keep 0.78. Watch text contrast on cards (WCAG AA).
-  - **Merged after 1.30.1, NOT released** (owner chose "keep closing gaps" over 1.30.2): #387 pressed slider/switch knob bends the track (`GlassLensOverlay`, LENS only) + dialog/popover rim mirror and dark outline in `LiquidGlassMaterial` (shader creation guarded); #388 same lens under pressed checkbox/radio cap, badge refraction (lens 8/10 dp), radio rows now pass their press to the radio. Checked on the A55 (dialog, slider, radio; badge and checkbox only by tests).
-  - Still not 1:1: dialog glass is a still snapshot; cards have no blur or lens (speed); Accordion has no home (owner to pick). Android 12 blurs but never bends; Android 8-11 is solid.
+  - **Merged after 1.30.1, NOT released (ship as 1.31.0, versionCode 77)**: #387/#388 (pressed lens on slider, switch, checkbox, radio; dialog rim); #390 Today header logo + "Adwam", glass buttons no longer draw a 48 dp strip (`GlassButtonFrame`), Prayer tool row shares the header glass (`headerBelow`); #391 distance card Design A; #392 android-design skill; #393 live dialog glass (`rememberLivePageSnapshot`, redraws when the page redraws) + Glass lab switch "Full glass cards" (off by default, blur cost); #394 timetable today band round at both ends; #395 `GlassAccordion` on Methodology; #396 switch knob no longer stuck big after a flip; #397 fasting calendar redesign (one mark per meaning, Today button, swipe months, details in the card, each fast kind once, notes behind an info button); #398 dock's selected tab white in light mode. All but #395/#396 seen on the A55.
+  - **Open PR `claude/light-glass-white`**: light mode floating glass and Tonal/Outlined glass buttons tint white (`glassChromeTint`, `glassButtonTint`), as in Liquid Glass UI; empty glass radio/checkbox lose the grey ring to match the source (owner's choice, 9 Dec; known 3:1 gap noted in `docs/accessibility.md`). Not seen on a phone yet (owner left).
+  - Still not 1:1, by platform: Android 12 blurs but never bends; Android 8-11 is solid.
   - TalkBack by ear not done (owner or a person).
   - Owner's notes: `notes-1-30-0.md` in the owner's project folder. Audit: `docs/audit-1-30-0.md` (P0/P1 fixed in #382).
   - Working rules: build sideload locally and `adb install` to the owner's A55 (serial RRCX5049JQF; main is versionCode 76 and the A55 has a 76 sideload, so build at 76 or bump to 77 locally and revert) instead of waiting for CI; one Gradle at a time; merge origin/main before building for the owner; screenshot PNG conflicts: keep the branch side, CI re-records. Owner's Redmi Note 10 Pro (serial f03d9e46, Android 17) is the second test phone.
@@ -30,7 +31,7 @@ Last updated: 8 Dec 2026, ~18:00 WIB (glass gaps #387, #388 merged, not released
 
 ## Next work
 
-1. Glass (Opus): ask the owner first: release 1.30.2 with #387/#388, or close more gaps (live dialog glass, card blur/lens, Accordion home). Check each on the A55.
+1. When the owner is back with the A55: merge `claude/light-glass-white` if green, install main on the phone for a last look (light mode: white glass; radio/checkbox without ring), then release 1.31.0 (owner said "we deploy" on 9 Dec; still say the version before merging the bump).
 2. Owner's phone check of 1.29.0 (the Wasl restyle of all screens, Travel mode in the place chip, reading-screen button at large text); the owner brings screenshots and comments, fixes go in 1.29.1. Then the outstanding 1.28.0, 1.27.0 and 1.25.0 items above.
 
 ## Promo campaign (6 Nov)
@@ -54,7 +55,7 @@ Not to do: the Wear OS app (owner, 31 Oct); deleting count notes inside duas (af
 - **Opus (owner, 3 Dec)**: the owner asked to move to Opus for the overhaul. The 16 Nov "no Opus budget" note is lifted for this work; ask before assuming it for other work.
 - **CI (#350)**: on same-repo PRs android.yml records the screenshots, commits them as "Record screenshots on CI [skip ci]" and sets a "CI" status on that commit; main, manual and fork runs verify. Robolectric runs offline (pinned android-all jar). screenshots.yml is gone.
 - **Screenshots**: CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR. Push nothing to the branch while CI runs (pull first).
-- Last session: local Mac, 8 Dec evening: What's New on #348, audit, Android 12 check. Before: local_e90ddfde-7fb6-4ef0-9920-99d1f20249af (local Mac, 7-8 Dec): 1.30.0 polish, PRs #372-#379. Before: session_01W2ZFMsFLyhveJYKUstp4CY (5 Nov-7 Dec): 1.14.0 to 1.29.0 (PRs #314-#331). Older ids: history, "Sessions (archive)".
+- Last session: local Mac, 9 Dec: glass gaps closed, PRs #390-#398. Before: local Mac, 8 Dec evening: What's New on #348, audit, Android 12 check. Before: local_e90ddfde-7fb6-4ef0-9920-99d1f20249af (local Mac, 7-8 Dec): 1.30.0 polish, PRs #372-#379. Before: session_01W2ZFMsFLyhveJYKUstp4CY (5 Nov-7 Dec): 1.14.0 to 1.29.0 (PRs #314-#331). Older ids: history, "Sessions (archive)".
 
 ## Session setup (cloud)
 
