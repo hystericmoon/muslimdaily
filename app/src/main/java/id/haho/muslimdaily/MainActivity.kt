@@ -1,5 +1,8 @@
 package id.haho.muslimdaily
 
+import kotlinx.coroutines.flow.onEach
+import dagger.hilt.android.qualifiers.ApplicationContext
+import id.haho.muslimdaily.core.ui.ThemeCache
 import id.haho.muslimdaily.BuildConfig
 import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.glass.GlassButton
@@ -96,6 +99,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        ThemeCache.paintWindow(this)
         enableEdgeToEdge()
         // Saved state from a build with another set of tabs (the removed Alat graph) would crash the nav restore.
         val restored = savedInstanceState.forCurrentNavLayout()
@@ -199,12 +203,15 @@ class MainActivity : ComponentActivity() {
 
 @HiltViewModel
 class MainViewModel @Inject constructor(
+    @ApplicationContext private val appContext: Context,
     private val settingsRepository: SettingsRepository,
     reviews: ReviewRepository,
     clock: Clock,
 ) : ViewModel() {
+    // Starts in the last light/dark choice (ThemeCache), not the default, so the first frame matches.
     val settings: StateFlow<AppSettings> = settingsRepository.settings
-        .stateIn(viewModelScope, SharingStarted.Eagerly, AppSettings())
+        .onEach { ThemeCache.write(appContext, it.themeMode) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, AppSettings(themeMode = ThemeCache.read(appContext)))
 
     /**
      * The first-launch setup is shown to a new install (no location yet), decided once at launch
