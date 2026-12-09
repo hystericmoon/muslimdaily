@@ -7,4 +7,6 @@
     <string name="haho_state_not_checked">Belum dicentang</string>
     <string name="haho_notices_title">Pemberitahuan sumber terbuka</string>
     <string name="haho_action_close">Tutup</string>
+    <string name="glass_expanded">Terbuka</string>
+    <string name="glass_collapsed">Tertutup</string>
 </resources>

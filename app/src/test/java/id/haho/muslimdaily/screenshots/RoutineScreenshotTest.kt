@@ -26,6 +26,7 @@ import id.haho.muslimdaily.feature.routines.RoutineEditActions
 import id.haho.muslimdaily.feature.routines.RoutineEditScreen
 import id.haho.muslimdaily.feature.routines.RoutineEditState
 import id.haho.muslimdaily.feature.settings.IqamahContent
+import id.haho.muslimdaily.feature.settings.MethodologyContent
 import id.haho.muslimdaily.feature.settings.PrayerSettingsContent
 import id.haho.muslimdaily.feature.settings.SettingsDestinations
 import id.haho.muslimdaily.feature.settings.SettingsHomeContent
@@ -61,6 +62,11 @@ import id.haho.muslimdaily.feature.salat.SalatTiles
 @Config(qualifiers = "id-w400dp-h1800dp-xhdpi")
 class RoutineScreenshotTest {
     private val categories = DuaPreviewData.categories
+
+    @Test
+    fun methodologyAccordionOpen() = captureVariants("106-methodology-accordion") {
+        MethodologyContent(3, versionName = "1.0.0", initiallyOpen = setOf(0))
+    }
 
     @Test
     fun libraryEmpty() = captureVariants("110-library-routines-empty") {
