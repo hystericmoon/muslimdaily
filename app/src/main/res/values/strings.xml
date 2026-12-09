@@ -802,6 +802,9 @@
     <string name="fasting_legend_special">Puasa sunnah</string>
     <string name="fasting_legend_weekly">Senin dan Kamis</string>
     <string name="fasting_legend_forbidden">Dilarang berpuasa</string>
+    <string name="fasting_every_month">setiap bulan</string>
+    <string name="fasting_notes_title">Catatan</string>
+    <string name="fasting_notes_button">Catatan kalender puasa</string>
     <string name="fasting_hijri_note">Tanggal Hijriah dihitung (Umm al-Qura) dan bisa berbeda satu hari dari penetapan setempat. Sesuaikan di Pengaturan → Waktu shalat → Kalender Hijriah.</string>
     <string name="fasting_friday_note">Mengkhususkan hari Jumat saja untuk berpuasa dilarang (HR. Al-Bukhari no. 1985, Muslim no. 1144).</string>
     <string name="fast_ramadan">Puasa Ramadan (wajib)</string>

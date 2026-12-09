@@ -817,6 +817,9 @@
     <string name="fasting_legend_special">Sunnah fast</string>
     <string name="fasting_legend_weekly">Monday and Thursday</string>
     <string name="fasting_legend_forbidden">Fasting prohibited</string>
+    <string name="fasting_every_month">every month</string>
+    <string name="fasting_notes_title">Notes</string>
+    <string name="fasting_notes_button">Fasting calendar notes</string>
     <string name="fasting_hijri_note">Hijri dates are calculated (Umm al-Qura) and may differ by one day from the local isbat. Adjust in Settings → Prayer times → Hijri calendar.</string>
     <string name="fasting_friday_note">Singling out Friday alone for fasting is prohibited (al-Bukhari no. 1985, Muslim no. 1144).</string>
     <string name="fast_ramadan">Ramadan fast (obligatory)</string>
