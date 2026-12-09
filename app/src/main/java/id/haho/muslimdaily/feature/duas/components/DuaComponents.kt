@@ -7,7 +7,7 @@ import id.haho.design.glass.glassButtonSurface
 import id.haho.design.glass.GlassButtonKind
 import id.haho.design.glass.GlassTonalIconButton
 import androidx.compose.material3.ButtonDefaults
-import id.haho.design.glass.GlassOutlinedButton
+import id.haho.design.glass.GlassTonalButton
 import androidx.compose.material3.RichTooltip
 import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TooltipBox
@@ -492,7 +492,8 @@ internal fun SpeedButton(speed: Float, enabled: Boolean, onSpeed: (Float) -> Uni
     var speedMenu by remember { mutableStateOf(false) }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         val speedDescription = stringResource(R.string.player_speed, speedLabel(speed))
-        GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, 
+        // Tonal glass like the previous and next buttons beside it (owner, 9 Dec 2026: the outline stood out).
+        GlassTonalButton(contentPadding = ButtonDefaults.TextButtonContentPadding,
             onClick = { speedMenu = true },
             enabled = enabled,
             modifier = Modifier.semantics { contentDescription = speedDescription }.size(width = PLAYER_TARGET * 1.25f, height = PLAYER_TARGET),

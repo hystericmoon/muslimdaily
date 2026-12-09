@@ -125,11 +125,14 @@ private const val CONTENT_TO = 0.9f
 private const val CLOSE_FADE_MS = 120 // MENU.closeFade 0.12 s
 private const val CONTENT_BLUR = 6f
 
-/** MENU.open 0.94 s, openBounce 0.18 -> omega 6.684, stiffness 44.7, zeta 0.82. */
-private val OpenSpring = spring<Float>(dampingRatio = 0.82f, stiffness = 44.7f, visibilityThreshold = 0.0005f)
+/**
+ * Open in about 0.45 s: omega 2 pi / 0.45 = 13.96, stiffness 195, zeta 0.82. The library's MENU.open
+ * (0.94 s, stiffness 44.7) felt slow on the A55 (owner, 9 Dec 2026).
+ */
+private val OpenSpring = spring<Float>(dampingRatio = 0.82f, stiffness = 195f, visibilityThreshold = 0.0005f)
 
-/** MENU.close 0.56 s, closeBounce 0.1 -> omega 11.22, stiffness 125.9, zeta 0.9. */
-private val CloseSpring = spring<Float>(dampingRatio = 0.9f, stiffness = 125.9f, visibilityThreshold = 0.0005f)
+/** Close in about 0.3 s, shorter than the open: omega 20.94, stiffness 438.6, zeta 0.9 (was MENU.close 0.56 s). */
+private val CloseSpring = spring<Float>(dampingRatio = 0.9f, stiffness = 438.6f, visibilityThreshold = 0.0005f)
 
 /** engine.ts LIGHT: strength .3 (dark .16), size .9 of the longer side clamped 36..180, rise .24 s bounce .2, fade .42 s. */
 private const val LIGHT_STRENGTH = 0.3f
