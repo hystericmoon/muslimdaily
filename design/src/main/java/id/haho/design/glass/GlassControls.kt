@@ -264,19 +264,20 @@ fun GlassSwitch(
     val heldByRow = interactionSource?.collectIsPressedAsState()?.value == true
     val pressed = (touching || heldByRow) && enabled
 
+    // Read through a State so the knob's "travelling" check below sees every flip, not the first value.
+    val checkedNow by rememberUpdatedState(checked)
     val target = dragPos ?: if (checked) 1f else 0f
     LaunchedEffect(target, reduced) {
         val spec = if (dragPos != null) ctlSpring(40f, 1f, reduced) else ctlSpring(15f, 1f - SW_KNOB_BOUNCE, reduced)
         pos.animateTo(target, spec)
     }
     LaunchedEffect(Unit) {
-        snapshotFlow { dragPos == null && abs(pos.value - (if (checked) 1f else 0f)) > 0.08f }.collect { travelling = it }
+        snapshotFlow { dragPos == null && abs(pos.value - (if (checkedNow) 1f else 0f)) > 0.08f }.collect { travelling = it }
     }
     LaunchedEffect(pressed, travelling, reduced) {
         press.animateTo(if (pressed || travelling) 1f else 0f, ctlSpring(PRESS_OMEGA, PRESS_ZETA, reduced))
     }
 
-    val checkedNow by rememberUpdatedState(checked)
     val onChange by rememberUpdatedState(onCheckedChange)
     val interactive = onCheckedChange != null && enabled
     val slopDp = 3f
