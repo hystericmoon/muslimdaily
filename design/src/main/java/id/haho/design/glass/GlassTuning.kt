@@ -44,11 +44,12 @@ object GlassTuning {
     var tint by mutableFloatStateOf(DefaultTint)
 
     /**
-     * Cards as full glass: blur and the bent rim over the page behind ([glassCardSurface]). Off by
-     * default: the page behind a card is a still, smooth glow, so it costs frames (15% janky on Settings,
-     * 8 Dec) for little to see. A Glass lab switch so the owner can judge it on the phone (9 Dec 2026).
+     * Cards as full glass: blur and the bent rim over the page behind ([glassCardSurface]). On by
+     * default since the owner chose it on the A55 (9 Dec 2026), although it costs frames (15% janky on
+     * Settings, 8 Dec). The Glass lab switch turns it off to compare.
      */
-    const val DefaultCardGlass = false
+    // On by default after the owner tried it on the A55 (9 Dec 2026).
+    const val DefaultCardGlass = true
     var cardGlass by mutableStateOf(DefaultCardGlass)
 
     /** The lit edge for the current values. */
