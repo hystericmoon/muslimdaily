@@ -199,6 +199,13 @@ words; #84 reading view (one phrase per line, tap to play from a phrase, muted b
 
 ## Finished work, details (was "In flight")
 
+### 9 Dec 2026: #402 and #404 (merged, not released)
+
+- **Merged after 1.31.0, NOT released (ship as 1.31.1 or 1.32.0)**: #402: note info button without circle (card's colour); Today dhikr card "Lihat daftar" white glass, main glass button mixes 0.22 primary in light mode (`GlassMainButtonPrimaryMix`); travel mode its own card in the places sheet; Run: dua card runs under the glass bar; occasion page (`EventRoute`) is immersive (no dock) with a floating Lg "Mulai baca" glass button in `GlassBarHost`; dua share image has the Adwam mark + github.io link, share text has "Unduh Adwam: <link>" (`share_download`); crash fix "Padding must be non-negative" (`GlassActionButton` spring below 0); report/diagnostics email start the mailto intent directly (chooser showed "No apps can perform this action"). All seen on the A55; the owner confirmed the update crash is fixed.
+- **#404 merged (9 Dec)**: Run screen follows the playing phrase (auto-scroll, owner: OK); 1x speed button is glass tonal; speed menu opens faster (`GlassMenu` OpenSpring 195, CloseSpring 438.6; owner: OK); buttons on the page sample the page background (`glassButtonSurface` falls back to `LocalCardBackdrop`), so settings gear and page buttons look like the "Mulai baca" bar button (owner: OK).
+- Emulators on the Mac: `qa_api26_widget` (Android 8), `qa_api31_blur` (Android 12, made 8 Dec), `qa_api37_profile` (Android 17, has TalkBack). `Medium_Phone_API_37.0` overloads the Mac (system watchdog restarts, 8 Dec): avoid.
+- **References (7 Dec)**: dinggao.design/library (paid web gallery; licence forbids using its code, feel only) for motion and the dock; liquidglass.onemorethink.dev (React/WebGL2, ideas only) for how each floating component behaves. Neither runs on Android.
+
 ### Glass port and 1.30.0 details (moved from handover, 8 Dec 2026)
 
 - Merged: #359 details, #360 chrome (one date card, mark top-left, place chip and gear apart, one-row top bar), #361 soft glow and fine grain background, #362 faster CI (PRs build sideload only; test forks only on CI), #363 dock single label, pill lens, subtle current-card border, stronger glow with per-theme contrast cap, #365 GlassSwitch/GlassCheckbox/GlassSlider, #367 Liquid Glass material (AGSL, Android 13+) + GlassDialog + MIT credit in About + `docs/liquid-glass-port.md`, #368 top bar back/action buttons on the 16dp gutter, #370 GlassMenu 1:1.
