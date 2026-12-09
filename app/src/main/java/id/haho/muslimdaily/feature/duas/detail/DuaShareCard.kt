@@ -40,7 +40,12 @@ import java.io.File
  * with the dua, so a forwarded image still says where it comes from.
  */
 object DuaShareCard {
+    /** The download page; shared as text and printed small under the card. Not translated. */
+    const val DOWNLOAD_URL = "https://hystericmoon.github.io/muslimdaily/"
     private const val WIDTH = 1080
+    // Footer mark: 20 dp at the card's 3x scale, with a 10 dp gap to the name.
+    private const val LOGO = 60
+    private const val LOGO_GAP = 30f
     private const val PAD = 64f
     private const val CARD_PAD = 72f
     private const val CORNER = 60f
@@ -106,12 +111,15 @@ object DuaShareCard {
         val translation = dua.translationId.takeIf { it.isNotBlank() }
             ?.let { layout(withShareNotes(SpannableString(it), muted), latinFace, 36f * textScale, onSurface, spacing = 1.35f) }
         val sourceLayout = layout(source, latinFace, 28f * textScale, muted)
-        val footer = layout(res.getString(R.string.share_footer), latinFace, 26f, muted, bold = true, align = Layout.Alignment.ALIGN_CENTER)
+        val footer = layout(res.getString(R.string.share_footer), latinFace, 26f, muted, bold = true)
+        // Owner, 9 Dec 2026: the footer is the Adwam mark + name, centred as one row, with the link under it.
+        val urlLayout = layout(DOWNLOAD_URL.removePrefix("https://").trimEnd('/'), latinFace, 22f, muted, align = Layout.Alignment.ALIGN_CENTER)
+        val footerRowHeight = maxOf(footer.height.toFloat(), LOGO.toFloat())
 
         val gap = 44f
         val cardHeight = CARD_PAD * 2 + label.height + gap + arabic.height + gap + 6f + gap +
             (translation?.let { it.height + gap } ?: 0f) + sourceLayout.height
-        val height = (PAD * 2 + cardHeight + 28f + footer.height).toInt()
+        val height = (PAD * 2 + cardHeight + 28f + footerRowHeight + 8f + urlLayout.height).toInt()
         if (height > MAX_HEIGHT && textScale > MIN_TEXT_SCALE) {
             return render(context, dua, title, source, colorTheme, (textScale * 0.85f).coerceAtLeast(MIN_TEXT_SCALE), font)
         }
@@ -144,7 +152,18 @@ object DuaShareCard {
         draw(sourceLayout)
 
         y = card.bottom + 28f
-        draw(footer)
+        val nameWidth = footer.getLineWidth(0)
+        val rowLeft = (WIDTH - (LOGO + LOGO_GAP + nameWidth)) / 2f
+        // The same monochrome mark the Today header uses, tinted like the footer text.
+        ResourcesCompat.getDrawable(res, R.drawable.ic_notification, null)?.mutate()?.let { logo ->
+            logo.setTint(muted)
+            val top = y + (footerRowHeight - LOGO) / 2f
+            logo.setBounds(rowLeft.toInt(), top.toInt(), rowLeft.toInt() + LOGO, top.toInt() + LOGO)
+            logo.draw(c)
+        }
+        c.withTranslation(rowLeft + LOGO + LOGO_GAP, y + (footerRowHeight - footer.height) / 2f) { footer.draw(this) }
+        y += footerRowHeight + 8f
+        c.withTranslation(card.left + CARD_PAD, y) { urlLayout.draw(this) }
         return bmp
     }
 
@@ -188,7 +207,8 @@ object DuaShareCard {
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = "image/png"
             putExtra(Intent.EXTRA_STREAM, uri)
-            putExtra(Intent.EXTRA_TEXT, "$title\n$source")
+            // Owner, 9 Dec 2026: the text carries the download link, since a forwarded image alone cannot be tapped.
+            putExtra(Intent.EXTRA_TEXT, "$title\n$source\n\n" + context.getString(R.string.share_download, DOWNLOAD_URL))
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         context.startActivity(Intent.createChooser(intent, context.getString(R.string.share_dua)))

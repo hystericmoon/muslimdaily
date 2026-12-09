@@ -35,7 +35,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Spacer
 import id.haho.design.glass.GlassTonalButton
-import id.haho.design.glass.DockedBar
+import id.haho.design.glass.GlassButtonSize
+import id.haho.muslimdaily.core.designsystem.component.GlassBarHost
+import androidx.compose.ui.unit.Dp
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import id.haho.design.glass.GlassButton
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.Row
@@ -134,19 +144,21 @@ fun EventRoute(
         title = s?.event?.label.orEmpty(),
         onBack = onBack,
         toastState = snackbar,
-        // Docked on the menu: read the occasion's duas one after another.
-        bottomBar = {
-            if (s != null && s.event?.sequential == true && s.items.isNotEmpty()) {
-                EventActionBar(
-                    count = s.items.size,
-                    onStart = { onStart(viewModel.eventId) },
-                )
-            }
-        },
     ) {
         if (s != null) {
+            // Floating glass over the list, where the dock would be (the dock hides here): read the
+            // occasion's duas one after another. The list runs on under the button.
+            val canStart = s.event?.sequential == true && s.items.isNotEmpty()
+            GlassBarHost(
+                bar = if (canStart) {
+                    { EventActionBar(count = s.items.size, onStart = { onStart(viewModel.eventId) }) }
+                } else {
+                    null
+                },
+            ) { barHeight ->
             EventContent(
                 state = s,
+                barHeight = barHeight,
                 onOpenDua = onOpenDua,
                 onChooseForm = viewModel::chooseForm,
                 onAddToHifz = { id ->
@@ -165,6 +177,7 @@ fun EventRoute(
                 onBookmark = onBookmark,
                 onDismissToggleHint = viewModel::dismissToggleHint,
             )
+            }
         }
     }
 }
@@ -178,6 +191,7 @@ fun EventContent(
     onRemoveFromHifz: (String) -> Unit = {},
     onBookmark: (String) -> Unit = {},
     onDismissToggleHint: () -> Unit = {},
+    barHeight: Dp = 0.dp,
 ) {
     val saved = remember(state.routines) { state.routines.flatMap { it.duaIds }.toSet() }
     // Removing drops the dua's review schedule, so it is confirmed as on the Hafalan page.
@@ -199,7 +213,7 @@ fun EventContent(
             top = headerTop(),
             start = HahoTheme.dimens.screenGutter,
             end = HahoTheme.dimens.screenGutter,
-            bottom = dockBottom() + HahoTheme.spacing.xxxl * 2,
+            bottom = dockBottom() + barHeight + HahoTheme.spacing.xxxl * 2,
         ),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
@@ -324,8 +338,15 @@ private fun ItemHeader(
 
 @Composable
 fun EventActionBar(count: Int, onStart: () -> Unit) {
-    DockedBar {
-        GlassButton(onClick = onStart, modifier = Modifier.weight(1f)) {
+    // A floating glass pill, not a bar: the list shows through the space around it.
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+            .padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.md),
+    ) {
+        GlassButton(onClick = onStart, size = GlassButtonSize.Lg, modifier = Modifier.fillMaxWidth()) {
             Icon(painterResource(R.drawable.ic_play_arrow), null, Modifier.size(HahoTheme.dimens.smallIcon))
             Spacer(Modifier.width(HahoTheme.spacing.sm))
             // The count drops at large font sizes so the label fits the row.

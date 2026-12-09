@@ -76,7 +76,11 @@ internal fun PlacesSheet(
                     leading = { Icon(painterResource(R.drawable.ic_settings), null) },
                     modifier = Modifier.clickable(role = Role.Button, onClick = { onManage(); onDismiss() }),
                 )
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            }
+            // Travel mode is its own card, not a row under a heavy line (owner, 9 Dec 2026).
+            SettingsListCard(
+                Modifier.fillMaxWidth().padding(horizontal = HahoTheme.dimens.screenGutter).padding(top = HahoTheme.spacing.md),
+            ) {
                 SwitchRow(
                     title = stringResource(R.string.settings_travel_mode),
                     summary = stringResource(R.string.settings_travel_mode_summary),

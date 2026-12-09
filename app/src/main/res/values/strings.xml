@@ -860,6 +860,7 @@
     <!-- Share -->
     <string name="share_dua">Bagikan doa</string>
     <string name="share_footer">Adwam</string>
+    <string name="share_download">Unduh Adwam: %1$s</string>
 
     <!-- Backup -->
     <string name="backup_title">Cadangan lengkap</string>

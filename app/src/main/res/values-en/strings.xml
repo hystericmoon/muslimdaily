@@ -876,6 +876,7 @@
     <!-- Share -->
     <string name="share_dua">Share dua</string>
     <string name="share_footer">Adwam</string>
+    <string name="share_download">Get Adwam: %1$s</string>
 
     <!-- Backup -->
     <string name="backup_title">Full backup</string>

@@ -146,8 +146,10 @@ fun GlassActionButton(
         } else swell = false
     }
     val source = remember { MutableInteractionSource() }
-    val spacer = (apart - merged) * p
-    val inset = (h * 1.25f) * p
+    // The spring bounces a little past 0 when the droplet merges back; a negative gap or padding
+    // crashes layout ("Padding must be non-negative", owner's A55, 9 Dec 2026), so sizes stop at 0.
+    val spacer = ((apart - merged) * p).coerceAtLeast(0.dp)
+    val inset = ((h * 1.25f) * p).coerceAtLeast(0.dp)
     val lightShape = remember(h, inset) { ActionShape(h, inset) }
     val on = MaterialTheme.colorScheme.onSurface
     val tint = if (enabled) on else on.copy(alpha = 0.38f)
