@@ -3,6 +3,7 @@ package id.haho.muslimdaily.feature.routines
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.unit.dp
 import id.haho.design.glass.GlassTonalIconButton
+import id.haho.design.glass.GlassButtonSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -99,7 +100,7 @@ fun RoutinesCard(
                         Spacer(Modifier.width(8.dp))
                     }
                     val startLabelR = stringResource(R.string.routine_start_named, r.name)
-                    GlassButton(onClick = { onStart(r) }, enabled = r.duaIds.isNotEmpty(), modifier = Modifier.semantics { contentDescription = startLabelR }) {
+                    GlassButton(onClick = { onStart(r) }, contentPadding = GlassButtonSize.Md.iconPadding, enabled = r.duaIds.isNotEmpty(), modifier = Modifier.semantics { contentDescription = startLabelR }) {
                         Icon(painterResource(R.drawable.ic_play_arrow), null, Modifier.size(HahoTheme.dimens.smallIcon))
                         Spacer(Modifier.width(HahoTheme.spacing.xs))
                         Text(stringResource(R.string.action_start))
@@ -155,7 +156,7 @@ fun RoutineCard(
                 }
                 Spacer(Modifier.width(8.dp))
                 val startLabelRoutine = stringResource(R.string.routine_start_named, routine.name)
-                GlassButton(onClick = onStart, enabled = routine.duaIds.isNotEmpty(), modifier = Modifier.semantics { contentDescription = startLabelRoutine }) {
+                GlassButton(onClick = onStart, contentPadding = GlassButtonSize.Md.iconPadding, enabled = routine.duaIds.isNotEmpty(), modifier = Modifier.semantics { contentDescription = startLabelRoutine }) {
                     Icon(painterResource(R.drawable.ic_play_arrow), null, Modifier.size(HahoTheme.dimens.smallIcon))
                     Spacer(Modifier.width(HahoTheme.spacing.xs))
                     Text(stringResource(R.string.action_start))

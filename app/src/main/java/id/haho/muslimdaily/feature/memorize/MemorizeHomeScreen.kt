@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.memorize
 
 import id.haho.design.glass.dockBottom
+import id.haho.design.glass.GlassButtonSize
 import id.haho.design.glass.headerTop
 import id.haho.design.component.isLargeFontScale
 import id.haho.design.glass.GlassButtonKind
@@ -293,6 +294,7 @@ private fun ContinueCard(state: MemorizeHomeState, onOpen: (String, Boolean) -> 
                 }
                 GlassButton(
                     onClick = { onOpen(next.dua.id, next.due) },
+                    contentPadding = GlassButtonSize.Md.iconPadding,
                     modifier = Modifier.padding(top = HahoTheme.spacing.md).heightIn(min = HahoTheme.dimens.minTouchTarget),
                 ) {
                     Icon(painterResource(R.drawable.ic_play_arrow), null, Modifier.size(HahoTheme.dimens.smallIcon))

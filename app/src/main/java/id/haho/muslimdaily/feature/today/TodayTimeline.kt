@@ -340,19 +340,25 @@ private fun rawatibShort(label: String, rakah: Int): String = "$label $rakah"
  * timeline and, with [end] (the info button), under the Today hero.
  */
 @Composable
-internal fun ForbiddenPill(title: String, trailing: String?, modifier: Modifier = Modifier, end: @Composable () -> Unit = {}) {
+internal fun ForbiddenPill(title: String, trailing: String?, modifier: Modifier = Modifier, end: (@Composable () -> Unit)? = null) {
     val colors = MaterialTheme.colorScheme
     val stacked = isLargeFontScale()
+    val shape = MaterialTheme.shapes.extraLarge
+    // Glass like the other cards (owner, 9 Dec 2026), tinted with the error container; opaque on SOLID.
+    val tint = colors.errorContainer
+    // The info button's 48 dp touch box already holds 12 dp around its 24 dp icon, so the end padding
+    // drops by that much and the icon sits as far from the edge as the block icon at the start.
+    val endPad = if (end != null) HahoTheme.spacing.md - (HahoTheme.dimens.minTouchTarget - HahoTheme.dimens.icon) / 2 else HahoTheme.spacing.md
     Surface(
-        shape = MaterialTheme.shapes.extraLarge,
-        color = colors.errorContainer.copy(alpha = 0.4f),
+        shape = shape,
+        color = glassCardContainer(tint),
         contentColor = colors.onErrorContainer,
-        modifier = modifier.padding(vertical = 5.dp).fillMaxWidth(),
+        modifier = modifier.padding(vertical = 5.dp).fillMaxWidth().glassCardSurface(shape, tint),
     ) {
         Row(
             Modifier
                 .heightIn(min = 40.dp)
-                .padding(horizontal = HahoTheme.spacing.md, vertical = HahoTheme.spacing.sm),
+                .padding(start = HahoTheme.spacing.md, end = endPad, top = HahoTheme.spacing.sm, bottom = HahoTheme.spacing.sm),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
         ) {
@@ -370,7 +376,7 @@ internal fun ForbiddenPill(title: String, trailing: String?, modifier: Modifier 
                 }
                 if (!stacked) trailing?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
             }
-            end()
+            end?.invoke()
         }
     }
 }
