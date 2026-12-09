@@ -682,7 +682,7 @@ private fun AdhkarCardView(card: AdhkarCard, data: TodayData, actions: TodayActi
                 horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm, Alignment.End),
                 verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm),
             ) {
-                GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = { actions.onOpenEvent(card.eventId) }) {
+                GlassTonalButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = { actions.onOpenEvent(card.eventId) }) {
                     Text(stringResource(R.string.adhkar_open_list))
                 }
                 val resume = started != null

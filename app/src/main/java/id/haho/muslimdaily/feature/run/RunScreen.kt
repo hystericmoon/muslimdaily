@@ -203,7 +203,8 @@ fun RunScreen(state: RunUiState, actions: RunActions) {
     val onSummary = state.index >= state.items.size
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         RunTopBar(state, pager, actions, onReading = { readingSheet = true })
-        // The standard media bar, always in view; the cards end above it.
+        // The standard media bar, always in view. The dua cards run on under it, so the bar's glass shows the text
+        // through it (owner, 9 Dec 2026); the text scrolls clear of the bar at its end.
         GlassBarHost(
             modifier = Modifier.weight(1f),
             bar = {
@@ -216,12 +217,16 @@ fun RunScreen(state: RunUiState, actions: RunActions) {
         ) { barHeight ->
             HorizontalPager(
                 state = pager,
-                modifier = Modifier.fillMaxSize().padding(bottom = barHeight),
+                modifier = Modifier.fillMaxSize(),
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = HahoTheme.dimens.screenGutter),
                 pageSpacing = HahoTheme.spacing.md,
                 key = { if (it < state.items.size) state.items[it].duaId + it else "summary" },
             ) { page ->
-                if (page < state.items.size) RunCard(state, page, actions) else SummaryPage(state, actions)
+                if (page < state.items.size) {
+                    RunCard(state, page, actions, barHeight)
+                } else {
+                    Box(Modifier.padding(bottom = barHeight)) { SummaryPage(state, actions) }
+                }
             }
         }
     }
@@ -549,7 +554,7 @@ private fun RunProgressLine(state: RunUiState, current: Int, modifier: Modifier 
 }
 
 @Composable
-private fun RunCard(state: RunUiState, page: Int, actions: RunActions) {
+private fun RunCard(state: RunUiState, page: Int, actions: RunActions, barHeight: Dp) {
     val dua = state.duas.getOrNull(page) ?: return
     val item = state.items[page]
     val count = state.counts.getOrElse(page) { 0 }
@@ -571,11 +576,13 @@ private fun RunCard(state: RunUiState, page: Int, actions: RunActions) {
     WaslCard(
         modifier = Modifier
             .fillMaxSize()
-            .padding(vertical = HahoTheme.spacing.sm)
+            .padding(top = HahoTheme.spacing.sm)
             .clickable(enabled = isCurrent && !done, onClickLabel = tapLabel, role = Role.Button, onClick = actions.onTap)
             .semantics { stateDescription = stateText },
     ) {
-        Column(Modifier.fillMaxSize().padding(HahoTheme.spacing.xl)) {
+        // Pinned answers must sit above the bar; otherwise the text itself runs under it and ends clear of it.
+        val xl = HahoTheme.spacing.xl
+        Column(Modifier.fillMaxSize().padding(start = xl, top = xl, end = xl, bottom = if (pinRecall) barHeight + xl else 0.dp)) {
             val scroll = rememberScrollState()
             // The text scrolls to the phrase that plays, on next, previous and as the audio moves on.
             val follow = rememberFollowPhrase(scroll, if (isCurrent) playback.activePhrase else -1)
@@ -616,6 +623,7 @@ private fun RunCard(state: RunUiState, page: Int, actions: RunActions) {
                     DuaTranslations(dua, state.prefs)
                     SourceRow(dua)
                 }
+                if (!pinRecall) Spacer(Modifier.height(barHeight + xl))
             }
             if (pinRecall) {
                 Spacer(Modifier.height(HahoTheme.spacing.sm))

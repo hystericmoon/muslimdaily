@@ -429,7 +429,9 @@ fun sendFeedback(context: Context, d: Diagnostics) {
         selector = Intent(Intent.ACTION_SENDTO, "mailto:".toUri())
     }
     try {
-        context.startActivity(Intent.createChooser(intent, context.getString(R.string.diag_send)))
+        // Straight to the email apps: the share sheet ignores the mailto selector on newer Android and
+        // showed "No apps can perform this action" on the owner's A55 (9 Dec 2026).
+        context.startActivity(intent)
     } catch (_: ActivityNotFoundException) {
         Toast.makeText(context, R.string.report_no_email_app, Toast.LENGTH_LONG).show()
     }

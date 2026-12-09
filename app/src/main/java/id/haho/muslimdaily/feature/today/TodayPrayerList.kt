@@ -1,7 +1,6 @@
 package id.haho.muslimdaily.feature.today
 
 import androidx.compose.foundation.selection.toggleable
-import id.haho.design.glass.GlassTonalIconButton
 import androidx.compose.material3.ButtonDefaults
 import id.haho.design.glass.GlassOutlinedButton
 import java.time.Duration
@@ -350,7 +349,8 @@ private fun variantLabel(label: String): String = when (label) {
 @Composable
 internal fun NoteInfoButton(cardTitle: String, note: String, modifier: Modifier = Modifier) {
     var open by remember { mutableStateOf(false) }
-    GlassTonalIconButton(onClick = { open = true }, modifier = modifier) {
+    // No circle: the icon takes the colour of the card it sits on (red on the forbidden-time strip).
+    IconButton(onClick = { open = true }, modifier = modifier) {
         Icon(
             painterResource(R.drawable.ic_info),
             contentDescription = stringResource(R.string.today_note_open, cardTitle),

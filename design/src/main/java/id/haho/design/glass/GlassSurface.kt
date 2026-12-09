@@ -22,6 +22,7 @@ import com.kyant.backdrop.Backdrop
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
@@ -259,13 +260,16 @@ fun glassIconWell(scheme: androidx.compose.material3.ColorScheme, dark: Color = 
 fun glassChromeTint(scheme: androidx.compose.material3.ColorScheme): Color =
     if (scheme.isLight()) Color.White else scheme.surfaceContainer
 
+/** Light mode: how much of the primary colour the main glass button takes, so it stands out from the white ones (owner, 9 Dec 2026). */
+const val GlassMainButtonPrimaryMix = 0.22f
+
 /**
  * The tint colour of a glass button. Light mode: every kind is see-through white glass
  * ([glassButtonLightAlpha]; owner, 9 Dec 2026). Dark mode: `secondaryContainer` for the main action,
  * a surface container for the others.
  */
 fun glassButtonTint(scheme: androidx.compose.material3.ColorScheme, kind: GlassButtonKind): Color = when (kind) {
-    GlassButtonKind.Filled -> if (scheme.isLight()) Color.White else scheme.secondaryContainer
+    GlassButtonKind.Filled -> if (scheme.isLight()) lerp(Color.White, scheme.primary, GlassMainButtonPrimaryMix) else scheme.secondaryContainer
     GlassButtonKind.Tonal -> if (scheme.isLight()) Color.White else scheme.surfaceContainerHighest
     GlassButtonKind.Outlined -> if (scheme.isLight()) Color.White else scheme.surfaceContainer
 }
