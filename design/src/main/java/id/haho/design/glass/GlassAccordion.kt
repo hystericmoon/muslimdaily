@@ -98,7 +98,7 @@ private fun GlassAccordionTile(item: GlassAccordionItem, open: Boolean, onToggle
     val reduced = HahoTheme.motion.reduced
     val gap by animateDpAsState(if (open) OpenExtraGap else 0.dp, if (reduced) snap0() else tween(200), label = "gap")
     val turn by animateFloatAsState(if (open) 180f else 0f, if (reduced) snap0() else tween(200), label = "chevron")
-    val state = stringResource(if (open) R.string.glass_expanded else R.string.glass_collapsed)
+    val state = stringResource(if (open) R.string.haho_glass_expanded else R.string.haho_glass_collapsed)
     val spring = spring<androidx.compose.ui.unit.IntSize>(dampingRatio = 0.58f, stiffness = 300f)
     GlassCard(
         modifier = Modifier.fillMaxWidth().padding(vertical = gap),
