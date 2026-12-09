@@ -1,7 +1,6 @@
 package id.haho.muslimdaily.feature.duas.library
 
 import id.haho.design.glass.dockBottom
-import id.haho.design.glass.GlassButtonSize
 import id.haho.design.glass.headerTop
 import androidx.compose.material3.ButtonDefaults
 import id.haho.design.glass.GlassOutlinedButton
@@ -430,7 +429,7 @@ private fun NowCard(card: NowCardState, onOpen: () -> Unit, onStart: () -> Unit)
                 ) { Text(count, style = MaterialTheme.typography.bodyMedium) }
             }
             val start = @Composable {
-                GlassButton(onClick = onStart, contentPadding = GlassButtonSize.Md.iconPadding, modifier = Modifier.heightIn(min = HahoTheme.dimens.minTouchTarget)) {
+                GlassButton(onClick = onStart, modifier = Modifier.heightIn(min = HahoTheme.dimens.minTouchTarget)) {
                     Icon(painterResource(R.drawable.ic_play_arrow), null, Modifier.size(HahoTheme.dimens.smallIcon))
                     Spacer(Modifier.width(HahoTheme.spacing.sm))
                     Text(stringResource(R.string.library_now_start))

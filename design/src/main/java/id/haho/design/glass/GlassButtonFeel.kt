@@ -58,22 +58,6 @@ enum class GlassButtonSize(
     /** Horizontal padding of the size; the 8 dp vertical padding keeps the label clear when the font grows. */
     val padding: PaddingValues get() = PaddingValues(horizontal = padX, vertical = 8.dp)
 
-    /**
-     * Padding for a button with a leading icon (owner, 9 Dec 2026: "▷ Mulai" looked uneven). The play and
-     * other glyphs sit inset in their box, so the start is smaller; the end matches the space above and
-     * below the label, so the label has the same room on its top, end and bottom. Measured on the A55
-     * (owner, 9 Dec 2026): Md end 16 dp still showed ~2.5 dp more than the top and bottom. At 14 dp the
-     * gaps measured equal, but the round end cap adds space to the eye, so the end is optically
-     * corrected to 10 dp (owner, second A55 check). The line box keeps room above the capitals, so a
-     * centred label sat ~1 dp high on the A55 (14.5 dp above, 15.5 below); top 8.5 / bottom 7.5 moves it down 0.5 dp so the
-     * capitals sit in the middle.
-     */
-    val iconPadding: PaddingValues get() = when (this) {
-        Md -> PaddingValues(start = 8.dp, end = 10.dp, top = 8.5.dp, bottom = 7.5.dp)
-        Lg -> PaddingValues(start = 10.dp, end = 12.dp, top = 8.5.dp, bottom = 7.5.dp)
-        Xl -> PaddingValues(start = 16.dp, end = 18.dp, top = 8.5.dp, bottom = 7.5.dp)
-    }
-
     /** Label type of the library: `font-semibold` at the size's text size. */
     val labelStyle: TextStyle get() = TextStyle(fontSize = text, fontWeight = FontWeight.SemiBold)
 }
