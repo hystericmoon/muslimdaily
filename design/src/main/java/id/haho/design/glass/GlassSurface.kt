@@ -237,6 +237,8 @@ private fun Modifier.paintedPageGlass(shape: Shape, tint: Color, tintAlpha: Floa
     val peak = rememberGlowPeak()
     val edgeWidth = GlassTuning.edgeWidth.dp
     val edgeStrength = (GlassTuning.edgeAlpha / GlassTuning.DefaultEdgeAlpha).coerceIn(0f, 2f)
+    // Dark mode takes the dark rim's soft white, not the light edge (owner, 10 Dec 2026: light borders in dark).
+    val edgeAlphas = if (HahoTheme.isDark) CardEdgeDark else CardEdgeLight
     val placed = remember { arrayOfNulls<LayoutCoordinates>(1) }
     // Read in draw, so a scrolled card redraws the part of the glow now behind it.
     val position = remember { mutableStateOf(Offset.Zero) }
@@ -246,9 +248,9 @@ private fun Modifier.paintedPageGlass(shape: Shape, tint: Color, tintAlpha: Floa
             val clip = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
             // The lit edge: bright along the top, faint at the sides, a little light again at the bottom.
             val edge = Brush.verticalGradient(
-                0f to Color.White.copy(alpha = (CardEdgeTop * edgeStrength).coerceAtMost(1f)),
-                0.5f to Color.White.copy(alpha = (CardEdgeMiddle * edgeStrength).coerceAtMost(1f)),
-                1f to Color.White.copy(alpha = (CardEdgeBottom * edgeStrength).coerceAtMost(1f)),
+                0f to Color.White.copy(alpha = (edgeAlphas[0] * edgeStrength).coerceAtMost(1f)),
+                0.5f to Color.White.copy(alpha = (edgeAlphas[1] * edgeStrength).coerceAtMost(1f)),
+                1f to Color.White.copy(alpha = (edgeAlphas[2] * edgeStrength).coerceAtMost(1f)),
             )
             val stroke = androidx.compose.ui.graphics.drawscope.Stroke(width = edgeWidth.toPx() * 2f)
             onDrawBehind {
@@ -266,10 +268,11 @@ private fun Modifier.paintedPageGlass(shape: Shape, tint: Color, tintAlpha: Floa
         }
 }
 
-/** Alpha of a full glass card's lit edge at the top, middle and bottom (at the default edge strength). */
-private const val CardEdgeTop = 0.7f
-private const val CardEdgeMiddle = 0.15f
-private const val CardEdgeBottom = 0.45f
+/** Alpha of a full glass card's lit edge at the top, middle and bottom (at the default edge strength), light mode. */
+private val CardEdgeLight = floatArrayOf(0.7f, 0.15f, 0.45f)
+
+/** The same in dark mode: near the dark rim's flat white 14%, a little brighter at the top. */
+private val CardEdgeDark = floatArrayOf(0.2f, 0.08f, 0.12f)
 
 /** [color] with its saturation scaled like Android's `ColorMatrix.setSaturation` (1 = unchanged). */
 internal fun saturate(color: Color, saturation: Float): Color {
