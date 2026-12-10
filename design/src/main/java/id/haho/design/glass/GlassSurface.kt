@@ -5,7 +5,13 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.layout.findRootCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.BlurEffect
 import androidx.compose.ui.graphics.ClipOp
@@ -202,7 +208,68 @@ fun Modifier.glassCardSurface(
             .background(tint.copy(alpha = tintAlpha), shape)
             .then(if (rim) Modifier.border(1.dp, glassRim(dark), shape) else Modifier)
     }
+    if (full && !blur) return fullGlassCard(shape, tint, tintAlpha, elevation, rim)
     return glassSurface(shape, tier, tintAlpha, GlassTuning.blur.dp, elevation, backdrop, tint, lensEnabled = CardLens || full, rim = rim)
+}
+
+/**
+ * A full glass card without blurring anything. Behind a card there is only the page background: the
+ * base colour and the smooth glow ([glowBackground]); blurred, that is the same glow without the grain.
+ * So the card paints that glow itself, in the glass's richer colour ([GlassTuning.saturation], applied
+ * to the colours, which gives the same result as applying it to the picture), then the tint and a lit
+ * edge. Blurring the page for each card on every scrolled frame made Settings 46% janky on the A55
+ * (main: 4%), and a blurred page layer shared by the cards still 33-44% (10 Dec 2026).
+ */
+@Composable
+private fun Modifier.fullGlassCard(shape: Shape, tint: Color, tintAlpha: Float, elevation: Dp, rim: Boolean): Modifier {
+    val dark = HahoTheme.isDark
+    val saturation = GlassTuning.saturation
+    val page = saturate(Glass.colors.base, saturation)
+    val glow = saturate(MaterialTheme.colorScheme.primary, saturation)
+    val peak = rememberGlowPeak()
+    val edgeWidth = GlassTuning.edgeWidth.dp
+    val edgeStrength = (GlassTuning.edgeAlpha / GlassTuning.DefaultEdgeAlpha).coerceIn(0f, 2f)
+    val placed = remember { arrayOfNulls<LayoutCoordinates>(1) }
+    // Read in draw, so a scrolled card redraws the part of the glow now behind it.
+    val position = remember { mutableStateOf(Offset.Zero) }
+    return this
+        .outerShadow(shape, elevation, Color.Black.copy(alpha = if (dark) 0.30f else 0.14f))
+        .onGloballyPositioned { placed[0] = it; position.value = it.positionInRoot() }
+        .drawWithCache {
+            val clip = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
+            // The lit edge: bright along the top, faint at the sides, a little light again at the bottom.
+            val edge = Brush.verticalGradient(
+                0f to Color.White.copy(alpha = (CardEdgeTop * edgeStrength).coerceAtMost(1f)),
+                0.5f to Color.White.copy(alpha = (CardEdgeMiddle * edgeStrength).coerceAtMost(1f)),
+                1f to Color.White.copy(alpha = (CardEdgeBottom * edgeStrength).coerceAtMost(1f)),
+            )
+            val stroke = androidx.compose.ui.graphics.drawscope.Stroke(width = edgeWidth.toPx() * 2f)
+            onDrawBehind {
+                val at = position.value
+                val root = placed[0]?.takeIf { it.isAttached }?.findRootCoordinates()
+                clipPath(clip) {
+                    drawRect(page)
+                    if (root != null) {
+                        translate(-at.x, -at.y) { drawGlows(glow, peak, root.size.width.toFloat(), root.size.height.toFloat()) }
+                    }
+                    drawRect(tint.copy(alpha = tintAlpha))
+                    if (rim) drawPath(clip, edge, style = stroke)
+                }
+            }
+        }
+}
+
+/** Alpha of a full glass card's lit edge at the top, middle and bottom (at the default edge strength). */
+private const val CardEdgeTop = 0.7f
+private const val CardEdgeMiddle = 0.15f
+private const val CardEdgeBottom = 0.45f
+
+/** [color] with its saturation scaled like Android's `ColorMatrix.setSaturation` (1 = unchanged). */
+internal fun saturate(color: Color, saturation: Float): Color {
+    if (saturation == 1f) return color
+    val lum = 0.213f * color.red + 0.715f * color.green + 0.072f * color.blue
+    fun ch(c: Float) = (lum + (c - lum) * saturation).coerceIn(0f, 1f)
+    return Color(ch(color.red), ch(color.green), ch(color.blue), color.alpha)
 }
 
 /** Cards blur like floating glass ([GlassTuning.blur]); no edge lens on cards (cost of many lensed cards in a list). */
