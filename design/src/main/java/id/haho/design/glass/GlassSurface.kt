@@ -223,6 +223,14 @@ fun Modifier.glassCardSurface(
 @Composable
 private fun Modifier.fullGlassCard(shape: Shape, tint: Color, tintAlpha: Float, elevation: Dp, rim: Boolean): Modifier {
     val dark = HahoTheme.isDark
+    return this
+        .outerShadow(shape, elevation, Color.Black.copy(alpha = if (dark) 0.30f else 0.14f))
+        .paintedPageGlass(shape, tint, tintAlpha, rim)
+}
+
+/** The glass of [fullGlassCard] without its shadow: the page glow painted, [tint] at [tintAlpha], the lit edge if [rim]. */
+@Composable
+private fun Modifier.paintedPageGlass(shape: Shape, tint: Color, tintAlpha: Float, rim: Boolean): Modifier {
     val saturation = GlassTuning.saturation
     val page = saturate(Glass.colors.base, saturation)
     val glow = saturate(MaterialTheme.colorScheme.primary, saturation)
@@ -233,7 +241,6 @@ private fun Modifier.fullGlassCard(shape: Shape, tint: Color, tintAlpha: Float, 
     // Read in draw, so a scrolled card redraws the part of the glow now behind it.
     val position = remember { mutableStateOf(Offset.Zero) }
     return this
-        .outerShadow(shape, elevation, Color.Black.copy(alpha = if (dark) 0.30f else 0.14f))
         .onGloballyPositioned { placed[0] = it; position.value = it.positionInRoot() }
         .drawWithCache {
             val clip = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
@@ -362,7 +369,11 @@ fun Modifier.glassButtonSurface(
     // In a bar or the dock the button samples what scrolls behind it. On the page there is no such layer, so
     // it samples the page background, the layer the glass cards use: without it a page button drew only
     // its flat tint, with no blur or lit edge (owner, 9 Dec 2026: make them like the bar's button).
-    val backdrop = LocalGlassBackdrop.current ?: LocalCardBackdrop.current
+    val barBackdrop = LocalGlassBackdrop.current
+    // On the page (no bar behind) it paints the page glow like a full glass card instead of blurring the
+    // page on every frame (10 Dec 2026, see [fullGlassCard]).
+    val onPage = barBackdrop == null && LocalCardBackdrop.current != null
+    val backdrop = barBackdrop
     val tint = glassButtonTint(scheme, kind)
     val fade = if (enabled) 1f else 0.5f
     val alpha = (if (dark) glassButtonTintAlpha(kind) else glassButtonLightAlpha(kind)) * fade
@@ -381,6 +392,7 @@ fun Modifier.glassButtonSurface(
     val edge = GlassTuning.edge()
     val surfaced = when {
         tier == GlassTier.SOLID -> base.background(tint.copy(alpha = fade), shape)
+        onPage -> base.paintedPageGlass(shape, tint, alpha, rim)
         backdrop == null -> base.background(tint.copy(alpha = alpha), shape)
         else -> base.drawBackdrop(
             backdrop = backdrop,
@@ -395,7 +407,7 @@ fun Modifier.glassButtonSurface(
             onDrawSurface = { drawRect(tint.copy(alpha = alpha)) },
         )
     }
-    val litEdge = tier == GlassTier.LENS && backdrop != null
+    val litEdge = (tier == GlassTier.LENS && backdrop != null) || (onPage && tier != GlassTier.SOLID)
     return surfaced.background(highlight, shape).then(if (litEdge) Modifier else rimModifier)
 }
 
