@@ -75,6 +75,11 @@ class HorizonSpec(
  * now, dotted after), the prayers' dots and the sun or moon riding the arc. Text stays in Glance.
  */
 object HorizonPainter {
+    private fun mixColor(a: Int, b: Int, t: Float): Int {
+        fun ch(s: Int) = (((a shr s) and 0xFF) * (1 - t) + ((b shr s) and 0xFF) * t).toInt()
+        return (ch(16) shl 16) or (ch(8) shl 8) or ch(0)
+    }
+
     private fun alpha(color: Int, a: Int): Int = (color and 0xFFFFFF) or (a shl 24)
 
     fun paint(resources: Resources, spec: HorizonSpec, density: Float, ink: WidgetInk): Bitmap {
@@ -84,13 +89,16 @@ object HorizonPainter {
         val arc = spec.arc
         val phase = (spec.moonPhase * 100).toInt() / 100f
         val on = ink.on
+        // The moon's unlit side: ink at 14% over the card's colour, so it is never darker than the card.
+        val unlit = mixColor(ink.tint or 0xFF000000.toInt(), on, 0.14f)
 
         // The sign: a large half sun or moon on the card's top edge, behind everything, clipped to the card.
         c.save()
         c.clipPath(Path().apply { addRoundRect(RectF(0f, 0f, bmp.width.toFloat(), bmp.height.toFloat()), spec.cornerDp * d, spec.cornerDp * d, Path.Direction.CW) })
         val sign = (spec.signRadiusDp / 0.3f * d).toInt().coerceAtLeast(2)
-        val signBmp = if (spec.daytime) GlassPainter.sun(resources, sign) else GlassPainter.moon(resources, sign, phase)
+        val signBmp = if (spec.daytime) GlassPainter.sun(resources, sign) else GlassPainter.moon(resources, sign, phase, unlit)
         c.drawBitmap(signBmp, arc.cx * d - sign / 2f, -sign / 2f, Paint(Paint.FILTER_BITMAP_FLAG).apply { this.alpha = 64 })
+        if (!spec.daytime) c.drawCircle(arc.cx * d, 0f, sign * 0.3f, Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = d; color = alpha(on, 0x59 / 4 + 0x20) })
         signBmp.recycle()
         c.restore()
 
@@ -121,7 +129,7 @@ object HorizonPainter {
         // The prayers' dots: passed in ink, coming dim, the next a gold ring (its middle cleared so the arc doesn't run through).
         val fill = Paint(Paint.ANTI_ALIAS_FLAG)
         val rider = (spec.riderDp * d).toInt().coerceAtLeast(2)
-        val riderBmp = if (spec.daytime) GlassPainter.sun(resources, rider) else GlassPainter.moon(resources, rider, phase)
+        val riderBmp = if (spec.daytime) GlassPainter.sun(resources, rider) else GlassPainter.moon(resources, rider, phase, unlit)
         spec.dots.forEachIndexed { i, f ->
             if (i != spec.next) {
                 val x = arc.x(f) * d
@@ -131,6 +139,7 @@ object HorizonPainter {
             }
         }
         c.drawBitmap(riderBmp, arc.x(p) * d - rider / 2f, arc.y(p) * d - rider / 2f, Paint(Paint.FILTER_BITMAP_FLAG))
+        if (!spec.daytime) c.drawCircle(arc.x(p) * d, arc.y(p) * d, rider * 0.3f, Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = d; color = alpha(on, 0x59) })
         riderBmp.recycle()
         spec.dots.forEachIndexed { i, f ->
             val x = arc.x(f) * d

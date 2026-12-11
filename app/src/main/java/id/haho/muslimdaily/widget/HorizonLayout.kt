@@ -99,7 +99,7 @@ internal fun Layout.Horizon(columns: Int, rows: Int) {
     val arc = ArcGeometry(w / 2f, horizonY, halfChord, arcH)
 
     // ---- the time and the time left, inside the arc, right above the horizon ----
-    val bottomY = horizonY - (if (square) 6f else 8f)
+    val bottomY = horizonY - (if (square) 6f else 5f)
     val cdFit = if (square) 1f else fit.factor((halfChord * 1.1f).dp, FitLine(0.dp, t.untilName().toString() to cdSp))
     val cdSize = cdSp * cdFit
     val cdH = if (square) 0f else line(cdSize).value + 1f
@@ -114,22 +114,27 @@ internal fun Layout.Horizon(columns: Int, rows: Int) {
         if (glyphTop >= maxOf(ya, yb) + 7f && half < halfChord * 0.8f) break
         timeSp *= 0.96f
     }
-    val timeW = clockWidth(timeSp)
-    val timeTop = timeBottom - fit.boldHeight(timeSp)
     val rider = arc.x(progress) to arc.y(progress)
 
     // ---- labels ----
+    var dropped = 0
+    var outside = 0
+    fun layoutLabels(timeSp: Float): List<ArcLabel> {
     val labels = ArrayList<ArcLabel>()
+    dropped = 0
+    outside = 0
+    val timeW = clockWidth(timeSp)
+    val timeTop = timeBottom - fit.boldBox(timeSp)
     if (!square && !tall) {
         val obstacles = ArrayList<Box2>()
         if (showHeader) {
             obstacles += Box2(SideInset, 0f, SideInset + fit.width(headerLeft, headerSize) + 2f, headerBottom)
             obstacles += Box2(w - SideInset - fit.width(headerRight, headerSize) - 2f, 0f, w - SideInset, headerBottom)
         }
-        obstacles += Box2(w / 2f - timeW / 2f - 6f, timeTop - 2f, w / 2f + timeW / 2f + 6f, timeBottom + 2f)
+        obstacles += Box2(w / 2f - timeW / 2f - 3f, timeTop, w / 2f + timeW / 2f + 3f, timeBottom + 2f)
         if (!square) {
             val cdW = fit.width(t.untilName().toString(), cdSize) + 4f
-            obstacles += Box2(w / 2f - cdW / 2f - 6f, timeBottom, w / 2f + cdW / 2f + 6f, bottomY + 2f)
+            obstacles += Box2(w / 2f - cdW / 2f - 3f, timeBottom, w / 2f + cdW / 2f + 3f, bottomY + 2f)
         }
         obstacles += Box2(0f, horizonY - 3f, w, horizonY + 3f)
         obstacles += Box2(rider.first - 14f, rider.second - 14f, rider.first + 14f, rider.second + 14f)
@@ -167,7 +172,7 @@ internal fun Layout.Horizon(columns: Int, rows: Int) {
             }
             fun free(b: Box2): Boolean {
                 if (b.l < 6f || b.r > w - 6f || b.t < 4f || b.b > hgt - 4f) return false
-                if (obstacles.any { o -> o.hits(b, 4f) }) return false
+                if (obstacles.any { o -> o.hits(b, 2f) }) return false
                 // Clear of the arc itself, sampled along its length.
                 val onArc = (0..160).any { n ->
                     val f = n / 160f
@@ -178,12 +183,33 @@ internal fun Layout.Horizon(columns: Int, rows: Int) {
             }
             // Inside the arc first, then outside, then to either side, then a little further out.
             val ways = listOf(-nx to -ny, nx to ny, -1f to 0f, 1f to 0f, 0f to -1f, 0f to 1f, -0.7f to -0.7f, 0.7f to -0.7f, -0.7f to 0.7f, 0.7f to 0.7f)
-            val box = listOf(12f, 18f, 26f).flatMap { gap -> ways.map { (dx, dy) -> at(dx, dy, gap) } }.firstOrNull { free(it) } 
+            val candidates = listOf(12f, 18f, 26f).flatMap { gap -> ways.mapIndexed { n, (dx, dy) -> n to at(dx, dy, gap) } }
+            val found = candidates.firstOrNull { (_, b) -> free(b) }
+            val box = found?.second
+            // Not just inside the arc, under its dot: counts against this size of the time.
+            if (found != null && found.first != 0) outside++
             // No clear spot: the dot stays without a label, rather than a label on something else.
             if (box != null) {
                 labels += ArcLabel(txt, colorOf(i), box.l, box.t)
                 placed += box
+            } else {
+                dropped++
             }
+        }
+    }
+    return labels
+    }
+    // Dropping a label is the last step: first the time gives up to 6sp more.
+    // The fewest dropped wins, the least shrinking breaking ties.
+    var labels = layoutLabels(timeSp)
+    var least = dropped * 10 + outside
+    val fitted = timeSp
+    if (least >= 10 || least > 0) {
+        for (less in listOf(2f, 4f, 6f, 8f)) {
+            val trial = fitted - less * k
+            val l = layoutLabels(trial)
+            if (dropped * 10 + outside < least) { least = dropped * 10 + outside; labels = l; timeSp = trial }
+            if (least == 0) break
         }
     }
 
