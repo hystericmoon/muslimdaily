@@ -1067,6 +1067,14 @@
     <string name="whats_new_ok">OK</string>
     <string name="whats_new_settings">What\'s new</string>
     <string name="whats_new_settings_summary">Changes in this version</string>
+    <string-array name="whats_new_1_32_0">
+        <item>Fixed: checking for updates works again (in 1.31.0 it closed the app). 1.31.0 users need to download and install 1.32.0 by hand from GitHub Releases, because the in-app update check is what closes the app.</item>
+        <item>Glass cards: each group of rows on a page is now one glass card, and scrolling is smoother.</item>
+        <item>Reading screen: three glass buttons at the bottom with shorter labels (Mark as read, then Read), the page follows the phrase being played, and the speed menu opens faster.</item>
+        <item>Widget: a new horizon arc showing the day\'s prayer times.</item>
+        <item>Sharing a dua: the image carries the Adwam mark and a download link.</item>
+        <item>Fixes: the feedback and report email opens your mail app directly.</item>
+    </string-array>
     <string-array name="whats_new_1_31_0">
         <item>The fasting calendar is easier to browse: one clear mark for each kind of day, a Today button, swipe between months, day details right in the calendar, and each kind of fast listed once.</item>
         <item>Liquid glass everywhere: dialogs show the live page behind them, glass is white in light mode, and the switch, checkbox and radio button match the glass reference.</item>
