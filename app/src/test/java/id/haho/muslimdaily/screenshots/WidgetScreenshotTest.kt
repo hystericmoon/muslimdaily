@@ -153,4 +153,22 @@ class WidgetScreenshotTest {
         // Samsung's 4×2 is taller than Pixel's but still two rows: the scale's names and the footer fit.
         render("90-widget-4x2-samsung", DpSize(352.dp, 200.dp), morning)
     }
+
+    /** The horizon-arc layout: day and night at 4x2, 3x2, 2x2 and 4x3, Friday 11 December 2026, Jakarta (English, 12-hour). */
+    @Test
+    fun horizonArc() = runTest {
+        fun on(h: Int, m: Int): Instant = LocalDateTime.of(2026, 12, 11, h, m).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
+        val sizes = listOf("4x2" to DpSize(360.dp, 164.dp), "3x2" to DpSize(252.dp, 164.dp), "2x2" to DpSize(164.dp, 164.dp), "4x3" to DpSize(360.dp, 250.dp))
+        val times = listOf("day" to on(14, 55), "night" to on(21, 0), "predawn" to on(3, 0))
+        val default = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale.ENGLISH)
+            for ((size, dp) in sizes) for ((label, t) in times) {
+                render("300-horizon-$size-$label-dark", dp, data(t, is24 = false), locale = Locale.ENGLISH)
+                if (size == "4x2") render("300-horizon-$size-$label-light", dp, data(t, is24 = false, opacity = 0.2f, textMode = WidgetTextMode.DARK), locale = Locale.ENGLISH)
+            }
+        } finally {
+            Locale.setDefault(default)
+        }
+    }
 }

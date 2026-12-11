@@ -42,6 +42,11 @@ data class WidgetModel(
     val moonPhase: Float,
     /** The bar under the next prayer: the day's prayers, or the night from Isya to Subuh. */
     val track: Track,
+    /**
+     * Maghrib, Isha and the next Fajr, when the horizon arc shows the night (before Fajr, or from
+     * Isha on); empty by day. The arc then runs from Maghrib to that Fajr.
+     */
+    val night: List<SlotTime> = emptyList(),
 ) {
     /** On Fridays Dhuhr is listed as Jumu'ah. */
     val friday: Boolean get() = day.dayOfWeek == DayOfWeek.FRIDAY
@@ -111,6 +116,11 @@ object WidgetModels {
                 .sunnah(settings.reminders.fastingWeekly).firstOrNull(),
             daytime = !now.isBefore(today.sunrise) && now.isBefore(today.maghrib),
             moonPhase = Moon.phase(now),
+            night = when {
+                now.isBefore(today.fajr) -> listOf(SlotTime(PrayerTimeSlot.MAGHRIB, yesterday.maghrib), SlotTime(PrayerTimeSlot.ISHA, yesterday.isha), SlotTime(PrayerTimeSlot.FAJR, today.fajr))
+                isTomorrow -> listOf(SlotTime(PrayerTimeSlot.MAGHRIB, today.maghrib), SlotTime(PrayerTimeSlot.ISHA, today.isha), SlotTime(PrayerTimeSlot.FAJR, tomorrow.fajr))
+                else -> emptyList()
+            },
             track = when {
                 now.isBefore(today.fajr) -> night(now, yesterday.isha, today.fajr)
                 isTomorrow -> night(now, today.isha, tomorrow.fajr)
