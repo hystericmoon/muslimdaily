@@ -2,6 +2,9 @@ package id.haho.muslimdaily.update
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageInfo
+import android.content.pm.PackageManager
+import android.os.Build
 import android.provider.Settings
 import androidx.core.content.FileProvider
 import androidx.core.content.edit
@@ -15,6 +18,7 @@ import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
+import java.security.MessageDigest
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.coroutines.coroutineContext
@@ -94,6 +98,7 @@ class UpdateRepository @Inject constructor(@param:ApplicationContext private val
         try {
             if (conn.responseCode != HttpURLConnection.HTTP_OK) throw IOException("HTTP ${conn.responseCode}")
             val total = conn.contentLengthLong.takeIf { it > 0 } ?: update.sizeBytes
+            if (total > MAX_APK_BYTES) throw IOException("Update too large")
             conn.inputStream.use { input ->
                 partial.outputStream().use { output ->
                     val buffer = ByteArray(64 * 1024)
@@ -104,15 +109,18 @@ class UpdateRepository @Inject constructor(@param:ApplicationContext private val
                         if (n < 0) break
                         output.write(buffer, 0, n)
                         read += n
+                        if (read > MAX_APK_BYTES) throw IOException("Update too large")
                         onProgress(if (total > 0) (read.toFloat() / total).coerceIn(0f, 1f) else -1f)
                     }
                 }
             }
             if (total > 0 && partial.length() != total) throw IOException("Incomplete download")
+            verifyApk(partial)
             if (!partial.renameTo(target)) throw IOException("Could not save update")
             target
         } catch (e: Exception) {
             partial.delete()
+            target.delete()
             throw e
         } finally {
             conn.disconnect()
@@ -127,9 +135,45 @@ class UpdateRepository @Inject constructor(@param:ApplicationContext private val
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
     /**
-     * The system installer verifies the signature: an APK signed with a different key cannot
-     * replace this app, so a tampered download is rejected there.
+     * Checks the download before the installer sees it: it must be this app (same package) and
+     * carry this app's current signing key, directly or through key rotation (docs/release.md,
+     * "Sideload signing key"). The system installer checks the signature again.
      */
+    @Suppress("DEPRECATION")
+    private fun verifyApk(apk: File) {
+        val pm = context.packageManager
+        val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            PackageManager.GET_SIGNING_CERTIFICATES
+        } else {
+            PackageManager.GET_SIGNATURES
+        }
+        val archive = pm.getPackageArchiveInfo(apk.path, flags) ?: throw IOException("Not an APK")
+        if (archive.packageName != context.packageName) throw IOException("Update is for another app")
+        val installed = pm.getPackageInfo(context.packageName, flags)
+        if (!signerAccepted(signers(installed, withHistory = false), signers(archive, withHistory = true))) {
+            throw IOException("Update is not signed with this app's key")
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun signers(info: PackageInfo, withHistory: Boolean): Set<String> {
+        val certs = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val signing = info.signingInfo ?: return emptySet()
+            val current = signing.apkContentsSigners.orEmpty().toList()
+            if (withHistory && !signing.hasMultipleSigners()) {
+                current + signing.signingCertificateHistory.orEmpty()
+            } else {
+                current
+            }
+        } else {
+            info.signatures.orEmpty().toList()
+        }
+        return certs.map { cert ->
+            MessageDigest.getInstance("SHA-256").digest(cert.toByteArray()).joinToString("") { "%02x".format(it) }
+        }.toSet()
+    }
+
+    /** The system installer verifies the signature once more before replacing this app. */
     fun installIntent(apk: File): Intent {
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", apk)
         return Intent(Intent.ACTION_VIEW)
@@ -143,6 +187,7 @@ class UpdateRepository @Inject constructor(@param:ApplicationContext private val
         const val BETA_PAGE = 15
         const val KEY_LAST = "last_check"
         const val TIMEOUT_MS = 15_000
+        const val MAX_APK_BYTES = 200L * 1024 * 1024
         const val AUTO_INTERVAL_MS = 20L * 60 * 60 * 1000
     }
 }

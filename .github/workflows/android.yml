@@ -93,6 +93,25 @@ jobs:
       - name: Debug, release and sideload APKs
         if: github.event_name != 'pull_request' || startsWith(github.head_ref, 'claude/release-')
         run: ./gradlew :app:assembleDebug :app:assembleRelease :app:assembleSideload
+      # Sign the sideload APK with the rotated key so it installs over the published app.
+      # Secrets exist on same-repo runs only; elsewhere the APK keeps the old key and says so.
+      - name: Sign sideload APK with the rotated key
+        if: hashFiles('app/signing/sideload-lineage.bin') != ''
+        env:
+          SIDELOAD_KEYSTORE: ${{ secrets.SIDELOAD_KEYSTORE }}
+          SIDELOAD_KS_PASS: ${{ secrets.SIDELOAD_STORE_PASSWORD }}
+          SIDELOAD_KEY_ALIAS: ${{ secrets.SIDELOAD_KEY_ALIAS }}
+          SIDELOAD_KEY_PASS: ${{ secrets.SIDELOAD_KEY_PASSWORD }}
+        run: |
+          apk=app/build/outputs/apk/sideload/app-sideload.apk
+          if [[ -z "$SIDELOAD_KEYSTORE" ]]; then
+            echo "::warning::No SIDELOAD_KEYSTORE secret: the sideload APK keeps the old key and will not install over the published app."
+            mv "$apk" "${apk%.apk}-unrotated.apk"; exit 0
+          fi
+          export SIDELOAD_KS="$RUNNER_TEMP/sideload.jks"
+          echo "$SIDELOAD_KEYSTORE" | base64 -d > "$SIDELOAD_KS"
+          APKSIGNER="$ANDROID_HOME/build-tools/37.0.0/apksigner" tools/sign_sideload.sh "$apk" "$apk"
+          rm -f "$SIDELOAD_KS"
       - uses: actions/upload-artifact@v4
         with:
           name: apks
