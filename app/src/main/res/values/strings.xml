@@ -1050,6 +1050,14 @@
     <string name="whats_new_ok">Oke</string>
     <string name="whats_new_settings">Apa yang baru</string>
     <string name="whats_new_settings_summary">Perubahan di versi ini</string>
+    <string-array name="whats_new_1_32_0">
+        <item>Perbaikan: memeriksa pembaruan berfungsi lagi (di 1.31.0 aplikasi tertutup). Jika Anda memakai 1.31.0, unduh dan pasang 1.32.0 sendiri dari GitHub Releases.</item>
+        <item>Kartu kaca: tiap kelompok baris di sebuah halaman kini menjadi satu kartu kaca, dan menggulir terasa lebih mulus.</item>
+        <item>Layar membaca: tiga tombol kaca di bawah dengan label lebih singkat (Tandai dibaca, lalu Sudah dibaca), halaman mengikuti frasa yang sedang diputar, dan menu kecepatan terbuka lebih cepat.</item>
+        <item>Widget: busur cakrawala baru yang menampilkan waktu shalat hari ini.</item>
+        <item>Membagikan doa: gambarnya memuat tanda Adwam dan tautan unduhan.</item>
+        <item>Perbaikan: email masukan dan laporan langsung membuka aplikasi surel Anda.</item>
+    </string-array>
     <string-array name="whats_new_1_31_0">
         <item>Kalender puasa lebih mudah dijelajahi: satu tanda jelas untuk tiap jenis hari, tombol Hari ini, geser antarbulan, rincian hari langsung di kalender, dan tiap jenis puasa tercantum sekali.</item>
         <item>Kaca cair di mana-mana: dialog menampilkan halaman di belakangnya secara langsung, kaca putih di mode terang, dan sakelar, kotak centang, serta tombol pilihan mengikuti tampilan kaca acuan.</item>
