@@ -16,10 +16,8 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.BlurEffect
-import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.drawscope.clipPath
@@ -28,6 +26,12 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onPlaced
 import com.kyant.backdrop.Backdrop
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
@@ -57,23 +61,50 @@ private val Elevation = 8.dp
  * [elevation] sets the blur ([elevation] + 1 dp) and the drop (half of it).
  */
 fun Modifier.outerShadow(shape: Shape, elevation: Dp, color: Color): Modifier = drawWithCache {
-    val path = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
-    val blur = (elevation + 1.dp).toPx()
-    val drop = (elevation / 2).toPx()
-    val paint = Paint().apply {
-        this.color = color
-        asFrameworkPaint().maskFilter = android.graphics.BlurMaskFilter(blur, android.graphics.BlurMaskFilter.Blur.NORMAL)
-    }
+    // Drawn once per size into a small picture (a quarter of the pixels each way) and reused every frame.
+    // A blurred path cut out by a clip path, per card per frame, cost the RenderThread most of a 120 Hz
+    // frame on the A55 (11 Dec 2026), three times over: the screen, the dock's and the top bar's copies.
+    val shadow = shadowPicture(shape.createOutline(size, layoutDirection, this), size, (elevation + 1.dp).toPx(), (elevation / 2).toPx(), color)
     onDrawBehind {
-        clipPath(path, ClipOp.Difference) {
-            drawIntoCanvas { canvas ->
-                canvas.save()
-                canvas.translate(0f, drop)
-                canvas.drawPath(path, paint)
-                canvas.restore()
-            }
+        if (shadow != null) {
+            drawImage(
+                shadow.image,
+                dstOffset = IntOffset(-shadow.pad, -shadow.pad),
+                dstSize = IntSize(shadow.width, shadow.height),
+                filterQuality = FilterQuality.Low,
+            )
         }
     }
+}
+
+private class ShadowPicture(val image: ImageBitmap, val pad: Int, val width: Int, val height: Int)
+
+/** Scale of the shadow picture: a blur this soft looks the same at a quarter of the pixels. */
+private const val ShadowScale = 0.25f
+
+private fun shadowPicture(outline: Outline, size: Size, blur: Float, drop: Float, color: Color): ShadowPicture? {
+    if (size.width <= 0f || size.height <= 0f || color.alpha == 0f) return null
+    val pad = kotlin.math.ceil(blur * 1.5f + drop).toInt()
+    val width = kotlin.math.ceil(size.width).toInt() + 2 * pad
+    val height = kotlin.math.ceil(size.height).toInt() + 2 * pad
+    val image = ImageBitmap(
+        (width * ShadowScale).toInt().coerceAtLeast(1),
+        (height * ShadowScale).toInt().coerceAtLeast(1),
+    )
+    val canvas = androidx.compose.ui.graphics.Canvas(image)
+    val path = Path().apply { addOutline(outline) }
+    canvas.scale(image.width / width.toFloat(), image.height / height.toFloat())
+    canvas.translate(pad.toFloat(), pad.toFloat())
+    canvas.save()
+    canvas.translate(0f, drop)
+    canvas.drawPath(path, Paint().apply {
+        this.color = color
+        asFrameworkPaint().maskFilter = android.graphics.BlurMaskFilter(blur, android.graphics.BlurMaskFilter.Blur.NORMAL)
+    })
+    canvas.restore()
+    // Only outside the shape: a see-through glass fill must not show the shadow under it.
+    canvas.drawPath(path, Paint().apply { blendMode = BlendMode.Clear })
+    return ShadowPicture(image, pad, width, height)
 }
 
 /** The rim: light is white 50% at the top fading down; dark is a flat white 14%. */
