@@ -89,7 +89,7 @@ class UpdateModelsTest {
 
     @Test
     fun `beta channel takes the newest release, pre-releases included`() {
-        fun release(tag: String, pre: Boolean) = """{"tag_name":"$tag","prerelease":$pre,"assets":[{"name":"muslimdaily-$tag.apk","browser_download_url":"https://example.com/$tag.apk","size":1}]}"""
+        fun release(tag: String, pre: Boolean) = """{"tag_name":"$tag","prerelease":$pre,"assets":[{"name":"muslimdaily-$tag.apk","browser_download_url":"https://github.com/o/r/releases/download/$tag/a.apk","size":1}]}"""
         val list = "[" + listOf(release("v0.6.0-beta.2", true), release("v0.5.3", false), release("v0.6.0-beta.1", true)).joinToString(",") + "]"
         assertEquals("0.6.0-beta.2", parseNewestRelease(list, "0.5.3")?.version)
         assertNull(parseNewestRelease(list, "0.6.0-beta.2"))
