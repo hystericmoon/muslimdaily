@@ -353,7 +353,14 @@ private fun MarkRow(state: RunUiState, page: Int, actions: RunActions, onPreviou
                     }
                     // The words and the count are separate texts, merged into the pill's one TalkBack stop.
                     Text(
-                        if (counted && done) stringResource(R.string.run_done) else mainDescription,
+                        stringResource(
+                            when {
+                                counted && done -> R.string.run_done
+                                counted -> R.string.run_tap_count
+                                done -> R.string.run_read_done
+                                else -> R.string.run_tap_read
+                            },
+                        ),
                         style = MaterialTheme.typography.titleMedium,
                         textAlign = TextAlign.Center,
                     )
