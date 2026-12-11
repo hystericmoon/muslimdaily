@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.data.content
 
+import id.haho.muslimdaily.BuildConfig
 import id.haho.muslimdaily.core.arabic.ArabicNormalizer
 import id.haho.muslimdaily.core.model.SourceRef
 import id.haho.muslimdaily.data.db.CategoryEntity
@@ -34,6 +35,10 @@ class ContentImporter @Inject constructor(
 
     @Volatile private var ready = false
 
+    /** Release builds trust an import made by the same build; debug builds always hash (assets change without a versionCode bump). Test seams. */
+    internal var trustSameBuild: Boolean = !BuildConfig.DEBUG
+    internal var buildCode: Int = BuildConfig.VERSION_CODE
+
     suspend fun ensureImported() {
         if (ready) return
         mutex.withLock {
@@ -44,10 +49,16 @@ class ContentImporter @Inject constructor(
     }
 
     private suspend fun importIfChanged() {
+        val dao = db.contentDao()
+        val build = buildCode.toString()
+        // Same build as the one that imported: skip reading and hashing ~1 MB of assets.
+        if (trustSameBuild && dao.meta(META_HASH) != null && dao.meta(META_BUILD) == build) return
         val files = CONTENT_FILES.associateWith(source::read)
         val hash = sha256(files.values.toList())
-        val dao = db.contentDao()
-        if (dao.meta(META_HASH) == hash) return
+        if (dao.meta(META_HASH) == hash) {
+            dao.putMeta(MetaEntity(META_BUILD, build))
+            return
+        }
 
         val bundle = ContentMapper.map(
             duas = ContentJsonFormat.decodeFromString(DuasFile.serializer(), files.getValue("duas.json").decodeToString()),
@@ -59,6 +70,7 @@ class ContentImporter @Inject constructor(
             MetaEntity(META_HASH, hash),
         )
         dao.putMeta(MetaEntity(META_VERSION, bundle.contentVersion.toString()))
+        dao.putMeta(MetaEntity(META_BUILD, build))
     }
 
     suspend fun contentVersion(): Int {
@@ -75,6 +87,7 @@ class ContentImporter @Inject constructor(
     private companion object {
         val CONTENT_FILES = listOf("duas.json", "rawatib.json", "taxonomy.json")
         const val META_HASH = "content_hash"
+        const val META_BUILD = "content_build"
         const val META_VERSION = "content_version"
     }
 }
