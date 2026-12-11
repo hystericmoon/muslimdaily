@@ -4,7 +4,6 @@ import id.haho.muslimdaily.feature.settings.SettingsSection
 import id.haho.design.component.isLargeFontScale
 import id.haho.design.glass.GlassButtonKind
 import id.haho.design.glass.GlassButtonGroup
-import id.haho.design.glass.GlassOutlinedButton
 import id.haho.muslimdaily.feature.settings.row
 import id.haho.design.glass.dockBottom
 import id.haho.design.glass.headerTop
@@ -21,13 +20,13 @@ import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -208,13 +207,18 @@ fun DiagnosticsContent(
                 }
                 oemHint(d.manufacturer)?.let { brand ->
                     row {
-                        Column {
-                            InfoNote(stringResource(R.string.diag_oem), Modifier.padding(horizontal = gutter, vertical = HahoTheme.spacing.sm))
-                            val context = LocalContext.current
-                            GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, 
-                                onClick = { context.startActivitySafely(Intent(Intent.ACTION_VIEW, "https://dontkillmyapp.com/$brand".toUri())) },
-                                modifier = Modifier.padding(horizontal = HahoTheme.spacing.sm),
-                            ) { Text(stringResource(R.string.diag_oem_guide)) }
+                        val context = LocalContext.current
+                        Column(
+                            Modifier.fillMaxWidth().padding(horizontal = gutter, vertical = HahoTheme.spacing.sm),
+                            verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
+                        ) {
+                            InfoNote(stringResource(R.string.diag_oem))
+                            // Full-width, like the send button above: a lone pill in the corner looked stray.
+                            GlassButtonGroup(vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Outlined) {
+                                item({ context.startActivitySafely(Intent(Intent.ACTION_VIEW, "https://dontkillmyapp.com/$brand".toUri())) }) {
+                                    Text(stringResource(R.string.diag_oem_guide))
+                                }
+                            }
                         }
                     }
                 }
@@ -261,8 +265,10 @@ fun DiagnosticsContent(
                 }
                 if (d.crashes.isNotEmpty()) {
                     row {
-                        GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = onClearCrashes, modifier = Modifier.padding(horizontal = HahoTheme.spacing.sm)) {
-                            Text(stringResource(R.string.diag_clear_crashes))
+                        Box(Modifier.fillMaxWidth().padding(horizontal = gutter, vertical = HahoTheme.spacing.sm)) {
+                            GlassButtonGroup(vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Outlined) {
+                                item(onClearCrashes) { Text(stringResource(R.string.diag_clear_crashes)) }
+                            }
                         }
                     }
                 }
@@ -321,11 +327,10 @@ private fun StatusRow(item: PermissionItem) {
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         )
         if (!item.ok) {
-            GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, 
-                onClick = item.onOpen,
-                modifier = Modifier.padding(horizontal = HahoTheme.spacing.sm),
-            ) {
-                Text(stringResource(R.string.diag_open_settings))
+            Box(Modifier.fillMaxWidth().padding(start = HahoTheme.dimens.screenGutter, end = HahoTheme.dimens.screenGutter, bottom = HahoTheme.spacing.md)) {
+                GlassButtonGroup(vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Outlined) {
+                    item(item.onOpen) { Text(stringResource(R.string.diag_open_settings)) }
+                }
             }
         }
     }

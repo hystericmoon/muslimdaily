@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.onboarding
 
 import android.Manifest
+import id.haho.design.theme.SquircleShape
 import id.haho.design.component.isLargeFontScale
 import id.haho.design.glass.GlassButtonKind
 import id.haho.design.glass.GlassButtonGroup
@@ -63,7 +64,6 @@ import id.haho.design.component.ListGroup
 import id.haho.design.component.ListGroupDefaults
 import id.haho.muslimdaily.feature.settings.GroupRow
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.theme.HahoTheme
@@ -317,7 +317,7 @@ fun OnboardingScreen(
 /** An opaque grouped card: `surfaceContainer`, 16 dp corners, no border. */
 @Composable
 private fun OnboardingCard(content: @Composable ColumnScope.() -> Unit) {
-    val shape = RoundedCornerShape(ListGroupDefaults.OuterCorner)
+    val shape = SquircleShape(ListGroupDefaults.OuterCorner)
     val container = MaterialTheme.colorScheme.surfaceContainer
     Surface(
         shape = shape,

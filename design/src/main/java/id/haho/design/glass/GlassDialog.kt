@@ -1,6 +1,7 @@
 package id.haho.design.glass
 
 import android.os.Build
+import id.haho.design.theme.SquircleShape
 import android.view.WindowManager
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
@@ -20,7 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
@@ -125,7 +125,7 @@ fun GlassAlertDialog(
             launch { fade.animateTo(1f, tween(FadeMillis, easing = CssEaseOut)) }
             if (!reduced) scale.animateTo(1f, spring(dampingRatio = EnterDamping, stiffness = EnterStiffness))
         }
-        val shape = RoundedCornerShape(GlassDialogCorner)
+        val shape = SquircleShape(GlassDialogCorner)
         val dark = HahoTheme.isDark
         val g = Glass.colors
         // One shader for the dialog's life; each new picture is swapped in.

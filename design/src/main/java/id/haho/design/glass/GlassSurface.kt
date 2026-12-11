@@ -199,6 +199,9 @@ private fun Modifier.blurTierBackdrop(backdrop: Backdrop, shape: Shape, radius: 
 
 private val CardElevation = 1.dp
 
+/** Alpha of a coloured row's fill inside a one-card list group. */
+private const val GroupRowWashAlpha = 0.5f
+
 /** Whether cards draw as glass now: not the SOLID tier, and a [LocalCardBackdrop] to sample. */
 @Composable
 fun cardGlassActive(tier: GlassTier = LocalGlassTier.current): Boolean =
@@ -207,7 +210,8 @@ fun cardGlassActive(tier: GlassTier = LocalGlassTier.current): Boolean =
 /** The container colour to give a card's `Surface`: clear when the glass modifier draws the fill, else [color]. */
 @Composable
 fun glassCardContainer(color: Color): Color = when {
-    LocalInGroupCard.current -> if (color == MaterialTheme.colorScheme.surfaceContainer) Color.Transparent else color
+    // In a one-card group a coloured (selected) row is a soft wash, not a solid block (owner, 11 Dec 2026).
+    LocalInGroupCard.current -> if (color == MaterialTheme.colorScheme.surfaceContainer) Color.Transparent else color.copy(alpha = GroupRowWashAlpha)
     cardGlassActive() -> Color.Transparent
     else -> color
 }

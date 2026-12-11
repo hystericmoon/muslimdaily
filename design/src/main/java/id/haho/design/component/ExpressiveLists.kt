@@ -14,6 +14,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import id.haho.design.glass.LocalInGroupCard
 import androidx.compose.runtime.CompositionLocalProvider
@@ -37,6 +38,12 @@ object ListGroupDefaults {
     /** Space inside a one-card group above its first row and below its last (owner, 11 Dec 2026). */
     val GroupPadding: Dp = 8.dp
 
+    /** Space between a one-card group's sides and its rows. */
+    val RowInset: Dp = 8.dp
+
+    /** Corner of a row inside a one-card group (all four corners). */
+    val RowCorner: Dp = 12.dp
+
     /** Corner of a group's outer edge. */
     val OuterCorner: Dp = 16.dp
 
@@ -48,11 +55,6 @@ object ListGroupDefaults {
      * item, 4 dp where items meet. A single item gets 16 dp all round. For lazy lists that cannot
      * use [ListGroup], pass this to [ListGroupItem] and use `Arrangement.spacedBy(ItemGap)`.
      */
-    fun groupedItemShape(index: Int, count: Int): Shape {
-        val top = if (index == 0) OuterCorner else 0.dp
-        val bottom = if (index == count - 1) OuterCorner else 0.dp
-        return SquircleShape(topStart = top, topEnd = top, bottomEnd = bottom, bottomStart = bottom)
-    }
 
     /** Shape of item [index] of [count] in a list of separate rows (a reorderable lazy list), see [itemShape]. */
     fun itemShape(index: Int, count: Int): Shape {
@@ -115,7 +117,12 @@ fun ListGroup(
     val shape = SquircleShape(ListGroupDefaults.OuterCorner)
     Column(modifier.fillMaxWidth().glassCardSurface(shape, container).background(glassCardContainer(container), shape).padding(vertical = ListGroupDefaults.GroupPadding)) {
         CompositionLocalProvider(LocalInGroupCard provides true) {
-            scope.entries.forEachIndexed { index, entry -> entry(ListGroupDefaults.groupedItemShape(index, count)) }
+            // Each row sits RowInset in from the card's sides with all corners round, so a selected or
+            // pressed row reads as a pill inside the card (owner, 11 Dec 2026).
+            val rowShape = SquircleShape(ListGroupDefaults.RowCorner)
+            scope.entries.forEach { entry ->
+                Box(Modifier.padding(horizontal = ListGroupDefaults.RowInset)) { entry(rowShape) }
+            }
         }
     }
 }
