@@ -7,7 +7,7 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 11 Dec 2026, afternoon WIB (#402, #404 and #403 merged, NOT released: ship as 1.32.0 after the owner's yes; reading-bar PR `claude/reading-bar-pills` open, see below).
+Last updated: 12 Dec 2026, early morning WIB (#402, #404, #403 and widget #409 merged, NOT released: ship as 1.32.0 after the owner's yes; reading-bar PR #408 `claude/reading-bar-pills` open, see below).
 
 ## In flight
 
@@ -18,7 +18,7 @@ Last updated: 11 Dec 2026, afternoon WIB (#402, #404 and #403 merged, NOT releas
   - **Merged after 1.31.0, NOT released (ship as 1.32.0)**: #402 (A55 glass round) and #404 (follow phrase, glass 1x, faster menu, page buttons sample the page); details: history, "Finished work, details", 9 Dec.
   - **#403 merged 11 Dec** (`claude/full-glass-cards`): full glass cards ON; each `ListGroup` is ONE glass card (rows 8 dp in, 12 dp corners, selected row a 50% wash, 8 dp top/bottom; `LocalInGroupCard`); the reorderable routine list keeps separate rows. Card glass = tint + lit edge only (owner chose the lighter look B: no page/glow repaint). Card shadows are a cached quarter-size picture (`shadowPicture`), not a blurred clipped path per frame. Switch 24 dp tall, track 124:60, knob 72. Last six round cards now squircles. Diagnostics buttons full width (owner, other session). Dark lit edge `CardEdgeDark`.
   - **Smoothness (A55 Settings, 11 Dec)**: RenderThread issue-draw was the bottleneck (blur and bend cost ~0). Shadows 9.1 -> 7.4 ms; no repaint: janky ~10% -> ~6% at 120 Hz (= card glass off). Rest is the page drawn 3 times (screen, dock and top-bar backdrops). Note: scripted `adb input swipe` often leaves the A55 at 60 Hz, so janky % is not comparable across runs; compare framestats stage times (`IssueDrawCommandsStart`->`SwapBuffers`).
-  - **Reading bar redesign (branch `claude/reading-bar-pills`, PR open, owner approved the drawing 11 Dec)**: `MarkRow` in `feature/run/RunScreen.kt`. All three controls 52 dp tall (`MARK_MAIN`; was a 64 dp pill between 48 dp outlined circles); side controls are glass pills (`RoundControl` now takes `width`, `glassButtonSurface(CircleShape, Tonal)`), 64 dp wide, 52 dp when the undo pill is shown (`MARK_SIDE_NARROW`) so the main pill keeps room; main pill keeps primary / gold `completeFill` at 0.88 alpha over `glassButtonSurface(Filled)`. Seen on the A55 in light mode, read-once dua (11 Dec). To do: check the rest on the A55 (, counted dua with undo, done/gold, large text column layout, light mode), get the owner's OK, merge; fold into 1.32.0.
+  - **Reading bar redesign (branch `claude/reading-bar-pills`, PR open, owner approved the drawing 11 Dec)**: `MarkRow` in `feature/run/RunScreen.kt`. All three controls 52 dp tall (`MARK_MAIN`; was a 64 dp pill between 48 dp outlined circles); side controls are glass pills (`RoundControl` now takes `width`, `glassButtonSurface(CircleShape, Tonal)`), 64 dp wide, 52 dp when the undo pill is shown (`MARK_SIDE_NARROW`) so the main pill keeps room; main pill keeps primary / gold `completeFill` at 0.88 alpha over `glassButtonSurface(Filled)`. Seen on the A55 in light mode, read-once dua (11 Dec). To do: check the rest on the A55 (counted dua with undo, done/gold, large text column layout, dark mode), get the owner's OK, merge; fold into 1.32.0.
   - **Forbidden strip "clashes with the vertical line behind it"** (Today timeline): not seen yet; only shows in a forbidden time. Check on the A55 after Asr. Rail (RailX 26 dp, `TodayTimeline`) and its red dashed segment sit beside the strip.
   - Checked on the A55 9 Dec: switch knob after flips (#396) and Methodology fold-out (#395) pass.
   - Still not 1:1, by platform: Android 12 blurs but never bends; Android 8-11 is solid.
@@ -34,7 +34,7 @@ Last updated: 11 Dec 2026, afternoon WIB (#402, #404 and #403 merged, NOT releas
 ## Next work
 
 1. Reading bar PR (above): owner checks it (cloud: give the CI `apks` artifact; local: sideload to the A55), fix, merge.
-2. Check the forbidden strip in a forbidden time (after Asr; ask the owner for a screenshot in the cloud); then propose release 1.32.0 stable (versionCode 78; needs the owner's yes). 1.32.0 = #402, #404, #403, reading bar.
+2. Check the forbidden strip in a forbidden time (after Asr; ask the owner for a screenshot in the cloud); then propose release 1.32.0 stable (versionCode 78; needs the owner's yes). 1.32.0 = #402, #404, #403, widget horizon arc #409, reading bar #408.
 3. Ask the owner what to tune next in the glass (compare with liquidglass.onemorethink.dev on the A55). Smoothness with full glass cards on the Redmi (second phone) is unchecked.
 4. Owner's phone check of 1.29.0 (the Wasl restyle of all screens, Travel mode in the place chip, reading-screen button at large text); the owner brings screenshots and comments, fixes go in 1.29.1. Then the outstanding 1.28.0, 1.27.0 and 1.25.0 items above.
 
@@ -67,8 +67,7 @@ Not to do: the Wear OS app (owner, 31 Oct); deleting count notes inside duas (af
 - Content tests run from `tools/`: `cd tools && python3 -m unittest discover -s .`. Design tests: `./gradlew :design:testDebugUnitTest`.
 - Whisper venv, Gradle and proxy quirks: history, "Cloud setup, details". Rendering a design page: Playwright is installed (`require('playwright')`); write the script to a file and run it from `/tmp`.
 
-## Widget horizon arc (2026-12-11) — PR #409, branch claude/widget-horizon-arc
-- Owner approved design: shallow circle arc (Fajr→Isha by day, Maghrib→Fajr at night), real sun/moon rides the arc, big faint (~25%) half sun/moon at top behind the arc, time + countdown inside the arc. Sizes 4x2 / 3x2 / 2x2 / 4x3 (chips row).
-- Built: HorizonPainter.kt, HorizonLayout.kt; old Square/Medium/Wide/Card layouts removed. Unit tests + assembleSideload pass. Screenshots recorded locally only.
-- Open: (1) owner check on the A55 (APK installed at end of session if adb worked); (2) 4x2 day drops the Maghrib label (no room); (3) widget asks system font "google-sans-flex" — check Samsung shows it, else bundle design/src/main/res/font/haho_google_sans_flex.ttf for the widget; (4) lintDebug not run; (5) then merge #409.
-- PR #408 (reading bar pills) still waits for the owner's phone check, then merge. Then propose 1.32.0.
+## Widget horizon arc: #409 merged 12 Dec
+- Shallow arc (Fajr to Isha by day, Maghrib to Fajr at night), sun/moon rides it, faint half sun/moon behind, time and countdown inside; sizes 4x2 / 3x2 / 2x2 / 4x3. `widget/HorizonPainter.kt`, `HorizonLayout.kt`.
+- Owner on the A55 (12 Dec, 4x2 at night): "widget's good no problem". The labels render in Google Sans Flex on the A55 (system font `google-sans-flex` exists there), so no bundled font needed.
+- Known: 4x2 by day drops the Maghrib arc label (no room); the chip row still shows it.
