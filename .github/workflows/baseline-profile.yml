@@ -42,3 +42,11 @@ jobs:
           path: app/src/sideload/generated/baselineProfiles/
           retention-days: 14
           if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: baseline-profile-test-report
+          path: |
+            baselineprofile/build/reports/androidTests/
+            baselineprofile/build/outputs/androidTest-results/
+          retention-days: 7
