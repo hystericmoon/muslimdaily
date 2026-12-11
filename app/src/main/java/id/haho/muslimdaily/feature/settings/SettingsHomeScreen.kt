@@ -198,6 +198,8 @@ private fun homeRows(settings: AppSettings, d: SettingsDestinations, update: (Se
                     stringResource(R.string.settings_kw_updates), app, R.drawable.ic_download, d.onUpdates,
                 ),
             )
+        }
+        if (ShowGlassLab) {
             add(
                 HomeRow(
                     stringResource(R.string.glass_lab_title), stringResource(R.string.glass_lab_summary),
@@ -267,3 +269,6 @@ fun SettingsHomeContent(
         }
     }
 }
+
+/** Glass lab is a developer tuning screen: debug and beta builds only, never stable releases. */
+private val ShowGlassLab: Boolean = BuildConfig.DEBUG || BuildConfig.VERSION_NAME.contains("beta")
