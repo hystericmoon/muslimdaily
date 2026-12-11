@@ -503,7 +503,7 @@ private fun MyRoutines(
                 }
             }
         } else {
-            itemsIndexed(routines, key = { _, r -> r.id }) { index, r ->
+            itemsIndexed(routines, key = { _, r -> r.id }, contentType = { _, _ -> "routine-card" }) { index, r ->
                 RoutineCard(
                     routine = r,
                     previews = previews,
@@ -546,7 +546,7 @@ private fun CategoryGrid(categories: List<DuaCategory>, onOpen: (String) -> Unit
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
         item(key = "header") { header(Modifier) }
-        itemsIndexed(tiles.chunked(columns)) { _, row ->
+        itemsIndexed(tiles.chunked(columns), key = { index, _ -> "row:$index" }, contentType = { _, _ -> "tile-row" }) { _, row ->
             Row(
                 Modifier.fillMaxWidth().height(IntrinsicSize.Max),
                 horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),

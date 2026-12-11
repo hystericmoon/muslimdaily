@@ -147,7 +147,7 @@ fun SearchContent(
                         modifier = Modifier.padding(top = HahoTheme.spacing.xs).semantics { liveRegion = LiveRegionMode.Polite },
                     )
                 }
-                items(results, key = { it.id }) { dua -> DuaCard(dua, prefs, onClick = { onOpenDua(dua.id) }, modifier = Modifier.animateItem(), highlight = query) }
+                items(results, key = { it.id }, contentType = { "dua-card" }) { dua -> DuaCard(dua, prefs, onClick = { onOpenDua(dua.id) }, modifier = Modifier.animateItem(), highlight = query) }
             }
         }
     }
