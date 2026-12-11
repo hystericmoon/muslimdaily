@@ -220,6 +220,12 @@ class TextFit(context: Context) {
         return (boldPaint.fontMetrics.bottom - boldPaint.fontMetrics.top) / metrics.density
     }
 
+    /** The height of the clock's view at [sp] with no font padding (ascent to descent), in dp: what the launcher draws. */
+    fun boldBox(sp: Float): Float {
+        boldPaint.textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, metrics)
+        return (boldPaint.fontMetrics.descent - boldPaint.fontMetrics.ascent) / metrics.density
+    }
+
     /** How far the clock's text box reaches below its baseline at [sp], in dp (no font padding). */
     fun descent(sp: Float): Float {
         boldPaint.textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, metrics)

@@ -106,7 +106,7 @@ object GlassPainter {
      * as the moon does at night, and lit from the sun's direction for the phase (Lommel–Seeliger,
      * so it is nearly flat at full), with the unlit part faint in earthshine.
      */
-    fun moon(resources: Resources, sizePx: Int, phase: Float): Bitmap {
+    fun moon(resources: Resources, sizePx: Int, phase: Float, unlit: Int = 0x000000): Bitmap {
         val n = sizePx.coerceAtLeast(1)
         val bmp = createBitmap(n, n)
         val c = Canvas(bmp)
@@ -136,7 +136,14 @@ object GlassPainter {
             val cosI = x * lx + z * lz
             val shade = if (cosI <= 0f) 0f else (2f * cosI / (cosI + z.coerceAtLeast(0.05f))).coerceAtMost(1.15f) * smooth(-0.02f, 0.07f, cosI)
             val light = shade + 0.03f * (1f - smooth(-0.02f, 0.07f, cosI))
-            rgb(ch((px shr 16) and 0xFF) * light * 255f, ch((px shr 8) and 0xFF) * light * 255f, ch(px and 0xFF) * light * 255f)
+            // The unlit side takes [unlit] (a faint disc, never darker than the card) instead of near-black.
+            val m = smooth(-0.02f, 0.07f, cosI)
+            fun mix(v: Int, shift: Int): Float {
+                val lit = ch(v) * light * 255f
+                val u = ((unlit shr shift) and 0xFF).toFloat()
+                return lerp(u, maxOf(lit, u), m)
+            }
+            rgb(mix((px shr 16) and 0xFF, 16), mix((px shr 8) and 0xFF, 8), mix(px and 0xFF, 0))
         }
         return bmp
     }

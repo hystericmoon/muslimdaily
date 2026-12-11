@@ -94,13 +94,9 @@ class DayScheduleWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = DayScheduleWidget()
 }
 
-/** The widget's corners: 20dp, as WaslTileShape. */
+/** The widget's corners: 28dp (Glance can't draw a squircle, so a large round radius). */
 @Suppress("UNUSED_PARAMETER")
-private fun corner(context: Context): Dp = 20.dp
-
-/** The bar's scale type, in sp: the prayer names and the times. Card's height budget uses the same sizes. */
-private const val ScaleNameSp = 10f
-private const val ScaleTimeSp = 10.5f
+private fun corner(context: Context): Dp = 28.dp
 
 /**
  * The glass is drawn at up to 2x and stretched by the launcher: a tint and a hairline edge look
@@ -162,6 +158,10 @@ internal class WidgetText(private val context: Context, private val model: Widge
     /** "Maghrib 17.51": the prayer the countdown runs to, and its time. */
     fun target(long: Boolean): String = "${if (long) nextNameLong else nextName} $nextTime"
     /** "2 jam 47 menit menuju Maghrib 17.51", the prayer and its time in the accent. */
+    /** "22 min until Asr": the prayer's name in the accent. */
+    fun untilName(): CharSequence = name(model.nextSlot).let { n -> accent(s(R.string.widget_until, countdown, n), n) }
+    /** "Asr in 22 min", for the small card. */
+    fun nameIn(): CharSequence = name(model.nextSlot).let { n -> accent(s(R.string.widget_name_in, n, countdown), n) }
     fun until(long: Boolean): CharSequence = accent(s(R.string.widget_until, countdown, target(long)), target(long))
     /** "menuju Maghrib 17.51", the second line when the countdown is split in two. */
     fun untilTarget(long: Boolean): CharSequence = accent(s(R.string.widget_until_target, target(long)), target(long))
@@ -234,12 +234,7 @@ private fun PrayerWidgetBody(data: WidgetData, ink: WidgetInk) {
                 2 -> l.TwoByOne()
                 else -> l.WideOne(grid.columns)
             }
-            else -> when (grid.columns) {
-                1 -> l.Narrow(tall = grid.rows > 2)
-                2 -> l.Square(tall = grid.rows > 2)
-                3 -> l.Medium(tall = grid.rows > 2)
-                else -> l.Wide(grid.columns, tall = grid.rows > 2)
-            }
+            else -> if (grid.columns == 1) l.Narrow(tall = grid.rows > 2) else l.Horizon(grid.columns, grid.rows)
         }
     }
 }
@@ -275,9 +270,6 @@ private object Space {
 /** How much smaller a 12-hour "AM"/"PM" is set than the clock's digits. */
 private const val MarkerScale = 0.45f
 
-/** How the time left is set on a card: with "Shalat Jumat" or "Jumat", on one line or two, at [sp]. */
-private data class Countdown(val long: Boolean, val split: Boolean, val sp: Float)
-
 /**
  * The widget's layouts, one per size class, from the same few parts: a header (place, date and
  * Hijri date), the current time large, the time left and the prayer it runs to (with that
@@ -285,7 +277,7 @@ private data class Countdown(val long: Boolean, val split: Boolean, val sp: Floa
  * scale. [k] scales the type for big widgets; each layout shrinks it further, by [fit], when its
  * texts would not fit.
  */
-private class Layout(
+internal class Layout(
     val model: WidgetModel,
     val t: WidgetText,
     val k: Float,
@@ -293,9 +285,9 @@ private class Layout(
     val width: Dp,
     val height: Dp,
     val fit: TextFit,
-    private val fontScale: Float,
-    private val now: Instant,
-    private val live: Boolean,
+    val fontScale: Float,
+    val now: Instant,
+    val live: Boolean,
 ) {
     val next = model.nextSlot
     /** Where the next prayer sits among the bar's stops, or -1. */
@@ -517,173 +509,6 @@ private class Layout(
         }
     }
 
-    /**
-     * Two columns: the date and Hijri date, the current time, the time left and its prayer, the
-     * bar. Spare height goes to the time (up to half again as large).
-     */
-    @Composable
-    fun Square(tall: Boolean) {
-        val pad = Space.L
-        val inner = inner(pad)
-        val header = line(12f * k) * 2 + Space.S + Space.L
-        val rest = line(12f * k) * 2 + Space.S + Space.XS + Space.M + Space.Bar + (if (tall) Space.M + line(11f * k) else 0.dp)
-        val grow = ((innerHeight(pad) - header - rest) / line(34f * k)).coerceIn(0.5f, 1.5f)
-        val timeSp = 34f * grow
-        val target = t.untilTarget(false)
-        val s = k * fit.factor(inner, FitLine(0.dp, t.countdown to 12f * k), FitLine(0.dp, target.toString() to 12f * k), FitLine(0.dp, t.hijriShort to 12f * k))
-        val ts = k * clockFit(inner, timeSp * k) * minOf(1f, s / k)
-        // Glance drops children past ten per column, so the parts are nested.
-        Column(GlanceModifier.fillMaxSize().padding(pad)) {
-            Column {
-                Label(t.dateShort, 12f * s, GlanceModifier.fillMaxWidth().wrapContentHeight(), medium = true, fill = true)
-                Spacer(GlanceModifier.height(Space.S))
-                Label(t.hijriShort, 12f * s, medium = true)
-            }
-            Spacer(GlanceModifier.defaultWeight())
-            Column {
-                Now(timeSp * ts)
-                Spacer(GlanceModifier.height(Space.S))
-                Label(t.countdown, 12f * s, medium = true)
-                Spacer(GlanceModifier.height(Space.XS))
-                Label(target, 12f * s)
-            }
-            Spacer(GlanceModifier.height(Space.M))
-            Bar(inner, Space.Bar)
-            if (tall) Footer(11f * k, inner)
-        }
-    }
-
-    /** Three columns: header, the current time and the sun or moon, the bar and its scale. */
-    @Composable
-    fun Medium(tall: Boolean) {
-        val pad = Space.Pad
-        Card(inner(pad), pad, crumb = t.dateShort, hijri = t.hijriShort, baseTimeSp = if (tall) 44f else 34f, baseCdSp = 13f, tall = tall)
-    }
-
-    /** Four and five columns: the reference layout. */
-    @Composable
-    fun Wide(columns: Int, tall: Boolean) {
-        val pad = Space.Pad
-        val five = columns >= 5
-        Card(
-            inner(pad), pad,
-            crumb = t.crumb(if (five) t.dateMedium else t.dateShort),
-            hijri = if (five || tall) t.hijriLong else t.hijriShort,
-            baseTimeSp = if (tall) 52f else 38f,
-            baseCdSp = if (tall) 17f else 15f,
-            tall = tall,
-            long = true,
-        )
-    }
-
-    @Composable
-    fun Card(inner: Dp, pad: Dp, crumb: CharSequence, hijri: String, baseTimeSp: Float, baseCdSp: Float, tall: Boolean, long: Boolean = false) {
-        // The card's height inside its padding (more below the scale than above the header).
-        val avail = height - Space.L - Space.Pad
-        // Tall cells: spare height goes to the time and the time left (up to 2x, capped by width), not to gaps.
-        val fixed = line(12f * k) + Space.M + 1.dp + (Space.L + Space.S) * 2 + Space.XS * 2 + line(baseCdSp * k) * 2 + Space.Bar + Space.S + line(ScaleTimeSp * k) + line(ScaleNameSp * k) + Space.XS * 2 + Space.M + line(11f * k) + 4.dp
-        val grow = if (tall) ((avail - fixed) / line(baseTimeSp * k)).coerceIn(1f, 2f) else 1f
-        val timeSp = baseTimeSp * grow
-        val cdSp = baseCdSp * (1f + (grow - 1f) / 2)
-        // The Hijri date keeps its room; the crumb shortens before it.
-        val hijriSp = 12f * k * fit.factor(inner, FitLine(64.dp, hijri to 12f * k))
-        // Shrinks to the height too (large system fonts on a short cell), keeping the header, the
-        // time and the bar; the scale and footer drop out before anything shrinks for them.
-        val v = fitHeight(Space.L, line(12f * k) + Space.M + 1.dp + Space.M + line(baseTimeSp * k) + Space.XS + line(baseCdSp * k) + Space.M + Space.Bar + Space.XS)
-        // The sun or moon takes about the clock's height on the right; the text keeps clear of it.
-        val disc = minOf(line(timeSp * k * v), inner * 0.28f)
-        val room = inner - disc - Space.L
-        val ts = timeSp * k * v * clockFit(room, timeSp * k * v)
-        // The time left and its prayer: one line where it fits nearly whole, else two; "Shalat
-        // Jumat" where there is room, else "Jumat".
-        val cd = cdSp * k * v
-        fun oneLine(long: Boolean) = fit.factor(room, FitLine(0.dp, t.until(long).toString() to cd))
-        fun twoLines(long: Boolean) = fit.factor(room, FitLine(0.dp, t.countdown to cd), FitLine(0.dp, t.untilTarget(long).toString() to cd))
-        // One line with either name before two lines: the height a second line takes is better
-        // spent on the scale's names and the footer.
-        val options = listOf(true to false, false to false, true to true, false to true).filter { (l, _) -> long || !l }.mapNotNull { (l, split) ->
-            val f = if (split) twoLines(l) else oneLine(l)
-            if (f >= (if (split) 0.85f else 0.9f)) Countdown(l, split, cd * f) else null
-        }.ifEmpty { listOf(Countdown(false, true, cd * twoLines(false))) }
-        fun body(c: Countdown, clockSp: Float) = line(clockSp) + Space.XS + if (c.split) line(c.sp) * 2 + Space.XS else line(c.sp)
-        val headerH = maxOf(line(12f * k * v), line(hijriSp * v))
-        // The gaps as drawn: fixed on tall cards, at least M where they flex.
-        val gap = if (tall) Space.L + Space.S else Space.M
-        val withNames = Scale(inner, names = true).let { if (it.small) Scale(inner, names = false) else it }
-        // Short cards give the scale's prayer names priority: the countdown takes one line if it
-        // can, and the clock gives up to 15% of its size, before the names drop out.
-        val others = headerH + Space.M + 1.dp + gap * 2 + Space.Bar + Space.S + withNames.height
-        val (countdown, clockSp) = (if (tall) null else options.firstNotNullOfOrNull { c ->
-            val most = (avail - others - body(c, 0f)).value / 1.2f / fontScale.coerceAtLeast(1f)
-            if (most >= ts * 0.85f) c to minOf(ts, most) else null
-        }) ?: (options.first() to ts)
-        val split = countdown.split
-        val useLong = countdown.long
-        val cs = countdown.sp
-        val bodyH = body(countdown, clockSp)
-        val base = headerH + Space.M + 1.dp + gap + bodyH + gap + Space.Bar + Space.S
-        // Decided by the room there is, not the size class: names over the scale's times where
-        // they fit, then the footer under them.
-        val scale = if (avail >= base + withNames.height) withNames else Scale(inner, names = false)
-        // The 4 dp matches what `fixed` reserves above: tall cards grow the clock to fill the height, so
-        // a footer admitted on less than that is squeezed and its letters are cut (audit M6).
-        val footerH = Space.M + maxOf(line(11f * k), 12.dp) + 4.dp
-        val footer = avail >= base + withNames.height + footerH
-        // Flexible gaps (short cards) can close to nothing; fixed ones (tall cards) cannot.
-        val minGap = if (tall) gap else 0.dp
-        val showScale = !scale.small && avail >= headerH + Space.M + 1.dp + minGap * 2 + bodyH + Space.Bar + Space.S + scale.height
-        // Where the time sits, to centre the sun or moon on it: tall cards centre the whole group
-        // with fixed gaps; short ones split the spare height between the two flexible gaps.
-        val content = headerH + Space.M + 1.dp + bodyH + Space.Bar + (if (showScale) Space.S + scale.height else 0.dp) + (if (footer) footerH else 0.dp)
-        val around = if (tall) gap else ((avail - content) / 2).coerceAtLeast(0.dp)
-        val bodyTop = Space.L + (if (tall) ((avail - content - gap * 2) / 2).coerceAtLeast(0.dp) else 0.dp) + headerH + Space.M + 1.dp + around
-        val square = minOf(disc / 0.6f, bodyH + around * 2)
-        val glow = (square - square * 0.6f) / 2
-        Box(GlanceModifier.fillMaxSize()) {
-            Box(
-                GlanceModifier.fillMaxSize().padding(top = (bodyTop + bodyH / 2 - square / 2).coerceAtLeast(0.dp), end = (pad - glow).coerceAtLeast(0.dp)),
-                contentAlignment = Alignment.TopEnd,
-            ) {
-                Celestial(square)
-            }
-            Column(
-                GlanceModifier.fillMaxSize().padding(start = pad, end = pad, top = Space.L, bottom = Space.Pad),
-                verticalAlignment = if (tall) Alignment.CenterVertically else Alignment.Top,
-            ) {
-                Column(GlanceModifier.fillMaxWidth()) {
-                    Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Label(crumb, 12f * k * v, GlanceModifier.defaultWeight().wrapContentHeight(), fill = true)
-                        Spacer(GlanceModifier.width(Space.M))
-                        Label(hijri, hijriSp * v)
-                    }
-                    Spacer(GlanceModifier.height(Space.M))
-                    Box(GlanceModifier.fillMaxWidth().height(1.dp).background(Color(LocalInk.current.divider))) {}
-                }
-                Spacer(if (tall) GlanceModifier.height(gap) else GlanceModifier.defaultWeight())
-                Column(GlanceModifier.fillMaxWidth()) {
-                    Now(clockSp)
-                    Spacer(GlanceModifier.height(Space.XS))
-                    if (split) {
-                        Label(t.countdown, cs, medium = true)
-                        Spacer(GlanceModifier.height(Space.XS))
-                        Label(t.untilTarget(useLong), cs, medium = true)
-                    } else {
-                        Label(t.until(useLong), cs, medium = true)
-                    }
-                }
-                Spacer(if (tall) GlanceModifier.height(gap) else GlanceModifier.defaultWeight())
-                Column(GlanceModifier.fillMaxWidth()) {
-                    Bar(inner, Space.Bar, scale.stops, markNext = showScale)
-                    if (showScale) {
-                        Spacer(GlanceModifier.height(Space.S))
-                        scale.Draw()
-                    }
-                }
-                if (footer) Footer(11f * k, inner)
-            }
-        }
-    }
-
     // ---- parts ----
 
     /** The sun by day, the moon at its phase by night, with its glow, in a square of [size]. */
@@ -705,73 +530,6 @@ private class Layout(
         val at = stops ?: List(n) { i -> barWidth * (i.toFloat() / (n - 1)) }
         val bitmap = GlassPainter.bar((barWidth.value * d).toInt(), (barHeight.value * d).toInt(), d, FloatArray(n) { at[it].value * d }, model.track.progress, if (markNext) nextStop else -1, LocalInk.current)
         Image(ImageProvider(bitmap), contentDescription = null, contentScale = ContentScale.FillBounds, modifier = GlanceModifier.width(barWidth).height(barHeight))
-    }
-
-    /**
-     * The bar's scale: each stop's time (and, with [names], its prayer above it), spread from edge
-     * to edge with the next one in the accent. [stops] is where each time's middle lands, so the
-     * bar's stops sit right under them.
-     */
-    inner class Scale(private val inner: Dp, private val names: Boolean) {
-        private val items = model.track.stops
-        private val nameSp = ScaleNameSp * k
-        private val baseSp = ScaleTimeSp * k
-        private fun isNext(i: Int) = i == nextStop
-        private fun timeOf(i: Int) = clockDigits(t.time(items[i].time))
-        // The next prayer is bold (in the scale's own mono font, so the line height is the same), so it is measured bold.
-        private fun timeW(i: Int) = if (isNext(i)) fit.monoBoldWidth(timeOf(i), baseSp) else fit.monoWidth(timeOf(i), baseSp)
-        private fun nameW(i: Int) = when {
-            !names -> 0f
-            isNext(i) -> fit.monoBoldWidth(t.name(items[i].slot), nameSp)
-            else -> fit.monoWidth(t.name(items[i].slot), nameSp)
-        }
-        private val raw = items.indices.map { i -> timeW(i) to nameW(i) }
-        /** Shrinks the scale's type until every item has 6dp between it and the next. */
-        private val f = run {
-            val total = raw.sumOf { (a, b) -> maxOf(a, b).toDouble() }.toFloat()
-            val room = inner.value - 6f * (items.size - 1)
-            if (total <= room) 1f else (room / total).coerceAtLeast(0.5f)
-        }
-        private val widths = raw.map { (a, b) -> maxOf(a, b) * f to a * f }
-        /** Too small to read (under three-quarters size): the scale is left out rather than shown tiny. */
-        val small = f < 0.75f
-        /** Plus 2 dp for the labels' rounding up: the bold next prayer sits on a tight budget (see Card's `fixed`). */
-        val height: Dp = line(baseSp * f) + (if (names) line(nameSp * f) + Space.XS else 0.dp) + Space.XS
-        val stops: List<Dp> = run {
-            val gap = (inner.value - widths.sumOf { it.first.toDouble() }.toFloat()) / (items.size - 1)
-            var x = 0f
-            widths.mapIndexed { i, (w, time) ->
-                val center = when (i) {
-                    0 -> x + time / 2
-                    items.size - 1 -> x + w - time / 2
-                    else -> x + w / 2
-                }
-                x += w + gap
-                center.dp
-            }
-        }
-
-        @Composable
-        fun Draw() {
-            Row(GlanceModifier.fillMaxWidth()) {
-                items.indices.forEach { i ->
-                    val color = if (isNext(i)) Accent else Muted
-                    val align = when (i) {
-                        0 -> Alignment.Start
-                        items.size - 1 -> Alignment.End
-                        else -> Alignment.CenterHorizontally
-                    }
-                    Column(horizontalAlignment = align) {
-                        if (names) {
-                            Label(t.name(items[i].slot), nameSp * f, monoBold = isNext(i), mono = !isNext(i), color = color)
-                            Spacer(GlanceModifier.height(Space.XS))
-                        }
-                        Label(timeOf(i), baseSp * f, monoBold = isNext(i), mono = !isNext(i), color = color)
-                    }
-                    if (i < items.size - 1) Spacer(GlanceModifier.defaultWeight())
-                }
-            }
-        }
     }
 
     /** What matters now and a sunnah fast tomorrow, for the tall sizes. */
