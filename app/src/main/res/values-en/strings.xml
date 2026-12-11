@@ -385,6 +385,7 @@
     <string name="run_not_read">Not read yet</string>
     <string name="run_tap_count">Count</string>
     <string name="run_tap_read">Mark as read</string>
+    <string name="run_read_done">Read</string>
     <string name="run_mark_hint">Tap the check when you have read it.</string>
     <string name="run_read_undo">Read, tap to undo</string>
     <string name="run_count_short">%1$d/%2$d</string>

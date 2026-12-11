@@ -110,7 +110,7 @@ class RunModeUiTest {
     @Test
     fun card_without_count_is_marked_read_with_one_tap() {
         setUp(initial().copy(counts = listOf(3, 0), index = 1))
-        compose.onNodeWithContentDescription("Tandai sudah dibaca").performClick()
+        compose.onNodeWithContentDescription("Tandai dibaca").performClick()
         assertEquals(RunEffect.SessionComplete, effects.last())
     }
 

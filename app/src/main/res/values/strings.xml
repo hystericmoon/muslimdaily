@@ -376,7 +376,8 @@
     <string name="run_done">Selesai</string>
     <string name="run_not_read">Belum dibaca</string>
     <string name="run_tap_count">Hitung</string>
-    <string name="run_tap_read">Tandai sudah dibaca</string>
+    <string name="run_tap_read">Tandai dibaca</string>
+    <string name="run_read_done">Sudah dibaca</string>
     <string name="run_mark_hint">Ketuk tanda centang setelah Anda membacanya.</string>
     <string name="run_read_undo">Sudah dibaca, ketuk untuk membatalkan</string>
     <string name="run_count_short">%1$d/%2$d</string>
