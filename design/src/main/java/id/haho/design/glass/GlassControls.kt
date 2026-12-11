@@ -234,7 +234,8 @@ private const val FLICK_WINDOW_MS = 80L
 /** Library sizes: sm 22, md 28, lg 36 (track height, dp). */
 object GlassSwitchSize {
     val Sm = 22.dp
-    val Md = 28.dp
+    // 24 dp (was 28, owner 11 Dec 2026: "too large"). Width follows at 137:60.
+    val Md = 24.dp
     val Lg = 36.dp
 }
 
