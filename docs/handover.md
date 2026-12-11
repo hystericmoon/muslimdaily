@@ -7,15 +7,13 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 12 Dec 2026, ~01:15 WIB (#402, #404, #403, widget #409, Glass lab #410 merged, NOT released: ship as 1.32.0 after the owner's yes; reading-bar PR #408 open, see below).
+Last updated: 12 Dec 2026, ~05:45 WIB (1.32.0 shipped: #402, #404, #403, #409, #410, #408; release PR #412).
 
 ## In flight
 
 - **Glass is the owner's top priority** ("really obsessed with liquid glass", 8 Dec): match liquidglass.onemorethink.dev as closely as Android allows. Port notes and reference values: `docs/liquid-glass-port.md`.
   - Live values: `design/.../glass/GlassTuning.kt` (owner's numbers since #383). Hidden **Settings > Glass lab** (debug and beta builds only since #410, `GlassLabRoute`) changes them live; nothing saved. To take new numbers: read them off the phone with `adb shell uiautomator dump` and set the defaults.
-  - **1.31.0 shipped 9 Dec** (all glass gaps #387-#401; history "Shipped"). Light mode glass is see-through white; shadows stay outside glass (`outerShadow`).
-  - **Merged after 1.31.0, NOT released (ship as 1.32.0)**: #402, #404 (history, 9 Dec), #403 full glass cards, #409 widget horizon arc, #410 Glass lab dev/beta only (history, 11-12 Dec). 1.31.0 has an update-check crash (fixed on main): What's New for 1.32.0 should say the update check works again, and 1.31.0 users must install 1.32.0 by hand.
-  - **Reading bar PR #408 (`claude/reading-bar-pills`)**: `MarkRow` in `feature/run/RunScreen.kt`; three 52 dp glass pills (side 64 dp, 52 when undo shows). Owner (12 Dec): "Tandai sudah dibaca" wrapped to 2 lines; chose option A (decision page https://claude.ai/artifact/4m5C8e1sHousxB16Pq8zLn): visible label "Tandai dibaca" before, "Sudah dibaca" (EN "Read", new `run_read_done`) after; TalkBack keeps `run_read_undo`. A Sonnet agent was pushing that change when the session was cleared: check the branch log for it; if missing, redo it. Then owner checks on the A55 (CI `apks` zip): counted dua with undo, done/gold, large text column, dark mode. Then merge (merge main first: handover.md conflict, keep main's).
+  - **1.32.0 shipped 12 Dec** (versionCode 78, PR #412; history "Shipped"). 1.31.0 users must install it by hand (1.31.0's update check crashes). Reading bar #408 went out without an A55 check: owner checks it on the phone (counted dua with undo, done/gold, large text, dark mode); fixes go in 1.32.1. Light mode glass is see-through white; shadows stay outside glass (`outerShadow`).
   - **Forbidden strip "clashes with the vertical line behind it"** (Today timeline): not seen yet; only shows in a forbidden time. Check on the A55 after Asr. Rail (RailX 26 dp, `TodayTimeline`) and its red dashed segment sit beside the strip.
   - Still not 1:1, by platform: Android 12 blurs but never bends; Android 8-11 is solid.
   - TalkBack by ear not done (owner or a person).
@@ -29,8 +27,8 @@ Last updated: 12 Dec 2026, ~01:15 WIB (#402, #404, #403, widget #409, Glass lab 
 
 ## Next work
 
-1. Reading bar #408 (above): confirm the label commit and green CI, give the owner the `apks` link, get the phone OK, merge.
-2. Check the forbidden strip in a forbidden time (after Asr; ask the owner for a screenshot in the cloud); then propose release 1.32.0 stable (versionCode 78; needs the owner's yes). 1.32.0 = #402, #404, #403, #409, #410, #408. Use the `release` skill.
+1. Owner's A55 check of 1.32.0's reading bar (see above); fixes in 1.32.1.
+2. Check the forbidden strip in a forbidden time (after Asr; ask the owner for a screenshot in the cloud).
 3. Ask the owner what to tune next in the glass (compare with liquidglass.onemorethink.dev on the A55). Smoothness with full glass cards on the Redmi (second phone) is unchecked.
 4. Owner's phone check of 1.29.0 (the Wasl restyle of all screens, Travel mode in the place chip, reading-screen button at large text); the owner brings screenshots and comments, fixes go in 1.29.1. Then the outstanding 1.28.0, 1.27.0 and 1.25.0 items above.
 
