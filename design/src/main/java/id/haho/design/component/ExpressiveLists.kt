@@ -14,6 +14,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.padding
+import id.haho.design.glass.LocalInGroupCard
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.foundation.background
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
@@ -30,6 +34,9 @@ object ListGroupDefaults {
     /** Gap between the items of one group. */
     val ItemGap: Dp = 2.dp
 
+    /** Space inside a one-card group above its first row and below its last (owner, 11 Dec 2026). */
+    val GroupPadding: Dp = 8.dp
+
     /** Corner of a group's outer edge. */
     val OuterCorner: Dp = 16.dp
 
@@ -41,6 +48,13 @@ object ListGroupDefaults {
      * item, 4 dp where items meet. A single item gets 16 dp all round. For lazy lists that cannot
      * use [ListGroup], pass this to [ListGroupItem] and use `Arrangement.spacedBy(ItemGap)`.
      */
+    fun groupedItemShape(index: Int, count: Int): Shape {
+        val top = if (index == 0) OuterCorner else 0.dp
+        val bottom = if (index == count - 1) OuterCorner else 0.dp
+        return SquircleShape(topStart = top, topEnd = top, bottomEnd = bottom, bottomStart = bottom)
+    }
+
+    /** Shape of item [index] of [count] in a list of separate rows (a reorderable lazy list), see [itemShape]. */
     fun itemShape(index: Int, count: Int): Shape {
         val top = if (index == 0) OuterCorner else InnerCorner
         val bottom = if (index == count - 1) OuterCorner else InnerCorner
@@ -83,9 +97,9 @@ class ListGroupScope internal constructor() {
 }
 
 /**
- * Material 3 Expressive grouped list, the 1.30.0 replacement for the old settings cards. Items sit
- * in one column with 2 dp gaps; the group has 16 dp outer corners and 4 dp inner corners, and each
- * item is a `surfaceContainer` card (glass over the page background, opaque on the SOLID tier). Material3 1.4.0 has no segmented list item, so
+ * Grouped list, the 1.30.0 replacement for the old settings cards. Since 11 Dec 2026 the group is one
+ * `surfaceContainer` card with 16 dp corners (glass over the page background, opaque on the SOLID tier)
+ * and its items sit in it with no gaps and no lines. Material3 1.4.0 has no segmented list item, so
  * this builds it from [ListItem] and shapes. Gutter padding is the caller's job.
  */
 @Composable
@@ -95,8 +109,14 @@ fun ListGroup(
 ) {
     val scope = ListGroupScope().apply(content)
     val count = scope.entries.size
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(ListGroupDefaults.ItemGap)) {
-        scope.entries.forEachIndexed { index, entry -> entry(ListGroupDefaults.itemShape(index, count)) }
+    // One card for the whole group, no gaps or lines between rows (owner, 11 Dec 2026): one glass
+    // and one shadow to draw instead of one per row. Rows get the shape of their place for the press ripple.
+    val container = MaterialTheme.colorScheme.surfaceContainer
+    val shape = SquircleShape(ListGroupDefaults.OuterCorner)
+    Column(modifier.fillMaxWidth().glassCardSurface(shape, container).background(glassCardContainer(container), shape).padding(vertical = ListGroupDefaults.GroupPadding)) {
+        CompositionLocalProvider(LocalInGroupCard provides true) {
+            scope.entries.forEachIndexed { index, entry -> entry(ListGroupDefaults.groupedItemShape(index, count)) }
+        }
     }
 }
 

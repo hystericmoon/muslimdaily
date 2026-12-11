@@ -206,7 +206,11 @@ fun cardGlassActive(tier: GlassTier = LocalGlassTier.current): Boolean =
 
 /** The container colour to give a card's `Surface`: clear when the glass modifier draws the fill, else [color]. */
 @Composable
-fun glassCardContainer(color: Color): Color = if (cardGlassActive()) Color.Transparent else color
+fun glassCardContainer(color: Color): Color = when {
+    LocalInGroupCard.current -> if (color == MaterialTheme.colorScheme.surfaceContainer) Color.Transparent else color
+    cardGlassActive() -> Color.Transparent
+    else -> color
+}
 
 /**
  * Glass for in-content surfaces (cards, grouped list rows, in-list sticky headers), owner 8 Dec 2026.
@@ -227,6 +231,8 @@ fun Modifier.glassCardSurface(
     rim: Boolean = true,
     blur: Boolean = false,
 ): Modifier {
+    // A row of a one-card group: the group draws the glass.
+    if (LocalInGroupCard.current) return this
     val backdrop = LocalCardBackdrop.current
     if (tier == GlassTier.SOLID || backdrop == null) return this
     val full = GlassTuning.cardGlass
@@ -261,23 +267,18 @@ private fun Modifier.fullGlassCard(shape: Shape, tint: Color, tintAlpha: Float, 
         .paintedPageGlass(shape, tint, tintAlpha, rim)
 }
 
-/** The glass of [fullGlassCard] without its shadow: the page glow painted, [tint] at [tintAlpha], the lit edge if [rim]. */
+/**
+ * The glass of [fullGlassCard] without its shadow: [tint] at [tintAlpha] over the page, the lit edge if [rim].
+ * It no longer repaints the page and its glow under the card: that redrew every card on every scroll
+ * frame, about 2 ms of a 120 Hz frame on the A55 (owner chose this lighter look, 11 Dec 2026).
+ */
 @Composable
 private fun Modifier.paintedPageGlass(shape: Shape, tint: Color, tintAlpha: Float, rim: Boolean): Modifier {
-    val saturation = GlassTuning.saturation
-    val page = saturate(Glass.colors.base, saturation)
-    val glow = saturate(MaterialTheme.colorScheme.primary, saturation)
-    val peak = rememberGlowPeak()
     val edgeWidth = GlassTuning.edgeWidth.dp
     val edgeStrength = (GlassTuning.edgeAlpha / GlassTuning.DefaultEdgeAlpha).coerceIn(0f, 2f)
     // Dark mode takes the dark rim's soft white, not the light edge (owner, 10 Dec 2026: light borders in dark).
     val edgeAlphas = if (HahoTheme.isDark) CardEdgeDark else CardEdgeLight
-    val placed = remember { arrayOfNulls<LayoutCoordinates>(1) }
-    // Read in draw, so a scrolled card redraws the part of the glow now behind it.
-    val position = remember { mutableStateOf(Offset.Zero) }
-    val glows = remember(glow, peak) { CardGlows(glow, peak) }
     return this
-        .onGloballyPositioned { placed[0] = it; position.value = it.positionInRoot() }
         .drawWithCache {
             // Plain rounded-shape draws, no clip path: a clip per card cost the RenderThread most of a 120 Hz frame.
             val outline = shape.createOutline(size, layoutDirection, this)
@@ -292,9 +293,6 @@ private fun Modifier.paintedPageGlass(shape: Shape, tint: Color, tintAlpha: Floa
             val stroke = androidx.compose.ui.graphics.drawscope.Stroke(width = e)
             val tinted = tint.copy(alpha = tintAlpha)
             onDrawBehind {
-                drawOutline(outline, page)
-                val root = placed[0]?.takeIf { it.isAttached }?.findRootCoordinates()
-                if (root != null) glows.draw(this, outline, position.value, root.size.width.toFloat(), root.size.height.toFloat())
                 drawOutline(outline, tinted)
                 if (rim) translate(e / 2f, e / 2f) { drawOutline(inner, edge, style = stroke) }
             }
@@ -306,14 +304,6 @@ private val CardEdgeLight = floatArrayOf(0.7f, 0.15f, 0.45f)
 
 /** The same in dark mode: near the dark rim's flat white 14%, a little brighter at the top. */
 private val CardEdgeDark = floatArrayOf(0.2f, 0.08f, 0.12f)
-
-/** [color] with its saturation scaled like Android's `ColorMatrix.setSaturation` (1 = unchanged). */
-internal fun saturate(color: Color, saturation: Float): Color {
-    if (saturation == 1f) return color
-    val lum = 0.213f * color.red + 0.715f * color.green + 0.072f * color.blue
-    fun ch(c: Float) = (lum + (c - lum) * saturation).coerceIn(0f, 1f)
-    return Color(ch(color.red), ch(color.green), ch(color.blue), color.alpha)
-}
 
 /** Cards blur like floating glass ([GlassTuning.blur]); no edge lens on cards (cost of many lensed cards in a list). */
 private const val CardLens = false
