@@ -90,16 +90,6 @@ fun Modifier.glowBackground(): Modifier {
     }
 }
 
-/** The glow's peak alpha for the current theme (see [glowAlpha]). */
-@Composable
-internal fun rememberGlowPeak(): Float {
-    val scheme = MaterialTheme.colorScheme
-    val dark = scheme.background.luminance() < 0.5f
-    return remember(scheme.primary, scheme.background, dark) {
-        glowAlpha(scheme.primary, scheme.background, dark, listOf(scheme.onSurface, scheme.onSurfaceVariant))
-    }
-}
-
 /** The two glows of [glowBackground] in [color] over a page of [width] x [height], without the grain. */
 internal fun DrawScope.drawGlows(color: Color, peak: Float, width: Float, height: Float) {
     for (g in glowSpecs(peak, width, height)) {

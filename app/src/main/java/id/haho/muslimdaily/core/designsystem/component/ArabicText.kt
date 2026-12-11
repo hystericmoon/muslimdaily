@@ -218,10 +218,6 @@ fun withPauseCommas(text: AnnotatedString, color: Color, muted: Color): Annotate
 
 private const val PAUSE_COMMA = '\u060C'
 
-/** A plain-text [withBookNotes], for translations: "(yang berhak disembah)", "( 127 )". */
-fun bookNotesMuted(text: String, color: Color): AnnotatedString =
-    withBookNotes(AnnotatedString(text), color)
-
 private val NOTE_SIZE = 0.85.em
 
 /** Index ranges of single-bracket groups, outermost only; "((" and "))" are not groups. */

@@ -438,7 +438,6 @@ private val MARK_SIDE_NARROW = 52.dp
 private val MARK_MAIN = 52.dp
 private const val MARK_FILL_ALPHA = 0.88f
 private val MARK_GAP = 6.dp
-private val MARK_BORDER = 1.5.dp
 
 /** On the summary page only the way back to the last dua. */
 @Composable

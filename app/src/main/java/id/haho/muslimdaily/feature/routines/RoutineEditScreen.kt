@@ -209,7 +209,7 @@ private fun EditorContent(state: RoutineEditState, actions: RoutineEditActions, 
         item(key = "list-header") {
             SectionHeader(pluralStringResource(R.plurals.routine_count, order.size, order.size))
         }
-        itemsIndexed(order, key = { _, it -> it.id }) { index, dua ->
+        itemsIndexed(order, key = { _, it -> it.id }, contentType = { _, _ -> "routine-row" }) { index, dua ->
             val dragging = draggingId == dua.id
             RoutineRow(
                 index = index,
@@ -385,7 +385,7 @@ private fun PickerContent(state: RoutineEditState, actions: RoutineEditActions) 
             if (results.isEmpty()) {
                 item(key = "none") { InfoNote(stringResource(R.string.search_empty_title), Modifier.padding(gutter)) }
             }
-            items(results, key = { "r:" + it.id }) { dua ->
+            items(results, key = { "r:" + it.id }, contentType = { "pick-row" }) { dua ->
                 PickRow(dua, labels[dua.event].orEmpty(), state.prefs, dua.id in selected) { actions.onToggle(dua) }
             }
         } else {
