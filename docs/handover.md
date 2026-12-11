@@ -7,7 +7,7 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 11 Dec 2026, morning WIB (#402 and #404 merged, NOT released; #403 `claude/full-glass-cards` open with 2 new fixes, held for one more A55 measure and the forbidden-strip screenshot).
+Last updated: 11 Dec 2026, afternoon WIB (#402, #404 and #403 merged, NOT released: ship as 1.32.0 after the owner's yes).
 
 ## In flight
 
@@ -16,11 +16,9 @@ Last updated: 11 Dec 2026, morning WIB (#402 and #404 merged, NOT released; #403
   - Tint is 0.58 by the owner's choice (8 Dec). Card text measured AA at 0.58 over the page and glow in all 15 themes, light and dark (9 Dec; lowest: primary 4.65 on RED light, onSurfaceVariant 5.11 MONOCHROME dark). GlassContrastTest does not cover cards yet: a cheap guard to add. Input fields keep 0.78.
   - **1.31.0 shipped 9 Dec** (all glass gaps #387-#401; history "Shipped"). Light mode glass is see-through white; shadows stay outside glass (`outerShadow`).
   - **Merged after 1.31.0, NOT released (ship as 1.32.0)**: #402 (A55 glass round) and #404 (follow phrase, glass 1x, faster menu, page buttons sample the page); details: history, "Finished work, details", 9 Dec.
-  - **Open PR #403 `claude/full-glass-cards`** (head 40aa7b05 pushed 11 Dec, CI then records screenshots): full glass cards ON by default (`DefaultCardGlass`); forbidden strip is card glass tinted `errorContainer`; "▷ Mulai" 20 dp from the edge (owner: good); outlined glass border `outline` at 0.45 (not yet judged); travel suggestion buttons stacked full width.
-  - **Dark mode edge fixed (7ecc6268, 10 Dec)**: owner: "light theme borders applied to the dark theme". The painted lit edge (`paintedPageGlass`) used light alphas 0.7/0.15/0.45 in both themes; dark now `CardEdgeDark` 0.2/0.08/0.12. Checked on the A55 (dark, Today and Settings).
-  - **Smoothness (A55, gfxinfo, median of 3 runs; Settings janky %)**: main 3.6; APK k (790c90ce) 16 dark / ~20 light; framestats: UI thread ~4 ms, **RenderThread issue-draw ~8 ms** (120 Hz budget 8.3) = the bottleneck. A child `graphicsLayer` did not help. **Fix 40aa7b05**: no `clipPath` per card; glass drawn as `drawOutline` (page, glows as page-space `RadialGradient` shaders with a local matrix in `CardGlows`, GlowBackground.kt; tint; edge as an inset stroke) = **~10%** (6/10/16, rising with heat); plus skip glows that miss the card: built and installed, **NOT measured** (phone locked, 33 °C, a video window open). Today ~2.5 (main 2.4).
-  - **Next measure**: owner unlocks the A55, charging (Developer options > Stay awake is on), closes the video window, lets it cool; `tools/measure_scroll.sh <build> <run>`, 3 runs each, read "Janky frames" in the gfx_*_settings.txt files. If Settings still > ~6%: remaining cost is every card re-drawn each scroll frame (position read in draw); next idea: draw the glow only on cards it reaches and stop reading the position on the others.
-  - **Forbidden strip "clashes with the vertical line behind it"** (Today timeline): screenshot still not received. Rail (RailX 26 dp, `TodayTimeline`) and its red dashed segment sit beside the strip, not behind it.
+  - **#403 merged 11 Dec** (`claude/full-glass-cards`): full glass cards ON; each `ListGroup` is ONE glass card (rows 8 dp in, 12 dp corners, selected row a 50% wash, 8 dp top/bottom; `LocalInGroupCard`); the reorderable routine list keeps separate rows. Card glass = tint + lit edge only (owner chose the lighter look B: no page/glow repaint). Card shadows are a cached quarter-size picture (`shadowPicture`), not a blurred clipped path per frame. Switch 24 dp tall, track 124:60, knob 72. Last six round cards now squircles. Diagnostics buttons full width (owner, other session). Dark lit edge `CardEdgeDark`.
+  - **Smoothness (A55 Settings, 11 Dec)**: RenderThread issue-draw was the bottleneck (blur and bend cost ~0). Shadows 9.1 -> 7.4 ms; no repaint: janky ~10% -> ~6% at 120 Hz (= card glass off). Rest is the page drawn 3 times (screen, dock and top-bar backdrops). Note: scripted `adb input swipe` often leaves the A55 at 60 Hz, so janky % is not comparable across runs; compare framestats stage times (`IssueDrawCommandsStart`->`SwapBuffers`).
+  - **Forbidden strip "clashes with the vertical line behind it"** (Today timeline): not seen yet; only shows in a forbidden time. Check on the A55 after Asr. Rail (RailX 26 dp, `TodayTimeline`) and its red dashed segment sit beside the strip.
   - Checked on the A55 9 Dec: switch knob after flips (#396) and Methodology fold-out (#395) pass.
   - Still not 1:1, by platform: Android 12 blurs but never bends; Android 8-11 is solid.
   - TalkBack by ear not done (owner or a person).
@@ -34,7 +32,7 @@ Last updated: 11 Dec 2026, morning WIB (#402 and #404 merged, NOT released; #403
 
 ## Next work
 
-1. #403: measure 40aa7b05 on the A55 (steps above); get the forbidden-strip screenshot (Today timeline, "clashes with the vertical line"); then merge #403 and propose release 1.32.0 stable (versionCode 78; needs the owner's yes). Model: Opus (performance, unknown cause left).
+1. Check the forbidden strip on the A55 in a forbidden time (after Asr); then propose release 1.32.0 stable (versionCode 78; needs the owner's yes).
 2. Ask the owner what to tune next in the glass (compare with liquidglass.onemorethink.dev on the A55). Smoothness with full glass cards on the Redmi (second phone) is unchecked.
 3. Owner's phone check of 1.29.0 (the Wasl restyle of all screens, Travel mode in the place chip, reading-screen button at large text); the owner brings screenshots and comments, fixes go in 1.29.1. Then the outstanding 1.28.0, 1.27.0 and 1.25.0 items above.
 
