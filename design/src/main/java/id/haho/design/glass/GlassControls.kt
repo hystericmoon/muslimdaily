@@ -221,9 +221,10 @@ private fun trackColors(scheme: androidx.compose.material3.ColorScheme) = scheme
 // Switch
 // ----------------------------------------------------------------------------------------------
 
-private const val SW_TRACK_W = 137f
+// Narrower than the reference (137 x 60, knob 81): owner, 11 Dec 2026, "a little bit too wide".
+private const val SW_TRACK_W = 124f
 private const val SW_TRACK_H = 60f
-private const val SW_KNOB_W = 81f
+private const val SW_KNOB_W = 72f
 private const val SW_KNOB_H = 51f
 private const val SW_PAD = (SW_TRACK_H - SW_KNOB_H) / 2f
 private const val SW_LENS_SCALE = 1.55f
@@ -234,7 +235,7 @@ private const val FLICK_WINDOW_MS = 80L
 /** Library sizes: sm 22, md 28, lg 36 (track height, dp). */
 object GlassSwitchSize {
     val Sm = 22.dp
-    // 24 dp (was 28, owner 11 Dec 2026: "too large"). Width follows at 137:60.
+    // 24 dp (was 28, owner 11 Dec 2026: "too large"). Width follows at 124:60.
     val Md = 24.dp
     val Lg = 36.dp
 }
