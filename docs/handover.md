@@ -66,3 +66,9 @@ Not to do: the Wear OS app (owner, 31 Oct); deleting count notes inside duas (af
 - No design repo to attach any more. `export ANDROID_HOME=/opt/android-sdk`; if the SDK is missing, `bash tools/cloud_setup.sh` (~2 min, safe to re-run).
 - Content tests run from `tools/`: `cd tools && python3 -m unittest discover -s .`. Design tests: `./gradlew :design:testDebugUnitTest`.
 - Whisper venv, Gradle and proxy quirks: history, "Cloud setup, details". Rendering a design page: Playwright is installed (`require('playwright')`); write the script to a file and run it from `/tmp`.
+
+## Widget horizon arc (2026-12-11) — PR #409, branch claude/widget-horizon-arc
+- Owner approved design: shallow circle arc (Fajr→Isha by day, Maghrib→Fajr at night), real sun/moon rides the arc, big faint (~25%) half sun/moon at top behind the arc, time + countdown inside the arc. Sizes 4x2 / 3x2 / 2x2 / 4x3 (chips row).
+- Built: HorizonPainter.kt, HorizonLayout.kt; old Square/Medium/Wide/Card layouts removed. Unit tests + assembleSideload pass. Screenshots recorded locally only.
+- Open: (1) owner check on the A55 (APK installed at end of session if adb worked); (2) 4x2 day drops the Maghrib label (no room); (3) widget asks system font "google-sans-flex" — check Samsung shows it, else bundle design/src/main/res/font/haho_google_sans_flex.ttf for the widget; (4) lintDebug not run; (5) then merge #409.
+- PR #408 (reading bar pills) still waits for the owner's phone check, then merge. Then propose 1.32.0.
