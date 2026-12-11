@@ -1,5 +1,8 @@
 package id.haho.design.glass
 
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.Outline
 import android.graphics.Bitmap
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -99,16 +102,67 @@ internal fun rememberGlowPeak(): Float {
 
 /** The two glows of [glowBackground] in [color] over a page of [width] x [height], without the grain. */
 internal fun DrawScope.drawGlows(color: Color, peak: Float, width: Float, height: Float) {
-    fun glow(cx: Float, cy: Float, halfW: Float, halfH: Float, alpha: Float) {
-        val c = Offset(cx, cy)
+    for (g in glowSpecs(peak, width, height)) {
+        val c = Offset(g.cx, g.cy)
         val brush = Brush.radialGradient(
-            0f to color.copy(alpha = alpha),
+            0f to color.copy(alpha = g.alpha),
             1f to color.copy(alpha = 0f),
             center = c,
-            radius = halfW,
+            radius = g.halfW,
         )
-        scale(1f, halfH / halfW, pivot = c) { drawCircle(brush, radius = halfW, center = c) }
+        scale(1f, g.halfH / g.halfW, pivot = c) { drawCircle(brush, radius = g.halfW, center = c) }
     }
-    glow(width * 0.3f, 0f, width * 0.6f, height * 0.55f, peak)
-    glow(width * 0.7f, height, width * 0.45f, height * 0.15f, peak * GlowBottomFactor)
+}
+
+/** One glow: an ellipse centred at ([cx], [cy]) with half sizes [halfW] x [halfH], peak [alpha]. */
+internal class GlowSpec(val cx: Float, val cy: Float, val halfW: Float, val halfH: Float, val alpha: Float)
+
+/** The two glows over a page of [width] x [height]. */
+internal fun glowSpecs(peak: Float, width: Float, height: Float): List<GlowSpec> = listOf(
+    GlowSpec(width * 0.3f, 0f, width * 0.6f, height * 0.55f, peak),
+    GlowSpec(width * 0.7f, height, width * 0.45f, height * 0.15f, peak * GlowBottomFactor),
+)
+
+/**
+ * The glows of [drawGlows] for one glass card, as page-space shaders that fill the card's outline: no clip
+ * and no new shader per frame. A clip path per card made the RenderThread miss most 120 Hz frames when
+ * Settings scrolled (A55, 10 Dec 2026).
+ */
+internal class CardGlows(private val color: Color, private val peak: Float) {
+    private var width = -1f
+    private var height = -1f
+    private var specs: List<GlowSpec> = emptyList()
+    private var shaders: List<android.graphics.RadialGradient> = emptyList()
+    private val brushes = ArrayList<ShaderBrush>(2)
+    private val matrix = android.graphics.Matrix()
+
+    /** Fills [outline] with the glows of a page of [width] x [height], the card's top left at [at] on that page. */
+    fun draw(scope: DrawScope, outline: Outline, at: Offset, width: Float, height: Float) {
+        if (width <= 0f || height <= 0f) return
+        if (width != this.width || height != this.height) {
+            this.width = width
+            this.height = height
+            specs = glowSpecs(peak, width, height)
+            shaders = specs.map {
+                android.graphics.RadialGradient(
+                    it.cx, it.cy, it.halfW,
+                    intArrayOf(color.copy(alpha = it.alpha).toArgb(), color.copy(alpha = 0f).toArgb()),
+                    null, android.graphics.Shader.TileMode.CLAMP,
+                )
+            }
+            brushes.clear()
+            shaders.forEach { brushes.add(ShaderBrush(it)) }
+        }
+        val w = scope.size.width
+        val h = scope.size.height
+        for (i in specs.indices) {
+            val g = specs[i]
+            // Skip a glow that does not reach this card: most cards in a long list sit outside both.
+            if (at.x > g.cx + g.halfW || at.x + w < g.cx - g.halfW || at.y > g.cy + g.halfH || at.y + h < g.cy - g.halfH) continue
+            matrix.setScale(1f, g.halfH / g.halfW, g.cx, g.cy)
+            matrix.postTranslate(-at.x, -at.y)
+            shaders[i].setLocalMatrix(matrix)
+            scope.drawOutline(outline, brushes[i])
+        }
+    }
 }

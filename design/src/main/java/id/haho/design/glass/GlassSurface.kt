@@ -1,5 +1,7 @@
 package id.haho.design.glass
 
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CornerBasedShape
@@ -242,28 +244,28 @@ private fun Modifier.paintedPageGlass(shape: Shape, tint: Color, tintAlpha: Floa
     val placed = remember { arrayOfNulls<LayoutCoordinates>(1) }
     // Read in draw, so a scrolled card redraws the part of the glow now behind it.
     val position = remember { mutableStateOf(Offset.Zero) }
+    val glows = remember(glow, peak) { CardGlows(glow, peak) }
     return this
         .onGloballyPositioned { placed[0] = it; position.value = it.positionInRoot() }
         .drawWithCache {
-            val clip = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
+            // Plain rounded-shape draws, no clip path: a clip per card cost the RenderThread most of a 120 Hz frame.
+            val outline = shape.createOutline(size, layoutDirection, this)
+            val e = edgeWidth.toPx()
+            val inner = shape.createOutline(Size(size.width - e, size.height - e), layoutDirection, this)
             // The lit edge: bright along the top, faint at the sides, a little light again at the bottom.
             val edge = Brush.verticalGradient(
                 0f to Color.White.copy(alpha = (edgeAlphas[0] * edgeStrength).coerceAtMost(1f)),
                 0.5f to Color.White.copy(alpha = (edgeAlphas[1] * edgeStrength).coerceAtMost(1f)),
                 1f to Color.White.copy(alpha = (edgeAlphas[2] * edgeStrength).coerceAtMost(1f)),
             )
-            val stroke = androidx.compose.ui.graphics.drawscope.Stroke(width = edgeWidth.toPx() * 2f)
+            val stroke = androidx.compose.ui.graphics.drawscope.Stroke(width = e)
+            val tinted = tint.copy(alpha = tintAlpha)
             onDrawBehind {
-                val at = position.value
+                drawOutline(outline, page)
                 val root = placed[0]?.takeIf { it.isAttached }?.findRootCoordinates()
-                clipPath(clip) {
-                    drawRect(page)
-                    if (root != null) {
-                        translate(-at.x, -at.y) { drawGlows(glow, peak, root.size.width.toFloat(), root.size.height.toFloat()) }
-                    }
-                    drawRect(tint.copy(alpha = tintAlpha))
-                    if (rim) drawPath(clip, edge, style = stroke)
-                }
+                if (root != null) glows.draw(this, outline, position.value, root.size.width.toFloat(), root.size.height.toFloat())
+                drawOutline(outline, tinted)
+                if (rim) translate(e / 2f, e / 2f) { drawOutline(inner, edge, style = stroke) }
             }
         }
 }
