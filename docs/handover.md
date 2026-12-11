@@ -7,7 +7,7 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 11 Dec 2026, afternoon WIB (#402, #404 and #403 merged, NOT released: ship as 1.32.0 after the owner's yes).
+Last updated: 11 Dec 2026, afternoon WIB (#402, #404 and #403 merged, NOT released: ship as 1.32.0 after the owner's yes; reading-bar PR `claude/reading-bar-pills` open, see below).
 
 ## In flight
 
@@ -18,6 +18,7 @@ Last updated: 11 Dec 2026, afternoon WIB (#402, #404 and #403 merged, NOT releas
   - **Merged after 1.31.0, NOT released (ship as 1.32.0)**: #402 (A55 glass round) and #404 (follow phrase, glass 1x, faster menu, page buttons sample the page); details: history, "Finished work, details", 9 Dec.
   - **#403 merged 11 Dec** (`claude/full-glass-cards`): full glass cards ON; each `ListGroup` is ONE glass card (rows 8 dp in, 12 dp corners, selected row a 50% wash, 8 dp top/bottom; `LocalInGroupCard`); the reorderable routine list keeps separate rows. Card glass = tint + lit edge only (owner chose the lighter look B: no page/glow repaint). Card shadows are a cached quarter-size picture (`shadowPicture`), not a blurred clipped path per frame. Switch 24 dp tall, track 124:60, knob 72. Last six round cards now squircles. Diagnostics buttons full width (owner, other session). Dark lit edge `CardEdgeDark`.
   - **Smoothness (A55 Settings, 11 Dec)**: RenderThread issue-draw was the bottleneck (blur and bend cost ~0). Shadows 9.1 -> 7.4 ms; no repaint: janky ~10% -> ~6% at 120 Hz (= card glass off). Rest is the page drawn 3 times (screen, dock and top-bar backdrops). Note: scripted `adb input swipe` often leaves the A55 at 60 Hz, so janky % is not comparable across runs; compare framestats stage times (`IssueDrawCommandsStart`->`SwapBuffers`).
+  - **Reading bar redesign (branch `claude/reading-bar-pills`, PR open, owner approved the drawing 11 Dec)**: `MarkRow` in `feature/run/RunScreen.kt`. All three controls 52 dp tall (`MARK_MAIN`; was a 64 dp pill between 48 dp outlined circles); side controls are glass pills (`RoundControl` now takes `width`, `glassButtonSurface(CircleShape, Tonal)`), 64 dp wide, 52 dp when the undo pill is shown (`MARK_SIDE_NARROW`) so the main pill keeps room; main pill keeps primary / gold `completeFill` at 0.88 alpha over `glassButtonSurface(Filled)`. Compiled locally; NOT yet seen on a phone. To do: check it on the A55 (read-once dua, counted dua with undo, done/gold, large text column layout, light mode), get the owner's OK, merge; fold into 1.32.0.
   - **Forbidden strip "clashes with the vertical line behind it"** (Today timeline): not seen yet; only shows in a forbidden time. Check on the A55 after Asr. Rail (RailX 26 dp, `TodayTimeline`) and its red dashed segment sit beside the strip.
   - Checked on the A55 9 Dec: switch knob after flips (#396) and Methodology fold-out (#395) pass.
   - Still not 1:1, by platform: Android 12 blurs but never bends; Android 8-11 is solid.
@@ -32,9 +33,10 @@ Last updated: 11 Dec 2026, afternoon WIB (#402, #404 and #403 merged, NOT releas
 
 ## Next work
 
-1. Check the forbidden strip on the A55 in a forbidden time (after Asr); then propose release 1.32.0 stable (versionCode 78; needs the owner's yes).
-2. Ask the owner what to tune next in the glass (compare with liquidglass.onemorethink.dev on the A55). Smoothness with full glass cards on the Redmi (second phone) is unchecked.
-3. Owner's phone check of 1.29.0 (the Wasl restyle of all screens, Travel mode in the place chip, reading-screen button at large text); the owner brings screenshots and comments, fixes go in 1.29.1. Then the outstanding 1.28.0, 1.27.0 and 1.25.0 items above.
+1. Reading bar PR (above): owner checks it (cloud: give the CI `apks` artifact; local: sideload to the A55), fix, merge.
+2. Check the forbidden strip in a forbidden time (after Asr; ask the owner for a screenshot in the cloud); then propose release 1.32.0 stable (versionCode 78; needs the owner's yes). 1.32.0 = #402, #404, #403, reading bar.
+3. Ask the owner what to tune next in the glass (compare with liquidglass.onemorethink.dev on the A55). Smoothness with full glass cards on the Redmi (second phone) is unchecked.
+4. Owner's phone check of 1.29.0 (the Wasl restyle of all screens, Travel mode in the place chip, reading-screen button at large text); the owner brings screenshots and comments, fixes go in 1.29.1. Then the outstanding 1.28.0, 1.27.0 and 1.25.0 items above.
 
 ## Promo campaign (6 Nov)
 
@@ -57,7 +59,7 @@ Not to do: the Wear OS app (owner, 31 Oct); deleting count notes inside duas (af
 - **Opus (owner, 3 Dec)**: the owner asked to move to Opus for the overhaul. The 16 Nov "no Opus budget" note is lifted for this work; ask before assuming it for other work.
 - **CI (#350)**: on same-repo PRs android.yml records the screenshots, commits them as "Record screenshots on CI [skip ci]" and sets a "CI" status on that commit; main, manual and fork runs verify. Robolectric runs offline (pinned android-all jar). screenshots.yml is gone.
 - **Screenshots**: CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR. Push nothing to the branch while CI runs (pull first).
-- Last session: local_e90ddfde-7fb6-4ef0-9920-99d1f20249af (local Mac, 10-11 Dec): dark mode edge fix, no-clip card glass (Settings 16 to ~10%). Before: local_e90ddfde-7fb6-4ef0-9920-99d1f20249af (local Mac, 10 Dec): #403 smoothness measured and full glass cards made faster (46% to 9% janky), travel buttons stacked. Before: session_01W2ZFMsFLyhveJYKUstp4CY (cloud, 9 Dec night): #404 merged, #403 owner notes, softer outline. Before: local Mac, 9 Dec evening: A55 glass round #402, full glass cards PR. Before: local Mac, 9 Dec: glass gaps closed, PRs #390-#401, 1.31.0 shipped. Before: local Mac, 8 Dec evening: What's New on #348, audit, Android 12 check. Before: local_e90ddfde-7fb6-4ef0-9920-99d1f20249af (local Mac, 7-8 Dec): 1.30.0 polish, PRs #372-#379. Before: session_01W2ZFMsFLyhveJYKUstp4CY (5 Nov-7 Dec): 1.14.0 to 1.29.0 (PRs #314-#331). Older ids: history, "Sessions (archive)".
+- Last session: local Mac, 11 Dec afternoon: #403 measured and finished (one-card groups, cached shadows, look B, smaller switch, squircles), merged; reading bar started. Before: local_e90ddfde-7fb6-4ef0-9920-99d1f20249af (local Mac, 10-11 Dec): dark mode edge fix, no-clip card glass (Settings 16 to ~10%). Before: local_e90ddfde-7fb6-4ef0-9920-99d1f20249af (local Mac, 10 Dec): #403 smoothness measured and full glass cards made faster (46% to 9% janky), travel buttons stacked. Before: session_01W2ZFMsFLyhveJYKUstp4CY (cloud, 9 Dec night): #404 merged, #403 owner notes, softer outline. Before: local Mac, 9 Dec evening: A55 glass round #402, full glass cards PR. Before: local Mac, 9 Dec: glass gaps closed, PRs #390-#401, 1.31.0 shipped. Before: local Mac, 8 Dec evening: What's New on #348, audit, Android 12 check. Before: local_e90ddfde-7fb6-4ef0-9920-99d1f20249af (local Mac, 7-8 Dec): 1.30.0 polish, PRs #372-#379. Before: session_01W2ZFMsFLyhveJYKUstp4CY (5 Nov-7 Dec): 1.14.0 to 1.29.0 (PRs #314-#331). Older ids: history, "Sessions (archive)".
 
 ## Session setup (cloud)
 
