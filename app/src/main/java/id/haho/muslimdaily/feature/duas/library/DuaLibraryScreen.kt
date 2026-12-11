@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.duas.library
 
 import id.haho.design.glass.dockBottom
+import id.haho.design.theme.SquircleShape
 import id.haho.design.glass.headerTop
 import androidx.compose.material3.ButtonDefaults
 import id.haho.design.glass.GlassOutlinedButton
@@ -390,7 +391,7 @@ private fun NowCard(card: NowCardState, onOpen: () -> Unit, onStart: () -> Unit)
     val description = stringResource(R.string.library_now_description, card.event.label, count)
     // "Now" is the tertiary role (colour rule of 1.30.0); the Start button inside stays primary, as it is tapped.
     val onContainer = MaterialTheme.colorScheme.onTertiaryContainer
-    val nowShape = RoundedCornerShape(24.dp)
+    val nowShape = SquircleShape(24.dp)
     val nowTint = MaterialTheme.colorScheme.tertiaryContainer
     Surface(
         shape = nowShape,

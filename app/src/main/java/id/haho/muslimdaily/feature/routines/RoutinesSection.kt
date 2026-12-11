@@ -81,7 +81,8 @@ fun RoutinesCard(
                     Modifier
                         .fillMaxWidth()
                         .heightIn(min = HahoTheme.dimens.largeTouchTarget)
-                        .padding(start = HahoTheme.dimens.cardPadding, end = HahoTheme.spacing.sm, top = HahoTheme.spacing.xs, bottom = HahoTheme.spacing.xs),
+                        // 20 dp from the card edge on both sides, the same as above and below the button (owner, 9 Dec 2026).
+                        .padding(start = HahoTheme.dimens.cardPadding, end = HahoTheme.dimens.cardPadding, top = HahoTheme.spacing.xs, bottom = HahoTheme.spacing.xs),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(Modifier.weight(1f)) {
@@ -139,7 +140,8 @@ fun RoutineCard(
                 Modifier
                     .fillMaxWidth()
                     .heightIn(min = HahoTheme.dimens.largeTouchTarget)
-                    .padding(start = HahoTheme.dimens.cardPadding, end = HahoTheme.spacing.sm, top = HahoTheme.spacing.xs, bottom = HahoTheme.spacing.xs),
+                    // 20 dp from the card edge on both sides, the same as above and below the button (owner, 9 Dec 2026).
+                    .padding(start = HahoTheme.dimens.cardPadding, end = HahoTheme.dimens.cardPadding, top = HahoTheme.spacing.xs, bottom = HahoTheme.spacing.xs),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {

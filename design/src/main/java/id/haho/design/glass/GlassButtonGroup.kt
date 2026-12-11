@@ -83,7 +83,7 @@ fun GlassButtonGroup(
         .let { if (fill) it.fillMaxWidth() else it }
         .glassButtonPress(source, shape)
         .glassButtonSurface(shape, kind, enabled, rim = !outlined)
-        .let { if (outlined) it.border(1.dp, glassOutline(enabled), shape) else it }
+        .let { if (outlined) it.border(1.dp, glassOutlineColor(enabled), shape) else it }
     val on = MaterialTheme.colorScheme.onSurface
     CompositionLocalProvider(LocalContentColor provides on) {
         ProvideTextStyle(GlassButtonSize.Md.labelStyle) {
@@ -96,8 +96,6 @@ fun GlassButtonGroup(
     }
 }
 
-@Composable
-private fun glassOutline(enabled: Boolean) = MaterialTheme.colorScheme.outline.copy(alpha = if (enabled) 1f else 0.38f)
 
 internal class ItemEnv(
     val body: MutableInteractionSource,

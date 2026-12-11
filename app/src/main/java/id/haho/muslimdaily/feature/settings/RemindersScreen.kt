@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.settings
 
 import id.haho.design.glass.GlassOutlinedButton
+import id.haho.design.theme.SquircleShape
 import id.haho.design.component.isLargeFontScale
 import id.haho.design.glass.GlassButtonKind
 import id.haho.design.glass.GlassButtonGroup
@@ -9,7 +10,6 @@ import id.haho.design.glass.headerTop
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.ui.unit.dp
 import id.haho.muslimdaily.core.ui.clockPattern
@@ -416,7 +416,7 @@ internal fun PermissionCard(text: String, action: String, onClick: () -> Unit, i
     if (inGroup) {
         Box(Modifier.fillMaxWidth().background(wasl.warnContainer)) { body() }
     } else {
-        val warnShape = RoundedCornerShape(20.dp)
+        val warnShape = SquircleShape(20.dp)
         Surface(
             shape = warnShape,
             color = glassCardContainer(wasl.warnContainer),

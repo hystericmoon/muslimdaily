@@ -1,17 +1,23 @@
 package id.haho.design.glass
 
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.layout.findRootCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.BlurEffect
-import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.drawscope.clipPath
@@ -20,6 +26,12 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onPlaced
 import com.kyant.backdrop.Backdrop
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
@@ -49,23 +61,50 @@ private val Elevation = 8.dp
  * [elevation] sets the blur ([elevation] + 1 dp) and the drop (half of it).
  */
 fun Modifier.outerShadow(shape: Shape, elevation: Dp, color: Color): Modifier = drawWithCache {
-    val path = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
-    val blur = (elevation + 1.dp).toPx()
-    val drop = (elevation / 2).toPx()
-    val paint = Paint().apply {
-        this.color = color
-        asFrameworkPaint().maskFilter = android.graphics.BlurMaskFilter(blur, android.graphics.BlurMaskFilter.Blur.NORMAL)
-    }
+    // Drawn once per size into a small picture (a quarter of the pixels each way) and reused every frame.
+    // A blurred path cut out by a clip path, per card per frame, cost the RenderThread most of a 120 Hz
+    // frame on the A55 (11 Dec 2026), three times over: the screen, the dock's and the top bar's copies.
+    val shadow = shadowPicture(shape.createOutline(size, layoutDirection, this), size, (elevation + 1.dp).toPx(), (elevation / 2).toPx(), color)
     onDrawBehind {
-        clipPath(path, ClipOp.Difference) {
-            drawIntoCanvas { canvas ->
-                canvas.save()
-                canvas.translate(0f, drop)
-                canvas.drawPath(path, paint)
-                canvas.restore()
-            }
+        if (shadow != null) {
+            drawImage(
+                shadow.image,
+                dstOffset = IntOffset(-shadow.pad, -shadow.pad),
+                dstSize = IntSize(shadow.width, shadow.height),
+                filterQuality = FilterQuality.Low,
+            )
         }
     }
+}
+
+private class ShadowPicture(val image: ImageBitmap, val pad: Int, val width: Int, val height: Int)
+
+/** Scale of the shadow picture: a blur this soft looks the same at a quarter of the pixels. */
+private const val ShadowScale = 0.25f
+
+private fun shadowPicture(outline: Outline, size: Size, blur: Float, drop: Float, color: Color): ShadowPicture? {
+    if (size.width <= 0f || size.height <= 0f || color.alpha == 0f) return null
+    val pad = kotlin.math.ceil(blur * 1.5f + drop).toInt()
+    val width = kotlin.math.ceil(size.width).toInt() + 2 * pad
+    val height = kotlin.math.ceil(size.height).toInt() + 2 * pad
+    val image = ImageBitmap(
+        (width * ShadowScale).toInt().coerceAtLeast(1),
+        (height * ShadowScale).toInt().coerceAtLeast(1),
+    )
+    val canvas = androidx.compose.ui.graphics.Canvas(image)
+    val path = Path().apply { addOutline(outline) }
+    canvas.scale(image.width / width.toFloat(), image.height / height.toFloat())
+    canvas.translate(pad.toFloat(), pad.toFloat())
+    canvas.save()
+    canvas.translate(0f, drop)
+    canvas.drawPath(path, Paint().apply {
+        this.color = color
+        asFrameworkPaint().maskFilter = android.graphics.BlurMaskFilter(blur, android.graphics.BlurMaskFilter.Blur.NORMAL)
+    })
+    canvas.restore()
+    // Only outside the shape: a see-through glass fill must not show the shadow under it.
+    canvas.drawPath(path, Paint().apply { blendMode = BlendMode.Clear })
+    return ShadowPicture(image, pad, width, height)
 }
 
 /** The rim: light is white 50% at the top fading down; dark is a flat white 14%. */
@@ -160,6 +199,9 @@ private fun Modifier.blurTierBackdrop(backdrop: Backdrop, shape: Shape, radius: 
 
 private val CardElevation = 1.dp
 
+/** Alpha of a coloured row's fill inside a one-card list group. */
+private const val GroupRowWashAlpha = 0.5f
+
 /** Whether cards draw as glass now: not the SOLID tier, and a [LocalCardBackdrop] to sample. */
 @Composable
 fun cardGlassActive(tier: GlassTier = LocalGlassTier.current): Boolean =
@@ -167,7 +209,12 @@ fun cardGlassActive(tier: GlassTier = LocalGlassTier.current): Boolean =
 
 /** The container colour to give a card's `Surface`: clear when the glass modifier draws the fill, else [color]. */
 @Composable
-fun glassCardContainer(color: Color): Color = if (cardGlassActive()) Color.Transparent else color
+fun glassCardContainer(color: Color): Color = when {
+    // In a one-card group a coloured (selected) row is a soft wash, not a solid block (owner, 11 Dec 2026).
+    LocalInGroupCard.current -> if (color == MaterialTheme.colorScheme.surfaceContainer) Color.Transparent else color.copy(alpha = GroupRowWashAlpha)
+    cardGlassActive() -> Color.Transparent
+    else -> color
+}
 
 /**
  * Glass for in-content surfaces (cards, grouped list rows, in-list sticky headers), owner 8 Dec 2026.
@@ -188,6 +235,8 @@ fun Modifier.glassCardSurface(
     rim: Boolean = true,
     blur: Boolean = false,
 ): Modifier {
+    // A row of a one-card group: the group draws the glass.
+    if (LocalInGroupCard.current) return this
     val backdrop = LocalCardBackdrop.current
     if (tier == GlassTier.SOLID || backdrop == null) return this
     val full = GlassTuning.cardGlass
@@ -202,8 +251,63 @@ fun Modifier.glassCardSurface(
             .background(tint.copy(alpha = tintAlpha), shape)
             .then(if (rim) Modifier.border(1.dp, glassRim(dark), shape) else Modifier)
     }
+    if (full && !blur) return fullGlassCard(shape, tint, tintAlpha, elevation, rim)
     return glassSurface(shape, tier, tintAlpha, GlassTuning.blur.dp, elevation, backdrop, tint, lensEnabled = CardLens || full, rim = rim)
 }
+
+/**
+ * A full glass card without blurring anything. Behind a card there is only the page background: the
+ * base colour and the smooth glow ([glowBackground]); blurred, that is the same glow without the grain.
+ * So the card paints that glow itself, in the glass's richer colour ([GlassTuning.saturation], applied
+ * to the colours, which gives the same result as applying it to the picture), then the tint and a lit
+ * edge. Blurring the page for each card on every scrolled frame made Settings 46% janky on the A55
+ * (main: 4%), and a blurred page layer shared by the cards still 33-44% (10 Dec 2026).
+ */
+@Composable
+private fun Modifier.fullGlassCard(shape: Shape, tint: Color, tintAlpha: Float, elevation: Dp, rim: Boolean): Modifier {
+    val dark = HahoTheme.isDark
+    return this
+        .outerShadow(shape, elevation, Color.Black.copy(alpha = if (dark) 0.30f else 0.14f))
+        .paintedPageGlass(shape, tint, tintAlpha, rim)
+}
+
+/**
+ * The glass of [fullGlassCard] without its shadow: [tint] at [tintAlpha] over the page, the lit edge if [rim].
+ * It no longer repaints the page and its glow under the card: that redrew every card on every scroll
+ * frame, about 2 ms of a 120 Hz frame on the A55 (owner chose this lighter look, 11 Dec 2026).
+ */
+@Composable
+private fun Modifier.paintedPageGlass(shape: Shape, tint: Color, tintAlpha: Float, rim: Boolean): Modifier {
+    val edgeWidth = GlassTuning.edgeWidth.dp
+    val edgeStrength = (GlassTuning.edgeAlpha / GlassTuning.DefaultEdgeAlpha).coerceIn(0f, 2f)
+    // Dark mode takes the dark rim's soft white, not the light edge (owner, 10 Dec 2026: light borders in dark).
+    val edgeAlphas = if (HahoTheme.isDark) CardEdgeDark else CardEdgeLight
+    return this
+        .drawWithCache {
+            // Plain rounded-shape draws, no clip path: a clip per card cost the RenderThread most of a 120 Hz frame.
+            val outline = shape.createOutline(size, layoutDirection, this)
+            val e = edgeWidth.toPx()
+            val inner = shape.createOutline(Size(size.width - e, size.height - e), layoutDirection, this)
+            // The lit edge: bright along the top, faint at the sides, a little light again at the bottom.
+            val edge = Brush.verticalGradient(
+                0f to Color.White.copy(alpha = (edgeAlphas[0] * edgeStrength).coerceAtMost(1f)),
+                0.5f to Color.White.copy(alpha = (edgeAlphas[1] * edgeStrength).coerceAtMost(1f)),
+                1f to Color.White.copy(alpha = (edgeAlphas[2] * edgeStrength).coerceAtMost(1f)),
+            )
+            val stroke = androidx.compose.ui.graphics.drawscope.Stroke(width = e)
+            val tinted = tint.copy(alpha = tintAlpha)
+            onDrawBehind {
+                drawOutline(outline, tinted)
+                if (rim) translate(e / 2f, e / 2f) { drawOutline(inner, edge, style = stroke) }
+            }
+        }
+}
+
+/** Alpha of a full glass card's lit edge at the top, middle and bottom (at the default edge strength), light mode. */
+private val CardEdgeLight = floatArrayOf(0.7f, 0.15f, 0.45f)
+
+/** The same in dark mode: near the dark rim's flat white 14%, a little brighter at the top. */
+private val CardEdgeDark = floatArrayOf(0.2f, 0.08f, 0.12f)
 
 /** Cards blur like floating glass ([GlassTuning.blur]); no edge lens on cards (cost of many lensed cards in a list). */
 private const val CardLens = false
@@ -295,7 +399,11 @@ fun Modifier.glassButtonSurface(
     // In a bar or the dock the button samples what scrolls behind it. On the page there is no such layer, so
     // it samples the page background, the layer the glass cards use: without it a page button drew only
     // its flat tint, with no blur or lit edge (owner, 9 Dec 2026: make them like the bar's button).
-    val backdrop = LocalGlassBackdrop.current ?: LocalCardBackdrop.current
+    val barBackdrop = LocalGlassBackdrop.current
+    // On the page (no bar behind) it paints the page glow like a full glass card instead of blurring the
+    // page on every frame (10 Dec 2026, see [fullGlassCard]).
+    val onPage = barBackdrop == null && LocalCardBackdrop.current != null
+    val backdrop = barBackdrop
     val tint = glassButtonTint(scheme, kind)
     val fade = if (enabled) 1f else 0.5f
     val alpha = (if (dark) glassButtonTintAlpha(kind) else glassButtonLightAlpha(kind)) * fade
@@ -314,6 +422,7 @@ fun Modifier.glassButtonSurface(
     val edge = GlassTuning.edge()
     val surfaced = when {
         tier == GlassTier.SOLID -> base.background(tint.copy(alpha = fade), shape)
+        onPage -> base.paintedPageGlass(shape, tint, alpha, rim)
         backdrop == null -> base.background(tint.copy(alpha = alpha), shape)
         else -> base.drawBackdrop(
             backdrop = backdrop,
@@ -328,7 +437,7 @@ fun Modifier.glassButtonSurface(
             onDrawSurface = { drawRect(tint.copy(alpha = alpha)) },
         )
     }
-    val litEdge = tier == GlassTier.LENS && backdrop != null
+    val litEdge = (tier == GlassTier.LENS && backdrop != null) || (onPage && tier != GlassTier.SOLID)
     return surfaced.background(highlight, shape).then(if (litEdge) Modifier else rimModifier)
 }
 

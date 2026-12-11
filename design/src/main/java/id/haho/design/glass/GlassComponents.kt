@@ -402,12 +402,19 @@ internal fun glassIconButtonColors(): androidx.compose.material3.IconButtonColor
     )
 }
 
-/** The 1 dp outline of an outlined glass button. */
+/**
+ * The 1 dp outline of an outlined glass button: `outline` at reduced alpha, soft but visible on
+ * glass (owner, 9 Dec 2026: full `outline` read too dark). The label identifies the button, so the
+ * edge is not the only cue (WCAG 1.4.11).
+ */
 @Composable
-internal fun glassOutlineBorder(enabled: Boolean): BorderStroke {
-    val outline = MaterialTheme.colorScheme.outline
-    return BorderStroke(1.dp, if (enabled) outline else outline.copy(alpha = 0.38f))
-}
+internal fun glassOutlineColor(enabled: Boolean): Color =
+    MaterialTheme.colorScheme.outline.copy(alpha = if (enabled) GlassOutlineAlpha else GlassOutlineAlpha * 0.4f)
+
+internal const val GlassOutlineAlpha = 0.45f
+
+@Composable
+internal fun glassOutlineBorder(enabled: Boolean): BorderStroke = BorderStroke(1.dp, glassOutlineColor(enabled))
 
 /**
  * The glass circle for an icon in a top bar (back, close, settings, actions). A 48 dp touch target

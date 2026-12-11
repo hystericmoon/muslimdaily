@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.feature.duas.components
 
 import id.haho.design.glass.glassIconWell
+import id.haho.design.theme.SquircleShape
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -13,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -39,7 +39,7 @@ import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.model.Dua
 
 /** The 20dp corner of the Wasl list card and the category tiles (`.list`, `.cat`). */
-val WaslTileShape = RoundedCornerShape(20.dp)
+val WaslTileShape = SquircleShape(20.dp)
 
 /**
  * A card with a hairline, as in the Wasl design (the lists and the Arabic block). Glass over the page

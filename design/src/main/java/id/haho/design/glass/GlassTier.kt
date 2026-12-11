@@ -58,6 +58,12 @@ val LocalGlassBackdrop = staticCompositionLocalOf<LayerBackdrop?> { null }
  */
 val LocalCardBackdrop = staticCompositionLocalOf<LayerBackdrop?> { null }
 
+/**
+ * True inside a list group that draws one glass card for all its rows (owner, 11 Dec 2026: one big
+ * card, no lines between rows). Rows then draw no glass of their own; a coloured row keeps its colour.
+ */
+val LocalInGroupCard = staticCompositionLocalOf { false }
+
 /** Whether Battery Saver is on; updates when it changes. */
 @Composable
 fun rememberPowerSaveMode(): Boolean {

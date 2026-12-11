@@ -1,6 +1,7 @@
 package id.haho.design.glass
 
 import androidx.compose.animation.AnimatedVisibility
+import id.haho.design.theme.SquircleShape
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.CubicBezierEasing
@@ -22,7 +23,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -102,7 +102,7 @@ private fun GlassAccordionTile(item: GlassAccordionItem, open: Boolean, onToggle
     val spring = spring<androidx.compose.ui.unit.IntSize>(dampingRatio = 0.58f, stiffness = 300f)
     GlassCard(
         modifier = Modifier.fillMaxWidth().padding(vertical = gap),
-        shape = RoundedCornerShape(TileCorner),
+        shape = SquircleShape(TileCorner),
     ) {
         Column {
             Row(

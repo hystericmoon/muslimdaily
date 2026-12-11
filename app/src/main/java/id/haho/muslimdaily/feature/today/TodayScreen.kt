@@ -102,7 +102,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import id.haho.design.glass.GlassButtonSize
 import id.haho.design.glass.GlassTopBarIconButton
-import id.haho.design.component.isLargeFontScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -610,16 +609,11 @@ private fun TravelSuggestion(km: Int, locationName: String, actions: TodayAction
                         Text(stringResource(R.string.today_update_location), maxLines = 1)
                     }
                 }
-                if (isLargeFontScale()) {
-                    Column(Modifier.padding(top = HahoTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-                        update(Modifier.fillMaxWidth())
-                        travel(Modifier.fillMaxWidth())
-                    }
-                } else {
-                    Row(Modifier.padding(top = HahoTheme.spacing.lg), horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-                        travel(Modifier.weight(1f))
-                        update(Modifier.weight(1f))
-                    }
+                // Stacked at every text size: side by side, "Update location" did not fit at Lg and wrapped
+                // to a hidden second line, leaving "Update" at the start of the button (owner, A55, 10 Dec 2026).
+                Column(Modifier.padding(top = HahoTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+                    update(Modifier.fillMaxWidth())
+                    travel(Modifier.fillMaxWidth())
                 }
             }
             GlassTopBarIconButton(

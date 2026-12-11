@@ -1,5 +1,8 @@
 package id.haho.design.glass
 
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.Outline
 import android.graphics.Bitmap
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -14,6 +17,7 @@ import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.luminance
 import kotlin.random.Random
@@ -81,18 +85,41 @@ fun Modifier.glowBackground(): Modifier {
     }
     val grain = remember { ShaderBrush(ImageShader(grainTile, TileMode.Repeated, TileMode.Repeated)) }
     return drawBehind {
-        fun glow(cx: Float, cy: Float, halfW: Float, halfH: Float, alpha: Float) {
-            val c = Offset(cx, cy)
-            val brush = Brush.radialGradient(
-                0f to primary.copy(alpha = alpha),
-                1f to primary.copy(alpha = 0f),
-                center = c,
-                radius = halfW,
-            )
-            scale(1f, halfH / halfW, pivot = c) { drawCircle(brush, radius = halfW, center = c) }
-        }
-        glow(size.width * 0.3f, 0f, size.width * 0.6f, size.height * 0.55f, peak)
-        glow(size.width * 0.7f, size.height, size.width * 0.45f, size.height * 0.15f, peak * GlowBottomFactor)
+        drawGlows(primary, peak, size.width, size.height)
         drawRect(grain)
     }
 }
+
+/** The glow's peak alpha for the current theme (see [glowAlpha]). */
+@Composable
+internal fun rememberGlowPeak(): Float {
+    val scheme = MaterialTheme.colorScheme
+    val dark = scheme.background.luminance() < 0.5f
+    return remember(scheme.primary, scheme.background, dark) {
+        glowAlpha(scheme.primary, scheme.background, dark, listOf(scheme.onSurface, scheme.onSurfaceVariant))
+    }
+}
+
+/** The two glows of [glowBackground] in [color] over a page of [width] x [height], without the grain. */
+internal fun DrawScope.drawGlows(color: Color, peak: Float, width: Float, height: Float) {
+    for (g in glowSpecs(peak, width, height)) {
+        val c = Offset(g.cx, g.cy)
+        val brush = Brush.radialGradient(
+            0f to color.copy(alpha = g.alpha),
+            1f to color.copy(alpha = 0f),
+            center = c,
+            radius = g.halfW,
+        )
+        scale(1f, g.halfH / g.halfW, pivot = c) { drawCircle(brush, radius = g.halfW, center = c) }
+    }
+}
+
+/** One glow: an ellipse centred at ([cx], [cy]) with half sizes [halfW] x [halfH], peak [alpha]. */
+internal class GlowSpec(val cx: Float, val cy: Float, val halfW: Float, val halfH: Float, val alpha: Float)
+
+/** The two glows over a page of [width] x [height]. */
+internal fun glowSpecs(peak: Float, width: Float, height: Float): List<GlowSpec> = listOf(
+    GlowSpec(width * 0.3f, 0f, width * 0.6f, height * 0.55f, peak),
+    GlowSpec(width * 0.7f, height, width * 0.45f, height * 0.15f, peak * GlowBottomFactor),
+)
+
