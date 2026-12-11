@@ -3,6 +3,7 @@ package id.haho.muslimdaily.feature.run
 import id.haho.design.glass.GlassTopBarIconButton
 import id.haho.design.component.isLargeFontScale
 import id.haho.design.glass.GlassButtonKind
+import id.haho.design.glass.glassButtonSurface
 import id.haho.design.glass.GlassButtonGroup
 import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.glass.GlassTonalIconButton
@@ -307,6 +308,8 @@ private fun MarkRow(state: RunUiState, page: Int, actions: RunActions, onPreviou
     val colors = AdwamTheme.colors
     // The check draws itself and the control pulses once when this dua turns done (not on arriving at a done one).
     val mark = rememberMarkMotion(done, page)
+    // Side pills are narrower when the undo pill joins them, so the main pill keeps room for its words.
+    val sideWidth = if (counted && count > 0) MARK_SIDE_NARROW else MARK_SIDE
         val mainDescription = when {
             counted -> stringResource(R.string.run_tap_count)
             done -> stringResource(R.string.run_read_undo)
@@ -318,12 +321,14 @@ private fun MarkRow(state: RunUiState, page: Int, actions: RunActions, onPreviou
             Surface(
                 onClick = if (!counted && done) actions.onUndo else actions.onTap,
                 enabled = !(counted && done),
-                shape = RoundedCornerShape(MARK_MAIN / 2),
-                color = if (done) colors.completeFill else MaterialTheme.colorScheme.primary,
+                shape = CircleShape,
+                // See-through over glass, like the side pills (owner, 11 Dec 2026); still clearly the main action.
+                color = (if (done) colors.completeFill else MaterialTheme.colorScheme.primary).copy(alpha = MARK_FILL_ALPHA),
                 contentColor = if (done) colors.onCompleteFill else MaterialTheme.colorScheme.onPrimary,
                 // A completed count keeps its gold: only the tap is switched off.
                 modifier = pillModifier
                     .markPulse(mark)
+                    .glassButtonSurface(CircleShape, GlassButtonKind.Filled)
                     .semantics {
                         contentDescription = mainDescription
                         stateDescription = mainState
@@ -348,7 +353,14 @@ private fun MarkRow(state: RunUiState, page: Int, actions: RunActions, onPreviou
                     }
                     // The words and the count are separate texts, merged into the pill's one TalkBack stop.
                     Text(
-                        if (counted && done) stringResource(R.string.run_done) else mainDescription,
+                        stringResource(
+                            when {
+                                counted && done -> R.string.run_done
+                                counted -> R.string.run_tap_count
+                                done -> R.string.run_read_done
+                                else -> R.string.run_tap_read
+                            },
+                        ),
                         style = MaterialTheme.typography.titleMedium,
                         textAlign = TextAlign.Center,
                     )
@@ -363,69 +375,68 @@ private fun MarkRow(state: RunUiState, page: Int, actions: RunActions, onPreviou
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
                 pill(Modifier.fillMaxWidth())
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(MARK_GAP, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
-                RoundControl(onClick = onPrevious, enabled = page > 0, size = MARK_SIDE, description = stringResource(R.string.run_previous_dua)) {
+                RoundControl(onClick = onPrevious, enabled = page > 0, width = sideWidth, description = stringResource(R.string.run_previous_dua)) {
                     Icon(painterResource(R.drawable.ic_chevron_left), null)
                 }
                 if (counted && count > 0) {
-                    RoundControl(onClick = actions.onUndo, size = MARK_SIDE, description = stringResource(R.string.run_undo)) {
+                    RoundControl(onClick = actions.onUndo, width = sideWidth, description = stringResource(R.string.run_undo)) {
                         Icon(painterResource(R.drawable.ic_undo), null)
                     }
                 }
-                RoundControl(onClick = onNext, size = MARK_SIDE, description = stringResource(R.string.run_next_dua)) {
+                RoundControl(onClick = onNext, width = sideWidth, description = stringResource(R.string.run_next_dua)) {
                     Icon(painterResource(R.drawable.ic_chevron_right), null)
                 }
                 }
             }
         } else {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(MARK_GAP, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
-            RoundControl(onClick = onPrevious, enabled = page > 0, size = MARK_SIDE, description = stringResource(R.string.run_previous_dua)) {
+            RoundControl(onClick = onPrevious, enabled = page > 0, width = sideWidth, description = stringResource(R.string.run_previous_dua)) {
                 Icon(painterResource(R.drawable.ic_chevron_left), null)
             }
             if (counted && count > 0) {
-                RoundControl(onClick = actions.onUndo, size = MARK_SIDE, description = stringResource(R.string.run_undo)) {
+                RoundControl(onClick = actions.onUndo, width = sideWidth, description = stringResource(R.string.run_undo)) {
                     Icon(painterResource(R.drawable.ic_undo), null)
                 }
             }
                 pill(Modifier.weight(1f))
-            RoundControl(onClick = onNext, size = MARK_SIDE, description = stringResource(R.string.run_next_dua)) {
+            RoundControl(onClick = onNext, width = sideWidth, description = stringResource(R.string.run_next_dua)) {
                 Icon(painterResource(R.drawable.ic_chevron_right), null)
             }
             }
         }
 }
 
-/** A round outlined control: [size] wide and high, with a spoken [description]. Disabled ones are dimmed. */
+/** A glass pill control: [width] wide, [MARK_MAIN] high, with a spoken [description]. Disabled ones are dimmed. */
 @Composable
 private fun RoundControl(
     onClick: () -> Unit,
-    size: Dp,
+    width: Dp,
     description: String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    container: Color = Color.Transparent,
-    content: Color = MaterialTheme.colorScheme.onSurface,
-    border: BorderStroke? = BorderStroke(HahoTheme.dimens.divider, MaterialTheme.colorScheme.outline),
-    dimWhenDisabled: Boolean = true,
     icon: @Composable () -> Unit,
 ) {
     Surface(
         onClick = onClick,
         enabled = enabled,
         shape = CircleShape,
-        color = container,
-        contentColor = content,
-        border = border,
+        color = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onSurface,
         modifier = modifier
-            .size(size)
-            .graphicsLayer { alpha = if (!enabled && dimWhenDisabled) 0.38f else 1f }
+            .size(width, MARK_MAIN)
+            .graphicsLayer { alpha = if (!enabled) 0.38f else 1f }
+            .glassButtonSurface(CircleShape, GlassButtonKind.Tonal, enabled)
             .semantics { contentDescription = description },
     ) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { icon() }
     }
 }
 
-private val MARK_SIDE = 48.dp
-private val MARK_MAIN = 64.dp
+// All three controls one height, the side ones pills (owner, 11 Dec 2026; was 48 dp circles beside a 64 dp pill).
+private val MARK_SIDE = 64.dp
+private val MARK_SIDE_NARROW = 52.dp
+private val MARK_MAIN = 52.dp
+private const val MARK_FILL_ALPHA = 0.88f
 private val MARK_GAP = 6.dp
 private val MARK_BORDER = 1.5.dp
 
