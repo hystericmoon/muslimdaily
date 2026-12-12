@@ -1068,6 +1068,11 @@
     <string name="whats_new_ok">OK</string>
     <string name="whats_new_settings">What\'s new</string>
     <string name="whats_new_settings_summary">Changes in this version</string>
+    <string-array name="whats_new_1_33_0">
+        <item>Security update: the app now uses a new private signing key, and only accepts updates signed with it from Adwam\'s GitHub releases.</item>
+        <item>Faster start.</item>
+        <item>Smoother lists.</item>
+    </string-array>
     <string-array name="whats_new_1_32_0">
         <item>Fixed: checking for updates works again (in 1.31.0 it closed the app). If you are on 1.31.0, download and install 1.32.0 yourself from GitHub Releases.</item>
         <item>Glass cards: each group of rows on a page is now one glass card, and scrolling is smoother.</item>
