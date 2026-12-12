@@ -102,7 +102,7 @@ private fun installable(release: ReleaseJson, currentVersion: String): Available
     val apk = release.assets.firstOrNull {
         it.name.endsWith(".apk", ignoreCase = true) && !it.name.contains("-wear-", ignoreCase = true)
     } ?: return null
-    if (!apk.url.startsWith("https://")) return null
+    if (!isTrustedApkUrl(apk.url)) return null
     return AvailableUpdate(
         version = release.tag.removePrefix("v"),
         notes = release.body.orEmpty().trim(),
@@ -110,3 +110,21 @@ private fun installable(release: ReleaseJson, currentVersion: String): Available
         sizeBytes = apk.size,
     )
 }
+
+/**
+ * Release assets are taken only from github.com's release download path (GitHub then redirects
+ * to its own download host over https).
+ */
+internal fun isTrustedApkUrl(url: String): Boolean {
+    val uri = runCatching { java.net.URI(url) }.getOrNull() ?: return false
+    return uri.scheme == "https" && uri.host == "github.com" && uri.port == -1 &&
+        uri.rawUserInfo == null && uri.rawPath.orEmpty().contains("/releases/download/")
+}
+
+/**
+ * A downloaded APK may replace this app only if every current signer of the installed app is
+ * one of the APK's signers, its own or a past one it proves through key rotation. Values are
+ * certificate SHA-256 digests.
+ */
+internal fun signerAccepted(installed: Set<String>, archive: Set<String>): Boolean =
+    installed.isNotEmpty() && archive.containsAll(installed)

@@ -87,7 +87,9 @@ android {
 
     buildTypes {
         debug {
-            applicationIdSuffix = ".debug"
+            // Not ".debug": that is the published sideload app, now signed with the rotated key
+            // (docs/release.md, "Sideload signing key"). Debug builds install beside it instead.
+            applicationIdSuffix = ".dev"
             buildConfigField("boolean", "SELF_UPDATE", "true")
         }
         release {
