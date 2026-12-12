@@ -228,7 +228,7 @@ fun EventContent(
         }
         // The one-time tooltip sits on the buttons of the first dua that has them.
         val hintIndex = if (state.showToggleHint) state.items.indexOfFirst { it.form.isRecitable } else -1
-        itemsIndexed(state.items, key = { _, it -> it.item.key }) { index, resolved ->
+        itemsIndexed(state.items, key = { _, it -> it.item.key }, contentType = { _, _ -> "dua-card" }) { index, resolved ->
             DuaCard(
                 dua = resolved.form,
                 prefs = state.prefs,

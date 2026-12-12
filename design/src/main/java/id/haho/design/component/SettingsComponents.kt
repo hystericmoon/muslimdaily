@@ -112,25 +112,6 @@ private fun DividedColumn(content: @Composable () -> Unit) {
     }
 }
 
-/** Small-caps caption above a group of rows (Wasl). Marked as a heading for TalkBack. */
-@Composable
-private fun GroupCaption(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text.uppercase(),
-        style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.06.em),
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(
-                start = HahoTheme.dimens.screenGutter + HahoTheme.spacing.xs,
-                end = HahoTheme.dimens.screenGutter,
-                top = HahoTheme.spacing.xl,
-                bottom = HahoTheme.spacing.sm,
-            )
-            .semantics { heading() },
-    )
-}
-
 /** A row icon in a tinted circle; decorative (the row's title names it). */
 @Composable
 private fun IconBadge(@DrawableRes icon: Int) {

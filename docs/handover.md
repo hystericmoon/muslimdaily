@@ -7,38 +7,30 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 12 Dec 2026, ~05:45 WIB (1.32.0 shipped: #402, #404, #403, #409, #410, #408; release PR #412).
+Last updated: 12 Dec 2026, ~06:50 WIB (lean/secure pass: #415, #416, #417 merged; #414 on hold; 1.33.0 not yet proposed).
 
 ## In flight
 
-- **Glass is the owner's top priority** ("really obsessed with liquid glass", 8 Dec): match liquidglass.onemorethink.dev as closely as Android allows. Port notes and reference values: `docs/liquid-glass-port.md`.
-  - Live values: `design/.../glass/GlassTuning.kt` (owner's numbers since #383). Hidden **Settings > Glass lab** (debug and beta builds only since #410, `GlassLabRoute`) changes them live; nothing saved. To take new numbers: read them off the phone with `adb shell uiautomator dump` and set the defaults.
-  - **1.32.0 shipped 12 Dec** (versionCode 78, PR #412; history "Shipped"). 1.31.0 users must install it by hand (1.31.0's update check crashes). Reading bar #408 went out without an A55 check: owner checks it on the phone (counted dua with undo, done/gold, large text, dark mode); fixes go in 1.32.1. Light mode glass is see-through white; shadows stay outside glass (`outerShadow`).
-  - **Forbidden strip "clashes with the vertical line behind it"** (Today timeline): not seen yet; only shows in a forbidden time. Check on the A55 after Asr. Rail (RailX 26 dp, `TodayTimeline`) and its red dashed segment sit beside the strip.
-  - Still not 1:1, by platform: Android 12 blurs but never bends; Android 8-11 is solid.
-  - TalkBack by ear not done (owner or a person).
-  - Owner's notes: `notes-1-30-0.md` in the owner's project folder. Audit: `docs/audit-1-30-0.md` (P0/P1 fixed in #382).
-  - Working rules: build sideload locally and `adb install` to the owner's A55 (serial RRCX5049JQF; main is versionCode 77 after 1.31.0) instead of waiting for CI; one Gradle at a time; merge origin/main before building for the owner; screenshot PNG conflicts: keep the branch side, CI re-records. Owner's Redmi Note 10 Pro (serial f03d9e46, Android 17) is the second test phone.
-  - Owner's Mac overheats: Gradle `--max-workers=2`, one build at a time (wait while `./gradlew --status` shows BUSY; never `pgrep -f GradleDaemon`, it matches its own shell and idle daemons and waits forever), `./gradlew --stop` after.
+- **Lean and secure pass (owner, 12 Dec; decision page claude.ai/artifact/R9gjhP9APBFSAT8veg7gYS)**. Merged, unreleased: #415 (content import skipped when the build already imported it), #416 (5 dead symbols + `CenterZeroSlider`, list `contentType`/keys; dead code was small, the app was already lean). Owner decisions: minSdk stays 26 (no Android 7); do NOT shrink audio; glass on slow phones may fall back to default; no Android 8 users in practice; TalkBack low priority, not a blocker.
+  - **#417 merged**: manual workflow `baseline-profile.yml` (managed device `pixel6Api34`) regenerates the profile; download artifact `baseline-profile` and commit it into `app/src/sideload/generated/baselineProfiles/` (12 Dec: union of the CI run and the 7 Dec device profile).
+  - **#414 key rotation: HOLD.** Release APK is signed with the public `app/debug.keystore`; #414 adds APK v3 rotation to a secret key (`tools/make_sideload_key.sh`, `tools/sign_sideload.sh`, CI signing steps) and updater checks (GitHub release URLs only, 200 MB cap, signer + package check before install). Waits on the owner's Mac: run `tools/make_sideload_key.sh ~/adwam-keys` on the branch, back up the .jks twice, add secrets SIDELOAD_KEYSTORE (base64), SIDELOAD_STORE_PASSWORD, SIDELOAD_KEY_PASSWORD, SIDELOAD_KEY_ALIAS=adwam, paste only the lineage base64 (never the keystore or password) to be committed as `app/signing/sideload-lineage.bin`. Then A55 test: in-app update 1.32.0 → rotated build keeps data. Only then merge and release. Steps: `docs/release.md` "Sideload signing key".
+- **Glass is the owner's top priority** ("really obsessed with liquid glass", 8 Dec): match liquidglass.onemorethink.dev as closely as Android allows. Port notes: `docs/liquid-glass-port.md`.
+  - Live values: `design/.../glass/GlassTuning.kt`. Hidden **Settings > Glass lab** (debug and beta builds, `GlassLabRoute`) changes them live; nothing saved. New numbers: read off the phone with `adb shell uiautomator dump`.
+  - **1.32.0 shipped 12 Dec** (versionCode 78, PR #412). 1.31.0 users must install it by hand. Reading bar #408 checked OK on the owner's phone (12 Dec).
+  - **Forbidden strip "clashes with the vertical line behind it"** (Today timeline): only shows in a forbidden time. Check on the A55 after Asr.
+  - Working rules: build sideload locally and `adb install` to the owner's A55 (serial RRCX5049JQF); Redmi Note 10 Pro (f03d9e46, Android 17) is the second phone. Owner's Mac overheats: `--max-workers=2`, one build at a time, `./gradlew --stop` after.
 - **1.25.0 phone check: the owner's feedback has not arrived** (their message held the placeholder `[paste what you see]`). Ask once more. Item list: history, 1.25.0 entry ("Unverified until a phone") and "Shipped" 1.16.0 to 1.24.0.
-- **Left out on purpose**: Maulid, Isra Mi'raj and Nisfu Sya'ban in Islamic dates are a firm NO (owner, 4 Dec 2026: not sahih), not an open question; Travel mode is now inside the place chip (owner chose option B, 4 Dec; shipped in 1.29.0), no separate chip; no silencer unit test (needs the Android DND manager).
-- Moved to history (12 Dec): tint 0.58 contrast numbers, 9 Dec A55 checks, small follow-ups (promo media on hold, LinkedIn 1.19, prayer-time accuracy closed).
 - **Owner housekeeping**: delete the secret `HAHO_DESIGN_DEPLOY_KEY` (now unused) and the stray branches `claude/handover-1-19-0`, `claude/saved-places-dhikr-1-24-0`, `claude/undo-remove-island-haptics-1-24-1`, `claude/notion-promo-batch-1-o2p0c4` (merged), plus ~50 old merged `claude/*` branches (the cloud proxy refuses `git push --delete`).
 
 ## Next work
 
-1. Owner's A55 check of 1.32.0's reading bar (see above); fixes in 1.32.1.
-2. Check the forbidden strip in a forbidden time (after Asr; ask the owner for a screenshot in the cloud).
-3. Ask the owner what to tune next in the glass (compare with liquidglass.onemorethink.dev on the A55). Smoothness with full glass cards on the Redmi (second phone) is unchecked.
-4. Owner's phone check of 1.29.0 (the Wasl restyle of all screens, Travel mode in the place chip, reading-screen button at large text); the owner brings screenshots and comments, fixes go in 1.29.1. Then the outstanding 1.28.0, 1.27.0 and 1.25.0 items above.
-
-## Promo campaign (6 Nov)
-
-34 posts, 9 Nov to 5 Jan, built; the owner posts. Source `marketing/calendar.csv`; media on orphan branch `promo-assets`
-(never merge; ask before pushing). Details: history, "Promo campaign (moved from handover, 14 Nov)".
+1. Propose 1.33.0 stable (#415, #416, #417; What's New: faster start, smoother lists) with the `release` skill; owner's yes needed. (Sonnet)
+2. #414 once the owner's key is set up: commit the lineage, owner's A55 update test, merge, release 1.33.x/1.34.0 with "security" in What's New. (Opus: update path can lose users' installs)
+3. Forbidden strip check; next glass tuning (ask the owner). Old phone checks (1.29.0, 1.28.0, 1.27.0, 1.25.0) as the owner brings them.
 
 ## Waiting on the owner
 
+- Promo campaign (34 posts to 5 Jan, owner posts; media on orphan branch `promo-assets`, never merge): history, "Promo campaign".
 - IslamHouse licence: reply recorded (`docs/islamhouse-licence-request.md`), credits done.
 - Oppo user's widget feedback via Diagnostics (1.5.0): no reply recorded.
 - Play release on hold (no budget, 1 Nov): "Needs doing" in `docs/play-store.md`. Empty `source_1_no` (5 rows) and widget QA left (5.4c, 5.4 legacy, a third-party launcher): history, "Closed open-work items".
@@ -49,12 +41,10 @@ Not to do: the Wear OS app (owner, 31 Oct); deleting count notes inside duas (af
 
 - **Owner wants the latest APK with all new fixes, always (16 Nov)**: after each merge offer the release (version first) or the CI `apks` artifact.
 - Give every time to the owner in WIB (UTC+7); tool results print UTC.
-- Work on Adwam only (owner, 31 Oct). Clearing routine: the `session-clear` skill.
+- Work on Adwam only (owner, 31 Oct). Clearing routine: the `session-clear` skill. CI details (#350): history.
 - **Orchestration (owner, 12 Dec)**: the main session only plans, briefs, reviews, merges and reports; Sonnet and Haiku sub-agents execute; Opus steps in only for a bug Sonnet can't solve.
-- **Opus (owner, 3 Dec)**: the owner asked to move to Opus for the overhaul. The 16 Nov "no Opus budget" note is lifted for this work; ask before assuming it for other work.
-- **CI (#350)**: on same-repo PRs android.yml records the screenshots, commits them as "Record screenshots on CI [skip ci]" and sets a "CI" status on that commit; main, manual and fork runs verify. Robolectric runs offline (pinned android-all jar). screenshots.yml is gone.
 - **Screenshots**: CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR. Push nothing to the branch while CI runs (pull first).
-- Last session: session_01W2ZFMsFLyhveJYKUstp4CY (cloud, 11-12 Dec night): widget #409 and Glass lab #410 merged, reading bar label (option A) on #408, update crash traced. Older: history, "Sessions (archive)".
+- Last session: session_01W2ZFMsFLyhveJYKUstp4CY (cloud, 11-12 Dec night): 1.32.0 shipped, lean/secure pass (#414-#417). Older: history, "Sessions (archive)".
 
 ## Session setup (cloud)
 

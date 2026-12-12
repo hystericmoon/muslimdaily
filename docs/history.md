@@ -450,6 +450,9 @@ quran_16/18, dress_04, travel_01, sujud_03 are fine
 
 ## Decided earlier
 
+- **Left out on purpose (moved from handover, 12 Dec)**: Maulid, Isra Mi'raj and Nisfu Sya'ban in Islamic dates are a firm NO (owner, 4 Dec 2026: not sahih), not an open question; Travel mode is now inside the place chip (owner chose option B, 4 Dec; shipped in 1.29.0), no separate chip; no silencer unit test (needs the Android DND manager).
+- **Lean/secure pass (12 Dec, owner)**: minSdk stays 26; no audio shrink; glass may fall back on slow phones; TalkBack low priority. Glass not 1:1 by platform: Android 12 blurs but never bends; 8-11 solid.
+
 Decided 31 Oct (1.10.0): listening review, virtue hadiths (reading cards), evening wording
 (footnote), source errors (fixed from the book's own data; HadeethEnc 5491/6163 were never
 imported), microphone in Memorise (no), #107 (disable the old widget).

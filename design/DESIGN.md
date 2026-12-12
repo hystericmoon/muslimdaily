@@ -200,7 +200,6 @@ Modifiers: `pressScale`, `enterReveal(index)`, `popOn(trigger)`, `chevronRotatio
 | `HahoFilterChip`, `HahoAssistChip` | Outlined chips (8dp); selected shows a check mark |
 | `HahoOptionChip` | Single-choice chip or two-line card: radio role, 48dp, check mark, optional long-press |
 | `HahoSegmentTrack` / `HahoSegment` | Compact outlined segmented control (tab role, check mark); works off glass, e.g. photo screens |
-| `CenterZeroSlider` | Slider with zero in the middle: fills from the centre, centre tick, name + value for TalkBack, volume-key steps, reset action |
 | `HahoTextField` | Outlined text field in the medium (16dp) shape |
 | `OpenSourceNoticesDialog` | An app's own open-source notices in a glass dialog |
 | `Badge`, `InfoNote` | Text-labelled pill; quiet note with icon |

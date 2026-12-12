@@ -21,7 +21,7 @@ screens with it are in [DESIGN.md](DESIGN.md).
 |---|---|
 | `theme` | `HahoTheme`, `ThemeMode`, `HahoPalette` (8 palettes), `StatusColors` (`HahoTheme.status`), `paletteSwatch`, `colorSchemeFor`, `seedColorScheme`, `HahoTypography` / `hahoTypography`, `GoogleSansFlex`, `HahoShapes`, `Spacing`, `Dimens`, `Motion` |
 | `glass` | `GlassColors` / `Glass.colors` / `glassColors`, `GlassBackdrop`, `GlassCard`, glass buttons (incl. `GlassOutlinedIconButton`), FAB, bottom sheet, dialog, `DockedBar`, segmented colours, press/enter/pop motion modifiers |
-| `component` | `ExpressiveScreen`, `ExpressiveTopBar`, `SectionHeader`, `EmptyState`, `ListGroup` / `ListGroupItem`, `ListRow`, settings rows (navigation, info, switch, radio, stepper, segmented), `CheckRow`, `HahoFilterChip`, `HahoAssistChip`, `HahoOptionChip`, `HahoSegmentTrack` / `HahoSegment`, `CenterZeroSlider`, `HahoTextField`, `OpenSourceNoticesDialog`, `Badge`, `InfoNote`, previews |
+| `component` | `ExpressiveScreen`, `ExpressiveTopBar`, `SectionHeader`, `EmptyState`, `ListGroup` / `ListGroupItem`, `ListRow`, settings rows (navigation, info, switch, radio, stepper, segmented), `CheckRow`, `HahoFilterChip`, `HahoAssistChip`, `HahoOptionChip`, `HahoSegmentTrack` / `HahoSegment`, `HahoTextField`, `OpenSourceNoticesDialog`, `Badge`, `InfoNote`, previews |
 
 ## Usage
 
