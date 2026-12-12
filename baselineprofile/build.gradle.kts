@@ -27,6 +27,16 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+
+    // Emulator for CI (.github/workflows/baseline-profile.yml). API 34 AOSP needs no root to
+    // generate profiles (API 33+), unlike older images.
+    testOptions.managedDevices.localDevices {
+        create("pixel6Api34") {
+            device = "Pixel 6"
+            apiLevel = 34
+            systemImageSource = "aosp"
+        }
+    }
 }
 
 kotlin {
@@ -35,8 +45,15 @@ kotlin {
     }
 }
 
+// Default: a connected device or emulator (ANDROID_SERIAL), as on the owner's Mac.
+// -Pbaselineprofile.gmd=true: the Gradle Managed Device above, as CI does.
 baselineProfile {
-    useConnectedDevices = true
+    if (providers.gradleProperty("baselineprofile.gmd").orNull == "true") {
+        managedDevices += "pixel6Api34"
+        useConnectedDevices = false
+    } else {
+        useConnectedDevices = true
+    }
 }
 
 dependencies {

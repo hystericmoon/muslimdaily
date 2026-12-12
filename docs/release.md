@@ -94,10 +94,15 @@ Notes:
   `muslimdaily.updateRepo`) must be **public**.
 * All sideload builds are signed with the shared, non-secret `app/debug.keystore` so CI builds
   install over local ones. Android refuses an update signed with any other key.
-* After big UI changes, regenerate the Baseline Profile on an **emulator**, not a phone someone
-  uses: `ANDROID_SERIAL=<emulator> ./gradlew :app:generateSideloadBaselineProfile`, then commit
-  `app/src/sideload/generated/baselineProfiles/`. `gradle.properties` keeps the app installed
-  after the run (Gradle would otherwise uninstall it and its data).
+* After big UI changes, regenerate the Baseline Profile. Default: run the **Baseline profile**
+  workflow (Actions, `baseline-profile.yml`, "Run workflow" on the branch). It uses a Gradle
+  Managed Device (Pixel 6, API 34) with KVM on the runner, commits nothing, and uploads the
+  `baseline-profile` artifact (14 days); copy its files into
+  `app/src/sideload/generated/baselineProfiles/` and commit them.
+  Fallback on a Mac, on an **emulator**, not a phone someone uses:
+  `ANDROID_SERIAL=<emulator> ./gradlew :app:generateSideloadBaselineProfile`, then commit the
+  same folder. `gradle.properties` keeps the app installed after the run (Gradle would otherwise
+  uninstall it and its data).
 
 
 ## Website
