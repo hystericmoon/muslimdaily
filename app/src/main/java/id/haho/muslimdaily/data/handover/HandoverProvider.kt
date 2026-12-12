@@ -62,11 +62,21 @@ class HandoverProvider : ContentProvider() {
         return Bundle.EMPTY
     }
 
-    /** The manifest already demands the permission; checked again so a mistake there can't open this up. */
+    /**
+     * The manifest already demands the permission; checked again so a mistake there can't open this up.
+     * The caller must also be the new app itself: since the sideload key rotation the old public
+     * debug key keeps the "permission" capability (Android refuses the update without it), so any
+     * app signed with that key holds the signature permission. In the Adwam app itself
+     * [Handover.newPackageFor] is null, so nothing can read it there.
+     */
     private fun requireCaller() {
         val context = requireNotNull(context)
         if (context.checkCallingPermission(Handover.permission(context.packageName)) != PackageManager.PERMISSION_GRANTED) {
             throw SecurityException("Handover needs ${Handover.permission(context.packageName)}")
+        }
+        val expected = Handover.newPackageFor(context.packageName)
+        if (expected == null || callingPackage != expected) {
+            throw SecurityException("$callingPackage is not the new app")
         }
     }
 

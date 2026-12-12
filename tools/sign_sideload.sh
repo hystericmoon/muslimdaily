@@ -2,7 +2,7 @@
 # Signs a sideload APK with key rotation (APK Signature Scheme v3): Android 8.x checks the old
 # shared key (app/debug.keystore), Android 9+ checks the secret sideload key, and the committed
 # lineage (app/signing/sideload-lineage.bin) proves the old key handed over to it. The old key
-# keeps only the "installed data" capability: no rollback, no signature permissions.
+# keeps only the "installed data" and "permission" capabilities (see docs/release.md): no rollback.
 #
 #   tools/sign_sideload.sh <in.apk> <out.apk>
 #

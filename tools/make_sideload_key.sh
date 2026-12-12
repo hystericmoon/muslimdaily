@@ -33,7 +33,7 @@ keytool -genkeypair -keystore "$ks" -storetype PKCS12 -alias adwam -keyalg RSA -
 
 "$apksigner" rotate --out "$lineage" \
   --old-signer --ks "$root/app/debug.keystore" --ks-pass pass:android --ks-key-alias androiddebugkey \
-    --set-installed-data true --set-shared-uid false --set-permission false --set-rollback false --set-auth false \
+    --set-installed-data true --set-shared-uid false --set-permission true --set-rollback false --set-auth false \
   --new-signer --ks "$ks" --ks-pass env:SIDELOAD_KS_PASS --ks-key-alias adwam
 
 echo

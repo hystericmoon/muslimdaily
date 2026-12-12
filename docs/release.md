@@ -114,9 +114,13 @@ and read the backup through `HandoverProvider`. Since the rotation, APK Signatur
 hands the app over to a secret key:
 
 * Android 9+ checks the secret key. `app/signing/sideload-lineage.bin` (committed, not secret)
-  proves the old key handed over. The old key keeps only "installed data": no rollback, no
-  signature permissions, so an APK signed with it can no longer update the app or call
-  `HandoverProvider`.
+  proves the old key handed over. The old key keeps "installed data" and "permission", nothing
+  else (no rollback), so an APK signed with it can no longer update the app. It must keep
+  "permission": the app declares signature permissions (`HANDOVER`, androidx's
+  `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`), and without it Android refuses the update with
+  `INSTALL_FAILED_DUPLICATE_PERMISSION` (seen on the A55, 12 Dec 2026). So an app signed with the
+  old key can hold those permissions; `HandoverProvider` therefore also checks the caller is the
+  new app's package, which in Adwam itself means nobody can read it.
 * Android 8.x has no key rotation and still checks the old key (a platform limit).
 * The in-app updater also refuses a download whose signer is not the installed app's
   (`UpdateRepository.verifyApk`), whose URL is not a github.com release download, or over 200 MB.
