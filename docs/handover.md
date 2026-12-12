@@ -7,13 +7,15 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 12 Dec 2026, ~10:20 WIB (#414 merged with main, CI green; key not yet made; owner moving to the local Mac session).
+Last updated: 12 Dec 2026, ~14:00 WIB (1.33.0 shipped: sideload key rotation live).
 
 ## In flight
 
-- **Lean and secure pass (owner, 12 Dec; decision page claude.ai/artifact/R9gjhP9APBFSAT8veg7gYS)**. Merged, unreleased: #415 (content import skipped when the build already imported it), #416 (5 dead symbols + `CenterZeroSlider`, list `contentType`/keys; dead code was small, the app was already lean). Owner decisions: minSdk stays 26 (no Android 7); do NOT shrink audio; glass on slow phones may fall back to default; no Android 8 users in practice; TalkBack low priority, not a blocker.
-  - **#417 merged**: manual workflow `baseline-profile.yml` (managed device `pixel6Api34`) regenerates the profile; download artifact `baseline-profile` and commit it into `app/src/sideload/generated/baselineProfiles/` (12 Dec: union of the CI run and the 7 Dec device profile).
-  - **#414 key rotation: HOLD, key not made yet.** Release APK is signed with the public `app/debug.keystore`; #414 adds APK v3 rotation to a secret key (`tools/make_sideload_key.sh`, `tools/sign_sideload.sh`, CI signing steps) and updater checks (GitHub release URLs only, 200 MB cap, signer + package check before install). 12 Dec: main merged into the branch (`fa5208d6`), CI green, mergeable. Checked on the Mac 12 Dec: `~/adwam-keys` does not exist and no clone has the script, so **no key exists and the 4 SIDELOAD_* secrets the owner added are placeholders: replace all 4** after making the key. Do it in the local Mac session (the key must never be made in a cloud container): on the branch, `tools/make_sideload_key.sh ~/adwam-keys` (needs keytool: Android Studio's `Contents/jbr/Contents/Home/bin` on PATH; apksigner from `~/Library/Android/sdk`); the owner types the password (12+ chars), backs up the .jks twice, sets SIDELOAD_KEYSTORE (`base64 < ~/adwam-keys/adwam-sideload.jks | pbcopy`), SIDELOAD_STORE_PASSWORD = SIDELOAD_KEY_PASSWORD, SIDELOAD_KEY_ALIAS=adwam. The script writes `app/signing/sideload-lineage.bin` in that clone: commit it to the branch (not secret; never commit the .jks or password). Then check CI's `apks` sideload APK is signed by the new key (`apksigner verify --print-certs`), A55 test: in-app update 1.32.0 → rotated build keeps data. Only then merge and release. Steps: `docs/release.md` "Sideload signing key".
+- **1.33.0 shipped 12 Dec ~13:50 WIB** (versionCode 79, PR #421): key rotation #414, #415, #416, #417. Owner decisions from the lean/secure pass (page claude.ai/artifact/R9gjhP9APBFSAT8veg7gYS): minSdk stays 26; do NOT shrink audio; glass on slow phones may fall back; TalkBack low priority.
+  - **Sideload key is live.** Key `~/adwam-keys/adwam-sideload.jks` on the owner's Mac (owner backs it up twice; password only in their password manager); 4 `SIDELOAD_*` secrets set 12 Dec. Every release APK is now signed by CN=Adwam for Android 9+. Local A55 builds must be re-signed with `tools/sign_sideload.sh` (owner types the password), else the phone refuses them.
+  - Hard-won: the old key needs the "permission" capability or Android refuses the update (`INSTALL_FAILED_DUPLICATE_PERMISSION`); lineage regenerated with it, and `HandoverProvider` now also requires the caller package (details: `docs/release.md`, "Sideload signing key").
+  - **1.31.0 users**: the "Check for updates" button crashes there, but the daily automatic check on app start uses a plain dialog, so they should get 1.33.0 by themselves. Not yet seen on a real 1.31.0 phone: the owner's wife's phone is the test (open the app, do not tap the button). 1.31.0 had 8 downloads.
+  - Owner asked about notifying users: no server, so no push. Offered: a daily background update check with a phone notification (helps 1.33.0+ only); owner has not decided.
 - **Glass is the owner's top priority** ("really obsessed with liquid glass", 8 Dec): match liquidglass.onemorethink.dev as closely as Android allows. Port notes: `docs/liquid-glass-port.md`.
   - Live values: `design/.../glass/GlassTuning.kt`. Hidden **Settings > Glass lab** (debug and beta builds, `GlassLabRoute`) changes them live; nothing saved. New numbers: read off the phone with `adb shell uiautomator dump`.
   - **1.32.0 shipped 12 Dec** (versionCode 78, PR #412). 1.31.0 users must install it by hand. Reading bar #408 checked OK on the owner's phone (12 Dec).
@@ -24,8 +26,8 @@ Last updated: 12 Dec 2026, ~10:20 WIB (#414 merged with main, CI green; key not 
 
 ## Next work
 
-1. Propose 1.33.0 stable (#415, #416, #417; What's New: faster start, smoother lists) with the `release` skill; owner's yes needed. (Sonnet)
-2. #414 (local Mac session): make the key with the owner, replace the 4 secrets, commit the lineage, owner's A55 update test, merge, release 1.33.x/1.34.0 with "security" in What's New. (Opus: update path can lose users' installs)
+1. Owner's wife's phone (1.31.0): confirm the automatic update message appears and 1.33.0 installs with data kept.
+2. If the owner wants it: background update check with a notification (Opus for the plan; network and battery rules).
 3. Forbidden strip check; next glass tuning (ask the owner). Old phone checks (1.29.0, 1.28.0, 1.27.0, 1.25.0) as the owner brings them.
 
 ## Waiting on the owner
@@ -44,7 +46,7 @@ Not to do: the Wear OS app (owner, 31 Oct); deleting count notes inside duas (af
 - Work on Adwam only (owner, 31 Oct). Clearing routine: the `session-clear` skill. CI details (#350): history.
 - **Orchestration (owner, 12 Dec)**: the main session only plans, briefs, reviews, merges and reports; Sonnet and Haiku sub-agents execute; Opus steps in only for a bug Sonnet can't solve.
 - **Screenshots**: CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR. Push nothing to the branch while CI runs (pull first).
-- Last session: session_01W2ZFMsFLyhveJYKUstp4CY (cloud, 11-12 Dec): 1.32.0 shipped, lean/secure pass (#414-#417), #414 brought up to date; owner moved to the local Mac session for the key. Older: history, "Sessions (archive)".
+- Last session: local Mac, 12 Dec midday: sideload key made with the owner, A55 rotation test (found and fixed the permission capability), 1.33.0 shipped. Before: session_01W2ZFMsFLyhveJYKUstp4CY (cloud, 11-12 Dec): 1.32.0 shipped, lean/secure pass (#414-#417). Older: history, "Sessions (archive)".
 
 ## Session setup (cloud)
 
