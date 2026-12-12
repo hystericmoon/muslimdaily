@@ -7,12 +7,12 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 12 Dec 2026, ~06:50 WIB (lean/secure pass: #415, #416 merged; #414, #417 open; 1.33.0 not yet proposed).
+Last updated: 12 Dec 2026, ~06:50 WIB (lean/secure pass: #415, #416, #417 merged; #414 on hold; 1.33.0 not yet proposed).
 
 ## In flight
 
 - **Lean and secure pass (owner, 12 Dec; decision page claude.ai/artifact/R9gjhP9APBFSAT8veg7gYS)**. Merged, unreleased: #415 (content import skipped when the build already imported it), #416 (5 dead symbols + `CenterZeroSlider`, list `contentType`/keys; dead code was small, the app was already lean). Owner decisions: minSdk stays 26 (no Android 7); do NOT shrink audio; glass on slow phones may fall back to default; no Android 8 users in practice; TalkBack low priority, not a blocker.
-  - **#417 Baseline profile on CI** (`baseline-profile.yml`, managed device `pixel6Api34`, `-Pbaselineprofile.gmd=true`): run 1 failed in the generator; fix 4de03a81 taps onboarding "Mulai" and matches EN labels; run 2 was in progress at clear. If green: download artifact `baseline-profile`, commit into `app/src/sideload/generated/baselineProfiles/` on the PR, merge. If red: artifact `baseline-profile-test-report`.
+  - **#417 merged**: manual workflow `baseline-profile.yml` (managed device `pixel6Api34`) regenerates the profile; download artifact `baseline-profile` and commit it into `app/src/sideload/generated/baselineProfiles/` (12 Dec: union of the CI run and the 7 Dec device profile).
   - **#414 key rotation: HOLD.** Release APK is signed with the public `app/debug.keystore`; #414 adds APK v3 rotation to a secret key (`tools/make_sideload_key.sh`, `tools/sign_sideload.sh`, CI signing steps) and updater checks (GitHub release URLs only, 200 MB cap, signer + package check before install). Waits on the owner's Mac: run `tools/make_sideload_key.sh ~/adwam-keys` on the branch, back up the .jks twice, add secrets SIDELOAD_KEYSTORE (base64), SIDELOAD_STORE_PASSWORD, SIDELOAD_KEY_PASSWORD, SIDELOAD_KEY_ALIAS=adwam, paste only the lineage base64 (never the keystore or password) to be committed as `app/signing/sideload-lineage.bin`. Then A55 test: in-app update 1.32.0 → rotated build keeps data. Only then merge and release. Steps: `docs/release.md` "Sideload signing key".
 - **Glass is the owner's top priority** ("really obsessed with liquid glass", 8 Dec): match liquidglass.onemorethink.dev as closely as Android allows. Port notes: `docs/liquid-glass-port.md`.
   - Live values: `design/.../glass/GlassTuning.kt`. Hidden **Settings > Glass lab** (debug and beta builds, `GlassLabRoute`) changes them live; nothing saved. New numbers: read off the phone with `adb shell uiautomator dump`.
@@ -24,10 +24,9 @@ Last updated: 12 Dec 2026, ~06:50 WIB (lean/secure pass: #415, #416 merged; #414
 
 ## Next work
 
-1. #417: finish the baseline profile run (see above) and merge. (Sonnet)
-2. Propose 1.33.0 stable (#415, #416, #417; What's New: faster start, smoother lists) with the `release` skill; owner's yes needed. (Sonnet)
-3. #414 once the owner's key is set up: commit the lineage, owner's A55 update test, merge, release 1.33.x/1.34.0 with "security" in What's New. (Opus: update path can lose users' installs)
-4. Forbidden strip check; next glass tuning (ask the owner). Old phone checks (1.29.0, 1.28.0, 1.27.0, 1.25.0) as the owner brings them.
+1. Propose 1.33.0 stable (#415, #416, #417; What's New: faster start, smoother lists) with the `release` skill; owner's yes needed. (Sonnet)
+2. #414 once the owner's key is set up: commit the lineage, owner's A55 update test, merge, release 1.33.x/1.34.0 with "security" in What's New. (Opus: update path can lose users' installs)
+3. Forbidden strip check; next glass tuning (ask the owner). Old phone checks (1.29.0, 1.28.0, 1.27.0, 1.25.0) as the owner brings them.
 
 ## Waiting on the owner
 
