@@ -57,6 +57,24 @@ jobs:
         run: |
           ./gradlew :app:assembleSideload
           cp app/build/outputs/apk/sideload/app-sideload.apk "adwam-${{ steps.version.outputs.version }}.apk"
+      # Key rotation (docs/release.md, "Sideload signing key"): once the lineage is committed,
+      # every release must be signed with the secret key, or Android 9+ refuses the update.
+      - name: Sign sideload APK with the rotated key
+        if: steps.version.outputs.skip != 'true' && hashFiles('app/signing/sideload-lineage.bin') != ''
+        env:
+          SIDELOAD_KEYSTORE: ${{ secrets.SIDELOAD_KEYSTORE }}
+          SIDELOAD_KS_PASS: ${{ secrets.SIDELOAD_STORE_PASSWORD }}
+          SIDELOAD_KEY_ALIAS: ${{ secrets.SIDELOAD_KEY_ALIAS }}
+          SIDELOAD_KEY_PASS: ${{ secrets.SIDELOAD_KEY_PASSWORD }}
+        run: |
+          if [[ -z "$SIDELOAD_KEYSTORE" ]]; then
+            echo "::error::app/signing/sideload-lineage.bin is committed but the SIDELOAD_KEYSTORE secret is missing."; exit 1
+          fi
+          export SIDELOAD_KS="$RUNNER_TEMP/sideload.jks"
+          echo "$SIDELOAD_KEYSTORE" | base64 -d > "$SIDELOAD_KS"
+          apk="adwam-${{ steps.version.outputs.version }}.apk"
+          APKSIGNER="$ANDROID_HOME/build-tools/37.0.0/apksigner" tools/sign_sideload.sh "$apk" "$apk"
+          rm -f "$SIDELOAD_KS"
       # The store (Play) bundle: release build type, same content as the GitHub build.
       # Signed with the upload key when its secrets are set (see docs/release.md), unsigned
       # otherwise. Kept as a workflow artifact for upload to Play, not attached to the release.

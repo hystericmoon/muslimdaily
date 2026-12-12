@@ -92,8 +92,9 @@ Notes:
 * The updater reads `https://api.github.com/repos/<UPDATE_REPO>/releases/latest` without a token,
   so the repository (or a separate public releases repository, set with the Gradle property
   `muslimdaily.updateRepo`) must be **public**.
-* All sideload builds are signed with the shared, non-secret `app/debug.keystore` so CI builds
-  install over local ones. Android refuses an update signed with any other key.
+* Sideload builds are signed with key rotation: see "Sideload signing key" below. Gradle signs
+  them with the old public `app/debug.keystore`; `tools/sign_sideload.sh` re-signs them for
+  release (CI does this). Debug builds are `id.haho.adwam.dev` and install beside the app.
 * After big UI changes, regenerate the Baseline Profile. Default: run the **Baseline profile**
   workflow (Actions, `baseline-profile.yml`, "Run workflow" on the branch). It uses a Gradle
   Managed Device (Pixel 6, API 34) with KVM on the runner, commits nothing, and uploads the
@@ -104,6 +105,48 @@ Notes:
   same folder. `gradle.properties` keeps the app installed after the run (Gradle would otherwise
   uninstall it and its data).
 
+
+## Sideload signing key
+
+Until 1.32.0 the GitHub APK was signed only with `app/debug.keystore`, which is public (it is in
+this repo with its password). Anyone could sign an APK that Android accepts as an Adwam update,
+and read the backup through `HandoverProvider`. Since the rotation, APK Signature Scheme v3
+hands the app over to a secret key:
+
+* Android 9+ checks the secret key. `app/signing/sideload-lineage.bin` (committed, not secret)
+  proves the old key handed over. The old key keeps "installed data" and "permission", nothing
+  else (no rollback), so an APK signed with it can no longer update the app. It must keep
+  "permission": the app declares signature permissions (`HANDOVER`, androidx's
+  `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`), and without it Android refuses the update with
+  `INSTALL_FAILED_DUPLICATE_PERMISSION` (seen on the A55, 12 Dec 2026). So an app signed with the
+  old key can hold those permissions; `HandoverProvider` therefore also checks the caller is the
+  new app's package, which in Adwam itself means nobody can read it.
+* Android 8.x has no key rotation and still checks the old key (a platform limit).
+* The in-app updater also refuses a download whose signer is not the installed app's
+  (`UpdateRepository.verifyApk`), whose URL is not a github.com release download, or over 200 MB.
+
+**One-time setup (owner, on the Mac).** The key is created once; if it is lost, the app can
+never be updated again, so keep two copies (password manager and an offline drive).
+
+1. `tools/make_sideload_key.sh ~/adwam-keys` asks for a password and writes
+   `~/adwam-keys/adwam-sideload.jks` (secret) and `app/signing/sideload-lineage.bin`.
+2. GitHub > Settings > Secrets and variables > Actions, add: `SIDELOAD_KEYSTORE` (output of
+   `base64 < ~/adwam-keys/adwam-sideload.jks`), `SIDELOAD_STORE_PASSWORD`,
+   `SIDELOAD_KEY_PASSWORD` (the same password) and `SIDELOAD_KEY_ALIAS` = `adwam`.
+3. Commit the lineage file (or paste the base64 line the script prints to Claude, who commits it).
+
+Once the lineage is on main, `release.yml` fails rather than publish an APK without the secret
+key, and `android.yml` signs the PR `apks` sideload APK (same-repo PRs only; elsewhere the file
+is named `app-sideload-unrotated.apk` and will not install over the app).
+
+**Local builds for the A55** (the phone has the rotated app, so a Gradle-signed APK is refused):
+
+```
+./gradlew :app:assembleSideload
+SIDELOAD_KS=~/adwam-keys/adwam-sideload.jks SIDELOAD_KEY_ALIAS=adwam SIDELOAD_KS_PASS='…' \
+  tools/sign_sideload.sh app/build/outputs/apk/sideload/app-sideload.apk /tmp/adwam.apk
+adb install -r /tmp/adwam.apk
+```
 
 ## Website
 
