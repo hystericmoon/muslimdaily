@@ -29,6 +29,9 @@ object GlassTuning {
     /** Blur of floating glass, dp. */
     const val DefaultBlur = 9.88f
 
+    /** Glass shine (edge light and shade, [glassShine]), 0..1. */
+    const val DefaultShine = 0.6f
+
     var saturation by mutableFloatStateOf(DefaultSaturation)
     var dispersion by mutableStateOf(DefaultDispersion)
     var edgeWidth by mutableFloatStateOf(DefaultEdgeWidth)
@@ -36,6 +39,7 @@ object GlassTuning {
     var lensHeight by mutableFloatStateOf(DefaultLensHeight)
     var lensAmount by mutableFloatStateOf(DefaultLensAmount)
     var blur by mutableFloatStateOf(DefaultBlur)
+    var shine by mutableFloatStateOf(DefaultShine)
     /**
      * Tint of floating glass and cards. The owner chose 0.58 in the Glass lab on the A55 (8 Dec 2026),
      * below the old 0.78 text floor ([GlassTintAlpha], still used by input fields).
@@ -63,6 +67,7 @@ object GlassTuning {
         lensHeight = DefaultLensHeight
         lensAmount = DefaultLensAmount
         blur = DefaultBlur
+        shine = DefaultShine
         tint = DefaultTint
         cardGlass = DefaultCardGlass
     }
