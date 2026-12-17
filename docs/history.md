@@ -37,7 +37,7 @@ Design module, no release (24 Nov, PR #309, merged on green CI under the standin
 
 Dua text cleanup, no release (17 Dec 2026, PR #424, content_version 56): stray marks in dua texts are cleaned at build time by `tools/text_marks.py` (called from `tools/build_content.py`; the build fails if a word changes). 260 duas / 468 texts changed, no words changed, CSV source untouched. Same day: full audit of 329 duas for splits (253 none, 36 split ready, 36 pause points researched, 4 two-in-one entries: children_01, condolence_01, funeral_07, travel_02); none applied. Audit files: `~/Documents/Claude/adwam/dua-audit-2026-12/` on the owner's Mac.
 
-Glass shine, PR #423 (open on 17 Dec): edge light and shade on glass buttons and held controls, default 0.6, Glass lab slider; owner tried it on the A55: "looks good".
+Glass shine, PR #423 (merged 17 Dec): edge light and shade on glass buttons and held controls, default 0.6, Glass lab slider; owner tried it on the A55: "looks good".
 
 Owner housekeeping list (moved from handover, 17 Dec): stray merged branches `claude/handover-1-19-0`, `claude/saved-places-dhikr-1-24-0`, `claude/undo-remove-island-haptics-1-24-1`, `claude/notion-promo-batch-1-o2p0c4`, plus ~50 old merged `claude/*` branches.
 
