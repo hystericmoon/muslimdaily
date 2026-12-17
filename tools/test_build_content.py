@@ -188,7 +188,7 @@ class BuildContentTest(unittest.TestCase):
         report = self.run_build([dua_row(arabic_full="((جيم دال ألف باء)) هاء", arabic="ألف | باء", audio_range="0.0-2.0")])
         self.assertTrue(report.ok, report.errors)
         d = json.loads((self.tmp / "duas.json").read_text(encoding="utf-8"))["duas"][0]
-        self.assertEqual("((جيم دال ألف باء)) هاء", d["arabic_full"])
+        self.assertEqual("«جيم دال ألف باء» هاء", d["arabic_full"])
         self.assertEqual([0.0, 2.0], d["audio"]["range"])
 
     def test_recited_part_may_not_add_or_reorder_words(self):

@@ -394,7 +394,8 @@ def validate_dua(d: dict, taxonomy: dict[str, list[str]], audio_dir: Path, repor
 
 # Text columns cleaned of stray marks for display; see text_marks.py.
 CLEANERS = {
-    "arabic": text_marks.clean_arabic, "arabic_full": text_marks.clean_arabic,
+    "arabic": text_marks.clean_arabic, "arabic_full": text_marks.clean_arabic_full,
+    "footnote": text_marks.clean_arabic_full,
     "translation_id": text_marks.clean_indonesian, "translation_id_full": text_marks.clean_indonesian,
     "reference": text_marks.clean_indonesian,
     **{f"source_{n}_book": text_marks.clean_indonesian for n in (1, 2, 3)},
@@ -451,7 +452,7 @@ def dua_from_row(row: dict, line: int, report: Report) -> dict | None:
         if not audio_range:
             report.errors.append(f"{rid}: audio_range must look like '3.2-9.8'")
             audio_range = None
-    arabic, breaks = split_phrases(strip_quote_marks(row.get("arabic", "")))
+    arabic, breaks = split_phrases(text_marks.clean_arabic(text_marks.quote_pairs(strip_quote_marks(row.get("arabic", "")))))
     sources = []
     for n in (1, 2, 3):
         book = (row.get(f"source_{n}_book") or "").strip()

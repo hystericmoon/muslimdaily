@@ -44,6 +44,33 @@ def drop_outer(text: str, opening: str, closing: str) -> str:
     return inner + "." if stop and inner[-1:] not in ".!?…" else inner
 
 
+def quote_pairs(text: str, opening: str = "", closing: str = "") -> str:
+    """Replaces the book's "((...))" quotation marks with other marks, or drops them (owner, 17 Dec
+    2026). One without its partner is dropped; a ")" that closes a single "(" is not touched."""
+    out, stack, i = [], [], 0
+    while i < len(text):
+        c = text[i]
+        if text.startswith("((", i):
+            stack.append(len(out))
+            out.append("")
+            i += 2
+            continue
+        if c == "(":
+            stack.append(None)
+        elif c == ")":
+            if stack and stack[-1] is None:
+                stack.pop()
+            elif text.startswith("))", i):
+                if stack:
+                    out[stack.pop()] = opening
+                    out.append(closing)
+                i += 2
+                continue
+        out.append(c)
+        i += 1
+    return "".join(out)
+
+
 def _spaces(text: str) -> str:
     text = re.sub(r"[ \t]{2,}", " ", text)
     text = re.sub(r"\( (\d+) \)", r"(\1)", text)
@@ -57,6 +84,12 @@ def clean_arabic(text: str) -> str:
     text = re.sub(TATWEEL + "{2,}", "", text)
     text = re.sub(r"،(?=[^\s،])", "، ", text)
     return _spaces(text)
+
+
+def clean_arabic_full(text: str) -> str:
+    """The book's whole entry: its "((...))" become the Arabic quotation marks, so what is recited
+    still stands out from the narration."""
+    return clean_arabic(quote_pairs(re.sub(r"(?<=\)\))\.(?=\w)", ". ", text), "«", "»"))
 
 
 def clean_indonesian(text: str) -> str:
