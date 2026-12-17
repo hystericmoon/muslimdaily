@@ -42,6 +42,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import text_marks
 from transliterate import transliterate  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -391,7 +392,34 @@ def validate_dua(d: dict, taxonomy: dict[str, list[str]], audio_dir: Path, repor
         report.errors.append(f"{did}: phrase_breaks must be increasing offsets inside the Arabic text")
 
 
+# Text columns cleaned of stray marks for display; see text_marks.py.
+CLEANERS = {
+    "arabic": text_marks.clean_arabic, "arabic_full": text_marks.clean_arabic,
+    "translation_id": text_marks.clean_indonesian, "translation_id_full": text_marks.clean_indonesian,
+    "reference": text_marks.clean_indonesian,
+    **{f"source_{n}_book": text_marks.clean_indonesian for n in (1, 2, 3)},
+    **{f"source_{n}_no": lambda t: text_marks.drop_outer(t, "(", ")") for n in (1, 2, 3)},
+    "translation_en": text_marks.clean_english, "translation_en_full": text_marks.clean_english,
+}
+
+
+def clean_row(row: dict, report: Report) -> dict:
+    """The row with its text marks cleaned. A cleaner that changes a word is an error, never shipped."""
+    out = dict(row)
+    for column, clean in CLEANERS.items():
+        before = (row.get(column) or "").strip()
+        if not before:
+            continue
+        after = clean(before)
+        if text_marks.same_words(before, after) and before.count(PHRASE_MARK) == after.count(PHRASE_MARK):
+            out[column] = after
+        else:
+            report.errors.append(f"{row.get('id')}: cleaning {column} changed a word")
+    return out
+
+
 def dua_from_row(row: dict, line: int, report: Report) -> dict | None:
+    row = clean_row(row, report)
     rid = (row.get("id") or "").strip()
     if not rid:
         report.errors.append(f"duas.csv line {line}: id is empty")
