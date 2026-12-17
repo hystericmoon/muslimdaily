@@ -185,6 +185,7 @@ private class LensRect(val cx: Float, val cy: Float, val hx: Float, val hy: Floa
 private fun GlassLensOverlay(backdrop: LayerBackdrop, modifier: Modifier, clear: () -> Float, corner: Int = 50, rect: (w: Float, h: Float, density: Float) -> LensRect) {
     val dispersion = GlassTuning.dispersion
     val edge = GlassTuning.edge()
+    val dark = HahoTheme.isDark
     Box(modifier) {
         Box(
             Modifier
@@ -210,7 +211,9 @@ private fun GlassLensOverlay(backdrop: LayerBackdrop, modifier: Modifier, clear:
                         val m = 1f + 0.12f * clear()
                         withTransform({ scale(m, m, Offset(size.width / 2f, size.height / 2f)) }) { draw() }
                     },
-                ),
+                )
+                // The shine follows the lens: it fades in as the lens clears (no-op below Android 13).
+                .glassShine(RoundedCornerShape(corner), GlassTier.LENS, dark, strength = { GlassTuning.shine * clear() }),
         )
     }
 }
