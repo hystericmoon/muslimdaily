@@ -239,6 +239,12 @@ segment late) were re-timed by `tools/recut_audio.py` from Whisper's word times 
 then checked again by Whisper. Whisper mishears short words and invents text over silence
 ("اشتركوا في القناة"); a flag whose cut holds the right words is not a cut error.
 
+Phrase splits of 17 Dec 2026: 54 long rows got shorter phrases. A break sits at the book's own
+punctuation, or where a trusted stop guide (the printed mushaf's stop signs, the waqf books)
+supports it; no word changed. The cuts were checked with Whisper (large-v3-turbo through
+whisper.cpp, same comparison as `verify_audio.py`), because the owner does not do the listening.
+morning_01 and evening_01 skip the chapter name the reciter says before Ayat al-Kursi.
+
 Hadith numbers: `tools/hadith_numbers.py` (the six books from fawazahmed0/hadith-api), the
 sunnah.com lookups in `tools/hadith_numbers_sunnah.csv`, and for books sunnah.com lacks
 (al-Mustadrak, al-Baihaqi's and an-Nasa'i's as-Sunan al-Kubra, the whole Musnad Ahmad) the
