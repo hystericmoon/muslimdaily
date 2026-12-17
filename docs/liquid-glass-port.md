@@ -293,3 +293,22 @@ Shared glass shader numbers (all canvas controls): controls/glass/runtime.ts:140
 
 ## GlassRadio (not in source)
 - The library has no radio. `GlassRadio` (GlassControls.kt) is the round `GlassCheckbox`: same well, 1.5 dp unselected ring (WCAG), accent fill (omega 18, zeta 1), dot (0.19 of the size) growing with the fill, clear glass cap swelling 1.18x on press (press omega 16, zeta 0.6). Replaces Material `RadioButton` in SettingsComponents, DisplaySettingsScreen, PrayerSettingsScreen. Rows keep `selectable(role = Role.RadioButton)`; the radio is display-only (`onClick = null`).
+
+## Shine
+
+`design/.../glass/GlassShine.kt`, `Modifier.glassShine` (tier LENS, Android 13+, corner-based shapes only).
+An AGSL overlay drawn under the content of a glass button (bar and page) and of the held or travelling
+lens of switch, slider, checkbox and radio. It samples no page, so it is cheap. Strength is
+`GlassTuning.shine` (default 0.6, Glass lab slider "Shine"); a disabled button gets half.
+
+Ported from engine.ts `main()` (MIT, Liquid Glass UI): "Inner shading" (darker band inside the rim,
+strongest top and left, so the glass has an edge on white), "Rim light + fresnel" (a 1 px line, weights
+per side as in the reference, warm at the lower left, cool blue on the left) and "Caustic" (warm glow
+inside the lower edge). The edge direction uses the same zero-slope guard. Output is premultiplied
+(rgb never above alpha).
+
+Differences: no pointer light, refraction or frost. The bevel is fixed at 10 dp (at most 0.3 of the short
+side), so all light and shade stay in the edge band and text contrast does not change. The fresnel term
+(0.02 weight) is left out. The caustic is a linear 5 dp falloff, because the reference depth field is
+only a fraction of a dp thick on a button. Shade and light are scaled up from the reference constants
+(tuned on white glass); dark mode uses 60% of the light. Below Android 13 or on other tiers it draws nothing.

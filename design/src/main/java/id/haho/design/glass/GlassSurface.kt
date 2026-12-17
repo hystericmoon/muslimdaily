@@ -277,9 +277,9 @@ private fun Modifier.fullGlassCard(shape: Shape, tint: Color, tintAlpha: Float, 
  * frame, about 2 ms of a 120 Hz frame on the A55 (owner chose this lighter look, 11 Dec 2026).
  */
 @Composable
-private fun Modifier.paintedPageGlass(shape: Shape, tint: Color, tintAlpha: Float, rim: Boolean): Modifier {
+private fun Modifier.paintedPageGlass(shape: Shape, tint: Color, tintAlpha: Float, rim: Boolean, edgeScale: Float = 1f): Modifier {
     val edgeWidth = GlassTuning.edgeWidth.dp
-    val edgeStrength = (GlassTuning.edgeAlpha / GlassTuning.DefaultEdgeAlpha).coerceIn(0f, 2f)
+    val edgeStrength = (GlassTuning.edgeAlpha / GlassTuning.DefaultEdgeAlpha).coerceIn(0f, 2f) * edgeScale
     // Dark mode takes the dark rim's soft white, not the light edge (owner, 10 Dec 2026: light borders in dark).
     val edgeAlphas = if (HahoTheme.isDark) CardEdgeDark else CardEdgeLight
     return this
@@ -419,10 +419,14 @@ fun Modifier.glassButtonSurface(
     val blurRadius = GlassTuning.blur.dp
     val lensHeight = GlassTuning.lensHeight.dp
     val lensAmount = GlassTuning.lensAmount.dp
-    val edge = GlassTuning.edge()
+    // The shine (glassShine) adds its own light inside the edge, so the old lit edge is lowered under it
+    // on buttons, to avoid a double line (shine 0.6 -> 0.7 of the old edge).
+    val shined = tier == GlassTier.LENS && shape is CornerBasedShape && GlassTuning.shine > 0f
+    val edgeScale = if (shined) 1f - 0.5f * GlassTuning.shine else 1f
+    val edge = GlassTuning.edge().let { if (shined) it.copy(alpha = it.alpha * edgeScale) else it }
     val surfaced = when {
         tier == GlassTier.SOLID -> base.background(tint.copy(alpha = fade), shape)
-        onPage -> base.paintedPageGlass(shape, tint, alpha, rim)
+        onPage -> base.paintedPageGlass(shape, tint, alpha, rim, edgeScale)
         backdrop == null -> base.background(tint.copy(alpha = alpha), shape)
         else -> base.drawBackdrop(
             backdrop = backdrop,
@@ -438,7 +442,9 @@ fun Modifier.glassButtonSurface(
         )
     }
     val litEdge = (tier == GlassTier.LENS && backdrop != null) || (onPage && tier != GlassTier.SOLID)
-    return surfaced.background(highlight, shape).then(if (litEdge) Modifier else rimModifier)
+    return surfaced.background(highlight, shape)
+        .glassShine(shape, tier, dark, scale = if (enabled) 1f else 0.5f)
+        .then(if (litEdge) Modifier else rimModifier)
 }
 
 /**
