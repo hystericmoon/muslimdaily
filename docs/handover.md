@@ -7,30 +7,29 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 18 Dec 2026 (1.34.0 released, PR #434; details: history, "Shipped").
+Last updated: 18 Dec 2026 (1.34.1 released, PR #442; details: history, "Shipped").
 
 ## In flight
 
-- **1.34.0 is the latest release** (glass shine, dua changes, smaller font, security). Not checked on a phone after release. Sideload key is live; local A55 builds must be re-signed by the owner with `tools/sign_sideload.sh` (`docs/release.md`, "Sideload signing key"). Owner decisions: minSdk stays 26; do NOT shrink audio; glass on slow phones may fall back; TalkBack low priority.
+- **1.34.1 is the latest release** (patch: smaller APK, privacy wording; 1.34.0 had glass shine, dua changes, security). Not checked on a phone after release. Sideload key is live; local A55 builds must be re-signed by the owner with `tools/sign_sideload.sh` (`docs/release.md`, "Sideload signing key"). Owner decisions: minSdk stays 26; do NOT shrink audio; glass on slow phones may fall back; TalkBack low priority.
   - **Update check NOT done** on the family phone still on 1.31.0 (not the Redmi): confirm the automatic update message appears and the update installs with data kept.
   - Notifying users: no server, so no push. Offered: a background update check with a phone notification (1.34.0+ only); not decided.
 - **The local Mac folder is gone (owner, 18 Dec)**. Everything lives on GitHub. Audio-check tools: `tools/sound_check/` (whisper.cpp program `hear.cpp`, needs a build and the model; see its README). Dua audit CSVs: `docs/dua-audit-2026-12/`.
 - **Dua content**: #424, #425, #428 merged and released (content_version 59). Kept on purpose in rows: Arabic words in [ ], "(الثَّوْبَ)" in dress_01, "(بِاسْمِهِ)" in funeral_02, translator words in [ ], verse numbers (`docs/content-guide.md`). 8 Quran rows with medium support stay whole (quran_03, 06, 07, 11, 18, 19, 26, 30).
   - The assistant checks audio itself; never ask the owner to listen.
   - Idea pending: a simple sheet, or paste in chat, for adding new duas (owner can paste Arabic, English, Indonesian; checks stay with Opus).
-- **Release-ready audit (18 Dec), not done yet**: Arabic font subset (~1 MB, needs a visual check); `cities.tsv` 2.9 MB (import on first use); measure widget minute ticks for battery; `resourceConfigurations` id/en only; updater SHA-256 check (optional); remove `HandoverProvider` after the migration window; README/privacy text should say the sideload APK has INTERNET and installs updates; split TodayScreen, RunScreen, GlassControls (pure moves, like #429).
-- **Flaky screenshot**: `115-whats-new-font200` is re-recorded by CI on nearly every PR and caused merge conflicts (take main's copy). Find why it is not stable.
+- **Release-ready audit (18 Dec)**: done in 1.34.1 (#436-#441, history). Left: updater SHA-256 check (optional); remove `HandoverProvider` after the migration window (check how many users are still on the old package first).
+- **Site refresh** (`claude/site-refresh`, 770ffc69, no PR): new feature grid in `site/index.html`, but shots from tests show placeholder Arabic and no glass. Waiting on the owner's A55 screenshots (12 screens: Today, Shalat, Dzikir pagi reading, home screen with widget, Hafalan, Kalender puasa, a dua's source sheet, a glass moment; nice-to-have Kiblat, Masjid terdekat in Jakarta, Rangkaian saya, Penghitung). Then Sonnet: crop status bar, webp, "Pasang Adwam" just before the footer, fix the theme card, render phone + desktop for the owner, open the PR.
 - **Glass is the owner's top priority**: match liquidglass.onemorethink.dev as closely as Android allows. Notes: `docs/liquid-glass-port.md`; live values `design/.../glass/GlassTuning.kt`; hidden Settings > Glass lab. Shine scroll test on the A55: no slowdown (history). Forbidden strip vs the Today timeline line: check after Asr.
 - **1.25.0 phone check**: feedback has not arrived. Ask once more.
 - **Owner housekeeping**: delete the unused secret `HAHO_DESIGN_DEPLOY_KEY` and ~50 old merged `claude/*` branches (list: history; the cloud proxy refuses `git push --delete`).
 
 ## Next work
 
-1. Family phone on 1.31.0: update message and update to 1.34.0 with data kept.
-2. Pick from the release-ready audit above (Sonnet for pure moves and docs; Opus for the Arabic font check and data work).
-3. Fix the flaky screenshot 115.
-4. If the owner wants it: background update check with a notification (Opus for the plan).
-5. Next glass tuning; old phone checks as the owner brings them.
+1. Family phone on 1.31.0: update message and update to 1.34.1 with data kept.
+2. Site refresh once the owner's screenshots arrive (above).
+3. If the owner wants it: background update check with a notification (Opus for the plan).
+4. Next glass tuning; old phone checks as the owner brings them.
 
 ## Waiting on the owner
 
@@ -48,7 +47,7 @@ Not to do: the Wear OS app (owner, 31 Oct); deleting count notes inside duas (af
 - Work on Adwam only (owner, 31 Oct). Clearing routine: the `session-clear` skill. CI details (#350): history.
 - **Orchestration (owner, 12 Dec)**: the main session only plans, briefs, reviews, merges and reports; Sonnet and Haiku sub-agents execute; Opus steps in only for a bug Sonnet can't solve.
 - **Screenshots**: CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR. Push nothing to the branch while CI runs (pull first).
-- Last session: local Mac, 17-18 Dec: #423-#434 and release 1.34.0. Older: history, "Sessions (archive)".
+- Last session: cloud, 18 Dec: #436-#442 and release 1.34.1. Before: local Mac, 17-18 Dec, #423-#434 and 1.34.0. Older: history, "Sessions (archive)".
 
 ## Session setup (cloud)
 
