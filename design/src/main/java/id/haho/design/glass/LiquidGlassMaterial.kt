@@ -19,6 +19,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
@@ -155,6 +156,13 @@ suspend fun capturePage(view: View): PageSnapshot? {
 }
 
 /**
+ * How long the first picture may take before the pane opens without it. Screenshot tests set it to
+ * [Long.MAX_VALUE]: their clock is virtual, so a timeout there races the real PixelCopy and made
+ * shots differ between runs. The app keeps the default.
+ */
+val LocalFirstSnapshotTimeoutMs = staticCompositionLocalOf { 300L }
+
+/**
  * A live picture of the activity window behind an overlay in its own window (the dialog): taken once
  * at start (within [firstTimeoutMs]), then again whenever the page behind draws a new frame, at most
  * every [minGapMs]. A still page is never copied again, so it costs nothing; a ticking countdown or
@@ -163,7 +171,7 @@ suspend fun capturePage(view: View): PageSnapshot? {
  * The picture is null until the first one, and always on Android 12 and older.
  */
 @Composable
-fun rememberLivePageSnapshot(host: View, enabled: Boolean, firstTimeoutMs: Long = 300, minGapMs: Long = 100): LivePage {
+fun rememberLivePageSnapshot(host: View, enabled: Boolean, firstTimeoutMs: Long = LocalFirstSnapshotTimeoutMs.current, minGapMs: Long = 100): LivePage {
     val state = remember { mutableStateOf<PageSnapshot?>(null) }
     val ready = remember { mutableStateOf(!enabled) }
     if (enabled) {
