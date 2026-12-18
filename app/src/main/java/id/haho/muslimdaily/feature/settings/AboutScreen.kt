@@ -42,7 +42,6 @@ private val Licenses = listOf(
     License("Scheherazade New", "SIL Open Font License 1.1", "licenses/scheherazade_new_OFL.txt"),
     License("Amiri", "SIL Open Font License 1.1", "licenses/amiri_OFL.txt"),
     License("Amiri Quran", "SIL Open Font License 1.1", "licenses/amiri_quran_OFL.txt"),
-    License("Noto Sans Arabic", "SIL Open Font License 1.1", "licenses/noto_sans_arabic_OFL.txt"),
     License("Material Symbols", "Apache License 2.0", null),
     License("GeoNames", "Creative Commons Attribution 4.0", null),
     License("Audio: Hamad ad-Duraihim", "Sumber: IslamHouse.com. Dimuat tanpa mengubah isi rekaman.", null),

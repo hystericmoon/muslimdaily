@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Subset the six bundled Arabic fonts without changing how any Arabic renders.
+"""Subset the five bundled Arabic fonts without changing how any Arabic renders.
 
 Usage:
   pip install fonttools brotli            (add uharfbuzz pillow for --verify)
@@ -23,7 +23,7 @@ from fontTools import subset
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 FONT_DIR = os.path.join(ROOT, "app/src/main/res/font")
 NAMES = ["amiri_bold", "amiri_quran", "amiri_regular", "noto_naskh_arabic",
-         "noto_sans_arabic", "scheherazade_new"]
+         "scheherazade_new"]
 RANGES = [(0x0600, 0x06FF), (0x0750, 0x077F), (0x08A0, 0x08FF), (0xFB50, 0xFDFF),
           (0xFE70, 0xFEFF), (0x0020, 0x007E), (0x00A0, 0x00A0), (0x2000, 0x206F),
           (0x25CC, 0x25CC), (0x200C, 0x200F)]

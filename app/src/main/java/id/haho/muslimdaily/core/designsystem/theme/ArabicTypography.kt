@@ -27,15 +27,6 @@ val Amiri = FontFamily(
 val AmiriQuran = FontFamily(Font(R.font.amiri_quran, FontWeight.Normal))
 
 @OptIn(ExperimentalTextApi::class)
-private fun notoArabic(weight: FontWeight) = Font(
-    R.font.noto_sans_arabic,
-    weight = weight,
-    variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight)),
-)
-
-val NotoSansArabic = FontFamily(notoArabic(FontWeight.Normal), notoArabic(FontWeight.SemiBold))
-
-@OptIn(ExperimentalTextApi::class)
 private fun notoNaskh(weight: FontWeight) = Font(
     R.font.noto_naskh_arabic,
     weight = weight,
@@ -84,8 +75,6 @@ data class ArabicTypography(
     val arabicSmall: TextStyle = arabicStyle(NotoNaskhArabic, 19.sp, 2.0f),
     val quranLarge: TextStyle = arabicStyle(NotoNaskhArabic, 26.sp, 2.1f),
     val quranBody: TextStyle = arabicStyle(NotoNaskhArabic, 23.sp, 2.1f),
-    /** Arabic UI labels (e.g. a prayer name shown in Arabic). Not vocalised, normal leading. */
-    val arabicLabel: TextStyle = arabicStyle(NotoSansArabic, 14.sp, 1.5f),
 ) {
     /** Qur'anic text uses the Qur'an face; everything else uses Amiri. */
     fun large(isQuran: Boolean) = if (isQuran) quranLarge else arabicLarge
@@ -111,7 +100,7 @@ data class ArabicTypography(
         fun TextStyle.s() = copy(fontSize = fontSize * factor, lineHeight = lineHeight * factor)
         return ArabicTypography(
             arabicDisplay.s(), arabicLarge.s(), arabicBody.s(), arabicSmall.s(),
-            quranLarge.s(), quranBody.s(), arabicLabel.s(),
+            quranLarge.s(), quranBody.s(),
         )
     }
 }
