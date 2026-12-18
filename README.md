@@ -2,7 +2,7 @@
 
 Adwam (أدوم, formerly Muslim Daily) is a native Android daily Muslim guide upon the manhaj salaf: prayer times, sunnah rawatib,
 morning and evening adhkar, and authentic duas from waking to sleeping, with Arabic text,
-translation, audio and a memorisation mode. Offline-first. No account, no ads, no analytics.
+translation, audio and a memorisation mode. Works fully offline. No account, no ads, no analytics. The GitHub (sideload) build connects only to GitHub, to check for and download updates; the store build makes no connections.
 
 > **Content:** all of Hisnul Muslim (276 duas in 55 events; Indonesian translation and takhrij
 > from the owner's edition, Arabic, English translation and the recitation by Hamad ad-Duraihim from
@@ -75,7 +75,7 @@ Requirements: JDK 21, Android SDK with platform 37 and build-tools 37.0.0, Pytho
 ./gradlew :app:testDebugUnitTest      # unit, Robolectric UI and screenshot tests
 ./gradlew :app:recordRoborazziDebug   # regenerate docs/screenshots
 ./gradlew :app:lintDebug
-./gradlew :app:assembleRelease        # minified store build, fully offline
+./gradlew :app:assembleRelease        # minified store build, no INTERNET permission
 python3 -m unittest discover -s tools # content validator tests
 ```
 
