@@ -17,8 +17,7 @@ Last updated: 17 Dec 2026 (1.33.0 is the latest release; nothing released since)
 - **PR #423 (glass shine, merged)**: edge light and shade on glass buttons and held controls, default 0.6, slider in Glass lab, notes in `docs/liquid-glass-port.md`. Owner tried it on the A55: "looks good". Not measured: scrolling speed on the A55. Needs an APK signed by the owner (`tools/sign_sideload.sh`); do this before the next release.
 - **Dua texts and splits**:
   - PR #424 (merged): stray marks in dua texts are cleaned at build time (`tools/text_marks.py`, called from `tools/build_content.py`; the build fails if a word changes). 260 duas / 468 texts changed, no words changed, CSV source untouched, content_version 56.
-  - **PR #425 "Dua only" (open, branch `claude/dua-only`, worktree dua-wt; content: merge only after the owner's yes)**: (a) 10 entries hold only the dua, 329 -> 333 rows (witr_05, children_03, funeral_09, condolence_02 new; adhan_01 stays a reading card); (b) 54 long duas in shorter phrases, no word changed; morning_01/evening_01 skip the chapter name the reciter says. 162 tool tests pass. Whisper check: the 14 entries of (a) hold the right words, (b) was checked before the splits were placed. Not seen on a phone.
-  - **Last sound check of every dua** runs apart from any session: result in `dua-audit-2026-12/sound-check/all.txt` (last line "N flagged"; if it is missing, run `python3 all.py` there, ~15 min). Look at lines marked NEW first. Whisper mishears very short clips and invents text over silence: a flag is a cut error only when neighbouring words are inside the cut. Fix wrong cuts in `content/source/duas.csv`, build, test, push, then ask the owner one question: add #425?
+  - **PR #425 "Dua only" (merged 18 Dec, owner's yes, content_version 59)**: 10 entries hold only the dua, 329 -> 333 rows (witr_05, children_03, funeral_09, condolence_02 new; adhan_01 stays a reading card); 54 long duas in shorter phrases, no word changed; morning_01/evening_01 skip the chapter name the reciter says; older cuts fixed in iftar_01, tashahhud_06, leave_home_02. Whisper pass over every row with audio (1,126 phrases): no wrong cut left. Tools and results: `dua-audit-2026-12/sound-check/` (whisper.cpp build `hear`, `check.py`, `all.py`). Not seen on a phone; not released yet.
   - The assistant checks the audio itself; never ask the owner to listen.
   - Audit of 329 duas: data in `~/Documents/Claude/adwam/dua-audit-2026-12/`. 8 Quran rows with medium support (quran_03, 06, 07, 11, 18, 19, 26, 30) stay whole.
   - Audit files (owner's Mac, outside the repo): `~/Documents/Claude/adwam/dua-audit-2026-12/`.
@@ -35,7 +34,7 @@ Last updated: 17 Dec 2026 (1.33.0 is the latest release; nothing released since)
 
 1. Family phone on 1.31.0: confirm the automatic update message appears and 1.33.0 installs with data kept.
 2. Measure A55 scrolling of the new shine with an owner-signed APK (`tools/sign_sideload.sh`) before the next release.
-3. PR #425: read the sound check, fix, then get the owner's yes. Other mark choices (above) are still open.
+3. Next release (1.34.0 proposed: glass shine + dua changes) needs the owner's yes. Other mark choices (above) are still open.
 4. If the owner wants it: background update check with a notification (Opus for the plan).
 5. Forbidden strip check; next glass tuning. Old phone checks (1.29.0, 1.28.0, 1.27.0, 1.25.0) as the owner brings them.
 
@@ -55,7 +54,7 @@ Not to do: the Wear OS app (owner, 31 Oct); deleting count notes inside duas (af
 - Work on Adwam only (owner, 31 Oct). Clearing routine: the `session-clear` skill. CI details (#350): history.
 - **Orchestration (owner, 12 Dec)**: the main session only plans, briefs, reviews, merges and reports; Sonnet and Haiku sub-agents execute; Opus steps in only for a bug Sonnet can't solve.
 - **Screenshots**: CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR. Push nothing to the branch while CI runs (pull first).
-- Last session: 17 Dec, glass shine (#423) and dua cleanup (#424) merged; PR #425 (dua only) open; 54 splits are in it, last sound check running. Older: history, "Sessions (archive)".
+- Last session: 17-18 Dec, glass shine (#423), dua cleanup (#424) and dua only + 54 splits (#425) merged. Older: history, "Sessions (archive)".
 
 ## Session setup (cloud)
 
