@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.widget
 
+import id.haho.muslimdaily.data.settings.zone
 import id.haho.muslimdaily.core.model.PrayerTimeSlot
 import id.haho.muslimdaily.data.settings.AppSettings
 import id.haho.muslimdaily.domain.fasting.FastKind
@@ -73,7 +74,7 @@ object WidgetModels {
     /** Null when no location is set. */
     fun at(now: Instant, settings: AppSettings, calculator: PrayerCalculator): WidgetModel? {
         val location = settings.location ?: return null
-        val zone = runCatching { ZoneId.of(location.timeZoneId) }.getOrElse { ZoneId.systemDefault() }
+        val zone = location.zone()
         val date = now.atZone(zone).toLocalDate()
         fun schedule(d: LocalDate) = calculator.schedule(d, location.latitude, location.longitude, zone, settings.calculation, location.elevation)
         val yesterday = schedule(date.minusDays(1))

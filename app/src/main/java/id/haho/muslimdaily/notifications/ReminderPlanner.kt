@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.notifications
 
+import id.haho.muslimdaily.data.settings.zone
 import id.haho.muslimdaily.core.model.FIVE_PRAYERS
 import id.haho.muslimdaily.core.model.Prayer
 import id.haho.muslimdaily.core.model.PrayerTimeSlot
@@ -69,7 +70,7 @@ object ReminderPlanner {
     fun plan(now: Instant, settings: AppSettings, calculator: PrayerCalculator): List<PlannedReminder> {
         val r = settings.reminders
         val location = settings.location
-        val zone = location?.timeZoneId?.let { runCatching { ZoneId.of(it) }.getOrNull() } ?: ZoneId.systemDefault()
+        val zone = location.zone()
         val today = now.atZone(zone).toLocalDate()
         val schedules: List<PrayerSchedule> = location?.let { loc ->
             (0L..7L).map { calculator.schedule(today.plusDays(it), loc.latitude, loc.longitude, zone, settings.calculation, loc.elevation) }

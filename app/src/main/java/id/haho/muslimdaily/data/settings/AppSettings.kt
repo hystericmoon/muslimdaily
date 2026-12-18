@@ -53,6 +53,10 @@ data class SavedLocation(
     val elevation: Int = 0,
 )
 
+/** The location's time zone; the device zone when there is no location or its id is unknown. */
+fun SavedLocation?.zone(): java.time.ZoneId =
+    this?.timeZoneId?.let { runCatching { java.time.ZoneId.of(it) }.getOrNull() } ?: java.time.ZoneId.systemDefault()
+
 data class CalculationSettings(
     val method: CalcMethod = CalcMethod.KEMENAG,
     val customFajrAngle: Double = 20.0,

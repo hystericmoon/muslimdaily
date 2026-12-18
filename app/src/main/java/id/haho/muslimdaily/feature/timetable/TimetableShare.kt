@@ -1,14 +1,13 @@
 package id.haho.muslimdaily.feature.timetable
 
+import id.haho.muslimdaily.core.share.ShareFiles
 import android.content.Context
-import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
 import androidx.compose.ui.graphics.toArgb
-import androidx.core.content.FileProvider
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.createBitmap
 import id.haho.design.theme.ColorTheme
@@ -17,7 +16,6 @@ import id.haho.design.theme.waslColorsFor
 import id.haho.muslimdaily.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.io.File
 
 /** A timetable as plain text, ready to draw: the screen and the shared file read the same rows. */
 data class TimetableSheet(
@@ -115,7 +113,7 @@ object TimetableShare {
     /** Draws the sheet to a file in the export cache and offers it to the share sheet. */
     suspend fun share(context: Context, sheet: TimetableSheet, colorTheme: ColorTheme, format: ShareFormat, name: String) {
         val file = withContext(Dispatchers.Default) {
-            val dir = File(context.cacheDir, "export").apply { mkdirs() }
+            val dir = ShareFiles.exportDir(context)
             val out = dir.resolve("$name.${format.extension}")
             when (format) {
                 ShareFormat.PNG -> {
@@ -138,13 +136,6 @@ object TimetableShare {
             }
             out
         }
-        val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
-        val intent = Intent(Intent.ACTION_SEND).apply {
-            type = format.mime
-            putExtra(Intent.EXTRA_STREAM, uri)
-            putExtra(Intent.EXTRA_TEXT, "${sheet.title}\n${sheet.subtitle}")
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        }
-        context.startActivity(Intent.createChooser(intent, context.getString(R.string.timetable_share)))
+        ShareFiles.share(context, file, format.mime, "${sheet.title}\n${sheet.subtitle}", context.getString(R.string.timetable_share))
     }
 }
