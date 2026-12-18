@@ -239,6 +239,14 @@ segment late) were re-timed by `tools/recut_audio.py` from Whisper's word times 
 then checked again by Whisper. Whisper mishears short words and invents text over silence
 ("اشتركوا في القناة"); a flag whose cut holds the right words is not a cut error.
 
+Notes out of the row (18 Dec 2026, `tools/move_notes.py`): English glossary notes after a
+Hisnul Muslim translation ("(shirk: ...)", "(This supplication is ...)"), Saheeh International
+footnote marks in Qur'an rows and the count note in after_salah_02 leave the row. The whole text
+stays in the full fields ("Lihat teks lengkap di kitab"; Qur'an rows keep the footnote in the
+data only). Kept on purpose: Arabic words in `[…]` (said by the reader, from another
+narration), "(الثَّوْبَ)" in dress_01 and "(بِاسْمِهِ)" in funeral_02 (the reader names the
+garment or the dead), translator's words in `[…]` and verse numbers in English Qur'an rows.
+
 Phrase splits of 17 Dec 2026: 54 long rows got shorter phrases. A break sits at the book's own
 punctuation, or where a trusted stop guide (the printed mushaf's stop signs, the waqf books)
 supports it; no word changed. The cuts were checked with Whisper (large-v3-turbo through
