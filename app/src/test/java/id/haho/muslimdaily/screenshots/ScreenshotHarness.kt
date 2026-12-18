@@ -8,6 +8,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import com.github.takahirom.roborazzi.captureRoboImage
 import id.haho.design.glass.GlassBackdrop
+import id.haho.design.glass.LocalFirstSnapshotTimeoutMs
 import id.haho.design.theme.ColorTheme
 import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
 import id.haho.design.theme.ThemeMode
@@ -26,7 +27,10 @@ fun captureVariants(name: String, content: @Composable () -> Unit) {
     Variant.entries.forEach { variant ->
         captureRoboImage("$name-${variant.suffix}.png") {
             val density = LocalDensity.current
-            CompositionLocalProvider(LocalDensity provides Density(density.density, variant.fontScale)) {
+            CompositionLocalProvider(
+                LocalDensity provides Density(density.density, variant.fontScale),
+                LocalFirstSnapshotTimeoutMs provides Long.MAX_VALUE,
+            ) {
                 AdwamTheme(themeMode = variant.mode) {
                     GlassBackdrop { content() }
                 }
@@ -40,7 +44,9 @@ fun captureLight(name: String, content: @Composable () -> Unit) {
     val context = ApplicationProvider.getApplicationContext<android.content.Context>()
     Settings.System.putString(context.contentResolver, Settings.System.TIME_12_24, "24")
     captureRoboImage("$name-${Variant.LIGHT.suffix}.png") {
-        AdwamTheme(themeMode = Variant.LIGHT.mode) { GlassBackdrop { content() } }
+        CompositionLocalProvider(LocalFirstSnapshotTimeoutMs provides Long.MAX_VALUE) {
+            AdwamTheme(themeMode = Variant.LIGHT.mode) { GlassBackdrop { content() } }
+        }
     }
 }
 
@@ -49,8 +55,10 @@ fun captureSite(name: String, content: @Composable () -> Unit) {
     val context = ApplicationProvider.getApplicationContext<android.content.Context>()
     Settings.System.putString(context.contentResolver, Settings.System.TIME_12_24, "24")
     captureRoboImage("$name.png") {
-        AdwamTheme(themeMode = ThemeMode.DARK, colorTheme = ColorTheme.GREEN) {
-            GlassBackdrop { content() }
+        CompositionLocalProvider(LocalFirstSnapshotTimeoutMs provides Long.MAX_VALUE) {
+            AdwamTheme(themeMode = ThemeMode.DARK, colorTheme = ColorTheme.GREEN) {
+                GlassBackdrop { content() }
+            }
         }
     }
 }
