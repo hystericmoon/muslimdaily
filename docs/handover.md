@@ -7,36 +7,30 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 17 Dec 2026 (1.33.0 is the latest release; nothing released since).
+Last updated: 18 Dec 2026 (1.34.0 released, PR #434; details: history, "Shipped").
 
 ## In flight
 
-- **Version stays 1.33.0** (shipped 12 Dec, PR #421; details: history, "Shipped"). Sideload key is live; local A55 builds must be re-signed with `tools/sign_sideload.sh` (`docs/release.md`, "Sideload signing key"). Owner decisions from the lean/secure pass: minSdk stays 26; do NOT shrink audio; glass on slow phones may fall back; TalkBack low priority.
-  - **Update check of 1.33.0 NOT done** on the second phone (the family phone on 1.31.0, not the Redmi): the phone was not available. Code reading only: the automatic update message does not use the button that crashed in 1.31.0; it checks on a cold start and at least 20 hours after the last check. Still open.
-  - Owner asked about notifying users: no server, so no push. Offered: a background update check with a phone notification (helps 1.33.0+ only); not decided.
-- **PR #423 (glass shine, merged)**: edge light and shade on glass buttons and held controls, default 0.6, slider in Glass lab, notes in `docs/liquid-glass-port.md`. Owner tried it on the A55: "looks good". Not measured: scrolling speed on the A55. Needs an APK signed by the owner (`tools/sign_sideload.sh`); do this before the next release.
-- **Dua texts and splits**:
-  - PR #424 (merged): stray marks in dua texts are cleaned at build time (`tools/text_marks.py`, called from `tools/build_content.py`; the build fails if a word changes). 260 duas / 468 texts changed, no words changed, CSV source untouched, content_version 56.
-  - **PR #425 "Dua only" (merged 18 Dec, owner's yes, content_version 59)**: 10 entries hold only the dua, 329 -> 333 rows (witr_05, children_03, funeral_09, condolence_02 new; adhan_01 stays a reading card); 54 long duas in shorter phrases, no word changed; morning_01/evening_01 skip the chapter name the reciter says; older cuts fixed in iftar_01, tashahhud_06, leave_home_02. Whisper pass over every row with audio (1,126 phrases): no wrong cut left. Tools and results: `dua-audit-2026-12/sound-check/` (whisper.cpp build `hear`, `check.py`, `all.py`). Not seen on a phone; not released yet.
-  - The assistant checks the audio itself; never ask the owner to listen.
-  - Audit of 329 duas: data in `~/Documents/Claude/adwam/dua-audit-2026-12/`. 8 Quran rows with medium support (quran_03, 06, 07, 11, 18, 19, 26, 30) stay whole.
-  - Audit files (owner's Mac, outside the repo): `~/Documents/Claude/adwam/dua-audit-2026-12/`.
-  - Also pending the owner's choice: Arabic [ ] marks (15), notes inside the Arabic (12), English comments in brackets (40), moving the count note in after_salah_02 to a note below (not deleting it, see "Not to do").
-  - Idea pending: a simple sheet, or paste in chat, for adding new duas.
-- **Glass is the owner's top priority** ("really obsessed with liquid glass", 8 Dec): match liquidglass.onemorethink.dev as closely as Android allows. Port notes: `docs/liquid-glass-port.md`.
-  - Live values: `design/.../glass/GlassTuning.kt`. Hidden **Settings > Glass lab** (debug and beta builds, `GlassLabRoute`) changes them live; nothing saved. New numbers: read off the phone with `adb shell uiautomator dump`.
-  - **Forbidden strip "clashes with the vertical line behind it"** (Today timeline): only shows in a forbidden time. Check on the A55 after Asr.
-  - Working rules: build sideload locally and `adb install` to the owner's A55 (serial RRCX5049JQF); Redmi Note 10 Pro (f03d9e46, Android 17) is the second phone. Owner's Mac overheats: `--max-workers=2`, one build at a time, `./gradlew --stop` after.
-- **1.25.0 phone check**: feedback has not arrived (placeholder `[paste what you see]`). Ask once more. Items: history, 1.25.0 entry.
-- **Owner housekeeping**: delete the unused secret `HAHO_DESIGN_DEPLOY_KEY` and ~50 old merged `claude/*` branches (list: history, "Closed open-work items"; the cloud proxy refuses `git push --delete`).
+- **1.34.0 is the latest release** (glass shine, dua changes, smaller font, security). Not checked on a phone after release. Sideload key is live; local A55 builds must be re-signed by the owner with `tools/sign_sideload.sh` (`docs/release.md`, "Sideload signing key"). Owner decisions: minSdk stays 26; do NOT shrink audio; glass on slow phones may fall back; TalkBack low priority.
+  - **Update check NOT done** on the family phone still on 1.31.0 (not the Redmi): confirm the automatic update message appears and the update installs with data kept.
+  - Notifying users: no server, so no push. Offered: a background update check with a phone notification (1.34.0+ only); not decided.
+- **The local Mac folder is gone (owner, 18 Dec)**. Everything lives on GitHub. Audio-check tools: `tools/sound_check/` (whisper.cpp program `hear.cpp`, needs a build and the model; see its README). Dua audit CSVs: `docs/dua-audit-2026-12/`.
+- **Dua content**: #424, #425, #428 merged and released (content_version 59). Kept on purpose in rows: Arabic words in [ ], "(الثَّوْبَ)" in dress_01, "(بِاسْمِهِ)" in funeral_02, translator words in [ ], verse numbers (`docs/content-guide.md`). 8 Quran rows with medium support stay whole (quran_03, 06, 07, 11, 18, 19, 26, 30).
+  - The assistant checks audio itself; never ask the owner to listen.
+  - Idea pending: a simple sheet, or paste in chat, for adding new duas (owner can paste Arabic, English, Indonesian; checks stay with Opus).
+- **Release-ready audit (18 Dec), not done yet**: Arabic font subset (~1 MB, needs a visual check); `cities.tsv` 2.9 MB (import on first use); measure widget minute ticks for battery; `resourceConfigurations` id/en only; updater SHA-256 check (optional); remove `HandoverProvider` after the migration window; README/privacy text should say the sideload APK has INTERNET and installs updates; split TodayScreen, RunScreen, GlassControls (pure moves, like #429).
+- **Flaky screenshot**: `115-whats-new-font200` is re-recorded by CI on nearly every PR and caused merge conflicts (take main's copy). Find why it is not stable.
+- **Glass is the owner's top priority**: match liquidglass.onemorethink.dev as closely as Android allows. Notes: `docs/liquid-glass-port.md`; live values `design/.../glass/GlassTuning.kt`; hidden Settings > Glass lab. Shine scroll test on the A55: no slowdown (history). Forbidden strip vs the Today timeline line: check after Asr.
+- **1.25.0 phone check**: feedback has not arrived. Ask once more.
+- **Owner housekeeping**: delete the unused secret `HAHO_DESIGN_DEPLOY_KEY` and ~50 old merged `claude/*` branches (list: history; the cloud proxy refuses `git push --delete`).
 
 ## Next work
 
-1. Family phone on 1.31.0: confirm the automatic update message appears and 1.33.0 installs with data kept.
-2. Measure A55 scrolling of the new shine with an owner-signed APK (`tools/sign_sideload.sh`) before the next release.
-3. Next release (1.34.0 proposed: glass shine + dua changes) needs the owner's yes. Other mark choices (above) are still open.
+1. Family phone on 1.31.0: update message and update to 1.34.0 with data kept.
+2. Pick from the release-ready audit above (Sonnet for pure moves and docs; Opus for the Arabic font check and data work).
+3. Fix the flaky screenshot 115.
 4. If the owner wants it: background update check with a notification (Opus for the plan).
-5. Forbidden strip check; next glass tuning. Old phone checks (1.29.0, 1.28.0, 1.27.0, 1.25.0) as the owner brings them.
+5. Next glass tuning; old phone checks as the owner brings them.
 
 ## Waiting on the owner
 
@@ -54,7 +48,7 @@ Not to do: the Wear OS app (owner, 31 Oct); deleting count notes inside duas (af
 - Work on Adwam only (owner, 31 Oct). Clearing routine: the `session-clear` skill. CI details (#350): history.
 - **Orchestration (owner, 12 Dec)**: the main session only plans, briefs, reviews, merges and reports; Sonnet and Haiku sub-agents execute; Opus steps in only for a bug Sonnet can't solve.
 - **Screenshots**: CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR. Push nothing to the branch while CI runs (pull first).
-- Last session: 17-18 Dec, glass shine (#423), dua cleanup (#424) and dua only + 54 splits (#425) merged. Older: history, "Sessions (archive)".
+- Last session: local Mac, 17-18 Dec: #423-#434 and release 1.34.0. Older: history, "Sessions (archive)".
 
 ## Session setup (cloud)
 
