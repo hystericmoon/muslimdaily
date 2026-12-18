@@ -19,7 +19,7 @@ Last updated: 18 Dec 2026 (1.34.1 released, PR #442; details: history, "Shipped"
   - The assistant checks audio itself; never ask the owner to listen.
   - Idea pending: a simple sheet, or paste in chat, for adding new duas (owner can paste Arabic, English, Indonesian; checks stay with Opus).
 - **Release-ready audit (18 Dec)**: done in 1.34.1 (#436-#441, history). Left: updater SHA-256 check (optional); remove `HandoverProvider` after the migration window (check how many users are still on the old package first).
-- **Site refresh** (`claude/site-refresh`, 770ffc69, no PR): new feature grid in `site/index.html`; test-suite shots show placeholder Arabic and no glass. Real shots: owner ran `tools/site/capture_phone.py` (#444; `--package id.haho.adwam.debug`, the A55 test build) on 18 Dec: 82 ok (core 10 screens light/dark, home screen + widget, Today and Dzikir pagi × 15 themes × light/dark), 168 MB PNG on the owner's Mac. Owner will share a Google Drive link (fetch with the Drive connector). Then Sonnet: crop status bar, webp, add a theme gallery, "Pasang Adwam" just before the footer, fix the theme card, render phone + desktop for the owner, open the PR.
+- **Site refreshed and live (#446, 18 Dec)**: real A55 shots via `tools/site/capture_phone.py` (#444) and `tools/site/build_shots.py <png dir>`; Themes section (16 swatches, light/dark). Open: shots are in English (re-run capture with the phone in Indonesian for ID shots); burgundy-dark dzikir shows the Today shot (notification banner; re-shoot `--only dzikir-pagi --themes burgundy`).
 - **Glass is the owner's top priority**: match liquidglass.onemorethink.dev as closely as Android allows. Notes: `docs/liquid-glass-port.md`; live values `design/.../glass/GlassTuning.kt`; hidden Settings > Glass lab. Shine scroll test on the A55: no slowdown (history). Forbidden strip vs the Today timeline line: check after Asr.
 - **1.25.0 phone check**: feedback has not arrived. Ask once more.
 - **Owner housekeeping**: delete the unused secret `HAHO_DESIGN_DEPLOY_KEY` and ~50 old merged `claude/*` branches (list: history; the cloud proxy refuses `git push --delete`).
@@ -27,9 +27,8 @@ Last updated: 18 Dec 2026 (1.34.1 released, PR #442; details: history, "Shipped"
 ## Next work
 
 1. Family phone on 1.31.0: update message and update to 1.34.1 with data kept.
-2. Site refresh once the owner's screenshots arrive (above).
-3. If the owner wants it: background update check with a notification (Opus for the plan).
-4. Next glass tuning; old phone checks as the owner brings them.
+2. If the owner wants it: background update check with a notification (Opus for the plan).
+3. Next glass tuning; old phone checks as the owner brings them.
 
 ## Waiting on the owner
 
