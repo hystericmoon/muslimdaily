@@ -1,8 +1,8 @@
 package id.haho.muslimdaily.feature.duas.detail
 
+import id.haho.muslimdaily.core.share.ShareFiles
 import id.haho.muslimdaily.core.ui.AppLocale
 import android.content.Context
-import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -18,7 +18,6 @@ import android.text.StaticLayout
 import android.text.TextDirectionHeuristics
 import android.text.TextPaint
 import androidx.compose.ui.graphics.toArgb
-import androidx.core.content.FileProvider
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withTranslation
@@ -32,7 +31,6 @@ import id.haho.muslimdaily.core.designsystem.component.bookNoteRanges
 import id.haho.muslimdaily.core.model.Dua
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.io.File
 
 /**
  * A dua as a shareable image: the Arabic, the Indonesian translation and the source with its
@@ -198,19 +196,16 @@ object DuaShareCard {
         val file = withContext(Dispatchers.Default) {
             val bmp = render(context, dua, title, source, colorTheme, font = font)
             withContext(Dispatchers.IO) {
-                File(context.cacheDir, "export").apply { mkdirs() }.resolve("doa-${dua.id}.png").apply {
+                ShareFiles.exportDir(context).resolve("doa-${dua.id}.png").apply {
                     outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 }
             }.also { bmp.recycle() }
         }
-        val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
-        val intent = Intent(Intent.ACTION_SEND).apply {
-            type = "image/png"
-            putExtra(Intent.EXTRA_STREAM, uri)
-            // Owner, 9 Dec 2026: the text carries the download link, since a forwarded image alone cannot be tapped.
-            putExtra(Intent.EXTRA_TEXT, "$title\n$source\n\n" + context.getString(R.string.share_download, DOWNLOAD_URL))
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        }
-        context.startActivity(Intent.createChooser(intent, context.getString(R.string.share_dua)))
+        // Owner, 9 Dec 2026: the text carries the download link, since a forwarded image alone cannot be tapped.
+        ShareFiles.share(
+            context, file, "image/png",
+            "$title\n$source\n\n" + context.getString(R.string.share_download, DOWNLOAD_URL),
+            context.getString(R.string.share_dua),
+        )
     }
 }

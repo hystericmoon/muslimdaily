@@ -1,5 +1,6 @@
 package id.haho.muslimdaily
 
+import id.haho.muslimdaily.core.logCatching
 import android.app.Application
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
@@ -23,17 +24,21 @@ class MuslimDailyApp : Application(), Configuration.Provider {
     @Inject lateinit var locations: LocationRepository
     @Inject lateinit var setsToRoutines: SetsToRoutines
 
+    private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
     override fun onCreate() {
         super.onCreate()
         CrashLog.install(this)
         AppLanguage.onAppStart(this)
         reminderSync.start()
-        CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
-            runCatching { locations.backfillElevation() }
+        appScope.launch {
+            logCatching(TAG) { locations.backfillElevation() }
             // Occasions customised with the removed Sesuaikan become routines (once).
-            runCatching { setsToRoutines.run() }
+            logCatching(TAG) { setsToRoutines.run() }
         }
     }
+
+    private companion object { const val TAG = "MuslimDailyApp" }
 
     override val workManagerConfiguration: Configuration
         get() = Configuration.Builder().setWorkerFactory(workerFactory).build()

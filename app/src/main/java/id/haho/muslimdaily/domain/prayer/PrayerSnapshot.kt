@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.domain.prayer
 
+import id.haho.muslimdaily.data.settings.zone
 import id.haho.muslimdaily.core.model.FIVE_PRAYERS
 import id.haho.muslimdaily.core.model.Prayer
 import id.haho.muslimdaily.core.model.PrayerTimeSlot
@@ -34,7 +35,7 @@ object PrayerSnapshots {
     /** Null when no location is set. */
     fun at(now: Instant, settings: AppSettings, calculator: PrayerCalculator): PrayerSnapshot? {
         val location = settings.location ?: return null
-        val zone = runCatching { ZoneId.of(location.timeZoneId) }.getOrElse { ZoneId.systemDefault() }
+        val zone = location.zone()
         val date = now.atZone(zone).toLocalDate()
         fun schedule(d: LocalDate) = calculator.schedule(d, location.latitude, location.longitude, zone, settings.calculation, location.elevation)
         val today = schedule(date)

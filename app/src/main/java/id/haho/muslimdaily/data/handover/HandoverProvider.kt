@@ -15,6 +15,7 @@ import id.haho.muslimdaily.data.backup.BackupRepository
 import id.haho.muslimdaily.notifications.ReminderScheduler
 import id.haho.muslimdaily.widget.GlanceRefresher
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import kotlin.concurrent.thread
 
 /**
@@ -37,10 +38,15 @@ class HandoverProvider : ContentProvider() {
 
     override fun onCreate(): Boolean = true
 
+    private companion object {
+        /** A stuck call must not hang the other app's binder call. */
+        const val TIMEOUT_MS = 10_000L
+    }
+
     override fun openFile(uri: Uri, mode: String): ParcelFileDescriptor {
         requireCaller()
         require(mode == "r" && uri.lastPathSegment == Handover.PATH_BACKUP) { "Unknown handover file: $uri" }
-        val bytes = runBlocking { deps.backup().export() }.toByteArray()
+        val bytes = runBlocking { withTimeout(TIMEOUT_MS) { deps.backup().export() } }.toByteArray()
         val (read, write) = ParcelFileDescriptor.createPipe()
         thread(name = "handover") {
             ParcelFileDescriptor.AutoCloseOutputStream(write).use { it.write(bytes) }
@@ -56,8 +62,10 @@ class HandoverProvider : ContentProvider() {
         require(caller == Handover.newPackageFor(context.packageName)) { "$caller is not the new app" }
         Handover.markMoved(context, caller)
         runBlocking {
-            deps.scheduler().rescheduleAll()
-            deps.refresher().refresh()
+            withTimeout(TIMEOUT_MS) {
+                deps.scheduler().rescheduleAll()
+                deps.refresher().refresh()
+            }
         }
         return Bundle.EMPTY
     }

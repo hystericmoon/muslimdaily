@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.data.location
 
+import id.haho.muslimdaily.core.logCatching
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
@@ -85,7 +86,7 @@ class LocationRepository @Inject constructor(
             client.lastLocation.awaitOrNull()
         } ?: return FixResult.Unavailable
         // Naming the fix is a nicety; fall back to coordinates if the city list is unavailable.
-        val city = runCatching { cities.nearest(fix.latitude, fix.longitude) }.getOrNull()
+        val city = logCatching("LocationRepository") { cities.nearest(fix.latitude, fix.longitude) }.getOrNull()
         val saved = SavedLocation(
             name = city?.name ?: "%.3f, %.3f".format(fix.latitude, fix.longitude),
             latitude = fix.latitude,

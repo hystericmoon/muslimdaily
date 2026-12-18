@@ -1,5 +1,8 @@
 package id.haho.muslimdaily.feature.settings.diagnostics
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import id.haho.muslimdaily.core.share.ShareFiles
 import id.haho.muslimdaily.feature.settings.SettingsSection
 import id.haho.design.component.isLargeFontScale
 import id.haho.design.glass.GlassButtonKind
@@ -43,7 +46,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -144,6 +146,7 @@ class DiagnosticsViewModel @Inject constructor(
 fun DiagnosticsRoute(onBack: () -> Unit, viewModel: DiagnosticsViewModel = hiltViewModel()) {
     val context = LocalContext.current
     var state by remember { mutableStateOf<Diagnostics?>(null) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     var reload by remember { mutableStateOf(0) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { reload++ }
     androidx.compose.runtime.LaunchedEffect(reload) { state = viewModel.load() }
@@ -152,7 +155,7 @@ fun DiagnosticsRoute(onBack: () -> Unit, viewModel: DiagnosticsViewModel = hiltV
             DiagnosticsContent(
                 d = d,
                 time = TimeFormatter(DateFormat.is24HourFormat(context)),
-                onSend = { sendFeedback(context, d) },
+                onSend = { scope.launch { sendFeedback(context, d) } },
                 onOpenNotifications = {
                     context.startActivitySafely(
                         Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName),
@@ -412,11 +415,13 @@ fun diagnosticsText(context: Context, d: Diagnostics): String {
  * Opens the email app with a short template for the tester, the diagnostics, and the saved
  * crash reports attached. The user sees everything before sending; the app sends nothing.
  */
-fun sendFeedback(context: Context, d: Diagnostics) {
-    val export = File(context.cacheDir, "export").apply { mkdirs() }
-    val attachments = d.crashes.map { f ->
-        val copy = File(export, f.name).apply { writeText(f.readText()) }
-        FileProvider.getUriForFile(context, "${context.packageName}.files", copy)
+suspend fun sendFeedback(context: Context, d: Diagnostics) {
+    val attachments = withContext(Dispatchers.IO) {
+        val export = ShareFiles.exportDir(context)
+        d.crashes.map { f ->
+            val copy = File(export, f.name).apply { writeText(f.readText()) }
+            ShareFiles.uriFor(context, copy)
+        }
     }
     val body = context.getString(R.string.diag_email_template) + "\n\n---\n" + diagnosticsText(context, d)
     val intent = Intent(if (attachments.size > 1) Intent.ACTION_SEND_MULTIPLE else Intent.ACTION_SEND).apply {

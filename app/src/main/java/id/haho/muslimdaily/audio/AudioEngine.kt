@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.audio
 
+import id.haho.muslimdaily.core.logCatching
 import android.content.ComponentName
 import android.content.Context
 import androidx.annotation.MainThread
@@ -123,7 +124,7 @@ class AudioEngine @Inject constructor(
         if (controller != null) return
         val token = SessionToken(context, ComponentName(context, PlaybackService::class.java))
         val future = MediaController.Builder(context, token).buildAsync()
-        future.addListener({ controller = runCatching { future.get() }.getOrNull() }, ContextCompat.getMainExecutor(context))
+        future.addListener({ controller = logCatching("AudioEngine") { future.get() }.getOrNull() }, ContextCompat.getMainExecutor(context))
     }
 
     /** Plays the whole recitation of [dua], optionally starting at a phrase. */
