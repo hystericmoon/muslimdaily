@@ -1069,6 +1069,12 @@
     <string name="whats_new_ok">OK</string>
     <string name="whats_new_settings">What\'s new</string>
     <string name="whats_new_settings_summary">Changes in this version</string>
+    <string-array name="whats_new_1_34_0">
+        <item>Glass buttons and controls have a soft edge light and shine.</item>
+        <item>Dua texts are cleaner: stray marks and translator notes moved out of the main text (full text is still under \"see full text\"). 10 duas now show only the dua itself, 4 new separate duas were added, and 54 long duas are split into shorter phrases that follow the audio.</item>
+        <item>Safer backups: restoring checks the file size and contents; app data is no longer sent to Google\'s cloud backup (phone-to-phone transfer and the app\'s own backup file still work).</item>
+        <item>The app download is about 3.7 MB smaller.</item>
+    </string-array>
     <string-array name="whats_new_1_33_0">
         <item>Security update: the app now uses a new private signing key, and only accepts updates signed with it from Adwam\'s GitHub releases.</item>
         <item>Faster start.</item>

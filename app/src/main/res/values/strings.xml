@@ -1051,6 +1051,12 @@
     <string name="whats_new_ok">Oke</string>
     <string name="whats_new_settings">Apa yang baru</string>
     <string name="whats_new_settings_summary">Perubahan di versi ini</string>
+    <string-array name="whats_new_1_34_0">
+        <item>Tombol dan kontrol kaca kini punya cahaya tepi yang lembut dan kilau.</item>
+        <item>Teks doa lebih bersih: tanda yang tersasar dan catatan penerjemah dipindah dari teks utama (teks lengkap tetap ada di \"lihat teks lengkap\"). 10 doa kini hanya menampilkan doanya, ada 4 doa terpisah yang baru, dan 54 doa panjang dipecah menjadi frasa lebih pendek yang mengikuti audio.</item>
+        <item>Cadangan lebih aman: saat memulihkan, ukuran dan isi berkas diperiksa; data aplikasi tidak lagi dikirim ke cadangan cloud Google (pemindahan dari ponsel ke ponsel dan berkas cadangan milik aplikasi tetap berfungsi).</item>
+        <item>Unduhan aplikasi sekitar 3,7 MB lebih kecil.</item>
+    </string-array>
     <string-array name="whats_new_1_33_0">
         <item>Pembaruan keamanan: aplikasi kini memakai kunci tanda tangan pribadi yang baru, dan hanya menerima pembaruan yang ditandatangani dengan kunci itu dari rilis GitHub Adwam.</item>
         <item>Aplikasi terbuka lebih cepat.</item>
