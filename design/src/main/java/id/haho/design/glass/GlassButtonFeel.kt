@@ -146,7 +146,6 @@ fun Modifier.glassButtonPress(source: InteractionSource, shape: Shape, hold: Boo
 
 private const val PRESS_SCALE = 1.08f
 private const val MAX_GROW_DP = 6
-private const val PRESS_ZETA = 0.6f
 private const val PRESS_STIFFNESS = 256f // omega 16 squared
 private const val LIGHT_STRENGTH = 0.3f
 private const val LIGHT_STRENGTH_DARK = 0.16f

@@ -1,0 +1,180 @@
+package id.haho.muslimdaily.feature.today
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.onClick
+import id.haho.muslimdaily.feature.fasting.labelRes
+import id.haho.design.glass.enterReveal
+import id.haho.design.glass.GlassCard
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.foundation.focusable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import id.haho.muslimdaily.R
+import id.haho.muslimdaily.data.routine.Routine
+import id.haho.muslimdaily.core.model.PrayerTimeSlot
+import id.haho.muslimdaily.feature.routines.RoutinesCard
+import id.haho.design.component.InfoNote
+import id.haho.design.component.SectionHeader
+import id.haho.design.theme.HahoTheme
+import id.haho.muslimdaily.core.ui.labelRes
+
+/**
+ * A bento of islands, in reading (and TalkBack) order: the date card, "Sekarang" and "Berikutnya"
+ * (which opens the Shalat tab), then the full-width ones that show only while they apply: Ramadan,
+ * the forbidden time, dzikir, the last third, fasting.
+ */
+internal fun LazyListScope.glanceItems(
+    data: TodayData,
+    actions: TodayActions,
+    routines: List<Routine>,
+    widgetAlarmNote: Boolean,
+    headerFocus: FocusRequester,
+    gutter: Dp,
+    gap: Dp,
+    smallGap: Dp,
+) {
+    val card = Modifier.padding(horizontal = gutter)
+    item(key = "settings") {
+        TodayTopBar(actions.onOpenSettings, Modifier.padding(top = HahoTheme.spacing.sm))
+    }
+    item(key = "dates") {
+        DateIsland(data, actions.onOpenCalendar, card.enterReveal(0).focusRequester(headerFocus).focusable())
+    }
+    item(key = "now-next") {
+        IslandPair(
+            card.enterReveal(0),
+            first = { NowIsland(data, it) },
+            second = { NextIsland(data, actions.onOpenSchedule, it) },
+        )
+    }
+    data.ramadan?.let { r ->
+        item(key = "ramadan") { RamadanCardView(r, data, { actions.onOpenEvent("iftar") }, card.enterReveal(1)) }
+    }
+    if (data.prohibited.isNotEmpty()) {
+        item(key = "prohibited") { ProhibitedNowStrip(data, card.enterReveal(1)) }
+    }
+    data.adhkar?.let { adhkar ->
+        item(key = "adhkar") { AdhkarCardView(adhkar, data, actions, card.enterReveal(1)) }
+    }
+    if (data.adhkar == null && data.lastThird?.let { data.now >= it.start && data.now < it.end } == true) {
+        item(key = "last-third") { LastThirdNowCard(data, card.enterReveal(1)) }
+    }
+    data.fasting?.let { fasting ->
+        item(key = "fasting") { FastingRow(fasting, actions.onOpenFasting, card.enterReveal(1)) }
+    }
+    data.hijriCheck?.let { c ->
+        item(key = "hijri") { HijriCheckCard(c, actions.onAnswerHijri, card.enterReveal(1)) }
+    }
+    data.travelSuggestionKm?.let { km ->
+        item(key = "travel") { TravelSuggestion(km, data.locationName, actions, card) }
+    }
+    if (widgetAlarmNote) {
+        item(key = "widget-alarms") { WidgetAlarmNote(actions, card) }
+    }
+    if (routines.isNotEmpty()) {
+        item(key = "routines") {
+            Column {
+                SectionHeader(stringResource(R.string.today_routines))
+                RoutinesCard(
+                    routines = routines,
+                    onStart = actions.onStartRoutine,
+                    onEdit = {},
+                    onNew = {},
+                    compact = true,
+                    modifier = Modifier.padding(horizontal = gutter).enterReveal(1),
+                )
+            }
+        }
+    }
+}
+
+/** "Besok: Puasa Arafah" and a chevron: one tappable row that opens the fasting calendar. */
+@Composable
+private fun FastingRow(fasting: FastingNow, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val resources = LocalResources.current
+    val names = fasting.kinds.joinToString(", ") { resources.getString(it.labelRes()) }
+    val text = stringResource(if (fasting.tomorrow) R.string.salat_fasting_tomorrow else R.string.today_fasting_today, names)
+    GlassCard(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, onClick = onClick) {
+        Row(
+            Modifier.heightIn(min = 56.dp).padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.md),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
+        ) {
+            Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            Icon(painterResource(R.drawable.ic_chevron_right), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+internal fun LazyListScope.scheduleItems(
+    data: TodayData,
+    actions: TodayActions,
+    onOpenPrayer: (PrayerTimeSlot) -> Unit,
+    headerFocus: FocusRequester,
+) {
+    item(key = "schedule-header") {
+        val method = stringResource(R.string.today_method_footer, stringResource(data.method.labelRes()), stringResource(data.asr.labelRes()))
+        val change = stringResource(R.string.today_change_method)
+        SectionHeader(
+            stringResource(R.string.today_schedule),
+            Modifier.focusRequester(headerFocus).focusable(),
+            trailing = {
+                // Also the way to the calculation settings (the old footer's button).
+                Text(
+                    method,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .clickable(onClickLabel = change, role = Role.Button, onClick = actions.onOpenPrayerSettings)
+                        .padding(horizontal = HahoTheme.spacing.sm)
+                        .wrapContentHeight(Alignment.CenterVertically),
+                )
+            },
+        )
+    }
+    item(key = "schedule") {
+        TodayTimeline(
+            data = data,
+            onOpenPrayer = onOpenPrayer,
+            onToggle = actions.onToggle,
+            modifier = Modifier.padding(horizontal = HahoTheme.spacing.xs).enterReveal(2),
+        )
+    }
+    item(key = "private-note") {
+        InfoNote(
+            stringResource(R.string.today_private_note),
+            Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm),
+            icon = R.drawable.ic_lock,
+        )
+    }
+}
+
+/** The small icon beside a label, growing with the system font size so it stays in step with the text (audit T2). */
+@Composable
+internal fun textIconSize(): Dp = HahoTheme.dimens.smallIcon * LocalDensity.current.fontScale.coerceIn(1f, 2f)

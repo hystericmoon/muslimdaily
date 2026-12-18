@@ -26,8 +26,10 @@ pilih. Aplikasi tidak mengunggahnya ke mana pun.
 
 **Pembaruan (hanya versi dari GitHub).** Versi yang dipasang dari GitHub Releases memeriksa
 api.github.com untuk versi baru dan mengunduh APK dari GitHub. Permintaan ini memuat alamat IP Anda
-seperti permintaan web biasa; tidak ada data lain yang dikirim. Versi Play Store tidak memiliki
-izin internet sama sekali.
+seperti permintaan web biasa; tidak ada data lain yang dikirim. Pemeriksaan berjalan otomatis
+sekitar sekali sehari dan dapat dimatikan di Pengaturan. Pemasangan selalu meminta konfirmasi Anda.
+Aplikasi hanya terhubung ke GitHub, dan hanya untuk ini; selebihnya berjalan sepenuhnya offline.
+Versi Play Store tidak memiliki izin internet sama sekali.
 
 **Layanan pihak ketiga.** Lokasi GPS dibaca melalui Fused Location Provider dari Google Play
 services, yang tunduk pada kebijakan privasi Google. Petunjuk arah ke masjid dibuka di aplikasi
@@ -62,7 +64,10 @@ app does not upload it anywhere.
 
 **Updates (GitHub builds only).** Builds installed from GitHub Releases check api.github.com for a
 newer version and download the APK from GitHub. These requests carry your IP address like any web
-request; no other data is sent. The Play Store build has no internet permission at all.
+request; no other data is sent. The check runs automatically about once a day and can be turned
+off in Settings. Installing always asks for your confirmation. The app connects only to GitHub,
+and only for this; everything else works fully offline. The Play Store build has no internet
+permission at all.
 
 **Third-party services.** GPS location is read through Google Play services' Fused Location
 Provider, which is subject to Google's privacy policy. Directions to a mosque open in the maps app

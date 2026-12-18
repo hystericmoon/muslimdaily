@@ -52,9 +52,11 @@ android {
         // Adwam's package since the rename; before 1.0 it was id.haho.muslimdaily (see Handover).
         applicationId = "id.haho.adwam"
         minSdk = 26
+        // Only Indonesian and English are shipped; drop libraries' other translations.
+        androidResources { localeFilters += listOf("in", "id", "en") }
         targetSdk = 37
-        versionCode = 80
-        versionName = "1.34.0"
+        versionCode = 81
+        versionName = "1.34.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "REPORT_EMAIL", "\"$reportEmail\"")
         // GitHub repository whose releases the sideload updater reads (debug and sideload builds).
