@@ -13,6 +13,7 @@ import java.time.Instant
 object WidgetLog {
     private const val PREFS = "widget_log"
     private const val KEY_DRAWN = "drawn"
+    private const val MINUTE_MS = 60_000L
     private const val KEY_ENTRIES = "entries"
     private const val KEEP = 30
 
@@ -49,8 +50,15 @@ object WidgetLog {
         if (Duration.between(due, fired) > TICK_GAP) record(context, Entry(Kind.TICK, due, fired))
     }
 
-    /** The widgets were redrawn at [at]. */
-    fun drawn(context: Context, at: Instant) = prefs(context).edit { putLong(KEY_DRAWN, at.toEpochMilli()) }
+    /**
+     * The widgets were redrawn at [at]. Diagnostics shows it to the minute, so a redraw in the
+     * same minute as the stored one (a settings change next to a tick) writes nothing.
+     */
+    fun drawn(context: Context, at: Instant) {
+        val prefs = prefs(context)
+        if (prefs.getLong(KEY_DRAWN, 0L) / MINUTE_MS == at.toEpochMilli() / MINUTE_MS) return
+        prefs.edit { putLong(KEY_DRAWN, at.toEpochMilli()) }
+    }
 
     fun lastDrawn(context: Context): Instant? = prefs(context).getLong(KEY_DRAWN, 0L).takeIf { it > 0 }?.let(Instant::ofEpochMilli)
 
