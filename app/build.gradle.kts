@@ -55,8 +55,8 @@ android {
         // Only Indonesian and English are shipped; drop libraries' other translations.
         androidResources { localeFilters += listOf("in", "id", "en") }
         targetSdk = 37
-        versionCode = 80
-        versionName = "1.34.0"
+        versionCode = 81
+        versionName = "1.34.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "REPORT_EMAIL", "\"$reportEmail\"")
         // GitHub repository whose releases the sideload updater reads (debug and sideload builds).
