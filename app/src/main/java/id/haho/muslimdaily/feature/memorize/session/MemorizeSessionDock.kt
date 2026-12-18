@@ -199,6 +199,7 @@ internal fun DockToggle(expanded: Boolean, onClick: () -> Unit) {
             stringResource(if (expanded) R.string.memorize_dock_less else R.string.memorize_dock_more),
         )
     }
+}
 
 /**
  * The dua's Arabic. With [focus], one phrase at a time that follows the audio, with back and next
