@@ -1,5 +1,5 @@
 {
-  "content_version": 56,
+  "content_version": 59,
   "duas": [
     {
       "id": "wake_01",
@@ -229,6 +229,10 @@
           ],
           [
             25.39,
+            41.58
+          ],
+          [
+            41.58,
             61.08
           ],
           [
@@ -237,6 +241,10 @@
           ],
           [
             80.02,
+            97.79
+          ],
+          [
+            97.79,
             113.6
           ],
           [
@@ -245,6 +253,10 @@
           ],
           [
             133.08,
+            195.19
+          ],
+          [
+            195.19,
             203.2
           ],
           [
@@ -257,10 +269,22 @@
           ],
           [
             228.22,
+            249.85
+          ],
+          [
+            249.85,
             258.54
           ],
           [
             258.54,
+            291.56
+          ],
+          [
+            291.56,
+            299.6
+          ],
+          [
+            299.6,
             307.75
           ],
           [
@@ -275,14 +299,20 @@
       },
       "phrase_breaks": [
         110,
+        233,
         308,
         404,
+        501,
         599,
         719,
+        1067,
         1105,
         1169,
         1235,
+        1370,
         1413,
+        1588,
+        1633,
         1668
       ]
     },
@@ -442,13 +472,24 @@
       "virtue": null,
       "audio": {
         "file": "hisn_013.opus",
-        "segments": [],
+        "segments": [
+          [
+            7.18,
+            12.9
+          ],
+          [
+            12.9,
+            17.16
+          ]
+        ],
         "range": [
           7.18,
           17.16
         ]
       },
-      "phrase_breaks": []
+      "phrase_breaks": [
+        66
+      ]
     },
     {
       "id": "wudu_03",
@@ -573,13 +614,24 @@
       "virtue": null,
       "audio": {
         "file": "hisn_005.opus",
-        "segments": [],
+        "segments": [
+          [
+            5.48,
+            9.82
+          ],
+          [
+            9.82,
+            14.19
+          ]
+        ],
         "range": [
           5.48,
           14.19
         ]
       },
-      "phrase_breaks": []
+      "phrase_breaks": [
+        52
+      ]
     },
     {
       "id": "dress_02",
@@ -867,7 +919,7 @@
         ]
       },
       "phrase_breaks": [
-        45,
+        59,
         87,
         117
       ]
@@ -945,13 +997,13 @@
       "event": "going_to_masjid",
       "order": 1,
       "variant_group": null,
-      "arabic": "(اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُوراً، وَفِي لِسَانِي نُوراً، وَفِي سَمْعِي نُوراً، وَفِي بَصَرِي نُوراً، وَمِنْ فَوْقِي نُوراً، وَمِنْ تَحْتِي نُوراً، وَعَنْ يَمِينِي نُوراً، وَعَنْ شِمَالِي نُوراً، وَمِنْ أَمَامِي نُوراً، وَمِنْ خَلْفِي نُوراً، وَاجْعَلْ فِي نَفْسِي نُوراً، وَأَعْظِمْ لِي نُوراً، وَعَظِّم لِي نُوراً، وَاجْعَلْ لِي نُوراً، وَاجْعَلْنِي نُوراً، اللَّهُمَّ أَعْطِنِي نُوراً، وَاجْعَلْ فِي عَصَبِي نُوراً، وَفِي لَحْمِي نُوراً، وَفِي دَمِي نُوراً، وَفِي شَعْرِي نُوراً، وَفِي بَشَرِي نُوراً)([اللَّهُمَّ اجْعَلْ لِي نُوراً فِي قَبْرِي... وَنُوراً فِي عِظَامِي])[(وَزِدْنِي نُوراً، وَزِدْنِي نُوراً، وَزِدْنِي نُوراً)][(وَهَبْ لِي نُوراً عَلَى نُورٍ)]",
+      "arabic": "(اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُوراً، وَفِي لِسَانِي نُوراً، وَفِي سَمْعِي نُوراً، وَفِي بَصَرِي نُوراً، وَمِنْ فَوْقِي نُوراً، وَمِنْ تَحْتِي نُوراً، وَعَنْ يَمِينِي نُوراً، وَعَنْ شِمَالِي نُوراً، وَمِنْ أَمَامِي نُوراً، وَمِنْ خَلْفِي نُوراً، وَاجْعَلْ فِي نَفْسِي نُوراً، وَأَعْظِمْ لِي نُوراً، وَعَظِّم لِي نُوراً، وَاجْعَلْ لِي نُوراً، وَاجْعَلْنِي نُوراً، اللَّهُمَّ أَعْطِنِي نُوراً، وَاجْعَلْ فِي عَصَبِي نُوراً، وَفِي لَحْمِي نُوراً، وَفِي دَمِي نُوراً، وَفِي شَعْرِي نُوراً، وَفِي بَشَرِي نُوراً) ([اللَّهُمَّ اجْعَلْ لِي نُوراً فِي قَبْرِي... وَنُوراً فِي عِظَامِي]) [(وَزِدْنِي نُوراً، وَزِدْنِي نُوراً، وَزِدْنِي نُوراً)] [(وَهَبْ لِي نُوراً عَلَى نُورٍ)]",
       "is_quran": false,
       "translations": {
         "id": "“Ya Allah ciptakanlah cahaya di hatiku, cahaya di lidahku, cahaya di pendengaranku, cahaya di penglihatanku, cahaya dari atasku, cahaya dari bawahku, cahaya di sebelah kananku, cahaya di sebelah kiriku, cahaya dari depanku, dan cahaya dari belakangku. Ciptakanlah cahaya dalam diriku, perbesarlah cahaya untukku, agungkanlah cahaya untukku, berilah cahaya untukku, dan jadikanlah aku sebagai cahaya. Ya Allah, berilah cahaya kepadaku, ciptakan cahaya pada urat sarafku, cahaya dalam dagingku, cahaya dalam darahku, cahaya di rambutku, dan cahaya di kulitku” [Ya Allah, ciptakanlah cahaya untukku dalam kuburku … dan cahaya dalam tulangku”], [“Tambahkanlah cahaya untukku, tambahkanlah cahaya untukku, tambahkanlah cahaya untukku”], [“dan karuniakanlah bagiku cahaya di atas cahaya”]",
         "en": "O Allaah, place within my heart light; and upon my tongue light; and within my ears light; and within my eyes light; and place above me light; and beneath me light; and on my right light; and on my left light; and in front of me light; and behind me light; and place light within my soul; and augment light for me; and greaten light for me; and grant me light and make me light. O Allaah, bestow upon me light; and place light in my tendons; and light in my flesh; and light in my blood; and in light in my hair and light in my skin.’ [O Allaah, place light for me in my grave and light in my bones]. [And increase me with light and increase me with light and increase me with light]. [And grant me light upon light.]"
       },
-      "transliteration": "Allāhummaj'al fī qalbī nūrā, wafī lisānī nūrā, wafī sam'ī nūrā, wafī basharī nūrā, wamin fauqī nūrā, wamin tahtī nūrā, wa'an yamīnī nūrā, wa'an syimālī nūrā, wamin amāmī nūrā, wamin khalfī nūrā, waj'al fī nafsī nūrā, wa a'zhim lī nūrā, wa'azhzhim lī nūrā, waj'al lī nūrā, waj'alnī nūrā, Allāhumma a'thinī nūrā, waj'al fī 'ashabī nūrā, wafī lahmī nūrā, wafī damī nūrā, wafī sya'rī nūrā, wafī basyarī nūran [Allāhummaj'al lī nūran fī qabrī. . . Wanūran fī 'izhāmī] [wazidnī nūrā, wazidnī nūrā, wazidnī nūrā][wahab lī nūran 'alā nūr]",
+      "transliteration": "Allāhummaj'al fī qalbī nūrā, wafī lisānī nūrā, wafī sam'ī nūrā, wafī basharī nūrā, wamin fauqī nūrā, wamin tahtī nūrā, wa'an yamīnī nūrā, wa'an syimālī nūrā, wamin amāmī nūrā, wamin khalfī nūrā, waj'al fī nafsī nūrā, wa a'zhim lī nūrā, wa'azhzhim lī nūrā, waj'al lī nūrā, waj'alnī nūrā, Allāhumma a'thinī nūrā, waj'al fī 'ashabī nūrā, wafī lahmī nūrā, wafī damī nūrā, wafī sya'rī nūrā, wafī basyarī nūran [Allāhummaj'al lī nūran fī qabrī. . . Wanūran fī 'izhāmī] [wazidnī nūrā, wazidnī nūrā, wazidnī nūrā] [wahab lī nūran 'alā nūr]",
       "count": null,
       "sources": [
         {
@@ -1051,10 +1103,18 @@
           ],
           [
             69.45,
+            73.53
+          ],
+          [
+            73.53,
             77.32
           ],
           [
             77.32,
+            80.87
+          ],
+          [
+            80.87,
             83.35
           ],
           [
@@ -1063,6 +1123,10 @@
           ],
           [
             86.22,
+            89.26
+          ],
+          [
+            89.26,
             92.8
           ]
         ],
@@ -1092,9 +1156,12 @@
         446,
         466,
         488,
-        556,
-        599,
-        617
+        510,
+        557,
+        581,
+        601,
+        619,
+        638
       ]
     },
     {
@@ -1103,8 +1170,8 @@
       "event": "entering_masjid",
       "order": 1,
       "variant_group": null,
-      "arabic": "((أَعُوذُ بِاللَّهِ العَظِيمِ، وَبِوَجْهِهِ الْكَرِيمِ، وَسُلْطَانِهِ الْقَدِيمِ، مِنَ الشَّيْطَانِ الرَّجِيمِ)) [بِسْمِ اللَّهِ، وَالصَّلَاةُ] [وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ] ((اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ))",
-      "arabic_full": "(يَبْدَأُ بِرِجْلِهِ الْيُمْنَى)، وَيَقُولُ: ((أَعُوذُ بِاللَّهِ العَظِيمِ، وَبِوَجْهِهِ الْكَرِيمِ، وَسُلْطَانِهِ الْقَدِيمِ، مِنَ الشَّيْطَانِ الرَّجِيمِ)) [بِسْمِ اللَّهِ، وَالصَّلَاةُ] [وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ] ((اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ)).",
+      "arabic": "أَعُوذُ بِاللَّهِ العَظِيمِ، وَبِوَجْهِهِ الْكَرِيمِ، وَسُلْطَانِهِ الْقَدِيمِ، مِنَ الشَّيْطَانِ الرَّجِيمِ [بِسْمِ اللَّهِ، وَالصَّلَاةُ] [وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ] اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+      "arabic_full": "(يَبْدَأُ بِرِجْلِهِ الْيُمْنَى)، وَيَقُولُ: «أَعُوذُ بِاللَّهِ العَظِيمِ، وَبِوَجْهِهِ الْكَرِيمِ، وَسُلْطَانِهِ الْقَدِيمِ، مِنَ الشَّيْطَانِ الرَّجِيمِ» [بِسْمِ اللَّهِ، وَالصَّلَاةُ] [وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ] «اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ».",
       "is_quran": false,
       "translations": {
         "id": "Aku berlindung kepada Allah Yang Maha Agung, dengan wajahNya Yang Mulia dan kekuasaanNya yang abadi, dari setan yang terkutuk. Dengan nama Allah dan semoga shalawat dan salam tercurahkan kepada Rasulullah Ya Allah, bukalah pintu-pintu rahmatMu untukku.",
@@ -1142,10 +1209,18 @@
           ],
           [
             13.97,
+            17.31
+          ],
+          [
+            17.31,
             18.7
           ],
           [
             18.7,
+            23.05
+          ],
+          [
+            23.05,
             26.52
           ]
         ],
@@ -1155,10 +1230,12 @@
         ]
       },
       "phrase_breaks": [
-        31,
-        56,
-        82,
-        130
+        29,
+        54,
+        80,
+        109,
+        126,
+        177
       ]
     },
     {
@@ -1168,7 +1245,7 @@
       "order": 1,
       "variant_group": null,
       "arabic": "بِسْمِ اللَّهِ وَالصّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِك، اللَّهُمَّ اعْصِمْنِي مِنَ الشَّيْطَانِ الرَّجِيمِ",
-      "arabic_full": "((يَبْدَأُ بِرِجْلِهِ الْيُسْرَى)) وَيَقُولُ: ((بِسْمِ اللَّهِ وَالصّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِك، اللَّهُمَّ اعْصِمْنِي مِنَ الشَّيْطَانِ الرَّجِيمِ)).",
+      "arabic_full": "«يَبْدَأُ بِرِجْلِهِ الْيُسْرَى» وَيَقُولُ: «بِسْمِ اللَّهِ وَالصّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِك، اللَّهُمَّ اعْصِمْنِي مِنَ الشَّيْطَانِ الرَّجِيمِ».",
       "is_quran": false,
       "translations": {
         "id": "Dengan nama Allah, semoga sha-lawat dan salam terlimpahkan kepada Rasulullah. Ya Allah, sesungguhnya aku minta kepadaMu dari karuniaMu. Ya Allah, peliharalah aku dari godaan setan yang terkutuk.",
@@ -1221,7 +1298,7 @@
       "event": "adhan",
       "order": 1,
       "variant_group": null,
-      "arabic": "يَقُولُ مِثْلَ مَا يَقُولُ المُؤَذِّنُ إِلاَّ فِي ((حَيَّ عَلَى الصَّلَاةِ وَحَيَّ عَلَى الْفَلَاحِ)) فَيقُولُ: ((لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ)).",
+      "arabic": "يَقُولُ مِثْلَ مَا يَقُولُ المُؤَذِّنُ إِلاَّ فِي حَيَّ عَلَى الصَّلَاةِ وَحَيَّ عَلَى الْفَلَاحِ فَيقُولُ: لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ.",
       "is_quran": false,
       "translations": {
         "id": "“Seseorang yang mendengarkan adzan, hendaklah mengucapkan sebagaimana yang diucapkan oleh muadzin, kecuali dalam kalimat: Hayya ‘alash shalaah dan Hayya ‘alal falaah. Maka mengucapkan:",
@@ -1264,7 +1341,7 @@
         ]
       },
       "phrase_breaks": [
-        112
+        108
       ],
       "kind": "hadith"
     },
@@ -1275,7 +1352,7 @@
       "order": 2,
       "variant_group": null,
       "arabic": "وَأَنَا أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ وَأَنَّ مُحَمَّداً عَبْدُهُ وَرَسُولُهُ، رَضِيتُ بِاللَّهِ رَبَّاً، وَبِمُحَمَّدٍ رَسُولاً، وَبِالْإِسْلاَمِ دِينَاً",
-      "arabic_full": "يَقُولُ: ((وَأَنَا أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ وَأَنَّ مُحَمَّداً عَبْدُهُ وَرَسُولُهُ، رَضِيتُ بِاللَّهِ رَبَّاً، وَبِمُحَمَّدٍ رَسُولاً، وَبِالْإِسْلاَمِ دِينَاً)) ((يَقُولُ ذَلِكَ عَقِبَ تَشَهُّدِ الْمُؤَذِّنِ)).",
+      "arabic_full": "يَقُولُ: «وَأَنَا أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ وَأَنَّ مُحَمَّداً عَبْدُهُ وَرَسُولُهُ، رَضِيتُ بِاللَّهِ رَبَّاً، وَبِمُحَمَّدٍ رَسُولاً، وَبِالْإِسْلاَمِ دِينَاً» «يَقُولُ ذَلِكَ عَقِبَ تَشَهُّدِ الْمُؤَذِّنِ».",
       "is_quran": false,
       "translations": {
         "id": "Aku bersaksi, bahwa tiada Tuhan yang haq selain Allah, Yang Maha Esa, tidak ada sekutu bagiNya dan sesungguhnya Muhammad adalah hamba dan utusanNya. Aku rela Allah sebagai Tuhan, Muhammad sebagai Rasul dan Islam sebagai agama (yang benar).",
@@ -1305,6 +1382,10 @@
         "segments": [
           [
             0.79,
+            6.59
+          ],
+          [
+            6.59,
             10.71
           ],
           [
@@ -1326,6 +1407,7 @@
         ]
       },
       "phrase_breaks": [
+        74,
         115,
         142,
         166
@@ -1376,7 +1458,7 @@
       "order": 4,
       "variant_group": null,
       "arabic": "اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلاَةِ الْقَائِمَةِ، آتِ مُحَمَّداً الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامَاً مَحمُوداً الَّذِي وَعَدْتَهُ، [إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ]",
-      "arabic_full": "يَقُولُ: ((اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلاَةِ الْقَائِمَةِ، آتِ مُحَمَّداً الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامَاً مَحمُوداً الَّذِي وَعَدْتَهُ، [إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ])).",
+      "arabic_full": "يَقُولُ: «اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلاَةِ الْقَائِمَةِ، آتِ مُحَمَّداً الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامَاً مَحمُوداً الَّذِي وَعَدْتَهُ، [إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ]».",
       "is_quran": false,
       "translations": {
         "id": "Ya Allah, Tuhan Pemilik panggilan yang sempurna (adzan) ini dan shalat (wajib) yang didirikan. Berilah Al-Wasilah (derajat di Surga, yang tidak akan diberikan selain kepada Nabi dan fadhilah kepada Muhammad. Dan bangkitkan beliau sehingga bisa menempati maqam terpuji yang telah Engkau janjikan. Sesungguhnya Engkau tidak menyalahi janji.",
@@ -1485,7 +1567,7 @@
       "order": 1,
       "variant_group": null,
       "arabic": "بِسْمِ اللَّهِ",
-      "arabic_full": "((إِذَا أَكَلَ أَحَدُكُمْ طَعَاماً فَلْيَقُلْ بِسْمِ اللَّهِ، فَإِنْ نَسِيَ فِي أَوَّلِهِ فَلْيَقُلْ بسمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ)).",
+      "arabic_full": "«إِذَا أَكَلَ أَحَدُكُمْ طَعَاماً فَلْيَقُلْ بِسْمِ اللَّهِ، فَإِنْ نَسِيَ فِي أَوَّلِهِ فَلْيَقُلْ بسمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ».",
       "is_quran": false,
       "translations": {
         "id": "Dengan nama Allah.",
@@ -1535,7 +1617,7 @@
       "order": 2,
       "variant_group": null,
       "arabic": "بسمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ",
-      "arabic_full": "((إِذَا أَكَلَ أَحَدُكُمْ طَعَاماً فَلْيَقُلْ بِسْمِ اللَّهِ، فَإِنْ نَسِيَ فِي أَوَّلِهِ فَلْيَقُلْ بسمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ)).",
+      "arabic_full": "«إِذَا أَكَلَ أَحَدُكُمْ طَعَاماً فَلْيَقُلْ بِسْمِ اللَّهِ، فَإِنْ نَسِيَ فِي أَوَّلِهِ فَلْيَقُلْ بسمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ».",
       "is_quran": false,
       "translations": {
         "id": "Dengan menyebut nama Allah, pada awalnya dan akhirnya.",
@@ -1584,7 +1666,7 @@
       "order": 3,
       "variant_group": null,
       "arabic": "اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَأَطْعِمْنَا خَيْراً مِنْهُ",
-      "arabic_full": "((مَنْ أَطْعَمَهُ اللَّهُ الطَّعَامَ فَلْيَقُلْ: اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَأَطْعِمْنَا خَيْراً مِنْهُ، وَمَنْ سَقَاهُ اللَّهُ لَبَناً فَلْيَقُلْ اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ)).",
+      "arabic_full": "«مَنْ أَطْعَمَهُ اللَّهُ الطَّعَامَ فَلْيَقُلْ: اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَأَطْعِمْنَا خَيْراً مِنْهُ، وَمَنْ سَقَاهُ اللَّهُ لَبَناً فَلْيَقُلْ اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ».",
       "is_quran": false,
       "translations": {
         "id": "Ya Allah! berilah kami berkah dengan makan itu dan berilah makanan yang lebih baik.",
@@ -1626,7 +1708,7 @@
       "order": 4,
       "variant_group": null,
       "arabic": "اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ",
-      "arabic_full": "((مَنْ أَطْعَمَهُ اللَّهُ الطَّعَامَ فَلْيَقُلْ: اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَأَطْعِمْنَا خَيْراً مِنْهُ، وَمَنْ سَقَاهُ اللَّهُ لَبَناً فَلْيَقُلْ اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ)).",
+      "arabic_full": "«مَنْ أَطْعَمَهُ اللَّهُ الطَّعَامَ فَلْيَقُلْ: اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَأَطْعِمْنَا خَيْراً مِنْهُ، وَمَنْ سَقَاهُ اللَّهُ لَبَناً فَلْيَقُلْ اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ».",
       "is_quran": false,
       "translations": {
         "id": "Ya Allah! Berilah kami berkah padanya dan tambahkanlah kepada kami (berkah) darinya",
@@ -1930,7 +2012,7 @@
       "order": 1,
       "variant_group": null,
       "arabic": "الْحَمْدُ لِلَّهِ",
-      "arabic_full": "((إِذَا عَطَسَ أَحَدُكُم فَلْيَقُلِ الْحَمْدُ لِلَّهِ، وَلْيَقُلْ لَهُ أَخُوهُ أَوْ صَاحِبُهُ: يَرْحَمُكَ اللَّهُ، فَإِذَا قَالَ لَهُ: يَرحَمُكَ اللَّهُ، فَلْيَقُلْ: يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ)).",
+      "arabic_full": "«إِذَا عَطَسَ أَحَدُكُم فَلْيَقُلِ الْحَمْدُ لِلَّهِ، وَلْيَقُلْ لَهُ أَخُوهُ أَوْ صَاحِبُهُ: يَرْحَمُكَ اللَّهُ، فَإِذَا قَالَ لَهُ: يَرحَمُكَ اللَّهُ، فَلْيَقُلْ: يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ».",
       "is_quran": false,
       "translations": {
         "id": "Segala puji bagi Allah",
@@ -1972,7 +2054,7 @@
       "order": 2,
       "variant_group": null,
       "arabic": "يَرْحَمُكَ اللَّهُ",
-      "arabic_full": "((إِذَا عَطَسَ أَحَدُكُم فَلْيَقُلِ الْحَمْدُ لِلَّهِ، وَلْيَقُلْ لَهُ أَخُوهُ أَوْ صَاحِبُهُ: يَرْحَمُكَ اللَّهُ، فَإِذَا قَالَ لَهُ: يَرحَمُكَ اللَّهُ، فَلْيَقُلْ: يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ)).",
+      "arabic_full": "«إِذَا عَطَسَ أَحَدُكُم فَلْيَقُلِ الْحَمْدُ لِلَّهِ، وَلْيَقُلْ لَهُ أَخُوهُ أَوْ صَاحِبُهُ: يَرْحَمُكَ اللَّهُ، فَإِذَا قَالَ لَهُ: يَرحَمُكَ اللَّهُ، فَلْيَقُلْ: يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ».",
       "is_quran": false,
       "translations": {
         "id": "Semoga Allah memberi rahmat kepadaMu",
@@ -2059,7 +2141,7 @@
       "order": 1,
       "variant_group": null,
       "arabic": "بسم الله الرحمن الرحيم ﴿قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ﴾ بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾ بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَ النَّاسِ﴾",
-      "arabic_full": "((يَجْمَعُ كَفَّيْهِ ثُمَّ يَنْفُثُ فِيهِمَا فَيَقْرَأُ فِيهِمَا:بسم الله الرحمن الرحيم ﴿قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ﴾ بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾ بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَ النَّاسِ﴾ ثُمَّ يَمْسَحُ بِهِمَا مَا اسْتَطَاعَ مِنْ جَسَدِهِ يَبْدَأُ بِهِمَا عَلَى رَأْسِهِ وَوَجْهِهِ وَمَا أَقبَلَ مِنْ جَسَدِهِ)) (يفعلُ ذلك ثلاثَ مرَّاتٍ).",
+      "arabic_full": "«يَجْمَعُ كَفَّيْهِ ثُمَّ يَنْفُثُ فِيهِمَا فَيَقْرَأُ فِيهِمَا:بسم الله الرحمن الرحيم ﴿قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ﴾ بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾ بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَ النَّاسِ﴾ ثُمَّ يَمْسَحُ بِهِمَا مَا اسْتَطَاعَ مِنْ جَسَدِهِ يَبْدَأُ بِهِمَا عَلَى رَأْسِهِ وَوَجْهِهِ وَمَا أَقبَلَ مِنْ جَسَدِهِ» (يفعلُ ذلك ثلاثَ مرَّاتٍ).",
       "is_quran": true,
       "translations": {
         "id": "Dengan menyebut nama Allah Yang Maha Pemurah lagi Maha Penyayang 1. Katakanlah: \"Dia-lah Allah, Yang Maha Esa. 2. Allah adalah Tuhan yang bergantung kepada-Nya segala sesuatu. 3. Dia tiada beranak dan tidak pula diperanakkan, 4. dan tidak ada seorangpun yang setara dengan Dia.\" Dengan menyebut nama Allah Yang Maha Pemurah lagi Maha Penyayang 1. Katakanlah: \"Aku berlindung kepada Tuhan Yang Menguasai subuh, 2. dari kejahatan makhluk-Nya, 3. dan dari kejahatan malam apabila telah gelap gulita, 4. dan dari kejahatan wanita-wanita tukang sihir yang menghembus pada buhul-buhul, 5. dan dari kejahatan pendengki bila ia dengki.\" Dengan menyebut nama Allah Yang Maha Pemurah lagi Maha Penyayang 1. Katakanlah: \"Aku berlidung kepada Tuhan (yang memelihara dan menguasai) manusia. 2. Raja manusia. 3. Sembahan manusia. 4. Dari kejahatan (bisikan) syaitan yang biasa bersembunyi, 5. yang membisikkan (kejahatan) ke dalam dada manusia, 6. dari (golongan) jin dan manusia.",
@@ -2093,14 +2175,74 @@
         "segments": [
           [
             10.66,
+            16.66
+          ],
+          [
+            16.66,
+            20.04
+          ],
+          [
+            20.04,
+            23.15
+          ],
+          [
+            23.15,
+            26.54
+          ],
+          [
+            26.54,
             30.49
           ],
           [
             30.49,
+            36.8
+          ],
+          [
+            36.8,
+            40.65
+          ],
+          [
+            40.65,
+            43.97
+          ],
+          [
+            43.97,
+            49.5
+          ],
+          [
+            49.5,
+            55.68
+          ],
+          [
+            55.68,
             60.19
           ],
           [
             60.19,
+            65.98
+          ],
+          [
+            65.98,
+            71.53
+          ],
+          [
+            71.53,
+            75.48
+          ],
+          [
+            75.48,
+            79.88
+          ],
+          [
+            79.88,
+            86.66
+          ],
+          [
+            86.66,
+            93.02
+          ],
+          [
+            93.02,
             98.54
           ]
         ],
@@ -2110,8 +2252,23 @@
         ]
       },
       "phrase_breaks": [
+        23,
+        51,
+        71,
+        100,
         135,
-        327
+        158,
+        192,
+        215,
+        250,
+        293,
+        327,
+        350,
+        383,
+        401,
+        419,
+        456,
+        498
       ],
       "translations_from": {
         "en": "row:morning_02"
@@ -2149,13 +2306,49 @@
       "virtue": null,
       "audio": {
         "file": "hisn_100.opus",
-        "segments": [],
+        "segments": [
+          [
+            5.3,
+            14.35
+          ],
+          [
+            14.35,
+            20.59
+          ],
+          [
+            20.59,
+            25.56
+          ],
+          [
+            25.56,
+            33.91
+          ],
+          [
+            33.91,
+            50.24
+          ],
+          [
+            50.24,
+            58.26
+          ],
+          [
+            58.26,
+            61.83
+          ]
+        ],
         "range": [
           5.3,
           61.83
         ]
       },
-      "phrase_breaks": []
+      "phrase_breaks": [
+        53,
+        88,
+        134,
+        186,
+        294,
+        365
+      ]
     },
     {
       "id": "sleep_03",
@@ -2193,10 +2386,38 @@
         "segments": [
           [
             3.02,
+            13.44
+          ],
+          [
+            13.44,
+            25.99
+          ],
+          [
+            25.99,
             34.62
           ],
           [
             34.62,
+            40.49
+          ],
+          [
+            40.49,
+            45.42
+          ],
+          [
+            45.42,
+            55.32
+          ],
+          [
+            55.32,
+            67.75
+          ],
+          [
+            67.75,
+            78.15
+          ],
+          [
+            78.15,
             86.78
           ]
         ],
@@ -2206,7 +2427,14 @@
         ]
       },
       "phrase_breaks": [
-        251
+        71,
+        173,
+        251,
+        298,
+        345,
+        402,
+        491,
+        590
       ]
     },
     {
@@ -2427,7 +2655,7 @@
       "order": 8,
       "variant_group": null,
       "arabic": "سُبْحَانَ اللَّهِ",
-      "arabic_full": "((سُبْحَانَ اللَّهِ (ثلاثاً وثلاثين) وَالْحَمْدُ لِلَّهِ (ثلاثاً وثلاثين) وَاللَّهُ أَكْبَرُ (أربعاً وثلاثينَ))).",
+      "arabic_full": "«سُبْحَانَ اللَّهِ (ثلاثاً وثلاثين) وَالْحَمْدُ لِلَّهِ (ثلاثاً وثلاثين) وَاللَّهُ أَكْبَرُ (أربعاً وثلاثينَ)».",
       "is_quran": false,
       "translations": {
         "id": "Maha Suci Allah",
@@ -2473,7 +2701,7 @@
       "order": 9,
       "variant_group": null,
       "arabic": "وَالْحَمْدُ لِلَّهِ",
-      "arabic_full": "((سُبْحَانَ اللَّهِ (ثلاثاً وثلاثين) وَالْحَمْدُ لِلَّهِ (ثلاثاً وثلاثين) وَاللَّهُ أَكْبَرُ (أربعاً وثلاثينَ))).",
+      "arabic_full": "«سُبْحَانَ اللَّهِ (ثلاثاً وثلاثين) وَالْحَمْدُ لِلَّهِ (ثلاثاً وثلاثين) وَاللَّهُ أَكْبَرُ (أربعاً وثلاثينَ)».",
       "is_quran": false,
       "translations": {
         "id": "Segala puji bagi Allah",
@@ -2519,7 +2747,7 @@
       "order": 10,
       "variant_group": null,
       "arabic": "وَاللَّهُ أَكْبَرُ",
-      "arabic_full": "((سُبْحَانَ اللَّهِ (ثلاثاً وثلاثين) وَالْحَمْدُ لِلَّهِ (ثلاثاً وثلاثين) وَاللَّهُ أَكْبَرُ (أربعاً وثلاثينَ))).",
+      "arabic_full": "«سُبْحَانَ اللَّهِ (ثلاثاً وثلاثين) وَالْحَمْدُ لِلَّهِ (ثلاثاً وثلاثين) وَاللَّهُ أَكْبَرُ (أربعاً وثلاثينَ)».",
       "is_quran": false,
       "translations": {
         "id": "Allah Maha Besar",
@@ -3007,7 +3235,7 @@
       "event": "night",
       "order": 3,
       "variant_group": null,
-      "arabic": "[ (يَنْفُثُ عَنْ يَسَارِهِ (ثلاثاً)) - (يَسْتَعِيذُ بِاللَّهِ مِنَ الشَّيطَانِ وَمِنْ شَرِّ مَا رَأَى (ثَلاَثَ مَرَّاتٍ)) - ((لاَ يُحَدِّثْ بِهَا أَحَداً)) - ((يَتَحَوَّلُ عَنْ جَنْبِهِ الَّذِي كَانَ عَلَيْهِ)) ]",
+      "arabic": "[ (يَنْفُثُ عَنْ يَسَارِهِ (ثلاثاً)) - (يَسْتَعِيذُ بِاللَّهِ مِنَ الشَّيطَانِ وَمِنْ شَرِّ مَا رَأَى (ثَلاَثَ مَرَّاتٍ)) - لاَ يُحَدِّثْ بِهَا أَحَداً - يَتَحَوَّلُ عَنْ جَنْبِهِ الَّذِي كَانَ عَلَيْهِ ]",
       "is_quran": false,
       "translations": {
         "id": "Lakukan hal-hal berikut: Meniup (seperti meludah) ke kirinya tiga kali. Minta perlindungan kepada Allah dari godaan syaitan dan kejelekan mimpinya, tiga kali. Tidak membicarakan mimpinya kepada orang lain. Membalikkan tubuhnya (mengubah posisi tidur).",
@@ -3030,13 +3258,34 @@
       "virtue": null,
       "audio": {
         "file": "hisn_114.opus",
-        "segments": [],
+        "segments": [
+          [
+            3.32,
+            7.51
+          ],
+          [
+            7.51,
+            13.63
+          ],
+          [
+            13.63,
+            17.42
+          ],
+          [
+            17.42,
+            22.0
+          ]
+        ],
         "range": [
           3.32,
           22.0
         ]
       },
-      "phrase_breaks": [],
+      "phrase_breaks": [
+        39,
+        124,
+        154
+      ],
       "kind": "hadith"
     },
     {
@@ -3224,6 +3473,10 @@
         "segments": [
           [
             1.15,
+            6.14
+          ],
+          [
+            6.14,
             9.21
           ],
           [
@@ -3244,6 +3497,14 @@
           ],
           [
             31.94,
+            35.17
+          ],
+          [
+            35.17,
+            38.48
+          ],
+          [
+            38.48,
             42.91
           ],
           [
@@ -3289,11 +3550,14 @@
         ]
       },
       "phrase_breaks": [
+        69,
         102,
         182,
         248,
         301,
         333,
+        374,
+        406,
         452,
         525,
         554,
@@ -3345,10 +3609,18 @@
           ],
           [
             10.03,
+            13.92
+          ],
+          [
+            13.92,
             19.71
           ],
           [
             19.71,
+            24.35
+          ],
+          [
+            24.35,
             29.96
           ]
         ]
@@ -3356,7 +3628,9 @@
       "phrase_breaks": [
         63,
         96,
-        197
+        128,
+        197,
+        253
       ]
     },
     {
@@ -3410,6 +3684,22 @@
           ],
           [
             16.06,
+            23.51
+          ],
+          [
+            23.51,
+            30.78
+          ],
+          [
+            30.78,
+            36.04
+          ],
+          [
+            36.04,
+            37.98
+          ],
+          [
+            37.98,
             39.87
           ],
           [
@@ -3442,6 +3732,10 @@
           ],
           [
             59.95,
+            62.36
+          ],
+          [
+            62.36,
             64.69
           ],
           [
@@ -3492,6 +3786,10 @@
         27,
         81,
         154,
+        225,
+        296,
+        353,
+        372,
         390,
         411,
         432,
@@ -3500,6 +3798,7 @@
         491,
         514,
         551,
+        570,
         598,
         622,
         638,
@@ -3521,7 +3820,7 @@
       "order": 1,
       "variant_group": null,
       "arabic": "سُبْحانَ رَبِّيَ الْعَظِيمِ",
-      "arabic_full": "((سُبْحانَ رَبِّيَ الْعَظِيمِ)). ثلاث مرَّاتٍ.",
+      "arabic_full": "«سُبْحانَ رَبِّيَ الْعَظِيمِ». ثلاث مرَّاتٍ.",
       "is_quran": false,
       "translations": {
         "id": "Maha Suci Tuhanku yang Maha Agung",
@@ -3953,7 +4252,7 @@
       "order": 1,
       "variant_group": null,
       "arabic": "سُبْحَانَ رَبِّيَ الأَعْلَى",
-      "arabic_full": "((سُبْحَانَ رَبِّيَ الأَعْلَى)) ثلاث مرَّاتٍ.",
+      "arabic_full": "«سُبْحَانَ رَبِّيَ الأَعْلَى» ثلاث مرَّاتٍ.",
       "is_quran": false,
       "translations": {
         "id": "Maha Suci Tuhanku, Yang Maha Tinggi (dari segala kekurangan dan hal yang tidak layak). Dibaca tiga kali",
@@ -4402,16 +4701,21 @@
         "segments": [
           [
             0.0,
-            11.09
+            4.73
           ],
           [
-            11.09,
+            4.73,
+            8.27
+          ],
+          [
+            8.27,
             13.01
           ]
         ]
       },
       "phrase_breaks": [
-        90
+        38,
+        64
       ]
     },
     {
@@ -4785,10 +5089,10 @@
           ],
           [
             9.22,
-            12.78
+            14.25
           ],
           [
-            12.78,
+            14.25,
             17.01
           ]
         ]
@@ -5141,6 +5445,10 @@
         "segments": [
           [
             0.0,
+            6.18
+          ],
+          [
+            6.18,
             9.62
           ],
           [
@@ -5149,13 +5457,19 @@
           ],
           [
             13.62,
+            16.48
+          ],
+          [
+            16.48,
             21.0
           ]
         ]
       },
       "phrase_breaks": [
+        83,
         118,
-        152
+        152,
+        179
       ]
     },
     {
@@ -5190,6 +5504,10 @@
         "segments": [
           [
             0.0,
+            4.24
+          ],
+          [
+            4.24,
             9.58
           ],
           [
@@ -5202,14 +5520,20 @@
           ],
           [
             19.01,
+            22.87
+          ],
+          [
+            22.87,
             28.0
           ]
         ]
       },
       "phrase_breaks": [
+        52,
         104,
         117,
-        189
+        189,
+        212
       ]
     },
     {
@@ -5241,9 +5565,30 @@
       "virtue": null,
       "audio": {
         "file": "hisn_065.opus",
-        "segments": []
+        "segments": [
+          [
+            0.0,
+            5.18
+          ],
+          [
+            5.18,
+            9.89
+          ],
+          [
+            9.89,
+            13.84
+          ],
+          [
+            13.84,
+            16.59
+          ]
+        ]
       },
-      "phrase_breaks": []
+      "phrase_breaks": [
+        70,
+        115,
+        150
+      ]
     },
     {
       "id": "after_salah_01",
@@ -5252,7 +5597,7 @@
       "order": 1,
       "variant_group": null,
       "arabic": "أَسْتَغْفِرُ اللَّهَ",
-      "arabic_full": "((أَسْتَغْفِرُ اللَّهَ (ثَلاَثَاً) اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالْإِكْرَامِ)).",
+      "arabic_full": "«أَسْتَغْفِرُ اللَّهَ (ثَلاَثَاً) اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالْإِكْرَامِ».",
       "is_quran": false,
       "translations": {
         "id": "Aku minta ampun kepada Allah",
@@ -5294,7 +5639,7 @@
       "order": 2,
       "variant_group": null,
       "arabic": "اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالْإِكْرَامِ",
-      "arabic_full": "((أَسْتَغْفِرُ اللَّهَ (ثَلاَثَاً) اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالْإِكْرَامِ)).",
+      "arabic_full": "«أَسْتَغْفِرُ اللَّهَ (ثَلاَثَاً) اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالْإِكْرَامِ».",
       "is_quran": false,
       "translations": {
         "id": "Ya Allah, Engkau pemberi keselamatan, dan dariMu keselamatan, Maha Suci Engkau, wahai Tuhan Yang Pemilik Keagungan dan Kemuliaan.",
@@ -5435,14 +5780,26 @@
         "segments": [
           [
             0.95,
+            6.11
+          ],
+          [
+            6.11,
             11.61
           ],
           [
             11.61,
+            15.84
+          ],
+          [
+            15.84,
             18.78
           ],
           [
             18.78,
+            22.59
+          ],
+          [
+            22.59,
             27.45
           ],
           [
@@ -5456,8 +5813,11 @@
         ]
       },
       "phrase_breaks": [
+        53,
         121,
+        164,
         191,
+        223,
         286
       ]
     },
@@ -5468,7 +5828,7 @@
       "order": 5,
       "variant_group": null,
       "arabic": "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ",
-      "arabic_full": "((سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ (ثلاثاً وثلاثين) لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ)).",
+      "arabic_full": "«سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ (ثلاثاً وثلاثين) لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ».",
       "is_quran": false,
       "translations": {
         "id": "Maha Suci Allah, segala puji bagi Allah. Dan Allah Maha Besar.",
@@ -5526,7 +5886,7 @@
       "order": 6,
       "variant_group": null,
       "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
-      "arabic_full": "((سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ (ثلاثاً وثلاثين) لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ)).",
+      "arabic_full": "«سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ (ثلاثاً وثلاثين) لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ».",
       "is_quran": false,
       "translations": {
         "id": "Tidak ada Tuhan (yang hak disembah) kecuali Allah Yang Maha Esa, tidak ada sekutu bagiNya. BagiNya kerajaan. BagiNya pujaan. Dia-lah Yang Mahakuasa atas segala sesuatu.",
@@ -5613,14 +5973,74 @@
         "segments": [
           [
             0.01,
+            6.03
+          ],
+          [
+            6.03,
+            9.42
+          ],
+          [
+            9.42,
+            12.51
+          ],
+          [
+            12.51,
+            15.95
+          ],
+          [
+            15.95,
             19.87
           ],
           [
             19.87,
+            26.18
+          ],
+          [
+            26.18,
+            30.02
+          ],
+          [
+            30.02,
+            33.34
+          ],
+          [
+            33.34,
+            38.86
+          ],
+          [
+            38.86,
+            45.01
+          ],
+          [
+            45.01,
             49.56
           ],
           [
             49.56,
+            55.35
+          ],
+          [
+            55.35,
+            60.9
+          ],
+          [
+            60.9,
+            64.85
+          ],
+          [
+            64.85,
+            69.25
+          ],
+          [
+            69.25,
+            76.02
+          ],
+          [
+            76.02,
+            82.39
+          ],
+          [
+            82.39,
             87.93
           ]
         ],
@@ -5630,8 +6050,23 @@
         ]
       },
       "phrase_breaks": [
+        23,
+        51,
+        71,
+        100,
         136,
-        329
+        159,
+        193,
+        216,
+        251,
+        294,
+        329,
+        352,
+        385,
+        403,
+        421,
+        458,
+        500
       ],
       "translations_from": {
         "en": "row:morning_02"
@@ -5676,6 +6111,30 @@
         "segments": [
           [
             0.0,
+            8.89
+          ],
+          [
+            8.89,
+            15.15
+          ],
+          [
+            15.15,
+            20.09
+          ],
+          [
+            20.09,
+            28.45
+          ],
+          [
+            28.45,
+            44.77
+          ],
+          [
+            44.77,
+            52.8
+          ],
+          [
+            52.8,
             56.68
           ],
           [
@@ -5689,6 +6148,12 @@
         ]
       },
       "phrase_breaks": [
+        53,
+        88,
+        134,
+        186,
+        295,
+        366,
         396
       ],
       "translations_from": {
@@ -5701,7 +6166,8 @@
       "event": "after_salah",
       "order": 9,
       "variant_group": null,
-      "arabic": "((لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ)) عَشْرَ مَرّاتٍ بَعْدَ صَلاةِ الْمَغْرِبِ وَالصُّبْحِ.",
+      "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+      "arabic_full": "«لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ» عَشْرَ مَرّاتٍ بَعْدَ صَلاةِ الْمَغْرِبِ وَالصُّبْحِ.",
       "is_quran": false,
       "translations": {
         "id": "Tiada Tuhan (yang berhak disembah) kecuali Allah Yang Maha Esa, tiada sekutu bagiNya, bagiNya kerajaan, bagi-Nya segala puja. Dia-lah yang menghidupkan (orang yang sudah mati atau memberi roh janin yang akan dilahirkan) dan yang mematikan. Dia-lah Yang Mahakuasa atas segala sesuatu.",
@@ -5711,7 +6177,7 @@
         "id": "“Tiada Tuhan (yang berhak disembah) kecuali Allah Yang Maha Esa, tiada sekutu bagiNya, bagiNya kerajaan, bagi-Nya segala puja. Dia-lah yang menghidupkan (orang yang sudah mati atau memberi roh janin yang akan dilahirkan) dan yang mematikan. Dia-lah Yang Mahakuasa atas segala sesuatu.” Dibaca sepuluh kali setiap sesudah shalat Maghrib dan Subuh.",
         "en": "None has the right to be worshipped except Allah, alone, without partner, to Him belongs all sovereignty and praise, He gives life and causes death and He is over all things omnipotent. (ten times after the maghrib and fajr prayers)"
       },
-      "transliteration": "Lā ilāha illallāhu wahdahu lā syarīka lah, lahul-mulku walahul-hamdu yuhyī wayumītu wahuwa 'alā kulli syai'in qadīrun 'asyra marrātin ba'da shalātil-maghribi wash-shubh.",
+      "transliteration": "Lā ilāha illallāhu wahdahu lā syarīka lah, lahul-mulku walahul-hamdu yuhyī wayumītu wahuwa 'alā kulli syai'in qadīr",
       "count": 10,
       "sources": [
         {
@@ -5734,17 +6200,21 @@
         "file": "hisn_072.opus",
         "segments": [
           [
-            0.0,
-            5.99
+            1.03,
+            5.61
           ],
           [
-            5.99,
-            18.96
+            5.61,
+            13.93
           ]
+        ],
+        "range": [
+          1.03,
+          13.93
         ]
       },
       "phrase_breaks": [
-        55
+        53
       ]
     },
     {
@@ -5753,16 +6223,18 @@
       "event": "after_salah",
       "order": 10,
       "variant_group": null,
-      "arabic": "((اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً)) بَعْدَ السّلامِ مِنْ صَلاَةِ الفَجْرِ.",
+      "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً",
+      "arabic_full": "«اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً» بَعْدَ السّلامِ مِنْ صَلاَةِ الفَجْرِ.",
       "is_quran": false,
       "translations": {
         "id": "Ya Allah! Sesungguhnya aku mohon kepadaMu ilmu yang bermanfaat, rezeki yang halal dan amal yang diterima.",
-        "en": "(O Allah, I ask You for knowledge which is beneficial and sustenance which is good, and deeds which are acceptable.)(To be said after giving salam for the fajr prayer)"
+        "en": "O Allah, I ask You for knowledge which is beneficial and sustenance which is good, and deeds which are acceptable."
       },
       "translations_full": {
-        "id": "“Ya Allah! Sesungguhnya aku mohon kepadaMu ilmu yang bermanfaat, rezeki yang halal dan amal yang diterima.” (Dibaca setelah salam shalat Subuh)."
+        "id": "“Ya Allah! Sesungguhnya aku mohon kepadaMu ilmu yang bermanfaat, rezeki yang halal dan amal yang diterima.” (Dibaca setelah salam shalat Subuh).",
+        "en": "(O Allah, I ask You for knowledge which is beneficial and sustenance which is good, and deeds which are acceptable.)(To be said after giving salam for the fajr prayer)"
       },
-      "transliteration": "",
+      "transliteration": "Allāhumma innī as'aluka 'ilman nāfi'ā, warizqan thayyibā, wa'amalan mutaqabbalā",
       "count": null,
       "sources": [
         {
@@ -5794,17 +6266,17 @@
           ],
           [
             7.23,
-            13.14
+            9.56
           ]
         ],
         "range": [
           1.15,
-          13.14
+          9.56
         ]
       },
       "phrase_breaks": [
-        48,
-        68
+        46,
+        66
       ]
     },
     {
@@ -6073,17 +6545,19 @@
       "event": "witr",
       "order": 4,
       "variant_group": null,
-      "arabic": "((سُبْحَانَ المَلِكِ القُدُّوسِ)) ثلاثَ مرَّاتٍ والثَّالِثَةُ يَجْهَرُ بها ويَمُدُّ بها صَوتَهُ يقولُ: [رَبِّ الْمَلاَئِكَةِ وَالرُّوحِ])).",
+      "arabic": "سُبْحَانَ المَلِكِ القُدُّوسِ",
+      "arabic_full": "«سُبْحَانَ المَلِكِ القُدُّوسِ» ثلاثَ مرَّاتٍ والثَّالِثَةُ يَجْهَرُ بها ويَمُدُّ بها صَوتَهُ يقولُ: [رَبِّ الْمَلاَئِكَةِ وَالرُّوحِ].",
       "is_quran": false,
       "translations": {
-        "id": "Subhaanal malikil qudduusi (rabbul malaaikati warruh) tiga kali, sedang yang ketiga, beliau membacanya dengan suara keras dan panjang.",
-        "en": "How perfect The King, The Holy One is. on the third time he would raise his voice, elongate it and add: (Lord of the angles and the Rooh (i.e. Jibra-eel).)"
+        "id": "",
+        "en": "How perfect The King, The Holy One is."
       },
       "translations_full": {
+        "id": "Subhaanal malikil qudduusi (rabbul malaaikati warruh) tiga kali, sedang yang ketiga, beliau membacanya dengan suara keras dan panjang.",
         "en": "How perfect The King, The Holy One is. (three times) on the third time he would raise his voice, elongate it and add: (Lord of the angles and the Rooh (i.e. Jibra-eel).)"
       },
-      "transliteration": "",
-      "count": null,
+      "transliteration": "Subhānal-malikil-quddūs",
+      "count": 3,
       "sources": [
         {
           "book": "An-Nasai",
@@ -6107,24 +6581,61 @@
       "virtue": null,
       "audio": {
         "file": "hisn_119.opus",
-        "segments": [
-          [
-            5.92,
-            18.96
-          ],
-          [
-            18.96,
-            22.94
-          ]
-        ],
+        "segments": [],
         "range": [
           5.92,
-          22.94
+          8.94
         ]
       },
-      "phrase_breaks": [
-        103
-      ]
+      "phrase_breaks": [],
+      "translations_from": {
+        "id": "none"
+      }
+    },
+    {
+      "id": "witr_05",
+      "category": "prayer",
+      "event": "witr",
+      "order": 5,
+      "variant_group": null,
+      "arabic": "رَبِّ الْمَلاَئِكَةِ وَالرُّوحِ",
+      "arabic_full": "«سُبْحَانَ المَلِكِ القُدُّوسِ» ثلاثَ مرَّاتٍ والثَّالِثَةُ يَجْهَرُ بها ويَمُدُّ بها صَوتَهُ يقولُ: [رَبِّ الْمَلاَئِكَةِ وَالرُّوحِ].",
+      "is_quran": false,
+      "translations": {
+        "id": "Tuhan para malaikat dan Jibril.",
+        "en": "Lord of the angles and the Rooh (i.e. Jibra-eel)."
+      },
+      "translations_full": {
+        "id": "Subhaanal malikil qudduusi (rabbul malaaikati warruh) tiga kali, sedang yang ketiga, beliau membacanya dengan suara keras dan panjang.",
+        "en": "How perfect The King, The Holy One is. (three times) on the third time he would raise his voice, elongate it and add: (Lord of the angles and the Rooh (i.e. Jibra-eel).)"
+      },
+      "transliteration": "Rabbil-malā'ikati war-rūh",
+      "count": null,
+      "sources": [
+        {
+          "book": "Ad-Daruquthni",
+          "no": "2/31"
+        }
+      ],
+      "reference": "HR. An-Nasai 3/244, Ad-Daruquthni dan beberapa imam hadis yang lain. Sedang kalimat antara dua tanda kurung adalah tambahan menurut riwayatnya 2/31. Sanadnya shahih, lihat Zadul Ma’ad yang ditahqiq oleh Syu’aib Al-Arnauth dan Abdul Qadir Al-Arnauth 1/337. (Hisnul Muslim no. 119)",
+      "grading": {
+        "grade": "",
+        "grader": ""
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "hisn_119.opus",
+        "segments": [],
+        "range": [
+          18.99,
+          21.79
+        ]
+      },
+      "phrase_breaks": [],
+      "translations_from": {
+        "id": "row:sujud_03"
+      }
     },
     {
       "id": "tilawah_01",
@@ -6272,7 +6783,31 @@
             17.18
           ],
           [
-            17.18,
+            18.42,
+            27.19
+          ],
+          [
+            27.19,
+            33.45
+          ],
+          [
+            33.45,
+            38.37
+          ],
+          [
+            38.37,
+            46.73
+          ],
+          [
+            46.73,
+            63.11
+          ],
+          [
+            63.11,
+            71.08
+          ],
+          [
+            71.08,
             74.81
           ]
         ],
@@ -6282,7 +6817,13 @@
         ]
       },
       "phrase_breaks": [
-        46
+        46,
+        99,
+        134,
+        180,
+        232,
+        340,
+        412
       ]
     },
     {
@@ -6369,10 +6910,26 @@
           ],
           [
             54.52,
+            61.0
+          ],
+          [
+            61.0,
             65.04
           ],
           [
             65.04,
+            69.35
+          ],
+          [
+            69.35,
+            76.11
+          ],
+          [
+            76.11,
+            82.49
+          ],
+          [
+            82.49,
             88.16
           ]
         ],
@@ -6394,7 +6951,11 @@
         293,
         327,
         350,
-        401
+        383,
+        401,
+        419,
+        456,
+        498
       ]
     },
     {
@@ -6404,7 +6965,7 @@
       "order": 3,
       "variant_group": null,
       "arabic": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
-      "arabic_full": "((أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ)). [ وإذا أمسى قال: أمسينا وأمسى الملك للَّه] [وإذا أمسى قال: رب أسألك خير ما في هذه الليلة، وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة، وشر ما بعدها.]",
+      "arabic_full": "«أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ». [ وإذا أمسى قال: أمسينا وأمسى الملك للَّه] [وإذا أمسى قال: رب أسألك خير ما في هذه الليلة، وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة، وشر ما بعدها.]",
       "is_quran": false,
       "translations": {
         "id": "Kami telah memasuki waktu pagi dan kerajaan hanya milik Allah, segala puji bagi Allah. Tidak ada Tuhan (yang berhak disembah) kecuali Allah Yang Maha Esa, tiada sekutu bagiNya. Bagi-Nya kerajaan dan bagiNya pujian. Dia-lah Yang Mahakuasa atas segala se-suatu. Hai Tuhan, aku mohon kepada-Mu kebaikan di hari ini dan kebaikan sesudahnya. Aku berlindung kepadaMu dari kejahatan hari ini dan kejahatan sesudahnya. Wahai Tuhan, aku berlindung kepadaMu dari kemalasan dan kejelekan di hari tua. Wahai Tuhan! Aku berlindung kepadaMu dari siksaan di Neraka dan kubur.",
@@ -6483,7 +7044,7 @@
       "order": 4,
       "variant_group": null,
       "arabic": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
-      "arabic_full": "((اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ)). [وإذا أمسى قال: اللَّهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.]",
+      "arabic_full": "«اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ». [وإذا أمسى قال: اللَّهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.]",
       "is_quran": false,
       "translations": {
         "id": "Ya Allah, dengan rahmat dan pertolonganMu kami memasuki waktu pagi, dan dengan rahmat dan pertolonganMu kami memasuki waktu sore. Dengan rahmat dan pertolonganMu kami hidup dan dengan kehendakMu kami mati. Dan kepadaMu kebangkitan (bagi semua makhluk).",
@@ -6666,10 +7227,6 @@
           ],
           [
             15.12,
-            17.82
-          ],
-          [
-            17.82,
             20.14
           ],
           [
@@ -6691,7 +7248,6 @@
         66,
         99,
         125,
-        172,
         184,
         222
       ]
@@ -6815,6 +7371,10 @@
         "segments": [
           [
             0.0,
+            7.32
+          ],
+          [
+            7.32,
             11.05
           ],
           [
@@ -6832,6 +7392,7 @@
         ]
       },
       "phrase_breaks": [
+        77,
         109,
         149,
         219
@@ -6878,13 +7439,24 @@
       "virtue": null,
       "audio": {
         "file": "hisn_086.opus",
-        "segments": [],
+        "segments": [
+          [
+            0.0,
+            6.57
+          ],
+          [
+            6.57,
+            9.36
+          ]
+        ],
         "range": [
           0.0,
           9.36
         ]
       },
-      "phrase_breaks": []
+      "phrase_breaks": [
+        89
+      ]
     },
     {
       "id": "morning_10",
@@ -6923,13 +7495,29 @@
       "virtue": null,
       "audio": {
         "file": "hisn_088.opus",
-        "segments": [],
+        "segments": [
+          [
+            0.81,
+            7.0
+          ],
+          [
+            7.0,
+            10.75
+          ],
+          [
+            10.75,
+            14.4
+          ]
+        ],
         "range": [
           0.81,
           14.4
         ]
       },
-      "phrase_breaks": []
+      "phrase_breaks": [
+        47,
+        77
+      ]
     },
     {
       "id": "morning_11",
@@ -6938,7 +7526,7 @@
       "order": 11,
       "variant_group": null,
       "arabic": "أَصْبَحْنا عَلَى فِطْرَةِ الْإِسْلاَمِ، وَعَلَى كَلِمَةِ الْإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صلى الله عليه وسلم، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشرِكِينَ",
-      "arabic_full": "((أَصْبَحْنا عَلَى فِطْرَةِ الْإِسْلاَمِ، وَعَلَى كَلِمَةِ الْإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صلى الله عليه وسلم، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشرِكِينَ)). [وإذا أمسى قال: أمسينا على فطرة الإسلام...]",
+      "arabic_full": "«أَصْبَحْنا عَلَى فِطْرَةِ الْإِسْلاَمِ، وَعَلَى كَلِمَةِ الْإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صلى الله عليه وسلم، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشرِكِينَ». [وإذا أمسى قال: أمسينا على فطرة الإسلام...]",
       "is_quran": false,
       "translations": {
         "id": "Di waktu pagi kami memegang agama Islam, kalimat ikhlas, agama Nabi kita Muhammad, dan agama ayah kami Ibrahim, yang berdiri di atas jalan yang lurus, muslim dan tidak tergolong orang-orang musyrik.",
@@ -7041,7 +7629,7 @@
       "order": 13,
       "variant_group": null,
       "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
-      "arabic_full": "((لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ))، أَوْ (مرَّةً واحدةً عندَ الكَسَلِ).",
+      "arabic_full": "«لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ»، أَوْ (مرَّةً واحدةً عندَ الكَسَلِ).",
       "is_quran": false,
       "translations": {
         "id": "Tidak ada Tuhan yang berhak disembah selain Allah Yang Maha Esa, tidak ada sekutu bagiNya. BagiNya kerajaan dan segala pujian. Dia-lah yang berkuasa atas segala sesuatu.",
@@ -7107,7 +7695,7 @@
       "order": 14,
       "variant_group": null,
       "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ، وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
-      "arabic_full": "((لاَ إِلَهَ إِلاَّ اللَّهُ، وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ)) (مائةَ مرَّةٍ إذا أصبحَ).",
+      "arabic_full": "«لاَ إِلَهَ إِلاَّ اللَّهُ، وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ» (مائةَ مرَّةٍ إذا أصبحَ).",
       "is_quran": false,
       "translations": {
         "id": "Tidak ada Tuhan yang berhak disembah selain Allah Yang Maha Esa, tidak ada sekutu bagiNya. BagiNya kerajaan dan segala pujian. Dia-lah yang berkuasa atas segala sesuatu.",
@@ -7164,7 +7752,7 @@
       "order": 15,
       "variant_group": null,
       "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",
-      "arabic_full": "((سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ)) (ثلاثَ مرَّاتٍ إذا أصبحَ).",
+      "arabic_full": "«سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ» (ثلاثَ مرَّاتٍ إذا أصبحَ).",
       "is_quran": false,
       "translations": {
         "id": "Maha Suci Allah, aku memujiNya sebanyak makhlukNya, sejauh kerelaanNya, seberat timbangan arasyNya dan sebanyak tinta tulisan kalimatNya.",
@@ -7231,7 +7819,8 @@
       "event": "morning",
       "order": 16,
       "variant_group": null,
-      "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً (إذا أصبحَ)",
+      "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً",
+      "arabic_full": "«اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً» (إذا أصبحَ).",
       "is_quran": false,
       "translations": {
         "id": "Ya Allah, sungguh aku memohon kepadaMu ilmu yang manfaat, rizki yang baik dan amal yang diterima.",
@@ -7240,7 +7829,7 @@
       "translations_full": {
         "id": "Ya Allah, sungguh aku memohon kepadaMu ilmu yang manfaat, rizki yang baik dan amal yang diterima. (Dibaca pagi hari)."
       },
-      "transliteration": "",
+      "transliteration": "Allāhumma innī as'aluka 'ilman nāfi'ā, warizqan thayyibā, wa'amalan mutaqabbalā",
       "count": null,
       "sources": [
         {
@@ -7272,12 +7861,12 @@
           ],
           [
             6.55,
-            11.08
+            8.98
           ]
         ],
         "range": [
           0.47,
-          11.08
+          8.98
         ]
       },
       "phrase_breaks": [
@@ -7292,7 +7881,7 @@
       "order": 17,
       "variant_group": null,
       "arabic": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
-      "arabic_full": "((أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ)) (مِائَةَ مَرَّةٍ فِي الْيَوْمِ).",
+      "arabic_full": "«أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ» (مِائَةَ مَرَّةٍ فِي الْيَوْمِ).",
       "is_quran": false,
       "translations": {
         "id": "Aku memohon ampun kepada Allah dan bertobat kepadaNya.",
@@ -7365,7 +7954,31 @@
             17.18
           ],
           [
-            17.18,
+            18.42,
+            27.19
+          ],
+          [
+            27.19,
+            33.45
+          ],
+          [
+            33.45,
+            38.37
+          ],
+          [
+            38.37,
+            46.73
+          ],
+          [
+            46.73,
+            63.11
+          ],
+          [
+            63.11,
+            71.08
+          ],
+          [
+            71.08,
             74.81
           ]
         ],
@@ -7375,7 +7988,13 @@
         ]
       },
       "phrase_breaks": [
-        46
+        46,
+        99,
+        134,
+        180,
+        232,
+        340,
+        412
       ]
     },
     {
@@ -7462,10 +8081,26 @@
           ],
           [
             54.52,
+            61.0
+          ],
+          [
+            61.0,
             65.04
           ],
           [
             65.04,
+            69.35
+          ],
+          [
+            69.35,
+            76.11
+          ],
+          [
+            76.11,
+            82.49
+          ],
+          [
+            82.49,
             88.16
           ]
         ],
@@ -7487,7 +8122,11 @@
         293,
         327,
         350,
-        401
+        383,
+        401,
+        419,
+        456,
+        498
       ]
     },
     {
@@ -7497,7 +8136,7 @@
       "order": 3,
       "variant_group": null,
       "arabic": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
-      "arabic_full": "((أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ)). [ وإذا أمسى قال: أمسينا وأمسى الملك للَّه] [وإذا أمسى قال: رب أسألك خير ما في هذه الليلة، وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة، وشر ما بعدها.]",
+      "arabic_full": "«أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ». [ وإذا أمسى قال: أمسينا وأمسى الملك للَّه] [وإذا أمسى قال: رب أسألك خير ما في هذه الليلة، وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة، وشر ما بعدها.]",
       "is_quran": false,
       "translations": {
         "id": "Kami telah memasuki waktu pagi dan kerajaan hanya milik Allah, segala puji bagi Allah. Tidak ada Tuhan (yang berhak disembah) kecuali Allah Yang Maha Esa, tiada sekutu bagiNya. Bagi-Nya kerajaan dan bagiNya pujian. Dia-lah Yang Mahakuasa atas segala se-suatu. Hai Tuhan, aku mohon kepada-Mu kebaikan di hari ini dan kebaikan sesudahnya. Aku berlindung kepadaMu dari kejahatan hari ini dan kejahatan sesudahnya. Wahai Tuhan, aku berlindung kepadaMu dari kemalasan dan kejelekan di hari tua. Wahai Tuhan! Aku berlindung kepadaMu dari siksaan di Neraka dan kubur.",
@@ -7577,7 +8216,7 @@
       "order": 4,
       "variant_group": null,
       "arabic": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
-      "arabic_full": "((اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ)). [وإذا أمسى قال: اللَّهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.]",
+      "arabic_full": "«اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ». [وإذا أمسى قال: اللَّهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.]",
       "is_quran": false,
       "translations": {
         "id": "Ya Allah, dengan rahmat dan pertolonganMu kami memasuki waktu pagi, dan dengan rahmat dan pertolonganMu kami memasuki waktu sore. Dengan rahmat dan pertolonganMu kami hidup dan dengan kehendakMu kami mati. Dan kepadaMu kebangkitan (bagi semua makhluk).",
@@ -7760,10 +8399,6 @@
           ],
           [
             15.12,
-            17.82
-          ],
-          [
-            17.82,
             20.14
           ],
           [
@@ -7785,7 +8420,6 @@
         66,
         99,
         125,
-        172,
         184,
         222
       ]
@@ -7909,6 +8543,10 @@
         "segments": [
           [
             0.0,
+            7.32
+          ],
+          [
+            7.32,
             11.05
           ],
           [
@@ -7926,6 +8564,7 @@
         ]
       },
       "phrase_breaks": [
+        77,
         109,
         149,
         219
@@ -7972,13 +8611,24 @@
       "virtue": null,
       "audio": {
         "file": "hisn_086.opus",
-        "segments": [],
+        "segments": [
+          [
+            0.0,
+            6.57
+          ],
+          [
+            6.57,
+            9.36
+          ]
+        ],
         "range": [
           0.0,
           9.36
         ]
       },
-      "phrase_breaks": []
+      "phrase_breaks": [
+        89
+      ]
     },
     {
       "id": "evening_10",
@@ -8017,13 +8667,29 @@
       "virtue": null,
       "audio": {
         "file": "hisn_088.opus",
-        "segments": [],
+        "segments": [
+          [
+            0.81,
+            7.0
+          ],
+          [
+            7.0,
+            10.75
+          ],
+          [
+            10.75,
+            14.4
+          ]
+        ],
         "range": [
           0.81,
           14.4
         ]
       },
-      "phrase_breaks": []
+      "phrase_breaks": [
+        47,
+        77
+      ]
     },
     {
       "id": "evening_11",
@@ -8032,7 +8698,7 @@
       "order": 11,
       "variant_group": null,
       "arabic": "أَصْبَحْنا عَلَى فِطْرَةِ الْإِسْلاَمِ، وَعَلَى كَلِمَةِ الْإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صلى الله عليه وسلم، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشرِكِينَ",
-      "arabic_full": "((أَصْبَحْنا عَلَى فِطْرَةِ الْإِسْلاَمِ، وَعَلَى كَلِمَةِ الْإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صلى الله عليه وسلم، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشرِكِينَ)). [وإذا أمسى قال: أمسينا على فطرة الإسلام...]",
+      "arabic_full": "«أَصْبَحْنا عَلَى فِطْرَةِ الْإِسْلاَمِ، وَعَلَى كَلِمَةِ الْإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صلى الله عليه وسلم، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشرِكِينَ». [وإذا أمسى قال: أمسينا على فطرة الإسلام...]",
       "is_quran": false,
       "translations": {
         "id": "Di waktu pagi kami memegang agama Islam, kalimat ikhlas, agama Nabi kita Muhammad, dan agama ayah kami Ibrahim, yang berdiri di atas jalan yang lurus, muslim dan tidak tergolong orang-orang musyrik.",
@@ -8136,7 +8802,7 @@
       "order": 13,
       "variant_group": null,
       "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
-      "arabic_full": "((لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ))، أَوْ (مرَّةً واحدةً عندَ الكَسَلِ).",
+      "arabic_full": "«لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ»، أَوْ (مرَّةً واحدةً عندَ الكَسَلِ).",
       "is_quran": false,
       "translations": {
         "id": "Tidak ada Tuhan yang berhak disembah selain Allah Yang Maha Esa, tidak ada sekutu bagiNya. BagiNya kerajaan dan segala pujian. Dia-lah yang berkuasa atas segala sesuatu.",
@@ -8202,7 +8868,7 @@
       "order": 14,
       "variant_group": null,
       "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ، وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
-      "arabic_full": "((لاَ إِلَهَ إِلاَّ اللَّهُ، وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ)) (مائةَ مرَّةٍ إذا أصبحَ).",
+      "arabic_full": "«لاَ إِلَهَ إِلاَّ اللَّهُ، وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ» (مائةَ مرَّةٍ إذا أصبحَ).",
       "is_quran": false,
       "translations": {
         "id": "Tidak ada Tuhan yang berhak disembah selain Allah Yang Maha Esa, tidak ada sekutu bagiNya. BagiNya kerajaan dan segala pujian. Dia-lah yang berkuasa atas segala sesuatu.",
@@ -8259,7 +8925,7 @@
       "order": 15,
       "variant_group": null,
       "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",
-      "arabic_full": "((سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ)) (ثلاثَ مرَّاتٍ إذا أصبحَ).",
+      "arabic_full": "«سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ» (ثلاثَ مرَّاتٍ إذا أصبحَ).",
       "is_quran": false,
       "translations": {
         "id": "Maha Suci Allah, aku memujiNya sebanyak makhlukNya, sejauh kerelaanNya, seberat timbangan arasyNya dan sebanyak tinta tulisan kalimatNya.",
@@ -8327,7 +8993,7 @@
       "order": 16,
       "variant_group": null,
       "arabic": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
-      "arabic_full": "((أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ)) (مِائَةَ مَرَّةٍ فِي الْيَوْمِ).",
+      "arabic_full": "«أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ» (مِائَةَ مَرَّةٍ فِي الْيَوْمِ).",
       "is_quran": false,
       "translations": {
         "id": "Aku memohon ampun kepada Allah dan bertobat kepadaNya.",
@@ -8372,7 +9038,7 @@
       "order": 17,
       "variant_group": null,
       "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
-      "arabic_full": "((أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ)) (ثلاثَ مرَّاتٍ إذا أمسى).",
+      "arabic_full": "«أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ» (ثلاثَ مرَّاتٍ إذا أمسى).",
       "is_quran": false,
       "translations": {
         "id": "Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari kejahatan makhluk yang diciptakanNya.",
@@ -8421,7 +9087,7 @@
       "event": "shalawat",
       "order": 1,
       "variant_group": null,
-      "arabic": "قَالَ النَّبِيُّ صلى الله عليه وسلم: ((مَنْ صَلَّى عَلَيَّ صَلاَةً صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْراً)).",
+      "arabic": "قَالَ النَّبِيُّ صلى الله عليه وسلم: مَنْ صَلَّى عَلَيَّ صَلاَةً صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْراً.",
       "is_quran": false,
       "translations": {
         "id": "Rasulullah Shallallahu’alaihi wasallam bersabda: “Barang siapa yang membaca shalawat kepadaku sekali, Allah akan memberikan balasan shalawat kepadanya sepuluh kali.”",
@@ -8470,7 +9136,7 @@
       "event": "shalawat",
       "order": 2,
       "variant_group": null,
-      "arabic": "وَقَالَ صلى الله عليه وسلم: ((لاَ تَجْعَلُوا قَبْرِي عِيداً وَصَلُّوا عَلَيَّ؛ فَإِنَّ صَلاَتَكُم تَبْلُغُنِي حَيْثُ كُنْتُمْ)).",
+      "arabic": "وَقَالَ صلى الله عليه وسلم: لاَ تَجْعَلُوا قَبْرِي عِيداً وَصَلُّوا عَلَيَّ؛ فَإِنَّ صَلاَتَكُم تَبْلُغُنِي حَيْثُ كُنْتُمْ.",
       "is_quran": false,
       "translations": {
         "id": "Rasul Shallallahu’alaihi wasallam bersabda: “Janganlah kamu menjadikan kuburanku sebagai hari raya, dan bacalah shalawatmu padaku, sesungguhnya bacaan shalawatmu akan sampai kepadaku, di mana saja kamu berada.”",
@@ -8518,7 +9184,7 @@
       },
       "phrase_breaks": [
         28,
-        79
+        77
       ],
       "kind": "hadith"
     },
@@ -8528,7 +9194,7 @@
       "event": "shalawat",
       "order": 3,
       "variant_group": null,
-      "arabic": "وَقَالَ صلى الله عليه وسلم: ((الْبَخِيلُ مَنْ ذُكِرْتُ عِنْدَهُ فَلَمْ يُصَلِّ عَلَيَّ)).",
+      "arabic": "وَقَالَ صلى الله عليه وسلم: الْبَخِيلُ مَنْ ذُكِرْتُ عِنْدَهُ فَلَمْ يُصَلِّ عَلَيَّ.",
       "is_quran": false,
       "translations": {
         "id": "Rasul Shallallahu’alaihi wasallam bersabda: “Orang yang bakhil adalah orang yang apabila aku disebut, dia tidak membaca shalawat kepadaku.”",
@@ -8581,7 +9247,7 @@
       "event": "shalawat",
       "order": 4,
       "variant_group": null,
-      "arabic": "وَقَالَ صلى الله عليه وسلم:((إِنَّ لِلَّهِ مَلاَئِكَةً سَيَّاحِينَ فِي الْأَرْضِ يُبَلِّغُونِي مِنْ أُمَّتِي السَّلاَمَ)).",
+      "arabic": "وَقَالَ صلى الله عليه وسلم: إِنَّ لِلَّهِ مَلاَئِكَةً سَيَّاحِينَ فِي الْأَرْضِ يُبَلِّغُونِي مِنْ أُمَّتِي السَّلاَمَ.",
       "is_quran": false,
       "translations": {
         "id": "Rasul Shallallahu’alaihi wasallam bersabda: “Sesungguhnya Allah mempunyai para malaikat yang senantiasa berkeliling di bumi yang akan menyampaikan salam kepadaku dari umatku”.",
@@ -8608,13 +9274,24 @@
       "virtue": null,
       "audio": {
         "file": "hisn_222.opus",
-        "segments": [],
+        "segments": [
+          [
+            0.65,
+            4.27
+          ],
+          [
+            4.27,
+            12.07
+          ]
+        ],
         "range": [
           0.65,
           12.07
         ]
       },
-      "phrase_breaks": [],
+      "phrase_breaks": [
+        28
+      ],
       "kind": "hadith"
     },
     {
@@ -8623,7 +9300,7 @@
       "event": "shalawat",
       "order": 5,
       "variant_group": null,
-      "arabic": "وَقَالَ صلى الله عليه وسلم: ((مَا مِنْ أَحَدٍ يُسَلِّمُ عَلَيَّ إِلاَّ رَدَّ اللَّهُ عَلَيَّ رُوحِيَ حَتَّى أَرُدَّ عَلَيْهِ السَّلاَمَ)).",
+      "arabic": "وَقَالَ صلى الله عليه وسلم: مَا مِنْ أَحَدٍ يُسَلِّمُ عَلَيَّ إِلاَّ رَدَّ اللَّهُ عَلَيَّ رُوحِيَ حَتَّى أَرُدَّ عَلَيْهِ السَّلاَمَ.",
       "is_quran": false,
       "translations": {
         "id": "Rasul Shallallahu’alaihi wasallam bersabda: “Tidaklah seseorang mengucapkan salam kepadaku kecuali Allah mengembalikan ruhku kepadaku sehingga aku membalas salam (nya).”",
@@ -8672,7 +9349,7 @@
       "event": "istighfar",
       "order": 1,
       "variant_group": null,
-      "arabic": "قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم: ((وَاللَّهِ إِنِّي لأَسْتَغفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ فِي الْيَوْمِ أَكْثَرَ مِنْ سَبْعِينَ مَرَّةٍ)).",
+      "arabic": "قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم: وَاللَّهِ إِنِّي لأَسْتَغفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ فِي الْيَوْمِ أَكْثَرَ مِنْ سَبْعِينَ مَرَّةٍ.",
       "is_quran": false,
       "translations": {
         "id": "Rasulullah Shallallahu’alaihi wasallam bersabda: “Demi Allah! Sesungguhnya aku minta ampun kepada Allah dan bertaubat kepadaNya dalam sehari lebih dari tujuh puluh kali.”",
@@ -8721,7 +9398,7 @@
       "event": "istighfar",
       "order": 2,
       "variant_group": null,
-      "arabic": "وَقَالَ صلى الله عليه وسلم: ((يَا أَيُّهَا النَّاسُ تُوبُوا إِلَى اللَّهِ فَإِنِّي أَتُوبُ فِي الْيَوْمِ إِلَيْهِ مِائَةَ مَرَّةٍ)).",
+      "arabic": "وَقَالَ صلى الله عليه وسلم: يَا أَيُّهَا النَّاسُ تُوبُوا إِلَى اللَّهِ فَإِنِّي أَتُوبُ فِي الْيَوْمِ إِلَيْهِ مِائَةَ مَرَّةٍ.",
       "is_quran": false,
       "translations": {
         "id": "Rasulullah Shallallahu’alaihi wasallam bersabda: “Wahai manusia! Bertaubatlah kepada Allah, sesungguhnya aku bertaubat kepada-Nya seratus kali dalam sehari.”",
@@ -8771,7 +9448,7 @@
       "order": 3,
       "variant_group": null,
       "arabic": "أَسْتَغْفِرُ اللَّهَ الْعَظيمَ الَّذِي لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ القَيّوُمُ وَأَتُوبُ إِلَيهِ",
-      "arabic_full": "وَقَالَ صلى الله عليه وسلم: ((مَنْ قَالَ أَسْتَغْفِرُ اللَّهَ الْعَظيمَ الَّذِي لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ القَيّوُمُ وَأَتُوبُ إِلَيهِ، غَفَرَ اللَّهُ لَهُ وَإِنْ كَانَ فَرَّ مِنَ الزَّحْفِ)).",
+      "arabic_full": "وَقَالَ صلى الله عليه وسلم: «مَنْ قَالَ أَسْتَغْفِرُ اللَّهَ الْعَظيمَ الَّذِي لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ القَيّوُمُ وَأَتُوبُ إِلَيهِ، غَفَرَ اللَّهُ لَهُ وَإِنْ كَانَ فَرَّ مِنَ الزَّحْفِ».",
       "is_quran": false,
       "translations": {
         "id": "Aku minta ampun kepada Allah, tiada Tuhan yang berhak disembah kecuali Dia, Yang Hidup dan terus-menerus mengurus makhlukNya.",
@@ -8820,7 +9497,7 @@
       "event": "istighfar",
       "order": 4,
       "variant_group": null,
-      "arabic": "وَقَالَ صلى الله عليه وسلم: ((أَقْرَبُ مَا يَكُونُ الرَّبُّ مِنَ الْعَبْدِ فِي جَوْفِ اللَّيْلِ الآخِرِ فَإِنِ اسْتَطَعْتَ أَنْ تَكُونَ مِمَّنْ يَذْكُرُ اللَّهَ فِي تِلْكَ السَّاعَةِ فَكُنْ)).",
+      "arabic": "وَقَالَ صلى الله عليه وسلم: أَقْرَبُ مَا يَكُونُ الرَّبُّ مِنَ الْعَبْدِ فِي جَوْفِ اللَّيْلِ الآخِرِ فَإِنِ اسْتَطَعْتَ أَنْ تَكُونَ مِمَّنْ يَذْكُرُ اللَّهَ فِي تِلْكَ السَّاعَةِ فَكُنْ.",
       "is_quran": false,
       "translations": {
         "id": "Rasulullah Shallallahu’alaihi wasallam bersabda: “Keadaan yang paling dekat antara Tuhan dan hambaNya adalah di tengah malam yang terakhir. Apabila kamu mampu tergolong orang yang dzikir kepada Allah pada saat itu, lakukanlah.”",
@@ -8877,7 +9554,7 @@
       "event": "istighfar",
       "order": 5,
       "variant_group": null,
-      "arabic": "وَقَالَ صلى الله عليه وسلم: ((أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ فَأَكثِرُوا الدُّعَاءَ)).",
+      "arabic": "وَقَالَ صلى الله عليه وسلم: أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ فَأَكثِرُوا الدُّعَاءَ.",
       "is_quran": false,
       "translations": {
         "id": "Rasulullah Shallallahu’alaihi wasallam bersabda: “Seorang hamba berada dalam keadaan yang paling dekat dengan Tuhannya adalah di saat sujud. Oleh karena itu, perbanyaklah doa.”",
@@ -8922,7 +9599,7 @@
       "event": "istighfar",
       "order": 6,
       "variant_group": null,
-      "arabic": "وَقَالَ صلى الله عليه وسلم: ((إِنَّهُ لَيُغَانُ عَلَى قَلْبِي وَإِنِّي لأَسْتَغْفِرُ اللَّهَ فِي الْيَوْمِ مِائَةَ مَرَّةٍ)).",
+      "arabic": "وَقَالَ صلى الله عليه وسلم: إِنَّهُ لَيُغَانُ عَلَى قَلْبِي وَإِنِّي لأَسْتَغْفِرُ اللَّهَ فِي الْيَوْمِ مِائَةَ مَرَّةٍ.",
       "is_quran": false,
       "translations": {
         "id": "Rasulullah Shallallahu’alaihi wasallam bersabda: ‘Sesungguhnya hatiku lupa (tidak ingat kepada Allah) padahal sesungguhnya aku minta ampun kepadaNya dalam sehari seratus kali.”",
@@ -8976,7 +9653,7 @@
       "order": 1,
       "variant_group": null,
       "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
-      "arabic_full": "قَالَ صلى الله عليه وسلم مَنْ قَالَ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ فِي يَوْمٍ مِائَةَ مَرَّةٍ حُطَّتْ خَطَايَاهُ وَلَوْ كَانَتْ مِثْلَ زَبَدِ الْبَحْر)).",
+      "arabic_full": "قَالَ صلى الله عليه وسلم مَنْ قَالَ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ فِي يَوْمٍ مِائَةَ مَرَّةٍ حُطَّتْ خَطَايَاهُ وَلَوْ كَانَتْ مِثْلَ زَبَدِ الْبَحْر.",
       "is_quran": false,
       "translations": {
         "id": "Maha Suci Allah dan aku memujiNya",
@@ -9022,7 +9699,7 @@
       "order": 2,
       "variant_group": null,
       "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
-      "arabic_full": "وَقَالَ صلى الله عليه وسلم: ((مَنْ قَالَ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ عَشْرَ مِرَارٍ، كَانَ كَمَنْ أَعْتَقَ أَرْبَعَةَ أَنْفُسٍ مِنْ وَلَدِ إِسْمَاعِيلَ)).",
+      "arabic_full": "وَقَالَ صلى الله عليه وسلم: «مَنْ قَالَ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ عَشْرَ مِرَارٍ، كَانَ كَمَنْ أَعْتَقَ أَرْبَعَةَ أَنْفُسٍ مِنْ وَلَدِ إِسْمَاعِيلَ».",
       "is_quran": false,
       "translations": {
         "id": "Tidak ada Tuhan yang berhak disembah selain Allah Yang Maha Esa, tidak ada sekutu bagiNya. BagiNya kerajaan dan segala pujian. Dia-lah yang berkuasa atas segala sesuatu.",
@@ -9052,13 +9729,24 @@
       "virtue": null,
       "audio": {
         "file": "hisn_255.opus",
-        "segments": [],
+        "segments": [
+          [
+            5.0,
+            9.73
+          ],
+          [
+            9.73,
+            14.2
+          ]
+        ],
         "range": [
           5.0,
           14.2
         ]
       },
-      "phrase_breaks": [],
+      "phrase_breaks": [
+        53
+      ],
       "translations_from": {
         "id": "row:morning_13"
       }
@@ -9070,7 +9758,7 @@
       "order": 3,
       "variant_group": null,
       "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحانَ اللَّهِ الْعَظِيمِ",
-      "arabic_full": "وَقَالَ صلى الله عليه وسلم: ((كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحانَ اللَّهِ الْعَظِيمِ)).",
+      "arabic_full": "وَقَالَ صلى الله عليه وسلم: «كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحانَ اللَّهِ الْعَظِيمِ».",
       "is_quran": false,
       "translations": {
         "id": "",
@@ -9130,7 +9818,7 @@
       "order": 4,
       "variant_group": null,
       "arabic": "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلاَ إِلَهَ إِلاَّ اللَّهُ، وَاللَّهُ أَكْبَرُ",
-      "arabic_full": "وَقَالَ صلى الله عليه وسلم: ((لَأَنْ أَقُولَ سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلاَ إِلَهَ إِلاَّ اللَّهُ، وَاللَّهُ أَكْبَرُ، أَحَبُّ إِلَيَّ مِمَّا طَلَعَتْ عَلَيْهِ الشَّمسُ)).",
+      "arabic_full": "وَقَالَ صلى الله عليه وسلم: «لَأَنْ أَقُولَ سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلاَ إِلَهَ إِلاَّ اللَّهُ، وَاللَّهُ أَكْبَرُ، أَحَبُّ إِلَيَّ مِمَّا طَلَعَتْ عَلَيْهِ الشَّمسُ».",
       "is_quran": false,
       "translations": {
         "id": "Mahasuci Allah, segala puji bagi Allah, tidak ada sembahan yang hak selain Allah, dan Allah Mahabesar",
@@ -9185,7 +9873,7 @@
       "event": "tasbih",
       "order": 5,
       "variant_group": null,
-      "arabic": "وَقَالَ صلى الله عليه وسلم: ((أَيَعْجِزُ أَحَدُكُم أَنْ يَكْسِبَ كُلَّ يَوْمٍ أَلْفَ حَسَنَةٍ)) فَسَأَلَهُ سَائِلٌ مِنْ جُلَسَائِهِ كَيْفَ يَكْسِبُ أَحَدُنَا أَلْفَ حَسَنَةٍ؟ قَالَ: ((يُسَبِّحُ مِائَةَ تَسْبِيحَةٍ، فَيُكتَبُ لَهُ أَلْفُ حَسَنَةٍ أَوْ يُحَطُّ عَنْهُ أَلْفُ خَطِيئَةٍ)).",
+      "arabic": "وَقَالَ صلى الله عليه وسلم: أَيَعْجِزُ أَحَدُكُم أَنْ يَكْسِبَ كُلَّ يَوْمٍ أَلْفَ حَسَنَةٍ فَسَأَلَهُ سَائِلٌ مِنْ جُلَسَائِهِ كَيْفَ يَكْسِبُ أَحَدُنَا أَلْفَ حَسَنَةٍ؟ قَالَ: يُسَبِّحُ مِائَةَ تَسْبِيحَةٍ، فَيُكتَبُ لَهُ أَلْفُ حَسَنَةٍ أَوْ يُحَطُّ عَنْهُ أَلْفُ خَطِيئَةٍ.",
       "is_quran": false,
       "translations": {
         "id": "Rasulullah Shallallahu’alaihi wasallam bersabda: “Apakah seseorang di antara kamu tidak mampu mendapatkan seribu kebaikan tiap hari?” Salah seorang di antara yang duduk bertanya: “Bagaimana di antara kita bisa memperoleh seribu kebaikan (dalam sehari)?” Rasul bersabda: “Hendaklah dia membaca seratus tasbih, maka ditulis seribu kebaikan baginya atau seribu kejelekannya dihapus.”",
@@ -9215,14 +9903,14 @@
           ],
           [
             3.4,
+            9.69
+          ],
+          [
+            9.69,
             16.87
           ],
           [
             16.87,
-            18.21
-          ],
-          [
-            18.21,
             21.18
           ],
           [
@@ -9233,9 +9921,9 @@
       },
       "phrase_breaks": [
         28,
-        175,
-        182,
-        215
+        92,
+        171,
+        209
       ],
       "kind": "hadith"
     },
@@ -9246,7 +9934,7 @@
       "order": 6,
       "variant_group": null,
       "arabic": "سُبْحَانَ اللَّهِ الْعَظِيمِ وَبِحَمْدِهِ",
-      "arabic_full": "((مَنْ قَالَ: سُبْحَانَ اللَّهِ الْعَظِيمِ وَبِحَمْدِهِ غُرِسَتْ لَهُ نَخْلَةٌ فِي الْجَنَّةِ)).",
+      "arabic_full": "«مَنْ قَالَ: سُبْحَانَ اللَّهِ الْعَظِيمِ وَبِحَمْدِهِ غُرِسَتْ لَهُ نَخْلَةٌ فِي الْجَنَّةِ».",
       "is_quran": false,
       "translations": {
         "id": "",
@@ -9295,7 +9983,7 @@
       "order": 7,
       "variant_group": null,
       "arabic": "لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
-      "arabic_full": "وَقَالَ صلى الله عليه وسلم: ((يَا عَبْدَ اللَّهِ بْنَ قَيْسٍ أَلاَ أَدُلُّكَ عَلَى كَنْزٍ مِنْ كُنُوزِ الْجَنَّةِ))؟ فَقُلْتُ: بَلَى يَا رَسُولَ اللَّهِ، قَالَ: ((قُلْ لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ)).",
+      "arabic_full": "وَقَالَ صلى الله عليه وسلم: «يَا عَبْدَ اللَّهِ بْنَ قَيْسٍ أَلاَ أَدُلُّكَ عَلَى كَنْزٍ مِنْ كُنُوزِ الْجَنَّةِ»؟ فَقُلْتُ: بَلَى يَا رَسُولَ اللَّهِ، قَالَ: «قُلْ لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ».",
       "is_quran": false,
       "translations": {
         "id": "tidak ada daya serta kekuatan kecuali dari Allah",
@@ -9343,7 +10031,7 @@
       "event": "tasbih",
       "order": 8,
       "variant_group": null,
-      "arabic": "وَقَالَ صلى الله عليه وسلم: ((أَحَبُّ الْكَلاَمِ إِلَى اللَّهِ أَرْبَعٌ: سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلاَ إِلَهَ إِلاَّ اللَّهُ، وَاللَّهُ أَكْبَرُ، لاَ يَضُرُّكَ بِأَيِّهِنَّ بَدَأتَ)).",
+      "arabic": "وَقَالَ صلى الله عليه وسلم: أَحَبُّ الْكَلاَمِ إِلَى اللَّهِ أَرْبَعٌ: سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلاَ إِلَهَ إِلاَّ اللَّهُ، وَاللَّهُ أَكْبَرُ، لاَ يَضُرُّكَ بِأَيِّهِنَّ بَدَأتَ.",
       "is_quran": false,
       "translations": {
         "id": "Rasulullah Shallallahu’alaihi wasallam bersabda: “Perkataan yang paling disenangi oleh Allah adalah empat: Subhaanallaah, Alhamdulillaah, Laa ilaaha illallaah dan Allaahu akbar. Tidak mengapa bagimu untuk memulai yang mana di antara kalimat tersebut.”",
@@ -9399,10 +10087,10 @@
       },
       "phrase_breaks": [
         28,
-        73,
-        92,
-        113,
-        162
+        71,
+        90,
+        111,
+        160
       ],
       "kind": "hadith"
     },
@@ -9413,7 +10101,7 @@
       "order": 9,
       "variant_group": null,
       "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، اللَّهُ أَكْبَرُ كَبِيراً، وَالْحَمْدُ لِلَّهِ كَثِيراً، سُبْحَانَ اللَّهِ رَبِّ العَالَمِينَ، لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ الْعَزِيزِ الْحَكِيمِ اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَارْزُقْنِي",
-      "arabic_full": "جَاءَ أَعْرَابِيٌّ إِلَى رَسُولِ اللَّهِ صلى الله عليه وسلم فَقَالَ: عَلِّمْنِي كَلاماً أَقُولُهُ: قَالَ: ((قُلْ: لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، اللَّهُ أَكْبَرُ كَبِيراً، وَالْحَمْدُ لِلَّهِ كَثِيراً، سُبْحَانَ اللَّهِ رَبِّ العَالَمِينَ، لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ الْعَزِيزِ الْحَكِيمِ)) قَالَ: فَهَؤُلاَءِ لِرَبِّي، فَمَا لِي؟ قَالَ: ((قُلْ: اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَارْزُقْنِي)).",
+      "arabic_full": "جَاءَ أَعْرَابِيٌّ إِلَى رَسُولِ اللَّهِ صلى الله عليه وسلم فَقَالَ: عَلِّمْنِي كَلاماً أَقُولُهُ: قَالَ: «قُلْ: لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، اللَّهُ أَكْبَرُ كَبِيراً، وَالْحَمْدُ لِلَّهِ كَثِيراً، سُبْحَانَ اللَّهِ رَبِّ العَالَمِينَ، لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ الْعَزِيزِ الْحَكِيمِ» قَالَ: فَهَؤُلاَءِ لِرَبِّي، فَمَا لِي؟ قَالَ: «قُلْ: اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَارْزُقْنِي».",
       "is_quran": false,
       "translations": {
         "id": "Tidak ada Tuhan yang berhak disembah selain Allah Yang Maha Esa, tiada sekutu bagiNya. Allah Maha Besar. Segala puji bagi Allah yang banyak. Maha Suci Allah, Tuhan sekalian alam dan tiada kekuatan kecuali dengan pertolongan Allah Yang Maha Mulia lagi Maha Bijaksana. Ya Allah! Ampunilah aku, belas kasihanilah aku, berilah petunjuk kepadaku dan berilah rezeki kepadaku.",
@@ -9443,6 +10131,22 @@
         "segments": [
           [
             11.28,
+            16.52
+          ],
+          [
+            16.52,
+            19.28
+          ],
+          [
+            19.28,
+            22.37
+          ],
+          [
+            22.37,
+            25.93
+          ],
+          [
+            25.93,
             30.83
           ],
           [
@@ -9456,6 +10160,10 @@
         ]
       },
       "phrase_breaks": [
+        53,
+        80,
+        110,
+        148,
         212
       ]
     },
@@ -9465,13 +10173,18 @@
       "event": "tasbih",
       "order": 10,
       "variant_group": null,
-      "arabic": "كَانَ الرَّجُلُ إِذَا أَسْلَمَ عَلَّمَهُ النَّبيُّ صلى الله عليه وسلم الصَّلاَةَ ثُمَّ أَمَرَهُ أَنْ يَدْعُوَ بِهَؤُلاَءِ الْكَلِمَاتِ: ((اللَّهُمَّ اغْفِرِ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَعَافِنِي وَارْزُقْنِي)).",
+      "arabic": "اللَّهُمَّ اغْفِرِ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَعَافِنِي وَارْزُقْنِي",
+      "arabic_full": "كَانَ الرَّجُلُ إِذَا أَسْلَمَ عَلَّمَهُ النَّبيُّ صلى الله عليه وسلم الصَّلاَةَ ثُمَّ أَمَرَهُ أَنْ يَدْعُوَ بِهَؤُلاَءِ الْكَلِمَاتِ: «اللَّهُمَّ اغْفِرِ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَعَافِنِي وَارْزُقْنِي».",
       "is_quran": false,
       "translations": {
+        "id": "Ya Allah, ampunilah aku, belas kasihanilah aku, berilah petunjuk kepadaku, melindungi (dari apa yang tidak kuinginkan) dan berilah rezeki kepadaku.",
+        "en": "O Allah, forgive me, have mercy upon me, guide me, give me health and grant me sustenance."
+      },
+      "translations_full": {
         "id": "Seorang laki-laki apabila masuk Islam, Nabi Shallallahu’alaihi wasallam mengajarinya shalat, kemudian beliau memerintahkan agar berdoa dengan kalimat ini: ‘Ya Allah, ampunilah aku, belas kasihanilah aku, berilah petunjuk kepadaku, melindungi (dari apa yang tidak kuinginkan) dan berilah rezeki kepadaku.”",
         "en": "Tariq Al-AshjaAAee said: ‘When someone would embrace Islam, the Prophet would teach him how to perform prayer and then order him to supplicate with the following words: (O Allah, forgive me, have mercy upon me, guide me, give me health and grant me sustenance.)"
       },
-      "transliteration": "",
+      "transliteration": "Allāhummaghfiri lī, warhamnī, wahdinī, wa'āfinī warzuqnī",
       "count": null,
       "sources": [
         {
@@ -9498,11 +10211,7 @@
         "file": "hisn_263.opus",
         "segments": [
           [
-            0.71,
-            10.66
-          ],
-          [
-            10.66,
+            11.06,
             12.54
           ],
           [
@@ -9519,15 +10228,14 @@
           ]
         ],
         "range": [
-          0.71,
+          11.06,
           18.07
         ]
       },
       "phrase_breaks": [
-        136,
-        162,
-        176,
-        188
+        24,
+        38,
+        50
       ]
     },
     {
@@ -9626,13 +10334,23 @@
           ],
           [
             7.14,
+            10.52
+          ],
+          [
+            10.52,
+            12.28
+          ],
+          [
+            12.28,
             17.87
           ]
         ]
       },
       "phrase_breaks": [
         19,
-        42
+        42,
+        60,
+        72
       ]
     },
     {
@@ -9641,7 +10359,7 @@
       "event": "protection",
       "order": 1,
       "variant_group": null,
-      "arabic": "((مَنْ حَفِظَ عَشْرَ آيَاتٍ مِنْ أَوَّلِ سُورَةِ الْكَهْفِ عُصِمَ مِنَ الدَّجَّالِ))، وَالْاسْتِعَاذَةُ بِاللَّهِ مِنْ فِتْنَتِهِ عَقِبَ التَّشَهُّدِ الْأَخِيرِ مِنْ كُلِّ صَلاَةٍ.",
+      "arabic": "مَنْ حَفِظَ عَشْرَ آيَاتٍ مِنْ أَوَّلِ سُورَةِ الْكَهْفِ عُصِمَ مِنَ الدَّجَّالِ، وَالْاسْتِعَاذَةُ بِاللَّهِ مِنْ فِتْنَتِهِ عَقِبَ التَّشَهُّدِ الْأَخِيرِ مِنْ كُلِّ صَلاَةٍ.",
       "is_quran": false,
       "translations": {
         "id": "Barangsiapa yang hafal sepuluh ayat dari Permulaan Surat Al Kahfi, maka terpelihara dari (gangguan) dajjal. Begitu juga minta perlindungan kepada Allah dari fitnah dajjal Setelah Tasyahud Ahir dari setiap shalat.",
@@ -9680,7 +10398,7 @@
         ]
       },
       "phrase_breaks": [
-        86
+        82
       ],
       "kind": "hadith"
     },
@@ -9742,7 +10460,7 @@
       "event": "travel",
       "order": 1,
       "variant_group": null,
-      "arabic": "بِسْمِ اللَّهِ، وَالْحَمْدُ للَّهِ ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ﴾، ((الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَكَ اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي؛ فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ",
+      "arabic": "بِسْمِ اللَّهِ، وَالْحَمْدُ للَّهِ ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ﴾، الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَكَ اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي؛ فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ",
       "is_quran": true,
       "translations": {
         "id": "Dengan nama Allah, segala puji bagi Allah, Maha Suci Tuhan yang menundukkan kendaraan ini untuk kami, padahal kami sebelumnya tidak mampu menguasainya. Dan sesungguhnya kami akan kembali kepada Tuhan kami (di hari Kiamat). Segala puji bagi Allah (3x), Maha Suci Engkau, ya Allah! Sesungguhnya aku menganiaya diriku, maka ampunilah aku. Sesungguhnya tidak ada yang mengampuni dosa-dosa kecuali Engkau.",
@@ -9824,13 +10542,13 @@
         35,
         105,
         146,
-        167,
-        186,
-        205,
-        223,
-        241,
-        259,
-        321
+        165,
+        184,
+        203,
+        221,
+        239,
+        257,
+        319
       ]
     },
     {
@@ -9839,13 +10557,18 @@
       "event": "travel",
       "order": 2,
       "variant_group": null,
-      "arabic": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ۝ وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ﴾ ((اللَّهُمَّ إِنّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا البِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَليفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ))، وإذا رَجَعَ قَالَهُنَّ وَزَادَ فِيهِنَّ: ((آيِبُونَ، تائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ)).",
+      "arabic": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ۝ وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ﴾ اللَّهُمَّ إِنّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا البِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَليفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ",
+      "arabic_full": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ۝ وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ﴾ «اللَّهُمَّ إِنّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا البِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَليفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ»، وإذا رَجَعَ قَالَهُنَّ وَزَادَ فِيهِنَّ: «آيِبُونَ، تائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ».",
       "is_quran": true,
       "translations": {
+        "id": "Allah Maha Besar (3x). Maha Suci Tuhan yang menundukkan kendaraan ini untuk kami, sedang sebelumnya kami tidak mampu. Dan sesungguhnya kami akan kembali kepada Tuhan kami (di hari Kiamat). Ya Allah! Sesungguhnya kami memohon kebaikan dan taqwa dalam bepergian ini, kami mohon perbuatan yang meridhakanMu. Ya Allah! Permudahlah perjalanan kami ini, dan dekatkan jaraknya bagi kami. Ya Allah! Engkaulah teman dalam bepergian dan yang mengurusi keluarga(ku). Ya Allah! Sesungguhnya aku berlindung kepada-Mu dari kelelahan dalam bepergian, pemandangan yang menyedihkan dan perubahan yang jelek dalam harta dan keluarga.",
+        "en": "Allah is the greatest, Allah is the greatest, Allah is the greatest, How perfect He is, The One Who has placed this (transport) at our service, and we ourselves would not have been capable of that, and to our Lord is our final destiny. O Allah, we ask You for birr and taqwa in this journey of ours, and we ask You for deeds which please You. O Allah, facilitate our journey and let us cover it’s distance quickly. O Allah, You are The Companion on the journey and The Successor over the family, O Allah, I take refuge with You from the difficulties of travel, from having a change of hearts and being in a bad predicament, and I take refuge in You from an ill fated outcome with wealth and family."
+      },
+      "translations_full": {
         "id": "“Allah Maha Besar (3x). Maha Suci Tuhan yang menundukkan kendaraan ini untuk kami, sedang sebelumnya kami tidak mampu. Dan sesungguhnya kami akan kembali kepada Tuhan kami (di hari Kiamat). Ya Allah! Sesungguhnya kami memohon kebaikan dan taqwa dalam bepergian ini, kami mohon perbuatan yang meridhakanMu. Ya Allah! Permudahlah perjalanan kami ini, dan dekatkan jaraknya bagi kami. Ya Allah! Engkaulah teman dalam bepergian dan yang mengurusi keluarga(ku). Ya Allah! Sesungguhnya aku berlindung kepada-Mu dari kelelahan dalam bepergian, pemandangan yang menyedihkan dan perubahan yang jelek dalam harta dan keluarga.” Apabila kembali, doa di atas dibaca, dan ditambah: “Kami kembali dengan bertaubat, tetap beribadah dan selalu memuji kepada Tuhan kami.”",
         "en": "(Allah is the greatest, Allah is the greatest, Allah is the greatest, How perfect He is, The One Who has placed this (transport) at our service, and we ourselves would not have been capable of that, and to our Lord is our final destiny. O Allah, we ask You for birr and taqwa in this journey of ours, and we ask You for deeds which please You. O Allah, facilitate our journey and let us cover it’s distance quickly. O Allah, You are The Companion on the journey and The Successor over the family, O Allah, I take refuge with You from the difficulties of travel, from having a change of hearts and being in a bad predicament, and I take refuge in You from an ill fated outcome with wealth and family.)(birr and taqwa: two comprehensive terms which individually, refer to all good actions and obedience i.e. performing the commanded actions and avoiding the prohibited actions. When combined together, birr refers to doing those actions which have been commanded and taqwa refers to avoiding those actions which have been prohibited.)(A successor: one who succeeds another due to the latter’s absence or death. This is the correct meaning of the word khaleefah; thus, it is incorrect to believe that Adam is the khaleefah (vicegerent, as is commonly translated) of Allah on earth because Allah is never absent, and will never die. This supplication proves the correct understanding of this term and shows that Allah succeeds us and guards whom we leave behind when we die or are absent.)(upon returning the same supplication is recited with the following addition: (We return, repent, worship and praise our Lord.))"
       },
-      "transliteration": "",
+      "transliteration": "Allāhu akbar, Allāhu akbar, Allāhu akbar, subhānalladzī sakhkhara lanā hādzā wamā kunnā lahu muqrinīn wa innā ilā rabbinā lamunqalibūnallāhumma innā nas'aluka fī safarinā hādzal-birra wat-taqwā, waminal-'amali mā tardhā, Allāhumma hawwin 'alainā safaranā hādzā wathwi 'annā bu'dah, Allāhumma antash-shāhibu fis-safar, wal-khalīfatu fil-ahl, Allāhumma innī a'ūdzu bika min wa'tsā'is-safar, wakābatil-manzhar, wasū'il-munqalabi fil-māli wal-ahl",
       "count": null,
       "sources": [
         {
@@ -9905,46 +10628,27 @@
           ],
           [
             53.08,
-            57.43
-          ],
-          [
-            57.43,
-            61.98
-          ],
-          [
-            61.98,
-            63.61
-          ],
-          [
-            63.61,
-            65.79
-          ],
-          [
-            65.79,
-            68.44
+            56.59
           ]
         ],
         "range": [
           6.82,
-          68.44
+          56.59
         ]
       },
       "phrase_breaks": [
         54,
         125,
         165,
-        237,
-        267,
-        337,
-        381,
-        410,
-        467,
-        490,
-        540,
-        581,
-        593,
-        616
-      ]
+        235,
+        265,
+        335,
+        379,
+        408,
+        465,
+        488
+      ],
+      "footnote": "وإذا رَجَعَ قَالَهُنَّ وَزَادَ فِيهِنَّ: آيِبُونَ، تائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ"
     },
     {
       "id": "travel_03",
@@ -10211,7 +10915,7 @@
       "event": "travel",
       "order": 8,
       "variant_group": null,
-      "arabic": "قَالَ جَابِرٌ رضي الله عنه: ((كُنَّا إِذَا صَعَدْنَا كَبَّرْنَا، وَإِذَا نَزَلْنَا سَبَّحْنَا)).",
+      "arabic": "قَالَ جَابِرٌ رضي الله عنه: كُنَّا إِذَا صَعَدْنَا كَبَّرْنَا، وَإِذَا نَزَلْنَا سَبَّحْنَا.",
       "is_quran": false,
       "translations": {
         "id": "Dari Jabir Radhiallahu’anhu, dia berkata: “Kami apabila berjalan naik, membaca takbir, dan apabila kami turun, membaca tasbih.”",
@@ -10255,7 +10959,7 @@
       },
       "phrase_breaks": [
         28,
-        65
+        63
       ],
       "kind": "hadith"
     },
@@ -10360,8 +11064,8 @@
       "event": "travel",
       "order": 11,
       "variant_group": null,
-      "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنا حَامِدُونَ، صَدَقَ اللَّهُ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزابَ وَحْدَهُ))",
-      "arabic_full": "((يُكَبِّرُ عَلَى كُلِّ شَرَفٍ ثَلاَثَ تَكْبِيرَاتٍ ثُمَّ يَقُولُ: لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنا حَامِدُونَ، صَدَقَ اللَّهُ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزابَ وَحْدَهُ)).",
+      "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنا حَامِدُونَ، صَدَقَ اللَّهُ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزابَ وَحْدَهُ",
+      "arabic_full": "«يُكَبِّرُ عَلَى كُلِّ شَرَفٍ ثَلاَثَ تَكْبِيرَاتٍ ثُمَّ يَقُولُ: لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنا حَامِدُونَ، صَدَقَ اللَّهُ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزابَ وَحْدَهُ».",
       "is_quran": false,
       "translations": {
         "id": "Tiada Tuhan yang berhak disembah selain Allah Yang Maha Esa, tiada sekutu bagiNya. Bagi-Nya kerajaan dan pujaan. Dia-lah Yang Mahakuasa atas segala sesuatu. Kami kembali dengan bertaubat, beribadah dan memuji kepada Tuhan kami. Allah telah menepati janjiNya, membela hambaNya (Muhammad) dan mengalahkan golongan musuh dengan sendirian",
@@ -10433,7 +11137,7 @@
       "order": 12,
       "variant_group": null,
       "arabic": "الْحَمْدُ لِلَّهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ",
-      "arabic_full": "كَانَ النَّبِيُّ صلى الله عليه وسلم إِذَا أَتَاهُ الْأَمْرُ يَسُرُّهُ قَالَ: ((الْحَمْدُ لِلَّهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ)) وَإِذَا أَتَاهُ الْأَمْرُ يَكْرَهُهُ قَالَ: ((الْحَمْدُ لِلَّهِ عَلَى كُلِّ حَالٍ)).",
+      "arabic_full": "كَانَ النَّبِيُّ صلى الله عليه وسلم إِذَا أَتَاهُ الْأَمْرُ يَسُرُّهُ قَالَ: «الْحَمْدُ لِلَّهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ» وَإِذَا أَتَاهُ الْأَمْرُ يَكْرَهُهُ قَالَ: «الْحَمْدُ لِلَّهِ عَلَى كُلِّ حَالٍ».",
       "is_quran": false,
       "translations": {
         "id": "Segala puji bagi Allah yang dengan nikmatNya segala amal shalih sempur-na.",
@@ -10483,7 +11187,7 @@
       "order": 13,
       "variant_group": null,
       "arabic": "الْحَمْدُ لِلَّهِ عَلَى كُلِّ حَالٍ",
-      "arabic_full": "كَانَ النَّبِيُّ صلى الله عليه وسلم إِذَا أَتَاهُ الْأَمْرُ يَسُرُّهُ قَالَ: ((الْحَمْدُ لِلَّهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ)) وَإِذَا أَتَاهُ الْأَمْرُ يَكْرَهُهُ قَالَ: ((الْحَمْدُ لِلَّهِ عَلَى كُلِّ حَالٍ)).",
+      "arabic_full": "كَانَ النَّبِيُّ صلى الله عليه وسلم إِذَا أَتَاهُ الْأَمْرُ يَسُرُّهُ قَالَ: «الْحَمْدُ لِلَّهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ» وَإِذَا أَتَاهُ الْأَمْرُ يَكْرَهُهُ قَالَ: «الْحَمْدُ لِلَّهِ عَلَى كُلِّ حَالٍ».",
       "is_quran": false,
       "translations": {
         "id": "Segala puji bagi Allah, atas segala keadaan.",
@@ -11073,7 +11777,7 @@
       "order": 2,
       "variant_group": null,
       "arabic": "أَسْأَلُ اللَّهَ الْعَظيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفيَكَ",
-      "arabic_full": "((أَسْأَلُ اللَّهَ الْعَظيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفيَكَ)) (سبع مرات).",
+      "arabic_full": "«أَسْأَلُ اللَّهَ الْعَظيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفيَكَ» (سبع مرات).",
       "is_quran": false,
       "translations": {
         "id": "Aku mohon kepada Allah Yang Maha Agung, Tuhan yang menguasai arasy yang agung, agar menyembuhkan penyakitmu",
@@ -11114,7 +11818,7 @@
       "event": "illness",
       "order": 3,
       "variant_group": null,
-      "arabic": "قَالَ النَّبِيُّ صلى الله عليه وسلم: ((إِذَا عَادَ الرَّجُلُ أَخَاهُ الْمُسْلِمَ مَشَى فِي خِرَافَةِ الْجَنَّةِ حَتَّى يَجْلِسَ، فَإِذَا جَلَسَ غَمَرَتْهُ الرَّحْمَةُ، فَإِنْ كَانَ غُدْوَةً صَلَّى عَلَيْهِ سَبْعُونَ أَلْفَ مَلَكٍ حَتَّى يُمْسِيَ، وَإِنْ كَانَ مَسَاءً صَلَّى عَلَيْهِ سَبْعُونَ أَلْفَ مَلَكٍ حَتَّى يُصْبِحَ)).",
+      "arabic": "قَالَ النَّبِيُّ صلى الله عليه وسلم: إِذَا عَادَ الرَّجُلُ أَخَاهُ الْمُسْلِمَ مَشَى فِي خِرَافَةِ الْجَنَّةِ حَتَّى يَجْلِسَ، فَإِذَا جَلَسَ غَمَرَتْهُ الرَّحْمَةُ، فَإِنْ كَانَ غُدْوَةً صَلَّى عَلَيْهِ سَبْعُونَ أَلْفَ مَلَكٍ حَتَّى يُمْسِيَ، وَإِنْ كَانَ مَسَاءً صَلَّى عَلَيْهِ سَبْعُونَ أَلْفَ مَلَكٍ حَتَّى يُصْبِحَ.",
       "is_quran": false,
       "translations": {
         "id": "Rasulullah Shallallahu’alaihi wasallam bersabda: “Apabila seorang laki-laki berkunjung kepada saudaranya yang muslim, maka seakan-akan dia berjalan di kebun Surga hingga duduk. Apabila sudah duduk, maka dituruni rahmat dengan deras. Apabila berkunjung di pagi hari, maka tujuh puluh ribu malaikat akan mendoakannya, agar mendapat rahmat hingga sore. Apabila berkunjung di sore hari, maka tujuh puluh ribu malaikat akan mendoakannya agar diberi rahmat hingga pagi.”",
@@ -11183,9 +11887,9 @@
       },
       "phrase_breaks": [
         37,
-        129,
-        168,
-        247
+        127,
+        166,
+        245
       ],
       "kind": "hadith"
     },
@@ -11253,7 +11957,7 @@
       "order": 5,
       "variant_group": null,
       "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ إِنَّ لِلْمَوْتِ سَكَرَاتٍ",
-      "arabic_full": "((جَعَلَ النَّبِيُّ صلى الله عليه وسلم عِنْدَ مَوْتِهِ يُدْخِلُ يَدَيْهِ فِي الْمَاءِ فَيَمْسَحُ بِهِمَا وَجْهَهُ، وَيَقُولُ: لاَ إِلَهَ إِلاَّ اللَّهُ إِنَّ لِلْمَوْتِ سَكَرَاتٍ)).",
+      "arabic_full": "«جَعَلَ النَّبِيُّ صلى الله عليه وسلم عِنْدَ مَوْتِهِ يُدْخِلُ يَدَيْهِ فِي الْمَاءِ فَيَمْسَحُ بِهِمَا وَجْهَهُ، وَيَقُولُ: لاَ إِلَهَ إِلاَّ اللَّهُ إِنَّ لِلْمَوْتِ سَكَرَاتٍ».",
       "is_quran": false,
       "translations": {
         "id": "Tiada Tuhan yang berhak disembah selain Allah, sesungguhnya mati itu mempunyai sekarat.",
@@ -12013,7 +12717,7 @@
       "order": 5,
       "variant_group": null,
       "arabic": "اللَّهُ أَكْبَرُ، اللَّهُ أَعَزُّ مِنْ خَلْقِهِ جَمِيعاً، اللَّهُ أَعَزُّ مِمَّا أَخَافُ وَأَحْذَرُ، أَعُوذُ بِاللَّهِ الَّذِي لاَ إِلَهَ إِلاَّ هُوَ، الْمُمْسِكِ السَّمَوَاتِ السَّبْعِ أَنْ يَقَعْنَ عَلَى الْأَرْضِ إِلاَّ بِإِذْنِهِ، مِنْ شَرِّ عَبْدِكَ فُلاَنٍ، وَجُنُودِهِ وَأَتْبَاعِهِ وَأَشْيَاعِهِ، مِنْ الْجِنِّ وَالإِنْسِ، اللَّهُمَّ كُنْ لِي جَاراً مِنْ شَرِّهِمْ، جَلَّ ثَنَاؤُكَ وَعَزَّ جَارُكَ، وَتَبَارَكَ اسْمُكَ، وَلاَ إِلَهَ غَيْرُكَ",
-      "arabic_full": "((اللَّهُ أَكْبَرُ، اللَّهُ أَعَزُّ مِنْ خَلْقِهِ جَمِيعاً، اللَّهُ أَعَزُّ مِمَّا أَخَافُ وَأَحْذَرُ، أَعُوذُ بِاللَّهِ الَّذِي لاَ إِلَهَ إِلاَّ هُوَ، الْمُمْسِكِ السَّمَوَاتِ السَّبْعِ أَنْ يَقَعْنَ عَلَى الْأَرْضِ إِلاَّ بِإِذْنِهِ، مِنْ شَرِّ عَبْدِكَ فُلاَنٍ، وَجُنُودِهِ وَأَتْبَاعِهِ وَأَشْيَاعِهِ، مِنْ الْجِنِّ وَالإِنْسِ، اللَّهُمَّ كُنْ لِي جَاراً مِنْ شَرِّهِمْ، جَلَّ ثَنَاؤُكَ وَعَزَّ جَارُكَ، وَتَبَارَكَ اسْمُكَ، وَلاَ إِلَهَ غَيْرُكَ)) (ثلاثَ مرَّاتٍ).",
+      "arabic_full": "«اللَّهُ أَكْبَرُ، اللَّهُ أَعَزُّ مِنْ خَلْقِهِ جَمِيعاً، اللَّهُ أَعَزُّ مِمَّا أَخَافُ وَأَحْذَرُ، أَعُوذُ بِاللَّهِ الَّذِي لاَ إِلَهَ إِلاَّ هُوَ، الْمُمْسِكِ السَّمَوَاتِ السَّبْعِ أَنْ يَقَعْنَ عَلَى الْأَرْضِ إِلاَّ بِإِذْنِهِ، مِنْ شَرِّ عَبْدِكَ فُلاَنٍ، وَجُنُودِهِ وَأَتْبَاعِهِ وَأَشْيَاعِهِ، مِنْ الْجِنِّ وَالإِنْسِ، اللَّهُمَّ كُنْ لِي جَاراً مِنْ شَرِّهِمْ، جَلَّ ثَنَاؤُكَ وَعَزَّ جَارُكَ، وَتَبَارَكَ اسْمُكَ، وَلاَ إِلَهَ غَيْرُكَ» (ثلاثَ مرَّاتٍ).",
       "is_quran": false,
       "translations": {
         "id": "Allah Maha Besar. Allah Maha Perkasa dari segala makhlukNya. Allah Maha Perkasa dari apa yang aku takutkan dan khawatirkan. Aku berlindung kepada Allah, yang tiada Tuhan yang berhak disembah selain Dia, yang menahan tujuh langit agar tidak menjatuhi bumi kecuali dengan izinNya, dari kejahatan hambaMu Fulan, serta para pembatunya, pengikutnya dan pendukungnya, dari jenis jin dan manusia. Ya Allah, jadilah Engkau pelindungku dari kejahatan mereka. Agunglah pujiMu, kuatlah perlindunganMu dan Maha Suci asma-Mu. Tiada Tuhan yang berhak disembah selain Engkau.",
@@ -12055,6 +12759,10 @@
           ],
           [
             12.22,
+            17.93
+          ],
+          [
+            17.93,
             24.54
           ],
           [
@@ -12095,6 +12803,7 @@
         18,
         58,
         101,
+        151,
         235,
         264,
         305,
@@ -12402,7 +13111,7 @@
       "order": 2,
       "variant_group": null,
       "arabic": "آمَنْتُ بِاللَّهِ وَرُسُلِهِ",
-      "arabic_full": "((يَقُولُ: ((آمَنْتُ بِاللَّهِ وَرُسُلِهِ)).",
+      "arabic_full": "يَقُولُ: «آمَنْتُ بِاللَّهِ وَرُسُلِهِ».",
       "is_quran": false,
       "translations": {
         "id": "Aku beriman kepada Allah dan kebenaran para rasul yang diutus oleh-Nya.",
@@ -12443,7 +13152,7 @@
       "order": 3,
       "variant_group": null,
       "arabic": "هُوَ الْأوَّلُ وَالْآخِرُ وَالظّاهِرُ وَالْباطِنُ وَهُوَ بِكُلِّ شَيْءٍ عَلِيمٌ",
-      "arabic_full": "((يَقْرَأُ قَوْلَهُ تَعَالَى: ﴿هُوَ الْأوَّلُ وَالْآخِرُ وَالظّاهِرُ وَالْباطِنُ وَهُوَ بِكُلِّ شَيْءٍ عَلِيمٌ﴾)).",
+      "arabic_full": "«يَقْرَأُ قَوْلَهُ تَعَالَى: ﴿هُوَ الْأوَّلُ وَالْآخِرُ وَالظّاهِرُ وَالْباطِنُ وَهُوَ بِكُلِّ شَيْءٍ عَلِيمٌ﴾».",
       "is_quran": true,
       "translations": {
         "id": "Dia-lah yang Awal (Allah telah ada sebelum segala sesuatu ada), yang Akhir (Di saat segala sesuatu telah hancur, Allah masih tetap kekal), yang dhahir (Dia-lah yang nyata, sebab banyak bukti yang menyatakan adanya Allah), yang Bathin (tidak ada sesuatu yang bisa menghalangiNya. Allah lebih dekat kepada hambaNya daripada mereka pada dirinya). Dia-lah Yang Maha Mengetahui atas segala sesuatu.",
@@ -12485,7 +13194,7 @@
       "order": 4,
       "variant_group": null,
       "arabic": "أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ",
-      "arabic_full": "((أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ، وَاتْفُلْ عَلَى يَسَارِكَ (ثلاثاً))).",
+      "arabic_full": "«أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ، وَاتْفُلْ عَلَى يَسَارِكَ (ثلاثاً)».",
       "is_quran": false,
       "translations": {
         "id": "aku berlindung kepada Allah dari godaan syaitan yang terkutuk",
@@ -12986,7 +13695,7 @@
       "order": 5,
       "variant_group": null,
       "arabic": "بِسْمِ اللَّهِ",
-      "arabic_full": "((ضَعْ يَدَكَ عَلَى الَّذِي تَألَّمَ مِنْ جَسَدِكَ وَقُلْ: بِسْمِ اللَّهِ، ثَلاَثاً، وَقُلْ سَبْعَ مَرَّاتٍ: أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ)).",
+      "arabic_full": "«ضَعْ يَدَكَ عَلَى الَّذِي تَألَّمَ مِنْ جَسَدِكَ وَقُلْ: بِسْمِ اللَّهِ، ثَلاَثاً، وَقُلْ سَبْعَ مَرَّاتٍ: أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ».",
       "is_quran": false,
       "translations": {
         "id": "Dengan nama Allah.",
@@ -13031,7 +13740,7 @@
       "order": 6,
       "variant_group": null,
       "arabic": "أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
-      "arabic_full": "((ضَعْ يَدَكَ عَلَى الَّذِي تَألَّمَ مِنْ جَسَدِكَ وَقُلْ: بِسْمِ اللَّهِ، ثَلاَثاً، وَقُلْ سَبْعَ مَرَّاتٍ: أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ)).",
+      "arabic_full": "«ضَعْ يَدَكَ عَلَى الَّذِي تَألَّمَ مِنْ جَسَدِكَ وَقُلْ: بِسْمِ اللَّهِ، ثَلاَثاً، وَقُلْ سَبْعَ مَرَّاتٍ: أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ».",
       "is_quran": false,
       "translations": {
         "id": "Aku berlindung kepada Allah dan kekuasaanNya dari kejahatan sesuatu yang aku jumpai dan yang aku takuti.",
@@ -13183,9 +13892,14 @@
       "event": "istikharah",
       "order": 1,
       "variant_group": null,
-      "arabic": "قَالَ جَابرُ بْنُ عَبْدِ اللَّهِ رَضِيَ اللَّهُ عَنْهُمَا: كَانَ رسُولُ اللَّهِ صلى الله عليه وسلم يُعَلِّمُنَا الْاسْتِخَارَةَ فِي الْأُمُورِ كُلِّهَا كَمَا يُعَلِّمُنَا السُّورَةَ مِنَ الْقُرْآنِ، يَقُولُ: ((إِذَا هَمَّ أَحَدُكُمْ بِالْأَمْرِ فَلْيَرْكَعْ رَكْعَتَيْنِ مِنْ غَيْرِ الْفَرِيضَةِ، ثُمَّ لْيَقُلْ: اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ العَظِيمِ؛ فَإِنَّكَ تَقْدِرُ وَلاَ أَقْدِرُ، وَتَعْلَمُ وَلاَ أَعْلَمُ، وَأَنْتَ عَلاَّمُ الغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الأمْرَ - وَيُسَمِّي حَاجَتَهُ - خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي – أَوْ قَالَ: عَاجِلِهِ وَآجِلِهِ - فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي – أَوْ قَالَ: عَاجِلِهِ وَآجِلِهِ – فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ، ثُمَّ أَرْضِنِي بِهِ)).وَمَا نَدِمَ مَنِ اسْتَخَارَ الْخَالِقَ، وَشَاوَرَ الْمَخْلُوقِينَ الْمُؤْمِنِينَ وَتَثَبَّتَ فِي أَمْرِهِ، فَقَدْ قَالَ اللَّه تعالى: ﴿وَشاوِرْهُمْ فِي الْأَمْرِ فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى اللَّهِ﴾.",
-      "is_quran": true,
+      "arabic": "اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ العَظِيمِ؛ فَإِنَّكَ تَقْدِرُ وَلاَ أَقْدِرُ، وَتَعْلَمُ وَلاَ أَعْلَمُ، وَأَنْتَ عَلاَّمُ الغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الأمْرَ - وَيُسَمِّي حَاجَتَهُ - خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي – أَوْ قَالَ: عَاجِلِهِ وَآجِلِهِ - فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي – أَوْ قَالَ: عَاجِلِهِ وَآجِلِهِ – فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ، ثُمَّ أَرْضِنِي بِهِ",
+      "arabic_full": "قَالَ جَابرُ بْنُ عَبْدِ اللَّهِ رَضِيَ اللَّهُ عَنْهُمَا: كَانَ رسُولُ اللَّهِ صلى الله عليه وسلم يُعَلِّمُنَا الْاسْتِخَارَةَ فِي الْأُمُورِ كُلِّهَا كَمَا يُعَلِّمُنَا السُّورَةَ مِنَ الْقُرْآنِ، يَقُولُ: «إِذَا هَمَّ أَحَدُكُمْ بِالْأَمْرِ فَلْيَرْكَعْ رَكْعَتَيْنِ مِنْ غَيْرِ الْفَرِيضَةِ، ثُمَّ لْيَقُلْ: اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ العَظِيمِ؛ فَإِنَّكَ تَقْدِرُ وَلاَ أَقْدِرُ، وَتَعْلَمُ وَلاَ أَعْلَمُ، وَأَنْتَ عَلاَّمُ الغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الأمْرَ - وَيُسَمِّي حَاجَتَهُ - خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي – أَوْ قَالَ: عَاجِلِهِ وَآجِلِهِ - فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي – أَوْ قَالَ: عَاجِلِهِ وَآجِلِهِ – فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ، ثُمَّ أَرْضِنِي بِهِ». وَمَا نَدِمَ مَنِ اسْتَخَارَ الْخَالِقَ، وَشَاوَرَ الْمَخْلُوقِينَ الْمُؤْمِنِينَ وَتَثَبَّتَ فِي أَمْرِهِ، فَقَدْ قَالَ اللَّه تعالى: ﴿وَشاوِرْهُمْ فِي الْأَمْرِ فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى اللَّهِ﴾.",
+      "is_quran": false,
       "translations": {
+        "id": "Ya Allah, sesungguhnya aku meminta pilihan yang tepat kepadaMu dengan ilmu pengetahuanMu dan aku mohon kekuasaanMu (untuk mengatasi persoalanku) dengan kemahakuasaanMu. Aku mohon kepadaMu sesuatu dari anugerahMu Yang Maha Agung, sesungguhnya Engkau Mahakuasa, sedang aku tidak kuasa, Engkau mengetahui, sedang aku tidak mengetahuinya dan Engkau adalah Maha Mengetahui hal yang ghaib. Ya Allah, apabila Engkau mengetahui bahwa urusan ini (orang yang mempunyai hajat hendaknya menyebut persoalannya) lebih baik dalam agamaku, dan akibatnya terhadap diriku atau -Nabi Shallallahu’alaihi wasallam bersabda: …di dunia atau akhirat- sukseskanlah untukku, mudahkan jalannya, kemudian berilah berkah. Akan tetapi apabila Engkau mengetahui bahwa persoalan ini lebih berbahaya bagiku dalam agama, perekonomian dan akibatnya kepada diriku, maka singkirkan persoalan tersebut, dan jauhkan aku daripadanya, takdirkan kebaikan untukku di mana saja kebaikan itu berada, kemudian berilah kerelaanMu kepadaku.",
+        "en": "O Allah, I seek Your counsel by Your knowledge and by Your power I seek strength and I ask You from Your immense favour, for verily You are able while I am not and verily You know while I do not and You are the Knower of the unseen. O Allah, if You know this affair -and here he mentions his need- to be good for me in relation to my religion, my life, and end, then decree and facilitate it for me, and bless me with it, and if You know this affair to be ill for me towards my religion, my life, and end, then remove it from me and remove me from it, and decree for me what is good wherever it be and make me satisfied with such."
+      },
+      "translations_full": {
         "id": "Jabir bin Abdillah Radhiallahu’anhu berkata: Adalah Rasulullah Shallallahu’alaihi wasallam mengajari kami shalat Istikharah untuk memutuskan segala sesuatu, sebagaimana mengajari surah Al-Quran. Beliau bersabda: “Apabila seseorang di antara kamu mempunyai rencana untuk mengerjakan sesuatu, hendaknya melakukan shalat sunnah (Istikharah) dua rakaat, kemudian bacalah doa ini: “Ya Allah, sesungguhnya aku meminta pilihan yang tepat kepadaMu dengan ilmu pengetahuanMu dan aku mohon kekuasaanMu (untuk mengatasi persoalanku) dengan kemahakuasaanMu. Aku mohon kepadaMu sesuatu dari anugerahMu Yang Maha Agung, sesungguhnya Engkau Mahakuasa, sedang aku tidak kuasa, Engkau mengetahui, sedang aku tidak mengetahuinya dan Engkau adalah Maha Mengetahui hal yang ghaib. Ya Allah, apabila Engkau mengetahui bahwa urusan ini (orang yang mempunyai hajat hendaknya menyebut persoalannya) lebih baik dalam agamaku, dan akibatnya terhadap diriku atau -Nabi Shallallahu’alaihi wasallam bersabda: …di dunia atau akhirat- sukseskanlah untukku, mudahkan jalannya, kemudian berilah berkah. Akan tetapi apabila Engkau mengetahui bahwa persoalan ini lebih berbahaya bagiku dalam agama, perekonomian dan akibatnya kepada diriku, maka singkirkan persoalan tersebut, dan jauhkan aku daripadanya, takdirkan kebaikan untukku di mana saja kebaikan itu berada, kemudian berilah kerelaanMu kepadaku.” Tidak menyesal orang yang beristikharah kepada Al-Khaliq dan bermusyawarah dengan orang-orang mukmin dan berhati-hati dalam menangani persoalannya. Allah Ta’ala berfirman: “… dan bermusyawarahlah kepada mereka (para sahabat) dalam urusan itu (peperangan, perekonomian, politik dan lain-lain). Bila kamu telah membulatkan tekad, bertawakkallah kepada Allah…” (Ali Imran, 3: 159)",
         "en": "(On the authority of Jabir Ibn AAabdullah, he said: ’The Prophet would instruct us to pray for guidance in all of our concerns, just as he would teach us a chapter from the Quran. He would say ’ If any of you intends to undertake a matter then let him pray two supererogatory units (two rakAAah nafilah) of prayer and after which he should supplicate:‘O Allah, I seek Your counsel by Your knowledge and by Your power I seek strength and I ask You from Your immense favour, for verily You are able while I am not and verily You know while I do not and You are the Knower of the unseen. O Allah, if You know this affair -and here he mentions his need- to be good for me in relation to my religion, my life, and end, then decree and facilitate it for me, and bless me with it, and if You know this affair to be ill for me towards my religion, my life, and end, then remove it from me and remove me from it, and decree for me what is good wherever it be and make me satisfied with such.)(One who seeks guidance from his Creator and consults his fellow believers and then remains firm in his resolve does not regret, for Allah has said:…and consult them in the affair. Then when you have taken a decision, put your trust in Allah…)"
       },
@@ -13208,27 +13922,7 @@
         "file": "hisn_074.opus",
         "segments": [
           [
-            3.95,
-            7.87
-          ],
-          [
-            7.87,
-            18.85
-          ],
-          [
-            18.85,
-            20.8
-          ],
-          [
-            20.8,
-            28.26
-          ],
-          [
-            28.26,
-            30.6
-          ],
-          [
-            30.6,
+            31.27,
             34.62
           ],
           [
@@ -13269,40 +13963,25 @@
           ],
           [
             95.12,
-            100.47
-          ],
-          [
-            100.47,
-            106.18
-          ],
-          [
-            106.18,
-            113.21
+            97.4
           ]
         ],
         "range": [
-          3.95,
-          113.21
+          31.27,
+          97.4
         ]
       },
       "phrase_breaks": [
-        59,
-        199,
-        208,
-        297,
-        313,
-        357,
-        388,
+        44,
+        75,
+        113,
+        148,
+        175,
+        204,
+        348,
         426,
-        461,
-        488,
-        517,
-        661,
-        739,
-        850,
-        950,
-        1014,
-        1081
+        537,
+        637
       ]
     },
     {
@@ -13340,7 +14019,7 @@
         "file": "hisn_176.opus",
         "segments": [
           [
-            4.56,
+            6.02,
             9.77
           ],
           [
@@ -13349,7 +14028,7 @@
           ]
         ],
         "range": [
-          4.56,
+          6.02,
           12.78
         ]
       },
@@ -13453,7 +14132,7 @@
       "event": "fasting_manners",
       "order": 1,
       "variant_group": null,
-      "arabic": "((إِذَا دُعِيَ أَحَدُكُمْ فَلْيُجِبْ، فَإِنْ كَانَ صَائِماً فَلْيُصَلِّ، وَإِنْ كَانَ مُفْطِراً فَلْيَطْعَمْ))، وَمَعْنَى فَلْيُصَلِّ أَيْ فَلْيَدْعُ.",
+      "arabic": "إِذَا دُعِيَ أَحَدُكُمْ فَلْيُجِبْ، فَإِنْ كَانَ صَائِماً فَلْيُصَلِّ، وَإِنْ كَانَ مُفْطِراً فَلْيَطْعَمْ، وَمَعْنَى فَلْيُصَلِّ أَيْ فَلْيَدْعُ.",
       "is_quran": false,
       "translations": {
         "id": "Apabila seseorang di antara kamu diundang (makan) hendaklah dipenuhi. Apabila puasa, hendaklah mendoakan (kepada orang yang mengundang). Apabila tidak puasa, hendaklah makan.”",
@@ -13500,9 +14179,9 @@
         ]
       },
       "phrase_breaks": [
-        38,
-        73,
-        112
+        36,
+        71,
+        108
       ],
       "kind": "hadith"
     },
@@ -13622,7 +14301,7 @@
       "order": 2,
       "variant_group": null,
       "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا، وَخَيْرَ مَا جَبَلْتَهَا عَلَيْهِ، وَأَعُوذُ بِكَ مِنْ شَرِّهَا، وَشَرِّ مَا جَبَلْتَهَا عَلَيْهِ",
-      "arabic_full": "إِذَا تَزَوَّجَ أَحَدُكُمُ امْرَأَةً، أَوْ إِذَا اشْتَرَى خَادِماً فَلْيَقُلْ: ((اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا، وَخَيْرَ مَا جَبَلْتَهَا عَلَيْهِ، وَأَعُوذُ بِكَ مِنْ شَرِّهَا، وَشَرِّ مَا جَبَلْتَهَا عَلَيْهِ، وَإِذَا اشْتَرَى بَعِيراً فَلْيَأْخُذْ بِذِرْوَةِ سَنَامِهِ وَلْيَقُلْ مِثْلَ ذَلِكَ)).",
+      "arabic_full": "إِذَا تَزَوَّجَ أَحَدُكُمُ امْرَأَةً، أَوْ إِذَا اشْتَرَى خَادِماً فَلْيَقُلْ: «اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا، وَخَيْرَ مَا جَبَلْتَهَا عَلَيْهِ، وَأَعُوذُ بِكَ مِنْ شَرِّهَا، وَشَرِّ مَا جَبَلْتَهَا عَلَيْهِ، وَإِذَا اشْتَرَى بَعِيراً فَلْيَأْخُذْ بِذِرْوَةِ سَنَامِهِ وَلْيَقُلْ مِثْلَ ذَلِكَ».",
       "is_quran": false,
       "translations": {
         "id": "Ya Allah! Sesungguhnya aku mohon kepadaMu kebaikan perempuan atau pembantu ini dan apa yang telah Engkau ciptakan dalam wataknya. Dan aku mohon perlindungan kepadaMu dari kejelekan perempuan atau pembantu ini dan apa yang telah Engkau ciptakan dalam wataknya.",
@@ -13739,13 +14418,18 @@
       "event": "children",
       "order": 1,
       "variant_group": null,
-      "arabic": "((بَارَكَ اللَّهُ لَكَ فِي الْمَوْهُوبِ لَكَ، وَشَكَرْتَ الْوَاهِبَ، وَبَلَغَ أَشُدَّهُ، وَرُزِقْتَ بِرَّهُ)). وَيَرُدُّ عَلَيْهِ الْمُهَنَّأُ فَيَقُولُ: ((بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ، وَجَزَاكَ اللَّهُ خَيْراً، وَرَزَقَكَ اللَّهُ مِثْلَهُ، وَأَجْزَلَ ثَوَابَكَ)).",
+      "arabic": "بَارَكَ اللَّهُ لَكَ فِي الْمَوْهُوبِ لَكَ، وَشَكَرْتَ الْوَاهِبَ، وَبَلَغَ أَشُدَّهُ، وَرُزِقْتَ بِرَّهُ",
+      "arabic_full": "«بَارَكَ اللَّهُ لَكَ فِي الْمَوْهُوبِ لَكَ، وَشَكَرْتَ الْوَاهِبَ، وَبَلَغَ أَشُدَّهُ، وَرُزِقْتَ بِرَّهُ». وَيَرُدُّ عَلَيْهِ الْمُهَنَّأُ فَيَقُولُ: «بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ، وَجَزَاكَ اللَّهُ خَيْراً، وَرَزَقَكَ اللَّهُ مِثْلَهُ، وَأَجْزَلَ ثَوَابَكَ».",
       "is_quran": false,
       "translations": {
+        "id": "Semoga Allah memberkahimu dalam anak yang diberikan kepadamu. Kamu pun bersyukur kepada Sang Pemberi, dan dia dapat mencapai dewasa, serta kamu dikaruniai kebaikannya.",
+        "en": "May Allah bless you with His gift to you and may you (the new parent) give thanks, may the child reach the maturity of years, and may you be granted its righteousness."
+      },
+      "translations_full": {
         "id": "“Semoga Allah memberkahimu dalam anak yang diberikan kepadamu. Kamu pun bersyukur kepada Sang Pemberi, dan dia dapat mencapai dewasa, serta kamu dikaruniai kebaikannya.” Sedang orang yang diberi ucapan selamat membalas dengan mengucapkan: “Semoga Allah juga memberkahimu dan melimpahkan kebahagiaan untukmu. Semoga Allah membalasmu dengan sebaik-baik balasan, mengaruniakan kepadamu sepertinya dan melipat gandakan pahalamu.”",
         "en": "May Allah bless you with His gift to you and may you (the new parent) give thanks, may the child reach the maturity of years, and may you be granted its righteousness. The reply of the person being congratulated is to say: May Allah bless you, and shower His blessings upon you, and may Allah reward you well and bestow upon you its like and reward you abundantly"
       },
-      "transliteration": "Bārakallāhu laka fil-mauhūbi lak, wasyakartal-wāhib, wabalagha asyuddah, waruziqta birrah. Wayaruddu 'alaihil-muhanna'u fayaqūl: bārakallāhu laka wabāraka 'alaik, wajazākallāhu khairā, warazaqakallāhu mitslah, wa ajzala tsawābak.",
+      "transliteration": "Bārakallāhu laka fil-mauhūbi lak, wasyakartal-wāhib, wabalagha asyuddah, waruziqta birrah",
       "count": null,
       "sources": [
         {
@@ -13764,66 +14448,104 @@
         "file": "hisn_145.opus",
         "segments": [
           [
-            7.64,
-            11.64
+            7.84,
+            11.18
           ],
           [
-            11.64,
-            14.48
+            11.18,
+            13.93
           ],
           [
-            14.48,
-            17.02
+            13.93,
+            16.48
           ],
           [
-            17.02,
-            19.86
-          ],
-          [
-            19.86,
-            23.5
-          ],
-          [
-            23.5,
-            27.32
-          ],
-          [
-            27.32,
-            29.86
-          ],
-          [
-            29.86,
-            32.7
-          ],
-          [
-            32.7,
-            35.42
+            16.48,
+            18.49
           ]
         ],
         "range": [
-          7.64,
-          35.42
+          7.84,
+          18.49
         ]
       },
       "phrase_breaks": [
-        46,
-        69,
-        89,
-        111,
-        154,
-        197,
-        224,
-        253
+        44,
+        67,
+        87
+      ]
+    },
+    {
+      "id": "children_03",
+      "category": "family",
+      "event": "children",
+      "order": 2,
+      "variant_group": null,
+      "arabic": "بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ، وَجَزَاكَ اللَّهُ خَيْراً، وَرَزَقَكَ اللَّهُ مِثْلَهُ، وَأَجْزَلَ ثَوَابَكَ",
+      "arabic_full": "«بَارَكَ اللَّهُ لَكَ فِي الْمَوْهُوبِ لَكَ، وَشَكَرْتَ الْوَاهِبَ، وَبَلَغَ أَشُدَّهُ، وَرُزِقْتَ بِرَّهُ». وَيَرُدُّ عَلَيْهِ الْمُهَنَّأُ فَيَقُولُ: «بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ، وَجَزَاكَ اللَّهُ خَيْراً، وَرَزَقَكَ اللَّهُ مِثْلَهُ، وَأَجْزَلَ ثَوَابَكَ».",
+      "is_quran": false,
+      "translations": {
+        "id": "Semoga Allah juga memberkahimu dan melimpahkan kebahagiaan untukmu. Semoga Allah membalasmu dengan sebaik-baik balasan, mengaruniakan kepadamu sepertinya dan melipat gandakan pahalamu.",
+        "en": "May Allah bless you, and shower His blessings upon you, and may Allah reward you well and bestow upon you its like and reward you abundantly"
+      },
+      "translations_full": {
+        "id": "“Semoga Allah memberkahimu dalam anak yang diberikan kepadamu. Kamu pun bersyukur kepada Sang Pemberi, dan dia dapat mencapai dewasa, serta kamu dikaruniai kebaikannya.” Sedang orang yang diberi ucapan selamat membalas dengan mengucapkan: “Semoga Allah juga memberkahimu dan melimpahkan kebahagiaan untukmu. Semoga Allah membalasmu dengan sebaik-baik balasan, mengaruniakan kepadamu sepertinya dan melipat gandakan pahalamu.”",
+        "en": "May Allah bless you with His gift to you and may you (the new parent) give thanks, may the child reach the maturity of years, and may you be granted its righteousness. The reply of the person being congratulated is to say: May Allah bless you, and shower His blessings upon you, and may Allah reward you well and bestow upon you its like and reward you abundantly"
+      },
+      "transliteration": "Bārakallāhu laka wabāraka 'alaik, wajazākallāhu khairā, warazaqakallāhu mitslah, wa ajzala tsawābak",
+      "count": null,
+      "sources": [
+        {
+          "book": "Hisnul Muslim",
+          "no": "no. 145"
+        }
+      ],
+      "reference": "Lihat Al-Adzkar, karya An-Nawawi, hal. 349, dan Shahih Al-Adzkar lin Nawawi, oleh Salim Al-Hilali 2/713.",
+      "grading": {
+        "grade": "",
+        "grader": ""
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "hisn_145.opus",
+        "segments": [
+          [
+            23.44,
+            26.83
+          ],
+          [
+            26.83,
+            29.65
+          ],
+          [
+            29.65,
+            32.35
+          ],
+          [
+            32.35,
+            34.57
+          ]
+        ],
+        "range": [
+          23.44,
+          34.57
+        ]
+      },
+      "phrase_breaks": [
+        41,
+        68,
+        97
       ]
     },
     {
       "id": "children_02",
       "category": "family",
       "event": "children",
-      "order": 2,
+      "order": 3,
       "variant_group": null,
       "arabic": "أُعِيذُكُمَا بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لاَمَّةٍ",
-      "arabic_full": "كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم يُعَوِّذُ الحَسَنَ وَالحُسَينَ رضي الله عنهما ((أُعِيذُكُمَا بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لاَمَّةٍ)).",
+      "arabic_full": "كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم يُعَوِّذُ الحَسَنَ وَالحُسَينَ رضي الله عنهما «أُعِيذُكُمَا بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لاَمَّةٍ».",
       "is_quran": false,
       "translations": {
         "id": "Aku berlindung kepada Allah untukmu berdua dengan kalimat-kalimat Allah yang sempurna, dari segala setan, binatang yang berbisa dan pandangan mata yang jahat.",
@@ -13875,7 +14597,7 @@
       "event": "salam",
       "order": 1,
       "variant_group": null,
-      "arabic": "قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم: ((لاَ تَدْخُلُوا الْجَنَّةَ حَتَّى تُؤْمِنُوا، وَلاَ تُؤْمِنُوا حَتَّى تَحَابُّوا، أَوَلاَ أَدُلُّكُم عَلَى شَيْءٍ إِذَا فَعَلْتُمُوهُ تَحَابَبْتُم، أَفْشُوا السَّلاَمَ بَيْنَكُمْ)).",
+      "arabic": "قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم: لاَ تَدْخُلُوا الْجَنَّةَ حَتَّى تُؤْمِنُوا، وَلاَ تُؤْمِنُوا حَتَّى تَحَابُّوا، أَوَلاَ أَدُلُّكُم عَلَى شَيْءٍ إِذَا فَعَلْتُمُوهُ تَحَابَبْتُم، أَفْشُوا السَّلاَمَ بَيْنَكُمْ.",
       "is_quran": false,
       "translations": {
         "id": "Rasulullah Shallallahu’alaihi wasallam bersabda: “Kamu tidak akan masuk ke Surga hingga kamu beriman, kamu tidak akan beriman secara sempurna hingga kamu saling mencintai. Maukah kamu kutunjukkan sesuatu, apabila kamu lakukan akan saling mencintai? Biasakan mengucapkan salam di antara kamu (apabila bertemu).”",
@@ -13931,9 +14653,9 @@
       },
       "phrase_breaks": [
         42,
-        89,
-        125,
-        191
+        87,
+        123,
+        189
       ],
       "kind": "hadith"
     },
@@ -14002,7 +14724,7 @@
       "event": "salam",
       "order": 3,
       "variant_group": null,
-      "arabic": "وَعَنْ عَبْدِ اللَّهِ بْنِ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَا: أنَّ رَجُلاً سَأَلَ النَّبِيَّ صلى الله عليه وسلم أيُّ الْإِسْلاَمِ خَيْرٌ قَالَ: ((تُطْعِمُ الطَّعَامَ، وَتَقْرأُ السَّلاَمَ عَلَى مَنْ عَرَفْتَ وَمَنْ لَمْ تَعْرِفْ)).",
+      "arabic": "وَعَنْ عَبْدِ اللَّهِ بْنِ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَا: أنَّ رَجُلاً سَأَلَ النَّبِيَّ صلى الله عليه وسلم أيُّ الْإِسْلاَمِ خَيْرٌ قَالَ: تُطْعِمُ الطَّعَامَ، وَتَقْرأُ السَّلاَمَ عَلَى مَنْ عَرَفْتَ وَمَنْ لَمْ تَعْرِفْ.",
       "is_quran": false,
       "translations": {
         "id": "Dari Abdullah bin Umar Radhiallahu’anhu, dia berkata: “Sesungguhnya seorang laki-laki bertanya kepada Nabi Shallallahu'alaihi wasallam, manakah ajaran Islam yang lebih baik?” Rasul Shallallahu’alaihi wasallam bersabda: “Hendaklah engkau memberi makanan, mengucapkan salam kepada orang yang kamu kenal dan yang tidak.”",
@@ -14055,7 +14777,7 @@
       "phrase_breaks": [
         60,
         142,
-        165
+        163
       ],
       "kind": "hadith"
     },
@@ -14066,7 +14788,7 @@
       "order": 4,
       "variant_group": null,
       "arabic": "وَعَلَيْكُمْ",
-      "arabic_full": "((إذَا سَلَّمَ عَلَيْكُمْ أَهْلُ الْكِتَابِ فَقُولُوا: وَعَلَيْكُمْ)).",
+      "arabic_full": "«إذَا سَلَّمَ عَلَيْكُمْ أَهْلُ الْكِتَابِ فَقُولُوا: وَعَلَيْكُمْ».",
       "is_quran": false,
       "translations": {
         "id": "",
@@ -14115,7 +14837,7 @@
       "order": 1,
       "variant_group": null,
       "arabic": "رَبِّ اغْفِرْ لِي، وَتُبْ عَلَيَّ، إِنَّكَ أَنْتَ التَّوَّابُ الغَفُورُ",
-      "arabic_full": "((عَنِ ابْنِ عُمَرَ رضي الله عنه قَاَلَ: كَانَ يُعَدُّ لِرَسُولِ اللَّهِ صلى الله عليه وسلم فِي الْمَجْلِسِ الوَاحِدِ مِائَةُ مَرَّةٍ مِنْ قَبْلِ أَنْ يَقُومَ: ((رَبِّ اغْفِرْ لِي، وَتُبْ عَلَيَّ، إِنَّكَ أَنْتَ التَّوَّابُ الغَفُورُ)).",
+      "arabic_full": "عَنِ ابْنِ عُمَرَ رضي الله عنه قَاَلَ: كَانَ يُعَدُّ لِرَسُولِ اللَّهِ صلى الله عليه وسلم فِي الْمَجْلِسِ الوَاحِدِ مِائَةُ مَرَّةٍ مِنْ قَبْلِ أَنْ يَقُومَ: «رَبِّ اغْفِرْ لِي، وَتُبْ عَلَيَّ، إِنَّكَ أَنْتَ التَّوَّابُ الغَفُورُ».",
       "is_quran": false,
       "translations": {
         "id": "Wahai Tuhanku! Ampunilah aku dan terimalah taubatku, sesungguhnya Engkau Maha Menerima taubat lagi Maha Pengampun.",
@@ -14440,7 +15162,7 @@
       "order": 6,
       "variant_group": null,
       "arabic": "اللَّهُمَّ فَأَيُّمَا مُؤْمِنٍ سَبَبْتُهُ فَاجْعَلْ ذَلِكَ لَهُ قُرْبَةً إِلَيْكَ يَوْمَ الْقِيَامَةِ",
-      "arabic_full": "قَالَ النَّبِيُّ صلى الله عليه وسلم: ((اللَّهُمَّ فَأَيُّمَا مُؤْمِنٍ سَبَبْتُهُ فَاجْعَلْ ذَلِكَ لَهُ قُرْبَةً إِلَيْكَ يَوْمَ الْقِيَامَةِ)).",
+      "arabic_full": "قَالَ النَّبِيُّ صلى الله عليه وسلم: «اللَّهُمَّ فَأَيُّمَا مُؤْمِنٍ سَبَبْتُهُ فَاجْعَلْ ذَلِكَ لَهُ قُرْبَةً إِلَيْكَ يَوْمَ الْقِيَامَةِ».",
       "is_quran": false,
       "translations": {
         "id": "Ya Allah, siapa saja di antara orang mukmin yang kucaci, jadikanlah sebagai sarana yang mendekatkan dirinya kepadaMu di hari Kiamat.",
@@ -14486,7 +15208,7 @@
       "order": 7,
       "variant_group": null,
       "arabic": "أَحْسِبُ فُلاَناً وَاللَّهُ حَسِيبُهُ، وَلاَ أُزَكِّي عَلَى اللَّهِ أَحَداً، أَحْسِبُهُ – إِنْ كَانَ يَعْلَمُ ذَاكَ – كَذَا وَكَذَا",
-      "arabic_full": "قَالَ النَّبِيُّ صلى الله عليه وسلم: ((إِذَا كَانَ أَحَدُكُم مَادِحاً صَاحِبَهُ لاَ مَحَالَةَ فَلْيَقُلْ: أَحْسِبُ فُلاَناً وَاللَّهُ حَسِيبُهُ، وَلاَ أُزَكِّي عَلَى اللَّهِ أَحَداً، أَحْسِبُهُ – إِنْ كَانَ يَعْلَمُ ذَاكَ – كَذَا وَكَذَا)).",
+      "arabic_full": "قَالَ النَّبِيُّ صلى الله عليه وسلم: «إِذَا كَانَ أَحَدُكُم مَادِحاً صَاحِبَهُ لاَ مَحَالَةَ فَلْيَقُلْ: أَحْسِبُ فُلاَناً وَاللَّهُ حَسِيبُهُ، وَلاَ أُزَكِّي عَلَى اللَّهِ أَحَداً، أَحْسِبُهُ – إِنْ كَانَ يَعْلَمُ ذَاكَ – كَذَا وَكَذَا».",
       "is_quran": false,
       "translations": {
         "id": "Aku kira Fulan . dan Allahlah yang mengawasi perbuatannya. Dan aku tidak akan memuji seseorang dihadapan Allah’. Apabila seseorang mengetahui hendaklah berkata: ‘Aku kira begini dan begini",
@@ -14990,13 +15712,18 @@
       "event": "funeral",
       "order": 7,
       "variant_group": null,
-      "arabic": "((اللَّهُمَّ أَعِذْهُ مِنْ عَذَابِ القَبْرِ)) وإن قال: ((اللَّهُمَّ اجْعَلْهُ فَرَطاً وَذُخْراً لِوَالِدَيْهِ، وَشَفِيعاً مُجَاباً، اللَّهُمَّ ثَقِّلْ بِهِ مَوَازِينَهُمَا، وَأَعْظِمْ بِهِ أُجورَهُمَا، وَأَلْحِقْهُ بِصَالِحِ الْمُؤْمِنِينَ، وَاجْعَلْهُ فِي كَفَالَةِ إِبْرَاهِيمَ، وَقِهِ بِرَحْمَتِكَ عَذَابَ الْجَحِيمِ، وَأَبْدِلْهُ دَاراً خَيْراً مِنْ دَارِهِ، وَأَهْلاً خَيْراً مِنْ أَهْلِهِ، اللَّهُمَّ اغْفِرْ لِأَسْلاَفِنَا، وَأَفْرَاطِنَا، وَمَنْ سَبَقَنَا بِالْإِيمَانِ)) إن قال ذلك فَحَسَنٌ.",
+      "arabic": "اللَّهُمَّ أَعِذْهُ مِنْ عَذَابِ القَبْرِ",
+      "arabic_full": "«اللَّهُمَّ أَعِذْهُ مِنْ عَذَابِ القَبْرِ» وإن قال: «اللَّهُمَّ اجْعَلْهُ فَرَطاً وَذُخْراً لِوَالِدَيْهِ، وَشَفِيعاً مُجَاباً، اللَّهُمَّ ثَقِّلْ بِهِ مَوَازِينَهُمَا، وَأَعْظِمْ بِهِ أُجورَهُمَا، وَأَلْحِقْهُ بِصَالِحِ الْمُؤْمِنِينَ، وَاجْعَلْهُ فِي كَفَالَةِ إِبْرَاهِيمَ، وَقِهِ بِرَحْمَتِكَ عَذَابَ الْجَحِيمِ، وَأَبْدِلْهُ دَاراً خَيْراً مِنْ دَارِهِ، وَأَهْلاً خَيْراً مِنْ أَهْلِهِ، اللَّهُمَّ اغْفِرْ لِأَسْلاَفِنَا، وَأَفْرَاطِنَا، وَمَنْ سَبَقَنَا بِالْإِيمَانِ» إن قال ذلك فَحَسَنٌ.",
       "is_quran": false,
       "translations": {
+        "id": "Ya Allah, lindungilah dia dari siksa kubur.",
+        "en": "O Allah, protect him from the torment of the grave"
+      },
+      "translations_full": {
         "id": "Ya Allah, lindungilah dia dari siksa kubur. Apabila membaca doa berikut, maka itu lebih baik: “Ya Allah! Jadikanlah kematian anak ini sebagai pahala pendahulu dan simpanan bagi kedua orang tuanya dan pemberi syafaat yang dikabulkan doanya. Ya Allah! Dengan musibah ini, beratkanlah timbangan perbuatan mereka dan berilah pahala yang agung. Anak ini kumpulkan dengan orang-orang yang shalih dan jadikanlah dia dipelihara oleh Nabi Ibrahim. Peliharalah dia dengan rahmatMu dari siksaan Neraka Jahim. Berilah rumah yang lebih baik dari rumahnya (di dunia), berilah keluarga (di Surga) yang lebih baik daripada keluarganya (di dunia). Ya Allah, ampunilah pendahulu-pendahulu kami, anak-anak kami, dan orang-orang yang mendahului kami dalam keimanan”",
         "en": "O Allah, protect him from the torment of the grave. [it is also good to say] O Allah, make him a precursor, a forerunner and a treasure for his parents and an answered intercessor. O Allah, make him weigh heavily in their scales (of good) and magnify their reward. Make him join the righteous of the believers. Place him in the care of Ibrahim. Save him by Your mercy from the torment of Hell. Give him a home better than his home and a family better than his family. O Allah, forgive those who have gone (i.e. passed away) before us, our children lost (by death), and those who have preceded us in Faith."
       },
-      "transliteration": "",
+      "transliteration": "Allāhumma a'idzhu min 'adzābil-qabr",
       "count": null,
       "sources": [
         {
@@ -15021,80 +15748,121 @@
       "virtue": null,
       "audio": {
         "file": "hisn_160.opus",
+        "segments": [],
+        "range": [
+          6.57,
+          9.48
+        ]
+      },
+      "phrase_breaks": []
+    },
+    {
+      "id": "funeral_09",
+      "category": "death",
+      "event": "funeral",
+      "order": 8,
+      "variant_group": null,
+      "arabic": "اللَّهُمَّ اجْعَلْهُ فَرَطاً وَذُخْراً لِوَالِدَيْهِ، وَشَفِيعاً مُجَاباً، اللَّهُمَّ ثَقِّلْ بِهِ مَوَازِينَهُمَا، وَأَعْظِمْ بِهِ أُجورَهُمَا، وَأَلْحِقْهُ بِصَالِحِ الْمُؤْمِنِينَ، وَاجْعَلْهُ فِي كَفَالَةِ إِبْرَاهِيمَ، وَقِهِ بِرَحْمَتِكَ عَذَابَ الْجَحِيمِ، وَأَبْدِلْهُ دَاراً خَيْراً مِنْ دَارِهِ، وَأَهْلاً خَيْراً مِنْ أَهْلِهِ، اللَّهُمَّ اغْفِرْ لِأَسْلاَفِنَا، وَأَفْرَاطِنَا، وَمَنْ سَبَقَنَا بِالْإِيمَانِ",
+      "arabic_full": "«اللَّهُمَّ أَعِذْهُ مِنْ عَذَابِ القَبْرِ» وإن قال: «اللَّهُمَّ اجْعَلْهُ فَرَطاً وَذُخْراً لِوَالِدَيْهِ، وَشَفِيعاً مُجَاباً، اللَّهُمَّ ثَقِّلْ بِهِ مَوَازِينَهُمَا، وَأَعْظِمْ بِهِ أُجورَهُمَا، وَأَلْحِقْهُ بِصَالِحِ الْمُؤْمِنِينَ، وَاجْعَلْهُ فِي كَفَالَةِ إِبْرَاهِيمَ، وَقِهِ بِرَحْمَتِكَ عَذَابَ الْجَحِيمِ، وَأَبْدِلْهُ دَاراً خَيْراً مِنْ دَارِهِ، وَأَهْلاً خَيْراً مِنْ أَهْلِهِ، اللَّهُمَّ اغْفِرْ لِأَسْلاَفِنَا، وَأَفْرَاطِنَا، وَمَنْ سَبَقَنَا بِالْإِيمَانِ» إن قال ذلك فَحَسَنٌ.",
+      "is_quran": false,
+      "translations": {
+        "id": "Ya Allah! Jadikanlah kematian anak ini sebagai pahala pendahulu dan simpanan bagi kedua orang tuanya dan pemberi syafaat yang dikabulkan doanya. Ya Allah! Dengan musibah ini, beratkanlah timbangan perbuatan mereka dan berilah pahala yang agung. Anak ini kumpulkan dengan orang-orang yang shalih dan jadikanlah dia dipelihara oleh Nabi Ibrahim. Peliharalah dia dengan rahmatMu dari siksaan Neraka Jahim. Berilah rumah yang lebih baik dari rumahnya (di dunia), berilah keluarga (di Surga) yang lebih baik daripada keluarganya (di dunia). Ya Allah, ampunilah pendahulu-pendahulu kami, anak-anak kami, dan orang-orang yang mendahului kami dalam keimanan",
+        "en": "O Allah, make him a precursor, a forerunner and a treasure for his parents and an answered intercessor. O Allah, make him weigh heavily in their scales (of good) and magnify their reward. Make him join the righteous of the believers. Place him in the care of Ibrahim. Save him by Your mercy from the torment of Hell. Give him a home better than his home and a family better than his family. O Allah, forgive those who have gone (i.e. passed away) before us, our children lost (by death), and those who have preceded us in Faith."
+      },
+      "translations_full": {
+        "id": "Ya Allah, lindungilah dia dari siksa kubur. Apabila membaca doa berikut, maka itu lebih baik: “Ya Allah! Jadikanlah kematian anak ini sebagai pahala pendahulu dan simpanan bagi kedua orang tuanya dan pemberi syafaat yang dikabulkan doanya. Ya Allah! Dengan musibah ini, beratkanlah timbangan perbuatan mereka dan berilah pahala yang agung. Anak ini kumpulkan dengan orang-orang yang shalih dan jadikanlah dia dipelihara oleh Nabi Ibrahim. Peliharalah dia dengan rahmatMu dari siksaan Neraka Jahim. Berilah rumah yang lebih baik dari rumahnya (di dunia), berilah keluarga (di Surga) yang lebih baik daripada keluarganya (di dunia). Ya Allah, ampunilah pendahulu-pendahulu kami, anak-anak kami, dan orang-orang yang mendahului kami dalam keimanan”",
+        "en": "O Allah, protect him from the torment of the grave. [it is also good to say] O Allah, make him a precursor, a forerunner and a treasure for his parents and an answered intercessor. O Allah, make him weigh heavily in their scales (of good) and magnify their reward. Make him join the righteous of the believers. Place him in the care of Ibrahim. Save him by Your mercy from the torment of Hell. Give him a home better than his home and a family better than his family. O Allah, forgive those who have gone (i.e. passed away) before us, our children lost (by death), and those who have preceded us in Faith."
+      },
+      "transliteration": "Allāhummaj'alhu farathan wadzukhran liwālidaih, wasyafī'an mujābā, Allāhumma tsaqqil bihi mawāzīnahumā, wa a'zhim bihi ujūrahumā, wa alhiqhu bishālihil-mu'minīn, waj'alhu fī kafālati ibrāhīm, waqihi birahmatika 'adzābal-jahīm, wa abdilhu dāran khairan min dārih, wa ahlan khairan min ahlih, Allāhummaghfir li aslāfinā, wa afrāthinā, waman sabaqanā bil-īmān",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Mughni, karya Ibnu Qudamah",
+          "no": "3/416"
+        },
+        {
+          "book": "Ad-Durusul Muhimmah li ‘Aammatil Ummah, oleh Syaikh Abdul Aziz bin Abdillah bin Baz",
+          "no": "halaman 15"
+        }
+      ],
+      "reference": "Lihat Al-Mughni, karya Ibnu Qudamah 3/416 dan Ad-Durusul Muhimmah li ‘Aammatil Ummah, oleh Syaikh Abdul Aziz bin Abdillah bin Baz, halaman 15. (Hisnul Muslim no. 160)",
+      "grading": {
+        "grade": "",
+        "grader": ""
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "hisn_160.opus",
         "segments": [
           [
-            6.66,
-            13.16
+            12.98,
+            16.83
           ],
           [
-            13.16,
-            17.28
+            16.83,
+            19.65
           ],
           [
-            17.28,
-            20.34
+            19.65,
+            23.18
           ],
           [
-            20.34,
-            23.1
+            23.18,
+            26.01
           ],
           [
-            23.1,
-            26.42
+            26.01,
+            29.64
           ],
           [
-            26.42,
-            30.16
+            29.64,
+            33.52
           ],
           [
-            30.16,
-            34.1
+            33.52,
+            37.9
           ],
           [
-            34.1,
-            38.6
+            37.9,
+            44.66
           ],
           [
-            38.6,
-            45.34
+            44.66,
+            47.35
           ],
           [
-            45.34,
-            47.1
+            47.35,
+            48.76
           ],
           [
-            47.1,
-            48.6
-          ],
-          [
-            48.6,
-            55.61
+            48.76,
+            51.08
           ]
         ],
         "range": [
-          6.66,
-          55.61
+          12.98,
+          51.08
         ]
       },
       "phrase_breaks": [
-        55,
-        111,
-        132,
-        173,
-        202,
-        241,
-        281,
-        321,
-        396,
-        431,
-        447
+        54,
+        75,
+        116,
+        145,
+        184,
+        224,
+        264,
+        339,
+        374,
+        390
       ]
     },
     {
       "id": "funeral_08",
       "category": "death",
       "event": "funeral",
-      "order": 8,
+      "order": 9,
       "variant_group": null,
       "arabic": "اللَّهُمَّ اجْعَلْهُ لَنَا فَرَطاً، وَسَلَفاً، وَأَجْراً",
       "is_quran": false,
@@ -15148,13 +15916,18 @@
       "event": "condolence",
       "order": 1,
       "variant_group": null,
-      "arabic": "((إِنَّ للَّهِ مَا أَخَذَ، وَلَهُ مَا أَعْطَى، وَكُلُّ شَيْءٍ عِنْدَهُ بِأَجَلٍ مُسَمَّى... فَلْتَصْبِرْ وَلْتَحْتَسِبْ)). وَإِنْ قَالَ: ((أَعْظَمَ اللَّهُ أَجْرَكَ، وَأَحْسَنَ عَزَاءَكَ، وَغَفَرَ لِمَيِّتِكَ)) فَحَسَنٌ.",
+      "arabic": "إِنَّ للَّهِ مَا أَخَذَ، وَلَهُ مَا أَعْطَى، وَكُلُّ شَيْءٍ عِنْدَهُ بِأَجَلٍ مُسَمَّى... فَلْتَصْبِرْ وَلْتَحْتَسِبْ",
+      "arabic_full": "«إِنَّ للَّهِ مَا أَخَذَ، وَلَهُ مَا أَعْطَى، وَكُلُّ شَيْءٍ عِنْدَهُ بِأَجَلٍ مُسَمَّى... فَلْتَصْبِرْ وَلْتَحْتَسِبْ». وَإِنْ قَالَ: «أَعْظَمَ اللَّهُ أَجْرَكَ، وَأَحْسَنَ عَزَاءَكَ، وَغَفَرَ لِمَيِّتِكَ» فَحَسَنٌ.",
       "is_quran": false,
       "translations": {
+        "id": "Sesungguhnya hak Allah adalah mengambil sesuatu dan memberikan sesuatu. Segala sesuatu yang di sisi-Nya dibatasi dengan ajal yang ditentukan. Oleh karena itu, bersabarlah dan carilah ridha Allah.",
+        "en": "Verily to Allah, belongs what He took and to Him belongs what He gave, and everything with Him has an appointed time…and then he ordered for her to be patient and hope for Allah’s reward."
+      },
+      "translations_full": {
         "id": "Sesungguhnya hak Allah adalah mengambil sesuatu dan memberikan sesuatu. Segala sesuatu yang di sisi-Nya dibatasi dengan ajal yang ditentukan. Oleh karena itu, bersabarlah dan carilah ridha Allah.” Apabila seseorang berkata: “Semoga Allah memperbesar pahalamu dan memperbagus dalam menghiburmu dan semoga diampuni mayatmu”, adalah suatu perkataan yang baik.",
         "en": "(Verily to Allah, belongs what He took and to Him belongs what He gave, and everything with Him has an appointed time…and then he ordered for her to be patient and hope for Allah’s reward.)(The words (faltasbir waltahtasib) are commands in the feminine 3rd person form, so they will need to be changed in respect to whom is being addressed.)"
       },
-      "transliteration": "Inna lillāhi mā akhadz, walahu mā a'thā, wakullu syai'in 'indahu bi ajalin musammā. . . Faltashbir waltahtasib. Wa in qāl: a'zhamallāhu ajrak, wa ahsana 'azā'ak, waghafara limayyitika fahasan.",
+      "transliteration": "Inna lillāhi mā akhadz, walahu mā a'thā, wakullu syai'in 'indahu bi ajalin musammā. . . Faltashbir waltahtasib",
       "count": null,
       "sources": [
         {
@@ -15190,29 +15963,61 @@
           ],
           [
             14.3,
-            18.52
-          ],
-          [
-            18.52,
-            20.66
-          ],
-          [
-            20.66,
-            27.34
+            17.78
           ]
         ],
         "range": [
           4.77,
-          27.34
+          17.78
         ]
       },
       "phrase_breaks": [
-        27,
-        47,
-        92,
-        123,
-        137
+        25,
+        45,
+        90
       ]
+    },
+    {
+      "id": "condolence_02",
+      "category": "death",
+      "event": "condolence",
+      "order": 2,
+      "variant_group": null,
+      "arabic": "أَعْظَمَ اللَّهُ أَجْرَكَ، وَأَحْسَنَ عَزَاءَكَ، وَغَفَرَ لِمَيِّتِكَ",
+      "arabic_full": "«إِنَّ للَّهِ مَا أَخَذَ، وَلَهُ مَا أَعْطَى، وَكُلُّ شَيْءٍ عِنْدَهُ بِأَجَلٍ مُسَمَّى... فَلْتَصْبِرْ وَلْتَحْتَسِبْ». وَإِنْ قَالَ: «أَعْظَمَ اللَّهُ أَجْرَكَ، وَأَحْسَنَ عَزَاءَكَ، وَغَفَرَ لِمَيِّتِكَ» فَحَسَنٌ.",
+      "is_quran": false,
+      "translations": {
+        "id": "Semoga Allah memperbesar pahalamu dan memperbagus dalam menghiburmu dan semoga diampuni mayatmu",
+        "en": ""
+      },
+      "translations_full": {
+        "id": "Sesungguhnya hak Allah adalah mengambil sesuatu dan memberikan sesuatu. Segala sesuatu yang di sisi-Nya dibatasi dengan ajal yang ditentukan. Oleh karena itu, bersabarlah dan carilah ridha Allah.” Apabila seseorang berkata: “Semoga Allah memperbesar pahalamu dan memperbagus dalam menghiburmu dan semoga diampuni mayatmu”, adalah suatu perkataan yang baik.",
+        "en": "(Verily to Allah, belongs what He took and to Him belongs what He gave, and everything with Him has an appointed time…and then he ordered for her to be patient and hope for Allah’s reward.)(The words (faltasbir waltahtasib) are commands in the feminine 3rd person form, so they will need to be changed in respect to whom is being addressed.)"
+      },
+      "transliteration": "A'zhamallāhu ajrak, wa ahsana 'azā'ak, waghafara limayyitik",
+      "count": null,
+      "sources": [
+        {
+          "book": "An-Nawawi, Al-Adzkar",
+          "no": "hal. 126"
+        }
+      ],
+      "reference": "An-Nawawi, Al-Adzkar, hal. 126. (Hisnul Muslim no. 162)",
+      "grading": {
+        "grade": "",
+        "grader": ""
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "hisn_162.opus",
+        "segments": [],
+        "range": [
+          20.92,
+          26.02
+        ]
+      },
+      "phrase_breaks": []
     },
     {
       "id": "grave_01",
@@ -15351,6 +16156,10 @@
           ],
           [
             15.45,
+            21.66
+          ],
+          [
+            21.66,
             25.44
           ]
         ],
@@ -15361,7 +16170,8 @@
       },
       "phrase_breaks": [
         79,
-        126
+        126,
+        192
       ]
     },
     {
@@ -15404,14 +16214,6 @@
           ],
           [
             15.2,
-            16.24
-          ],
-          [
-            16.24,
-            17.18
-          ],
-          [
-            17.18,
             19.1
           ],
           [
@@ -15426,8 +16228,6 @@
       },
       "phrase_breaks": [
         70,
-        87,
-        102,
         120
       ]
     },
@@ -15528,7 +16328,7 @@
       "order": 4,
       "variant_group": null,
       "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ",
-      "arabic_full": "لَمَّا دَنَا النَّبِيُّ صلى الله عليه وسلم مِنَ الصَّفَا قَرَأَ: ﴿إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَآئِرِ اللَّهِ﴾ أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ)) فَبَدَأَ بِالصَّفَا فَرَقِيَ عَلَيْهِ حَتَّى رَأَى الْبَيْتَ، فَاسْتَقْبَلَ الْقِبْلَةَ، فَوَحَّدَ اللَّهَ وَكبَّرَهُ وَقَالَ: ((لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ، ثُمَّ دَعَا بَيْنَ ذلكَ. قَالَ مِثْلَ هَذَا ثَلاَثَ مَرَّاتٍ)) الْحَدِيثُ. وَفِيهِ: ((فَفَعَلَ عَلَى الْمَرْوَةِ كَمَا فَعَلَ عَلَى الصَّفَا)).",
+      "arabic_full": "لَمَّا دَنَا النَّبِيُّ صلى الله عليه وسلم مِنَ الصَّفَا قَرَأَ: ﴿إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَآئِرِ اللَّهِ﴾ أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ فَبَدَأَ بِالصَّفَا فَرَقِيَ عَلَيْهِ حَتَّى رَأَى الْبَيْتَ، فَاسْتَقْبَلَ الْقِبْلَةَ، فَوَحَّدَ اللَّهَ وَكبَّرَهُ وَقَالَ: «لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ، ثُمَّ دَعَا بَيْنَ ذلكَ. قَالَ مِثْلَ هَذَا ثَلاَثَ مَرَّاتٍ» الْحَدِيثُ. وَفِيهِ: «فَفَعَلَ عَلَى الْمَرْوَةِ كَمَا فَعَلَ عَلَى الصَّفَا».",
       "is_quran": true,
       "translations": {
         "id": "Tiada Tuhan yang berhak disembah selain Allah, Yang Maha Esa, Tiada sekutu bagiNya. BagiNya kerajaan dan pujian. Dialah Yang Mahakuasa atas segala sesuatu. Tiada Tuhan yang berhak disembah selain Allah Yang Maha Esa, yang melaksanakan janjiNya, mem-bela hambaNya (Muhammad) dan mengalahkan golongan musuh sendirian.",
@@ -15601,7 +16401,7 @@
       "order": 5,
       "variant_group": null,
       "arabic": "﴿إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَآئِرِ اللَّهِ﴾ أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ",
-      "arabic_full": "لَمَّا دَنَا النَّبِيُّ صلى الله عليه وسلم مِنَ الصَّفَا قَرَأَ: ﴿إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَآئِرِ اللَّهِ﴾ أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ)) فَبَدَأَ بِالصَّفَا فَرَقِيَ عَلَيْهِ حَتَّى رَأَى الْبَيْتَ، فَاسْتَقْبَلَ الْقِبْلَةَ، فَوَحَّدَ اللَّهَ وَكبَّرَهُ وَقَالَ: ((لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ، ثُمَّ دَعَا بَيْنَ ذلكَ. قَالَ مِثْلَ هَذَا ثَلاَثَ مَرَّاتٍ)) الْحَدِيثُ. وَفِيهِ: ((فَفَعَلَ عَلَى الْمَرْوَةِ كَمَا فَعَلَ عَلَى الصَّفَا)).",
+      "arabic_full": "لَمَّا دَنَا النَّبِيُّ صلى الله عليه وسلم مِنَ الصَّفَا قَرَأَ: ﴿إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَآئِرِ اللَّهِ﴾ أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ فَبَدَأَ بِالصَّفَا فَرَقِيَ عَلَيْهِ حَتَّى رَأَى الْبَيْتَ، فَاسْتَقْبَلَ الْقِبْلَةَ، فَوَحَّدَ اللَّهَ وَكبَّرَهُ وَقَالَ: «لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ، ثُمَّ دَعَا بَيْنَ ذلكَ. قَالَ مِثْلَ هَذَا ثَلاَثَ مَرَّاتٍ» الْحَدِيثُ. وَفِيهِ: «فَفَعَلَ عَلَى الْمَرْوَةِ كَمَا فَعَلَ عَلَى الصَّفَا».",
       "is_quran": true,
       "translations": {
         "id": "Sesungguhnya Shafa dan Marwah ada-lah termasuk sy’iar agama Allah. Aku memulai sa’i dengan apa yang didahulukan oleh Allah.",
@@ -15654,7 +16454,7 @@
       "order": 6,
       "variant_group": null,
       "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
-      "arabic_full": "قَالَ النَّبِيُّ صلى الله عليه وسلم: ((خَيْرُ الدُّعَاءِ دُعَاءُ يَوْمِ عَرَفَةَ، وَخَيْرُ مَا قُلْتُ أَنَا وَالنَّبيُّونَ مِنْ قَبْلِي: لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ)).",
+      "arabic_full": "قَالَ النَّبِيُّ صلى الله عليه وسلم: «خَيْرُ الدُّعَاءِ دُعَاءُ يَوْمِ عَرَفَةَ، وَخَيْرُ مَا قُلْتُ أَنَا وَالنَّبيُّونَ مِنْ قَبْلِي: لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ».",
       "is_quran": false,
       "translations": {
         "id": "Tiada Tuhan yang berhak disembah selain Allah, Yang Maha Esa, Tiada sekutu bagiNya. BagiNya kerajaan dan pujian. Dialah Yang Mahakuasa atas segala sesuatu.",
@@ -15681,13 +16481,24 @@
       "virtue": null,
       "audio": {
         "file": "hisn_237.opus",
-        "segments": [],
+        "segments": [
+          [
+            11.2,
+            16.43
+          ],
+          [
+            16.43,
+            21.48
+          ]
+        ],
         "range": [
           11.2,
           21.48
         ]
       },
-      "phrase_breaks": []
+      "phrase_breaks": [
+        53
+      ]
     },
     {
       "id": "hajj_06",
@@ -15721,14 +16532,14 @@
         "segments": [
           [
             3.16,
-            13.78
+            11.55
           ],
           [
-            13.78,
-            14.84
+            11.55,
+            16.74
           ],
           [
-            14.84,
+            16.74,
             25.34
           ]
         ],
@@ -15738,8 +16549,8 @@
         ]
       },
       "phrase_breaks": [
-        137,
-        149
+        112,
+        162
       ],
       "kind": "hadith"
     },
@@ -15918,13 +16729,29 @@
       "virtue": null,
       "audio": {
         "file": "hisn_246.opus",
-        "segments": [],
+        "segments": [
+          [
+            5.38,
+            8.78
+          ],
+          [
+            8.78,
+            11.33
+          ],
+          [
+            11.33,
+            13.35
+          ]
+        ],
         "range": [
           5.38,
           13.35
         ]
       },
-      "phrase_breaks": []
+      "phrase_breaks": [
+        34,
+        61
+      ]
     },
     {
       "id": "qurban_02",
@@ -16181,13 +17008,24 @@
       "virtue": null,
       "audio": {
         "file": "quran_05.opus",
-        "segments": [],
+        "segments": [
+          [
+            0.65,
+            9.26
+          ],
+          [
+            9.26,
+            16.33
+          ]
+        ],
         "range": [
           0.65,
           16.33
         ]
       },
-      "phrase_breaks": []
+      "phrase_breaks": [
+        68
+      ]
     },
     {
       "id": "quran_06",
@@ -16378,7 +17216,7 @@
         ]
       },
       "phrase_breaks": [
-        139
+        145
       ]
     },
     {
@@ -16447,13 +17285,24 @@
       "virtue": null,
       "audio": {
         "file": "quran_12.opus",
-        "segments": [],
+        "segments": [
+          [
+            0.63,
+            10.48
+          ],
+          [
+            10.48,
+            17.83
+          ]
+        ],
         "range": [
           0.63,
           17.83
         ]
       },
-      "phrase_breaks": []
+      "phrase_breaks": [
+        92
+      ]
     },
     {
       "id": "quran_13",
@@ -16500,7 +17349,7 @@
         ]
       },
       "phrase_breaks": [
-        99
+        104
       ]
     },
     {
@@ -16548,8 +17397,8 @@
         ]
       },
       "phrase_breaks": [
-        54,
-        107
+        59,
+        112
       ]
     },
     {
@@ -16638,7 +17487,7 @@
         ]
       },
       "phrase_breaks": [
-        32,
+        37,
         65,
         104
       ]
@@ -16672,13 +17521,24 @@
       "virtue": null,
       "audio": {
         "file": "quran_17.opus",
-        "segments": [],
+        "segments": [
+          [
+            0.61,
+            5.47
+          ],
+          [
+            5.47,
+            20.28
+          ]
+        ],
         "range": [
           0.61,
           20.28
         ]
       },
-      "phrase_breaks": []
+      "phrase_breaks": [
+        41
+      ]
     },
     {
       "id": "quran_18",
@@ -16906,7 +17766,7 @@
         ]
       },
       "phrase_breaks": [
-        56
+        61
       ]
     },
     {
@@ -16978,6 +17838,10 @@
         "segments": [
           [
             0.59,
+            8.48
+          ],
+          [
+            8.48,
             16.07
           ],
           [
@@ -16991,7 +17855,8 @@
         ]
       },
       "phrase_breaks": [
-        87
+        57,
+        92
       ]
     },
     {
@@ -17204,13 +18069,24 @@
       "virtue": null,
       "audio": {
         "file": "quran_31.opus",
-        "segments": [],
+        "segments": [
+          [
+            0.93,
+            24.62
+          ],
+          [
+            24.62,
+            72.91
+          ]
+        ],
         "range": [
           0.93,
           72.91
         ]
       },
-      "phrase_breaks": []
+      "phrase_breaks": [
+        153
+      ]
     },
     {
       "id": "sunnah_01",
@@ -17951,6 +18827,7 @@
       },
       "phrase_breaks": [
         28,
+        52,
         81
       ]
     }

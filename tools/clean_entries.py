@@ -36,6 +36,7 @@ reason where it is not obvious):
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import re
@@ -230,6 +231,47 @@ SPLITS: dict[str, tuple[str, list[Part]]] = {
              "Sesungguhnya Shafa dan Marwah ada-lah termasuk sy’iar agama Allah. Aku memulai sa’i dengan apa yang didahulukan oleh Allah.",
              "Indeed Safa and Marwah are from the places of worship of Allah…) (I begin with what Allah began with."),
     ]),
+    # 17 Dec 2026 (owner: "Yes, dua only"): the entries still holding a narration, a note in plain
+    # text or two sayings. Run with `--only <ids>`; adhan_01 stays a reading card (the owner's
+    # earlier choice: without its instruction the words do not say when they are said).
+    "after_salah_07": ("", [Part("after_salah_07", "لاَ إِلَهَ إِلاَّ … قَدِيرٌ", "", "", count="10")]),
+    "after_salah_08": ("", [
+        Part("after_salah_08", "اللَّهُمَّ إِنِّي … مُتَقَبَّلاً", "", "O Allah, I ask You … which are acceptable.")]),
+    "morning_16": ("", [Part("morning_16", "اللَّهُمَّ إِنِّي … مُتَقَبَّلاً", "", "")]),
+    "tasbih_10": ("", [
+        Part("tasbih_10", "اللَّهُمَّ اغْفِرِ … وَارْزُقْنِي", "Ya Allah, ampunilah aku … rezeki kepadaku.",
+             "O Allah, forgive me … grant me sustenance.")]),
+    # The narrator's "he names his need" and "or he said" stay: they stand inside the dua.
+    "istikharah_01": ("", [
+        Part("istikharah_01", "اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ … أَرْضِنِي بِهِ",
+             "Ya Allah, sesungguhnya aku … kerelaanMu kepadaku.",
+             "O Allah, I seek Your counsel … satisfied with such.")]),
+    # The words added on the way back go to the footnote.
+    "travel_02": ("", [
+        Part("travel_02", "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، … الْمَالِ وَالْأَهْلِ",
+             "Allah Maha Besar (3x). … harta dan keluarga.",
+             "Allah is the greatest, Allah … wealth and family.")]),
+    # Three times, then the addition (one narration). The book's Indonesian only spells out the
+    # Arabic; the addition has its translation in sujud_03.
+    "witr_04": ("", [
+        Part("witr_04", "سُبْحَانَ المَلِكِ القُدُّوسِ", None, "How perfect The King, The Holy One is.", count="3", tid_from="none"),
+        Part("witr_05", "رَبِّ الْمَلاَئِكَةِ وَالرُّوحِ", "Tuhan para malaikat dan Jibril.",
+             "Lord of the angles and the Rooh (i.e. Jibra-eel).", tid_from="row:sujud_03")]),
+    "children_01": ("", [
+        Part("children_01", "بَارَكَ اللَّهُ لَكَ فِي … وَرُزِقْتَ بِرَّهُ", "Semoga Allah memberkahimu dalam … dikaruniai kebaikannya.",
+             "May Allah bless you with … granted its righteousness."),
+        Part("children_03", "بَارَكَ اللَّهُ لَكَ وَبَارَكَ … وَأَجْزَلَ ثَوَابَكَ", "Semoga Allah juga memberkahimu … gandakan pahalamu.",
+             "May Allah bless you, and … reward you abundantly")]),
+    "funeral_07": ("", [
+        Part("funeral_07", "اللَّهُمَّ أَعِذْهُ مِنْ عَذَابِ القَبْرِ", "Ya Allah, lindungilah dia dari siksa kubur.",
+             "O Allah, protect him from the torment of the grave"),
+        Part("funeral_09", "اللَّهُمَّ اجْعَلْهُ فَرَطاً … سَبَقَنَا بِالْإِيمَانِ", "Ya Allah! Jadikanlah kematian … kami dalam keimanan",
+             "O Allah, make him a … us in Faith.")]),
+    # The book gives no English for the second saying.
+    "condolence_01": ("", [
+        Part("condolence_01", "إِنَّ للَّهِ مَا … فَلْتَصْبِرْ وَلْتَحْتَسِبْ", "Sesungguhnya hak Allah … carilah ridha Allah.",
+             "Verily to Allah, belongs … hope for Allah’s reward."),
+        Part("condolence_02", "أَعْظَمَ اللَّهُ أَجْرَكَ، … وَغَفَرَ لِمَيِّتِكَ", "Semoga Allah memperbesar … semoga diampuni mayatmu", None)]),
 }
 
 # Phrase starts for rows split by hand (one phrase per surah).
@@ -251,9 +293,22 @@ KINDS = {rid: "hadith" for rid in [
 
 # Evening wording given by the book as a note (rule 5): verbatim runs of the entry.
 FOOTNOTES = {
+    "travel_02": "وإذا رَجَعَ قَالَهُنَّ وَزَادَ فِيهِنَّ: ((آيِبُونَ، تائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ",
     "evening_03": "[ وإذا أمسى قال: أمسينا وأمسى الملك للَّه] [وإذا أمسى قال: رب أسألك خير ما في هذه الليلة، وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة، وشر ما بعدها.]",
     "evening_11": "[وإذا أمسى قال: أمسينا على فطرة الإسلام...]",
 }
+
+# The second saying of these entries is not in the hadith the entry cites; its source is the book
+# the same reference names for it (cut from that reference). part id -> (sources, reference).
+PART_SOURCES = {
+    "witr_05": ([("Ad-Daruquthni", "2/31")], None),
+    "funeral_09": ([("Al-Mughni, karya Ibnu Qudamah", "3/416"),
+                    ("Ad-Durusul Muhimmah li ‘Aammatil Ummah, oleh Syaikh Abdul Aziz bin Abdillah bin Baz", "halaman 15")],
+                   "Lihat Al-Mughni, karya … (Hisnul Muslim no. 160)"),
+    "condolence_02": ([("An-Nawawi, Al-Adzkar", "hal. 126")], "An-Nawawi, Al-Adzkar, … (Hisnul Muslim no. 162)"),
+}
+# Not Qur'anic once the verse quoted after the dua is left out: shown in the dua typeface.
+NOT_QURAN = {"istikharah_01"}
 
 # Source errors (owner's list, 31 Oct): a translation that does not translate its Arabic.
 #   after_salah_06: the English only says "recite Ayat al-Kursi"; morning_01's English is that
@@ -350,11 +405,26 @@ def run_of(spec: str, full: str) -> str | None:
     return full[i:j + len(z)]
 
 
+def keep_marks(run: str, marked: str) -> str:
+    """`run` with the phrase marks the row's own Arabic (`marked`) already has inside it."""
+    plain, breaks = bc.split_phrases(marked)
+    at = plain.find(run)
+    if at < 0:
+        return run
+    out = run
+    for b in reversed(breaks):
+        if at < b < at + len(run):
+            out = out[:b - at].rstrip() + " | " + out[b - at:]
+    return out
+
+
 def sha1(text: str) -> str:
     return hashlib.sha1(text.encode("utf-8")).hexdigest()[:12]
 
 
-def apply(duas: Path = sa.DUAS) -> tuple[list[str], list[str]]:
+def apply(duas: Path = sa.DUAS, only: frozenset[str] = frozenset()) -> tuple[list[str], list[str]]:
+    """Applies every decision to a fresh import, or with `only` just those entries' SPLITS (the
+    rest of a CSV that was edited since stays as it is; those entries keep their phrase marks)."""
     fields, rows, newline = sa.read_csv(duas)
     for c in ["arabic_full", "translation_id_full", "translation_en_full", "audio_range", *NEW_COLUMNS]:
         if c not in fields:
@@ -367,6 +437,9 @@ def apply(duas: Path = sa.DUAS) -> tuple[list[str], list[str]]:
     out: list[dict] = []
     for row in rows:
         rid = row["id"]
+        if only and rid not in only:
+            out.append(row)
+            continue
         if rid in REMOVE or rid in WEAK:
             changed.append(f"-{rid}")
             continue
@@ -398,7 +471,7 @@ def apply(duas: Path = sa.DUAS) -> tuple[list[str], list[str]]:
                 if arabic is None:
                     problems.append(f"{part.id}: Arabic is not a verbatim run of {rid}'s entry")
                     continue
-                new["arabic"] = arabic
+                new["arabic"] = keep_marks(arabic, row["arabic"]) if only else arabic
                 new["arabic_full"] = full_ar
                 new["audio_segments"] = ""
                 new["audio_range"] = ""
@@ -426,6 +499,19 @@ def apply(duas: Path = sa.DUAS) -> tuple[list[str], list[str]]:
                     new[f"translation_{lang}"] = run_of(cut, base)
                 new[f"translation_{lang}_full"] = full if new[f"translation_{lang}"].strip() != full.strip() else ""
                 new[f"translation_{lang}_from"] = src
+            if part.id in NOT_QURAN:
+                new["is_quran"] = "tidak"
+            if part.id in PART_SOURCES:
+                cited, ref = PART_SOURCES[part.id]
+                for n in (1, 2, 3):
+                    book, no = cited[n - 1] if n <= len(cited) else ("", "")
+                    if book not in row["reference"] or no not in row["reference"]:
+                        problems.append(f"{part.id}: source {book} {no} is not in the entry's reference")
+                    new[f"source_{n}_book"], new[f"source_{n}_no"] = book, no
+                if ref:
+                    new["reference"] = run_of(ref, row["reference"]) or ""
+                    if not new["reference"]:
+                        problems.append(f"{part.id}: reference is not a verbatim run of the entry's")
             if rid in FOOTNOTES and k == 0:
                 note = verbatim_run(FOOTNOTES[rid], full_ar)
                 if note is None:
@@ -445,7 +531,7 @@ def apply(duas: Path = sa.DUAS) -> tuple[list[str], list[str]]:
             out.append(new)
             changed.append(part.id)
     # orders: keep each event's sequence, numbering 1..n
-    for r in out:
+    for r in out if not only else []:
         for lang in ("id", "en"):
             text = r.get(f"translation_{lang}", "")
             cut = cut_notes(text)
@@ -455,7 +541,7 @@ def apply(duas: Path = sa.DUAS) -> tuple[list[str], list[str]]:
                 r[f"translation_{lang}"] = cut
                 changed.append(f"{r['id']}~{lang}")
     touched = {by_id[c.lstrip("-")]["event"] for c in changed if c.lstrip("-") in by_id}  # (~lang entries are skipped)
-    touched |= {by_id[s]["event"] for s in SPLITS}
+    touched |= {by_id[s]["event"] for s in SPLITS if not only}
     seen: dict[str, int] = {}
     for r in out:
         if r["event"] in touched:
@@ -468,7 +554,9 @@ def apply(duas: Path = sa.DUAS) -> tuple[list[str], list[str]]:
 
 
 def main() -> int:
-    changed, problems = apply()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--only", nargs="+", default=[], choices=sorted(SPLITS), metavar="ID")
+    changed, problems = apply(only=frozenset(ap.parse_args().only))
     print(f"changed {len(changed)}: {' '.join(changed) or '-'}")
     for p in problems:
         print("problem:", p)

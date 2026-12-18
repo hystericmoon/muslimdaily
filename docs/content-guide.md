@@ -30,7 +30,7 @@ incomplete it prints the problem and writes nothing. App builds run the same gat
 | `event` | yes | Event code from the table below |
 | `order` | yes | Position within the event (1, 2, 3 …). Canonical order of the full set. |
 | `variant_group` | no | Same code on rows that are alternative authentic forms of one dhikr (e.g. several istiftah forms). The app shows them as one item with a choice of form. |
-| `arabic` | yes | Full text with complete tashkeel. **Mark phrase boundaries with `\|`.** Each phrase must have one audio segment. Phrases are used for highlighting and for memorisation chunks. Keep the book's quotation marks: the build drops one `((…))` or `(…)` pair (and a full stop after it) when it encloses the whole text, and keeps `[…]`, notes in brackets inside the text and `﴿…﴾`. The build also cleans stray marks and spaces in the Arabic, both translations, the reference and the sources (`tools/text_marks.py`: the pair around a whole translation, doubled stops, stretched letters, spaces around punctuation). It never changes a word: the build stops if it would. Leave the CSV as the source prints it. |
+| `arabic` | yes | Full text with complete tashkeel. **Mark phrase boundaries with `\|`.** Each phrase must have one audio segment. Phrases are used for highlighting and for memorisation chunks. Keep the book's quotation marks: the build drops one `((…))` or `(…)` pair (and a full stop after it) when it encloses the whole text, and keeps `[…]`, notes in brackets inside the text and `﴿…﴾`. Any other `((…))` is dropped in `arabic` and shown as «…» in `arabic_full` and `footnote` (owner, 17 Dec 2026). The build also cleans stray marks and spaces in the Arabic, both translations, the reference and the sources (`tools/text_marks.py`: the pair around a whole translation, doubled stops, stretched letters, spaces around punctuation). It never changes a word: the build stops if it would. Leave the CSV as the source prints it. |
 | `is_quran` | yes | `ya` for Qur'anic text (shown in the Qur'an typeface), otherwise `tidak` |
 | `translation_id` | yes | Indonesian translation |
 | `translation_en` | no | English translation |
@@ -213,6 +213,10 @@ applies it to the Hisnul Muslim entries and lists every decision with its reason
 7. Repetition and time notes inside a translation ("(Dibaca tiga kali)", "(three times)") are cut;
    the count badge shows the count.
 
+Later decisions run alone, on the CSV as it is: `tools/clean_entries.py --only <ids>` (17 Dec 2026:
+ten entries that still held a narration, a note in plain text or two sayings). A second saying the
+cited hadith does not contain gets its own source, cut from the entry's reference (`PART_SOURCES`).
+
 Audio: `tools/align_audio.py` times every written word in its recording (CTC forced alignment
 with a wav2vec2 Arabic model; timings in `tools/align/word_timings.json`) and from that sets
 `audio_range` and the phrase breaks: a break only at existing punctuation where the reciter
@@ -234,6 +238,12 @@ were wrong (the reciter's chapter title or a read-aloud count note inside the cl
 segment late) were re-timed by `tools/recut_audio.py` from Whisper's word times and the loudness,
 then checked again by Whisper. Whisper mishears short words and invents text over silence
 ("اشتركوا في القناة"); a flag whose cut holds the right words is not a cut error.
+
+Phrase splits of 17 Dec 2026: 54 long rows got shorter phrases. A break sits at the book's own
+punctuation, or where a trusted stop guide (the printed mushaf's stop signs, the waqf books)
+supports it; no word changed. The cuts were checked with Whisper (large-v3-turbo through
+whisper.cpp, same comparison as `verify_audio.py`), because the owner does not do the listening.
+morning_01 and evening_01 skip the chapter name the reciter says before Ayat al-Kursi.
 
 Hadith numbers: `tools/hadith_numbers.py` (the six books from fawazahmed0/hadith-api), the
 sunnah.com lookups in `tools/hadith_numbers_sunnah.csv`, and for books sunnah.com lacks
