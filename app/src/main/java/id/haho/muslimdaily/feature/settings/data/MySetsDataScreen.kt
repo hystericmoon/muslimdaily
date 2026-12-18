@@ -77,7 +77,7 @@ fun MySetsDataRoute(onBack: () -> Unit, viewModel: MySetsDataViewModel = hiltVie
         if (uri != null) scope.launch {
             runCatching { viewModel.restore(read(context, uri)) }
                 .onSuccess { say(R.string.backup_restored, it.sets, it.reviews) }
-                .onFailure { say(R.string.backup_restore_failed) }
+                .onFailure { say(if (it is BackupRepository.TooLargeException) R.string.backup_restore_too_large else R.string.backup_restore_failed) }
         }
     }
     var confirmRestore by remember { mutableStateOf(false) }
@@ -146,5 +146,5 @@ private suspend fun write(context: Context, uri: Uri, text: String) = withContex
 }
 
 private suspend fun read(context: Context, uri: Uri): String = withContext(Dispatchers.IO) {
-    context.contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() }
+    context.contentResolver.openInputStream(uri)!!.use { BackupRepository.readLimited(it) }
 }

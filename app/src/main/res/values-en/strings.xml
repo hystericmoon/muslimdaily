@@ -888,6 +888,7 @@
     <string name="backup_saved">Backup saved.</string>
     <string name="backup_restored">Backup restored: %1$d sets, %2$d memorized duas.</string>
     <string name="backup_restore_failed">This file isn\'t an Adwam backup.</string>
+    <string name="backup_restore_too_large">This backup file is too large (10 MB at most).</string>
     <string name="backup_restore_confirm_title">Restore backup?</string>
     <string name="backup_restore_confirm_body">Settings, my sets, memorization and checklist on this phone will be replaced with the backup contents.</string>
     <string name="backup_restore_choose">Choose file</string>

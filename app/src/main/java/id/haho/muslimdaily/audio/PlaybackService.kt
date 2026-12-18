@@ -2,6 +2,8 @@ package id.haho.muslimdaily.audio
 
 import android.app.PendingIntent
 import android.content.Intent
+import androidx.annotation.OptIn
+import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import dagger.hilt.android.AndroidEntryPoint
@@ -32,7 +34,20 @@ class PlaybackService : MediaSessionService() {
             .build()
     }
 
-    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = session
+    /**
+     * Only this app, the media notification, the system UI and system-trusted controllers (lock
+     * screen, headset buttons, the Bluetooth stack) get the session; any other app that tries to
+     * connect and control playback is refused.
+     */
+    @OptIn(UnstableApi::class)
+    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? {
+        val current = session ?: return null
+        val trusted = controllerInfo.packageName == packageName ||
+            current.isMediaNotificationController(controllerInfo) ||
+            controllerInfo.packageName == SYSTEM_UI ||
+            controllerInfo.isTrusted
+        return if (trusted) current else null
+    }
 
     override fun onTaskRemoved(rootIntent: Intent?) {
         val player = session?.player
@@ -43,5 +58,9 @@ class PlaybackService : MediaSessionService() {
         session?.release()
         session = null
         super.onDestroy()
+    }
+
+    private companion object {
+        const val SYSTEM_UI = "com.android.systemui"
     }
 }

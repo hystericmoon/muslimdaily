@@ -16,6 +16,7 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import java.io.InputStream
 import java.time.Clock
 import java.time.Instant
 import javax.inject.Inject
@@ -99,12 +100,20 @@ class BackupRepository @Inject constructor(
         return json.encodeToString(BackupFile.serializer(), file)
     }
 
-    /** Throws [IllegalArgumentException] for a file that is not an Adwam (formerly Muslim Daily) backup. */
+    /** The file is bigger than [MAX_FILE_BYTES]. */
+    class TooLargeException : IllegalArgumentException("Backup file is too large")
+
+    /**
+     * Throws [IllegalArgumentException] for a file that is not an Adwam (formerly Muslim Daily)
+     * backup, or one with lists or texts beyond the limits ([TooLargeException] for a big file).
+     */
     suspend fun restore(text: String): Summary {
+        if (text.length > MAX_FILE_BYTES) throw TooLargeException()
         val file = runCatching { json.decodeFromString(BackupFile.serializer(), text) }
             .getOrElse { throw IllegalArgumentException("Not a backup file", it) }
         require(file.format == FORMAT) { "Not a backup file" }
         require(file.version <= VERSION) { "Backup from a newer version" }
+        checkLimits(file)
         // One transaction, and not cancellable: leaving the screen mid-restore must not leave
         // the data half replaced.
         val sets = withContext(NonCancellable) {
@@ -136,8 +145,39 @@ class BackupRepository @Inject constructor(
         return Summary(file.settings.size, sets, file.reviews.size, file.checklist.size)
     }
 
+    private fun checkLimits(f: BackupFile) {
+        fun list(n: Int) = require(n <= MAX_ITEMS) { "Backup list too long" }
+        fun text(t: String) = require(t.length <= MAX_TEXT) { "Backup text too long" }
+        list(f.settings.size); list(f.reviews.size); list(f.checklist.size)
+        list(f.routines.size); list(f.notes.size); list(f.places.size)
+        f.settings.forEach { (k, v) -> text(k); text(v.type); text(v.value) }
+        f.reviews.forEach { text(it.duaId) }
+        f.checklist.forEach { text(it.itemKey) }
+        f.routines.forEach { r -> text(r.id); text(r.name); list(r.duaIds.size); r.duaIds.forEach(::text) }
+        f.notes.forEach { text(it.duaId); text(it.text) }
+        f.places.forEach { text(it.id); text(it.kind); text(it.label); text(it.cityName); text(it.timeZoneId) }
+    }
+
     companion object {
         const val FORMAT = "muslimdaily.backup"
         const val VERSION = 4
+
+        /** A real backup is a few hundred KB; anything over this is refused before it is read. */
+        const val MAX_FILE_BYTES = 10 * 1024 * 1024
+        const val MAX_ITEMS = 10_000
+        const val MAX_TEXT = 20_000
+
+        /** Reads at most [MAX_FILE_BYTES] bytes; throws [TooLargeException] as soon as there are more. */
+        fun readLimited(input: InputStream): String {
+            val out = java.io.ByteArrayOutputStream()
+            val buf = ByteArray(64 * 1024)
+            while (true) {
+                val n = input.read(buf)
+                if (n < 0) break
+                if (out.size() + n > MAX_FILE_BYTES) throw TooLargeException()
+                out.write(buf, 0, n)
+            }
+            return out.toByteArray().decodeToString()
+        }
     }
 }

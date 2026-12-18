@@ -180,6 +180,63 @@ class BackupRepositoryTest {
         assertEquals(setOf("color_theme"), settings.export().keys)
     }
 
+    private suspend fun backupWith(settingsJson: kotlinx.serialization.json.JsonObject, extra: kotlinx.serialization.json.JsonObjectBuilder.() -> Unit = {}) = buildJsonObject {
+        put("format", BackupRepository.FORMAT)
+        put("version", 4)
+        put("createdAt", "2026-12-01T00:00:00Z")
+        put("appVersion", "1.40.0")
+        put("settings", settingsJson)
+        put("mySets", MySetRepository(db).exportJson())
+        put("reviews", JsonArray(emptyList()))
+        put("checklist", JsonArray(emptyList()))
+        extra()
+    }.toString()
+
+    @Test
+    fun `a file over 10 MB is refused before it is read whole`() {
+        val big = java.io.ByteArrayInputStream(ByteArray(BackupRepository.MAX_FILE_BYTES + 1) { 'a'.code.toByte() })
+        assertFailsWith<BackupRepository.TooLargeException> { BackupRepository.readLimited(big) }
+        val ok = java.io.ByteArrayInputStream("{}".toByteArray())
+        assertEquals("{}", BackupRepository.readLimited(ok))
+    }
+
+    @Test
+    fun `a restore text over 10 MB is refused`() = runTest {
+        assertFailsWith<BackupRepository.TooLargeException> { repo.restore("a".repeat(BackupRepository.MAX_FILE_BYTES + 1)) }
+    }
+
+    @Test
+    fun `unknown settings keys are ignored and known ones restored`() = runTest {
+        val text = backupWith(buildJsonObject {
+            fun put(key: String, type: String, value: String) =
+                put(key, buildJsonObject { put("type", type); put("value", value) })
+            put("color_theme", "string", "GREEN")
+            put("offset_fajr", "int", "3")
+            put("evil_key", "string", "x")
+            put("datastore_hack", "boolean", "true")
+        })
+        repo.restore(text)
+        assertEquals(setOf("color_theme", "offset_fajr"), settings.export().keys)
+    }
+
+    @Test
+    fun `a list or text over the limit is refused and nothing is replaced`() = runTest {
+        db.checklistDao().insert(ChecklistEntity(20_000, "fard:FAJR"))
+        val manyTicks = backupWith(buildJsonObject {}) {
+            put("checklist", kotlinx.serialization.json.JsonArray(List(BackupRepository.MAX_ITEMS + 1) {
+                buildJsonObject { put("epochDay", it.toLong()); put("itemKey", "k") }
+            }))
+        }
+        assertFailsWith<IllegalArgumentException> { repo.restore(manyTicks) }
+        val longNote = backupWith(buildJsonObject {}) {
+            put("notes", kotlinx.serialization.json.JsonArray(listOf(
+                buildJsonObject { put("duaId", "d"); put("text", "x".repeat(BackupRepository.MAX_TEXT + 1)); put("updatedAt", 1L) },
+            )))
+        }
+        assertFailsWith<IllegalArgumentException> { repo.restore(longNote) }
+        assertEquals(1, db.checklistDao().all().size)
+    }
+
     @Test
     fun `other files are refused`() = runTest {
         assertFailsWith<IllegalArgumentException> { repo.restore("""{"format":"muslimdaily.mysets","events":[]}""") }

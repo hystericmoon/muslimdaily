@@ -872,6 +872,7 @@
     <string name="backup_saved">Cadangan tersimpan.</string>
     <string name="backup_restored">Cadangan dipulihkan: %1$d set, %2$d doa hafalan.</string>
     <string name="backup_restore_failed">Berkas ini bukan cadangan Adwam.</string>
+    <string name="backup_restore_too_large">Berkas cadangan terlalu besar (maksimal 10 MB).</string>
     <string name="backup_restore_confirm_title">Pulihkan cadangan?</string>
     <string name="backup_restore_confirm_body">Pengaturan, set saya, hafalan, dan ceklis di ponsel ini akan diganti dengan isi cadangan.</string>
     <string name="backup_restore_choose">Pilih berkas</string>
