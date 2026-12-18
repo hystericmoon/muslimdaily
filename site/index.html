@@ -19,6 +19,10 @@
 <meta property="og:image:alt" content="Adwam: shalat, dzikir, dan doa. Sedikit, tapi setiap hari. Dengan tangkapan layar Hari ini.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="brand/adwam-mark.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="shots/tema/today-default-dark.webp" media="(prefers-color-scheme: dark)">
+<link rel="preload" as="image" href="shots/tema/dzikir-default-dark.webp" media="(prefers-color-scheme: dark)">
+<link rel="preload" as="image" href="shots/tema/today-default-light.webp" media="(prefers-color-scheme: light)">
+<link rel="preload" as="image" href="shots/tema/dzikir-default-light.webp" media="(prefers-color-scheme: light)">
 <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face {
@@ -113,7 +117,7 @@ h1 {
   background: var(--frame);
   box-shadow: 0 2rem 4rem -2rem rgb(153 212 162 / 0.28);
 }
-.phone img { border-radius: 1.75rem; width: 100%; aspect-ratio: 560 / 1190; object-fit: cover; object-position: top; background: var(--ground-2); }
+.phone img { border-radius: 1.75rem; width: 100%; aspect-ratio: 720 / 1447; object-fit: cover; object-position: top; background: var(--ground-2); }
 .phone.small { width: min(16rem, 70vw); }
 
 /* Day */
@@ -142,12 +146,20 @@ figcaption { font-size: 0.875rem; color: var(--ink-2); margin-top: 0.75rem; max-
 .more > p { color: var(--ink-2); max-width: var(--measure); margin: 0; }
 .cards { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 40rem) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
-@media (min-width: 64rem) { .cards { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .cards { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .card { background: var(--ground-2); border: 1px solid var(--rule); border-radius: 1.25rem; overflow: hidden; display: flex; flex-direction: column; }
 .card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; object-position: top; background: var(--ground); border-bottom: 1px solid var(--rule); }
 .card div { padding: 0.875rem 0.875rem 1rem; }
 .card h3 { font-size: 1rem; line-height: 1.25; font-weight: 700; margin: 0 0 0.375rem; }
 .card p { font-size: 0.875rem; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.card-wide { grid-column: 1 / -1; }
+@media (min-width: 40rem) { .card-wide { grid-column: span 2; } }
+@media (min-width: 64rem) { .card-wide { grid-column: auto; } }
+.card-link { display: flex; flex-direction: column; flex: 1; color: inherit; text-decoration: none; }
+.card-link:hover h3 { text-decoration: underline; }
+.card-link u { color: var(--link); }
+.card-wide img { aspect-ratio: 16 / 9; }
+@media (min-width: 64rem) { .card-wide img { aspect-ratio: 2 / 3; } }
 .also { margin-top: 3.5rem; }
 .also h3 { font-size: 1.25rem; font-weight: 700; margin: 0 0 1.25rem; }
 .also ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem 2.5rem; }
@@ -156,14 +168,9 @@ figcaption { font-size: 0.875rem; color: var(--ink-2); margin-top: 0.75rem; max-
 .also li { padding-left: 1.25rem; border-left: 3px solid var(--accent); color: var(--ink-2); font-size: 0.9375rem; line-height: 1.55; }
 .also b { display: block; color: var(--ink); font-weight: 700; }
 
-/* The end of the line: install, with the gold dot. */
-.install { position: relative; padding: 0 0 5rem 3.5rem; }
-@media (min-width: 56rem) { .install { padding-left: 5rem; } }
-.install::before { content: ""; position: absolute; left: 0.6875rem; top: -2px; width: 1.5rem; height: calc(2.75rem + 2px); border: 0 solid var(--line); border-left-width: 6px; border-bottom-width: 6px; border-bottom-left-radius: 1.5rem; }
-@media (min-width: 56rem) { .install::before { width: 2.75rem; } }
-.dot { position: absolute; left: calc(0.6875rem + 1.5rem + 3px); top: calc(2.75rem - 6px); width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
-@media (min-width: 56rem) { .dot { left: calc(0.6875rem + 2.75rem + 3px); } }
-.install h2 { padding-top: 0.75rem; }
+/* Install, just before the footer */
+.install-section { padding-block: 5rem; }
+.install h2 { margin-bottom: 0; }
 .steps { counter-reset: step; list-style: none; padding: 0; margin: 1.5rem 0 2rem; display: grid; gap: 1rem; max-width: var(--measure); }
 .steps li { counter-increment: step; display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.75rem; align-items: baseline; color: var(--ink-2); }
 .steps li::before { content: counter(step); font-weight: 800; font-size: 1.25rem; color: var(--accent); font-variant-numeric: tabular-nums; }
@@ -186,6 +193,28 @@ figcaption { font-size: 0.875rem; color: var(--ink-2); margin-top: 0.75rem; max-
 .promises li { padding-left: 1.25rem; border-left: 3px solid var(--accent); color: var(--ink-2); }
 .promises b { display: block; color: var(--ink); font-weight: 700; }
 
+
+/* Themes */
+.tema { padding-block: 4rem 5rem; }
+.tema > p { color: var(--ink-2); max-width: var(--measure); margin: 0; }
+.tema-controls { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; align-items: center; margin-top: 2rem; }
+.swatches { display: flex; flex-wrap: wrap; gap: 0.5rem; max-width: 34rem; }
+.sw { appearance: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; display: grid; place-items: center; }
+.sw-dot { width: 32px; height: 32px; border-radius: 50%; background: var(--seed); border: 2px solid var(--ink-2); }
+.sw[aria-pressed="true"] .sw-dot { box-shadow: 0 0 0 3px var(--ground), 0 0 0 6px var(--ink); }
+.sw:hover .sw-dot { border-color: var(--ink); }
+.mode { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 3px; }
+.seg { appearance: none; font: inherit; font-weight: 600; font-size: 0.9375rem; color: var(--ink); background: none; border: 0; border-radius: 999px; min-height: 44px; min-width: 5.5rem; padding: 0 1.25rem; cursor: pointer; }
+.seg:hover { background: var(--ground-2); }
+.seg[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.tema-name { margin: 1.25rem 0 0; font-weight: 700; min-height: 1.6em; }
+.tema-phones { display: grid; grid-template-columns: repeat(2, minmax(0, 16rem)); gap: 1rem; justify-content: center; margin-top: 1.5rem; }
+@media (min-width: 40rem) { .tema-phones { gap: 2rem; } }
+.tema-phones .phone { width: 100%; }
+.tema-phones .phone img { aspect-ratio: 480 / 964; }
+@media (max-width: 30rem) { .tema-phones .phone { padding: 0.3125rem; border-radius: 1.5rem; } .tema-phones .phone img { border-radius: 1.25rem; } }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 footer { padding-block: 3rem 4rem; font-size: 0.875rem; color: var(--ink-2); }
 footer .cols { display: grid; gap: 2rem; }
 @media (min-width: 48rem) { footer .cols { grid-template-columns: 1.4fr 1fr; } }
@@ -204,6 +233,7 @@ footer .mark { width: 2.5rem; margin-bottom: 1rem; }
   <nav aria-label="Utama">
     <a class="opt" href="#hari"><span data-id>Fitur</span><span data-en>Features</span></a>
     <a class="opt" href="#fitur"><span data-id>Lainnya</span><span data-en>More</span></a>
+    <a class="opt" href="#tema"><span data-id>Tema</span><span data-en>Themes</span></a>
     <a class="opt" href="#sumber"><span data-id>Sumber</span><span data-en>Sources</span></a>
     <a class="opt" href="https://github.com/hystericmoon/muslimdaily">GitHub</a>
     <button class="lang" type="button" id="lang" aria-label="Switch to English">EN</button>
@@ -231,7 +261,7 @@ footer .mark { width: 2.5rem; margin-bottom: 1rem; }
       <p class="meta"><span class="js-version"></span><span data-id>Android 8.0 atau lebih baru. Gratis dan bersumber terbuka.</span><span data-en>Android 8.0 or later. Free and open source.</span></p>
       <svg class="hero-line" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 53 H300 C330 53 342 30 330 14 C318 0 296 6 300 26 C304 46 330 53 360 53 H597"/></svg>
     </div>
-    <div class="phone"><img src="shots/today.webp" width="560" height="1190" alt="Layar Hari ini: kartu tanggal Masehi dan Hijriah, Subuh sekarang, Dzuhur berikutnya pukul 11.41, waktu terlarang, dan kartu dzikir pagi" data-alt-en="Today screen: date card with the Gregorian and Hijri dates, Fajr now, Dhuhr next at 11.41, the prohibited time, and the morning adhkar card" fetchpriority="high"></div>
+    <div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="shots/today-dark.webp"><img src="shots/today-light.webp" width="720" height="1447" fetchpriority="high" alt="Layar Hari ini: tanggal 18 Desember 2026 dan 9 Rajab 1448 H, Jumu&#39;ah sekarang, Ashar berikutnya pukul 3:19 PM, dan rutinitas My Daily" data-alt-en="Today screen: 18 December 2026 and 9 Rajab 1448 AH, Jumu&#39;ah now, Asr next at 3:19 PM, and the My Daily routine"></picture></div>
   </section>
 
   <section class="wrap" id="hari" aria-labelledby="hari-title">
@@ -241,7 +271,7 @@ footer .mark { width: 2.5rem; margin-bottom: 1rem; }
     </div>
     <ol class="day">
       <li class="moment">
-        <figure class="phone small"><img src="shots/prayers.webp" width="560" height="1190" loading="lazy" alt="Tab Shalat: empat alat (jadwal bulanan, kiblat, masjid terdekat, puasa) dan jadwal hari ini sebagai garis waktu dengan qabliyah dan ba'diyah" data-alt-en="Prayer tab: four tools (monthly timetable, qibla, nearby masjid, fasting) and today's schedule as a timeline with qabliyah and ba'diyah"></figure>
+        <figure class="phone small"><picture><source media="(prefers-color-scheme: dark)" srcset="shots/shalat-dark.webp"><img src="shots/shalat-light.webp" width="720" height="1447" loading="lazy" alt="Tab Shalat: empat alat (jadwal bulanan, kiblat, masjid terdekat, puasa) dan jadwal hari ini sebagai garis waktu dengan waktu terlarang" data-alt-en="Prayer tab: four tools (monthly timetable, qibla, nearby masjid, fasting) and today's schedule as a timeline with the prohibited times"></picture></figure>
         <div>
           <span class="when">Subuh</span>
           <h3><span data-id>Waktu shalat berikutnya, dan apa yang mengiringinya</span><span data-en>The next prayer, and what goes with it</span></h3>
@@ -249,7 +279,7 @@ footer .mark { width: 2.5rem; margin-bottom: 1rem; }
         </div>
       </li>
       <li class="moment">
-        <figure class="phone small"><img src="shots/run.webp" width="560" height="1190" loading="lazy" alt="Layar membaca dzikir pagi: satu bacaan, tombol Hitung 2 dari 3, dan pemutar audio per frasa" data-alt-en="Morning adhkar reading screen: one reading, a Count 2 of 3 button and the per-phrase audio player"></figure>
+        <figure class="phone small"><picture><source media="(prefers-color-scheme: dark)" srcset="shots/dzikir-dark.webp"><img src="shots/dzikir-light.webp" width="720" height="1447" loading="lazy" alt="Layar membaca dzikir pagi: satu bacaan, tombol Tandai sudah dibaca, dan pemutar audio per frasa" data-alt-en="Morning adhkar reading screen: one reading, a Mark as read button and the per-phrase audio player"></picture></figure>
         <div>
           <span class="when"><span data-id>Pagi</span><span data-en>Morning</span></span>
           <h3><span data-id>Dzikir pagi, satu bacaan sekali tampil</span><span data-en>Morning adhkar, one at a time</span></h3>
@@ -257,7 +287,7 @@ footer .mark { width: 2.5rem; margin-bottom: 1rem; }
         </div>
       </li>
       <li class="moment">
-        <figure class="widget"><img src="shots/widget.webp" width="744" height="372" loading="lazy" alt="Widget layar utama: busur cakrawala dengan matahari, jam 2:55 PM, 20 menit menuju Ashar, dan lima waktu shalat" data-alt-en="Home screen widget: a horizon arc with the sun, the time 2:55 PM, 20 minutes until Asr, and the five prayer times"></figure>
+        <figure class="widget"><picture><source media="(prefers-color-scheme: dark)" srcset="shots/widget-dark.webp"><img src="shots/widget-light.webp" width="744" height="411" loading="lazy" alt="Widget layar utama: busur cakrawala dengan matahari, jam 2:29 PM, 51 menit menuju Ashar, dan lima waktu shalat" data-alt-en="Home screen widget: a horizon arc with the sun, the time 2:29 PM, 51 minutes until Asr, and the five prayer times"></picture></figure>
         <div>
           <span class="when"><span data-id>Siang</span><span data-en>Midday</span></span>
           <h3><span data-id>Sekilas dari layar utama</span><span data-en>At a glance from the home screen</span></h3>
@@ -265,7 +295,7 @@ footer .mark { width: 2.5rem; margin-bottom: 1rem; }
         </div>
       </li>
       <li class="moment">
-        <figure class="phone small"><img src="shots/recall.webp" width="560" height="1190" loading="lazy" alt="Beranda Hafalan: kartu ulangan hari ini dan daftar hafalan saya dengan status tiap doa" data-alt-en="Memorise home: today's review card and the list of my memorised duas with each one's status"></figure>
+        <figure class="phone small"><picture><source media="(prefers-color-scheme: dark)" srcset="shots/hafalan-dark.webp"><img src="shots/hafalan-light.webp" width="720" height="1447" loading="lazy" alt="Beranda Hafalan: kartu ulangan hari ini dan daftar hafalan saya dengan status tiap doa" data-alt-en="Memorise home: today's review card and the list of my memorised duas with each one's status"></picture></figure>
         <div>
           <span class="when"><span data-id>Petang</span><span data-en>Evening</span></span>
           <h3><span data-id>Menghafal doa, tanpa skor</span><span data-en>Memorise a dua, without scores</span></h3>
@@ -273,7 +303,7 @@ footer .mark { width: 2.5rem; margin-bottom: 1rem; }
         </div>
       </li>
       <li class="moment">
-        <figure class="phone small"><img src="shots/fasting.webp" width="560" height="1190" loading="lazy" alt="Kalender puasa: puasa besok, kalender bulan Jumadilawal 1448 H dengan penanda hari puasa sunnah dan hari terlarang, dan dalil tiap hari" data-alt-en="Fasting calendar: tomorrow's fast, the month of Jumada al-Ula 1448 AH with marks for sunnah fasting days and forbidden days, and the evidence for each day"></figure>
+        <figure class="phone small"><picture><source media="(prefers-color-scheme: dark)" srcset="shots/puasa-dark.webp"><img src="shots/puasa-light.webp" width="720" height="1447" loading="lazy" alt="Kalender puasa: hari ini dan besok, kalender bulan Rajab 1448 H dengan penanda puasa sunnah dan hari terlarang" data-alt-en="Fasting calendar: today and tomorrow, the month of Rajab 1448 AH with marks for sunnah fasts and forbidden days"></picture></figure>
         <div>
           <span class="when"><span data-id>Malam</span><span data-en>Night</span></span>
           <h3><span data-id>Besok puasa sunnah?</span><span data-en>A sunnah fast tomorrow?</span></h3>
@@ -281,60 +311,39 @@ footer .mark { width: 2.5rem; margin-bottom: 1rem; }
         </div>
       </li>
     </ol>
-    <div class="install" id="pasang">
-      <span class="dot" aria-hidden="true"></span>
-      <h2><span data-id>Pasang Adwam</span><span data-en>Install Adwam</span></h2>
-      <ol class="steps">
-        <li><span><span data-id><b>Unduh APK</b> terbaru dari halaman rilis di GitHub.</span><span data-en><b>Download the latest APK</b> from the GitHub releases page.</span></span></li>
-        <li><span><span data-id><b>Buka berkasnya.</b> Bila Android meminta, izinkan browser Anda memasang aplikasi.</span><span data-en><b>Open the file.</b> If Android asks, allow your browser to install apps.</span></span></li>
-        <li><span><span data-id><b>Selesai.</b> Adwam memberi tahu Anda bila ada versi baru, dan memperbarui dirinya.</span><span data-en><b>Done.</b> Adwam tells you when a new version is out and updates itself.</span></span></li>
-      </ol>
-      <a class="btn btn-primary js-apk" href="https://github.com/hystericmoon/muslimdaily/releases/latest">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 4h2v9.17l3.59-3.58L18 11l-6 6-6-6 1.41-1.41L11 13.17zM5 19h14v2H5z"/></svg>
-        <span data-id>Unduh APK</span><span data-en>Download APK</span>
-      </a>
-      <section class="news" id="baru" hidden aria-labelledby="baru-title">
-        <h3 id="baru-title"><span data-id>Baru di versi </span><span data-en>New in version </span><span class="js-news-version"></span></h3>
-        <ul class="js-news"></ul>
-        <a href="https://github.com/hystericmoon/muslimdaily/releases"><span data-id>Semua rilis</span><span data-en>All releases</span></a>
-      </section>
-    </div>
   </section>
 
   <section class="wrap more" id="fitur" aria-labelledby="fitur-title">
     <h2 id="fitur-title"><span data-id>Lebih dari sekadar jadwal</span><span data-en>More than a schedule</span></h2>
     <p><span data-id>Alat shalat, doa Anda sendiri, dan tampilan kaca cair yang baru, semuanya tetap bekerja tanpa internet.</span><span data-en>Prayer tools, your own duas and the new liquid glass look, all still working without internet.</span></p>
     <ul class="cards">
-        <li class="card">
-          <img src="shots/qibla.webp" width="400" height="600" loading="lazy" alt="Kompas kiblat: jarum menunjuk arah, tulisan Menghadap kiblat 295° dari utara sejati" data-alt-en="Qibla compass: the needle points the way, with the text Facing the qibla, 295° from true north">
-          <div><h3><span data-id>Kiblat</span><span data-en>Qibla</span></h3>
-          <p><span data-id>Kompas dengan arahan putar, koreksi utara sejati, dan petunjuk kalibrasi.</span><span data-en>A compass with turn guidance, true-north correction and a calibration hint.</span></p></div>
-        </li>
-        <li class="card">
-          <img src="shots/masjid.webp" width="400" height="600" loading="lazy" alt="Daftar masjid dan mushalla terdekat dengan jarak dan waktu jalan kaki" data-alt-en="List of the nearest masjids and musallas with distance and walking time">
-          <div><h3><span data-id>Masjid terdekat</span><span data-en>Nearby masjid</span></h3>
-          <p><span data-id>Dicari di ponsel dari data OpenStreetMap yang sudah tersimpan. Rute dibuka di aplikasi peta Anda.</span><span data-en>Looked up on your phone from bundled OpenStreetMap data. Directions open in your maps app.</span></p></div>
-        </li>
-        <li class="card">
-          <img src="shots/timetable.webp" width="400" height="600" loading="lazy" alt="Jadwal bulanan: tabel waktu shalat per tanggal dengan tab Bulan dan Ramadan" data-alt-en="Monthly timetable: a table of prayer times by date with Month and Ramadan tabs">
-          <div><h3><span data-id>Jadwal bulanan</span><span data-en>Monthly timetable</span></h3>
-          <p><span data-id>Satu layar untuk sebulan penuh, dengan tab Ramadan.</span><span data-en>A full month on one screen, with a Ramadan tab.</span></p></div>
-        </li>
-        <li class="card">
-          <img src="shots/counter.webp" width="400" height="600" loading="lazy" alt="Penghitung: lingkaran besar bertuliskan 21 dari 33 dengan tombol Kurangi satu dan Mulai dari nol" data-alt-en="Counter: a large ring reading 21 of 33 with Minus one and Start over buttons">
-          <div><h3><span data-id>Penghitung</span><span data-en>Counter</span></h3>
-          <p><span data-id>Hitungan polos: ketuk untuk menambah, atur target sendiri. Tanpa catatan atau pencapaian.</span><span data-en>A plain tally: tap to add one, set your own target. No log or achievements.</span></p></div>
-        </li>
-        <li class="card">
-          <img src="shots/routines.webp" width="400" height="600" loading="lazy" alt="Rangkaian saya: daftar rutinitas seperti Berangkat kerja dan Sebelum tidur, masing-masing dengan tombol Mulai" data-alt-en="My sets: routine lists such as Leaving for work and Before sleep, each with a Start button">
-          <div><h3><span data-id>Rangkaian saya</span><span data-en>My sets</span></h3>
-          <p><span data-id>Susun doa pilihan Anda dalam urutan sendiri, lalu baca satu per satu dengan Mulai.</span><span data-en>Put the duas you choose in your own order, then read them one by one with Start.</span></p></div>
-        </li>
-        <li class="card">
-          <img src="shots/themes.webp" width="400" height="600" loading="lazy" alt="Pilihan warna tema: kotak warna monokrom, hijau, biru, ungu, merah, dan lainnya" data-alt-en="Colour theme choices: swatches in monochrome, green, blue, purple, red and more">
+      <li class="card">
+        <picture><source media="(prefers-color-scheme: dark)" srcset="shots/kiblat-dark.webp"><img src="shots/kiblat-light.webp" width="720" height="1447" loading="lazy" alt="Arah kiblat: kompas dengan jarum, tulisan Putar 173° ke kanan dan kiblat 295° dari utara sejati" data-alt-en="Qibla direction: a compass with a needle, the text Turn 173° right and qibla 295° from true north"></picture>
+        <div><h3><span data-id>Kiblat</span><span data-en>Qibla</span></h3>
+        <p><span data-id>Kompas dengan arahan putar, koreksi utara sejati, dan petunjuk kalibrasi.</span><span data-en>A compass with turn guidance, true-north correction and a calibration hint.</span></p></div>
+      </li>
+      <li class="card">
+        <picture><source media="(prefers-color-scheme: dark)" srcset="shots/masjid-dark.webp"><img src="shots/masjid-light.webp" width="720" height="1447" loading="lazy" alt="Masjid terdekat: daftar masjid dan mushalla dengan jarak dan waktu jalan kaki" data-alt-en="Nearby mosques: a list of masjids and musallas with distance and walking time"></picture>
+        <div><h3><span data-id>Masjid terdekat</span><span data-en>Nearby masjid</span></h3>
+        <p><span data-id>Dicari di ponsel dari data OpenStreetMap yang sudah tersimpan. Rute dibuka di aplikasi peta Anda.</span><span data-en>Looked up on your phone from bundled OpenStreetMap data. Directions open in your maps app.</span></p></div>
+      </li>
+      <li class="card">
+        <picture><source media="(prefers-color-scheme: dark)" srcset="shots/rangkaian-dark.webp"><img src="shots/rangkaian-light.webp" width="720" height="1447" loading="lazy" alt="Doa dan dzikir: kolom cari, garis waktu harian, dan rangkaian saya My Daily dengan tombol Mulai" data-alt-en="Duas and dhikr: a search field, the daily timeline, and my set My Daily with a Start button"></picture>
+        <div><h3><span data-id>Rangkaian saya</span><span data-en>My sets</span></h3>
+        <p><span data-id>Susun doa pilihan Anda dalam urutan sendiri, lalu baca satu per satu dengan Mulai.</span><span data-en>Put the duas you choose in your own order, then read them one by one with Start.</span></p></div>
+      </li>
+      <li class="card">
+        <picture><source media="(prefers-color-scheme: dark)" srcset="shots/pengaturan-dark.webp"><img src="shots/pengaturan-light.webp" width="720" height="1447" loading="lazy" alt="Pengaturan: kolom cari, lalu bagian Shalat, Bacaan, dan Data" data-alt-en="Settings: a search field, then the Prayer, Reading and Data sections"></picture>
+        <div><h3><span data-id>Pengaturan yang bisa dicari</span><span data-en>Searchable settings</span></h3>
+        <p><span data-id>Metode hitung, lokasi, pengingat, huruf, tampilan, dan audio, dengan kolom cari.</span><span data-en>Calculation method, location, reminders, text, display and audio, with a search field.</span></p></div>
+      </li>
+      <li class="card card-wide">
+        <a href="#tema" class="card-link">
+          <img src="shots/tema/today-lavender-light.webp" width="480" height="964" loading="lazy" alt="Layar Hari ini dalam tema Lavender, mode terang" data-alt-en="Today screen in the Lavender theme, light mode">
           <div><h3><span data-id>Warna dan kaca</span><span data-en>Colour and glass</span></h3>
-          <p><span data-id>16 tema warna dan warna dinding. Kaca cair penuh di Android 13 ke atas; matikan lewat Kurangi transparansi.</span><span data-en>16 colour themes plus wallpaper colours. Full liquid glass on Android 13 and newer; turn it off with Reduce transparency.</span></p></div>
-        </li>
+          <p><span data-id>16 tema warna dan warna dinding. Kaca cair penuh di Android 13 ke atas; matikan lewat Kurangi transparansi. <u>Lihat semua tema</u></span><span data-en>16 colour themes plus wallpaper colours. Full liquid glass on Android 13 and newer; turn it off with Reduce transparency. <u>See every theme</u></span></p></div>
+        </a>
+      </li>
     </ul>
     <div class="also">
       <h3><span data-id>Dan juga</span><span data-en>And also</span></h3>
@@ -349,9 +358,45 @@ footer .mark { width: 2.5rem; margin-bottom: 1rem; }
     </div>
   </section>
 
+  <section class="wrap tema" id="tema" aria-labelledby="tema-title">
+    <h2 id="tema-title"><span data-id>Tema</span><span data-en>Themes</span></h2>
+    <p><span data-id>Pilih satu dari 16 warna, dalam mode terang atau gelap. Tangkapan layar di bawah berasal dari ponsel sungguhan.</span><span data-en>Pick one of 16 colours, in light or dark mode. The screenshots below come from a real phone.</span></p>
+    <div class="tema-controls">
+      <div class="swatches" role="group" aria-labelledby="tema-colour">
+        <span id="tema-colour" class="vh"><span data-id>Warna tema</span><span data-en>Theme colour</span></span>
+        <button type="button" class="sw" data-theme="default" data-id-name="Monokrom" data-en-name="Monochrome" style="--seed:#000000" aria-pressed="true"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Monokrom</span><span data-en>Monochrome</span></span></button>
+        <button type="button" class="sw" data-theme="green" data-id-name="Hijau" data-en-name="Green" style="--seed:#1B8A4B" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Hijau</span><span data-en>Green</span></span></button>
+        <button type="button" class="sw" data-theme="blue" data-id-name="Biru" data-en-name="Blue" style="--seed:#1F5FBF" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Biru</span><span data-en>Blue</span></span></button>
+        <button type="button" class="sw" data-theme="purple" data-id-name="Ungu" data-en-name="Purple" style="--seed:#6750A4" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Ungu</span><span data-en>Purple</span></span></button>
+        <button type="button" class="sw" data-theme="red" data-id-name="Merah" data-en-name="Red" style="--seed:#C62828" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Merah</span><span data-en>Red</span></span></button>
+        <button type="button" class="sw" data-theme="burgundy" data-id-name="Marun" data-en-name="Burgundy" style="--seed:#7A1F3D" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Marun</span><span data-en>Burgundy</span></span></button>
+        <button type="button" class="sw" data-theme="teal" data-id-name="Toska" data-en-name="Teal" style="--seed:#00616E" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Toska</span><span data-en>Teal</span></span></button>
+        <button type="button" class="sw" data-theme="mocha" data-id-name="Moka" data-en-name="Mocha" style="--seed:#A47864" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Moka</span><span data-en>Mocha</span></span></button>
+        <button type="button" class="sw" data-theme="sand" data-id-name="Emas pasir" data-en-name="Sand gold" style="--seed:#B8892B" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Emas pasir</span><span data-en>Sand gold</span></span></button>
+        <button type="button" class="sw" data-theme="indigo" data-id-name="Nila malam" data-en-name="Night indigo" style="--seed:#2F2A6B" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Nila malam</span><span data-en>Night indigo</span></span></button>
+        <button type="button" class="sw" data-theme="sage" data-id-name="Sage" data-en-name="Sage" style="--seed:#8A9A7B" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Sage</span><span data-en>Sage</span></span></button>
+        <button type="button" class="sw" data-theme="rose" data-id-name="Mawar" data-en-name="Dusty rose" style="--seed:#B5727E" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Mawar</span><span data-en>Dusty rose</span></span></button>
+        <button type="button" class="sw" data-theme="lavender" data-id-name="Lavender" data-en-name="Lavender" style="--seed:#9C8AC9" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Lavender</span><span data-en>Lavender</span></span></button>
+        <button type="button" class="sw" data-theme="peach" data-id-name="Persik" data-en-name="Peach" style="--seed:#F2A07B" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Persik</span><span data-en>Peach</span></span></button>
+        <button type="button" class="sw" data-theme="lilac" data-id-name="Lila" data-en-name="Lilac" style="--seed:#A07AA0" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Lila</span><span data-en>Lilac</span></span></button>
+        <button type="button" class="sw" data-theme="coral" data-id-name="Koral" data-en-name="Coral" style="--seed:#FF6F4A" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Koral</span><span data-en>Coral</span></span></button>
+      </div>
+      <div class="mode" role="group" aria-labelledby="tema-mode">
+        <span id="tema-mode" class="vh"><span data-id>Mode tampilan</span><span data-en>Display mode</span></span>
+        <button type="button" class="seg" data-mode="light" aria-pressed="false"><span data-id>Terang</span><span data-en>Light</span></button>
+        <button type="button" class="seg" data-mode="dark" aria-pressed="true"><span data-id>Gelap</span><span data-en>Dark</span></button>
+      </div>
+    </div>
+    <p class="tema-name" aria-live="polite"><span class="js-tema-name"></span></p>
+    <div class="tema-phones">
+      <div class="phone small"><img class="js-tema-today" src="shots/tema/today-default-dark.webp" width="480" height="964" loading="lazy" alt=""></div>
+      <div class="phone small"><img class="js-tema-dzikir" src="shots/tema/dzikir-default-dark.webp" width="480" height="964" loading="lazy" alt=""></div>
+    </div>
+  </section>
+
   <section class="sources" id="sumber" aria-labelledby="sumber-title">
     <div class="wrap">
-      <div class="phone small"><img src="shots/dua.webp" width="560" height="1190" loading="lazy" alt="Lembar Sumber dan derajat sebuah doa: rujukan hadits, takhrij, dan derajat hasan menurut al-Albani" data-alt-en="The Source and grading sheet of a dua: the hadith references, the takhrij and a hasan grading by al-Albani"></div>
+      <div class="phone small"><picture><source media="(prefers-color-scheme: dark)" srcset="shots/dua-dark.webp"><img src="shots/dua-light.webp" width="720" height="1447" loading="lazy" alt="Satu doa dengan transliterasi Latin dan terjemahan, dan pemutar audio" data-alt-en="One dua with Latin transliteration and a translation, and the audio player"></picture></div>
       <div>
         <h2 id="sumber-title"><span data-id>Setiap doa menyebut sumbernya</span><span data-en>Every dua names its source</span></h2>
         <p><span data-id>Seluruh Hisnul Muslim, 276 doa dalam 55 keadaan, ditambah 31 doa dari Al-Qur'an. Hampir semuanya dengan tilawah serta terjemah bahasa Indonesia dan Inggris, dan sebagian besar dengan transliterasi Latin. Setiap doa menampilkan rujukan, takhrij, dan derajatnya. Riwayat yang dinilai lemah oleh al-Albani tidak dimuat.</span><span data-en>All of Hisnul Muslim, 276 duas for 55 occasions, plus 31 supplications from the Qur'an. Nearly all come with a recitation and with Indonesian and English translations, and most with a Latin transliteration. Every dua shows its references, takhrij and grading. Narrations al-Albani graded weak are left out.</span></p>
@@ -362,6 +407,25 @@ footer .mark { width: 2.5rem; margin-bottom: 1rem; }
         </ul>
       </div>
     </div>
+  </section>
+  <section class="install-section" aria-labelledby="pasang-title">
+  <div class="wrap install" id="pasang">
+    <h2><span data-id>Pasang Adwam</span><span data-en>Install Adwam</span></h2>
+    <ol class="steps">
+      <li><span><span data-id><b>Unduh APK</b> terbaru dari halaman rilis di GitHub.</span><span data-en><b>Download the latest APK</b> from the GitHub releases page.</span></span></li>
+      <li><span><span data-id><b>Buka berkasnya.</b> Bila Android meminta, izinkan browser Anda memasang aplikasi.</span><span data-en><b>Open the file.</b> If Android asks, allow your browser to install apps.</span></span></li>
+      <li><span><span data-id><b>Selesai.</b> Adwam memberi tahu Anda bila ada versi baru, dan memperbarui dirinya.</span><span data-en><b>Done.</b> Adwam tells you when a new version is out and updates itself.</span></span></li>
+    </ol>
+    <a class="btn btn-primary js-apk" href="https://github.com/hystericmoon/muslimdaily/releases/latest">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 4h2v9.17l3.59-3.58L18 11l-6 6-6-6 1.41-1.41L11 13.17zM5 19h14v2H5z"/></svg>
+      <span data-id>Unduh APK</span><span data-en>Download APK</span>
+    </a>
+    <section class="news" id="baru" hidden aria-labelledby="baru-title">
+      <h3 id="baru-title"><span data-id>Baru di versi </span><span data-en>New in version </span><span class="js-news-version"></span></h3>
+      <ul class="js-news"></ul>
+      <a href="https://github.com/hystericmoon/muslimdaily/releases"><span data-id>Semua rilis</span><span data-en>All releases</span></a>
+    </section>
+  </div>
   </section>
 </main>
 
@@ -394,6 +458,33 @@ footer .mark { width: 2.5rem; margin-bottom: 1rem; }
   const btn = document.getElementById("lang");
   const alts = [...document.querySelectorAll("img[data-alt-en]")].map((img) => [img, img.alt]);
   let news = null;
+  // Themes: swap the two gallery phones by colour and light/dark mode.
+  const tema = { theme: "default", mode: "light" };
+  try { if (matchMedia("(prefers-color-scheme: dark)").matches) tema.mode = "dark"; } catch (e) {}
+  const swatches = [...document.querySelectorAll(".sw")];
+  const segs = [...document.querySelectorAll(".seg")];
+  const imgToday = document.querySelector(".js-tema-today");
+  const imgDzikir = document.querySelector(".js-tema-dzikir");
+  const noBanner = { "burgundy-dark": "today" }; // its dzikir shot has a notification banner: show Today instead
+  const renderTema = () => {
+    const id = root.lang === "id";
+    const sw = swatches.find((b) => b.dataset.theme === tema.theme);
+    const name = id ? sw.dataset.idName : sw.dataset.enName;
+    const modeName = id ? (tema.mode === "dark" ? "gelap" : "terang") : tema.mode;
+    swatches.forEach((b) => b.setAttribute("aria-pressed", String(b === sw)));
+    segs.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === tema.mode)));
+    document.querySelector(".js-tema-name").textContent = id ? `${name}, mode ${modeName}` : `${name}, ${modeName} mode`;
+    const set = (img, screen) => {
+      const src = `shots/tema/${screen}-${tema.theme}-${tema.mode}.webp`;
+      if (!img.src.endsWith(src)) img.src = src;
+      const label = screen === "today" ? (id ? "Layar Hari ini" : "Today screen") : (id ? "Layar dzikir pagi" : "Morning adhkar screen");
+      img.alt = id ? `${label} dalam tema ${name}, mode ${modeName}` : `${label} in the ${name} theme, ${modeName} mode`;
+    };
+    set(imgToday, "today");
+    set(imgDzikir, noBanner[`${tema.theme}-${tema.mode}`] || "dzikir");
+  };
+  swatches.forEach((b) => b.addEventListener("click", () => { tema.theme = b.dataset.theme; renderTema(); }));
+  segs.forEach((b) => b.addEventListener("click", () => { tema.mode = b.dataset.mode; renderTema(); }));
   const renderNews = () => {
     if (!news) return;
     const list = document.querySelector(".js-news");
@@ -412,6 +503,7 @@ footer .mark { width: 2.5rem; margin-bottom: 1rem; }
     alts.forEach(([img, id]) => { img.alt = lang === "id" ? id : img.dataset.altEn; });
     document.title = lang === "id" ? "Adwam: jadwal shalat, dzikir, dan doa harian" : "Adwam: prayer times, adhkar and daily duas";
     renderNews();
+    renderTema();
   };
   let lang = "id";
   try { lang = localStorage.getItem("lang") || (navigator.language.startsWith("id") ? "id" : "en"); } catch (e) {}
