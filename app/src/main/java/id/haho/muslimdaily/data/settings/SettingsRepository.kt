@@ -67,12 +67,12 @@ class SettingsRepository @Inject constructor(
         }
     }
 
-    /** Replaces all settings with a backup's. Unknown types and the keys of removed features (old island backups) are skipped. */
+    /** Replaces all settings with a backup's. Unknown types, unknown names and the keys of removed features (old island backups) are skipped. */
     suspend fun restore(values: Map<String, Pair<String, String>>) {
         store.edit { prefs ->
             prefs.clear()
             values.forEach { (name, typed) ->
-                if (isRemovedKey(name)) return@forEach
+                if (isRemovedKey(name) || name !in K.knownNames) return@forEach
                 val (type, v) = typed
                 runCatching {
                     when (type) {
@@ -394,4 +394,28 @@ internal object K {
     val remSilenceMinutes = intPreferencesKey("rem_silence_minutes")
     val remIslamicDates = booleanPreferencesKey("rem_islamic_dates")
     val remIslamicDatesTime = intPreferencesKey("rem_islamic_dates_time")
+
+    /**
+     * Every setting name the app defines; a restore accepts nothing else. Keep in step with the
+     * keys above.
+     */
+    private val fixedNames = setOf(
+        "theme", "color_theme", "dynamic_color", "palette", "glass_effect", "translation_mode",
+        "transliteration", "arabic_scale", "translation_scale", "calc_method", "custom_fajr_angle",
+        "custom_isha_angle", "asr_method", "sunrise_rise_minutes", "zawal_minutes", "hijri_adjust",
+        "loc_name", "loc_lat", "loc_lon", "loc_tz", "loc_source", "loc_updated", "loc_elevation",
+        "travel_mode", "dhuhr_qabliyah_rakah", "checklist_history", "audio_speed", "reciter", "auto_advance",
+        "haptics", "run_from_memory", "widget_opacity", "widget_text_mode", "arabic_font", "phrase_layout",
+        "phrase_fill", "hide_fill_while_playing", "show_phrase_track", "dua_library_tab", "onboarding_done",
+        "whats_new_seen", "elevation_checked", "dhikr_count", "dhikr_target", "hijri_confirmed_for",
+        "widget_alarm_note_dismissed", "dua_toggle_hint_seen", "run_mark_hint_seen", "mem_loops",
+        "mem_pause_mode", "mem_pause_seconds", "mem_speed", "mem_advanced", "rem_morning",
+        "rem_morning_offset", "rem_evening", "rem_evening_offset", "rem_sleep", "rem_sleep_time",
+        "rem_friday", "rem_friday_time", "rem_review", "rem_review_time", "rem_mosque", "rem_mosque_minutes",
+        "rem_next_prayer_ongoing", "rem_fasting", "rem_fasting_time", "rem_fasting_weekly", "rem_silence",
+        "rem_silence_minutes", "rem_islamic_dates", "rem_islamic_dates_time",
+    )
+    private val slots = listOf("fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha")
+    val knownNames: Set<String> = fixedNames +
+        slots.map { "offset_$it" } + Prayer.entries.map { "iqamah_${it.name}" } + Prayer.entries.map { "adhan_${it.name}" }
 }
