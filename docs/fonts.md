@@ -32,6 +32,18 @@ The OFL allows modification and subsetting. The licence text stays in
 `assets/licenses/google_sans_flex_OFL.txt` and the font's own copyright and licence records are
 kept in its name table. Re-run the script after adding strings with new characters.
 
+## Arabic font subset
+
+The six Arabic fonts are subset by `tools/fonts/subset_arabic_fonts.py ORIG_DIR` (needs
+`fonttools`, `brotli`; `--verify` also needs `uharfbuzz`, `pillow` with Raqm). Originals are in
+git history (the commit before the subset). It keeps the full Arabic blocks, Basic Latin,
+punctuation, ZWJ/ZWNJ, the dotted circle and every character in `content/*.json` and
+`strings.xml`; all OpenType features and scripts, hinting and variable axes stay. It only drops
+glyphs for scripts the app never draws. `--verify` shapes all distinct Arabic strings in
+`content/*.json` with both files (no `.notdef`, identical clusters, advances and offsets) and
+pixel-compares 50 samples. Sizes: Amiri Bold 413→373 KB, Amiri Quran 137→132, Amiri Regular
+431→368, Noto Naskh 308→240, Noto Sans Arabic 845→710, Scheherazade New 332→267.
+
 ## Choosing the Arabic typeface (0.5.3)
 
 Readers found Amiri hard to read on a phone. The app now offers three OFL Naskh faces in
