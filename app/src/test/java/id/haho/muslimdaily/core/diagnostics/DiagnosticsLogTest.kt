@@ -26,6 +26,16 @@ class DiagnosticsLogTest {
     }
 
     @Test
+    fun `a redraw in the same minute leaves the stored time alone`() {
+        val t = Instant.parse("2026-10-30T04:40:05Z")
+        WidgetLog.drawn(context, t)
+        WidgetLog.drawn(context, t.plusSeconds(20))
+        assertEquals(t, WidgetLog.lastDrawn(context))
+        WidgetLog.drawn(context, t.plusSeconds(60))
+        assertEquals(t.plusSeconds(60), WidgetLog.lastDrawn(context))
+    }
+
+    @Test
     fun `widget log keeps every prayer-time redraw but only late minute ticks`() {
         val due = Instant.parse("2026-10-30T04:40:00Z")
         assertNull(WidgetLog.lastDrawn(context))
