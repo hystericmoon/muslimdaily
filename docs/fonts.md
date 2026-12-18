@@ -2,7 +2,7 @@
 
 | Use | Typeface | Licence | File |
 |---|---|---|---|
-| Latin UI (M3 type scale) | Google Sans Flex (variable, 400–700 used) | SIL OFL 1.1 | `:design` (`res/font/haho_google_sans_flex.ttf`, unmodified) |
+| Latin UI (M3 type scale) | Google Sans Flex (variable, 400–700 used) | SIL OFL 1.1 | `:design` (`res/font/haho_google_sans_flex.ttf`, subset: see below) |
 | Arabic duas and Qur'anic text (default) | **Noto Naskh Arabic** (variable) | SIL OFL 1.1 | `res/font/noto_naskh_arabic.ttf` |
 | Arabic, reader's choice | Scheherazade New Regular | SIL OFL 1.1 | `res/font/scheherazade_new.ttf` |
 | Arabic, reader's choice | Amiri Regular / Bold | SIL OFL 1.1 | `res/font/amiri_*.ttf` |
@@ -11,6 +11,26 @@
 
 All come from the Google Fonts repository; licence texts are in `assets/licenses/` and shown in
 Settings → About.
+
+## Latin UI font subset
+
+`haho_google_sans_flex.ttf` was 3.9 MB; it is now about 200 KB. Upstream source: Google Sans Flex
+5.000 from https://github.com/googlefonts/googlesans-flex (the original variable TTF; it is not
+kept in the repo). `tools/fonts/subset_ui_font.py ORIGINAL.ttf` rebuilds the file (needs a venv with
+`fonttools` and `brotli`; tool only, not an app dependency). It:
+
+- pins `opsz`, `wdth`, `ROND` and `slnt` at their defaults and limits `wght` to 400..700, the
+  only axis and range `Type.kt` uses (the pinned axes were already at default on screen);
+- keeps Basic Latin, Latin-1, Latin Extended-A/B, modifier letters, combining marks, Latin
+  Extended Additional, punctuation, super/subscripts, currency and arrows, plus every non-Arabic
+  character in the `strings.xml` files and `content/*.json` (the script scans them);
+- prints a coverage check and fails if the subset lost a glyph the upstream font had. Some
+  characters (ḍ ḥ ṭ ṡ, → ⋮ ⁞) are not in upstream either and come from the system fallback font,
+  as before.
+
+The OFL allows modification and subsetting. The licence text stays in
+`assets/licenses/google_sans_flex_OFL.txt` and the font's own copyright and licence records are
+kept in its name table. Re-run the script after adding strings with new characters.
 
 ## Choosing the Arabic typeface (0.5.3)
 
