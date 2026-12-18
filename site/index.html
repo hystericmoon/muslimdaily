@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adwam: jadwal shalat, dzikir, dan doa harian</title>
-<meta name="description" content="Aplikasi Android gratis untuk jadwal shalat, dzikir pagi dan petang, serta doa Hisnul Muslim dengan sumbernya. Berjalan tanpa internet, tanpa iklan, tanpa akun.">
+<meta name="description" content="Aplikasi Android gratis untuk jadwal shalat, kiblat, masjid terdekat, dzikir pagi dan petang, hafalan doa, dan puasa sunnah, dengan tampilan kaca cair. Berjalan tanpa internet, tanpa iklan, tanpa akun.">
 <meta name="theme-color" content="#131613">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hystericmoon.github.io/muslimdaily/">
@@ -19,6 +19,10 @@
 <meta property="og:image:alt" content="Adwam: shalat, dzikir, dan doa. Sedikit, tapi setiap hari. Dengan tangkapan layar Hari ini.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="brand/adwam-mark.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="shots/tema/today-default-dark.webp" media="(prefers-color-scheme: dark)">
+<link rel="preload" as="image" href="shots/tema/dzikir-default-dark.webp" media="(prefers-color-scheme: dark)">
+<link rel="preload" as="image" href="shots/tema/today-default-light.webp" media="(prefers-color-scheme: light)">
+<link rel="preload" as="image" href="shots/tema/dzikir-default-light.webp" media="(prefers-color-scheme: light)">
 <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face {
@@ -113,7 +117,7 @@ h1 {
   background: var(--frame);
   box-shadow: 0 2rem 4rem -2rem rgb(153 212 162 / 0.28);
 }
-.phone img { border-radius: 1.75rem; width: 100%; aspect-ratio: 560 / 1190; object-fit: cover; object-position: top; background: var(--ground-2); }
+.phone img { border-radius: 1.75rem; width: 100%; aspect-ratio: 720 / 1447; object-fit: cover; object-position: top; background: var(--ground-2); }
 .phone.small { width: min(16rem, 70vw); }
 
 /* Day */
@@ -137,14 +141,36 @@ figure { margin: 0; }
 .widget img { width: 100%; }
 figcaption { font-size: 0.875rem; color: var(--ink-2); margin-top: 0.75rem; max-width: 28rem; }
 
-/* The end of the line: install, with the gold dot. */
-.install { position: relative; padding: 0 0 5rem 3.5rem; }
-@media (min-width: 56rem) { .install { padding-left: 5rem; } }
-.install::before { content: ""; position: absolute; left: 0.6875rem; top: -2px; width: 1.5rem; height: calc(2.75rem + 2px); border: 0 solid var(--line); border-left-width: 6px; border-bottom-width: 6px; border-bottom-left-radius: 1.5rem; }
-@media (min-width: 56rem) { .install::before { width: 2.75rem; } }
-.dot { position: absolute; left: calc(0.6875rem + 1.5rem + 3px); top: calc(2.75rem - 6px); width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
-@media (min-width: 56rem) { .dot { left: calc(0.6875rem + 2.75rem + 3px); } }
-.install h2 { padding-top: 0.75rem; }
+/* More features */
+.more { padding-block: 5rem 4rem; }
+.more > p { color: var(--ink-2); max-width: var(--measure); margin: 0; }
+.cards { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 40rem) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
+@media (min-width: 64rem) { .cards { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.card { background: var(--ground-2); border: 1px solid var(--rule); border-radius: 1.25rem; overflow: hidden; display: flex; flex-direction: column; }
+.card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; object-position: top; background: var(--ground); border-bottom: 1px solid var(--rule); }
+.card div { padding: 0.875rem 0.875rem 1rem; }
+.card h3 { font-size: 1rem; line-height: 1.25; font-weight: 700; margin: 0 0 0.375rem; }
+.card p { font-size: 0.875rem; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.card-wide { grid-column: 1 / -1; }
+@media (min-width: 40rem) { .card-wide { grid-column: span 2; } }
+@media (min-width: 64rem) { .card-wide { grid-column: auto; } }
+.card-link { display: flex; flex-direction: column; flex: 1; color: inherit; text-decoration: none; }
+.card-link:hover h3 { text-decoration: underline; }
+.card-link u { color: var(--link); }
+.card-wide img { aspect-ratio: 16 / 9; }
+@media (min-width: 64rem) { .card-wide img { aspect-ratio: 2 / 3; } }
+.also { margin-top: 3.5rem; }
+.also h3 { font-size: 1.25rem; font-weight: 700; margin: 0 0 1.25rem; }
+.also ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem 2.5rem; }
+@media (min-width: 48rem) { .also ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .also ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.also li { padding-left: 1.25rem; border-left: 3px solid var(--accent); color: var(--ink-2); font-size: 0.9375rem; line-height: 1.55; }
+.also b { display: block; color: var(--ink); font-weight: 700; }
+
+/* Install, just before the footer */
+.install-section { padding-block: 5rem; }
+.install h2 { margin-bottom: 0; }
 .steps { counter-reset: step; list-style: none; padding: 0; margin: 1.5rem 0 2rem; display: grid; gap: 1rem; max-width: var(--measure); }
 .steps li { counter-increment: step; display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.75rem; align-items: baseline; color: var(--ink-2); }
 .steps li::before { content: counter(step); font-weight: 800; font-size: 1.25rem; color: var(--accent); font-variant-numeric: tabular-nums; }
@@ -167,6 +193,28 @@ figcaption { font-size: 0.875rem; color: var(--ink-2); margin-top: 0.75rem; max-
 .promises li { padding-left: 1.25rem; border-left: 3px solid var(--accent); color: var(--ink-2); }
 .promises b { display: block; color: var(--ink); font-weight: 700; }
 
+
+/* Themes */
+.tema { padding-block: 4rem 5rem; }
+.tema > p { color: var(--ink-2); max-width: var(--measure); margin: 0; }
+.tema-controls { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; align-items: center; margin-top: 2rem; }
+.swatches { display: flex; flex-wrap: wrap; gap: 0.5rem; max-width: 34rem; }
+.sw { appearance: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; display: grid; place-items: center; }
+.sw-dot { width: 32px; height: 32px; border-radius: 50%; background: var(--seed); border: 2px solid var(--ink-2); }
+.sw[aria-pressed="true"] .sw-dot { box-shadow: 0 0 0 3px var(--ground), 0 0 0 6px var(--ink); }
+.sw:hover .sw-dot { border-color: var(--ink); }
+.mode { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 3px; }
+.seg { appearance: none; font: inherit; font-weight: 600; font-size: 0.9375rem; color: var(--ink); background: none; border: 0; border-radius: 999px; min-height: 44px; min-width: 5.5rem; padding: 0 1.25rem; cursor: pointer; }
+.seg:hover { background: var(--ground-2); }
+.seg[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.tema-name { margin: 1.25rem 0 0; font-weight: 700; min-height: 1.6em; }
+.tema-phones { display: grid; grid-template-columns: repeat(2, minmax(0, 16rem)); gap: 1rem; justify-content: center; margin-top: 1.5rem; }
+@media (min-width: 40rem) { .tema-phones { gap: 2rem; } }
+.tema-phones .phone { width: 100%; }
+.tema-phones .phone img { aspect-ratio: 480 / 964; }
+@media (max-width: 30rem) { .tema-phones .phone { padding: 0.3125rem; border-radius: 1.5rem; } .tema-phones .phone img { border-radius: 1.25rem; } }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 footer { padding-block: 3rem 4rem; font-size: 0.875rem; color: var(--ink-2); }
 footer .cols { display: grid; gap: 2rem; }
 @media (min-width: 48rem) { footer .cols { grid-template-columns: 1.4fr 1fr; } }
@@ -184,6 +232,8 @@ footer .mark { width: 2.5rem; margin-bottom: 1rem; }
   <a class="lockup" href="./" aria-label="Adwam"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 705 174"><path d="M13.46,107.52 L12.16,107.58 L10.86,107.77 L9.58,108.09 L8.57,108.43 L7.36,108.97 L6.28,109.58 L5.20,110.34 L4.38,111.03 L3.51,111.90 L2.67,112.92 L1.93,114.02 L1.42,114.95 L0.89,116.16 L0.50,117.34 L0.20,118.62 L0.06,119.68 L0.00,120.92 L0.06,122.24 L0.20,123.30 L0.50,124.58 L0.91,125.83 L1.45,127.04 L2.06,128.12 L2.82,129.20 L3.51,130.01 L4.44,130.94 L5.40,131.73 L6.50,132.47 L7.43,132.98 L8.64,133.51 L9.89,133.92 L11.10,134.19 L12.16,134.34 L13.46,134.40 L149.54,134.40 L151.45,134.26 L153.14,133.90 L154.93,133.26 L156.46,132.47 L158.33,131.11 L159.23,130.26 L160.09,129.26 L160.85,128.18 L161.39,127.26 L162.29,125.14 L162.82,122.89 L162.95,120.59 L162.85,119.28 L162.64,118.05 L161.95,115.85 L161.03,114.02 L159.72,112.21 L158.27,110.76 L156.46,109.45 L154.93,108.66 L153.07,108.00 L151.53,107.67 L149.23,107.47 L148.15,107.23 L146.99,106.73 L146.07,106.12 L145.07,105.12 L144.38,104.06 L143.91,102.89 L143.66,101.50 L143.65,100.71 L143.78,99.77 L143.98,99.01 L144.35,98.14 L144.76,97.46 L147.77,93.17 L150.37,88.85 L152.37,84.90 L154.35,80.22 L155.78,75.96 L156.87,71.79 L157.67,67.52 L158.24,62.71 L158.51,57.93 L158.45,52.51 L158.27,49.87 L157.99,47.27 L157.18,42.39 L156.13,38.14 L155.40,35.77 L154.58,33.46 L153.67,31.21 L152.66,29.01 L151.57,26.88 L150.39,24.82 L149.13,22.83 L147.44,20.45 L145.87,18.46 L143.97,16.30 L142.22,14.52 L140.12,12.59 L138.20,11.02 L135.93,9.34 L133.87,7.99 L131.45,6.56 L129.28,5.43 L126.72,4.27 L124.45,3.37 L121.79,2.46 L119.45,1.79 L116.70,1.15 L114.30,0.71 L111.30,0.31 L108.46,0.09 L106.00,0.00 L102.90,0.05 L99.99,0.23 L97.53,0.49 L94.51,0.96 L91.52,1.56 L88.74,2.27 L86.42,2.97 L83.57,3.96 L80.78,5.09 L78.20,6.28 L76.06,7.38 L73.46,8.85 L70.93,10.45 L68.01,12.52 L65.53,14.48 L63.27,16.45 L61.11,18.54 L58.64,21.17 L56.59,23.60 L54.75,26.02 L52.69,29.03 L51.10,31.65 L49.63,34.36 L48.28,37.15 L47.06,40.02 L45.98,42.97 L45.03,45.99 L44.22,49.08 L43.56,52.24 L43.14,54.80 L42.79,57.62 L42.51,61.16 L42.39,64.65 L42.44,67.87 L42.57,70.36 L42.90,73.72 L43.39,77.02 L44.05,80.26 L44.86,83.43 L45.84,86.53 L46.96,89.55 L48.14,92.27 L49.55,95.13 L51.26,98.23 L51.71,99.41 L51.91,100.65 L51.85,102.06 L51.53,103.28 L50.99,104.41 L50.01,105.65 L48.77,106.61 L47.49,107.20 L45.94,107.50Z M97.57,100.25 L96.53,100.59 L95.45,100.76 L94.20,100.72 L93.13,100.49 L92.25,100.15 L90.43,99.20 L86.86,97.06 L85.19,95.91 L83.17,94.38 L81.63,93.07 L79.86,91.41 L78.51,89.99 L77.00,88.22 L74.85,85.21 L73.08,82.12 L71.68,78.95 L70.55,75.46 L69.85,72.26 L69.38,68.42 L69.27,64.90 L69.47,61.07 L69.98,57.20 L70.73,53.88 L71.88,50.36 L73.30,47.11 L75.03,43.99 L77.03,41.09 L79.28,38.42 L81.75,35.99 L84.43,33.81 L87.35,31.87 L90.36,30.26 L93.52,28.94 L96.79,27.94 L100.15,27.27 L103.59,26.92 L106.97,26.93 L108.87,27.09 L110.50,27.33 L113.37,28.00 L115.88,28.87 L118.39,30.06 L120.58,31.41 L122.72,33.09 L124.56,34.90 L126.32,37.10 L127.79,39.43 L129.02,41.94 L130.02,44.65 L130.84,47.75 L131.33,50.66 L131.60,53.91 L131.64,57.24 L131.41,60.92 L130.99,64.17 L130.35,67.10 L129.61,69.58 L128.54,72.37 L127.43,74.73 L125.88,77.49 L124.15,80.11 L122.48,82.29 L120.32,84.78 L118.32,86.82 L115.69,89.21 L112.90,91.45 L110.42,93.24 L107.27,95.27 L104.51,96.87 L101.03,98.66Z" fill="currentColor" fill-rule="evenodd"/><path d="M203.28,120.96 L203.21,119.64 L203.02,118.34 L202.70,117.06 L202.26,115.82 L201.69,114.62 L201.01,113.49 L200.23,112.43 L199.34,111.46 L198.37,110.57 L197.31,109.78 L196.18,109.11 L194.98,108.54 L193.74,108.10 L192.46,107.78 L191.16,107.58 L189.84,107.52 L188.52,107.58 L187.22,107.78 L185.94,108.10 L184.70,108.54 L183.50,109.11 L182.37,109.78 L181.31,110.57 L180.34,111.46 L179.45,112.43 L178.66,113.49 L177.99,114.62 L177.42,115.82 L176.98,117.06 L176.66,118.34 L176.46,119.64 L176.40,120.96 L176.46,122.28 L176.66,123.58 L176.98,124.86 L177.42,126.10 L177.99,127.30 L178.66,128.43 L179.45,129.49 L180.34,130.46 L181.31,131.35 L182.37,132.13 L183.50,132.81 L184.70,133.38 L185.94,133.82 L187.22,134.14 L188.52,134.33 L189.84,134.40 L191.16,134.33 L192.46,134.14 L193.74,133.82 L194.98,133.38 L196.18,132.81 L197.31,132.13 L198.37,131.35 L199.34,130.46 L200.23,129.49 L201.01,128.43 L201.69,127.30 L202.26,126.10 L202.70,124.86 L203.02,123.58 L203.21,122.28Z" fill="#C9A227"/><path d="M269.1115142365047 135.98371716477303Q261.5875142365047 135.98371716477303 256.04351423650473 133.47571716477302Q250.4995142365047 130.96771716477303 247.4635142365047 126.28171716477303Q244.4275142365047 121.59571716477302 244.4275142365047 115.39171716477301Q244.4275142365047 109.45171716477302 247.06751423650468 104.76571716477302Q249.7075142365047 100.07971716477303 255.2515142365047 96.91171716477302Q260.7955142365047 93.74371716477302 269.2435142365047 92.42371716477302L292.7395142365047 88.59571716477302V101.79571716477302L272.5435142365047 105.22771716477303Q267.3955142365047 106.15171716477302 264.88751423650467 108.52771716477301Q262.3795142365047 110.90371716477301 262.3795142365047 114.73171716477302Q262.3795142365047 118.42771716477301 265.2175142365047 120.60571716477301Q268.0555142365047 122.78371716477302 272.2795142365047 122.78371716477302Q277.6915142365047 122.78371716477302 281.84951423650466 120.47371716477302Q286.0075142365047 118.16371716477302 288.3175142365047 114.07171716477302Q290.6275142365047 109.97971716477302 290.6275142365047 105.09571716477302V86.61571716477303Q290.6275142365047 81.99571716477303 286.9975142365047 78.89371716477302Q283.3675142365047 75.79171716477302 277.4275142365047 75.79171716477302Q271.8835142365047 75.79171716477302 267.5935142365047 78.76171716477302Q263.3035142365047 81.73171716477302 261.3235142365047 86.61571716477303L247.19951423650468 79.75171716477303Q249.3115142365047 74.07571716477301 253.8655142365047 69.91771716477302Q258.4195142365047 65.75971716477302 264.6235142365047 63.38371716477302Q270.8275142365047 61.00771716477301 278.0875142365047 61.00771716477301Q286.9315142365047 61.00771716477301 293.66351423650474 64.24171716477301Q300.3955142365047 67.47571716477302 304.1575142365047 73.21771716477302Q307.9195142365047 78.95971716477302 307.9195142365047 86.61571716477303V134.39971716477302H291.5515142365047V122.12371716477303L295.2475142365047 121.85971716477302Q292.4755142365047 126.47971716477302 288.64751423650466 129.581717164773Q284.8195142365047 132.68371716477301 279.9355142365047 134.33371716477302Q275.0515142365047 135.98371716477303 269.1115142365047 135.98371716477303ZM353.32751423650467 135.98371716477303Q342.8995142365047 135.98371716477303 334.71551423650465 131.033717164773Q326.5315142365047 126.08371716477302 321.7795142365047 117.50371716477302Q317.0275142365047 108.92371716477302 317.0275142365047 98.49571716477303Q317.0275142365047 87.93571716477302 321.7795142365047 79.48771716477302Q326.5315142365047 71.03971716477302 334.7815142365047 66.02371716477302Q343.0315142365047 61.00771716477301 353.19551423650466 61.00771716477301Q361.3795142365047 61.00771716477301 367.7815142365047 64.24171716477301Q374.1835142365047 67.47571716477302 377.8795142365047 73.28371716477302L375.2395142365047 76.84771716477303V34.475717164773016H392.5315142365047V134.39971716477302H376.1635142365047V120.53971716477302L378.0115142365047 123.97171716477303Q374.31551423650467 129.77971716477302 367.71551423650465 132.88171716477302Q361.1155142365047 135.98371716477303 353.32751423650467 135.98371716477303ZM355.1755142365047 120.14371716477302Q361.1155142365047 120.14371716477302 365.6035142365047 117.37171716477303Q370.0915142365047 114.59971716477303 372.6655142365047 109.71571716477303Q375.2395142365047 104.83171716477302 375.2395142365047 98.49571716477303Q375.2395142365047 92.29171716477302 372.6655142365047 87.34171716477302Q370.0915142365047 82.39171716477301 365.6035142365047 79.61971716477302Q361.1155142365047 76.84771716477303 355.1755142365047 76.84771716477303Q349.3675142365047 76.84771716477303 344.7475142365047 79.68571716477302Q340.1275142365047 82.52371716477302 337.5535142365047 87.34171716477302Q334.9795142365047 92.15971716477301 334.9795142365047 98.49571716477303Q334.9795142365047 104.83171716477302 337.5535142365047 109.71571716477303Q340.1275142365047 114.59971716477303 344.7475142365047 117.37171716477303Q349.3675142365047 120.14371716477302 355.1755142365047 120.14371716477302ZM422.7595142365047 134.39971716477302 398.07551423650466 62.591717164773016H416.29151423650467L434.37551423650467 117.10771716477302L428.03951423650466 116.97571716477302L447.31151423650465 62.591717164773016H462.62351423650466L481.76351423650465 116.97571716477302L475.42751423650463 117.10771716477302L493.5115142365047 62.591717164773016H511.72751423650465L487.0435142365047 134.39971716477302H471.59951423650466L452.06351423650466 77.50771716477303H457.87151423650465L438.07151423650464 134.39971716477302ZM536.4115142365047 135.98371716477303Q528.8875142365047 135.98371716477303 523.3435142365047 133.47571716477302Q517.7995142365047 130.96771716477303 514.7635142365048 126.28171716477303Q511.7275142365047 121.59571716477302 511.7275142365047 115.39171716477301Q511.7275142365047 109.45171716477302 514.3675142365047 104.76571716477302Q517.0075142365047 100.07971716477303 522.5515142365047 96.91171716477302Q528.0955142365046 93.74371716477302 536.5435142365047 92.42371716477302L560.0395142365047 88.59571716477302V101.79571716477302L539.8435142365047 105.22771716477303Q534.6955142365047 106.15171716477302 532.1875142365047 108.52771716477301Q529.6795142365047 110.90371716477301 529.6795142365047 114.73171716477302Q529.6795142365047 118.42771716477301 532.5175142365047 120.60571716477301Q535.3555142365046 122.78371716477302 539.5795142365047 122.78371716477302Q544.9915142365047 122.78371716477302 549.1495142365047 120.47371716477302Q553.3075142365046 118.16371716477302 555.6175142365046 114.07171716477302Q557.9275142365046 109.97971716477302 557.9275142365046 105.09571716477302V86.61571716477303Q557.9275142365046 81.99571716477303 554.2975142365046 78.89371716477302Q550.6675142365046 75.79171716477302 544.7275142365047 75.79171716477302Q539.1835142365047 75.79171716477302 534.8935142365046 78.76171716477302Q530.6035142365047 81.73171716477302 528.6235142365047 86.61571716477303L514.4995142365046 79.75171716477303Q516.6115142365047 74.07571716477301 521.1655142365047 69.91771716477302Q525.7195142365047 65.75971716477302 531.9235142365046 63.38371716477302Q538.1275142365047 61.00771716477301 545.3875142365047 61.00771716477301Q554.2315142365047 61.00771716477301 560.9635142365047 64.24171716477301Q567.6955142365047 67.47571716477302 571.4575142365047 73.21771716477302Q575.2195142365047 78.95971716477302 575.2195142365047 86.61571716477303V134.39971716477302H558.8515142365047V122.12371716477303L562.5475142365046 121.85971716477302Q559.7755142365047 126.47971716477302 555.9475142365047 129.581717164773Q552.1195142365046 132.68371716477301 547.2355142365047 134.33371716477302Q542.3515142365047 135.98371716477303 536.4115142365047 135.98371716477303ZM587.2315142365047 134.39971716477302V62.591717164773016H603.4675142365047V79.22371716477302L601.6195142365048 76.45171716477302Q603.5995142365047 68.66371716477302 609.5395142365046 64.83571716477302Q615.4795142365047 61.00771716477301 623.5315142365047 61.00771716477301Q632.3755142365047 61.00771716477301 639.1075142365047 65.62771716477302Q645.8395142365047 70.24771716477302 647.8195142365047 77.77171716477302L642.9355142365047 78.16771716477302Q646.2355142365047 69.58771716477303 652.8355142365047 65.29771716477302Q659.4355142365047 61.00771716477301 668.0155142365047 61.00771716477301Q675.6715142365047 61.00771716477301 681.6775142365047 64.43971716477301Q687.6835142365047 67.87171716477302 691.1155142365047 74.00971716477301Q694.5475142365048 80.14771716477301 694.5475142365048 88.19971716477302V134.39971716477302H677.2555142365047V92.29171716477302Q677.2555142365047 87.53971716477302 675.5395142365047 84.10771716477302Q673.8235142365047 80.67571716477302 670.7875142365046 78.76171716477302Q667.7515142365047 76.84771716477303 663.3955142365047 76.84771716477303Q659.3035142365047 76.84771716477303 656.1355142365047 78.76171716477302Q652.9675142365047 80.67571716477302 651.2515142365047 84.10771716477302Q649.5355142365047 87.53971716477302 649.5355142365047 92.29171716477302V134.39971716477302H632.2435142365047V92.29171716477302Q632.2435142365047 87.53971716477302 630.5275142365047 84.10771716477302Q628.8115142365048 80.67571716477302 625.7095142365047 78.76171716477302Q622.6075142365047 76.84771716477303 618.3835142365047 76.84771716477303Q614.2915142365047 76.84771716477303 611.1235142365047 78.76171716477302Q607.9555142365047 80.67571716477302 606.2395142365046 84.10771716477302Q604.5235142365048 87.53971716477302 604.5235142365048 92.29171716477302V134.39971716477302Z" fill="currentColor"/></svg></a>
   <nav aria-label="Utama">
     <a class="opt" href="#hari"><span data-id>Fitur</span><span data-en>Features</span></a>
+    <a class="opt" href="#fitur"><span data-id>Lainnya</span><span data-en>More</span></a>
+    <a class="opt" href="#tema"><span data-id>Tema</span><span data-en>Themes</span></a>
     <a class="opt" href="#sumber"><span data-id>Sumber</span><span data-en>Sources</span></a>
     <a class="opt" href="https://github.com/hystericmoon/muslimdaily">GitHub</a>
     <button class="lang" type="button" id="lang" aria-label="Switch to English">EN</button>
@@ -211,7 +261,7 @@ footer .mark { width: 2.5rem; margin-bottom: 1rem; }
       <p class="meta"><span class="js-version"></span><span data-id>Android 8.0 atau lebih baru. Gratis dan bersumber terbuka.</span><span data-en>Android 8.0 or later. Free and open source.</span></p>
       <svg class="hero-line" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 53 H300 C330 53 342 30 330 14 C318 0 296 6 300 26 C304 46 330 53 360 53 H597"/></svg>
     </div>
-    <div class="phone"><img src="shots/today.webp" width="560" height="1190" alt="Layar Hari ini: Dzuhur pukul 11.41, tujuh jam lagi, dengan waktu terlarang dan dzikir pagi" data-alt-en="Today screen: Dhuhr at 11.41 in seven hours, with the prohibited time and morning adhkar" fetchpriority="high"></div>
+    <div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="shots/today-dark.webp"><img src="shots/today-light.webp" width="720" height="1447" fetchpriority="high" alt="Layar Hari ini: tanggal 18 Desember 2026 dan 9 Rajab 1448 H, Jumu&#39;ah sekarang, Ashar berikutnya pukul 3:19 PM, dan rutinitas My Daily" data-alt-en="Today screen: 18 December 2026 and 9 Rajab 1448 AH, Jumu&#39;ah now, Asr next at 3:19 PM, and the My Daily routine"></picture></div>
   </section>
 
   <section class="wrap" id="hari" aria-labelledby="hari-title">
@@ -221,15 +271,15 @@ footer .mark { width: 2.5rem; margin-bottom: 1rem; }
     </div>
     <ol class="day">
       <li class="moment">
-        <figure class="phone small"><img src="shots/prayers.webp" width="560" height="1190" loading="lazy" alt="Jadwal shalat hari ini dengan qabliyah dan ba'diyah tiap shalat" data-alt-en="Today's prayer times with the qabliyah and ba'diyah of each prayer"></figure>
+        <figure class="phone small"><picture><source media="(prefers-color-scheme: dark)" srcset="shots/shalat-dark.webp"><img src="shots/shalat-light.webp" width="720" height="1447" loading="lazy" alt="Tab Shalat: empat alat (jadwal bulanan, kiblat, masjid terdekat, puasa) dan jadwal hari ini sebagai garis waktu dengan waktu terlarang" data-alt-en="Prayer tab: four tools (monthly timetable, qibla, nearby masjid, fasting) and today's schedule as a timeline with the prohibited times"></picture></figure>
         <div>
           <span class="when">Subuh</span>
           <h3><span data-id>Waktu shalat berikutnya, dan apa yang mengiringinya</span><span data-en>The next prayer, and what goes with it</span></h3>
-          <p><span data-id>Jadwal Kemenag RI dengan koreksi ketinggian, selisih paling banyak satu menit dari jadwal resmi. Tiap shalat menampilkan qabliyah dan ba'diyah, dengan daftar centang pribadi yang kosong lagi esok hari.</span><span data-en>Kemenag RI times with elevation correction, within a minute of the official schedule. Each prayer shows its qabliyah and ba'diyah, with a private checklist that clears the next day.</span></p>
+          <p><span data-id>Jadwal Kemenag RI dengan koreksi ketinggian, selisih paling banyak satu menit dari jadwal resmi. Tiap shalat menampilkan iqamah, qabliyah, dan ba'diyah, dengan daftar centang pribadi yang kosong lagi esok hari. Ketuk satu shalat untuk mengatur pengingat, jarak iqamah, dan penyesuaian menit.</span><span data-en>Kemenag RI times with elevation correction, within a minute of the official schedule. Each prayer shows its iqamah, qabliyah and ba'diyah, with a private checklist that clears the next day. Tap a prayer to set its reminder, iqamah gap and minute offset.</span></p>
         </div>
       </li>
       <li class="moment">
-        <figure class="phone small"><img src="shots/run.webp" width="560" height="1190" loading="lazy" alt="Daftar dzikir pagi dengan teks Arab, terjemahan, dan derajat hadits" data-alt-en="Morning adhkar list with Arabic, translation and grading"></figure>
+        <figure class="phone small"><picture><source media="(prefers-color-scheme: dark)" srcset="shots/dzikir-dark.webp"><img src="shots/dzikir-light.webp" width="720" height="1447" loading="lazy" alt="Layar membaca dzikir pagi: satu bacaan, tombol Tandai sudah dibaca, dan pemutar audio per frasa" data-alt-en="Morning adhkar reading screen: one reading, a Mark as read button and the per-phrase audio player"></picture></figure>
         <div>
           <span class="when"><span data-id>Pagi</span><span data-en>Morning</span></span>
           <h3><span data-id>Dzikir pagi, satu bacaan sekali tampil</span><span data-en>Morning adhkar, one at a time</span></h3>
@@ -237,23 +287,23 @@ footer .mark { width: 2.5rem; margin-bottom: 1rem; }
         </div>
       </li>
       <li class="moment">
-        <figure class="widget"><img src="shots/widget.webp" width="744" height="392" loading="lazy" alt="Widget layar utama: jam, waktu menuju shalat berikutnya, dan jadwal hari ini" data-alt-en="Home screen widget: the time, time until the next prayer, and today's times"></figure>
+        <figure class="widget"><picture><source media="(prefers-color-scheme: dark)" srcset="shots/widget-dark.webp"><img src="shots/widget-light.webp" width="744" height="411" loading="lazy" alt="Widget layar utama: busur cakrawala dengan matahari, jam 2:29 PM, 51 menit menuju Ashar, dan lima waktu shalat" data-alt-en="Home screen widget: a horizon arc with the sun, the time 2:29 PM, 51 minutes until Asr, and the five prayer times"></picture></figure>
         <div>
           <span class="when"><span data-id>Siang</span><span data-en>Midday</span></span>
           <h3><span data-id>Sekilas dari layar utama</span><span data-en>At a glance from the home screen</span></h3>
-          <p><span data-id>Satu widget dari 1×1 sampai 5×3 yang menambah detail saat diperbesar. Kiblat dengan arahan putar, dan masjid terdekat dari data yang tersimpan di ponsel.</span><span data-en>One widget from 1×1 to 5×3 that adds detail as it grows. A qibla compass with turn guidance, and nearby mosques from data kept on your phone.</span></p>
+          <p><span data-id>Satu widget dari 1×1 sampai 5×3 yang menambah detail saat diperbesar, dengan busur cakrawala yang menunjukkan jalannya hari. Bisa juga lewat petak Pengaturan Cepat.</span><span data-en>One widget from 1×1 to 5×3 that adds detail as it grows, with a horizon arc showing how the day is going. Also available as a Quick Settings tile.</span></p>
         </div>
       </li>
       <li class="moment">
-        <figure class="phone small"><img src="shots/recall.webp" width="560" height="1190" loading="lazy" alt="Langkah Ingat dalam hafalan: sebagian kata tertutup kotak" data-alt-en="The Recall step in memorisation: some words covered by boxes"></figure>
+        <figure class="phone small"><picture><source media="(prefers-color-scheme: dark)" srcset="shots/hafalan-dark.webp"><img src="shots/hafalan-light.webp" width="720" height="1447" loading="lazy" alt="Beranda Hafalan: kartu ulangan hari ini dan daftar hafalan saya dengan status tiap doa" data-alt-en="Memorise home: today's review card and the list of my memorised duas with each one's status"></picture></figure>
         <div>
           <span class="when"><span data-id>Petang</span><span data-en>Evening</span></span>
           <h3><span data-id>Menghafal doa, tanpa skor</span><span data-en>Memorise a dua, without scores</span></h3>
-          <p><span data-id>Dengar, bangun per frasa, ingat, lalu cek. Ulangan dijadwalkan 1, 3, 7, 14, dan 30 hari kemudian. Tidak ada streak, poin, atau lencana.</span><span data-en>Listen, build phrase by phrase, recall, then check. Reviews come back after 1, 3, 7, 14 and 30 days. No streaks, points or badges.</span></p>
+          <p><span data-id>Dengar, bangun per frasa, ingat, lalu cek. Ulangan dijadwalkan 1, 3, 7, 14, dan 30 hari kemudian, atau dengarkan saja tanpa menyentuh layar. Tidak ada streak, poin, atau lencana.</span><span data-en>Listen, build phrase by phrase, recall, then check. Reviews come back after 1, 3, 7, 14 and 30 days, or just listen hands-free. No streaks, points or badges.</span></p>
         </div>
       </li>
       <li class="moment">
-        <figure class="phone small"><img src="shots/fasting.webp" width="560" height="1190" loading="lazy" alt="Kalender puasa sunnah bulan Jumadilawal" data-alt-en="Calendar of sunnah fasts for Jumada al-Ula"></figure>
+        <figure class="phone small"><picture><source media="(prefers-color-scheme: dark)" srcset="shots/puasa-dark.webp"><img src="shots/puasa-light.webp" width="720" height="1447" loading="lazy" alt="Kalender puasa: hari ini dan besok, kalender bulan Rajab 1448 H dengan penanda puasa sunnah dan hari terlarang" data-alt-en="Fasting calendar: today and tomorrow, the month of Rajab 1448 AH with marks for sunnah fasts and forbidden days"></picture></figure>
         <div>
           <span class="when"><span data-id>Malam</span><span data-en>Night</span></span>
           <h3><span data-id>Besok puasa sunnah?</span><span data-en>A sunnah fast tomorrow?</span></h3>
@@ -261,29 +311,92 @@ footer .mark { width: 2.5rem; margin-bottom: 1rem; }
         </div>
       </li>
     </ol>
-    <div class="install" id="pasang">
-      <span class="dot" aria-hidden="true"></span>
-      <h2><span data-id>Pasang Adwam</span><span data-en>Install Adwam</span></h2>
-      <ol class="steps">
-        <li><span><span data-id><b>Unduh APK</b> terbaru dari halaman rilis di GitHub.</span><span data-en><b>Download the latest APK</b> from the GitHub releases page.</span></span></li>
-        <li><span><span data-id><b>Buka berkasnya.</b> Bila Android meminta, izinkan browser Anda memasang aplikasi.</span><span data-en><b>Open the file.</b> If Android asks, allow your browser to install apps.</span></span></li>
-        <li><span><span data-id><b>Selesai.</b> Adwam memberi tahu Anda bila ada versi baru, dan memperbarui dirinya.</span><span data-en><b>Done.</b> Adwam tells you when a new version is out and updates itself.</span></span></li>
-      </ol>
-      <a class="btn btn-primary js-apk" href="https://github.com/hystericmoon/muslimdaily/releases/latest">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 4h2v9.17l3.59-3.58L18 11l-6 6-6-6 1.41-1.41L11 13.17zM5 19h14v2H5z"/></svg>
-        <span data-id>Unduh APK</span><span data-en>Download APK</span>
-      </a>
-      <section class="news" id="baru" hidden aria-labelledby="baru-title">
-        <h3 id="baru-title"><span data-id>Baru di versi </span><span data-en>New in version </span><span class="js-news-version"></span></h3>
-        <ul class="js-news"></ul>
-        <a href="https://github.com/hystericmoon/muslimdaily/releases"><span data-id>Semua rilis</span><span data-en>All releases</span></a>
-      </section>
+  </section>
+
+  <section class="wrap more" id="fitur" aria-labelledby="fitur-title">
+    <h2 id="fitur-title"><span data-id>Lebih dari sekadar jadwal</span><span data-en>More than a schedule</span></h2>
+    <p><span data-id>Alat shalat, doa Anda sendiri, dan tampilan kaca cair yang baru, semuanya tetap bekerja tanpa internet.</span><span data-en>Prayer tools, your own duas and the new liquid glass look, all still working without internet.</span></p>
+    <ul class="cards">
+      <li class="card">
+        <picture><source media="(prefers-color-scheme: dark)" srcset="shots/kiblat-dark.webp"><img src="shots/kiblat-light.webp" width="720" height="1447" loading="lazy" alt="Arah kiblat: kompas dengan jarum, tulisan Putar 173° ke kanan dan kiblat 295° dari utara sejati" data-alt-en="Qibla direction: a compass with a needle, the text Turn 173° right and qibla 295° from true north"></picture>
+        <div><h3><span data-id>Kiblat</span><span data-en>Qibla</span></h3>
+        <p><span data-id>Kompas dengan arahan putar, koreksi utara sejati, dan petunjuk kalibrasi.</span><span data-en>A compass with turn guidance, true-north correction and a calibration hint.</span></p></div>
+      </li>
+      <li class="card">
+        <picture><source media="(prefers-color-scheme: dark)" srcset="shots/masjid-dark.webp"><img src="shots/masjid-light.webp" width="720" height="1447" loading="lazy" alt="Masjid terdekat: daftar masjid dan mushalla dengan jarak dan waktu jalan kaki" data-alt-en="Nearby mosques: a list of masjids and musallas with distance and walking time"></picture>
+        <div><h3><span data-id>Masjid terdekat</span><span data-en>Nearby masjid</span></h3>
+        <p><span data-id>Dicari di ponsel dari data OpenStreetMap yang sudah tersimpan. Rute dibuka di aplikasi peta Anda.</span><span data-en>Looked up on your phone from bundled OpenStreetMap data. Directions open in your maps app.</span></p></div>
+      </li>
+      <li class="card">
+        <picture><source media="(prefers-color-scheme: dark)" srcset="shots/rangkaian-dark.webp"><img src="shots/rangkaian-light.webp" width="720" height="1447" loading="lazy" alt="Doa dan dzikir: kolom cari, garis waktu harian, dan rangkaian saya My Daily dengan tombol Mulai" data-alt-en="Duas and dhikr: a search field, the daily timeline, and my set My Daily with a Start button"></picture>
+        <div><h3><span data-id>Rangkaian saya</span><span data-en>My sets</span></h3>
+        <p><span data-id>Susun doa pilihan Anda dalam urutan sendiri, lalu baca satu per satu dengan Mulai.</span><span data-en>Put the duas you choose in your own order, then read them one by one with Start.</span></p></div>
+      </li>
+      <li class="card">
+        <picture><source media="(prefers-color-scheme: dark)" srcset="shots/pengaturan-dark.webp"><img src="shots/pengaturan-light.webp" width="720" height="1447" loading="lazy" alt="Pengaturan: kolom cari, lalu bagian Shalat, Bacaan, dan Data" data-alt-en="Settings: a search field, then the Prayer, Reading and Data sections"></picture>
+        <div><h3><span data-id>Pengaturan yang bisa dicari</span><span data-en>Searchable settings</span></h3>
+        <p><span data-id>Metode hitung, lokasi, pengingat, huruf, tampilan, dan audio, dengan kolom cari.</span><span data-en>Calculation method, location, reminders, text, display and audio, with a search field.</span></p></div>
+      </li>
+      <li class="card card-wide">
+        <a href="#tema" class="card-link">
+          <img src="shots/tema/today-lavender-light.webp" width="480" height="964" loading="lazy" alt="Layar Hari ini dalam tema Lavender, mode terang" data-alt-en="Today screen in the Lavender theme, light mode">
+          <div><h3><span data-id>Warna dan kaca</span><span data-en>Colour and glass</span></h3>
+          <p><span data-id>16 tema warna dan warna dinding. Kaca cair penuh di Android 13 ke atas; matikan lewat Kurangi transparansi. <u>Lihat semua tema</u></span><span data-en>16 colour themes plus wallpaper colours. Full liquid glass on Android 13 and newer; turn it off with Reduce transparency. <u>See every theme</u></span></p></div>
+        </a>
+      </li>
+    </ul>
+    <div class="also">
+      <h3><span data-id>Dan juga</span><span data-en>And also</span></h3>
+      <ul>
+        <li><b><span data-id>Pengingat adzan per shalat</span><span data-en>Adhan reminders per prayer</span></b><span data-id>Suara, senyap, atau mati untuk tiap shalat, ditambah dzikir pagi dan petang, sebelum tidur, dan Jumat. Semuanya mati sampai Anda menyalakan.</span><span data-en>Sound, silent or off for each prayer, plus morning and evening adhkar, before sleep and Friday. All off until you turn them on.</span></li>
+        <li><b><span data-id>Ponsel hening saat shalat</span><span data-en>Phone quiet during prayer</span></b><span data-id>Pilihan agar ponsel masuk mode Jangan Ganggu beberapa menit sejak waktu shalat, lalu kembali seperti semula. Mati secara bawaan.</span><span data-en>An option to put the phone in Do Not Disturb for a few minutes from each prayer time, then back as it was. Off by default.</span></li>
+        <li><b><span data-id>Tempat tersimpan dan mode safar</span><span data-en>Saved places and travel mode</span></b><span data-id>Simpan rumah, kantor, atau tempat lain, lalu pindah dengan satu ketukan. Jadwal, kiblat, dan jadwal bulanan mengikuti.</span><span data-en>Save home, work or another place and switch in one tap. Times, qibla and the timetable follow.</span></li>
+        <li><b><span data-id>Tanggal Islam dan puasa</span><span data-en>Islamic dates and fasting</span></b><span data-id>Awal Ramadan, dua Idul, Arafah, Tahun Baru Hijriah, dan Asyura, dengan pengingat sehari sebelumnya bila Anda mau.</span><span data-en>The start of Ramadan, both Eids, Arafah, the Islamic New Year and Ashura, with an optional reminder the evening before.</span></li>
+        <li><b><span data-id>Cari dan bagikan</span><span data-en>Search and share</span></b><span data-id>Cari doa dalam bahasa Arab, Indonesia, atau Inggris. Bagikan satu doa sebagai gambar yang membawa sumbernya.</span><span data-en>Search duas in Arabic, Indonesian or English. Share a dua as an image that carries its source.</span></li>
+        <li><b><span data-id>Cadangan dan bahasa</span><span data-en>Backup and language</span></b><span data-id>Satu berkas cadangan untuk pengaturan, set saya, hafalan, dan centang. Tampilan dalam bahasa Indonesia atau Inggris, dan menyesuaikan tablet.</span><span data-en>One backup file for settings, sets, memorisation and checklist. Indonesian or English, and it adapts to tablets.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap tema" id="tema" aria-labelledby="tema-title">
+    <h2 id="tema-title"><span data-id>Tema</span><span data-en>Themes</span></h2>
+    <p><span data-id>Pilih satu dari 16 warna, dalam mode terang atau gelap. Tangkapan layar di bawah berasal dari ponsel sungguhan.</span><span data-en>Pick one of 16 colours, in light or dark mode. The screenshots below come from a real phone.</span></p>
+    <div class="tema-controls">
+      <div class="swatches" role="group" aria-labelledby="tema-colour">
+        <span id="tema-colour" class="vh"><span data-id>Warna tema</span><span data-en>Theme colour</span></span>
+        <button type="button" class="sw" data-theme="default" data-id-name="Monokrom" data-en-name="Monochrome" style="--seed:#000000" aria-pressed="true"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Monokrom</span><span data-en>Monochrome</span></span></button>
+        <button type="button" class="sw" data-theme="green" data-id-name="Hijau" data-en-name="Green" style="--seed:#1B8A4B" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Hijau</span><span data-en>Green</span></span></button>
+        <button type="button" class="sw" data-theme="blue" data-id-name="Biru" data-en-name="Blue" style="--seed:#1F5FBF" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Biru</span><span data-en>Blue</span></span></button>
+        <button type="button" class="sw" data-theme="purple" data-id-name="Ungu" data-en-name="Purple" style="--seed:#6750A4" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Ungu</span><span data-en>Purple</span></span></button>
+        <button type="button" class="sw" data-theme="red" data-id-name="Merah" data-en-name="Red" style="--seed:#C62828" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Merah</span><span data-en>Red</span></span></button>
+        <button type="button" class="sw" data-theme="burgundy" data-id-name="Marun" data-en-name="Burgundy" style="--seed:#7A1F3D" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Marun</span><span data-en>Burgundy</span></span></button>
+        <button type="button" class="sw" data-theme="teal" data-id-name="Toska" data-en-name="Teal" style="--seed:#00616E" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Toska</span><span data-en>Teal</span></span></button>
+        <button type="button" class="sw" data-theme="mocha" data-id-name="Moka" data-en-name="Mocha" style="--seed:#A47864" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Moka</span><span data-en>Mocha</span></span></button>
+        <button type="button" class="sw" data-theme="sand" data-id-name="Emas pasir" data-en-name="Sand gold" style="--seed:#B8892B" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Emas pasir</span><span data-en>Sand gold</span></span></button>
+        <button type="button" class="sw" data-theme="indigo" data-id-name="Nila malam" data-en-name="Night indigo" style="--seed:#2F2A6B" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Nila malam</span><span data-en>Night indigo</span></span></button>
+        <button type="button" class="sw" data-theme="sage" data-id-name="Sage" data-en-name="Sage" style="--seed:#8A9A7B" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Sage</span><span data-en>Sage</span></span></button>
+        <button type="button" class="sw" data-theme="rose" data-id-name="Mawar" data-en-name="Dusty rose" style="--seed:#B5727E" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Mawar</span><span data-en>Dusty rose</span></span></button>
+        <button type="button" class="sw" data-theme="lavender" data-id-name="Lavender" data-en-name="Lavender" style="--seed:#9C8AC9" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Lavender</span><span data-en>Lavender</span></span></button>
+        <button type="button" class="sw" data-theme="peach" data-id-name="Persik" data-en-name="Peach" style="--seed:#F2A07B" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Persik</span><span data-en>Peach</span></span></button>
+        <button type="button" class="sw" data-theme="lilac" data-id-name="Lila" data-en-name="Lilac" style="--seed:#A07AA0" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Lila</span><span data-en>Lilac</span></span></button>
+        <button type="button" class="sw" data-theme="coral" data-id-name="Koral" data-en-name="Coral" style="--seed:#FF6F4A" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="vh"><span data-id>Koral</span><span data-en>Coral</span></span></button>
+      </div>
+      <div class="mode" role="group" aria-labelledby="tema-mode">
+        <span id="tema-mode" class="vh"><span data-id>Mode tampilan</span><span data-en>Display mode</span></span>
+        <button type="button" class="seg" data-mode="light" aria-pressed="false"><span data-id>Terang</span><span data-en>Light</span></button>
+        <button type="button" class="seg" data-mode="dark" aria-pressed="true"><span data-id>Gelap</span><span data-en>Dark</span></button>
+      </div>
+    </div>
+    <p class="tema-name" aria-live="polite"><span class="js-tema-name"></span></p>
+    <div class="tema-phones">
+      <div class="phone small"><img class="js-tema-today" src="shots/tema/today-default-dark.webp" width="480" height="964" loading="lazy" alt=""></div>
+      <div class="phone small"><img class="js-tema-dzikir" src="shots/tema/dzikir-default-dark.webp" width="480" height="964" loading="lazy" alt=""></div>
     </div>
   </section>
 
   <section class="sources" id="sumber" aria-labelledby="sumber-title">
     <div class="wrap">
-      <div class="phone small"><img src="shots/dua.webp" width="560" height="1190" loading="lazy" alt="Ayat Kursi dengan terjemahan, derajat shahih menurut al-Albani, dan rujukannya" data-alt-en="Ayat al-Kursi with its translation, a sahih grading by al-Albani, and its reference"></div>
+      <div class="phone small"><picture><source media="(prefers-color-scheme: dark)" srcset="shots/dua-dark.webp"><img src="shots/dua-light.webp" width="720" height="1447" loading="lazy" alt="Satu doa dengan transliterasi Latin dan terjemahan, dan pemutar audio" data-alt-en="One dua with Latin transliteration and a translation, and the audio player"></picture></div>
       <div>
         <h2 id="sumber-title"><span data-id>Setiap doa menyebut sumbernya</span><span data-en>Every dua names its source</span></h2>
         <p><span data-id>Seluruh Hisnul Muslim, 276 doa dalam 55 keadaan, ditambah 31 doa dari Al-Qur'an. Hampir semuanya dengan tilawah serta terjemah bahasa Indonesia dan Inggris, dan sebagian besar dengan transliterasi Latin. Setiap doa menampilkan rujukan, takhrij, dan derajatnya. Riwayat yang dinilai lemah oleh al-Albani tidak dimuat.</span><span data-en>All of Hisnul Muslim, 276 duas for 55 occasions, plus 31 supplications from the Qur'an. Nearly all come with a recitation and with Indonesian and English translations, and most with a Latin transliteration. Every dua shows its references, takhrij and grading. Narrations al-Albani graded weak are left out.</span></p>
@@ -294,6 +407,25 @@ footer .mark { width: 2.5rem; margin-bottom: 1rem; }
         </ul>
       </div>
     </div>
+  </section>
+  <section class="install-section" aria-labelledby="pasang-title">
+  <div class="wrap install" id="pasang">
+    <h2><span data-id>Pasang Adwam</span><span data-en>Install Adwam</span></h2>
+    <ol class="steps">
+      <li><span><span data-id><b>Unduh APK</b> terbaru dari halaman rilis di GitHub.</span><span data-en><b>Download the latest APK</b> from the GitHub releases page.</span></span></li>
+      <li><span><span data-id><b>Buka berkasnya.</b> Bila Android meminta, izinkan browser Anda memasang aplikasi.</span><span data-en><b>Open the file.</b> If Android asks, allow your browser to install apps.</span></span></li>
+      <li><span><span data-id><b>Selesai.</b> Adwam memberi tahu Anda bila ada versi baru, dan memperbarui dirinya.</span><span data-en><b>Done.</b> Adwam tells you when a new version is out and updates itself.</span></span></li>
+    </ol>
+    <a class="btn btn-primary js-apk" href="https://github.com/hystericmoon/muslimdaily/releases/latest">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 4h2v9.17l3.59-3.58L18 11l-6 6-6-6 1.41-1.41L11 13.17zM5 19h14v2H5z"/></svg>
+      <span data-id>Unduh APK</span><span data-en>Download APK</span>
+    </a>
+    <section class="news" id="baru" hidden aria-labelledby="baru-title">
+      <h3 id="baru-title"><span data-id>Baru di versi </span><span data-en>New in version </span><span class="js-news-version"></span></h3>
+      <ul class="js-news"></ul>
+      <a href="https://github.com/hystericmoon/muslimdaily/releases"><span data-id>Semua rilis</span><span data-en>All releases</span></a>
+    </section>
+  </div>
   </section>
 </main>
 
@@ -326,6 +458,33 @@ footer .mark { width: 2.5rem; margin-bottom: 1rem; }
   const btn = document.getElementById("lang");
   const alts = [...document.querySelectorAll("img[data-alt-en]")].map((img) => [img, img.alt]);
   let news = null;
+  // Themes: swap the two gallery phones by colour and light/dark mode.
+  const tema = { theme: "default", mode: "light" };
+  try { if (matchMedia("(prefers-color-scheme: dark)").matches) tema.mode = "dark"; } catch (e) {}
+  const swatches = [...document.querySelectorAll(".sw")];
+  const segs = [...document.querySelectorAll(".seg")];
+  const imgToday = document.querySelector(".js-tema-today");
+  const imgDzikir = document.querySelector(".js-tema-dzikir");
+  const noBanner = { "burgundy-dark": "today" }; // its dzikir shot has a notification banner: show Today instead
+  const renderTema = () => {
+    const id = root.lang === "id";
+    const sw = swatches.find((b) => b.dataset.theme === tema.theme);
+    const name = id ? sw.dataset.idName : sw.dataset.enName;
+    const modeName = id ? (tema.mode === "dark" ? "gelap" : "terang") : tema.mode;
+    swatches.forEach((b) => b.setAttribute("aria-pressed", String(b === sw)));
+    segs.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === tema.mode)));
+    document.querySelector(".js-tema-name").textContent = id ? `${name}, mode ${modeName}` : `${name}, ${modeName} mode`;
+    const set = (img, screen) => {
+      const src = `shots/tema/${screen}-${tema.theme}-${tema.mode}.webp`;
+      if (!img.src.endsWith(src)) img.src = src;
+      const label = screen === "today" ? (id ? "Layar Hari ini" : "Today screen") : (id ? "Layar dzikir pagi" : "Morning adhkar screen");
+      img.alt = id ? `${label} dalam tema ${name}, mode ${modeName}` : `${label} in the ${name} theme, ${modeName} mode`;
+    };
+    set(imgToday, "today");
+    set(imgDzikir, noBanner[`${tema.theme}-${tema.mode}`] || "dzikir");
+  };
+  swatches.forEach((b) => b.addEventListener("click", () => { tema.theme = b.dataset.theme; renderTema(); }));
+  segs.forEach((b) => b.addEventListener("click", () => { tema.mode = b.dataset.mode; renderTema(); }));
   const renderNews = () => {
     if (!news) return;
     const list = document.querySelector(".js-news");
@@ -344,6 +503,7 @@ footer .mark { width: 2.5rem; margin-bottom: 1rem; }
     alts.forEach(([img, id]) => { img.alt = lang === "id" ? id : img.dataset.altEn; });
     document.title = lang === "id" ? "Adwam: jadwal shalat, dzikir, dan doa harian" : "Adwam: prayer times, adhkar and daily duas";
     renderNews();
+    renderTema();
   };
   let lang = "id";
   try { lang = localStorage.getItem("lang") || (navigator.language.startsWith("id") ? "id" : "en"); } catch (e) {}
