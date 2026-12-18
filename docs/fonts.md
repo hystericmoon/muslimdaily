@@ -7,7 +7,6 @@
 | Arabic, reader's choice | Scheherazade New Regular | SIL OFL 1.1 | `res/font/scheherazade_new.ttf` |
 | Arabic, reader's choice | Amiri Regular / Bold | SIL OFL 1.1 | `res/font/amiri_*.ttf` |
 | Qur'anic text when Amiri is chosen | Amiri Quran | SIL OFL 1.1 | `res/font/amiri_quran.ttf` |
-| Arabic UI labels | Noto Sans Arabic (variable) | SIL OFL 1.1 | `res/font/noto_sans_arabic.ttf` |
 
 All come from the Google Fonts repository; licence texts are in `assets/licenses/` and shown in
 Settings → About.
@@ -31,6 +30,18 @@ kept in the repo). `tools/fonts/subset_ui_font.py ORIGINAL.ttf` rebuilds the fil
 The OFL allows modification and subsetting. The licence text stays in
 `assets/licenses/google_sans_flex_OFL.txt` and the font's own copyright and licence records are
 kept in its name table. Re-run the script after adding strings with new characters.
+
+## Arabic font subset
+
+The five Arabic fonts are subset by `tools/fonts/subset_arabic_fonts.py ORIG_DIR` (needs
+`fonttools`, `brotli`; `--verify` also needs `uharfbuzz`, `pillow` with Raqm). Originals are in
+git history (the commit before the subset). It keeps the full Arabic blocks, Basic Latin,
+punctuation, ZWJ/ZWNJ, the dotted circle and every character in `content/*.json` and
+`strings.xml`; all OpenType features and scripts, hinting and variable axes stay. It only drops
+glyphs for scripts the app never draws. `--verify` shapes all distinct Arabic strings in
+`content/*.json` with both files (no `.notdef`, identical clusters, advances and offsets) and
+pixel-compares 50 samples. Sizes: Amiri Bold 413→373 KB, Amiri Quran 137→132, Amiri Regular
+431→368, Noto Naskh 308→240, Scheherazade New 332→267.
 
 ## Choosing the Arabic typeface (0.5.3)
 
