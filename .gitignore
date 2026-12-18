@@ -26,3 +26,4 @@ keystore.properties
 
 # Generated at deploy by tools/site/build_whatsnew.py
 site/whatsnew.json
+.venv-fonts/
