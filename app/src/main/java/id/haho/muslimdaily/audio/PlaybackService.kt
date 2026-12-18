@@ -2,6 +2,8 @@ package id.haho.muslimdaily.audio
 
 import android.app.PendingIntent
 import android.content.Intent
+import androidx.annotation.OptIn
+import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import dagger.hilt.android.AndroidEntryPoint
@@ -37,6 +39,7 @@ class PlaybackService : MediaSessionService() {
      * screen, headset buttons, the Bluetooth stack) get the session; any other app that tries to
      * connect and control playback is refused.
      */
+    @OptIn(UnstableApi::class)
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? {
         val current = session ?: return null
         val trusted = controllerInfo.packageName == packageName ||
