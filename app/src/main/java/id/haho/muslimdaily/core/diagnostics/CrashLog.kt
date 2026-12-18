@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.core.diagnostics
 
+import id.haho.muslimdaily.core.logCatching
 import android.content.Context
 import android.os.Build
 import androidx.core.content.edit
@@ -26,7 +27,7 @@ object CrashLog {
         val app = context.applicationContext
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
-            runCatching { write(app, thread, error) }
+            logCatching("CrashLog") { write(app, thread, error) }
             previous?.uncaughtException(thread, error)
         }
     }

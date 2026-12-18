@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.notifications
 
+import id.haho.muslimdaily.data.settings.zone
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -33,7 +34,6 @@ import java.time.DayOfWeek
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneId
 import javax.inject.Inject
 
 private val receiverScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -77,7 +77,7 @@ class ReminderReceiver : BroadcastReceiver() {
     private suspend fun deliver(context: Context, type: ReminderType, silent: Boolean, due: Long) {
         val s = settings.current()
         val location = s.location
-        val zone = location?.timeZoneId?.let { runCatching { ZoneId.of(it) }.getOrNull() } ?: ZoneId.systemDefault()
+        val zone = location.zone()
         val now = Instant.now(clock)
         val today = now.atZone(zone).toLocalDate()
         if (type == ReminderType.REFRESH) {

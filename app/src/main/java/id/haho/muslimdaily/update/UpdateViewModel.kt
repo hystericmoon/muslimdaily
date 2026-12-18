@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.update
 
+import id.haho.muslimdaily.core.logCatching
 import android.content.Intent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -54,7 +55,7 @@ class UpdateViewModel @Inject constructor(private val repository: UpdateReposito
     fun autoCheck(nowMillis: Long = System.currentTimeMillis()) {
         if (!repository.isAutoCheckDue(nowMillis) || job?.isActive == true) return
         job = viewModelScope.launch {
-            val found = runCatching { repository.check(nowMillis) }.getOrNull()
+            val found = logCatching("UpdateViewModel") { repository.check(nowMillis) }.getOrNull()
             _state.update {
                 it.copy(
                     lastCheckMillis = repository.lastCheckMillis,
