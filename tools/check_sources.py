@@ -10,7 +10,7 @@ corrected versions when they are available. This compares, for the entries the a
   * hisnmuslim.com's Arabic and English (by Hisnul Muslim number) against the fingerprints in
     tools/sources_baseline.json, recorded when we last checked;
   * IslamHouse's English and Indonesian PDFs (fortress-of-the-muslim, id_hisn_almuslim) by sha256;
-  * every HadeethEnc hadith in content/source/import/hadeethenc.json against the live text,
+  * every HadeethEnc hadith in content/source/import/hadeethenc*.json against the live text,
     word for word (the snapshot is what the app shows).
 
 A change is a lead to review, never something to copy in blindly: open the entry, compare it
@@ -41,7 +41,7 @@ import import_hadeethenc  # noqa: E402
 
 BASELINE = ROOT / "tools" / "sources_baseline.json"
 CSV_PATH = ROOT / "content" / "source" / "duas.csv"
-HADEETHENC = ROOT / "content" / "source" / "import" / "hadeethenc.json"
+HADEETHENC = [ROOT / "content" / "source" / "import" / f for f in ("hadeethenc.json", "hadeethenc_ramadan.json")]
 ISLAMHOUSE_ID = ROOT / "content" / "source" / "import" / "islamhouse_hisn_id.json"
 EN_PDF = "https://d1.islamhouse.com/data/en/ih_books/single/en-fortress-of-the-muslim.pdf"
 HISN_NO = re.compile(r"Hisnul Muslim no\. (\d+)")
@@ -99,7 +99,8 @@ def check_islamhouse_id() -> list[str]:
 
 
 def check_hadeethenc() -> list[str]:
-    snap = json.loads(HADEETHENC.read_text(encoding="utf-8"))["hadeeths"]
+    snap = {hid: langs for path in HADEETHENC
+            for hid, langs in json.loads(path.read_text(encoding="utf-8"))["hadeeths"].items()}
     out = []
     for hid, langs in snap.items():
         for lang, fields in langs.items():
