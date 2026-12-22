@@ -22,6 +22,8 @@ class RamadanCardTest {
         val r = assertNotNull(data(LocalDateTime.of(2027, 3, 9, 12, 0)).ramadan)
         assertEquals(30, r.day)
         assertTrue(r.awaited)
+        assertTrue(data(LocalDateTime.of(2027, 3, 9, 12, 0)).hijriEstimated)
+        assertTrue(!data(LocalDateTime.of(2027, 3, 8, 12, 0)).hijriEstimated)
         // From Maghrib the evening before, when the question is asked.
         assertTrue(assertNotNull(data(LocalDateTime.of(2027, 3, 8, 20, 0)).ramadan).awaited)
         assertNull(data(LocalDateTime.of(2027, 3, 10, 12, 0)).ramadan)

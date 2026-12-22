@@ -151,7 +151,7 @@ private fun FitText(text: String, style: TextStyle, modifier: Modifier = Modifie
 internal fun DateIsland(data: TodayData, onOpenCalendar: () -> Unit, modifier: Modifier = Modifier) {
     val weekday = data.date.dayOfWeek.getDisplayName(DateTextStyle.FULL, AppLocale)
     val date = DateTimeFormatter.ofPattern("d MMMM yyyy", AppLocale).format(data.date)
-    val hijri = hijriLabel(data.hijri)
+    val hijri = hijriLabel(data.hijri).let { if (data.hijriEstimated) stringResource(R.string.hijri_estimated, it) else it }
     Island(
         "$weekday, $date, $hijri",
         modifier,

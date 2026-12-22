@@ -124,8 +124,11 @@ internal class WidgetText(private val context: Context, private val model: Widge
     val dateShort = day("EEE, d MMM")
     val dateMedium = day("EEE, d MMMM")
     val dateLong = day("EEEE, d MMMM")
-    val hijriShort = s(R.string.widget_hijri_day, model.todayHijri.day, month)
-    val hijriLong = s(R.string.hijri_date, model.todayHijri.day, month, model.todayHijri.year)
+    // "±" while Eid is still to be announced; the spoken text says it in words.
+    private val about = if (model.hijriEstimated) "\u00B1" else ""
+    val hijriShort = about + s(R.string.widget_hijri_day, model.todayHijri.day, month)
+    private val hijriPlain = s(R.string.hijri_date, model.todayHijri.day, month, model.todayHijri.year)
+    val hijriLong = about + hijriPlain
     val place = model.locationName
 
     /** The clock's pattern without the 12-hour marker, which is set smaller beside it. */
@@ -202,7 +205,7 @@ internal class WidgetText(private val context: Context, private val model: Widge
 
     /** TalkBack hears the widget as one sentence. */
     val description: String = buildString {
-        append(dateLong).append(", ").append(hijriLong).append(", ").append(place).append(". ")
+        append(dateLong).append(", ").append(if (model.hijriEstimated) s(R.string.hijri_estimated, hijriPlain) else hijriPlain).append(", ").append(place).append(". ")
         append(s(R.string.widget_a11y_next, nextNameLong, nextTime, countdown)).append(". ")
         append(this@WidgetText.now).append(". ")
         model.prayers.joinTo(this, ", ") { "${name(it.slot)} ${time(it.time)}" }

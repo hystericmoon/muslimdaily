@@ -66,6 +66,8 @@ data class TodayData(
     val ramadan: RamadanCard? = null,
     /** Asks, around the government's month-start announcement, which day the new month begins. */
     val hijriCheck: HijriCheck? = null,
+    /** Eid is still to be announced, so today's Hijri date is only the calculation. */
+    val hijriEstimated: Boolean = false,
     /** The last third of the night that is running or next: last night's after midnight, tonight's otherwise. */
     val lastThird: LastThird? = null,
     /** The part of the day, for the hero's tint. */
@@ -313,6 +315,7 @@ object TodayStateBuilder {
                 travelSuggestionKm = travelSuggestionKm,
                 ramadan = ramadanCard(now, date, today, tomorrow, settings.hijri),
                 hijriCheck = hijriCheck(now, date, today, settings),
+                hijriEstimated = HijriCalendar.awaitingEid(date, settings.hijri),
                 // Before Subuh it is still last night; after it, tonight's.
                 lastThird = lastThird,
                 phase = DayPhases.at(now, today.fajr, today.sunrise, today.dhuhr, today.asr, today.maghrib, today.isha),

@@ -84,6 +84,7 @@
         <item>Dhul Hijjah</item>
     </string-array>
     <string name="hijri_date">%1$d %2$s %3$d AH</string>
+    <string name="hijri_estimated">%1$s (estimated)</string>
 
     <!-- Today -->
     <string name="today_until">until %s</string>
@@ -875,7 +876,8 @@
     <string name="ramadan_iftar">Iftar</string>
     <string name="ramadan_suhur_left">Suhur ends in %s</string>
     <string name="ramadan_iftar_left">Iftar in %s</string>
-    <string name="ramadan_awaited">This day may be 30 Ramadan or Eid al-Fitr. Follow the isbat announcement.</string>
+    <string name="ramadan_day_awaited">30 Ramadan or Eid al-Fitr</string>
+    <string name="ramadan_awaited">Not certain yet. Follow the isbat announcement.</string>
     <string name="ramadan_iftar_dua">Dua after breaking the fast</string>
 
     <!-- Share -->

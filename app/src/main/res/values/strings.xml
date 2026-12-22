@@ -82,6 +82,7 @@
         <item>Zulhijah</item>
     </string-array>
     <string name="hijri_date">%1$d %2$s %3$d H</string>
+    <string name="hijri_estimated">%1$s (perkiraan)</string>
 
     <!-- Today -->
     <string name="today_until">hingga %s</string>
@@ -859,7 +860,8 @@
     <string name="ramadan_iftar">Berbuka</string>
     <string name="ramadan_suhur_left">Sahur berakhir %s lagi</string>
     <string name="ramadan_iftar_left">Berbuka %s lagi</string>
-    <string name="ramadan_awaited">Hari ini bisa jadi 30 Ramadan atau Idul Fitri. Ikuti hasil sidang isbat.</string>
+    <string name="ramadan_day_awaited">30 Ramadan atau Idul Fitri</string>
+    <string name="ramadan_awaited">Belum pasti. Ikuti hasil sidang isbat.</string>
     <string name="ramadan_iftar_dua">Doa setelah berbuka</string>
 
     <!-- Share -->

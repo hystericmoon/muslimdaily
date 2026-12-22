@@ -292,7 +292,7 @@ internal fun RamadanCardView(r: RamadanCard, data: TodayData, onIftarDua: () -> 
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
                 Icon(painterResource(R.drawable.ic_dark_mode), null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(HahoTheme.dimens.icon))
                 Text(
-                    stringResource(R.string.ramadan_day, r.day),
+                    if (r.awaited) stringResource(R.string.ramadan_day_awaited) else stringResource(R.string.ramadan_day, r.day),
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.semantics { heading() },
                 )

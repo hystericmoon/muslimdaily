@@ -28,6 +28,8 @@ data class WidgetModel(
     /** Today, for the header: the date stays today's after Isya, though the next prayer is tomorrow. */
     val today: LocalDate,
     val todayHijri: HijriDate,
+    /** Eid is still to be announced: the date is only the calculation. */
+    val hijriEstimated: Boolean = false,
     /** The listed day's six times, in order. */
     val slots: List<SlotTime>,
     val next: NextPrayer,
@@ -109,6 +111,7 @@ object WidgetModels {
             hijri = HijriCalendar.of(shown.date, settings.hijri),
             today = date,
             todayHijri = HijriCalendar.of(date, settings.hijri),
+            hijriEstimated = HijriCalendar.awaitingEid(date, settings.hijri),
             slots = slots,
             next = next,
             nextSlot = slots.first { it.time == next.time }.slot,
