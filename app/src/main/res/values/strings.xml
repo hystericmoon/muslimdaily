@@ -1122,6 +1122,12 @@
     <string name="whats_new_ok">Oke</string>
     <string name="whats_new_settings">Apa yang baru</string>
     <string name="whats_new_settings_summary">Perubahan di versi ini</string>
+    <string-array name="whats_new_1_37_0">
+        <item>Hari Ini berubah selama Ramadan: hitung mundur sahur dan berbuka, juga di widget, serta pengingat sahur dan berbuka yang bisa dinyalakan di Pengaturan.</item>
+        <item>Halaman Ramadan baru: panduan berisi hadis bersumber, jadwal sebulan yang bisa dibagikan, catatan puasa yang perlu diganti, dan rencana membaca Al-Qur\'an.</item>
+        <item>Sepuluh malam terakhir, zakat fitrah, Idul Fitri, dan puasa Syawal tampil di Hari Ini pada waktunya.</item>
+        <item>Gambar masjid dari kaca bergaris: enam bentuk, termasuk lengkung Madinah dan gerbang Makkah. Pilih bentuk, warna, dan tempat tampilnya di Pengaturan &gt; Tampilan &gt; Gambar masjid.</item>
+    </string-array>
     <string-array name="whats_new_1_34_2">
         <item>Ramadan kini bisa genap 30 hari. Setelah sidang isbat, jawab pertanyaan di Hari Ini dan kalender mengikuti pengumuman.</item>
         <item>Selama awal Syawal belum pasti, waktu sahur dan berbuka tetap tampil dan tanggalnya ditandai sebagai perkiraan.</item>
