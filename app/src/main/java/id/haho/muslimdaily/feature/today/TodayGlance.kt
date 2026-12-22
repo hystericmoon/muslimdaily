@@ -37,6 +37,7 @@ import androidx.compose.ui.res.stringResource
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.data.routine.Routine
 import id.haho.muslimdaily.core.model.PrayerTimeSlot
+import id.haho.muslimdaily.feature.ramadan.RamadanCountdownRow
 import id.haho.muslimdaily.feature.routines.RoutinesCard
 import id.haho.design.component.InfoNote
 import id.haho.design.component.SectionHeader
@@ -74,6 +75,9 @@ internal fun LazyListScope.glanceItems(
     }
     data.ramadan?.let { r ->
         item(key = "ramadan") { RamadanCardView(r, data, { actions.onOpenEvent("iftar") }, card.enterReveal(1)) }
+    }
+    data.countdown?.let { c ->
+        item(key = "ramadan-countdown") { RamadanCountdownRow(c, actions.onOpenRamadan, card.enterReveal(1)) }
     }
     if (data.prohibited.isNotEmpty()) {
         item(key = "prohibited") { ProhibitedNowStrip(data, card.enterReveal(1)) }

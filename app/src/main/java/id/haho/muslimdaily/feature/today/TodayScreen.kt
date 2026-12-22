@@ -74,6 +74,7 @@ data class TodayActions(
     val onOpenMosques: () -> Unit = {},
     val onOpenQibla: () -> Unit = {},
     val onOpenFasting: () -> Unit = {},
+    val onOpenRamadan: () -> Unit = {},
     val onOpenTimetable: () -> Unit = {},
     /** The "Berikutnya" island: switches to the Shalat tab, like tapping it in the dock. */
     val onOpenSchedule: () -> Unit = {},
@@ -96,6 +97,7 @@ fun TodayRoute(
     onOpenPrayerSettings: () -> Unit,
     onOpenCalendar: () -> Unit = {},
     onOpenFasting: () -> Unit = {},
+    onOpenRamadan: () -> Unit = {},
     onOpenSchedule: () -> Unit = {},
     onStartRun: (String) -> Unit = {},
     onOpenSettings: () -> Unit = {},
@@ -159,6 +161,7 @@ fun TodayRoute(
             onDismissTravel = viewModel::dismissTravel,
             onOpenCalendar = onOpenCalendar,
             onOpenFasting = onOpenFasting,
+            onOpenRamadan = onOpenRamadan,
             onOpenSchedule = onOpenSchedule,
             onOpenSettings = onOpenSettings,
             onAnswerHijri = viewModel::answerHijri,

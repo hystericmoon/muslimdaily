@@ -1490,4 +1490,42 @@
     <string name="glass_lab_tint">Tint</string>
     <string name="glass_lab_card_glass">Full glass cards (blur and bend)</string>
     <string name="glass_lab_reset">Reset</string>
+    <string name="ramadan_title">Prepare for Ramadan</string>
+    <string name="ramadan_entry_summary">Fasts to make up and a Qur\'an reading plan</string>
+    <string name="ramadan_countdown_title">Until Ramadan %1$d AH</string>
+    <string name="ramadan_countdown_estimated">Estimated. Ramadan begins as announced after the sidang isbat.</string>
+    <plurals name="ramadan_countdown_row">
+        <item quantity="one">Ramadan in %d day</item>
+        <item quantity="other">Ramadan in %d days</item>
+    </plurals>
+    <string name="ramadan_private">These notes stay on your phone and in the backup files you make.</string>
+    <string name="missed_title">Fasts to make up</string>
+    <string name="missed_none">None noted. Enter the number if you still have Ramadan fasts to make up.</string>
+    <string name="missed_set">Enter number</string>
+    <string name="missed_field">Number of days</string>
+    <plurals name="missed_left">
+        <item quantity="one">%d day left</item>
+        <item quantity="other">%d days left</item>
+    </plurals>
+    <string name="missed_made_up">Made up 1 day</string>
+    <string name="missed_edit">Change</string>
+    <string name="quran_plan_title">Qur\'an reading plan</string>
+    <string name="quran_plan_off">Optional. The app spreads the pages left over the days of Ramadan to help you plan your time. Adjust it to what you are able to do.</string>
+    <string name="quran_start">Make a plan</string>
+    <plurals name="quran_pages_left">
+        <item quantity="one">%d page left</item>
+        <item quantity="other">%d pages left</item>
+    </plurals>
+    <plurals name="quran_per_day">
+        <item quantity="one">About %d page a day in Ramadan, counted over 29 days.</item>
+        <item quantity="other">About %d pages a day in Ramadan, counted over 29 days.</item>
+    </plurals>
+    <string name="quran_read_to">Last read: page %1$d</string>
+    <string name="quran_done">All pages have been read.</string>
+    <string name="quran_update">Update page</string>
+    <string name="quran_page_field">Last page read (1–%1$d)</string>
+    <string name="quran_stop">Stop plan</string>
+    <string name="quran_stop_title">Stop the plan?</string>
+    <string name="quran_stop_body">Your last page is deleted too.</string>
+    <string name="number_too_big">At most %1$d</string>
 </resources>

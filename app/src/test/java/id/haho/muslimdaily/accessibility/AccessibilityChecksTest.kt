@@ -1,5 +1,10 @@
 package id.haho.muslimdaily.accessibility
 
+import id.haho.muslimdaily.domain.ramadan.QuranPace
+import id.haho.muslimdaily.domain.ramadan.RamadanCountdown
+import id.haho.muslimdaily.feature.ramadan.RamadanActions
+import id.haho.muslimdaily.feature.ramadan.RamadanScreen
+import id.haho.muslimdaily.feature.ramadan.RamadanUiState
 import id.haho.muslimdaily.domain.prayer.HijriConfig
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -116,6 +121,10 @@ class AccessibilityChecksTest {
     @Test fun islamicCalendar() = check {
         val today = LocalDate.of(2026, 10, 21)
         IslamicCalendarScreen(IslamicCalendarUiState(today, IslamicDates.upcoming(today, HijriConfig(), limit = 12)), onBack = {})
+    }
+
+    @Test fun ramadanPrep() = check {
+        RamadanScreen(RamadanUiState(RamadanCountdown(1448, LocalDate.of(2027, 2, 8), 21, estimated = true), 6, QuranPace(412, 29), 192), RamadanActions(), onBack = {})
     }
 
     @Test fun todayWithoutLocation() = check { TodayScreen(TodayUiState.NoLocation, TodayActions()) }

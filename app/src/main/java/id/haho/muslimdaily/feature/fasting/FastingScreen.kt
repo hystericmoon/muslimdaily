@@ -214,10 +214,10 @@ class FastingViewModel @Inject constructor(settings: SettingsRepository, private
 }
 
 @Composable
-fun FastingRoute(onBack: () -> Unit, viewModel: FastingViewModel = hiltViewModel()) {
+fun FastingRoute(onBack: () -> Unit, onOpenRamadan: () -> Unit = {}, viewModel: FastingViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     AdwamExpressiveScreen(title = stringResource(R.string.fasting_title), onBack = onBack) {
-        state?.let { FastingContent(it, viewModel::previousMonth, viewModel::nextMonth, viewModel::select, viewModel::goToToday) }
+        state?.let { FastingContent(it, viewModel::previousMonth, viewModel::nextMonth, viewModel::select, viewModel::goToToday, onOpenRamadan) }
     }
 }
 
@@ -228,6 +228,7 @@ fun FastingContent(
     onNext: () -> Unit,
     onSelect: (LocalDate) -> Unit,
     onToday: () -> Unit = {},
+    onOpenRamadan: () -> Unit = {},
 ) {
     val gutter = HahoTheme.dimens.screenGutter
     LazyColumn(
@@ -237,6 +238,19 @@ fun FastingContent(
     ) {
         item { TodayCard(state.today, state.tomorrow, Modifier.padding(horizontal = gutter)) }
         item { MonthCard(state, onPrevious, onNext, onSelect, onToday, Modifier.padding(horizontal = gutter)) }
+        item {
+            ListGroup(Modifier.padding(horizontal = gutter)) {
+                custom { shape ->
+                    ListGroupItem(
+                        shape = shape,
+                        onClick = onOpenRamadan,
+                        headline = { Text(stringResource(R.string.ramadan_title)) },
+                        supporting = { Text(stringResource(R.string.ramadan_entry_summary)) },
+                        trailing = { Icon(painterResource(R.drawable.ic_chevron_right), null) },
+                    )
+                }
+            }
+        }
         item { SectionHeader(stringResource(R.string.fasting_upcoming)) }
         item {
             ListGroup(Modifier.padding(horizontal = gutter)) {

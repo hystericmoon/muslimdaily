@@ -19,6 +19,7 @@ import id.haho.design.theme.ColorTheme
 import id.haho.design.theme.ThemeMode
 import id.haho.muslimdaily.core.model.Prayer
 import id.haho.muslimdaily.domain.prayer.HijriConfig
+import id.haho.muslimdaily.domain.ramadan.RamadanPrep
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -201,6 +202,9 @@ class SettingsRepository @Inject constructor(
             duaToggleHintSeen = this[K.duaToggleHintSeen] ?: d.duaToggleHintSeen,
             runMarkHintSeen = this[K.runMarkHintSeen] ?: d.runMarkHintSeen,
             dhikrCount = (this[K.dhikrCount] ?: 0).coerceIn(0, DHIKR_MAX),
+            missedFasts = (this[K.missedFasts] ?: 0).coerceIn(0, RamadanPrep.MAX_MISSED_FASTS),
+            quranPlanYear = this[K.quranPlanYear] ?: d.quranPlanYear,
+            quranPage = (this[K.quranPage] ?: 0).coerceIn(0, RamadanPrep.MUSHAF_PAGES),
             dhikrTarget = (this[K.dhikrTarget] ?: 0).coerceIn(0, DHIKR_MAX),
             memorize = MemorizeSettings(
                 loopsPerChunk = this[K.memLoops] ?: m.loopsPerChunk,
@@ -253,6 +257,9 @@ class SettingsEditor internal constructor(private val p: MutablePreferences) {
     var whatsNewSeen: String by key(K.whatsNewSeen, "")
     var elevationChecked: Boolean by key(K.elevationChecked, false)
     var dhikrCount: Int by key(K.dhikrCount, 0)
+    var missedFasts: Int by key(K.missedFasts, 0)
+    var quranPlanYear: Int by key(K.quranPlanYear, 0)
+    var quranPage: Int by key(K.quranPage, 0)
     var dhikrTarget: Int by key(K.dhikrTarget, 0)
     var hijriStarts: String by key(K.hijriStarts, "")
     var hijriConfirmedFor: String by key(K.hijriConfirmedFor, "")
@@ -367,6 +374,9 @@ internal object K {
     val whatsNewSeen = stringPreferencesKey("whats_new_seen")
     val elevationChecked = booleanPreferencesKey("elevation_checked")
     val dhikrCount = intPreferencesKey("dhikr_count")
+    val missedFasts = intPreferencesKey("missed_fasts")
+    val quranPlanYear = intPreferencesKey("quran_plan_year")
+    val quranPage = intPreferencesKey("quran_page")
     val dhikrTarget = intPreferencesKey("dhikr_target")
     val hijriStarts = stringPreferencesKey("hijri_starts")
     val hijriConfirmedFor = stringPreferencesKey("hijri_confirmed_for")
@@ -412,6 +422,7 @@ internal object K {
         "haptics", "run_from_memory", "widget_opacity", "widget_text_mode", "arabic_font", "phrase_layout",
         "phrase_fill", "hide_fill_while_playing", "show_phrase_track", "dua_library_tab", "onboarding_done",
         "whats_new_seen", "elevation_checked", "dhikr_count", "dhikr_target", "hijri_confirmed_for", "hijri_starts",
+        "missed_fasts", "quran_plan_year", "quran_page",
         "widget_alarm_note_dismissed", "dua_toggle_hint_seen", "run_mark_hint_seen", "mem_loops",
         "mem_pause_mode", "mem_pause_seconds", "mem_speed", "mem_advanced", "rem_morning",
         "rem_morning_offset", "rem_evening", "rem_evening_offset", "rem_sleep", "rem_sleep_time",

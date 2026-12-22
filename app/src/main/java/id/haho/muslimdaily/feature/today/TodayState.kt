@@ -14,6 +14,8 @@ import id.haho.muslimdaily.data.settings.PrayerOffsets
 import id.haho.design.theme.DayPhase
 import id.haho.muslimdaily.domain.fasting.FastKind
 import id.haho.muslimdaily.domain.fasting.FastingCalendar
+import id.haho.muslimdaily.domain.ramadan.RamadanCountdown
+import id.haho.muslimdaily.domain.ramadan.RamadanPrep
 import id.haho.muslimdaily.domain.prayer.HijriCalendar
 import id.haho.muslimdaily.domain.prayer.HijriConfig
 import id.haho.muslimdaily.domain.prayer.HijriMonth
@@ -66,6 +68,8 @@ data class TodayData(
     val ramadan: RamadanCard? = null,
     /** Asks, around the government's month-start announcement, which day the new month begins. */
     val hijriCheck: HijriCheck? = null,
+    /** Days to Ramadan, during Sha'ban. */
+    val countdown: RamadanCountdown? = null,
     /** Eid is still to be announced, so today's Hijri date is only the calculation. */
     val hijriEstimated: Boolean = false,
     /** The last third of the night that is running or next: last night's after midnight, tonight's otherwise. */
@@ -315,6 +319,7 @@ object TodayStateBuilder {
                 travelSuggestionKm = travelSuggestionKm,
                 ramadan = ramadanCard(now, date, today, tomorrow, settings.hijri),
                 hijriCheck = hijriCheck(now, date, today, settings),
+                countdown = RamadanPrep.countdownInShaban(date, settings.hijri),
                 hijriEstimated = HijriCalendar.awaitingEid(date, settings.hijri),
                 // Before Subuh it is still last night; after it, tonight's.
                 lastThird = lastThird,

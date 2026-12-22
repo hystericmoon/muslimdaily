@@ -168,6 +168,11 @@ data class AppSettings(
     /** The dhikr counter's tally and the target the reader set; 0 target means none. */
     val dhikrCount: Int = 0,
     val dhikrTarget: Int = 0,
+    /** Ramadan fasts the reader still has to make up; it only counts down. */
+    val missedFasts: Int = 0,
+    /** The Hijri year of the Ramadan the optional reading plan is for (0 = no plan) and the last page read. */
+    val quranPlanYear: Int = 0,
+    val quranPage: Int = 0,
     val memorize: MemorizeSettings = MemorizeSettings(),
     val reminders: ReminderSettings = ReminderSettings(),
 ) {
