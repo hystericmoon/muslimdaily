@@ -1,5 +1,5 @@
 # (scene start, latest end, sentence); one list per continuous reading
-P=[[(.8,6.5,"Sudah adzan belum, ya? Coba lihat di Adwam."),(6.7,9.7,"Waktu sholatnya lengkap, iqamahnya juga ada."),(9.9,14.6,"Pasang di layar utama, jadi tidak perlu buka aplikasi.")],
+P=[[(.8,6.5,"Sudah adzan belum ya? Coba lihat di Adwam."),(6.7,9.7,"Waktu sholatnya lengkap, iqamahnya juga ada."),(9.9,14.6,"Pasang di layar utama, jadi tidak perlu buka aplikasi.")],
 [(14.8,18.4,"Adzan dan pengingatnya bisa diatur per sholat."),(18.6,21.7,"Jadwal sebulan, kirim saja ke grup keluarga."),(21.9,25.6,"Lagi di luar kota? Cek dulu arah kiblatnya."),(25.8,28.8,"Masjid terdekat bisa dicari tanpa internet.")],
 [(29.0,32.6,"Doanya tiga ratus lebih, semua ada sumbernya."),(32.8,37.2,"Dengarkan bacaannya, sepotong demi sepotong."),(37.4,41.6,"Dzikir pagi petang, ketuk layarnya untuk menghitung."),(41.8,45.2,"Target hitungannya bisa dipasang sendiri.")],
 [(45.4,48.8,"Doa yang sering dibaca, kumpulkan jadi satu."),(49.0,54.4,"Kalau mau menghafal, dengarkan dulu, lalu coba ingat sendiri."),(54.6,57.6,"Cari doa pakai bahasa Arab juga bisa."),(57.8,61.4,"Jadwal puasa sunnah sudah tercatat di kalender.")],

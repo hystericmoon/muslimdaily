@@ -48,7 +48,7 @@ Last updated: 22 Dec 2026 (promo film; 1.35.0 to 1.37.0 on main, not released).
 - Oppo user's widget feedback via Diagnostics (1.5.0): no reply recorded.
 - Play release on hold (no budget, 1 Nov): "Needs doing" in `docs/play-store.md`. Empty `source_1_no` (5 rows) and widget QA left (5.4c, 5.4 legacy, a third-party launcher): history, "Closed open-work items".
 
-Not to do: the Wear OS app (owner, 31 Oct); deleting count notes inside duas (after_salah_01/04, sleep_08, fear_05, news_05).
+Not to do: the Wear OS app (owner, 31 Oct); an iPhone/iPad version (owner, 22 Dec, after hearing the cost and limits); deleting count notes inside duas (after_salah_01/04, sleep_08, fear_05, news_05).
 
 ## Sessions
 
