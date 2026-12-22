@@ -117,10 +117,10 @@ class TodayViewModel @Inject constructor(
 
     private var guide: RamadanGuide? = null
 
-    /** Adds the moment's hadith; the database is read only when the moment changes, not on each tick. */
+    /** Adds the moment's hadith or dua; the database is read only when the moment changes, not on each tick. */
     private suspend fun withGuide(state: TodayUiState): TodayUiState {
         if (state !is TodayUiState.Ready) return state
-        val moment = state.data.ramadan?.moment ?: return state
+        val moment = state.data.moment ?: return state
         val loaded = guide?.takeIf { it.moment == moment } ?: run {
             val dua = content.duas(listOf(moment.duaId)).firstOrNull() ?: return state
             val event = content.eventOnce(moment.eventId) ?: return state

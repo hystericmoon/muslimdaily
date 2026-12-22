@@ -11,7 +11,9 @@ corrected versions when they are available. This compares, for the entries the a
     tools/sources_baseline.json, recorded when we last checked;
   * IslamHouse's English and Indonesian PDFs (fortress-of-the-muslim, id_hisn_almuslim) by sha256;
   * every HadeethEnc hadith in content/source/import/hadeethenc*.json against the live text,
-    word for word (the snapshot is what the app shows).
+    word for word (the snapshot is what the app shows);
+  * the IslamHouse books in content/source/import/ramadan_books.json, by file size (one of them
+    is 233 MB, so they are not downloaded).
 
 A change is a lead to review, never something to copy in blindly: open the entry, compare it
 with the row, and follow docs/content-guide.md ("Checking imported content") before importing.
@@ -42,6 +44,7 @@ import import_hadeethenc  # noqa: E402
 BASELINE = ROOT / "tools" / "sources_baseline.json"
 CSV_PATH = ROOT / "content" / "source" / "duas.csv"
 HADEETHENC = [ROOT / "content" / "source" / "import" / f for f in ("hadeethenc.json", "hadeethenc_ramadan.json")]
+BOOKS = ROOT / "content" / "source" / "import" / "ramadan_books.json"
 ISLAMHOUSE_ID = ROOT / "content" / "source" / "import" / "islamhouse_hisn_id.json"
 EN_PDF = "https://d1.islamhouse.com/data/en/ih_books/single/en-fortress-of-the-muslim.pdf"
 HISN_NO = re.compile(r"Hisnul Muslim no\. (\d+)")
@@ -98,6 +101,18 @@ def check_islamhouse_id() -> list[str]:
     return []
 
 
+def remote_size(url: str) -> int:
+    req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "adwam-content-check"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return int(r.headers.get("Content-Length") or 0)
+
+
+def check_books(size=remote_size) -> list[str]:
+    books = json.loads(BOOKS.read_text(encoding="utf-8"))["books"].values()
+    return [f"IslamHouse book changed: {b['url']} (re-run tools/islamhouse/import_books.py --fetch and review the diff)"
+            for b in books if size(b["url"]) != b["bytes"]]
+
+
 def check_hadeethenc() -> list[str]:
     snap = {hid: langs for path in HADEETHENC
             for hid, langs in json.loads(path.read_text(encoding="utf-8"))["hadeeths"].items()}
@@ -125,7 +140,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"baseline written: {len(state['hisnmuslim_ar'])} Arabic, {len(state['hisnmuslim_en'])} English entries")
         return 0
     old = json.loads(BASELINE.read_text(encoding="utf-8")) if BASELINE.exists() else {}
-    changes = compare(old, state) + check_islamhouse_id() + check_hadeethenc()
+    changes = compare(old, state) + check_islamhouse_id() + check_books() + check_hadeethenc()
     for line in changes:
         print(line)
     print(f"{len(changes)} change(s) since {old.get('checked', 'no baseline')}")

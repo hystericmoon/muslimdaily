@@ -175,7 +175,8 @@
         { "id": "ramadan_last_ten", "label": "Sepuluh malam terakhir", "label_en": "The last ten nights", "order": 7 },
         { "id": "ramadan_itikaf", "label": "Iktikaf", "label_en": "I'tikaf", "order": 8 },
         { "id": "ramadan_zakat", "label": "Zakat fitrah", "label_en": "Zakat al-fitr", "order": 9 },
-        { "id": "ramadan_eid", "label": "Idulfitri", "label_en": "Eid al-Fitr", "order": 10 }
+        { "id": "ramadan_eid", "label": "Idulfitri", "label_en": "Eid al-Fitr", "order": 10 },
+        { "id": "ramadan_shawwal", "label": "Setelah Ramadan", "label_en": "After Ramadan", "order": 11 }
       ]
     }
   ]

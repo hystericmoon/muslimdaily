@@ -2,6 +2,7 @@ package id.haho.muslimdaily.feature.today
 
 import id.haho.muslimdaily.domain.prayer.HijriMonth
 import id.haho.muslimdaily.domain.ramadan.LastNights
+import id.haho.muslimdaily.domain.ramadan.RamadanMoment
 import org.junit.Test
 import java.time.Duration
 import java.time.LocalDate
@@ -118,6 +119,20 @@ class LastTenAndShawwalTest {
         assertTrue(data(on(3, 8, 20), twentyNineDays).eid!!.eve)
         assertFalse(data(on(3, 9, 12), twentyNineDays).eid!!.eve)
         assertNull(data(on(3, 10, 12), twentyNineDays).eid)
+    }
+
+    @Test
+    fun `the takbir shows from the Maghrib before Eid until an hour after sunrise`() {
+        assertNull(data(on(3, 9, 17), thirtyDays).moment.takeIf { it == RamadanMoment.EID })
+        assertEquals(RamadanMoment.EID, data(on(3, 9, 18, 30), thirtyDays).moment)
+        assertEquals(RamadanMoment.EID, data(on(3, 10, 2), thirtyDays).moment)
+        val until = data(on(3, 10, 5), thirtyDays).sunrise.plus(Duration.ofHours(1))
+        fun around(seconds: Long) = data(LocalDateTime.ofInstant(until.plusSeconds(seconds), jakarta), thirtyDays).moment
+        assertEquals(RamadanMoment.EID, around(-1))
+        assertNull(around(0))
+        // Not before Eid is announced.
+        assertNull(data(on(3, 9, 18, 30)).moment)
+        assertNull(data(on(3, 10, 5)).moment)
     }
 
     @Test

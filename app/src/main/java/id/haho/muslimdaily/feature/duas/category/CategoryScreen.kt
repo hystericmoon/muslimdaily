@@ -42,6 +42,7 @@ import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
 import id.haho.muslimdaily.core.model.DuaCategory
 import id.haho.muslimdaily.core.model.DuaEvent
+import id.haho.muslimdaily.core.model.RAMADAN_CATEGORY
 import id.haho.muslimdaily.data.content.ContentRepository
 import id.haho.muslimdaily.feature.duas.library.EventPane
 import kotlinx.coroutines.flow.SharingStarted
@@ -105,16 +106,24 @@ fun CategoryRoute(
     }
 }
 
-/** "8 doa", or "4 hadis" where the cards are all hadiths. */
+/** "8 doa", "4 hadis" where the cards are all hadiths, or "6 hadis dan doa" in the Ramadan guide. */
 @Composable
-internal fun eventCountLabel(count: Int, hadithOnly: Boolean): String =
-    pluralStringResource(if (hadithOnly) R.plurals.hadiths_in_event else R.plurals.duas_in_event, count, count)
+internal fun eventCountLabel(count: Int, hadithOnly: Boolean, mixed: Boolean = false): String =
+    pluralStringResource(
+        when {
+            hadithOnly -> R.plurals.hadiths_in_event
+            mixed -> R.plurals.readings_in_event
+            else -> R.plurals.duas_in_event
+        },
+        count,
+        count,
+    )
 
-/** "14 momen", or "10 topik" where the cards are all hadiths. */
+/** "14 momen", or "11 topik" in the Ramadan guide. */
 @Composable
 internal fun topicCountLabel(category: DuaCategory): String =
     pluralStringResource(
-        if (category.events.isNotEmpty() && category.events.all { it.hadithOnly }) R.plurals.library_topic_count else R.plurals.library_event_count,
+        if (category.id == RAMADAN_CATEGORY) R.plurals.library_topic_count else R.plurals.library_event_count,
         category.events.size,
         category.events.size,
     )
@@ -153,7 +162,7 @@ fun CategoryContent(
                                     selected = event.id == selectedId,
                                     onClick = { onOpenEvent(event.id) },
                                     headline = { Text(event.label) },
-                                    supporting = { Text(eventCountLabel(event.duaCount, event.hadithOnly)) },
+                                    supporting = { Text(eventCountLabel(event.duaCount, event.hadithOnly, event.mixed)) },
                                     trailing = {
                                         Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null)
                                     },

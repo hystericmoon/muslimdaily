@@ -1,5 +1,5 @@
 {
-  "content_version": 63,
+  "content_version": 65,
   "duas": [
     {
       "id": "wake_01",
@@ -11343,6 +11343,46 @@
       "phrase_breaks": []
     },
     {
+      "id": "sunnah_18",
+      "category": "situational",
+      "event": "travel",
+      "order": 14,
+      "variant_group": null,
+      "arabic": "اللهم اطْوِ له البُعدَ، وهَوِّنْ عليه السفر",
+      "arabic_full": "عن أبي هريرة رضي الله عنه: أنّ رجلًا قال: يا رسول الله، إني أُريد أن أُسافرَ فأَوْصِني، قال: «عليك بتقوى الله، والتَّكبير على كلِّ شَرَفٍ» فلمّا ولَّى الرجلُ، قال: «اللهم اطْوِ له البُعدَ، وهَوِّنْ عليه السفر».",
+      "is_quran": false,
+      "translations": {
+        "id": "Ya Allah! Persingkatlah untuknya jarak yang jauh, dan ringankanlah perjalanannya.",
+        "en": "O Allah, make the distance short for him and make the journey easy for him."
+      },
+      "translations_full": {
+        "id": "Dari Abu Hurairah -raḍiyallāhu 'anhu-, bahwasanya seorang pria berkata, “Wahai Rasulullah, sesungguhnya aku ingin melakukan perjalanan, maka berilah aku wasiat.” Beliau pun bersabda, “Hendaklah engkau bertakwa kepada Allah, dan bertakbir pada setiap tempat yang tinggi.” Maka ketika pria itu pergi, beliau berdoa, “Ya Allah! Persingkatlah untuknya jarak yang jauh, dan ringankanlah perjalanannya.”",
+        "en": "Abu Hurayrah (may Allah be pleased with him) reported that a man said: \"O Messenger of Allah, I want to set out on a journey, so advise me.\" He said: \"Fear Allah and say 'Allah is the Greatest' upon every elevated place.\" When the man turned away, he (the Prophet) said: \"O Allah, make the distance short for him and make the journey easy for him.”"
+      },
+      "transliteration": "",
+      "count": null,
+      "sources": [
+        {
+          "book": "At-Tirmidzi",
+          "no": "3445"
+        }
+      ],
+      "reference": "Diriwayatkan oleh Ibnu Mājah - Diriwayatkan oleh Tirmiżi - Diriwayatkan oleh Ahmad. Derajat: Hadis hasan (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 6102, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "hasan",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [
+        24
+      ]
+    },
+    {
       "id": "rain_01",
       "category": "situational",
       "event": "rain",
@@ -12170,6 +12210,96 @@
         82,
         135,
         193
+      ]
+    },
+    {
+      "id": "sunnah_17",
+      "category": "situational",
+      "event": "illness",
+      "order": 7,
+      "variant_group": null,
+      "arabic": "اللَّهُمَّ رَبَّ النَّاسِ، مُذْهِبَ البَأسِ، اشْفِ أنْتَ الشَّافِي، لاَ شَافِيَ إِلاَّ أنْتَ، شِفَاءً لاَ يُغَادِرُ سَقماً",
+      "arabic_full": "عن أنس رضي الله عنه أنه قَالَ لِثابِتٍ رحمه اللهُ: ألاَ أرْقِيكَ بِرُقْيَةِ رسولِ اللهِ صلى الله عليه وسلم ؟ قال: بلى، قال: «اللَّهُمَّ رَبَّ النَّاسِ، مُذْهِبَ البَأسِ، اشْفِ أنْتَ الشَّافِي، لاَ شَافِيَ إِلاَّ أنْتَ، شِفَاءً لاَ يُغَادِرُ سَقماً».",
+      "is_quran": false,
+      "translations": {
+        "id": "Ya Allah! Pemelihara manusia, penghilang kesusahan, sembuhkanlah. Engkaulah Maha Penyembuh, tidak ada penyembuh kecuali Engkau, kesembuhan yang tidak meninggalkan penyakit.",
+        "en": "Oh Allah, Lord of mankind, Remover of harm. Cure, You are the Curer. There is no curer but You. A cure that leaves behind no illness."
+      },
+      "translations_full": {
+        "id": "Dari Anas -raḍiyallāhu 'anhu-, ia berkata kepada Ṡābit -raḥimahullāh-, \"Maukah engkau aku ruqyah dengan ruqyah Rasulullah -ṣallallāhu 'alaihi wa sallam-?\" Ia menjawab, \"Ya.\" Anas mengucapkan, \"Ya Allah! Pemelihara manusia, penghilang kesusahan, sembuhkanlah. Engkaulah Maha Penyembuh, tidak ada penyembuh kecuali Engkau, kesembuhan yang tidak meninggalkan penyakit.\"",
+        "en": "Anas reported that he said to Thābit: \"Shall I not perform for you the Ruqyah of the Messenger of Allah (may Allah’s peace and blessings be upon him)?\" He said: 'Yes.' He (Anas) said: \"Oh Allah, Lord of mankind, Remover of harm. Cure, You are the Curer. There is no curer but You. A cure that leaves behind no illness.”"
+      },
+      "transliteration": "",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "5742"
+        }
+      ],
+      "reference": "Diriwayatkan oleh Bukhari. Derajat: Hadis sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 5541, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [
+        27,
+        45,
+        68,
+        94
+      ]
+    },
+    {
+      "id": "sunnah_19",
+      "category": "situational",
+      "event": "illness",
+      "order": 8,
+      "variant_group": null,
+      "arabic": "بِسمِ اللهِ، تُرْبَةُ أرْضِنَا، بِرِيقَةِ بَعْضِنَا، يُشْفَى بِهِ سَقِيمُنَا، بإذْنِ رَبِّنَا",
+      "arabic_full": "عن عائشة رضي الله عنها: أنَّ النَّبيَّ صلى الله عليه وسلم كَانَ إِذَا اشْتَكى الإنْسَانُ الشَّيْءَ مِنْهُ، أَوْ كَانَتْ بِهِ قَرْحَةٌ أَوْ جُرْح، قالَ النبيُّ صلى الله عليه وسلم بأُصبعِهِ هكذا - ووضع سفيان بن عيينة الراوي سبابته بالأرض ثم رفعها- وقالَ: «بِسمِ اللهِ، تُرْبَةُ أرْضِنَا، بِرِيقَةِ بَعْضِنَا، يُشْفَى بِهِ سَقِيمُنَا، بإذْنِ رَبِّنَا».",
+      "is_quran": false,
+      "translations": {
+        "id": "Dengan nama Allah, ini adalah tanah bumi kita, dengan ludah sebagian kita, orang sakit di antara kita sembuh dengan izin Tuhan kita.",
+        "en": "In the name of Allah, the dust of our earth along with the saliva of some of us will cure our ailing people, with the permission of our Lord."
+      },
+      "translations_full": {
+        "id": "Dari Aisyah -raḍiyallāhu 'anhumā-, \"Sesungguhnya Nabi -ṣallallāhu 'alaihi wa sallam- apabila ada orang yang mengeluhkan sakit di tubuhnya, atau ada luka kecil atau besar, beliau berkata dengan satu jarinya begini (Sufyān bin Uyainah, periwayat hadis ini meletakkan jari telunjuknya ke tanah kemudian mengangkatnya) dan beliau berdoa, \"Dengan nama Allah, ini adalah tanah bumi kita, dengan ludah sebagian kita, orang sakit di antara kita sembuh dengan izin Tuhan kita.\"",
+        "en": "‘Āishah (may Allah be pleased with her) reported: When someone complained of an ailment or had a sore or a wound, the Prophet (may Allah's peace and blessings be upon him) did this with his index finger – the narrator, Sufyān ibn ‘Uyaynah, touched the ground with his index finger and then raised it - and said: \"In the name of Allah, the dust of our earth along with the saliva of some of us will cure our ailing people, with the permission of our Lord.\""
+      },
+      "transliteration": "",
+      "count": null,
+      "sources": [
+        {
+          "book": "Muslim",
+          "no": "2194"
+        },
+        {
+          "book": "Al-Bukhari",
+          "no": "5745"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Hadis sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 6113, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [
+        13,
+        32,
+        53,
+        78
       ]
     },
     {
@@ -19758,6 +19888,43 @@
       "kind": "hadith"
     },
     {
+      "id": "lastten_01",
+      "category": "ramadan",
+      "event": "ramadan_last_ten",
+      "order": 6,
+      "variant_group": null,
+      "arabic": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+      "is_quran": false,
+      "translations": {
+        "id": "Ya Allah, sesungguhnya Engkau Maha Pemaaf, Engkau menyukai maaf, maka maafkanlah aku.",
+        "en": "O Allah, You are forgiving and love forgiveness, so forgive me"
+      },
+      "transliteration": "Allāhumma innaka 'afuwwun tuhibbul-'afwa fa'fu 'annī",
+      "count": null,
+      "sources": [
+        {
+          "book": "At-Tirmidzi",
+          "no": "3513"
+        },
+        {
+          "book": "Ibnu Majah",
+          "no": "3850"
+        }
+      ],
+      "reference": "Doa yang diajarkan Nabi ﷺ kepada Aisyah untuk malam Lailatul Qadar. HR. At-Tirmidzi dan Ibnu Majah; lafaz Arab dari Sunan Ibnu Majah. Terjemah Indonesia: Di Bawah Naungan Ramadan, Faisal asy-Syaddy, terjemah Tim Ilmiah Markaz Inayah, hal. 162. Terjemah Inggris: Fasting in Islam, Saheeh International, hal. 20 (IslamHouse.com), dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "al-Albani"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": []
+    },
+    {
       "id": "ramadan_4495",
       "category": "ramadan",
       "event": "ramadan_itikaf",
@@ -20009,6 +20176,113 @@
       "grading": {
         "grade": "sahih",
         "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "eid_01",
+      "category": "ramadan",
+      "event": "ramadan_eid",
+      "order": 4,
+      "variant_group": null,
+      "arabic": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، لاَ إِلَهَ إِلاَّ اللَّهُ، وَاللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، وَلِلَّهِ الْحَمْدُ",
+      "is_quran": false,
+      "translations": {
+        "id": "Allah Maha Besar, Allah Maha Besar, tidak ada Tuhan selain Allah, dan Allah Maha Besar, Allah Maha Besar, dan bagi Allah segala puji.",
+        "en": "Allah is the Greatest, Allah is the Greatest. None has the right to be worshipped but Allah, and Allah is greatest. Allah is the Greatest and all praise is to Allah."
+      },
+      "transliteration": "Allāhu akbar, Allāhu akbar, lā ilāha illallāh, wallāhu akbar, Allāhu akbar, walillāhil-hamd",
+      "count": null,
+      "sources": [
+        {
+          "book": "Ibnu Abi Syaibah, takbir sahabat Ibnu Mas‘ud",
+          "no": ""
+        }
+      ],
+      "reference": "Lafaz takbir sahabat Ibnu Mas‘ud, bukan sabda Nabi ﷺ. Diriwayatkan Ibnu Abi Syaibah dalam al-Mushannaf tentang takbir beliau dari Arafah sampai hari Nahar; sanadnya disahihkan al-Albani (Irwa’ al-Ghalil 3/125). Buku sumber terjemah memuatnya untuk takbir Idulfitri. Terjemah Indonesia: Di Bawah Naungan Ramadan, Faisal asy-Syaddy, terjemah Tim Ilmiah Markaz Inayah, hal. 209. Terjemah Inggris: Fasting in Ramadan according to the Qur'an and the Authentic Sunnah, Abdul Karim Awad, hal. 109 (IslamHouse.com), dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "al-Albani"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [
+        18,
+        36,
+        63,
+        83,
+        101
+      ]
+    },
+    {
+      "id": "eid_02",
+      "category": "ramadan",
+      "event": "ramadan_eid",
+      "order": 5,
+      "variant_group": null,
+      "arabic": "كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم لاَ يَغْدُو يَوْمَ الْفِطْرِ حَتَّى يَأْكُلَ تَمَرَاتٍ",
+      "is_quran": false,
+      "translations": {
+        "id": "Rasulullah -shallallahu ‘alaihi wasallam- tidak berangkat menuju salat idulfitri kecuali setelah memakan beberapa butir kurma.",
+        "en": "The messenger of Allâh ﷺ would not go out on the Day of ‘Îdul Fiṭr (Festival of breaking the fast) until he had eaten some dates."
+      },
+      "transliteration": "Kāna rasūlullāhi lā yaghdū yaumal-fithri hattā ya'akula tamarāt",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "953"
+        }
+      ],
+      "reference": "HR. Al-Bukhari, dari Anas bin Malik. Terjemah Indonesia: Hadis-Hadis Puasa, Abdul Malik al-Qasim, hal. 40, no. 90. Terjemah Inggris: Bulugh al-Maram, Ibn Hajar al-Asqalani, Dar Al-Manarah 2003, hal. 179, no. 512 (IslamHouse.com), dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "Al-Bukhari"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "shawwal_01",
+      "category": "ramadan",
+      "event": "ramadan_shawwal",
+      "order": 1,
+      "variant_group": null,
+      "arabic": "من صام رمضان ثم أتبعه ستًّا من شوال كان كصيام الدهر",
+      "is_quran": false,
+      "translations": {
+        "id": "Barangsiapa berpuasa pada bulan Ramadan, kemudian dia lanjutkan dengan berpuasa 6 hari di bulan Syawwal, maka seakan dia telah berpuasa setahun penuh.",
+        "en": "Whoever fasts Ramadhān and then follows it with six days from Shawwāl – it will be as if he fasted for all time."
+      },
+      "transliteration": "",
+      "count": null,
+      "sources": [
+        {
+          "book": "Muslim",
+          "no": "1164"
+        }
+      ],
+      "reference": "HR. Muslim, dari Abu Ayyub al-Anshari. Terjemah Indonesia: Hadis-Hadis Puasa, Abdul Malik al-Qasim, hal. 44-45, no. 101. Terjemah Inggris: Fasting in Islam, Saheeh International, hal. 26 (IslamHouse.com), dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "Muslim"
       },
       "alt_gradings": [],
       "virtue": null,

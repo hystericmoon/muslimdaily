@@ -591,9 +591,12 @@ class RoutineScreenshotTest {
         )
     }
 
-    private fun todayWithMoment(at: LocalDateTime, expected: RamadanMoment): TodayUiState {
-        val data = (TodayPreviewData.ready(at = at, checked = emptySet(), progress = emptyMap()) as TodayUiState.Ready).data
-        assertEquals(expected, data.ramadan?.moment)
+    private fun todayWithMoment(at: LocalDateTime, expected: RamadanMoment): TodayUiState =
+        withMoment(TodayPreviewData.ready(at = at, checked = emptySet(), progress = emptyMap()), expected)
+
+    private fun withMoment(state: TodayUiState, expected: RamadanMoment): TodayUiState {
+        val data = (state as TodayUiState.Ready).data
+        assertEquals(expected, data.moment)
         val guide = RamadanGuide(
             expected,
             shipped.duas.single { it.id == expected.duaId }.toModel(),
@@ -608,7 +611,7 @@ class RoutineScreenshotTest {
     }
 
     @Test
-    fun todayRamadanLastTenHadith() = captureVariants("381-today-ramadan-moment-last-ten") {
+    fun todayRamadanLastTenDua() = captureVariants("381-today-ramadan-moment-last-ten") {
         TodayScreen(todayWithMoment(LocalDateTime.of(2027, 3, 2, 20, 30), RamadanMoment.LAST_TEN), TodayActions())
     }
 
@@ -636,12 +639,12 @@ class RoutineScreenshotTest {
 
     @Test
     fun todayEidEve() = captureVariants("385-today-eid-eve") {
-        TodayScreen(shawwalToday(LocalDateTime.of(2027, 3, 9, 18, 30), announced = true), TodayActions())
+        TodayScreen(withMoment(shawwalToday(LocalDateTime.of(2027, 3, 9, 18, 30), announced = true), RamadanMoment.EID), TodayActions())
     }
 
     @Test
     fun todayEidMorning() = captureVariants("386-today-eid-morning") {
-        TodayScreen(shawwalToday(LocalDateTime.of(2027, 3, 10, 5, 15), announced = true), TodayActions())
+        TodayScreen(withMoment(shawwalToday(LocalDateTime.of(2027, 3, 10, 5, 15), announced = true), RamadanMoment.EID), TodayActions())
     }
 
     @Test

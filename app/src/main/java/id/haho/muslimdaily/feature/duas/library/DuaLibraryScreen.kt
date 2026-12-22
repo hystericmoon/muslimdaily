@@ -565,7 +565,7 @@ private fun CategoryGrid(categories: List<DuaCategory>, onOpen: (String) -> Unit
 private fun CategoryTile(category: DuaCategory, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val occasions = topicCountLabel(category)
     val duaTotal = category.events.sumOf { it.duaCount }
-    val duas = eventCountLabel(duaTotal, category.events.all { it.hadithOnly })
+    val duas = eventCountLabel(duaTotal, category.events.all { it.hadithOnly }, category.events.any { it.mixed })
     LibraryTile(
         icon = categoryIcon(category.id),
         title = category.label,

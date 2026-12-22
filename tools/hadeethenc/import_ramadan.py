@@ -103,9 +103,9 @@ EXCLUDED = {
     65512: "No Indonesian or English at the source (praying the nights of Ramadan).",
     66270: "No Indonesian or English at the source (leaving false speech).",
     65504: "No Indonesian or English at the source (making up fasts in Sha'ban).",
-    65523: "No Indonesian or English at the source (six days of Shawwal).",
+    65523: "No Indonesian or English at the source; imported with other translations by tools/islamhouse/import_books.py.",
     65602: "No Indonesian or English at the source (zakat al-fitr before the prayer).",
-    65481: "No Indonesian or English at the source (dates before the Eid prayer).",
+    65481: "No Indonesian or English at the source; imported from Al-Bukhari by tools/islamhouse/import_books.py.",
 }
 
 

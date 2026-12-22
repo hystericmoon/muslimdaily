@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Adds duas from the Sunnah that Hisnul Muslim does not carry (category `sunnah`), taken from
+"""Adds duas from the Sunnah that Hisnul Muslim does not carry (mostly category `sunnah`), taken from
 HadeethEnc.com (Encyclopedia of Translated Prophetic Hadiths).
 
     python3 -I tools/hadeethenc/import_hadeethenc.py --fetch   # download the snapshot
+    python3 -I tools/hadeethenc/import_hadeethenc.py --add     # download only what is missing
     python3 -I tools/hadeethenc/import_hadeethenc.py           # write the rows to duas.csv
 
 HadeethEnc gives every hadith in Arabic with its grading and takhrij, and translations by its
@@ -85,7 +86,18 @@ SELECTED = [
      ("O Allah, verily", "affluence and poverty."), [("Abu Dawud", ""), ("At-Tirmidzi", ""), ("Ibnu Majah", "")]),
     (5883, "sunnah_refuge", 0, ("", ""), ("Ya Allah! Aku berlindung", "kawan dekat."),
      ("O Allah, I seek refuge", "evil hidden trait."), [("Abu Dawud", ""), ("An-Nasai", ""), ("Ibnu Majah", "")]),
+    # For others: the sick, the traveller, a wound (owner's yes of 22 Dec 2026). New ones go last:
+    # the ids are numbered in this order, and what the reader saved is kept by id.
+    (5541, "illness", 0, ("", ""), ("Ya Allah! Pemelihara", "penyakit."),
+     ("Oh Allah, Lord", "no illness."), [("Al-Bukhari", "5742")]),
+    (6102, "travel", 1, ("", ""), ("Ya Allah! Persingkatlah", "perjalanannya."),
+     ("O Allah, make the distance", "easy for him."), [("At-Tirmidzi", "3445")]),
+    (6113, "illness", 0, ("", ""), ("Dengan nama Allah", "Tuhan kita."),
+     ("In the name of Allah", "our Lord."), [("Muslim", "2194"), ("Al-Bukhari", "5745")]),
 ]
+
+# Occasions outside the category `sunnah`: (category, the last order its other rows use).
+ELSEWHERE = {"illness": ("situational", 6), "travel": ("situational", 13)}
 
 # Checked and left out. Kept in the snapshot so the decision can be re-read.
 EXCLUDED = {
@@ -96,6 +108,9 @@ EXCLUDED = {
     5485: "Already in the app from Hisnul Muslim (morning_07 / evening_07).",
     5884: "Already in the app from Hisnul Muslim (debt_01).",
     11300: "Already in the app from Hisnul Muslim (to_masjid_01).",
+    6332: "The Indonesian of the narration has a misprint and mistranslates a phrase; the dua itself is fine.",
+    10969: "The Indonesian and the English say different things.",
+    5976: "The same meaning as the two wind duas from Hisnul Muslim.",
     5914: "Close to debt_02 from Hisnul Muslim; 5878 is imported for the refuge from weakness and laziness.",
 }
 
@@ -128,8 +143,24 @@ TRANSLATION_ONLY = {
 }
 
 
+def wanted() -> list[int]:
+    return sorted({s[0] for s in SELECTED} | set(EXCLUDED) | set(TRANSLATION_ONLY))
+
+
+def add() -> None:
+    """Downloads only the hadiths the snapshot does not hold yet, each with its own date."""
+    snapshot = json.loads(SNAPSHOT.read_text("utf-8"))
+    new = [hid for hid in wanted() if str(hid) not in snapshot["hadeeths"]]
+    for hid in new:
+        snapshot["hadeeths"][str(hid)] = {
+            **{lang: fetch_one(lang, hid) for lang in LANG_FIELDS}, "fetched": date.today().isoformat()}
+    snapshot["hadeeths"] = dict(sorted(snapshot["hadeeths"].items(), key=lambda kv: int(kv[0])))
+    SNAPSHOT.write_text(json.dumps(snapshot, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    print(f"added to {SNAPSHOT.relative_to(ROOT)}: {new}")
+
+
 def fetch() -> None:
-    ids = sorted({s[0] for s in SELECTED} | set(EXCLUDED) | set(TRANSLATION_ONLY))
+    ids = wanted()
     hadeeths = {str(hid): {lang: fetch_one(lang, hid) for lang in LANG_FIELDS} for hid in ids}
     snapshot = {
         "source": "HadeethEnc.com (Encyclopedia of Translated Prophetic Hadiths), https://hadeethenc.com",
@@ -184,11 +215,12 @@ def rows(snapshot: dict, fields: list[str]) -> list[dict]:
             dua_en = span(en["hadeeth"], *ten)
         except ValueError as e:
             raise SystemExit(f"{hid}: {e}")
-        order[event] = order.get(event, 0) + 1
+        category, last = ELSEWHERE.get(event, ("sunnah", 0))
+        order[event] = order.get(event, last) + 1
         r = {f: "" for f in fields}
         r.update({
             "id": f"sunnah_{i:02d}",
-            "category": "sunnah",
+            "category": category,
             "event": event,
             "order": str(order[event]),
             "arabic": mark_phrases(dua),
@@ -201,7 +233,7 @@ def rows(snapshot: dict, fields: list[str]) -> list[dict]:
             "grade": grade,
             "grader": GRADER,
             "reference": (f"{idn['attribution'].strip()}. Derajat: {idn['grade'].strip()} (HadeethEnc). "
-                          f"Teks dan terjemah: HadeethEnc.com, hadis no. {hid}, diambil {snapshot['fetched']}, "
+                          f"Teks dan terjemah: HadeethEnc.com, hadis no. {hid}, diambil {h.get('fetched', snapshot['fetched'])}, "
                           "dimuat tanpa diubah."),
             "notes": f"HadeethEnc {hid}. Teks utuh di kolom *_full (syarat lisensi: tanpa diubah, ditambah, atau dikurangi).",
         })
@@ -211,25 +243,43 @@ def rows(snapshot: dict, fields: list[str]) -> list[dict]:
     return out
 
 
+TEXTS = ("event", "arabic", "arabic_full", "translation_id", "translation_id_full", "translation_en",
+         "translation_en_full", "grade")
+
+
+def keep_edits(new: dict, old: dict | None) -> dict:
+    """[old] when it holds the same words: its hadith numbers may have been looked up since
+    (tools/hadith_numbers.py) or a phrase mark added, so importing again must not undo them."""
+    words = lambda r: ["".join(r[k].replace(PHRASE_MARK, "").split()) for k in TEXTS]  # noqa: E731
+    return old if old and words(new) == words(old) else new
+
+
 def write(snapshot: dict) -> None:
     raw = CSV_PATH.read_text("utf-8")
     fields = list(csv.DictReader(io.StringIO(raw)).fieldnames)
     if "translation_en_full" not in fields:
         fields.insert(fields.index("translation_id_full") + 1, "translation_en_full")
-    kept = [r for r in csv.DictReader(io.StringIO(raw)) if not r["id"].startswith("sunnah_")]
-    new = rows(snapshot, fields)
+    old = list(csv.DictReader(io.StringIO(raw)))
+    before = {r["id"]: r for r in old}
+    new = {r["id"]: keep_edits(r, before.get(r["id"])) for r in rows(snapshot, fields)}
+    merged = [new.get(r["id"], r) for r in old if r["id"] in new or not r["id"].startswith("sunnah_")]
+    merged += [r for rid, r in new.items() if rid not in before]
     out = io.StringIO()
     w = csv.DictWriter(out, fieldnames=fields, lineterminator="\r\n" if "\r\n" in raw else "\n")
     w.writeheader()
-    w.writerows([{f: r.get(f, "") for f in fields} for r in kept + new])
+    w.writerows([{f: r.get(f, "") for f in fields} for r in merged])
     CSV_PATH.write_text(out.getvalue(), "utf-8")
-    print(f"{len(new)} duas from the Sunnah written; {len(kept) + len(new)} rows in total")
+    print(f"{len(new)} duas from the Sunnah written; {len(merged)} rows in total")
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--fetch", action="store_true", help="download the snapshot from HadeethEnc.com")
+    ap.add_argument("--add", action="store_true", help="download only the hadiths the snapshot lacks")
     args = ap.parse_args(argv)
+    if args.add:
+        add()
+        return 0
     if args.fetch:
         fetch()
         return 0

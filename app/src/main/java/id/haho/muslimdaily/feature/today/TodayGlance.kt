@@ -104,7 +104,7 @@ internal fun LazyListScope.glanceItems(
     data.eid?.let { eid ->
         item(key = "eid") { EidCard(eid, data, { actions.onOpenEvent("ramadan_eid") }, card.enterReveal(1)) }
     }
-    data.guide?.takeIf { it.moment == ramadan?.moment }?.let { guide ->
+    data.guide?.takeIf { it.moment == data.moment }?.let { guide ->
         item(key = "ramadan-moment") { RamadanMomentCard(guide, { actions.onOpenEvent(guide.moment.eventId) }, card.enterReveal(1)) }
     }
     if (ramadan != null) {

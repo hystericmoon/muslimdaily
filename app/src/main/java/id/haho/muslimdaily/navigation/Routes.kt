@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.navigation
 
+import id.haho.muslimdaily.core.model.RAMADAN_CATEGORY
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import id.haho.muslimdaily.R
@@ -42,7 +43,6 @@ import kotlinx.serialization.Serializable
 @Serializable data class TodayRamadanGuideRoute(val categoryId: String = RAMADAN_CATEGORY)
 @Serializable data class RamadanGuideRoute(val categoryId: String = RAMADAN_CATEGORY)
 
-const val RAMADAN_CATEGORY = "ramadan"
 
 // Duas
 @Serializable data object DuaLibraryRoute

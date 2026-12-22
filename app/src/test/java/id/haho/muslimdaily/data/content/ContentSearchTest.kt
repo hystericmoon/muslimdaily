@@ -46,8 +46,10 @@ class ContentSearchTest {
     fun only_topics_without_a_dua_count_as_hadith() = runBlocking {
         val categories = content.categories().first()
         val ramadan = categories.single { it.id == "ramadan" }.events
-        assertEquals(29, ramadan.sumOf { it.duaCount })
-        assertTrue(ramadan.all { it.hadithOnly })
+        assertEquals(33, ramadan.sumOf { it.duaCount })
+        // The Laylat al-Qadr dua and the Eid takbir sit among hadiths.
+        assertEquals(listOf("ramadan_last_ten", "ramadan_eid"), ramadan.filter { it.mixed }.map { it.id })
+        assertEquals(ramadan.size - 2, ramadan.count { it.hadithOnly })
         // Berbuka puasa holds duas; Saat berpuasa mixes a dua with a hadith.
         assertTrue(categories.single { it.id == "fasting" }.events.none { it.hadithOnly })
     }
