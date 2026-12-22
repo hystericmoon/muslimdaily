@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.screenshots
 
+import id.haho.muslimdaily.domain.prayer.HijriConfig
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import id.haho.muslimdaily.data.db.SavedPlaceEntity
 import id.haho.muslimdaily.data.location.City
@@ -394,7 +395,7 @@ class RoutineScreenshotTest {
     private val salatTiles = SalatTiles(
         today = LocalDate.of(2026, 10, 21),
         qiblaBearing = 295,
-        tomorrowFasts = FastingCalendar.day(LocalDate.of(2026, 10, 22), 0).sunnah(),
+        tomorrowFasts = FastingCalendar.day(LocalDate.of(2026, 10, 22), HijriConfig()).sunnah(),
     )
     private val manualSettings = TodayPreviewData.settings.copy(
         location = TodayPreviewData.settings.location?.copy(name = "Bandung", source = LocationSource.MANUAL),
@@ -455,7 +456,7 @@ class RoutineScreenshotTest {
     @Config(qualifiers = "id-w400dp-h1100dp-xhdpi")
     fun islamicCalendar() = captureVariants("351-islamic-calendar") {
         val today = LocalDate.of(2026, 10, 21)
-        IslamicCalendarScreen(IslamicCalendarUiState(today, IslamicDates.upcoming(today, 0, limit = 12)), onBack = {})
+        IslamicCalendarScreen(IslamicCalendarUiState(today, IslamicDates.upcoming(today, HijriConfig(), limit = 12)), onBack = {})
     }
 
     // Wasl restyle of the routines, search and run screens, shots 300-309.
@@ -512,5 +513,11 @@ class RoutineScreenshotTest {
     fun waslRunFromMemory() = captureVariants("305-wasl-run-from-memory") {
         val s = run()
         RunScreen(s.copy(index = 0, fromMemory = true, hifz = setOf(s.duas[0].id)), RunActions())
+    }
+
+    /** The day after 29 Ramadan 1448 with the isbat question still open: the times stay, nothing is called forbidden. */
+    @Test
+    fun todayRamadanAwaited() = captureVariants("370-today-ramadan-awaited") {
+        TodayScreen(TodayPreviewData.ready(at = LocalDateTime.of(2027, 3, 9, 15, 0), checked = emptySet(), progress = emptyMap()), TodayActions())
     }
 }

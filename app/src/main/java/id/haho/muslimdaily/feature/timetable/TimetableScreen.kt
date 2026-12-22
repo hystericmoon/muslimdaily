@@ -146,8 +146,8 @@ class TimetableViewModel @Inject constructor(
         val today = LocalDate.now(clock.withZone(zone))
         val schedule = { d: LocalDate -> calculator.schedule(d, location.latitude, location.longitude, zone, s.calculation, location.elevation) }
         val rows = when (m) {
-            TimetableMode.MONTH -> Timetable.month(ym, s.hijriAdjustment, schedule)
-            TimetableMode.RAMADAN -> Timetable.ramadan(today, s.hijriAdjustment, schedule) ?: emptyList()
+            TimetableMode.MONTH -> Timetable.month(ym, s.hijri, schedule)
+            TimetableMode.RAMADAN -> Timetable.ramadan(today, s.hijri, schedule) ?: emptyList()
         }
         TimetableUiState.Ready(m, ym, zone, location.name, s.calculation.method.labelRes(), rows, today)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
@@ -263,7 +263,10 @@ fun TimetableContent(
         item {
             Column(Modifier.padding(horizontal = gutter), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
                 InfoNote(stringResource(R.string.timetable_basis, state.place, stringResource(state.methodRes)))
-                if (state.mode == TimetableMode.RAMADAN) InfoNote(ramadanNote())
+                if (state.mode == TimetableMode.RAMADAN) {
+                    val awaited = state.rows.any { it.awaited }
+                    InfoNote(ramadanNote() + if (awaited) "\n" + stringResource(R.string.timetable_ramadan_awaited) else "")
+                }
             }
         }
     }
@@ -542,11 +545,12 @@ fun TimetableUiState.Ready.toSheet(context: Context): TimetableSheet {
             ) + SLOTS.map { formatter.format(row.schedule.time(it), zone) }
         },
         note = if (mode == TimetableMode.RAMADAN) {
+            val awaited = if (rows.any { it.awaited }) " \u00B7 " + res.getString(R.string.timetable_ramadan_awaited) else ""
             res.getString(
                 R.string.timetable_ramadan_note,
                 res.getString(R.string.ramadan_suhur), res.getString(R.string.prayer_fajr),
                 res.getString(R.string.ramadan_iftar), res.getString(R.string.prayer_maghrib),
-            )
+            ) + awaited
         } else {
             null
         },

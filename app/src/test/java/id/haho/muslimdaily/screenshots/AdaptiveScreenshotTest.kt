@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.screenshots
 
+import id.haho.muslimdaily.domain.prayer.HijriConfig
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import id.haho.muslimdaily.data.settings.AppSettings
 import id.haho.muslimdaily.domain.prayer.HijriCalendar
@@ -38,7 +39,7 @@ class AdaptiveScreenshotTest {
     @Test
     fun hijriCheck() = captureVariants("101-today-isbat") {
         val eve = generateSequence(LocalDate.of(2027, 1, 20)) { it.plusDays(1) }
-            .first { HijriCalendar.of(it, 0).let { h -> h.month == 8 && h.day == 29 } }
+            .first { HijriCalendar.of(it, HijriConfig()).let { h -> h.month == 8 && h.day == 29 } }
         TodayScreen(
             TodayPreviewData.ready(at = LocalDateTime.of(eve, LocalTime.of(19, 30)), checked = emptySet(), progress = emptyMap()),
             TodayActions(),

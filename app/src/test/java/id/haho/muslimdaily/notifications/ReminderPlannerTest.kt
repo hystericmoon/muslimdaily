@@ -132,7 +132,7 @@ class ReminderPlannerTest {
     @Test
     fun `the Islamic date reminder comes the evening before the next named date`() {
         val now = at(2026, 10, 21, 12, 0)
-        val adj = TodayPreviewData.settings.hijriAdjustment
+        val adj = TodayPreviewData.settings.hijri
         val next = IslamicDates.upcoming(java.time.LocalDate.of(2026, 10, 22), adj, limit = 1).single()
         val p = plan(ReminderSettings(islamicDates = true, islamicDatesTime = LocalTime.of(20, 0)), now)
             .single { it.type == ReminderType.ISLAMIC_DATE }

@@ -306,6 +306,13 @@ internal fun RamadanCardView(r: RamadanCard, data: TodayData, onIftarDua: () -> 
                 stringResource(if (suhur) R.string.ramadan_suhur_left else R.string.ramadan_iftar_left, durationLabel(left)),
                 style = MaterialTheme.typography.titleMedium,
             )
+            if (r.awaited) {
+                Text(
+                    stringResource(R.string.ramadan_awaited),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             GlassTonalButton(onClick = onIftarDua) {
                 Icon(painterResource(R.drawable.ic_restaurant), null, Modifier.size(textIconSize()))
                 Spacer(Modifier.width(HahoTheme.spacing.sm))

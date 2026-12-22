@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.screenshots
 
+import id.haho.muslimdaily.domain.prayer.HijriConfig
 import android.content.Context
 import android.graphics.Canvas
 import android.provider.Settings
@@ -39,12 +40,12 @@ class TimetableScreenshotTest {
 
     private fun month(today: LocalDate) = TimetableUiState.Ready(
         TimetableMode.MONTH, YearMonth.from(today), zone, "Jakarta", R.string.method_kemenag,
-        Timetable.month(YearMonth.from(today), 0, schedule), today,
+        Timetable.month(YearMonth.from(today), HijriConfig(), schedule), today,
     )
 
     private fun ramadan(today: LocalDate) = TimetableUiState.Ready(
         TimetableMode.RAMADAN, YearMonth.from(today), zone, "Jakarta", R.string.method_kemenag,
-        checkNotNull(Timetable.ramadan(today, 0, schedule)), today,
+        checkNotNull(Timetable.ramadan(today, HijriConfig(), schedule)), today,
     )
 
     private fun shot(name: String, s: TimetableUiState.Ready) = captureVariants(name) {

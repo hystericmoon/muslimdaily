@@ -118,14 +118,14 @@ object ReminderPlanner {
             val first = nextDaily(now, zone, r.fastingTime)
             generateSequence(first) { it.plusSeconds(86_400) }.take(60).firstOrNull { evening ->
                 val tomorrow = evening.atZone(zone).toLocalDate().plusDays(1)
-                FastingCalendar.day(tomorrow, settings.hijriAdjustment).sunnah(r.fastingWeekly).isNotEmpty()
+                FastingCalendar.day(tomorrow, settings.hijri).sunnah(r.fastingWeekly).isNotEmpty()
             }?.let { result += PlannedReminder(ReminderType.FASTING, it) }
         }
         if (r.islamicDates) {
             // The first evening (at the chosen time) whose next day is a named Islamic date.
             val first = nextDaily(now, zone, r.islamicDatesTime)
             generateSequence(first) { it.plusSeconds(86_400) }.take(400).firstOrNull { evening ->
-                IslamicDates.on(evening.atZone(zone).toLocalDate().plusDays(1), settings.hijriAdjustment) != null
+                IslamicDates.on(evening.atZone(zone).toLocalDate().plusDays(1), settings.hijri) != null
             }?.let { result += PlannedReminder(ReminderType.ISLAMIC_DATE, it) }
         }
         if (r.beforeSleep) result += PlannedReminder(ReminderType.BEFORE_SLEEP, nextDaily(now, zone, r.beforeSleepTime))

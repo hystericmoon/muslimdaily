@@ -106,14 +106,14 @@ object WidgetModels {
             zone = zone,
             day = shown.date,
             isTomorrow = isTomorrow,
-            hijri = HijriCalendar.of(shown.date, settings.hijriAdjustment),
+            hijri = HijriCalendar.of(shown.date, settings.hijri),
             today = date,
-            todayHijri = HijriCalendar.of(date, settings.hijriAdjustment),
+            todayHijri = HijriCalendar.of(date, settings.hijri),
             slots = slots,
             next = next,
             nextSlot = slots.first { it.time == next.time }.slot,
             now = line,
-            fastTomorrow = FastingCalendar.day(date.plusDays(1), settings.hijriAdjustment)
+            fastTomorrow = FastingCalendar.day(date.plusDays(1), settings.hijri)
                 .sunnah(settings.reminders.fastingWeekly).firstOrNull(),
             daytime = !now.isBefore(today.sunrise) && now.isBefore(today.maghrib),
             moonPhase = Moon.phase(now),

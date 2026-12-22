@@ -818,6 +818,7 @@
     <string name="fast_monday">Puasa Senin</string>
     <string name="fast_thursday">Puasa Kamis</string>
     <string name="fast_eid_fitr">Idul Fitri: dilarang berpuasa</string>
+    <string name="fast_eid_fitr_awaited">Perkiraan Idul Fitri: ikuti hasil sidang isbat</string>
     <string name="fast_eid_adha">Idul Adha: dilarang berpuasa</string>
     <string name="fast_tashriq">Hari Tasyrik: dilarang berpuasa</string>
     <string name="fast_dalil_ramadan">QS. Al-Baqarah [2]: 183–185</string>
@@ -841,6 +842,7 @@
     </plurals>
     <string name="notif_islamic_title">Tanggal Islam besok</string>
     <string name="notif_islamic_text">Besok: %1$s, %2$s.</string>
+    <string name="notif_islamic_text_estimated">Perkiraan besok: %1$s, %2$s. Ikuti hasil sidang isbat.</string>
     <string name="reminders_islamic_title">Tanggal Islam</string>
     <string name="reminders_islamic_summary">Malam sebelum Tahun Baru Hijriah, Asyura, awal Ramadan, kedua hari raya, dan Arafah. Tanggal dihitung seperti kalender puasa.</string>
     <string name="diag_type_islamic">Tanggal Islam</string>
@@ -857,7 +859,8 @@
     <string name="ramadan_iftar">Berbuka</string>
     <string name="ramadan_suhur_left">Sahur berakhir %s lagi</string>
     <string name="ramadan_iftar_left">Berbuka %s lagi</string>
-    <string name="ramadan_iftar_dua">Doa berbuka</string>
+    <string name="ramadan_awaited">Hari ini bisa jadi 30 Ramadan atau Idul Fitri. Ikuti hasil sidang isbat.</string>
+    <string name="ramadan_iftar_dua">Doa setelah berbuka</string>
 
     <!-- Share -->
     <string name="share_dua">Bagikan doa</string>
@@ -1409,6 +1412,7 @@
     <string name="timetable_today">hari ini</string>
     <string name="timetable_basis">%1$s · %2$s</string>
     <string name="timetable_ramadan_note">%1$s: %2$s · %3$s: %4$s</string>
+    <string name="timetable_ramadan_awaited">Hari ke-30 bergantung pada hasil sidang isbat.</string>
     <string name="timetable_share">Bagikan jadwal</string>
     <string name="timetable_share_image">Gambar (PNG)</string>
     <string name="timetable_share_pdf">PDF</string>
