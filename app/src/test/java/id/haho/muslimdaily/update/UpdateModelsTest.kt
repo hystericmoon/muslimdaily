@@ -69,6 +69,23 @@ class UpdateModelsTest {
         assertFalse(signerAccepted(emptySet(), setOf("old")))
     }
 
+    @Test fun readsTheReleaseDigest() {
+        val hex = "ab".repeat(32)
+        val withDigest = apk.dropLast(1) + ""","digest":"sha256:${hex.uppercase()}"}"""
+        assertEquals(hex, parseLatestRelease(release("v0.3.0", withDigest), "0.2.0")!!.sha256)
+        assertNull(parseLatestRelease(release("v0.3.0", apk), "0.2.0")!!.sha256)
+        assertNull(parseSha256("sha512:$hex"))
+        assertNull(parseSha256("sha256:abc"))
+    }
+
+    @Test fun refusesADownloadThatDoesNotMatchTheDigest() {
+        val hex = "ab".repeat(32)
+        assertTrue(digestAccepted(hex, hex))
+        assertFalse(digestAccepted(hex, "cd".repeat(32)))
+        // Releases without a digest still rest on the size and signature checks.
+        assertTrue(digestAccepted(null, hex))
+    }
+
     @Test fun neverPicksTheWatchApk() {
         val wear = """{"name":"muslimdaily-wear-0.3.0.apk","browser_download_url":"https://github.com/o/r/releases/download/v0.3.0/w.apk","size":9}"""
         assertEquals(123L, parseLatestRelease(release("v0.3.0", "$wear,$apk"), "0.2.0")!!.sizeBytes)

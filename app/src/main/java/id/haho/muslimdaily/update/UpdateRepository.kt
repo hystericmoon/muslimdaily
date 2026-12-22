@@ -99,6 +99,7 @@ class UpdateRepository @Inject constructor(@param:ApplicationContext private val
             if (conn.responseCode != HttpURLConnection.HTTP_OK) throw IOException("HTTP ${conn.responseCode}")
             val total = conn.contentLengthLong.takeIf { it > 0 } ?: update.sizeBytes
             if (total > MAX_APK_BYTES) throw IOException("Update too large")
+            val sha = MessageDigest.getInstance("SHA-256")
             conn.inputStream.use { input ->
                 partial.outputStream().use { output ->
                     val buffer = ByteArray(64 * 1024)
@@ -108,6 +109,7 @@ class UpdateRepository @Inject constructor(@param:ApplicationContext private val
                         val n = input.read(buffer)
                         if (n < 0) break
                         output.write(buffer, 0, n)
+                        sha.update(buffer, 0, n)
                         read += n
                         if (read > MAX_APK_BYTES) throw IOException("Update too large")
                         onProgress(if (total > 0) (read.toFloat() / total).coerceIn(0f, 1f) else -1f)
@@ -115,6 +117,7 @@ class UpdateRepository @Inject constructor(@param:ApplicationContext private val
                 }
             }
             if (total > 0 && partial.length() != total) throw IOException("Incomplete download")
+            if (!digestAccepted(update.sha256, sha.digest().toHex())) throw IOException("Download does not match the release")
             verifyApk(partial)
             if (!partial.renameTo(target)) throw IOException("Could not save update")
             target
@@ -169,9 +172,11 @@ class UpdateRepository @Inject constructor(@param:ApplicationContext private val
             info.signatures.orEmpty().toList()
         }
         return certs.map { cert ->
-            MessageDigest.getInstance("SHA-256").digest(cert.toByteArray()).joinToString("") { "%02x".format(it) }
+            MessageDigest.getInstance("SHA-256").digest(cert.toByteArray()).toHex()
         }.toSet()
     }
+
+    private fun ByteArray.toHex(): String = joinToString("") { "%02x".format(it) }
 
     /** The system installer verifies the signature once more before replacing this app. */
     fun installIntent(apk: File): Intent {

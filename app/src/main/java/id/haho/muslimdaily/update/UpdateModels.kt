@@ -10,6 +10,8 @@ data class AvailableUpdate(
     val notes: String,
     val apkUrl: String,
     val sizeBytes: Long,
+    /** Lowercase hex SHA-256 GitHub computed at upload; null when the release data has none. */
+    val sha256: String? = null,
 )
 
 /**
@@ -74,6 +76,7 @@ internal data class AssetJson(
     @SerialName("browser_download_url") val url: String,
     val size: Long = 0,
     @SerialName("content_type") val contentType: String? = null,
+    val digest: String? = null,
 )
 
 private val ReleaseFormat = Json { ignoreUnknownKeys = true }
@@ -108,8 +111,19 @@ private fun installable(release: ReleaseJson, currentVersion: String): Available
         notes = release.body.orEmpty().trim(),
         apkUrl = apk.url,
         sizeBytes = apk.size,
+        sha256 = parseSha256(apk.digest),
     )
 }
+
+private val Sha256Digest = Regex("sha256:([0-9a-f]{64})", RegexOption.IGNORE_CASE)
+
+/** GitHub's asset digest ("sha256:<64 hex>") as lowercase hex; null when absent or another format. */
+internal fun parseSha256(digest: String?): String? =
+    digest?.let { Sha256Digest.matchEntire(it.trim()) }?.groupValues?.get(1)?.lowercase()
+
+/** Without a published digest the size and signature checks still apply. */
+internal fun digestAccepted(expected: String?, actual: String): Boolean =
+    expected == null || expected.equals(actual, ignoreCase = true)
 
 /**
  * Release assets are taken only from github.com's release download path (GitHub then redirects
