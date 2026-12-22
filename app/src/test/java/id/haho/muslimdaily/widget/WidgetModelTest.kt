@@ -56,6 +56,26 @@ class WidgetModelTest {
     }
 
     @Test
+    fun `in Ramadan the now line counts to iftar and the end of sahur`() {
+        val date = LocalDate.of(2027, 2, 21)
+        val d = day(date)
+        fun line(t: Instant) = model(t).now
+        assertEquals(NowLine(NowKind.SUHUR, null), line(d.fajr.minusSeconds(600)))
+        assertEquals(NowLine(NowKind.IFTAR, d.maghrib), line(at(8, 30, date)))
+        assertEquals(NowKind.PROHIBITED, line(d.dhuhr.minusSeconds(300)).kind)
+        assertEquals(NowLine(NowKind.IFTAR, d.maghrib), line(d.dhuhr.plusSeconds(600)))
+        // Maghrib is the next prayer, so its time is already on the widget.
+        assertEquals(NowLine(NowKind.IFTAR, null), line(d.asr.plusSeconds(600)))
+        assertEquals(NowLine(NowKind.MAGHRIB, null), line(d.maghrib.plusSeconds(600)))
+        assertEquals(NowLine(NowKind.SUHUR, null), line(d.isha.plusSeconds(600)))
+        // The last evening of Sha'ban already looks to sahur.
+        assertEquals(NowKind.SUHUR, line(day(LocalDate.of(2027, 2, 7)).isha.plusSeconds(600)).kind)
+        // The undecided 30th may be Eid, so the widget does not count to iftar.
+        assertEquals(NowKind.DUHA, line(at(8, 30, LocalDate.of(2027, 3, 9))).kind)
+        assertEquals(NowKind.WITR, line(day(LocalDate.of(2027, 3, 8)).isha.plusSeconds(600)).kind)
+    }
+
+    @Test
     fun `on Friday morning the next prayer is Jumuah`() {
         val m = model(at(8, 30))
         assertEquals(Prayer.JUMUAH, m.next.prayer)

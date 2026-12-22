@@ -224,7 +224,7 @@
     <!-- Search keywords per Settings home row; they name the options inside each page. Never shown. -->
     <string name="settings_kw_prayer">method, kemenag, mwl, umm al-qura, custom, fajr angle, isha angle, asr, standard, hanafi, shadow, minute offset, adjust minutes, iqamah, sunnah rawatib, travel mode, dhuhr, hijri calendar, date adjustment, forbidden times, duha, zawal, timetable</string>
     <string name="settings_kw_location">gps, city, saved places, home, work, place name, search city, current location, manual, geonames</string>
-    <string name="settings_kw_reminders">adhan, azan, morning adhkar, evening adhkar, before sleep, friday, jumuah, voluntary fasting, monday thursday, islamic dates, ramadan, notifications, sound, silent, do not disturb, remind before prayer, nearest mosque, lock screen, exact alarm, memorization review, widget</string>
+    <string name="settings_kw_reminders">adhan, azan, morning adhkar, evening adhkar, before sleep, friday, jumuah, voluntary fasting, monday thursday, islamic dates, ramadan, suhur, iftar, notifications, sound, silent, do not disturb, remind before prayer, nearest mosque, lock screen, exact alarm, memorization review, widget</string>
     <string name="settings_kw_text">arabic text size, arabic font, arabic typeface, naskh, scheherazade, amiri, translation, indonesian, english, transliteration, latin, phrase layout, phrase colour, phrase color, app language</string>
     <string name="settings_kw_display">theme, dark, light, system, color, colour, colour theme, wallpaper colours, reduce transparency, transparency, widget, background opacity, widget text colour, player, progress line</string>
     <string name="settings_kw_audio">speed, reciter, qari, playback, reading mode, auto advance, vibration, haptics, memorization, pause, repeat, loop, memorization speed, pause length, automatic, manual</string>
@@ -292,6 +292,10 @@
 
     <!-- Duas -->
     <string name="duas_title">Duas and dhikr</string>
+    <plurals name="hadiths_in_event">
+        <item quantity="one">%d hadith</item>
+        <item quantity="other">%d hadiths</item>
+    </plurals>
     <plurals name="duas_in_event">
         <item quantity="one">%d dua</item>
         <item quantity="other">%d duas</item>
@@ -681,7 +685,7 @@
     <string name="methodology_audio_title">Audio</string>
     <string name="methodology_audio_body">Only clear recitation, with no music, melodic intros or sound effects. The Hisn al-Muslim dhikr and dua audio is recited by Hamad ad-Duraihim, published by IslamHouse.com, and included unaltered. The duas from the Qur\'an are recited ayah by ayah by Sheikh Maher al-Muaiqly (Hafs), published by the King Fahd Glorious Qur\'an Printing Complex (qurancomplex.gov.sa) for free use in apps; the ayahs are joined in order, unaltered.</string>
     <string name="methodology_review_title">Content sources</string>
-    <string name="methodology_reviewer">Duas and dhikr are taken from Hisn al-Muslim by Sa\'id bin Ali al-Qahtani: translation and takhrij from the Indonesian edition, Arabic text and English translation from hisnmuslim.com (IslamHouse.com), for one entry the site misprints, from IslamHouse\'s English edition (Fortress of the Muslim, 2025), and for two duas whose translation that Indonesian edition lacks, the Indonesian from IslamHouse\'s Hisnul Muslim translated by Mahrus Ali. Narrations graded weak by al-Albani are not included. Duas from the Qur\'an are included as whole ayahs: Arabic text from Tanzil, translation by the Indonesian Ministry of Religious Affairs (Kementerian Agama RI) and, in English, Saheeh International, via QuranEnc.com. Duas from the Sunnah beyond Hisn al-Muslim come from HadeethEnc.com (Encyclopedia of Translated Prophetic Hadiths): Arabic text, grading, and Indonesian and English translations, included unaltered. The words of the dua are shown on top, and the whole hadith below. Each dua shows its source and takhrij.</string>
+    <string name="methodology_reviewer">Duas and dhikr are taken from Hisn al-Muslim by Sa\'id bin Ali al-Qahtani: translation and takhrij from the Indonesian edition, Arabic text and English translation from hisnmuslim.com (IslamHouse.com), for one entry the site misprints, from IslamHouse\'s English edition (Fortress of the Muslim, 2025), and for two duas whose translation that Indonesian edition lacks, the Indonesian from IslamHouse\'s Hisnul Muslim translated by Mahrus Ali. Narrations graded weak by al-Albani are not included. Duas from the Qur\'an are included as whole ayahs: Arabic text from Tanzil, translation by the Indonesian Ministry of Religious Affairs (Kementerian Agama RI) and, in English, Saheeh International, via QuranEnc.com. Duas from the Sunnah beyond Hisn al-Muslim and the hadiths in the Ramadan guide come from HadeethEnc.com (Encyclopedia of Translated Prophetic Hadiths): Arabic text, grading, and Indonesian and English translations, included unaltered. The words of the dua are shown on top, and the whole hadith below. Each dua shows its source and takhrij.</string>
     <string name="methodology_prayer_title">Prayer times</string>
     <string name="methodology_prayer_body">The default calculation follows Kemenag RI, including its elevation correction for sunrise and Maghrib, and can be adjusted. Tested against Kemenag\'s official schedule for 16 cities across WIB, WITA and WIT: at most 1 minute apart. Imsak time is not shown.</string>
     <string name="methodology_version_title">Version</string>
@@ -874,8 +878,33 @@
     <string name="ramadan_day">Ramadan day %d</string>
     <string name="ramadan_suhur">Suhur ends</string>
     <string name="ramadan_iftar">Iftar</string>
-    <string name="ramadan_suhur_left">Suhur ends in %s</string>
-    <string name="ramadan_iftar_left">Iftar in %s</string>
+    <string name="ramadan_suhur_in">Suhur ends in</string>
+    <string name="ramadan_iftar_in">Iftar in</string>
+    <string name="ramadan_page_title">Ramadan</string>
+    <string name="ramadan_page_row">Ramadan page</string>
+    <string name="ramadan_page_summary">Guide, timetable, fasts to make up and a Qur\'an reading plan</string>
+    <string name="ramadan_guide_row">Ramadan guide</string>
+    <string name="ramadan_guide_summary">Sound and good hadiths, by topic</string>
+    <string name="ramadan_timetable_row">Ramadan timetable</string>
+    <string name="ramadan_timetable_summary">Suhur end, iftar and prayer times for the month</string>
+    <string name="reminders_suhur_title">Wake for suhur</string>
+    <string name="reminders_suhur_summary">%d minutes before Fajr, with an alarm sound</string>
+    <string name="reminders_suhur_lead">Time before Fajr</string>
+    <string name="reminders_iftar_title">Before iftar</string>
+    <string name="reminders_iftar_summary">%d minutes before Maghrib</string>
+    <string name="reminders_iftar_lead">Time before Maghrib</string>
+    <string name="reminders_ramadan_note">Only during Ramadan. The suhur sound plays once, at your phone\'s alarm volume. Keep your clock alarm too if you find it hard to wake up.</string>
+    <string name="channel_suhur">Wake for suhur</string>
+    <string name="channel_suhur_desc">Before suhur ends, during Ramadan. Uses the alarm sound.</string>
+    <string name="channel_iftar">Before iftar</string>
+    <string name="channel_iftar_desc">A few minutes before Maghrib, during Ramadan.</string>
+    <string name="notif_suhur_title">Suhur ends in %s</string>
+    <string name="notif_suhur_text">Fajr is at %s.</string>
+    <string name="notif_iftar_title">Iftar in %s</string>
+    <string name="notif_iftar_text">Maghrib is at %s.</string>
+    <string name="widget_now_suhur">Suhur ends at Fajr</string>
+    <string name="widget_now_iftar">Iftar at Maghrib</string>
+    <string name="widget_now_iftar_in">Iftar in %s</string>
     <string name="ramadan_day_awaited">30 Ramadan or Eid al-Fitr</string>
     <string name="ramadan_awaited">Not certain yet. Follow the isbat announcement.</string>
     <string name="ramadan_iftar_dua">Dua after breaking the fast</string>
@@ -1002,6 +1031,10 @@
     <string name="dua_next">Next</string>
     <string name="dua_previous_description">Previous dua, %1$d of %2$d</string>
     <string name="dua_next_description">Next dua, %1$d of %2$d</string>
+    <plurals name="library_topic_count">
+        <item quantity="one">%d topic</item>
+        <item quantity="other">%d topics</item>
+    </plurals>
     <plurals name="library_event_count">
         <item quantity="one">%d occasion</item>
         <item quantity="other">%d occasions</item>

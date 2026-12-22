@@ -159,6 +159,10 @@ class SettingsRepository @Inject constructor(
             silenceMinutes = (this[K.remSilenceMinutes] ?: r.silenceMinutes).coerceIn(5, 60),
             islamicDates = this[K.remIslamicDates] ?: r.islamicDates,
             islamicDatesTime = this[K.remIslamicDatesTime]?.let { LocalTime.ofSecondOfDay(it.toLong()) } ?: r.islamicDatesTime,
+            suhur = this[K.remSuhur] ?: r.suhur,
+            suhurMinutes = (this[K.remSuhurMinutes] ?: r.suhurMinutes).coerceIn(15, 180),
+            iftar = this[K.remIftar] ?: r.iftar,
+            iftarMinutes = (this[K.remIftarMinutes] ?: r.iftarMinutes).coerceIn(5, 60),
         )
         val m = d.memorize
         return AppSettings(
@@ -291,6 +295,10 @@ class SettingsEditor internal constructor(private val p: MutablePreferences) {
     var remSilenceMinutes: Int by key(K.remSilenceMinutes, 15)
     var remIslamicDates: Boolean by key(K.remIslamicDates, false)
     fun setIslamicDatesTime(time: LocalTime) { p[K.remIslamicDatesTime] = time.toSecondOfDay() }
+    var remSuhur: Boolean by key(K.remSuhur, false)
+    var remSuhurMinutes: Int by key(K.remSuhurMinutes, 60)
+    var remIftar: Boolean by key(K.remIftar, false)
+    var remIftarMinutes: Int by key(K.remIftarMinutes, 10)
     fun setFastingTime(time: LocalTime) { p[K.remFastingTime] = time.toSecondOfDay() }
 
     fun setOffset(slot: String, minutes: Int) { p[K.offset(slot)] = minutes }
@@ -408,6 +416,10 @@ internal object K {
     val remSilenceMinutes = intPreferencesKey("rem_silence_minutes")
     val remIslamicDates = booleanPreferencesKey("rem_islamic_dates")
     val remIslamicDatesTime = intPreferencesKey("rem_islamic_dates_time")
+    val remSuhur = booleanPreferencesKey("rem_suhur")
+    val remSuhurMinutes = intPreferencesKey("rem_suhur_minutes")
+    val remIftar = booleanPreferencesKey("rem_iftar")
+    val remIftarMinutes = intPreferencesKey("rem_iftar_minutes")
 
     /**
      * Every setting name the app defines; a restore accepts nothing else. Keep in step with the
@@ -427,7 +439,7 @@ internal object K {
         "mem_pause_mode", "mem_pause_seconds", "mem_speed", "mem_advanced", "rem_morning",
         "rem_morning_offset", "rem_evening", "rem_evening_offset", "rem_sleep", "rem_sleep_time",
         "rem_friday", "rem_friday_time", "rem_review", "rem_review_time", "rem_mosque", "rem_mosque_minutes",
-        "rem_next_prayer_ongoing", "rem_fasting", "rem_fasting_time", "rem_fasting_weekly", "rem_silence",
+        "rem_next_prayer_ongoing", "rem_suhur", "rem_suhur_minutes", "rem_iftar", "rem_iftar_minutes", "rem_fasting", "rem_fasting_time", "rem_fasting_weekly", "rem_silence",
         "rem_silence_minutes", "rem_islamic_dates", "rem_islamic_dates_time",
     )
     private val slots = listOf("fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha")

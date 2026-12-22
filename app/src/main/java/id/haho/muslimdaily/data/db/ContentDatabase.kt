@@ -143,6 +143,8 @@ data class EventWithCount(
     val sortOrder: Int,
     val sequential: Boolean,
     val duaCount: Int,
+    /** How many of [duaCount] are reading cards (hadith), with nothing to recite. */
+    val hadithCount: Int,
 )
 
 @Dao
@@ -158,7 +160,8 @@ interface ContentDao {
 
     @Query(
         """SELECT e.id, e.categoryId, e.label, e.labelEn, e.sortOrder, e.sequential,
-           (SELECT COUNT(*) FROM duas d WHERE d.event = e.id) AS duaCount
+           (SELECT COUNT(*) FROM duas d WHERE d.event = e.id) AS duaCount,
+           (SELECT COUNT(*) FROM duas d WHERE d.event = e.id AND d.kind = 'hadith') AS hadithCount
            FROM events e ORDER BY e.sortOrder""",
     )
     fun eventsWithCounts(): Flow<List<EventWithCount>>

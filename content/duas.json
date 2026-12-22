@@ -1,5 +1,5 @@
 {
-  "content_version": 61,
+  "content_version": 63,
   "duas": [
     {
       "id": "wake_01",
@@ -18936,6 +18936,1088 @@
         52,
         81
       ]
+    },
+    {
+      "id": "ramadan_4549",
+      "category": "ramadan",
+      "event": "ramadan_start",
+      "order": 1,
+      "variant_group": null,
+      "arabic": "عَنْ ابْنَ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَا قَالَ: سَمِعْتُ رَسُولَ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ يَقُولُ: «إِذَا رَأَيْتُمُوهُ فَصُومُوا، وَإِذَا رَأَيْتُمُوهُ فَأَفْطِرُوا، فَإِنْ غُمَّ عَلَيْكُمْ فَاقْدُرُوا لَهُ».",
+      "is_quran": false,
+      "translations": {
+        "id": "Ibnu Umar -raḍiyallāhu 'anhumā- meriwayatkan, Aku mendengar Rasulullah ﷺ bersabda, \"Jika kalian sudah melihat hilal Ramadan, maka berpuasalah! Jika kalian sudah melihat hilal Syawal, maka berbukalah! Jika ia tertutup awan, maka perkirakanlah!\"",
+        "en": "Ibn ‘Umar (may Allah be pleased with him and his father) reported: I heard the Messenger of Allah (may Allah's peace and blessings be upon him) say: \"Fast when you see it, and break the fast when you see it, but if the sky is overcast and you cannot see it, then act on estimation.\""
+      },
+      "transliteration": "'anibna 'umara radhiyallāhu 'anhumā qāl: sami'tu rasūlallāhi shallallāhu 'alaihi wasallama yaqūl: idzā ra'aitumūhu fashūmū, wa idzā ra'aitumūhu fa afthirū, fa in ghumma 'alaikum faqdurū lah.",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "1900"
+        },
+        {
+          "book": "Muslim",
+          "no": "1080"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 4549, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_4508",
+      "category": "ramadan",
+      "event": "ramadan_start",
+      "order": 2,
+      "variant_group": null,
+      "arabic": "عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «لَا تَقَدَّمُوا رَمَضَانَ بِصَوْمِ يَوْمٍ وَلَا يَوْمَيْنِ إِلَّا رَجُلٌ كَانَ يَصُومُ صَوْمًا فَلْيَصُمْهُ».",
+      "is_quran": false,
+      "translations": {
+        "id": "Abu Hurairah -raḍiyallāhu 'anhu- meriwayatkan, Rasulullah ﷺ bersabda, \"Janganlah kalian mendahului Ramadan dengan berpuasa satu ataupun dua hari, kecuali seseorang yang terbiasa melakukan suatu puasa maka hendaklah ia melanjutkannya.\"",
+        "en": "Abu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Do not precede Ramadan by fasting a day or two unless a man has a habitual fast, then let him fast it.\""
+      },
+      "transliteration": "'an abī hurairata radhiyallāhu 'anhu qāl: qāla rasūlullāhi shallallāhu 'alaihi wasallam: lā taqaddamū ramadhāna bishaumi yaumin walā yaumaini illā rajulun kāna yashūmu shauman falyashumh.",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "1914"
+        },
+        {
+          "book": "Muslim",
+          "no": "1082"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 4508, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_10107",
+      "category": "ramadan",
+      "event": "ramadan_virtue",
+      "order": 1,
+      "variant_group": null,
+      "arabic": "عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللهُ عَنْهُ أَنَّ رَسُولَ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، قَالَ: «إِذَا جَاءَ رَمَضَانُ فُتِّحَتْ أَبْوَابُ الْجَنَّةِ، وَغُلِّقَتْ أَبْوَابُ النَّارِ، وَصُفِّدَتِ الشَّيَاطِينُ».",
+      "is_quran": false,
+      "translations": {
+        "id": "Abu Hurairah -raḍiyallāhu 'anhu- meriwayatkan bahwa Rasulullah ﷺ bersabda, \"Apabila Ramadan telah tiba, maka pintu-pintu surga dibuka, pintu-pintu neraka ditutup, dan setan-setan dibelenggu.\"",
+        "en": "Abu Hurayrah (may Allah be pleased with him) reported that the Messenger of Allah (may Allah's peace and blessings be upon him) said: \"When Ramadan comes, the gates of Paradise are opened, the gates of Hellfire are closed, and the devils are chained.\""
+      },
+      "transliteration": "'an abī hurairata radhiyallāhu 'anhu anna rasūlallāhi shallallāhu 'alaihi wasallam, qāl: idzā jā'a ramadhānu futtihat abwābul-jannah, waghulliqat abwābun-nār, washuffidatisy-syayāthīn.",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "1899"
+        },
+        {
+          "book": "Muslim",
+          "no": "1079"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 10107, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_3546",
+      "category": "ramadan",
+      "event": "ramadan_virtue",
+      "order": 2,
+      "variant_group": null,
+      "arabic": "عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «قَالَ اللَّهُ: كُلُّ عَمَلِ ابْنِ آدَمَ لَهُ، إِلَّا الصِّيَامَ، فَإِنَّهُ لِي وَأَنَا أَجْزِي بِهِ، وَالصِّيَامُ جُنَّةٌ، وَإِذَا كَانَ يَوْمُ صَوْمِ أَحَدِكُمْ فَلاَ يَرْفُثْ وَلاَ يَصْخَبْ، فَإِنْ سَابَّهُ أَحَدٌ أَوْ قَاتَلَهُ، فَلْيَقُلْ إِنِّي امْرُؤٌ صَائِمٌ، وَالَّذِي نَفْسُ مُحَمَّدٍ بِيَدِهِ، لَخُلُوفُ فَمِ الصَّائِمِ أَطْيَبُ عِنْدَ اللَّهِ مِنْ رِيحِ المِسْكِ، لِلصَّائِمِ فَرْحَتَانِ يَفْرَحُهُمَا: إِذَا أَفْطَرَ فَرِحَ، وَإِذَا لَقِيَ رَبَّهُ فَرِحَ بِصَوْمِهِ».",
+      "is_quran": false,
+      "translations": {
+        "id": "Abu Hurairah -raḍiyallāhu 'anhu- meriwayatkan, Rasulullah ﷺ bersabda, \"Allah -'Azza wa Jalla- berfirman, 'Semua amal anak Adam ialah miliknya selain puasa. Sesungguhnya puasa itu milik-Ku dan Aku sendirilah yang akan memberikan ganjarannya.' Puasa adalah perisai. Sebab itu, bila salah seorang dari kalian sedang berpuasa, janganlah ia berbicara kotor dan jangan berteriak-teriak (memancing keributan). Jika seseorang mencacinya atau memusuhinya, hendaknya ia mengatakan, 'Aku sedang puasa.' Demi Allah yang jiwa Muhammad berada di tangan-Nya! Sungguh bau mulut orang yang berpuasa lebih wangi di sisi Allah dibandingkan aroma kasturi. Bagi orang yang berpuasa ada dua kebahagiaan yang ia rasakan: apabila ia berbuka puasa, ia bahagia dengan berbukanya, dan apabila ia bertemu Tuhannya, ia bahagia dengan puasanya.\"",
+        "en": "Abu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Allah said: All the deeds of the son of Adam are for himself except for fasting, as it is, indeed, for Me, and I give reward for it. Fasting is a shield. When it is the day when any of you is fasting, let him not engage in obscenity, and let him not speak in a loud voice. If anyone insults him or fights with him, let him say: Verily, I am a fasting person. By the One in Whose Hand the soul of Muhammad is, the smell of the mouth of the fasting person is more pleasant in the sight of Allah than the smell of musk. The fasting person will rejoice twice: when he breaks his fast, he rejoices, and when he meets his Lord, he rejoices at his fast.\""
+      },
+      "transliteration": "",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "1904"
+        },
+        {
+          "book": "Muslim",
+          "no": "1151"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 3546, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_3738",
+      "category": "ramadan",
+      "event": "ramadan_virtue",
+      "order": 3,
+      "variant_group": null,
+      "arabic": "عَنْ ‌سَهْلٍ رَضِيَ اللهُ عَنْهُ عَنِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «إِنَّ فِي الْجَنَّةِ بَابًا يُقَالُ لَهُ الرَّيَّانُ، يَدْخُلُ مِنْهُ الصَّائِمُونَ يَوْمَ الْقِيَامَةِ، لَا يَدْخُلُ مِنْهُ أَحَدٌ غَيْرُهُمْ، يُقَالُ: أَيْنَ الصَّائِمُونَ، فَيَقُومُونَ لَا يَدْخُلُ مِنْهُ أَحَدٌ غَيْرُهُمْ، فَإِذَا دَخَلُوا أُغْلِقَ، فَلَمْ يَدْخُلْ مِنْهُ أَحَدٌ».",
+      "is_quran": false,
+      "translations": {
+        "id": "Sahl -raḍiyallāhu 'anhu- meriwayatkan dari Nabi ﷺ, bahwa beliau bersabda, \"Sesungguhnya di surga ada satu pintu bernama ar-Rayyān. Pada hari Kiamat kelak, orang-orang yang berpuasa akan masuk dari pintu itu. Tidak ada seorang pun yang masuk selain mereka. Dikatakan, 'Di manakah orang-orang yang berpuasa?' Lantas mereka berdiri, tidak ada seorang pun selain mereka yang masuk dari pintu itu. Jika mereka telah masuk, pintu itu pun ditutup, sehingga tidak ada seorang pun yang masuk dari pintu itu setelahnya.\"",
+        "en": "Sahl (may Allah be pleased with him) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"There is a gate in Paradise called Ar-Rayyān through which those who fast will enter on the Day of Judgment. No one else will enter through it. It will be called out: Where are those who fast? They will stand up. No one else will enter through it. Once they have entered, it will be closed, and no one will enter through it.\""
+      },
+      "transliteration": "'an ‌sahlin radhiyallāhu 'anhu 'anin-nabiyyi shallallāhu 'alaihi wasallama qāl: inna fil-jannati bāban yuqālu lahur-rayyān, yadkhulu minhush-shā'imūna yaumal-qiyāmah, lā yadkhulu minhu ahadun ghairuhum, yuqāl: ainash-shā'imūn, fayaqūmūna lā yadkhulu minhu ahadun ghairuhum, fa idzā dakhalū ughliq, falam yadkhul minhu ahad.",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "1896"
+        },
+        {
+          "book": "Muslim",
+          "no": "1152"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 3738, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_3591",
+      "category": "ramadan",
+      "event": "ramadan_virtue",
+      "order": 4,
+      "variant_group": null,
+      "arabic": "عن أبي هريرة رضي الله عنه أن رسول الله صلى الله عليه وسلم كان يقول: «الصَّلَوَاتُ الْخَمْسُ، وَالْجُمُعَةُ إِلَى الْجُمُعَةِ، وَرَمَضَانُ إِلَى رَمَضَانَ، مُكَفِّرَاتٌ مَا بَيْنَهُنَّ إِذَا اجْتَنَبَ الْكَبَائِرَ».",
+      "is_quran": false,
+      "translations": {
+        "id": "Abu Hurairah -raḍiyallāhu 'anhu- meriwayatkan bahwa Rasulullah ﷺ bersabda, \"Salat lima waktu, (salat) Jumat ke Jumat berikutnya, dan (puasa) Ramadan ke Ramadan berikutnya adalah penghapus dosa di antara keduanya jika dosa besar dijauhi.\"",
+        "en": "Abu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah’s peace and blessings be upon him) said: \"The five (daily) prayers, Friday prayer to the next Friday prayer, and Ramadan to the next Ramadan are expiation of the sins committed between them, so long as major sins are avoided.\""
+      },
+      "transliteration": "",
+      "count": null,
+      "sources": [
+        {
+          "book": "Muslim",
+          "no": "233"
+        }
+      ],
+      "reference": "HR. Muslim. Derajat: Sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 3591, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_4498",
+      "category": "ramadan",
+      "event": "ramadan_suhur",
+      "order": 1,
+      "variant_group": null,
+      "arabic": "عن أَنَسِ بْنِ مَالِكٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «تَسَحَّرُوا، فَإِنَّ فِي السَّحُورِ بَرَكَةً».",
+      "is_quran": false,
+      "translations": {
+        "id": "Anas -raḍiyallāhu 'anhu- meriwayatkan, Nabi ﷺ bersabda, \"Makan sahurlah karena di dalam makanan sahur terdapat keberkahan.\"",
+        "en": "Anas ibn Mālik (may Allah be pleased with him) reported: The Prophet (may Allah's peace and blessings be upon him) said: \"Have Sahūr (pre-dawn meal) for, indeed, there is a blessing in Sahūr.\""
+      },
+      "transliteration": "",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "1923"
+        },
+        {
+          "book": "Muslim",
+          "no": "1095"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 4498, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_6105",
+      "category": "ramadan",
+      "event": "ramadan_suhur",
+      "order": 2,
+      "variant_group": null,
+      "arabic": "عن عمرو بن العاص رضي الله عنه أن رسول الله صلى الله عليه وسلم قال: «فَصْلُ مَا بَيْنَ صِيَامِنَا وصِيَامِ أهْلِ الكِتَابِ، أكْلَةُ السَّحَرِ».",
+      "is_quran": false,
+      "translations": {
+        "id": "Dari 'Amru bin Al-'Āṣ -raḍiyallāhu 'anhu- bahwa Rasulullah -ṣallallāhu 'alaihi wa sallam- bersabda, \"Perbedaan antara puasa kita dengan puasa ahli Kitab adalah makan sahur.\"",
+        "en": "‘Amr ibn al-‘Ās (may Allah be pleased with him) reported: The Messenger of Allah (may Allah’s peace and blessings be upon him) said: \"The difference between our fasting and the fasting of the People of the Book is the Suhūr meal.\""
+      },
+      "transliteration": "",
+      "count": null,
+      "sources": [
+        {
+          "book": "Muslim",
+          "no": "1096"
+        }
+      ],
+      "reference": "Diriwayatkan oleh Muslim. Derajat: Hadis sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 6105, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_4457",
+      "category": "ramadan",
+      "event": "ramadan_suhur",
+      "order": 3,
+      "variant_group": null,
+      "arabic": "عَنْ زَيْدِ بْنِ ثَابِتٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: تَسَحَّرْنَا مَعَ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، ثُمَّ قَامَ إِلَى الصَّلاةِ، قُلْتُ: كَمْ كَانَ بَيْنَ الأَذَانِ وَالسَّحُورِ؟ قَالَ: قَدْرُ خَمْسِينَ آيَةً.",
+      "is_quran": false,
+      "translations": {
+        "id": "Zaid bin Ṡābit -raḍiyallāhu 'anhu- meriwayatkan, Kami makan sahur bersama Nabi ﷺ kemudian beliau berdiri mengerjakan salat. Anas berkata, \"Aku bertanya, 'Berapa jarak antara azan dan makan sahur?'\" Ia menjawab, \"Seukuran membaca lima puluh ayat.\"",
+        "en": "Zayd ibn Thābit (may Allah be pleased with him) reported: We had Suhūr (pre-dawn meal) with the Prophet (may Allah's peace and blessings be upon him), and then he stood for prayer. I said: How long was the time between Adhān and Suhūr? He said: The time it takes to recite fifty verses."
+      },
+      "transliteration": "'an zaidi bni tsābitin radhiyallāhu 'anhu qāl: tasahharnā ma'an-nabiyyi shallallāhu 'alaihi wasallam, tsumma qāma ilash-shalāh, qult: kam kāna bainal-adzāni was-sahūr? Qāl: qadru khamsīna āyah.",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "1921"
+        },
+        {
+          "book": "Muslim",
+          "no": "1097"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 4457, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_3015",
+      "category": "ramadan",
+      "event": "ramadan_suhur",
+      "order": 4,
+      "variant_group": null,
+      "arabic": "عن عبد الله بن عمر رضي الله عنه مرفوعاً: «إنَّ بِلالاً يُؤَذِّن بِلَيلٍ، فَكُلُوا واشرَبُوا حتَّى تَسمَعُوا أَذَان ابنِ أُمِّ مَكتُوم».",
+      "is_quran": false,
+      "translations": {
+        "id": "Dari Abdullah bin Umar -raḍiyallāhu 'anhu- secara marfū', \"Sesungguhnya Bilal mengumandangkan azan di malam hari. Karena itu, makan dan minumlah hingga kalian mendengar azan Ibnu Ummi Maktum.\"",
+        "en": "‘Abdullāh ibn ‘Umar (may Allah be pleased with him) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"Bilāl calls the Adhān at night; so, eat and drink until you hear the Adhān called by Ibn Umm Maktūm.\""
+      },
+      "transliteration": "",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "617"
+        },
+        {
+          "book": "Muslim",
+          "no": "1092"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Hadis sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 3015, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_4438",
+      "category": "ramadan",
+      "event": "ramadan_iftar",
+      "order": 1,
+      "variant_group": null,
+      "arabic": "عَنْ سَهْلِ بْنِ سَعْدٍ رَضِيَ اللهُ عَنْهُ أَنَّ رَسُولَ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «لَا يَزَالُ النَّاسُ بِخَيْرٍ مَا عَجَّلُوا الْفِطْرَ».",
+      "is_quran": false,
+      "translations": {
+        "id": "Sahl bin Sa'ad -raḍiyallāhu 'anhu- meriwayatkan, bahwa Rasulullah ﷺ bersabda, \"Manusia akan senantiasa dalam kebaikan selama mereka menyegerakan berbuka puasa.\"",
+        "en": "Sahl ibn Sa‘d (may Allah be pleased with him) reported that the Messenger of Allah (may Allah's peace and blessings be upon him) said: \"People will continue to be good as long as they hasten to break the fast.\""
+      },
+      "transliteration": "'an sahli bni sa'din radhiyallāhu 'anhu anna rasūlallāhi shallallāhu 'alaihi wasallama qāl: lā yazālun-nāsu bikhairin mā 'ajjalul-fithr.",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "1957"
+        },
+        {
+          "book": "Muslim",
+          "no": "1098"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 4438, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_6271",
+      "category": "ramadan",
+      "event": "ramadan_iftar",
+      "order": 2,
+      "variant_group": null,
+      "arabic": "عن زيد بن خالد الجهني رضي الله عنه عن النبي صلى الله عليه وسلم أنه قال: «مَنْ فَطَّرَ صائمًا، كان له مِثْلُ أجْرِهِ، غَيْرَ أنَّهُ لاَ يُنْقَصُ مِنْ أجْرِ الصَّائِمِ شَيْءٌ».",
+      "is_quran": false,
+      "translations": {
+        "id": "Dari Zaid bin Khālid Al-Juhanī -raḍiyallāhu 'anhu-, dari Rasulullah -ṣallallāhu 'alahi wa sallam-, beliau bersabda, “Siapa memberi hidangan buka puasa kepada orang yang berpuasa maka dia mendapatkan seperti pahala orang yang berpuasa tanpa mengurangi pahalanya sedikit pun.”",
+        "en": "Zayd ibn Khālid al-Juhani (may Allah be pleased with him) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"He who feeds a fasting person will earn the same reward as him (the fasting person), without diminishing anything from the reward of the fasting person.”"
+      },
+      "transliteration": "",
+      "count": null,
+      "sources": [
+        {
+          "book": "At-Tirmidzi",
+          "no": "807"
+        },
+        {
+          "book": "Ibnu Majah",
+          "no": "1746"
+        }
+      ],
+      "reference": "Diriwayatkan oleh Ibnu Mājah - Diriwayatkan oleh Tirmiżi - Diriwayatkan oleh Nasā`i - Diriwayatkan oleh Ahmad - Diriwayatkan oleh Dārimi. Derajat: Hadis sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 6271, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_4525",
+      "category": "ramadan",
+      "event": "ramadan_excused",
+      "order": 1,
+      "variant_group": null,
+      "arabic": "عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «مَنْ نَسِيَ وَهُوَ صَائِمٌ، فَأَكَلَ أَوْ شَرِبَ، فَلْيُتِمَّ صَوْمَهُ، فَإِنَّمَا أَطْعَمَهُ اللهُ وَسَقَاهُ».",
+      "is_quran": false,
+      "translations": {
+        "id": "Abu Hurairah -raḍiyallāhu 'anhu- meriwayatkan, Rasulullah ﷺ bersabda, \"Siapa yang ‎lupa, padahal dia sedang berpuasa, lalu makan atau minum, maka hendaklah dia meneruskan puasanya, karena Allahlah yang telah memberinya makan dan minum.\"",
+        "en": "Abu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Whoever forgets while fasting and eats or drinks, let him complete his fast, for it is Allah Who fed him and gave him drink.\""
+      },
+      "transliteration": "'an abī hurairata radhiyallāhu 'anhu qāl: qāla rasūlullāhi shallallāhu 'alaihi wasallam: man nasiya wahuwa shā'im, fa akala au syarib, falyutimma shaumah, fa innamā ath'amahullāhu wasaqāh.",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "1933"
+        },
+        {
+          "book": "Muslim",
+          "no": "1155"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 4525, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_4503",
+      "category": "ramadan",
+      "event": "ramadan_excused",
+      "order": 2,
+      "variant_group": null,
+      "arabic": "عَنْ جَابِرِ بْنِ عَبْدِ اللَّهِ رَضِيَ اللَّهُ عَنْهُما قَالَ: كَانَ رَسُولُ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ فِي سَفَرٍ، فَرَأَى زِحَامًا وَرَجُلًا قَدْ ظُلِّلَ عَلَيْهِ، فَقَالَ: «مَا هَذَا؟»، فَقَالُوا: صَائِمٌ، فَقَالَ: «لَيْسَ مِنَ البِرِّ الصَّوْمُ فِي السَّفَرِ»، وَفِي لَفْظٍ لِمُسلِمٍ: «عَلَيْكُمْ بِرُخْصَةِ اللهِ الَّذِي رَخَّصَ لَكُمْ».",
+      "is_quran": false,
+      "translations": {
+        "id": "Jābir bin Abdullah -raḍiyallāhu 'anhumā- meriwayatkan: Rasulullah ﷺ sedang dalam sebuah safar, lalu beliau melihat kerumunan serta seorang laki-laki yang sedang dipayungi. Beliau bertanya, \"Ada apa ini?\" Mereka menjawab, \"Seorang yang berpuasa.\" Maka beliau bersabda, \"Bukanlah suatu kebajikan berpuasa saat safar.\" Dalam redaksi Muslim: \"Ambillah rukhsah (keringanan) dari Allah yang diberikan kepada kalian.\"",
+        "en": "Jābir ibn ‘Abdullah (may Allah be pleased with him) reported: The Messenger of Allah (ﷺ) was on a journey and saw a crowd of people, and a man was being shaded (by them). He asked: \"What is the matter with that (man)?\" They said: He is fasting. Thereupon, he said: \"It is not from righteousness to fast while traveling.\" In another version by Muslim, he said: \"Take advantage of the concession that Allah has granted you.\""
+      },
+      "transliteration": "'an jābiri bni 'abdillāhi radhiyallāhu 'anhumā qāl: kāna rasūlullāhi shallallāhu 'alaihi wasallama fī safar, fara'ā zihāman warajulan qad zhullila 'alaih, faqāl: mā hādzā? , faqālū: shā'im, faqāl: laisa minal-birrish-shaumu fis-safar, wafī lafzhin limuslim: 'alaikum birukhshatillāhilladzī rakhkhasha lakum.",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "1946"
+        },
+        {
+          "book": "Muslim",
+          "no": "1115"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 4503, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_3449",
+      "category": "ramadan",
+      "event": "ramadan_excused",
+      "order": 3,
+      "variant_group": null,
+      "arabic": "عَنْ مُعَاذَةَ قَالَتْ: سَأَلْتُ عَائِشَةَ، فَقُلْتُ: مَا بَالُ الْحَائِضِ تَقْضِي الصَّوْمَ، وَلَا تَقْضِي الصَّلَاةَ؟ فَقَالَتْ: أَحَرُورِيَّةٌ أَنْتِ؟ قُلْتُ: لَسْتُ بِحَرُورِيَّةٍ، وَلَكِنِّي أَسْأَلُ. قَالَتْ: كَانَ يُصِيبُنَا ذَلِكَ، فَنُؤْمَرُ بِقَضَاءِ الصَّوْمِ، وَلَا نُؤْمَرُ بِقَضَاءِ الصَّلَاةِ.",
+      "is_quran": false,
+      "translations": {
+        "id": "Mu'āżah berkata, Aku bertanya kepada Aisyah, \"Mengapa wanita haid harus mengqada puasa dan tidak mengqada salat?\" Aisyah bertanya, \"Apakah engkau wanita Ḥarūriyyah (Khawarij)?\" Aku menjawab, \"Aku bukan wanita Ḥarūriyyah. Tetapi, aku hanya bertanya.\" Ia berkata, \"Dulu kami juga mengalaminya. Kami diperintahkan untuk mengqada puasa dan tidak diperintahkan untuk mengqada salat.\"",
+        "en": "Mu‘ādhah reported: I asked ‘Ā’ishah: Why does the menstruating woman make up for her missed fasts but does not make up for the missed prayers? She said: Are you a Harūriyyah woman? I said: I am not a Harūriyyah woman, but I am just asking. She said: That would happen to us, so we were ordered to make up for the fasts, but were not ordered to make up for the prayers."
+      },
+      "transliteration": "'an mu'ādzata qālat: sa'altu 'ā'isyah, faqult: mā bālul-hā'idhi taqdhish-shaum, walā taqdhish-shalāh? Faqālat: aharūriyyatun ant? Qult: lastu biharūriyyah, walākinnī as'al. Qālat: kāna yushībunā dzālik, fanu'maru biqadhā'ish-shaum, walā nu'maru biqadhā'ish-shalāh.",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "321"
+        },
+        {
+          "book": "Muslim",
+          "no": "335"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 3449, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_6179",
+      "category": "ramadan",
+      "event": "ramadan_night",
+      "order": 1,
+      "variant_group": null,
+      "arabic": "عَنِ ابْنِ عَبَّاسٍ رضي الله عنهما قَالَ: كَانَ رَسُولُ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ أَجْوَدَ النَّاسِ، وَكَانَ أَجْوَدُ مَا يَكُونُ فِي رَمَضَانَ حِينَ يَلْقَاهُ جِبْرِيلُ، وَكَانَ يَلْقَاهُ فِي كُلِّ لَيْلَةٍ مِنْ رَمَضَانَ فَيُدَارِسُهُ القُرْآنَ، فَلَرَسُولُ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ أَجْوَدُ بِالخَيْرِ مِنَ الرِّيحِ المُرْسَلَةِ.",
+      "is_quran": false,
+      "translations": {
+        "id": "Ibnu 'Abbās -raḍiyallāhu 'anhumā- meriwayatkan, \"Rasulullah ﷺ adalah manusia yang paling dermawan. Beliau menjadi lebih dermawan lagi di bulan Ramadan ketika ditemui Jibril. Jibril biasa menemui beliau di setiap malam bulan Ramadan, lalu beliau saling mempelajari Al-Qur`an dengannya. Sungguh Rasulullah ﷺ lebih dermawan dalam kebaikan dibanding angin yang berhembus.\"",
+        "en": "Ibn ‘Abbās (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) was the most generous of people, and he used to be more generous than ever in Ramadan when Gabriel (Jibrīl) would meet him. He used to meet him every night during Ramadan to revise the Qur'an with him. Indeed, the Messenger of Allah (may Allah's peace and blessings be upon him) was more generous than the fast wind."
+      },
+      "transliteration": "'anibni 'abbāsin qāl: kāna rasūlullāhi shallallāhu 'alaihi wasallama ajwadan-nās, wakāna ajwadu mā yakūnu fī ramadhāna hīna yalqāhu jibrīl, wakāna yalqāhu fī kulli lailatin min ramadhāna fayudārisuhul-qur'ān, falarasūlullāhi shallallāhu 'alaihi wasallama ajwadu bil-khairi minar-rīhil-mursalah.",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "6"
+        },
+        {
+          "book": "Muslim",
+          "no": "2308"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 6179, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_11278",
+      "category": "ramadan",
+      "event": "ramadan_night",
+      "order": 2,
+      "variant_group": null,
+      "arabic": "عن جابر رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «من خاف أن لا يقوم من آخِرِ الليل فليوتر أوله، ومن طَمِعَ أن يقوم آخره فليوتر آخر الليل، فإن صلاة آخر الليل مشهودة، وذلك أفضل».",
+      "is_quran": false,
+      "translations": {
+        "id": "Dari Jābir -raḍiyallāhu 'anhu-, ia berkata, Rasulullah -ṣallallāhu 'alaihi wa sallam- bersabda, “Siapa yang khawatir tidak bangun pada akhir malam, maka hendaklah dia salat witir pada awal malam, dan siapa yang merasa mampu untuk bangun pada akhir malam, maka hendaklah dia salat witir di akhir malam, karena salat di akhir malam itu disaksikan (oleh malaikat) dan hal itu lebih utama.\"",
+        "en": "Jābir (may Allah be pleased with him) reported that the Messenger of Allah (may Allah's peace and blessings be upon him) said: \"If anyone fears that he will not wake up at the end of the night, let him offer Witr prayer at the beginning of the night; and anyone expects to wake up at the end of the night, let him offer Witr prayer at the end of the night. Indeed, prayer at the end of the night is witnessed (by the angels) and that is better.\""
+      },
+      "transliteration": "",
+      "count": null,
+      "sources": [
+        {
+          "book": "Muslim",
+          "no": "755"
+        }
+      ],
+      "reference": "Diriwayatkan oleh Muslim. Derajat: Hadis sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 11278, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_4540",
+      "category": "ramadan",
+      "event": "ramadan_last_ten",
+      "order": 1,
+      "variant_group": null,
+      "arabic": "عَنْ عَائِشَةَ رَضِيَ اللَّهُ عَنْهَا أَنَّ رَسُولَ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «تَحَرَّوْا لَيْلَةَ القَدْرِ فِي الوِتْرِ مِنَ العَشْرِ الأَوَاخِرِ مِنْ رَمَضَانَ».",
+      "is_quran": false,
+      "translations": {
+        "id": "Aisyah -raḍiyallāhu 'anhā- meriwayatkan bahwa Rasulullah ﷺ bersabda, \"Carilah lailatulqadar pada malam-malam yang ganjil di sepuluh malam terakhir bulan Ramadan.\"",
+        "en": "‘Ā’ishah (may Allah be pleased with her) reported that the Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Seek out the Night of Qadr (Decree) in the odd nights of the last ten of Ramadan.\""
+      },
+      "transliteration": "'an 'ā'isyata radhiyallāhu 'anhā anna rasūlallāhi shallallāhu 'alaihi wasallama qāl: taharraw lailatal-qadri fil-witri minal-'asyril-awākhiri min ramadhān.",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "2017"
+        },
+        {
+          "book": "Muslim",
+          "no": "1169"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 4540, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_4202",
+      "category": "ramadan",
+      "event": "ramadan_last_ten",
+      "order": 2,
+      "variant_group": null,
+      "arabic": "عن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «مَنْ يَقُمْ لَيْلَةَ الْقَدْرِ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ»",
+      "is_quran": false,
+      "translations": {
+        "id": "Abu Hurairah -raḍiyallāhu 'anhu- meriwayatkan, Rasulullah ﷺ bersabda, \"Siapa yang salat pada malam lailatulkadar karena iman dan mengharap pahala, maka akan diampuni dosa-dosanya yang telah lalu.\"",
+        "en": "Abu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Whoever performs Qiyām (night prayer) in the Night of Decree, out of faith and in pursuit of reward, his past sins will be forgiven.\""
+      },
+      "transliteration": "",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "35"
+        },
+        {
+          "book": "Muslim",
+          "no": "760"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 4202, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_4944",
+      "category": "ramadan",
+      "event": "ramadan_last_ten",
+      "order": 3,
+      "variant_group": null,
+      "arabic": "عَنْ عَائِشَةَ أُمِّ المُؤْمِنينَ رَضِيَ اللهُ عَنْهَا قَالَتْ: كَانَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ إِذَا دَخَلَ الْعَشْرُ أَحْيَا اللَّيْلَ، وَأَيْقَظَ أَهْلَهُ، وَجَدَّ وَشَدَّ الْمِئْزَرَ.",
+      "is_quran": false,
+      "translations": {
+        "id": "Ummul Mukminin Aisyah -raḍiyallāhu 'anhā- berkata, \"Rasulullah ﷺ dahulu, apabila telah masuk sepuluh malam terakhir (bulan Ramadan) beliau menghidupkan malam, membangunkan keluarganya, serta bersungguh-sungguh dan mengencangkan ikatan sarung.\"",
+        "en": "‘Ā’ishah, Mother of the Believers, (may Allah be pleased with her) reported: With the start of the ten, the Messenger of Allah (may Allah's peace and blessings be upon him) would revive the night, wake up his family, exert himself, and tighten up the lower garment."
+      },
+      "transliteration": "'an 'ā'isyata ummil-mu'minīna radhiyallāhu 'anhā qālat: kāna rasūlullāhi shallallāhu 'alaihi wasallama idzā dakhalal-'asyru ahyal-lail, wa aiqazha ahlah, wajadda wasyaddal-mi'zar.",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "2024"
+        },
+        {
+          "book": "Muslim",
+          "no": "1174"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 4944, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_3755",
+      "category": "ramadan",
+      "event": "ramadan_last_ten",
+      "order": 4,
+      "variant_group": null,
+      "arabic": "عَنْ عَائِشَةَ أُمِّ المؤْمِنينَ رَضِيَ اللهُ عَنْهَا: كَانَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ يَجْتَهِدُ فِي الْعَشْرِ الْأَوَاخِرِ مَا لَا يَجْتَهِدُ فِي غَيْرِهِ.",
+      "is_quran": false,
+      "translations": {
+        "id": "Ummul Mukminin Aisyah -raḍiyallāhu 'anhā- meriwayatkan, \"Rasulullah ﷺ sangat giat beribadah di sepuluh malam terakhir Ramadan lebih daripada waktu lainnya.\"",
+        "en": "‘Ā’ishah, Mother of the Believers, (may Allah be pleased with her) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) used to strive during the last ten more than he would strive at any other time."
+      },
+      "transliteration": "",
+      "count": null,
+      "sources": [
+        {
+          "book": "Muslim",
+          "no": "1175"
+        }
+      ],
+      "reference": "HR. Muslim. Derajat: Sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 3755, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_4545",
+      "category": "ramadan",
+      "event": "ramadan_last_ten",
+      "order": 5,
+      "variant_group": null,
+      "arabic": "عَنِ ابْنِ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَا: أَنَّ رِجَالًا مِنْ أَصْحَابِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ أُرُوا لَيْلَةَ القَدْرِ فِي المَنَامِ فِي السَّبْعِ الأَوَاخِرِ، فَقَالَ رَسُولُ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «أَرَى رُؤْيَاكُمْ قَدْ تَوَاطَأَتْ فِي السَّبْعِ الأَوَاخِرِ، فَمَنْ كَانَ مُتَحَرِّيهَا فَلْيَتَحَرَّهَا فِي السَّبْعِ الأَوَاخِرِ».",
+      "is_quran": false,
+      "translations": {
+        "id": "Ibnu Umar -raḍiyallāhu 'anhuma- meriwayatkan, Ada beberapa orang sahabat Nabi ﷺ bermimpi melihat lailatulqadar di tujuh malam terakhir, lantas Rasulullah ﷺ bersabda, \"Aku melihat mimpi kalian sepakat pada tujuh malam terakhir. Sebab itu, siapa yang ingin mencarinya, carilah di tujuh malam terakhir.\"",
+        "en": "Ibn ‘Umar (may Allah be pleased with him and his father) reported: Some men among the Companions of the Prophet (may Allah's peace and blessings be upon him) were shown the Night of Qadr in their dreams to be in the last seven. The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"I see that your visions have agreed on the last seven, so, whoever seeks it, let him seek it in the last seven.\""
+      },
+      "transliteration": "'anibni 'umara radhiyallāhu 'anhumā: anna rijālan min ashhābin-nabiyyi shallallāhu 'alaihi wasallama urū lailatal-qadri fil-manāmi fis-sab'il-awākhir, faqāla rasūlullāhi shallallāhu 'alaihi wasallam: arā ru'yākum qad tawātha'at fis-sab'il-awākhir, faman kāna mutaharrīhā falyataharrahā fis-sab'il-awākhir.",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "2015"
+        },
+        {
+          "book": "Muslim",
+          "no": "1165"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 4545, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_4495",
+      "category": "ramadan",
+      "event": "ramadan_itikaf",
+      "order": 1,
+      "variant_group": null,
+      "arabic": "عَنْ عَائِشَةَ أُمِّ المُؤْمنينَ رَضِيَ اللَّهُ عَنْهَا زَوْجِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: أَنَّ النَّبِيَّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ كَانَ يَعْتَكِفُ العَشْرَ الأَوَاخِرَ مِنْ رَمَضَانَ، حَتَّى تَوَفَّاهُ اللَّهُ، ثُمَّ اعْتَكَفَ أَزْوَاجُهُ مِنْ بَعْدِهِ.",
+      "is_quran": false,
+      "translations": {
+        "id": "Ummul Mukminin Aisyah -raḍiyallāhu 'anhā-, istri Nabi ﷺ, meriwayatkan, \"Nabi ﷺ beriktikaf di sepuluh malam terakhir Ramadan hingga Allah ﷻ mewafatkan beliau. Kemudian istri-istri beliau melanjutkan iktikaf setelah beliau wafat.\"",
+        "en": "‘Ā’ishah, Mother of the Believers (may Allah be pleased with her) and wife of the Prophet (may Allah's peace and blessings be upon him) reported: The Prophet (may Allah's peace and blessings be upon him) used to practice I‘tikāf (seclusion for worship) during the last ten of Ramadan until he died. Then his wives observed I‘tikāf after him."
+      },
+      "transliteration": "",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "2026"
+        },
+        {
+          "book": "Muslim",
+          "no": "1172"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 4495, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_2754",
+      "category": "ramadan",
+      "event": "ramadan_itikaf",
+      "order": 2,
+      "variant_group": null,
+      "arabic": "عن أبي هريرة رضي الله عنه قال: كان النبي صلى الله عليه وسلم يعتكف في كل رمضان عشرة أيام، فلما كان العام الذي قُبِضَ فيه اعتكف عشرين يوماً.",
+      "is_quran": false,
+      "translations": {
+        "id": "Dari Abu Hurairah -raḍiyallāhu 'anhu-, dia berkata, Dahulu Nabi -ṣallallāhu 'alaihi wa sallam- beriktikaf setiap bulan Ramadan selama sepuluh hari. Namun pada tahun beliau wafat, beliau beriktikaf dua puluh hari.",
+        "en": "Abu Hurayrah (may Allah be pleased with him) reported: The Prophet (may Allah's peace and blessings be upon him) used to observe I‘tikāf during each Ramadan for ten days. The year in which he died, he observed I‘tikāf for twenty days."
+      },
+      "transliteration": "",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "2044"
+        }
+      ],
+      "reference": "Diriwayatkan oleh Bukhari. Derajat: Hadis sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 2754, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_4520",
+      "category": "ramadan",
+      "event": "ramadan_zakat",
+      "order": 1,
+      "variant_group": null,
+      "arabic": "عَنِ ابْنِ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَا قَالَ: فَرَضَ رَسُولُ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ زَكَاةَ الفِطْرِ صَاعًا مِنْ تَمْرٍ، أَوْ صَاعًا مِنْ شَعِيرٍ، عَلَى العَبْدِ وَالحُرِّ، وَالذَّكَرِ وَالأُنْثَى، وَالصَّغِيرِ وَالكَبِيرِ مِنَ المُسْلِمِينَ، وَأَمَرَ بِهَا أَنْ تُؤَدَّى قَبْلَ خُرُوجِ النَّاسِ إِلَى الصَّلاَةِ.",
+      "is_quran": false,
+      "translations": {
+        "id": "Ibnu Umar -raḍiyallāhu 'anhuma- berkata, \"Rasulullah ﷺ mewajibkan zakat fitrah berupa satu ṣā' kurma atau satu ṣā' gandum kepada hamba sahaya dan orang merdeka, laki-laki dan perempuan, serta anak kecil dan orang besar dari umat Islam. Beliau memerintahkan agar ia ditunaikan sebelum orang-orang keluar melaksanakan salat.\"",
+        "en": "Ibn ‘Umar (may Allah be pleased with him and his father) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) enjoined Zakat al-Fitr as one Sā‘ of dates or one Sā‘ of barley on the slave and the free person, the male and the female, the young and the old from among the Muslims. He ordered that it be given before the people go out to the prayer."
+      },
+      "transliteration": "'anibni 'umara radhiyallāhu 'anhumā qāl: faradha rasūlullāhi shallallāhu 'alaihi wasallama zakātal-fithri shā'an min tamr, au shā'an min sya'īr, 'alal-'abdi wal-hurr, wadz-dzakari wal-untsā, wash-shaghīri wal-kabīri minal-muslimīn, wa amara bihā an tu'addā qabla khurūjin-nāsi ilash-shalāh.",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "1503"
+        },
+        {
+          "book": "Muslim",
+          "no": "986"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 4520, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_4454",
+      "category": "ramadan",
+      "event": "ramadan_zakat",
+      "order": 2,
+      "variant_group": null,
+      "arabic": "عَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ رضي الله عنه قَالَ: كُنَّا نُخْرِجُ إِذْ كَانَ فِينَا رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ زَكَاةَ الْفِطْرِ، عَنْ كُلِّ صَغِيرٍ وَكَبِيرٍ، حُرٍّ أَوْ مَمْلُوكٍ، صَاعًا مِنْ طَعَامٍ، أَوْ صَاعًا مِنْ أَقِطٍ، أَوْ صَاعًا مِنْ شَعِيرٍ، أَوْ صَاعًا مِنْ تَمْرٍ، أَوْ صَاعًا مِنْ زَبِيبٍ، فَلَمْ نَزَلْ نُخْرِجُهُ حَتَّى قَدِمَ عَلَيْنَا مُعَاوِيَةُ بْنُ أَبِي سُفْيَانَ رضي الله عنه حَاجًّا، أَوْ مُعْتَمِرًا فَكَلَّمَ النَّاسَ عَلَى الْمِنْبَرِ، فَكَانَ فِيمَا كَلَّمَ بِهِ النَّاسَ أَنْ قَالَ: إِنِّي أَرَى أَنَّ مُدَّيْنِ مِنْ سَمْرَاءِ الشَّامِ، تَعْدِلُ صَاعًا مِنْ تَمْرٍ، فَأَخَذَ النَّاسُ بِذَلِكَ، قَالَ أَبُو سَعِيدٍ: فَأَمَّا أَنَا فَلَا أَزَالُ أُخْرِجُهُ كَمَا كُنْتُ أُخْرِجُهُ، أَبَدًا مَا عِشْتُ.",
+      "is_quran": false,
+      "translations": {
+        "id": "Abu Sa'īd Al-Khudriy -raḍiyallāhu 'anhu- berkata, \"Dahulu ketika Rasulullah ﷺ masih hidup, kami mengeluarkan zakat fitrah untuk setiap anak kecil dan orang besar, merdeka ataupun hamba sahaya berupa satu ṣā' makanan, satu ṣā' keju, satu ṣā' gandum, satu ṣā' kurma, atau satu ṣā' kismis. Kami lanjut mengeluarkan seperti itu hingga Mu'āwiyah bin Abi Sufyān -raḍiyallāhu 'anhu- datang ke kami dalam rangka berhaji atau berumrah lalu berpidato di atas mimbar. Di antara isi pidatonya kepada orang-orang, ia berkata, 'Aku berpandangan bahwa dua mud gandum Syam setara satu ṣā' kurma.' Lantas orang-orang menjalankan hal itu.\" Abu Sa'īd berkata, \"Adapun aku, maka aku tetap mengeluarkan zakat fitrah sebagaimana yang biasa dahulu aku keluarkan. Saya akan terus melakukannya selama aku masih hidup.\"",
+        "en": "Abu Sa‘īd al-Khudri (may Allah be pleased with him) reported: When the Messenger of Allah (may Allah's peace and blessings be upon him) was among us, we used to give out Zakat al-Fitr on behalf of every young and old person, free or slave, as one Sā‘ of food, or one Sā‘ of Aqit (dried yogurt), or one Sā‘ of barley, or one Sā‘ of dates, or one Sā‘ of raisins. We continued giving it out until Mu‘āwiyah ibn Abi Sufyān (may Allah be pleased with him) came to us for Hajj or ‘Umrah. He addressed the people from the pulpit, and among the things he said to the people was: Verily, I see that two Mudds of the Syrian wheat are equivalent to one Sā‘ of dates. So, people started applying this. Abu Sa‘īd said: As for me, I will continue to give it as I used to give it for as long as I live."
+      },
+      "transliteration": "'an abī sa'īdinil-khudriyyi qāl: kunnā nukhriju idz kāna fīnā rasūlullāhi shallallāhu 'alaihi wasallama zakātal-fithr, 'an kulli shaghīrin wakabīr, hurrin au mamlūk, shā'an min tha'ām, au shā'an min aqith, au shā'an min sya'īr, au shā'an min tamr, au shā'an min zabīb, falam nazal nukhrijuhu hattā qadima 'alainā mu'āwiyatu bnu abī sufyāna hājjā, au mu'tamiran fakallaman-nāsa 'alal-minbar, fakāna fīmā kallama bihin-nāsa an qāl: innī arā anna muddaini min samrā'isy-syām, ta'dilu shā'an min tamr, fa akhadzan-nāsu bidzālik, qāla abū sa'īd: fa ammā anā falā azālu ukhrijuhu kamā kuntu ukhrijuh, abadan mā 'isyt.",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "1508"
+        },
+        {
+          "book": "Muslim",
+          "no": "985"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 4454, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_4527",
+      "category": "ramadan",
+      "event": "ramadan_eid",
+      "order": 1,
+      "variant_group": null,
+      "arabic": "عَنْ أَبِي عُبَيْدٍ، مَوْلَى ابْنِ أَزْهَرَ، قَالَ: شَهِدْتُ العِيدَ مَعَ عُمَرَ بْنِ الخَطَّابِ رَضِيَ اللَّهُ عَنْهُ، فَقَالَ: هَذَانِ يَوْمَانِ نَهَى رَسُولُ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ عَنْ صِيَامِهِمَا: يَوْمُ فِطْرِكُمْ مِنْ صِيَامِكُمْ، وَاليَوْمُ الآخَرُ تَأْكُلُونَ فِيهِ مِنْ نُسُكِكُمْ.",
+      "is_quran": false,
+      "translations": {
+        "id": "Abu Ubaid, mantan budak milik Ibnu Azhar, meriwayatkan, Aku menghadiri salat hari raya bersama Umar bin Al-Khaṭṭāb -raḍiyallāhu 'anhu-, lalu ia berkata, \"Dua hari ini adalah hari yang dilarang oleh Rasulullah ﷺ untuk berpuasa padanya; hari berbuka dari puasa kalian (Idulfitri) dan hari lainnya saat kalian makan sembelihan kalian (Iduladha).\"",
+        "en": "Abu ‘Ubayd, the ex-slave of Ibn Az'har, reported: I witnessed Eid with ‘Umar ibn al-Khattāb (may Allah be pleased with him), and he said: These are two days that the Messenger of Allah (may Allah's peace and blessings be upon him) forbade fasting: the day of breaking your fast, and the other day in which you eat from your sacrifice."
+      },
+      "transliteration": "'an abī 'ubaid, maulabni azhar, qāl: syahidtul-'īda ma'a 'umara bnil-khaththābi radhiyallāhu 'anh, faqāl: hādzāni yaumāni nahā rasūlullāhi shallallāhu 'alaihi wasallama 'an shiyāmihimā: yaumu fithrikum min shiyāmikum, wal-yaumul-'ākharu ta'akulūna fīhi min nusukikum.",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "1990"
+        },
+        {
+          "book": "Muslim",
+          "no": "1137"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 4527, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_5322",
+      "category": "ramadan",
+      "event": "ramadan_eid",
+      "order": 2,
+      "variant_group": null,
+      "arabic": "عن عبد الله بن عُمر رضي الله عنهما قال: «كان النبي صلى الله عليه وسلم وأبو بكر وعُمر يصلون العيدين قبل الخُطْبة».",
+      "is_quran": false,
+      "translations": {
+        "id": "Dari Abdullah bin Umar -raḍiyallāhu 'anhumā-, ia berkata, \"Nabi -ṣallallāhu 'alaihi wa sallam-, Abu Bakar, dan Umar melaksanakan salat Idul Fitri dan Idul Adha sebelum khutbah.\"",
+        "en": "‘Abdullāh ibn ‘Umar (may Allah be pleased with him) reported: The Prophet (may Allah's peace and blessings be upon him) Abu Bakr, and ‘Umar used to offer the Eid prayers before delivering the sermon."
+      },
+      "transliteration": "",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "963"
+        },
+        {
+          "book": "Muslim",
+          "no": "888"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Hadis sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 5322, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
+    },
+    {
+      "id": "ramadan_7200",
+      "category": "ramadan",
+      "event": "ramadan_eid",
+      "order": 3,
+      "variant_group": null,
+      "arabic": "عن أم عَطيَّة نُسَيْبة الأنصارية رضي الله عنها قالت: «أَمَرَنا رسول الله صلى الله عليه وسلم أن نُخْرِج في العيدين الْعَوَاتِقَ وَذَوَاتِ الْخُدُورِ، وأَمَر الحُيَّض أن يَعْتَزِلْنَ مُصلّى المسلمين». \nوفي لفظ: «كنا نُؤمر أن نَخْرُجَ يوم العيد، حتى نُخْرِجَ الْبِكْرَ من خِدْرِهَا، حَتَّى تخرجَ الْحُيَّضُ، فَيُكَبِّرْنَ بتكبيرهم ويدعون بدعائهم، يرجون بَرَكَة ذلك اليوم وطُهْرَتَهُ».",
+      "is_quran": false,
+      "translations": {
+        "id": "Dari Ummu 'Aṭiyyah Nusaibah Al-Anṣāriyah -raḍiyallāhu 'anhā- ia berkata, \"Rasulullah -ṣallallāhu 'alaihi wa sallam- memerintah kami membawa keluar gadis-gadis remaja dan wanita-wanita yang dipingit di dua hari raya, dan beliau memerintah wanita-wanita yang sedang haid menjauhi tempat salat kaum Muslimin.\" Dalam redaksi lain, \"Kami diperintah keluar di hari raya, hingga kami mengeluarkan anak gadis dari pingitannya, bahkan sampai wanita-wanita yang sedang haid juga keluar. Mereka bertakbir bersama takbir mereka (kaum Muslimin) dan berdoa dengan doa mereka. Mereka mengharapkan berkah dan kesucian hari tersebut.\"",
+        "en": "Umm ‘Atiyyah reported: The Messenger of Allah (may Allah’s peace and blessings be upon him) ordered us to bring out the young girls and the girls who stay home on the two Eid days, and ordered the menstruating women to distance themselves from the praying area of the Muslims.\nIn another version of the Hadīth: “We have been ordered to come out on the Day of Eid, even bring out the virgin girls from their houses and the menstruating women; so they would say Takbīr along with them, invoke Allah along with them; hoping for the blessings of that day and its purification.”"
+      },
+      "transliteration": "",
+      "count": null,
+      "sources": [
+        {
+          "book": "Al-Bukhari",
+          "no": "974"
+        },
+        {
+          "book": "Muslim",
+          "no": "890"
+        }
+      ],
+      "reference": "Muttafaq 'alaih. Derajat: Hadis sahih (HadeethEnc). Teks dan terjemah: HadeethEnc.com, hadis no. 7200, diambil 2026-12-22, dimuat tanpa diubah.",
+      "grading": {
+        "grade": "sahih",
+        "grader": "HadeethEnc"
+      },
+      "alt_gradings": [],
+      "virtue": null,
+      "audio": {
+        "file": "",
+        "segments": []
+      },
+      "phrase_breaks": [],
+      "kind": "hadith"
     }
   ]
 }

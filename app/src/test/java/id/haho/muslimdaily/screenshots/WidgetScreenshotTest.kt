@@ -151,6 +151,11 @@ class WidgetScreenshotTest {
             Locale.setDefault(default)
         }
         // Samsung's 4×2 is taller than Pixel's but still two rows: the scale's names and the footer fit.
+        // Ramadan: the now line counts to iftar, then names the end of sahur.
+        fun fast(h: Int): Instant = LocalDateTime.of(2027, 2, 21, h, 0).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
+        render("377-widget-4x2-ramadan-1300", DpSize(340.dp, 164.dp), data(fast(13)))
+        render("378-widget-4x3-ramadan-1300", DpSize(340.dp, 252.dp), data(fast(13)))
+        render("379-widget-4x2-ramadan-2100", DpSize(340.dp, 164.dp), data(fast(21)))
         render("90-widget-4x2-samsung", DpSize(352.dp, 200.dp), morning)
     }
 

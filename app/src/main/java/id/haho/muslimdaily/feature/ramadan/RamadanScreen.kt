@@ -114,10 +114,17 @@ data class RamadanActions(
     val onStartPlan: () -> Unit = {},
     val onStopPlan: () -> Unit = {},
     val onSetPage: (Int) -> Unit = {},
+    val onOpenTimetable: () -> Unit = {},
+    val onOpenGuide: () -> Unit = {},
 )
 
 @Composable
-fun RamadanRoute(onBack: () -> Unit, viewModel: RamadanViewModel = hiltViewModel()) {
+fun RamadanRoute(
+    onBack: () -> Unit,
+    onOpenTimetable: () -> Unit = {},
+    onOpenGuide: () -> Unit = {},
+    viewModel: RamadanViewModel = hiltViewModel(),
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     RamadanScreen(
         state,
@@ -127,6 +134,8 @@ fun RamadanRoute(onBack: () -> Unit, viewModel: RamadanViewModel = hiltViewModel
             onStartPlan = { viewModel.startPlan() },
             onStopPlan = { viewModel.stopPlan() },
             onSetPage = { viewModel.setPage(it) },
+            onOpenTimetable = onOpenTimetable,
+            onOpenGuide = onOpenGuide,
         ),
         onBack,
     )
@@ -135,7 +144,8 @@ fun RamadanRoute(onBack: () -> Unit, viewModel: RamadanViewModel = hiltViewModel
 /** Ready for Ramadan: the estimated start, the fasts still to make up, and an optional reading plan. */
 @Composable
 fun RamadanScreen(state: RamadanUiState?, actions: RamadanActions, onBack: () -> Unit) {
-    AdwamExpressiveScreen(title = stringResource(R.string.ramadan_title), onBack = onBack) {
+    val title = if (state != null && state.countdown == null) R.string.ramadan_page_title else R.string.ramadan_title
+    AdwamExpressiveScreen(title = stringResource(title), onBack = onBack) {
         if (state != null) RamadanContent(state, actions)
     }
 }
@@ -153,9 +163,15 @@ private fun RamadanContent(state: RamadanUiState, actions: RamadanActions) {
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
         state.countdown?.let { c -> item(key = "countdown") { CountdownCard(c, card) } }
+        item(key = "guide") {
+            RamadanLinkRow(stringResource(R.string.ramadan_guide_row), stringResource(R.string.ramadan_guide_summary), actions.onOpenGuide, card)
+        }
         item(key = "missed") { MissedCard(state.missed, actions.onMadeUpOne, { editing = Editing.MISSED }, card) }
         item(key = "quran") {
             QuranCard(state.pace, state.page, actions.onStartPlan, { editing = Editing.PAGE }, { confirmStop = true }, card)
+        }
+        item(key = "timetable") {
+            RamadanLinkRow(stringResource(R.string.ramadan_timetable_row), stringResource(R.string.ramadan_timetable_summary), actions.onOpenTimetable, card)
         }
         item(key = "private") { InfoNote(stringResource(R.string.ramadan_private), card) }
     }
@@ -292,6 +308,27 @@ private fun NumberDialog(title: String, label: String, value: Int, max: Int, onD
 /** Today in Sha'ban: how many days to Ramadan, opening the Ramadan screen. */
 @Composable
 internal fun RamadanCountdownRow(c: RamadanCountdown, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val date = formatLongDate(c.start)
+    RamadanLinkRow(
+        pluralStringResource(R.plurals.ramadan_countdown_row, c.days, c.days),
+        if (c.estimated) stringResource(R.string.hijri_estimated, date) else date,
+        onClick,
+        modifier,
+    )
+}
+
+/** Today in Ramadan: the one row that opens everything else about the month. */
+@Composable
+internal fun RamadanPageRow(onClick: () -> Unit, modifier: Modifier = Modifier) =
+    RamadanLinkRow(stringResource(R.string.ramadan_page_row), stringResource(R.string.ramadan_page_summary), onClick, modifier)
+
+/** Today after the month's last fast, when the Ramadan card is gone: the dua after breaking it. */
+@Composable
+internal fun LastIftarRow(onClick: () -> Unit, modifier: Modifier = Modifier) =
+    RamadanLinkRow(stringResource(R.string.ramadan_iftar_dua), null, onClick, modifier)
+
+@Composable
+private fun RamadanLinkRow(title: String, summary: String?, onClick: () -> Unit, modifier: Modifier = Modifier) {
     GlassCard(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, onClick = onClick) {
         Row(
             Modifier.heightIn(min = 56.dp).padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.md),
@@ -299,9 +336,8 @@ internal fun RamadanCountdownRow(c: RamadanCountdown, onClick: () -> Unit, modif
             horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
         ) {
             Column(Modifier.weight(1f)) {
-                Text(pluralStringResource(R.plurals.ramadan_countdown_row, c.days, c.days), style = MaterialTheme.typography.titleMedium)
-                val date = formatLongDate(c.start)
-                Supporting(if (c.estimated) stringResource(R.string.hijri_estimated, date) else date)
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                summary?.let { Supporting(it) }
             }
             Icon(painterResource(R.drawable.ic_chevron_right), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }

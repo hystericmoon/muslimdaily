@@ -34,7 +34,6 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
-import androidx.navigation.toRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.haho.design.component.ListGroup
 import id.haho.design.component.ListGroupItem
@@ -45,7 +44,6 @@ import id.haho.muslimdaily.core.model.DuaCategory
 import id.haho.muslimdaily.core.model.DuaEvent
 import id.haho.muslimdaily.data.content.ContentRepository
 import id.haho.muslimdaily.feature.duas.library.EventPane
-import id.haho.muslimdaily.navigation.CategoryRoute
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -58,7 +56,8 @@ class CategoryViewModel @Inject constructor(
     savedState: SavedStateHandle,
     content: ContentRepository,
 ) : ViewModel() {
-    val categoryId: String = savedState.toRoute<CategoryRoute>().categoryId
+    /** Read by name: [CategoryRoute] and the Ramadan guide routes carry the same argument. */
+    val categoryId: String = checkNotNull(savedState.get<String>("categoryId"))
 
     /** Null while loading; the category stays null (an empty page) if an update removed it. */
     val category: StateFlow<DuaCategory?> = content.categories()
@@ -106,6 +105,20 @@ fun CategoryRoute(
     }
 }
 
+/** "8 doa", or "4 hadis" where the cards are all hadiths. */
+@Composable
+internal fun eventCountLabel(count: Int, hadithOnly: Boolean): String =
+    pluralStringResource(if (hadithOnly) R.plurals.hadiths_in_event else R.plurals.duas_in_event, count, count)
+
+/** "14 momen", or "10 topik" where the cards are all hadiths. */
+@Composable
+internal fun topicCountLabel(category: DuaCategory): String =
+    pluralStringResource(
+        if (category.events.isNotEmpty() && category.events.all { it.hadithOnly }) R.plurals.library_topic_count else R.plurals.library_event_count,
+        category.events.size,
+        category.events.size,
+    )
+
 /** A category's occasions as one Expressive grouped list: name, "N doa" and a chevron. */
 @Composable
 fun CategoryContent(
@@ -117,7 +130,7 @@ fun CategoryContent(
 ) {
     AdwamExpressiveScreen(
         title = category?.label.orEmpty(),
-        subtitle = category?.let { pluralStringResource(R.plurals.library_event_count, it.events.size, it.events.size) },
+        subtitle = category?.let { topicCountLabel(it) },
         onBack = onBack,
         modifier = modifier,
     ) {
@@ -140,7 +153,7 @@ fun CategoryContent(
                                     selected = event.id == selectedId,
                                     onClick = { onOpenEvent(event.id) },
                                     headline = { Text(event.label) },
-                                    supporting = { Text(pluralStringResource(R.plurals.duas_in_event, event.duaCount, event.duaCount)) },
+                                    supporting = { Text(eventCountLabel(event.duaCount, event.hadithOnly)) },
                                     trailing = {
                                         Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null)
                                     },

@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.today
 
+import kotlinx.coroutines.flow.map
 import android.content.Context
 import android.os.Build
 import androidx.lifecycle.ViewModel
@@ -46,7 +47,7 @@ class TodayViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val settingsRepository: SettingsRepository,
     private val scheduler: ReminderScheduler,
-    content: ContentRepository,
+    private val content: ContentRepository,
     private val checklist: ChecklistRepository,
     private val locations: LocationRepository,
     private val placeRepo: PlaceRepository,
@@ -112,7 +113,21 @@ class TodayViewModel @Inject constructor(
 
     val state: StateFlow<TodayUiState> = combine(settings, now, inputs) { s, t, i ->
         TodayStateBuilder.build(t, s, i.rawatib, i.fard, i.checked, calculator, i.progress, i.travelKm)
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TodayUiState.Loading)
+    }.map { withGuide(it) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TodayUiState.Loading)
+
+    private var guide: RamadanGuide? = null
+
+    /** Adds the moment's hadith; the database is read only when the moment changes, not on each tick. */
+    private suspend fun withGuide(state: TodayUiState): TodayUiState {
+        if (state !is TodayUiState.Ready) return state
+        val moment = state.data.ramadan?.moment ?: return state
+        val loaded = guide?.takeIf { it.moment == moment } ?: run {
+            val dua = content.duas(listOf(moment.duaId)).firstOrNull() ?: return state
+            val event = content.eventOnce(moment.eventId) ?: return state
+            RamadanGuide(moment, dua, event).also { guide = it }
+        }
+        return TodayUiState.Ready(state.data.copy(guide = loaded))
+    }
 
     init {
         viewModelScope.launch {

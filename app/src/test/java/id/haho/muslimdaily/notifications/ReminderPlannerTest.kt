@@ -63,6 +63,28 @@ class ReminderPlannerTest {
         assertTrue(!fajr.silent)
     }
 
+    private fun day(m: Int, d: Int) = calculator.schedule(java.time.LocalDate.of(2027, m, d), -6.2146, 106.8451, zone, TodayPreviewData.settings.calculation)
+    private val ramadan = ReminderSettings(suhur = true, suhurMinutes = 60, iftar = true, iftarMinutes = 10)
+
+    @Test
+    fun `sahur and iftar reminders come only on Ramadan days`() {
+        assertTrue(plan(ramadan, at(2027, 1, 20, 12, 0)).isEmpty())
+        // The eve: both are for 1 Ramadan, not for the last day of Sha'ban.
+        val eve = plan(ramadan, at(2027, 2, 7, 3, 0)).associate { it.type to it.at }
+        assertEquals(day(2, 8).fajr.minus(Duration.ofMinutes(60)), eve[ReminderType.SUHUR])
+        assertEquals(day(2, 8).maghrib.minus(Duration.ofMinutes(10)), eve[ReminderType.IFTAR])
+        // The undecided 9 March still gets them; the day after does not.
+        assertEquals(setOf(ReminderType.SUHUR, ReminderType.IFTAR), plan(ramadan, at(2027, 3, 8, 20, 0)).map { it.type }.toSet())
+        assertTrue(plan(ramadan, at(2027, 3, 9, 20, 0)).isEmpty())
+    }
+
+    @Test
+    fun `the sahur reminder moves to the next day once it has rung`() {
+        val rung = day(2, 20).fajr.minus(Duration.ofMinutes(60))
+        val next = plan(ramadan, rung).single { it.type == ReminderType.SUHUR }
+        assertEquals(day(2, 21).fajr.minus(Duration.ofMinutes(60)), next.at)
+    }
+
     @Test
     fun `morning adhkar is fajr plus offset`() {
         val now = at(2026, 10, 21, 2, 0)

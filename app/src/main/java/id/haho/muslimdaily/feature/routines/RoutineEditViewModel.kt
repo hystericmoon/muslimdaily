@@ -76,7 +76,10 @@ class RoutineEditViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
+            // Hadith cards have nothing to recite, so their occasions are not offered.
             val categories = content.categories().first()
+                .map { c -> c.copy(events = c.events.filterNot { it.hadithOnly }) }
+                .filter { it.events.isNotEmpty() }
             val existing = route.id?.let { routines.routine(it) }
             val (name, items) = when {
                 existing != null -> existing.name to content.duas(existing.duaIds).filter { it.isRecitable }
@@ -129,7 +132,7 @@ class RoutineEditViewModel @Inject constructor(
         }
         searchJob = viewModelScope.launch {
             delay(SEARCH_DEBOUNCE_MS)
-            val results = content.search(query)
+            val results = content.search(query).filter { it.isRecitable }
             _state.update { it?.copy(results = results) }
         }
     }

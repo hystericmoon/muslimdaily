@@ -83,7 +83,7 @@ internal fun IslandPair(
  * container so the one island that matters most stands out.
  */
 @Composable
-private fun Island(
+internal fun Island(
     description: String,
     modifier: Modifier = Modifier,
     emphasized: Boolean = false,
@@ -118,7 +118,7 @@ private fun Island(
 
 /** The big readout in an island: a time or a date, bold, tabular figures. */
 @Composable
-private fun bigStyle(): TextStyle = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum")
+internal fun bigStyle(): TextStyle = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum")
 
 /**
  * A date line that never breaks inside a word: it wraps only at spaces and hyphens, and when a single
@@ -195,7 +195,7 @@ internal fun NowIsland(data: TodayData, modifier: Modifier = Modifier) {
 
 /** "Berikutnya": the next prayer, its time big, the countdown and the iqamah. The emphasized island; opens the Shalat tab. */
 @Composable
-internal fun NextIsland(data: TodayData, onOpenSchedule: () -> Unit, modifier: Modifier = Modifier) {
+internal fun NextIsland(data: TodayData, onOpenSchedule: () -> Unit, modifier: Modifier = Modifier, emphasized: Boolean = true) {
     val time = rememberTimeFormatter()
     val next = data.next
     val name = stringResource(next.prayer.labelRes())
@@ -207,7 +207,7 @@ internal fun NextIsland(data: TodayData, onOpenSchedule: () -> Unit, modifier: M
     Island(
         stringResource(R.string.today_hero_description, title, name, clock, spoken),
         modifier,
-        emphasized = true,
+        emphasized = emphasized,
         onClickLabel = stringResource(R.string.today_open_schedule),
         onClick = onOpenSchedule,
     ) { muted ->

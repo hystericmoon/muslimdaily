@@ -159,6 +159,24 @@
         { "id": "sunnah_goodness", "label": "Ampunan dan segala kebaikan", "label_en": "Forgiveness and all that is good", "order": 2 },
         { "id": "sunnah_refuge", "label": "Memohon perlindungan", "label_en": "Seeking refuge", "order": 3 }
       ]
+    },
+    {
+      "id": "ramadan",
+      "label": "Ramadan",
+      "label_en": "Ramadan",
+      "order": 13,
+      "events": [
+        { "id": "ramadan_start", "label": "Awal Ramadan", "label_en": "The start of Ramadan", "order": 1 },
+        { "id": "ramadan_virtue", "label": "Keutamaan Ramadan dan puasa", "label_en": "The virtue of Ramadan and fasting", "order": 2 },
+        { "id": "ramadan_suhur", "label": "Sahur", "label_en": "Suhur", "order": 3 },
+        { "id": "ramadan_iftar", "label": "Berbuka puasa", "label_en": "Breaking the fast", "order": 4 },
+        { "id": "ramadan_excused", "label": "Lupa, safar, dan haid", "label_en": "Forgetting, travel and menstruation", "order": 5 },
+        { "id": "ramadan_night", "label": "Al-Qur'an dan witir", "label_en": "The Qur'an and witr", "order": 6 },
+        { "id": "ramadan_last_ten", "label": "Sepuluh malam terakhir", "label_en": "The last ten nights", "order": 7 },
+        { "id": "ramadan_itikaf", "label": "Iktikaf", "label_en": "I'tikaf", "order": 8 },
+        { "id": "ramadan_zakat", "label": "Zakat fitrah", "label_en": "Zakat al-fitr", "order": 9 },
+        { "id": "ramadan_eid", "label": "Idulfitri", "label_en": "Eid al-Fitr", "order": 10 }
+      ]
     }
   ]
 }

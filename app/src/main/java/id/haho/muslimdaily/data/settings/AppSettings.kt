@@ -100,6 +100,12 @@ data class ReminderSettings(
     /** The evening before an Islamic date (new year, Asyura, Ramadan, the two Eids, Arafah). */
     val islamicDates: Boolean = false,
     val islamicDatesTime: LocalTime = LocalTime.of(20, 0),
+    /** Ramadan only: an alarm sound this many minutes before sahur ends at Subuh. */
+    val suhur: Boolean = false,
+    val suhurMinutes: Int = 60,
+    /** Ramadan only: this many minutes before Maghrib. */
+    val iftar: Boolean = false,
+    val iftarMinutes: Int = 10,
 )
 
 data class MemorizeSettings(

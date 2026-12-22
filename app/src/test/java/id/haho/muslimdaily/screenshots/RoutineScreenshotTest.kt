@@ -1,5 +1,16 @@
 package id.haho.muslimdaily.screenshots
 
+import kotlin.test.assertEquals
+import id.haho.muslimdaily.feature.today.RamadanGuide
+import id.haho.muslimdaily.domain.ramadan.RamadanMoment
+import id.haho.muslimdaily.data.content.toModel
+import id.haho.muslimdaily.data.content.TaxonomyFile
+import id.haho.muslimdaily.data.content.RawatibFile
+import id.haho.muslimdaily.data.content.DuasFile
+import id.haho.muslimdaily.data.content.ContentMapper
+import id.haho.muslimdaily.data.content.ContentJsonFormat
+import id.haho.muslimdaily.core.model.DuaEvent
+import id.haho.muslimdaily.core.model.DuaCategory
 import id.haho.muslimdaily.domain.ramadan.QuranPace
 import id.haho.muslimdaily.domain.ramadan.RamadanCountdown
 import id.haho.muslimdaily.feature.ramadan.RamadanActions
@@ -540,5 +551,68 @@ class RoutineScreenshotTest {
     @Test
     fun ramadanPrep() = captureVariants("373-ramadan-prep") {
         RamadanScreen(RamadanUiState(RamadanCountdown(1448, LocalDate.of(2027, 2, 8), 21, estimated = true), 6, QuranPace(412, 29), 192), RamadanActions(), onBack = {})
+    }
+
+    /** Ramadan itself: no countdown, the month's page. */
+    @Test
+    fun ramadanPage() = captureVariants("374-ramadan-page") {
+        RamadanScreen(RamadanUiState(null, 0, QuranPace(412, 16), 192), RamadanActions(), onBack = {})
+    }
+
+    /** After Isya in Ramadan: counting to the end of sahur, no iftar dua. */
+    @Test
+    fun todayRamadanNight() = captureVariants("376-today-ramadan-night") {
+        TodayScreen(TodayPreviewData.ready(at = LocalDateTime.of(2027, 2, 21, 20, 30), checked = emptySet(), progress = emptyMap()), TodayActions())
+    }
+
+    // The Ramadan guide, with the shipped content: hadith text is never typed here.
+
+    private val contentDir = java.io.File("../content")
+    private val taxonomy = ContentJsonFormat.decodeFromString(TaxonomyFile.serializer(), java.io.File(contentDir, "taxonomy.json").readText())
+    private val shipped by lazy {
+        ContentMapper.map(
+            ContentJsonFormat.decodeFromString(DuasFile.serializer(), java.io.File(contentDir, "duas.json").readText()),
+            RawatibFile(),
+            taxonomy,
+        )
+    }
+
+    /** As ContentRepository.categories() builds it. */
+    private val ramadanCategory by lazy {
+        val c = taxonomy.categories.single { it.id == "ramadan" }
+        DuaCategory(
+            c.id, c.label, c.order,
+            c.events.sortedBy { it.order }.map { e ->
+                val duas = shipped.duas.filter { it.event == e.id }
+                DuaEvent(e.id, c.id, e.label, e.order, duas.size, e.labelEn, hadithOnly = duas.all { it.kind == "hadith" })
+            },
+            c.labelEn,
+        )
+    }
+
+    private fun todayWithMoment(at: LocalDateTime, expected: RamadanMoment): TodayUiState {
+        val data = (TodayPreviewData.ready(at = at, checked = emptySet(), progress = emptyMap()) as TodayUiState.Ready).data
+        assertEquals(expected, data.ramadan?.moment)
+        val guide = RamadanGuide(
+            expected,
+            shipped.duas.single { it.id == expected.duaId }.toModel(),
+            ramadanCategory.events.single { it.id == expected.eventId },
+        )
+        return TodayUiState.Ready(data.copy(guide = guide))
+    }
+
+    @Test
+    fun todayRamadanSuhurHadith() = captureVariants("380-today-ramadan-moment-suhur") {
+        TodayScreen(todayWithMoment(LocalDateTime.of(2027, 2, 21, 3, 30), RamadanMoment.SUHUR), TodayActions())
+    }
+
+    @Test
+    fun todayRamadanLastTenHadith() = captureVariants("381-today-ramadan-moment-last-ten") {
+        TodayScreen(todayWithMoment(LocalDateTime.of(2027, 3, 2, 20, 30), RamadanMoment.LAST_TEN), TodayActions())
+    }
+
+    @Test
+    fun ramadanGuide() = captureVariants("382-ramadan-guide") {
+        CategoryContent(ramadanCategory, onBack = {}, onOpenEvent = {})
     }
 }

@@ -129,6 +129,8 @@ data class DuaEvent(
     val labelEn: String = "",
     /** Offers "Start reading": the duas are read one after another as a set. */
     val sequential: Boolean = false,
+    /** Every card is a hadith to read: counted as "hadis", and left out where duas are picked. */
+    val hadithOnly: Boolean = false,
 ) {
     /** The name in the app's language; read on use so a language switch applies at once. */
     val label: String get() = localizedLabel(labelId, labelEn)

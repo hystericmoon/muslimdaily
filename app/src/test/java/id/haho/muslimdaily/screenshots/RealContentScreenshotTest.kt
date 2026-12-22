@@ -67,7 +67,10 @@ class RealContentScreenshotTest {
     private val categories = taxonomy.categories.sortedBy { it.order }.map { c ->
         DuaCategory(
             c.id, c.label, c.order,
-            c.events.sortedBy { it.order }.map { e -> DuaEvent(e.id, c.id, e.label, e.order, duas.count { it.event == e.id }) }
+            c.events.sortedBy { it.order }.map { e ->
+                val cards = duas.filter { it.event == e.id }
+                DuaEvent(e.id, c.id, e.label, e.order, cards.size, hadithOnly = cards.none { it.isRecitable })
+            }
                 .filter { it.duaCount > 0 }, // as ContentRepository.categories()
         )
     }.filter { it.events.isNotEmpty() }
