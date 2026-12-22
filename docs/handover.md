@@ -16,9 +16,9 @@ Last updated: 22 Dec 2026 (promo film; 1.35.0 to 1.37.0 on main, not released).
   - **1.35.0, 1.36.0 and 1.37.0 are merged, not released** (#452 to #455, content_version 64). What each holds, the grades and what was left out: history, "Ramadan 1.34.2 to 1.37.0".
   - If a publisher objects to the English of `eid_02` (Bulugh al-Maram), blank its `translation_en`. The seven newest texts have no audio.
 
-- **Promo film (22 Dec)**: 99 s, vertical and widescreen, AI voice ("Pakde, take 2"); how to re-render: `tools/promo_film/README.md`. **The owner found the Indonesian copy odd**, so readings A and B are superseded. New voice lines, titles and captions wait for the owner's yes in `tools/promo_film/copy-draft.md` (pick an opening and a closing), with the steps after it. Page: https://claude.ai/artifact/7B3dUfVbm3nWZDZXU3UV9j
-  - Skill for Indonesian copy: `alvinindra/bahasa-skills` (owner's find, MIT), read but not installed; the owner decides. App fix it turned up: "Bangun" in the memorise steps.
+- **Promo film (22 Dec)**: re-made with the copy the owner approved (opening A, closing A), Pakde's voice, vertical and widescreen, sent to the owner in the session; not in git. How to re-render: `tools/promo_film/README.md`; captions: `captions.md` there.
   - Not to be posted before 1.37.0 is released (it shows its Ramadan screens). Offered: English version, square cut.
+  - Copy style the owner approved: `alvinindra/bahasa-skills` (MIT), read but not installed; the owner decides. It also turned up in the app: "Bangun" for "build" in the memorise steps (`memorize_step_build`, `memorize_build_start`; "Ulangi" or "Susun" reads better) and "Jadwal salat" on the month poster where the app writes "shalat". Not fixed yet.
 
 - **1.34.2 is the latest release** (date fix, updater check, iftar_02 removed). Not checked on a phone after release. Sideload key is live; local A55 builds must be re-signed by the owner with `tools/sign_sideload.sh` (`docs/release.md`, "Sideload signing key"). Owner decisions: minSdk stays 26; do NOT shrink audio; glass on slow phones may fall back; TalkBack low priority.
   - **Update check NOT done** on the family phone still on 1.31.0 (not the Redmi): confirm the automatic update message appears and the update installs with data kept.
@@ -35,7 +35,6 @@ Last updated: 22 Dec 2026 (promo film; 1.35.0 to 1.37.0 on main, not released).
 
 ## Next work
 
-- Film copy: after the owner's yes, re-render and re-record (Sonnet can follow `copy-draft.md`).
 0. Ramadan: release 1.35.0, 1.36.0 and 1.37.0, proposed together as 1.37.0 before 18 Jan. Needs the owner's yes.
 1. Family phone on 1.31.0: update message and update to 1.34.2 with data kept.
 2. If the owner wants it: background update check with a notification (Opus for the plan).
@@ -58,7 +57,7 @@ Not to do: the Wear OS app (owner, 31 Oct); deleting count notes inside duas (af
 - Work on Adwam only (owner, 31 Oct). Clearing routine: the `session-clear` skill. CI details (#350): history.
 - **Orchestration (owner, 12 Dec)**: the main session only plans, briefs, reviews, merges and reports; Sonnet and Haiku sub-agents execute; Opus steps in only for a bug Sonnet can't solve.
 - **Screenshots**: CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR (`115-whats-new-font200` sometimes records blank, 9 KB: restore the old one). Push nothing to the branch while CI runs (pull first).
-- Last session: cloud, 18 to 22 Dec (session_01W2ZFMsFLyhveJYKUstp4CY): release 1.34.2, #449 to #456, the promo film and its copy draft. Before: cloud, 18 Dec: #436-#442 and release 1.34.1;  local Mac, 17-18 Dec, #423-#434 and 1.34.0. Older: history, "Sessions (archive)".
+- Last session: cloud, 18 to 22 Dec (session_01W2ZFMsFLyhveJYKUstp4CY): release 1.34.2, #449 to #458, the promo film. Before: cloud, 18 Dec: #436-#442 and release 1.34.1;  local Mac, 17-18 Dec, #423-#434 and 1.34.0. Older: history, "Sessions (archive)".
 
 ## Session setup (cloud)
 
