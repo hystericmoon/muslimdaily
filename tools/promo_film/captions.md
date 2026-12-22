@@ -5,10 +5,11 @@ line about the AI voice. Every claim below is shown in the film.
 
 ## Reels, TikTok, Shorts (vertical)
 
-Setiap hari punya waktunya. Adwam membantu Anda menatanya.
+Sudah adzan belum, ya? Coba lihat di Adwam.
 
-Waktu shalat dan iqamah, arah kiblat, masjid terdekat, ratusan doa dan dzikir dengan sumbernya,
-hingga teman di bulan Ramadan. Gratis, tanpa iklan, tanpa akun, dan bisa dipakai tanpa internet.
+Ada waktu shalat dan iqamah, arah kiblat, masjid terdekat, 300 lebih doa dan dzikir dengan
+sumbernya, dan panduan Ramadan. Gratis, tanpa iklan, tidak perlu daftar, dan bisa dipakai tanpa
+internet.
 
 Unduh untuk Android: hystericmoon.github.io/muslimdaily
 
@@ -18,13 +19,13 @@ Narasi dibuat dengan suara AI.
 
 ## YouTube (widescreen)
 
-Title: Adwam: teman setia hari Anda
+Title: Adwam: waktu shalat, doa, dan dzikir dalam satu aplikasi
 
-Adwam adalah aplikasi Android untuk menemani hari seorang Muslim: waktu shalat dan iqamah,
-widget di layar utama, jadwal sebulan, arah kiblat, masjid terdekat, doa dan dzikir dengan
-sumbernya, hafalan, kalender puasa, dan panduan Ramadan.
+Adwam adalah aplikasi Android untuk melihat waktu shalat, membaca doa dan dzikir, dan menjalani
+Ramadan. Isinya: waktu shalat dan iqamah, widget di layar utama, jadwal sebulan, arah kiblat,
+masjid terdekat, doa dan dzikir dengan sumbernya, hafalan, kalender puasa, dan panduan Ramadan.
 
-Gratis. Tanpa iklan. Tanpa akun. Bisa tanpa internet.
+Gratis. Tanpa iklan. Tidak perlu daftar. Bisa tanpa internet.
 
 Unduh: https://hystericmoon.github.io/muslimdaily
 

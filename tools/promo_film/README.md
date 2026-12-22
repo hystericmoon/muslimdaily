@@ -25,19 +25,18 @@ must be true of the released app. On-screen text says "shalat", the narrator say
   with **torch 2.9** (newer torch fails on import). About 7 s of work per second of speech.
 - The owner chose "Pakde, take 2": `voice/pakde.flac` is the reference to clone from, never a real
   person. Its transcript is `T` in `record.py`.
-- Record whole passages, not single lines: single lines sound like a list. `script.py` has the
-  passages with their scene times, `record.py` records and transcribes them (Whisper medium),
-  `mix.py` splits them at pauses, places them on the scenes and ducks the effects.
-- Write "sholat" in the script. "Adwam" is the hard word: check it in every take.
+- Record whole passages, not single lines: single lines sound like a list. In a work folder with
+  `voice/*`, `./model` (VoxCPM2) and `./wh` (Whisper medium): `record.py` records and transcribes
+  the passages of `script.py` (`record.py 4,5 2` = more takes of passage 2; passage 6 is the
+  closing line alone), list the chosen takes in `pick.json`, `mix.py` splits them at pauses, places
+  them on the scenes and ducks the effects (needs `s2.wav` one folder up), `check.py` transcribes
+  the result.
+- Write "sholat" in the script. The hard words are "Adwam" (heard as "Aduam") and "Dzikir" at the
+  start of a sentence (heard as "Jikir"): check them in every take.
 - Captions must say the voice is AI ("Narasi dibuat dengan suara AI"): the model's authors ask it.
-
-- Two finished readings: `narration-a.opus` (closest to Pakde, every line on its scene; the
-  recommended one) and `narration-b.opus` (looser, two lines start late). Both include the taps and
-  whooshes and are 99.5 s: put one under a silent render with
-  `ffmpeg -i film.mp4 -i narration-a.opus -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k out.mp4`.
-- `pick.json` lists the takes used, `takes/` holds them. To mix again, convert them to 48 kHz WAV
-  in `pp/` (`22-0`, the closing line, in `ln/`). The connected takes slurred "Adwam" at the end
-  and said "jikir" in most of passage 2, so both readings share take `2a-202` and `22-0`.
+- `narration.opus` is the finished track (voice, taps and whooshes, 99.5 s) for the copy the owner
+  approved on 22 Dec 2026; `encode.sh` puts it in both films. `takes/` holds the takes in
+  `pick.json`; to mix again, convert them to 48 kHz WAV in `pp/`.
 
 ## Tried and dropped
 
