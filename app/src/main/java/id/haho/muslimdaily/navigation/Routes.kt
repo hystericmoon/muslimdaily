@@ -70,6 +70,7 @@ import kotlinx.serialization.Serializable
 @Serializable data object RemindersRoute
 @Serializable data object TextSettingsRoute
 @Serializable data object DisplaySettingsRoute
+@Serializable data object MasjidArtRoute
 @Serializable data object AudioSettingsRoute
 @Serializable data object MethodologyRoute
 @Serializable data object MySetsDataRoute

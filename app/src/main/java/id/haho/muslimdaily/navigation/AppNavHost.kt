@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.navigation
 
+import id.haho.muslimdaily.feature.settings.MasjidArtSettingsRoute
 import id.haho.muslimdaily.feature.settings.UpdatesRoute
 import id.haho.muslimdaily.feature.settings.GlassLabRoute
 import androidx.compose.animation.EnterTransition
@@ -262,7 +263,8 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
             composable<AudioSettingsRoute> { AudioSettingsRoute(onBack = back) }
             composable<RemindersRoute> { RemindersRoute(onBack = back) }
             composable<TextSettingsRoute> { TextSettingsRoute(onBack = back) }
-            composable<DisplaySettingsRoute> { DisplaySettingsRoute(onBack = back) }
+            composable<DisplaySettingsRoute> { DisplaySettingsRoute(onBack = back, onMasjidArt = { navController.navigate(MasjidArtRoute) }) }
+            composable<MasjidArtRoute> { MasjidArtSettingsRoute(onBack = back) }
             composable<MethodologyRoute> { MethodologyRoute(onBack = back) }
             composable<AboutRoute> { AboutRoute(onBack = back) }
             composable<DiagnosticsRoute> { DiagnosticsRoute(onBack = back) }

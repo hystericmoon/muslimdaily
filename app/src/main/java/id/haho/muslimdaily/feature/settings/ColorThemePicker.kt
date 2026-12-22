@@ -68,11 +68,12 @@ fun ColorTheme.labelRes(): Int = when (this) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ColorThemePicker(
-    selected: ColorTheme,
+    selected: ColorTheme?,
     onSelect: (ColorTheme) -> Unit,
     modifier: Modifier = Modifier,
+    withWallpaper: Boolean = wallpaperColorsAvailable,
 ) {
-    val themes = ColorTheme.entries.filter { it != ColorTheme.WALLPAPER || wallpaperColorsAvailable }
+    val themes = ColorTheme.entries.filter { it != ColorTheme.WALLPAPER || withWallpaper }
     FlowRow(
         modifier
             .fillMaxWidth()

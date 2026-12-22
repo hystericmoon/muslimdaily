@@ -1,5 +1,7 @@
 package id.haho.muslimdaily.screenshots
 
+import id.haho.muslimdaily.data.settings.MasjidArtSettings
+import id.haho.design.art.MasjidShape
 import id.haho.muslimdaily.domain.prayer.HijriConfig
 import android.content.Context
 import android.graphics.Canvas
@@ -68,7 +70,7 @@ class TimetableScreenshotTest {
         val sheet = ramadan(LocalDate.of(2027, 2, 12)).toSheet(context)
         val height = 190 + 64 + sheet.rows.size * 60 + 96
         val bmp = createBitmap(1080, height)
-        TimetableShare.render(context, sheet, ColorTheme.GREEN, 1080, height, Canvas(bmp))
+        TimetableShare.render(context, sheet, ColorTheme.GREEN, 1080, height, Canvas(bmp), MasjidArtSettings(shape = MasjidShape.ARCADE))
         assertTrue(sheet.rows.size in 29..30)
         bmp.captureRoboImage("201-timetable-share.png")
     }

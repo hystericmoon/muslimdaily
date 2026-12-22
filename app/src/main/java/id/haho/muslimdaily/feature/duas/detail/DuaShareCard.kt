@@ -1,5 +1,7 @@
 package id.haho.muslimdaily.feature.duas.detail
 
+import id.haho.muslimdaily.core.designsystem.component.forSharing
+import id.haho.muslimdaily.data.settings.MasjidArtSettings
 import id.haho.muslimdaily.core.share.ShareFiles
 import id.haho.muslimdaily.core.ui.AppLocale
 import android.content.Context
@@ -44,6 +46,8 @@ object DuaShareCard {
     // Footer mark: 20 dp at the card's 3x scale, with a 10 dp gap to the name.
     private const val LOGO = 60
     private const val LOGO_GAP = 30f
+    private const val ART = 380
+    private const val ART_GAP = 24f
     private const val PAD = 64f
     private const val CARD_PAD = 72f
     private const val CORNER = 60f
@@ -62,6 +66,7 @@ object DuaShareCard {
         colorTheme: ColorTheme,
         textScale: Float = 1f,
         font: ArabicFont = ArabicFont.NASKH,
+        art: MasjidArtSettings? = null,
     ): Bitmap {
         val scheme = colorSchemeFor(colorTheme, dark = false)
         val wasl = waslColorsFor(colorTheme, dark = false)
@@ -117,16 +122,22 @@ object DuaShareCard {
         val gap = 44f
         val cardHeight = CARD_PAD * 2 + label.height + gap + arabic.height + gap + 6f + gap +
             (translation?.let { it.height + gap } ?: 0f) + sourceLayout.height
-        val height = (PAD * 2 + cardHeight + 28f + footerRowHeight + 8f + urlLayout.height).toInt()
+        // The masjid art stands above the card, never behind the words.
+        val artHeight = if (art?.onSharedImages == true) ART + ART_GAP else 0f
+        val height = (PAD * 2 + artHeight + cardHeight + 28f + footerRowHeight + 8f + urlLayout.height).toInt()
         if (height > MAX_HEIGHT && textScale > MIN_TEXT_SCALE) {
-            return render(context, dua, title, source, colorTheme, (textScale * 0.85f).coerceAtLeast(MIN_TEXT_SCALE), font)
+            return render(context, dua, title, source, colorTheme, (textScale * 0.85f).coerceAtLeast(MIN_TEXT_SCALE), font, art)
         }
 
         val bmp = createBitmap(WIDTH, height)
         val c = Canvas(bmp)
         // Wasl: the flat page colour, and one card with a hairline, 20dp corners at 3x.
         c.drawColor(scheme.surface.toArgb())
-        val card = RectF(PAD, PAD, WIDTH - PAD, PAD + cardHeight)
+        art?.forSharing(colorTheme, WIDTH, ART)?.let {
+            c.drawBitmap(it, 0f, PAD, null)
+            it.recycle()
+        }
+        val card = RectF(PAD, PAD + artHeight, WIDTH - PAD, PAD + artHeight + cardHeight)
         c.drawRoundRect(card, CORNER, CORNER, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = scheme.surfaceContainerLow.toArgb() })
         val hair = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
@@ -192,9 +203,9 @@ object DuaShareCard {
     }
 
     /** Renders and hands the image to the share sheet, with the source as text alongside. */
-    suspend fun share(context: Context, dua: Dua, title: String, source: String, colorTheme: ColorTheme, font: ArabicFont) {
+    suspend fun share(context: Context, dua: Dua, title: String, source: String, colorTheme: ColorTheme, font: ArabicFont, art: MasjidArtSettings) {
         val file = withContext(Dispatchers.Default) {
-            val bmp = render(context, dua, title, source, colorTheme, font = font)
+            val bmp = render(context, dua, title, source, colorTheme, font = font, art = art)
             withContext(Dispatchers.IO) {
                 ShareFiles.exportDir(context).resolve("doa-${dua.id}.png").apply {
                     outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }

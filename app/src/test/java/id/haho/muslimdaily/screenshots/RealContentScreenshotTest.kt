@@ -195,7 +195,7 @@ class RealContentScreenshotTest {
             val d = dua(duaId)
             val source = d.sources.joinToString("; ") { sourceLabel(it) } +
                 (d.grading?.let { " · ${it.grade.replaceFirstChar(Char::titlecase)} (${it.grader})" } ?: "")
-            val bmp = DuaShareCard.render(context, d, event(d.event).label, source, colorTheme)
+            val bmp = DuaShareCard.render(context, d, event(d.event).label, source, colorTheme, art = id.haho.muslimdaily.data.settings.MasjidArtSettings())
             java.io.File("../docs/screenshots/$name.png").outputStream().use { bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
         }
     }

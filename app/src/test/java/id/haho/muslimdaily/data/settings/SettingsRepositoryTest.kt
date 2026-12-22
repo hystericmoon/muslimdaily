@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.data.settings
 
+import id.haho.design.art.MasjidShape
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -65,6 +66,19 @@ class SettingsRepositoryTest {
     @Test fun `a chosen colour theme is saved and read back`() = runTest {
         settings.update { colorTheme = ColorTheme.CORAL }
         assertEquals(ColorTheme.CORAL, settings.current().colorTheme)
+    }
+
+    @Test fun `masjid art is off on Today only, and its choices survive a backup`() = runTest {
+        assertEquals(MasjidArtSettings(), settings.current().masjidArt)
+        settings.update { masjidShape = MasjidShape.GATE; setMasjidColor(ColorTheme.MONOCHROME); masjidGold = false; masjidToday = true; masjidShare = false }
+        val chosen = MasjidArtSettings(MasjidShape.GATE, ColorTheme.MONOCHROME, goldLight = false, onToday = true, onSharedImages = false)
+        assertEquals(chosen, settings.current().masjidArt)
+        val backup = settings.export()
+        settings.restore(emptyMap())
+        settings.restore(backup)
+        assertEquals(chosen, settings.current().masjidArt)
+        settings.update { setMasjidColor(null) }
+        assertEquals(null, settings.current().masjidArt.color)
     }
 
     @Test fun `leftover island keys never break a read and are cleared on the next write`() = runTest {

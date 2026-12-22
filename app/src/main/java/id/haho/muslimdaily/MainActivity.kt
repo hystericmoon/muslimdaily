@@ -1,5 +1,7 @@
 package id.haho.muslimdaily
 
+import id.haho.muslimdaily.core.designsystem.component.LocalMasjidArt
+import androidx.compose.runtime.CompositionLocalProvider
 import kotlinx.coroutines.flow.onEach
 import dagger.hilt.android.qualifiers.ApplicationContext
 import id.haho.muslimdaily.core.ui.ThemeCache
@@ -135,7 +137,7 @@ class MainActivity : ComponentActivity() {
                 glass = settings.glassEffect,
                 arabicFont = settings.arabicFont,
             ) {
-                GlassBackdrop {
+                CompositionLocalProvider(LocalMasjidArt provides settings.masjidArt) { GlassBackdrop {
                     movedTo?.let { moved ->
                         MovedScreen(moved)
                         return@GlassBackdrop
@@ -195,7 +197,7 @@ class MainActivity : ComponentActivity() {
                             onDismiss = updates::dismissPrompt,
                         )
                     }
-                }
+                } }
             }
         }
     }

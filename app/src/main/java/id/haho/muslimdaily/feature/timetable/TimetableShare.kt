@@ -1,5 +1,8 @@
 package id.haho.muslimdaily.feature.timetable
 
+import id.haho.muslimdaily.core.designsystem.component.forSharing
+import id.haho.muslimdaily.data.settings.MasjidArtSettings
+import android.graphics.RectF
 import id.haho.muslimdaily.core.share.ShareFiles
 import android.content.Context
 import android.graphics.Bitmap
@@ -42,6 +45,9 @@ object TimetableShare {
     private const val WIDTH = 1080
     private const val PAD = 48f
     private const val TOP = 190f
+    private const val ART = 164
+    /** Drawn at twice the size, so it stays sharp in the PDF. */
+    private const val ART_DETAIL = 2
     private const val HEADER_H = 64f
     private const val FOOT = 96f
     private const val ROW_H = 60f
@@ -51,7 +57,7 @@ object TimetableShare {
     /** The height the image needs for [rows] lines. */
     private fun imageHeight(rows: Int): Int = (TOP + HEADER_H + rows * ROW_H + FOOT).toInt()
 
-    fun render(context: Context, sheet: TimetableSheet, colorTheme: ColorTheme, width: Int, height: Int, canvas: Canvas) {
+    fun render(context: Context, sheet: TimetableSheet, colorTheme: ColorTheme, width: Int, height: Int, canvas: Canvas, art: MasjidArtSettings? = null) {
         val scheme = colorSchemeFor(colorTheme, dark = false)
         val wasl = waslColorsFor(colorTheme, dark = false)
         val face = Typeface.SANS_SERIF
@@ -66,6 +72,13 @@ object TimetableShare {
 
         canvas.drawColor(scheme.surface.toArgb())
         val w = width.toFloat()
+        // The masjid art stands at the right of the heading, and only when the heading leaves it the room.
+        val headEnd = PAD + maxOf(paint(46f, bold = true).measureText(sheet.title), paint(28f).measureText(sheet.subtitle))
+        if (headEnd + ART < w - PAD) {
+            art?.forSharing(colorTheme, ART * ART_DETAIL, ART * ART_DETAIL)?.let {
+                canvas.drawBitmap(it, null, RectF(w - PAD - ART, TOP - ART - 8f, w - PAD, TOP - 8f), Paint(Paint.FILTER_BITMAP_FLAG))
+            }
+        }
         canvas.drawText(sheet.title, PAD, PAD + 52f, paint(46f, scheme.primary.toArgb(), bold = true))
         canvas.drawText(sheet.subtitle, PAD, PAD + 52f + 48f, paint(28f))
         // The Wasl gold rule under the heading.
@@ -111,7 +124,7 @@ object TimetableShare {
     }
 
     /** Draws the sheet to a file in the export cache and offers it to the share sheet. */
-    suspend fun share(context: Context, sheet: TimetableSheet, colorTheme: ColorTheme, format: ShareFormat, name: String) {
+    suspend fun share(context: Context, sheet: TimetableSheet, colorTheme: ColorTheme, format: ShareFormat, name: String, art: MasjidArtSettings) {
         val file = withContext(Dispatchers.Default) {
             val dir = ShareFiles.exportDir(context)
             val out = dir.resolve("$name.${format.extension}")
@@ -119,7 +132,7 @@ object TimetableShare {
                 ShareFormat.PNG -> {
                     val h = imageHeight(sheet.rows.size)
                     val bmp = createBitmap(WIDTH, h)
-                    render(context, sheet, colorTheme, WIDTH, h, Canvas(bmp))
+                    render(context, sheet, colorTheme, WIDTH, h, Canvas(bmp), art)
                     withContext(Dispatchers.IO) { out.outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) } }
                     bmp.recycle()
                 }
@@ -128,7 +141,7 @@ object TimetableShare {
                     val page = doc.startPage(PdfDocument.PageInfo.Builder(PDF_W, PDF_H, 1).create())
                     val scale = PDF_W / WIDTH.toFloat()
                     page.canvas.scale(scale, scale)
-                    render(context, sheet, colorTheme, WIDTH, (PDF_H / scale).toInt(), page.canvas)
+                    render(context, sheet, colorTheme, WIDTH, (PDF_H / scale).toInt(), page.canvas, art)
                     doc.finishPage(page)
                     withContext(Dispatchers.IO) { out.outputStream().use { doc.writeTo(it) } }
                     doc.close()

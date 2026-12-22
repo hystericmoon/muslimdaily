@@ -1,5 +1,7 @@
 package id.haho.muslimdaily.feature.today
 
+import id.haho.muslimdaily.core.designsystem.component.LocalMasjidArt
+import id.haho.design.component.isLargeFontScale
 import id.haho.design.glass.dockBottom
 import androidx.compose.ui.text.font.FontWeight
 import android.Manifest
@@ -225,6 +227,9 @@ private fun TodayContent(
     val gutter = HahoTheme.dimens.screenGutter
     val gap = HahoTheme.spacing.md
     val smallGap = HahoTheme.spacing.sm
+    // One drawing per screen: in Ramadan the hero may already have it. At large text sizes the words need the room.
+    val art = LocalMasjidArt.current
+    val showArt = art.onToday && !(art.onRamadanCard && data.ramadan != null) && !isLargeFontScale()
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         // The list starts below the status bar, so scrolled content never runs under the clock.
         LazyColumn(
@@ -232,7 +237,7 @@ private fun TodayContent(
             contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl),
             verticalArrangement = Arrangement.spacedBy(smallGap),
         ) {
-            glanceItems(data, actions, routines, widgetAlarmNote, headerFocus, gutter, gap, smallGap)
+            glanceItems(data, actions, routines, widgetAlarmNote, headerFocus, gutter, gap, smallGap, showArt)
         }
     }
 }

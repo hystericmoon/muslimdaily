@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.settings
 
+import id.haho.design.component.NavigationRow
 import id.haho.design.glass.GlassRadio
 import id.haho.design.glass.dockBottom
 import id.haho.design.glass.headerTop
@@ -46,10 +47,10 @@ import id.haho.muslimdaily.data.settings.WidgetTextMode
 import kotlin.math.roundToInt
 
 @Composable
-fun DisplaySettingsRoute(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
+fun DisplaySettingsRoute(onBack: () -> Unit, onMasjidArt: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     AdwamExpressiveScreen(title = stringResource(R.string.settings_display), onBack = onBack) {
-        settings?.let { DisplaySettingsContent(it, viewModel::update) }
+        settings?.let { DisplaySettingsContent(it, onMasjidArt, viewModel::update) }
     }
 }
 
@@ -58,7 +59,7 @@ private const val OPACITY_STEP = 0.05f
 private fun Float.opacityStep(delta: Float) = (((this + delta) * 20).roundToInt() / 20f).coerceIn(WIDGET_OPACITY_MIN, 1f)
 
 @Composable
-fun DisplaySettingsContent(settings: AppSettings, update: (SettingsEditor.() -> Unit) -> Unit) {
+fun DisplaySettingsContent(settings: AppSettings, onMasjidArt: () -> Unit = {}, update: (SettingsEditor.() -> Unit) -> Unit) {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl)) {
         item {
             SettingsSection(stringResource(R.string.display_theme)) {
@@ -94,6 +95,13 @@ fun DisplaySettingsContent(settings: AppSettings, update: (SettingsEditor.() -> 
                     ColorThemePicker(
                         selected = settings.colorTheme,
                         onSelect = { t -> update { colorTheme = t } },
+                    )
+                }
+                row {
+                    NavigationRow(
+                        title = stringResource(R.string.masjid_art),
+                        summary = stringResource(R.string.masjid_art_summary),
+                        onClick = onMasjidArt,
                     )
                 }
             }

@@ -7,10 +7,15 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 22 Dec 2026 (promo film; 1.35.0 to 1.37.0 on main, not released).
+Last updated: 22 Dec 2026 (masjid art; promo film; 1.35.0 to 1.37.0 on main, not released).
 
 ## In flight
 
+- **Masjid art (owner, Dec)**: built and merged with this handover. Not released; which version it ships in needs the owner's yes.
+  - Owner's choices: fluted glass; six shapes (nested arch, ogee, eight-point star, arcade, Madinah striped arch, Makkah gate); umbrellas dropped; squarish; smooth light-to-dark gradient; dark mode at the calmer "Softer" strength (the first was too strong). Kaaba and Green Dome left out on purpose, out of respect.
+  - Settings > Tampilan > Gambar masjid (owner asked for places, all colours and monochrome): shape; places (Today off by default, Ramadan card and shared images on; welcome screen always); colour (follows the app theme, or any of the 16 seeded themes); light gold or same colour.
+  - Drawn in code (`design/.../art/`), no image files; hidden at large font scale (Today, Ramadan card, welcome screen); decorative for TalkBack; backed up by the generic settings export (no `BackupRepository` or database change).
+  - Mock-up (private to the owner): https://claude.ai/artifact/4k2G8NowsNgQk54ZnH9PCf. New screenshots 392 to 395; next free number 396.
 - **Ramadan plan: owner chose 1B, 2B, Full (22 Dec)**: https://claude.ai/artifact/XHDVg7z9nwfi2U3TWon8gc. Today reshapes in Ramadan plus a Ramadan page; sourced cards at the right moment plus a library; full month scope. Releases: 1.34.2 by 10 Jan (dates), 1.35.0 by 18 Jan (countdown, missed fasts, Qur'an plan), 1.36.0 by 1 Feb (Ramadan Today, reminders, guide, widget), 1.37.0 by 20 Feb (last ten nights, Eid, Shawwal). Still ask before each release, before content ships, and before merging saved-data changes. Not in scope: full-screen alarm, zakat calculator, imsakiyah poster with a mosque name.
   - **Rules for the build**: calculated dates and countdowns are labelled estimates; ask what the isbat announced, never a personal Eid date; no "forbidden" until it is answered; "Dzahabazh zhama'u" is said after breaking the fast; Qur'an plan is optional help, not a sunnah; zakat al-fitr is food; no imsak; no reward claims of our own.
   - **1.35.0, 1.36.0 and 1.37.0 are merged, not released** (#452 to #455, content_version 64). What each holds, the grades and what was left out: history, "Ramadan 1.34.2 to 1.37.0".
@@ -43,6 +48,7 @@ Last updated: 22 Dec 2026 (promo film; 1.35.0 to 1.37.0 on main, not released).
 ## Waiting on the owner
 
 - **Release 1.37.0**: asked several times on 22 Dec, not answered yet.
+- Masjid art: which version it ships in.
 - Promo campaign (34 posts to 5 Jan, owner posts; media on orphan branch `promo-assets`, never merge): history, "Promo campaign".
 - IslamHouse licence: reply recorded (`docs/islamhouse-licence-request.md`), credits done.
 - Oppo user's widget feedback via Diagnostics (1.5.0): no reply recorded.

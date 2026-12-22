@@ -170,5 +170,6 @@ class DuaDetailViewModel @Inject constructor(
 
     /** The colour theme the share card is drawn in. */
     suspend fun colorTheme() = settings.current().colorTheme
+    suspend fun masjidArt() = settings.current().masjidArt
     suspend fun arabicFont() = settings.current().arabicFont
 }
