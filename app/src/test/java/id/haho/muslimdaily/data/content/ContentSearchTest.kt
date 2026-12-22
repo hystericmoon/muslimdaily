@@ -43,6 +43,16 @@ class ContentSearchTest {
     }
 
     @Test
+    fun only_topics_without_a_dua_count_as_hadith() = runBlocking {
+        val categories = content.categories().first()
+        val ramadan = categories.single { it.id == "ramadan" }.events
+        assertEquals(29, ramadan.sumOf { it.duaCount })
+        assertTrue(ramadan.all { it.hadithOnly })
+        // Berbuka puasa holds duas; Saat berpuasa mixes a dua with a hadith.
+        assertTrue(categories.single { it.id == "fasting" }.events.none { it.hadithOnly })
+    }
+
+    @Test
     fun importing_twice_keeps_one_copy() = runBlocking {
         importer.ensureImported()
         val first = db.contentDao().allDuas().first().size
