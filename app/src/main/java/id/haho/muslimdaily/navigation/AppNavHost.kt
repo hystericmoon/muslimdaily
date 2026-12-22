@@ -117,6 +117,7 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                 RamadanRoute(
                     onBack = back,
                     onOpenTimetable = { navController.navigate(TodayTimetableRoute) },
+                    onOpenFasting = { navController.navigate(TodayFastingRoute) },
                     onOpenGuide = { navController.navigate(TodayRamadanGuideRoute()) },
                 )
             }
@@ -147,6 +148,7 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                 RamadanRoute(
                     onBack = back,
                     onOpenTimetable = { navController.navigate(RamadanTimetableRoute) },
+                    onOpenFasting = { navController.navigate(FastingRoute) },
                     onOpenGuide = { navController.navigate(RamadanGuideRoute()) },
                 )
             }

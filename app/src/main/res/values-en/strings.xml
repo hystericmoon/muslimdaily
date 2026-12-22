@@ -908,6 +908,15 @@
     <string name="ramadan_day_awaited">30 Ramadan or Eid al-Fitr</string>
     <string name="ramadan_awaited">Not certain yet. Follow the isbat announcement.</string>
     <string name="ramadan_iftar_dua">Dua after breaking the fast</string>
+    <string name="after_ramadan_title">After Ramadan</string>
+    <string name="after_ramadan_summary">Note the fasts to make up</string>
+    <string name="last_nights_label">Tonight</string>
+    <string name="last_nights_night">Night %d</string>
+    <string name="last_nights_odd">Odd night</string>
+    <string name="last_nights_estimated">Follows the app\'s calendar. Odd nights shift if your Ramadan started on another day.</string>
+    <string name="zakat_row">Zakat al-fitr</string>
+    <string name="zakat_row_summary">Hadiths on zakat al-fitr</string>
+    <string name="eid_guide">Eid guide</string>
 
     <!-- Share -->
     <string name="share_dua">Share dua</string>

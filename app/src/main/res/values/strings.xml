@@ -891,6 +891,15 @@
     <string name="ramadan_day_awaited">30 Ramadan atau Idul Fitri</string>
     <string name="ramadan_awaited">Belum pasti. Ikuti hasil sidang isbat.</string>
     <string name="ramadan_iftar_dua">Doa setelah berbuka</string>
+    <string name="after_ramadan_title">Setelah Ramadan</string>
+    <string name="after_ramadan_summary">Catat puasa yang perlu diganti</string>
+    <string name="last_nights_label">Malam ini</string>
+    <string name="last_nights_night">Malam ke-%d</string>
+    <string name="last_nights_odd">Malam ganjil</string>
+    <string name="last_nights_estimated">Mengikuti kalender aplikasi. Malam ganjil bergeser bila awal Ramadan Anda berbeda.</string>
+    <string name="zakat_row">Zakat fitrah</string>
+    <string name="zakat_row_summary">Hadis tentang zakat fitrah</string>
+    <string name="eid_guide">Panduan hari raya</string>
 
     <!-- Share -->
     <string name="share_dua">Bagikan doa</string>
