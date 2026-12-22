@@ -21,22 +21,19 @@ must be true of the released app. On-screen text says "shalat", the narrator say
 
 ## Voice
 
-- VoxCPM2 (Apache-2.0, https://huggingface.co/openbmb/VoxCPM2), run on the CPU, `voxcpm` 2.0.3
-  with **torch 2.9** (newer torch fails on import). About 7 s of work per second of speech.
-- The owner chose "Pakde, take 2": `voice/pakde.flac` is the reference to clone from, never a real
-  person. Its transcript is `T` in `record.py`.
-- Record whole passages, not single lines: single lines sound like a list. In a work folder with
-  `voice/*`, `./model` (VoxCPM2) and `./wh` (Whisper medium): `record.py` records and transcribes
-  the passages of `script.py` (`record.py 4,5 2` = more takes of passage 2; passage 6 is the
-  closing line alone), list the chosen takes in `pick.json`, `mix.py` splits them at pauses, places
-  them on the scenes and ducks the effects (needs `s2.wav` one folder up), `check.py` transcribes
-  the result.
-- Write "sholat" in the script. The hard words are "Adwam" (heard as "Aduam") and "Dzikir" at the
-  start of a sentence (heard as "Jikir"): check them in every take.
-- Captions must say the voice is AI ("Narasi dibuat dengan suara AI"): the model's authors ask it.
-- `narration.opus` is the finished track (voice, taps and whooshes, 99.5 s) for the copy the owner
-  approved on 22 Dec 2026; `encode.sh` puts it in both films. `takes/` holds the takes in
-  `pick.json`; to mix again, convert them to 48 kHz WAV in `pp/`.
+- The film uses the owner's ElevenLabs recording of the whole script (23 Dec 2026):
+  `voice/elevenlabs.flac`. `cuts.json` holds where each sentence starts and ends in it, `script.py`
+  the sentences with their scene times. `mix.py` places them on the scenes and ducks the effects
+  (needs `s2.wav` one folder up); `check.py` transcribes the result (needs `./wh`, Whisper medium).
+- New recording: one file, voice only, with a pause between sentences; put it in `cuts.json` with
+  its new times (silences, checked with Whisper) and run `mix.py`.
+- `narration.opus` is the finished track (voice, taps and whooshes, 99.5 s); `encode.sh` puts it in
+  both films. For a new voice the picture need not be rendered again.
+- Write "sholat" in the script. "Adwam" is the hard word: check it in every recording.
+- Captions must say the voice is AI ("Narasi dibuat dengan suara AI").
+- Before that the voice was "Pakde" (VoxCPM2, https://huggingface.co/openbmb/VoxCPM2, on the CPU,
+  `voxcpm` 2.0.3 with **torch 2.9**): the owner found its "ya?" in the first line unnatural.
+  `record.py` with `pakde.flac` still records it; its takes are in git history (#458).
 
 ## Tried and dropped
 
