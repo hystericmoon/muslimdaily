@@ -11,21 +11,14 @@ Last updated: 23 Dec 2026 (1.37.0 released with the Ramadan features and masjid 
 
 ## In flight
 
-- **Masjid art (owner, Dec)**: shipped in 1.37.0 (#460).
-  - Owner's choices: fluted glass; six shapes (nested arch, ogee, eight-point star, arcade, Madinah striped arch, Makkah gate); umbrellas dropped; squarish; smooth light-to-dark gradient; dark mode at the calmer "Softer" strength (the first was too strong). Kaaba and Green Dome left out on purpose, out of respect.
-  - Settings > Tampilan > Gambar masjid (owner asked for places, all colours and monochrome): shape; places (Today off by default, Ramadan card and shared images on; welcome screen always); colour (follows the app theme, or any of the 16 seeded themes); light gold or same colour.
-  - Drawn in code (`design/.../art/`), no image files; hidden at large font scale (Today, Ramadan card, welcome screen); decorative for TalkBack; backed up by the generic settings export (no `BackupRepository` or database change).
-  - Mock-up (private to the owner): https://claude.ai/artifact/4k2G8NowsNgQk54ZnH9PCf. New screenshots 392 to 395; next free number 396.
-- **Ramadan plan: owner chose 1B, 2B, Full (22 Dec)**: https://claude.ai/artifact/XHDVg7z9nwfi2U3TWon8gc. Today reshapes in Ramadan plus a Ramadan page; sourced cards at the right moment plus a library; full month scope. Releases: 1.34.2 by 10 Jan (dates), 1.35.0 by 18 Jan (countdown, missed fasts, Qur'an plan), 1.36.0 by 1 Feb (Ramadan Today, reminders, guide, widget), 1.37.0 by 20 Feb (last ten nights, Eid, Shawwal). Still ask before each release, before content ships, and before merging saved-data changes. Not in scope: full-screen alarm, zakat calculator, imsakiyah poster with a mosque name.
-  - **Rules for the build**: calculated dates and countdowns are labelled estimates; ask what the isbat announced, never a personal Eid date; no "forbidden" until it is answered; "Dzahabazh zhama'u" is said after breaking the fast; Qur'an plan is optional help, not a sunnah; zakat al-fitr is food; no imsak; no reward claims of our own.
-  - **1.35.0, 1.36.0 and 1.37.0 shipped together as 1.37.0 on 23 Dec** (#452 to #455, content_version 64). What each holds, the grades and what was left out: history, "Ramadan 1.34.2 to 1.37.0".
-  - If a publisher objects to the English of `eid_02` (Bulugh al-Maram), blank its `translation_en`. The seven newest texts have no audio.
+- **After 1.37.0 (23 Dec)**: nothing half-built. Phone checks to ask the owner for: masjid art in dark mode, monochrome above all (faint on purpose, the "Softer" strength; if too faint, `DARK_OPACITY` in `design/.../art/MasjidArt.kt`); the update installs over 1.34.2 with data kept. Next free screenshot number: 396.
+- **Ramadan (1 Ramadan is 8 Feb 2027 by the app's calculation)**: rules for any change: dates and countdowns are labelled estimates; ask what the isbat announced, never a personal Eid date; zakat al-fitr is food; no imsak; no reward claims of our own. Plan, grades, what was left out, and the masjid art decisions: history, "Ramadan 1.34.2 to 1.37.0" and "Masjid art".
 
 - **Promo film (22 Dec)**: re-made with the copy the owner approved (opening A, closing A); since 23 Dec with the owner's own ElevenLabs recording instead of Pakde's voice; vertical and widescreen, sent to the owner in the session; not in git. How to re-render: `tools/promo_film/README.md`; captions: `captions.md` there.
   - Can be posted now that 1.37.0 is out; the caption keeps "Narasi dibuat dengan suara AI". Offered: English version, square cut.
   - Copy style the owner approved: `alvinindra/bahasa-skills` (MIT), read but not installed; the owner decides. It also turned up in the app: "Bangun" for "build" in the memorise steps (`memorize_step_build`, `memorize_build_start`; "Ulangi" or "Susun" reads better) and "Jadwal salat" on the month poster where the app writes "shalat". Not fixed yet.
 
-- **1.37.0 is the latest release** (versionCode 83). Not checked on a phone after release: look at the masjid art in dark mode (faint on purpose, "Softer"). Sideload key is live; local A55 builds must be re-signed by the owner with `tools/sign_sideload.sh` (`docs/release.md`, "Sideload signing key"). Owner decisions: minSdk stays 26; do NOT shrink audio; glass on slow phones may fall back; TalkBack low priority.
+- **1.37.0 is the latest release** (versionCode 83). Not checked on a phone after release. Sideload key is live; local A55 builds must be re-signed by the owner with `tools/sign_sideload.sh` (`docs/release.md`, "Sideload signing key"). Owner decisions: minSdk stays 26; do NOT shrink audio; glass on slow phones may fall back; TalkBack low priority.
   - **Update check NOT done** on the family phone still on 1.31.0 (not the Redmi): confirm the automatic update message appears and the update installs with data kept.
   - Notifying users: no server, so no push. Offered: a background update check with a phone notification (1.34.0+ only); not decided.
 - **The local Mac folder is gone (owner, 18 Dec)**. Everything lives on GitHub. Audio-check tools: `tools/sound_check/` (whisper.cpp program `hear.cpp`, needs a build and the model; see its README). Dua audit CSVs: `docs/dua-audit-2026-12/`.
@@ -42,7 +35,8 @@ Last updated: 23 Dec 2026 (1.37.0 released with the Ramadan features and masjid 
 
 1. Family phone on 1.31.0: update message and update to 1.37.0 with data kept.
 2. If the owner wants it: background update check with a notification (Opus for the plan).
-3. Next glass tuning; old phone checks as the owner brings them.
+3. Small copy fixes (Sonnet, offered, not chosen yet): "Bangun" in the memorise steps, "salat" on the month poster (see Promo film).
+4. Next glass tuning; old phone checks as the owner brings them.
 
 ## Waiting on the owner
 
@@ -60,7 +54,7 @@ Not to do: the Wear OS app (owner, 31 Oct); an iPhone/iPad version (owner, 22 De
 - Work on Adwam only (owner, 31 Oct). Clearing routine: the `session-clear` skill. CI details (#350): history.
 - **Orchestration (owner, 12 Dec)**: the main session only plans, briefs, reviews, merges and reports; Sonnet and Haiku sub-agents execute; Opus steps in only for a bug Sonnet can't solve.
 - **Screenshots**: CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR (`115-whats-new-font200` sometimes records blank, 9 KB: restore the old one). Push nothing to the branch while CI runs (pull first).
-- Last session: cloud, 18 to 22 Dec (session_01W2ZFMsFLyhveJYKUstp4CY): release 1.34.2, #449 to #458, the promo film. Before: cloud, 18 Dec: #436-#442 and release 1.34.1;  local Mac, 17-18 Dec, #423-#434 and 1.34.0. Older: history, "Sessions (archive)".
+- Last session: cloud, 18 to 23 Dec (session_01W2ZFMsFLyhveJYKUstp4CY): releases 1.34.2 and 1.37.0, #449 to #461, the promo film, the masjid art. Before: cloud, 18 Dec: #436-#442 and release 1.34.1;  local Mac, 17-18 Dec, #423-#434 and 1.34.0. Older: history, "Sessions (archive)".
 
 ## Session setup (cloud)
 
