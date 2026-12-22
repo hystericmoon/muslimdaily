@@ -29,7 +29,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.time.LocalDateTime
+import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Locale
 import kotlin.time.Duration.Companion.minutes
@@ -86,7 +86,16 @@ class WidgetFitTest {
         assertTrue("${problems.size} problems:\n" + problems.distinct().take(60).joinToString("\n"), problems.isEmpty())
     }
 
-    private suspend fun check(case: Case): List<String> {
+    /** 14 Ramadan 1448: the extra iftar line must fit too, in both languages. */
+    @Test fun ramadan() = runTest(timeout = 5.minutes) {
+        val problems = mutableListOf<String>()
+        for (locale in listOf(Locale.forLanguageTag("id-ID"), Locale.ENGLISH)) for (h in listOf(8, 13, 16, 21)) for (w in widths) for (ht in heights) {
+            problems += check(Case(locale, true, h, 0, DpSize(w.dp, ht.dp), 1.3f), LocalDate.of(2027, 2, 21))
+        }
+        assertTrue("${problems.size} problems:\n" + problems.distinct().take(60).joinToString("\n"), problems.isEmpty())
+    }
+
+    private suspend fun check(case: Case, date: LocalDate = LocalDate.of(2026, 10, 23)): List<String> {
         Locale.setDefault(case.locale)
         val base = ApplicationProvider.getApplicationContext<Context>()
         val config = Configuration(base.resources.configuration).apply {
@@ -94,7 +103,7 @@ class WidgetFitTest {
             fontScale = case.fontScale
         }
         val context = base.createConfigurationContext(config)
-        val now = LocalDateTime.of(2026, 10, 23, case.hour, case.minute).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
+        val now = date.atTime(case.hour, case.minute).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
         val data = WidgetData(WidgetModels.at(now, TodayPreviewData.settings, PrayerCalculator()), TimeFormatter(case.is24), now, liveClock = false)
         val model = data.model!!
         val text = WidgetText(context, model, data.time, now)
@@ -103,7 +112,7 @@ class WidgetFitTest {
         val whole = (model.slots.map { text.time(it.time) } + model.slots.map { clockDigits(text.time(it.time)) } + model.slots.map { text.name(it.slot) } +
             listOf(text.nextNameLong, text.countdown, text.countdownShort, clockDigits(text.time(model.track.stops.first().time)), text.now, text.hijriShort, text.hijriLong, text.dateNarrow) +
             listOf(clock, clockDigits(clock), now.atZone(model.zone).let { "%02d".format(it.hour) }, now.atZone(model.zone).let { "${(it.hour + 11) % 12 + 1}" }, now.atZone(model.zone).let { "%02d".format(it.minute) }, text.target(false), text.untilTarget(true).toString(), text.untilTarget(false).toString()) +
-            listOfNotNull(text.fast)).toSet()
+            listOfNotNull(text.fast, text.iftarIn, text.iftarInShort)).toSet()
 
         val footer = setOfNotNull(text.fast, text.now.toString())
         val views = Fake(data).compose(context, size = case.size)

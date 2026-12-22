@@ -1,5 +1,7 @@
 package id.haho.muslimdaily.feature.timetable
 
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.translate
@@ -159,7 +161,13 @@ class TimetableViewModel @Inject constructor(
 }
 
 @Composable
-fun TimetableRoute(onBack: () -> Unit, onOpenLocation: () -> Unit, viewModel: TimetableViewModel = hiltViewModel()) {
+fun TimetableRoute(onBack: () -> Unit, onOpenLocation: () -> Unit, ramadan: Boolean = false, viewModel: TimetableViewModel = hiltViewModel()) {
+    // Opened from the Ramadan screen: starts on the Ramadan view once, then the reader's choice stays.
+    var started by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (ramadan && !started) viewModel.setMode(TimetableMode.RAMADAN)
+        started = true
+    }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()

@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.settings
 
+import androidx.annotation.StringRes
 import id.haho.design.glass.GlassOutlinedButton
 import id.haho.design.theme.SquircleShape
 import id.haho.design.component.isLargeFontScale
@@ -160,7 +161,7 @@ fun RemindersRoute(onBack: () -> Unit, viewModel: RemindersViewModel = hiltViewM
     }
 }
 
-private val GROUPS = listOf("adhan", "adhkar", "glance", "other")
+private val GROUPS = listOf("adhan", "adhkar", "ramadan", "glance", "other")
 private const val PROMPT_SETTLE_MS = 500L
 
 private val TimeFormat get() = DateTimeFormatter.ofPattern(clockPattern(true), AppLocale)
@@ -280,6 +281,34 @@ fun RemindersContent(
                     )
                 }
                 if (r.eveningAdhkar) row { OffsetStepper(r.eveningOffsetMinutes) { v -> update { remEveningOffset = v } } }
+            }
+        }
+        item(key = "ramadan") {
+            val update = inGroup("ramadan")
+            SettingsSection(stringResource(R.string.ramadan_page_title), titleModifier = titleFocus("ramadan")) {
+                row {
+                    SwitchRow(
+                        title = stringResource(R.string.reminders_suhur_title),
+                        summary = stringResource(R.string.reminders_suhur_summary, r.suhurMinutes),
+                        checked = r.suhur,
+                        onCheckedChange = { v -> update { remSuhur = v } },
+                        icon = R.drawable.ic_bedtime,
+                    )
+                }
+                if (r.suhur) row { MinutesStepper(R.string.reminders_suhur_lead, r.suhurMinutes, 15, 180, 15) { v -> update { remSuhurMinutes = v } } }
+                row {
+                    SwitchRow(
+                        title = stringResource(R.string.reminders_iftar_title),
+                        summary = stringResource(R.string.reminders_iftar_summary, r.iftarMinutes),
+                        checked = r.iftar,
+                        onCheckedChange = { v -> update { remIftar = v } },
+                        icon = R.drawable.ic_restaurant,
+                    )
+                }
+                if (r.iftar) row { MinutesStepper(R.string.reminders_iftar_lead, r.iftarMinutes, 5, 60, 5) { v -> update { remIftarMinutes = v } } }
+                row {
+                    InfoNote(stringResource(R.string.reminders_ramadan_note), Modifier.padding(HahoTheme.dimens.screenGutter))
+                }
             }
         }
         item(key = "glance") {
@@ -454,6 +483,21 @@ private fun SilenceStepper(value: Int, onChange: (Int) -> Unit) {
         incrementDescription = stringResource(R.string.settings_increase, title),
         canDecrement = value > 5,
         canIncrement = value < 60,
+    )
+}
+
+@Composable
+private fun MinutesStepper(@StringRes label: Int, value: Int, min: Int, max: Int, step: Int, onChange: (Int) -> Unit) {
+    val title = stringResource(label)
+    StepperRow(
+        title = title,
+        valueText = stringResource(R.string.settings_minutes, value),
+        onDecrement = { onChange((value - step).coerceIn(min, max)) },
+        onIncrement = { onChange((value + step).coerceIn(min, max)) },
+        decrementDescription = stringResource(R.string.settings_decrease, title),
+        incrementDescription = stringResource(R.string.settings_increase, title),
+        canDecrement = value > min,
+        canIncrement = value < max,
     )
 }
 

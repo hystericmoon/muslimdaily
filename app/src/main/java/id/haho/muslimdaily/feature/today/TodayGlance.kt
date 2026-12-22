@@ -38,6 +38,7 @@ import id.haho.muslimdaily.R
 import id.haho.muslimdaily.data.routine.Routine
 import id.haho.muslimdaily.core.model.PrayerTimeSlot
 import id.haho.muslimdaily.feature.ramadan.RamadanCountdownRow
+import id.haho.muslimdaily.feature.ramadan.RamadanPageRow
 import id.haho.muslimdaily.feature.routines.RoutinesCard
 import id.haho.design.component.InfoNote
 import id.haho.design.component.SectionHeader
@@ -63,18 +64,33 @@ internal fun LazyListScope.glanceItems(
     item(key = "settings") {
         TodayTopBar(actions.onOpenSettings, Modifier.padding(top = HahoTheme.spacing.sm))
     }
-    item(key = "dates") {
-        DateIsland(data, actions.onOpenCalendar, card.enterReveal(0).focusRequester(headerFocus).focusable())
+    val ramadan = data.ramadan
+    if (ramadan == null) {
+        item(key = "dates") {
+            DateIsland(data, actions.onOpenCalendar, card.enterReveal(0).focusRequester(headerFocus).focusable())
+        }
+    } else {
+        // In Ramadan sahur and iftar come first; the date becomes one line above them.
+        item(key = "dates") {
+            RamadanDateLine(data, actions.onOpenCalendar, card.focusRequester(headerFocus).focusable())
+        }
+        item(key = "ramadan") { RamadanHero(ramadan, data, card.enterReveal(0)) }
+        if (ramadan.awaited) data.hijriCheck?.let { c ->
+            item(key = "hijri") { HijriCheckCard(c, actions.onAnswerHijri, card.enterReveal(0)) }
+        }
+        item(key = "ramadan-line") {
+            RamadanDayLine(ramadan, data, { actions.onOpenEvent("iftar") }, card.enterReveal(0))
+        }
     }
     item(key = "now-next") {
         IslandPair(
             card.enterReveal(0),
             first = { NowIsland(data, it) },
-            second = { NextIsland(data, actions.onOpenSchedule, it) },
+            second = { NextIsland(data, actions.onOpenSchedule, it, emphasized = ramadan == null) },
         )
     }
-    data.ramadan?.let { r ->
-        item(key = "ramadan") { RamadanCardView(r, data, { actions.onOpenEvent("iftar") }, card.enterReveal(1)) }
+    if (ramadan != null) {
+        item(key = "ramadan-page") { RamadanPageRow(actions.onOpenRamadan, card.enterReveal(1)) }
     }
     data.countdown?.let { c ->
         item(key = "ramadan-countdown") { RamadanCountdownRow(c, actions.onOpenRamadan, card.enterReveal(1)) }
@@ -91,7 +107,7 @@ internal fun LazyListScope.glanceItems(
     data.fasting?.let { fasting ->
         item(key = "fasting") { FastingRow(fasting, actions.onOpenFasting, card.enterReveal(1)) }
     }
-    data.hijriCheck?.let { c ->
+    if (ramadan?.awaited != true) data.hijriCheck?.let { c ->
         item(key = "hijri") { HijriCheckCard(c, actions.onAnswerHijri, card.enterReveal(1)) }
     }
     data.travelSuggestionKm?.let { km ->

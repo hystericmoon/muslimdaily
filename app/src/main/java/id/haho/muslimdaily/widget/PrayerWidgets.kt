@@ -105,7 +105,7 @@ private fun corner(context: Context): Dp = 28.dp
 private fun scale(context: Context) = min(context.resources.displayMetrics.density, 2f)
 
 /** The words the widget shows, in the app's language. */
-internal class WidgetText(private val context: Context, private val model: WidgetModel, private val clock: TimeFormatter, now: Instant = Instant.now(), private val precise: Boolean = true, private val ink: WidgetInk = WidgetInk.Light) {
+internal class WidgetText(private val context: Context, private val model: WidgetModel, private val clock: TimeFormatter, private val at0: Instant = Instant.now(), private val precise: Boolean = true, private val ink: WidgetInk = WidgetInk.Light) {
     private fun s(id: Int, vararg args: Any) = context.getString(id, *args)
     private fun day(pattern: String): String = DateTimeFormatter.ofPattern(pattern, AppLocale).format(model.today)
     private val month = context.resources.getStringArray(R.array.hijri_months)[(model.todayHijri.month - 1).coerceIn(0, 11)]
@@ -144,10 +144,11 @@ internal class WidgetText(private val context: Context, private val model: Widge
      * prayer comes in). Rounded to ten minutes and marked "±" when the widget can't redraw each
      * minute (see [WidgetTicker]).
      */
-    private val minutes: Long = Duration.between(now, model.next.time).let { d -> (d.seconds + 59) / 60 }.coerceAtLeast(0).let { m ->
+    private fun minutesTo(at: Instant): Long = Duration.between(at0, at).let { d -> (d.seconds + 59) / 60 }.coerceAtLeast(0).let { m ->
         if (precise) m else ((m + 5) / 10 * 10).coerceAtLeast(10)
     }
-    private fun span(hm: Int, h: Int, m: Int): String {
+    private fun span(hm: Int, h: Int, m: Int, to: Instant = model.next.time): String {
+        val minutes = minutesTo(to)
         val text = when {
             minutes >= 60 && minutes % 60 == 0L -> s(h, minutes / 60)
             minutes >= 60 -> s(hm, minutes / 60, minutes % 60)
@@ -174,6 +175,11 @@ internal class WidgetText(private val context: Context, private val model: Widge
         if (i >= 0) setSpan(ForegroundColorSpan(ink.accent), i, i + part.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
     }
 
+    /** "Berbuka 5 jam 18 menit lagi", in Ramadan while another prayer comes before Maghrib. */
+    private val iftarAt: Instant? = model.now.takeIf { it.kind == NowKind.IFTAR }?.until
+    val iftarIn: String? = iftarAt?.let { s(R.string.widget_now_iftar_in, span(R.string.widget_in_hm, R.string.widget_in_h, R.string.widget_in_m, it)) }
+    val iftarInShort: String? = iftarAt?.let { s(R.string.widget_now_iftar_in, span(R.string.widget_in_hm_short, R.string.widget_in_h_short, R.string.widget_in_m_short, it)) }
+
     val now: String = model.now.let { line ->
         val until = line.until?.let { time(it) }
         when (line.kind) {
@@ -184,16 +190,18 @@ internal class WidgetText(private val context: Context, private val model: Widge
             NowKind.EVENING_ADHKAR -> s(R.string.window_evening_adhkar)
             NowKind.MAGHRIB -> s(R.string.widget_now_prayer, s(R.string.prayer_maghrib))
             NowKind.WITR -> s(R.string.window_witr)
+            NowKind.SUHUR -> s(R.string.widget_now_suhur)
+            NowKind.IFTAR -> iftarIn ?: s(R.string.widget_now_iftar)
         }
     }
 
     @DrawableRes
     val nowIcon: Int = when (model.now.kind) {
-        NowKind.FAJR_ENDS, NowKind.MAGHRIB -> R.drawable.ic_wb_twilight
+        NowKind.FAJR_ENDS, NowKind.MAGHRIB, NowKind.IFTAR -> R.drawable.ic_wb_twilight
         NowKind.PROHIBITED -> R.drawable.ic_block
         NowKind.DUHA, NowKind.DHUHR -> R.drawable.ic_wb_sunny
         NowKind.EVENING_ADHKAR -> R.drawable.ic_menu_book
-        NowKind.WITR -> R.drawable.ic_nightlight
+        NowKind.WITR, NowKind.SUHUR -> R.drawable.ic_nightlight
     }
 
     val fast: String? = model.fastTomorrow?.let { s(R.string.widget_fast_tomorrow, s(it.labelRes())) }

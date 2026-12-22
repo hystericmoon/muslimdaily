@@ -10,6 +10,7 @@ import id.haho.muslimdaily.domain.fasting.FastingCalendar
 import id.haho.muslimdaily.domain.fasting.IslamicDates
 import id.haho.muslimdaily.domain.prayer.PrayerCalculator
 import id.haho.muslimdaily.domain.prayer.PrayerSchedule
+import id.haho.muslimdaily.domain.ramadan.RamadanPrep
 import java.time.DayOfWeek
 import java.time.Duration
 import java.time.Instant
@@ -30,6 +31,12 @@ enum class ReminderType(val requestCode: Int) {
 
     /** The evening before an Islamic date. */
     ISLAMIC_DATE(25),
+
+    /** Ramadan only: minutes before sahur ends (Subuh), with an alarm sound. */
+    SUHUR(26),
+
+    /** Ramadan only: minutes before Maghrib. */
+    IFTAR(27),
 
     /** Not a notification: Do Not Disturb (alarms only) from a prayer's time, and back after N minutes. */
     SILENCE_START(23), SILENCE_END(24),
@@ -100,6 +107,14 @@ object ReminderPlanner {
                     .filter { it.isAfter(now) }
                     .minOrNull()
                     ?.let { result += PlannedReminder(ReminderType.PRE_PRAYER, it) }
+            }
+            fun inRamadan(pick: (PrayerSchedule) -> Instant): Instant? =
+                schedules.filter { RamadanPrep.day(it.date, settings.hijri) != null }.map(pick).firstOrNull { it.isAfter(now) }
+            if (r.suhur) {
+                inRamadan { it.fajr.minus(Duration.ofMinutes(r.suhurMinutes.toLong())) }?.let { result += PlannedReminder(ReminderType.SUHUR, it) }
+            }
+            if (r.iftar) {
+                inRamadan { it.maghrib.minus(Duration.ofMinutes(r.iftarMinutes.toLong())) }?.let { result += PlannedReminder(ReminderType.IFTAR, it) }
             }
             if (r.silence) {
                 val length = Duration.ofMinutes(r.silenceMinutes.toLong())

@@ -353,6 +353,8 @@ private fun typeLabel(context: Context, type: ReminderType): String = type.praye
             ReminderType.PRE_PRAYER -> R.string.diag_type_pre_prayer
             ReminderType.FASTING -> R.string.diag_type_fasting
             ReminderType.ISLAMIC_DATE -> R.string.diag_type_islamic
+            ReminderType.SUHUR -> R.string.reminders_suhur_title
+            ReminderType.IFTAR -> R.string.reminders_iftar_title
             else -> R.string.diag_type_other
         },
     )

@@ -50,7 +50,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.foundation.background
 import androidx.compose.ui.draw.clip
-import java.time.Duration
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import id.haho.design.glass.GlassButtonSize
@@ -62,7 +61,6 @@ import id.haho.design.component.EmptyState
 import id.haho.muslimdaily.core.designsystem.component.bidiIsolate
 import id.haho.design.component.SectionHeader
 import id.haho.design.theme.HahoTheme
-import id.haho.muslimdaily.core.ui.durationLabel
 import id.haho.muslimdaily.core.ui.rememberTimeFormatter
 
 /**
@@ -279,72 +277,6 @@ internal fun AdhkarCardView(card: AdhkarCard, data: TodayData, actions: TodayAct
                 GlassButton(onClick = { actions.onStartAdhkar(card.eventId) }) { Text(label) }
             }
         }
-    }
-}
-
-/** Ramadan: day N, when suhur ends and when to break the fast, with a countdown to the next. */
-@Composable
-internal fun RamadanCardView(r: RamadanCard, data: TodayData, onIftarDua: () -> Unit, modifier: Modifier = Modifier) {
-    val time = rememberTimeFormatter()
-    val suhur = r.suhurNow(data.now)
-    GlassCard(modifier.fillMaxWidth()) {
-        Column(Modifier.padding(HahoTheme.dimens.cardPadding), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-                Icon(painterResource(R.drawable.ic_dark_mode), null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(HahoTheme.dimens.icon))
-                Text(
-                    if (r.awaited) stringResource(R.string.ramadan_day_awaited) else stringResource(R.string.ramadan_day, r.day),
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.semantics { heading() },
-                )
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
-                RamadanTime(stringResource(R.string.ramadan_suhur), time.format(r.suhurEnds, data.zone), active = suhur, Modifier.weight(1f))
-                RamadanTime(stringResource(R.string.ramadan_iftar), time.format(r.iftar, data.zone), active = !suhur, Modifier.weight(1f))
-            }
-            val left = Duration.between(data.now, if (suhur) r.suhurEnds else r.iftar)
-            Text(
-                stringResource(if (suhur) R.string.ramadan_suhur_left else R.string.ramadan_iftar_left, durationLabel(left)),
-                style = MaterialTheme.typography.titleMedium,
-            )
-            if (r.awaited) {
-                Text(
-                    stringResource(R.string.ramadan_awaited),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            GlassTonalButton(onClick = onIftarDua) {
-                Icon(painterResource(R.drawable.ic_restaurant), null, Modifier.size(textIconSize()))
-                Spacer(Modifier.width(HahoTheme.spacing.sm))
-                Text(stringResource(R.string.ramadan_iftar_dua))
-            }
-        }
-    }
-}
-
-/** Suhur or iftar. The one that is next carries a filled `tertiary` dot and bold text; no fill behind it. */
-@Composable
-private fun RamadanTime(label: String, clock: String, active: Boolean, modifier: Modifier = Modifier) {
-    Column(
-        modifier
-            .padding(vertical = HahoTheme.spacing.xs)
-            .semantics(mergeDescendants = true) {},
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
-            if (active) Box(Modifier.size(10.dp).background(MaterialTheme.colorScheme.tertiary, CircleShape))
-            Text(
-                label,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = if (active) FontWeight.Bold else null,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        Text(
-            clock,
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = if (active) FontWeight.Bold else null,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
     }
 }
 

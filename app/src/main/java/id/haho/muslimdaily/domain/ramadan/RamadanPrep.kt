@@ -9,6 +9,12 @@ import java.time.temporal.ChronoUnit
 /** Days until 1 Ramadan. [estimated]: its start has not been announced to the app yet. */
 data class RamadanCountdown(val year: Int, val start: LocalDate, val days: Int, val estimated: Boolean)
 
+/**
+ * One day of Ramadan. [awaited]: the 30th while the start of Shawwal is not announced yet.
+ * [estimated]: the start of this Ramadan has not been announced to the app.
+ */
+data class RamadanDay(val number: Int, val awaited: Boolean, val estimated: Boolean)
+
 /** What is left of one reading of the mushaf, spread over the days left of Ramadan. */
 data class QuranPace(val pagesLeft: Int, val daysLeft: Int) {
     val perDay: Int get() = (pagesLeft + daysLeft - 1) / daysLeft
@@ -32,6 +38,16 @@ object RamadanPrep {
         val yesterday = HijriCalendar.of(today.minusDays(1), hijri)
         if (yesterday.month == RAMADAN && HijriCalendar.awaitingEid(today, hijri)) return yesterday.year
         return if (h.month <= RAMADAN) h.year else h.year + 1
+    }
+
+    /** The Ramadan day [date] is, or null outside the month. */
+    fun day(date: LocalDate, hijri: HijriConfig): RamadanDay? {
+        val h = HijriCalendar.of(date, hijri)
+        val yesterday = HijriCalendar.of(date.minusDays(1), hijri)
+        val awaited = yesterday.month == RAMADAN && yesterday.day == 29 && HijriCalendar.awaitingEid(date, hijri)
+        if (h.month != RAMADAN && !awaited) return null
+        val year = if (awaited) yesterday.year else h.year
+        return RamadanDay(if (awaited) 30 else h.day, awaited, estimated = HijriMonth(year, RAMADAN) !in hijri.starts)
     }
 
     /** Null once Ramadan has begun; always counts to the next one otherwise. */

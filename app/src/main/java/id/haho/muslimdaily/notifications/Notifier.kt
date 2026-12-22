@@ -1,5 +1,9 @@
 package id.haho.muslimdaily.notifications
 
+import id.haho.muslimdaily.domain.ramadan.RamadanDay
+import android.provider.Settings
+import android.media.RingtoneManager
+import android.media.AudioAttributes
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -49,6 +53,16 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
                 NotificationChannel(CHANNEL_PRE_PRAYER, context.getString(R.string.channel_pre_prayer), NotificationManager.IMPORTANCE_HIGH).apply {
                     description = context.getString(R.string.channel_pre_prayer_desc)
                 },
+                NotificationChannel(CHANNEL_SUHUR, context.getString(R.string.channel_suhur), NotificationManager.IMPORTANCE_HIGH).apply {
+                    description = context.getString(R.string.channel_suhur_desc)
+                    // The phone's own alarm sound on the alarm volume, so it is heard with the ringer off.
+                    val alarm = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM) ?: Settings.System.DEFAULT_ALARM_ALERT_URI
+                    setSound(alarm, AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
+                    enableVibration(true)
+                },
+                NotificationChannel(CHANNEL_IFTAR, context.getString(R.string.channel_iftar), NotificationManager.IMPORTANCE_HIGH).apply {
+                    description = context.getString(R.string.channel_iftar_desc)
+                },
                 NotificationChannel(CHANNEL_NEXT_PRAYER, context.getString(R.string.channel_next_prayer), NotificationManager.IMPORTANCE_LOW).apply {
                     description = context.getString(R.string.channel_next_prayer_desc)
                     setShowBadge(false)
@@ -94,6 +108,26 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
             else -> return
         }
         post(type.requestCode, CHANNEL_REMINDERS, context.getString(title), text, destination)
+    }
+
+    /** Sahur ends, or iftar comes, in [minutes]. While the date is not announced, the text says so. */
+    fun ramadan(type: ReminderType, at: Instant, zone: ZoneId, minutes: Int, day: RamadanDay, is24Hour: Boolean) {
+        val suhur = type == ReminderType.SUHUR
+        val clock = TimeFormatter(is24Hour).format(at, zone)
+        val text = context.getString(if (suhur) R.string.notif_suhur_text else R.string.notif_iftar_text, clock)
+        val unsure = day.awaited || (day.number == 1 && day.estimated)
+        post(
+            id = type.requestCode,
+            channel = if (suhur) CHANNEL_SUHUR else CHANNEL_IFTAR,
+            title = context.getString(if (suhur) R.string.notif_suhur_title else R.string.notif_iftar_title, durationText(minutes)),
+            text = if (unsure) text + " " + context.getString(R.string.ramadan_awaited) else text,
+            destination = Destination.TODAY,
+        )
+    }
+
+    private fun durationText(minutes: Int): String = when {
+        minutes > 60 -> context.getString(R.string.duration_hours_minutes, minutes / 60, minutes % 60)
+        else -> context.resources.getQuantityString(R.plurals.duration_minutes, minutes, minutes)
     }
 
     /** "Dzuhur in 10 minutes" with a tap through to the nearby-mosque list. */
@@ -169,7 +203,7 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setContentIntent(open)
             .setAutoCancel(true)
-            .setCategory(if (channel == CHANNEL_ADHAN || channel == CHANNEL_ADHAN_SILENT) NotificationCompat.CATEGORY_ALARM else NotificationCompat.CATEGORY_REMINDER)
+            .setCategory(if (channel == CHANNEL_ADHAN || channel == CHANNEL_ADHAN_SILENT || channel == CHANNEL_SUHUR) NotificationCompat.CATEGORY_ALARM else NotificationCompat.CATEGORY_REMINDER)
             .build()
         try {
             NotificationManagerCompat.from(context).notify(id, notification)
@@ -184,6 +218,8 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
         const val CHANNEL_REMINDERS = "reminders"
         const val CHANNEL_PRE_PRAYER = "pre_prayer"
         const val CHANNEL_NEXT_PRAYER = "next_prayer"
+        const val CHANNEL_SUHUR = "suhur"
+        const val CHANNEL_IFTAR = "iftar"
         /** Channel of the removed island (1.30.0); deleted on startup so it leaves the system settings. */
         private const val REMOVED_CHANNEL_ISLAND = "island"
         private const val ID_NEXT_PRAYER = 100

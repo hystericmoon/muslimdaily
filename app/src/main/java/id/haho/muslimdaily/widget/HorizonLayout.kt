@@ -154,6 +154,15 @@ internal fun Layout.Horizon(columns: Int, rows: Int) {
             labels += ArcLabel(txt, colorOf(i), x, horizonY + 6f)
             placed += Box2(x, horizonY + 6f, x + lw, horizonY + 6f + lh)
         }
+        // Ramadan: the time to iftar between the ends, in its short form or not at all when it doesn't fit.
+        listOfNotNull(t.iftarIn, t.iftarInShort).firstOrNull { txt ->
+            val half = (fit.width(txt, labelSp) + 4f) / 2f
+            w / 2f - half >= placed[0].r + 8f && w / 2f + half <= placed[1].l - 8f
+        }?.let { txt ->
+            val lw = fit.width(txt, labelSp) + 4f
+            labels += ArcLabel(txt, OnSky, w / 2f - lw / 2f, horizonY + 6f)
+            placed += Box2(w / 2f - lw / 2f, horizonY + 6f, w / 2f + lw / 2f, horizonY + 6f + lh)
+        }
         for (i in 1 until items.size - 1) {
             if (!wide && i != nextIndex) continue
             val txt = text(i, true)

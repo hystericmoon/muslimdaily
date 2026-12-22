@@ -35,6 +35,17 @@ class RemindersScreenshotTest {
     }
 
     @Test
+    fun ramadan() = captureVariants("375-settings-reminders-ramadan") {
+        RemindersContent(
+            settings = TodayPreviewData.settings.copy(reminders = ReminderSettings(suhur = true, iftar = true)),
+            permissions = PermissionState(notifications = true, exactAlarms = true),
+            onAskNotifications = {},
+            onAskExact = {},
+            update = {},
+        )
+    }
+
+    @Test
     fun audio() = captureVariants("44-settings-audio") { AudioSettingsContent(TodayPreviewData.settings) {} }
 
     /** Both permission cautions on the warm band, and the Do Not Disturb one inside the silence group. */

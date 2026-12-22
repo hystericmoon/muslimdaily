@@ -56,4 +56,26 @@ class RamadanCardTest {
         assertEquals(HijriCalendar.of(LocalDate.of(2027, 2, 22), HijriConfig()).day, r.day)
         assertTrue(r.suhurNow(d.now))
     }
+
+    @Test
+    fun `the day line runs between the two times the reader waits for`() {
+        val afternoon = data(LocalDateTime.of(2027, 2, 21, 15, 0))
+        val day = afternoon.ramadan!!
+        assertEquals(day.suhurEnds, day.from)
+        assertTrue(day.progress(afternoon.now) in 0.7f..0.95f)
+        assertTrue(day.showIftarDua)
+        val evening = data(LocalDateTime.of(2027, 2, 21, 20, 0))
+        assertEquals(day.iftar, evening.ramadan!!.from)
+        assertTrue(!evening.ramadan!!.showIftarDua)
+        // Before Subuh the night began at yesterday's Maghrib.
+        val dawn = data(LocalDateTime.of(2027, 2, 21, 3, 30))
+        assertTrue(dawn.ramadan!!.from.isBefore(dawn.now) && dawn.ramadan!!.progress(dawn.now) > 0.8f)
+    }
+
+    @Test
+    fun `on the eve of Ramadan there is no iftar dua yet`() {
+        val d = data(LocalDateTime.of(2027, 2, 7, 18, 30))
+        assertEquals(1, d.ramadan!!.day)
+        assertTrue(!d.ramadan!!.showIftarDua)
+    }
 }

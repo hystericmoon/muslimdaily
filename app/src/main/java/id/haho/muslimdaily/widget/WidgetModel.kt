@@ -11,6 +11,7 @@ import id.haho.muslimdaily.domain.prayer.NextPrayer
 import id.haho.muslimdaily.domain.prayer.PrayerCalculator
 import id.haho.muslimdaily.domain.prayer.PrayerSnapshots
 import id.haho.muslimdaily.domain.prayer.SlotTime
+import id.haho.muslimdaily.domain.ramadan.RamadanPrep
 import java.time.DayOfWeek
 import java.time.Duration
 import java.time.Instant
@@ -66,10 +67,13 @@ data class WidgetModel(
  */
 data class Track(val stops: List<SlotTime>, val progress: Float)
 
-/** The "now" line. [until] is left out when it is the next prayer's time, which the widget already shows. */
+/**
+ * The "now" line. [until] is left out when it is the next prayer's time, which the widget already
+ * shows. In Ramadan, [NowKind.IFTAR] and [NowKind.SUHUR] count down to iftar and to the end of sahur.
+ */
 data class NowLine(val kind: NowKind, val until: Instant?)
 
-enum class NowKind { FAJR_ENDS, PROHIBITED, DUHA, DHUHR, EVENING_ADHKAR, MAGHRIB, WITR }
+enum class NowKind { FAJR_ENDS, PROHIBITED, DUHA, DHUHR, EVENING_ADHKAR, MAGHRIB, WITR, SUHUR, IFTAR }
 
 object WidgetModels {
 
@@ -91,16 +95,19 @@ object WidgetModels {
         val calc = settings.calculation
         val risen = today.sunrise.plus(Duration.ofMinutes(calc.sunriseRiseMinutes.toLong()))
         val zawal = today.dhuhr.minus(Duration.ofMinutes(calc.zawalMinutes.toLong()))
+        fun fasting(d: LocalDate) = RamadanPrep.day(d, settings.hijri) != null
         val line = when {
-            now.isBefore(today.fajr) -> NowLine(NowKind.WITR, null)
+            now.isBefore(today.fajr) -> NowLine(if (fasting(date)) NowKind.SUHUR else NowKind.WITR, null)
             now.isBefore(today.sunrise) -> NowLine(NowKind.FAJR_ENDS, today.sunrise)
             now.isBefore(risen) -> NowLine(NowKind.PROHIBITED, risen)
+            fasting(date) && now.isBefore(today.asr) && !(now >= zawal && now.isBefore(today.dhuhr)) -> NowLine(NowKind.IFTAR, today.maghrib)
+            fasting(date) && now >= today.asr && now.isBefore(today.maghrib) -> NowLine(NowKind.IFTAR, null)
             now.isBefore(zawal) -> NowLine(NowKind.DUHA, zawal)
             now.isBefore(today.dhuhr) -> NowLine(NowKind.PROHIBITED, null)
             now.isBefore(today.asr) -> NowLine(NowKind.DHUHR, null)
             now.isBefore(today.maghrib) -> NowLine(NowKind.EVENING_ADHKAR, null)
             now.isBefore(today.isha) -> NowLine(NowKind.MAGHRIB, null)
-            else -> NowLine(NowKind.WITR, null)
+            else -> NowLine(if (fasting(date.plusDays(1))) NowKind.SUHUR else NowKind.WITR, null)
         }
 
         return WidgetModel(

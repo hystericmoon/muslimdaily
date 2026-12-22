@@ -541,4 +541,16 @@ class RoutineScreenshotTest {
     fun ramadanPrep() = captureVariants("373-ramadan-prep") {
         RamadanScreen(RamadanUiState(RamadanCountdown(1448, LocalDate.of(2027, 2, 8), 21, estimated = true), 6, QuranPace(412, 29), 192), RamadanActions(), onBack = {})
     }
+
+    /** Ramadan itself: no countdown, the month's page. */
+    @Test
+    fun ramadanPage() = captureVariants("374-ramadan-page") {
+        RamadanScreen(RamadanUiState(null, 0, QuranPace(412, 16), 192), RamadanActions(), onBack = {})
+    }
+
+    /** After Isya in Ramadan: counting to the end of sahur, no iftar dua. */
+    @Test
+    fun todayRamadanNight() = captureVariants("376-today-ramadan-night") {
+        TodayScreen(TodayPreviewData.ready(at = LocalDateTime.of(2027, 2, 21, 20, 30), checked = emptySet(), progress = emptyMap()), TodayActions())
+    }
 }

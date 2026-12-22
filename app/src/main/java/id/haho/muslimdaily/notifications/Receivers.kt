@@ -27,6 +27,7 @@ import java.time.Clock
 import id.haho.muslimdaily.domain.fasting.FastingCalendar
 import id.haho.muslimdaily.domain.fasting.IslamicDates
 import id.haho.muslimdaily.domain.prayer.PrayerSnapshots
+import id.haho.muslimdaily.domain.ramadan.RamadanPrep
 import id.haho.muslimdaily.feature.fasting.labelRes
 import id.haho.muslimdaily.feature.fasting.occasionLabelRes
 import id.haho.muslimdaily.widget.GlanceRefresher
@@ -100,6 +101,16 @@ class ReminderReceiver : BroadcastReceiver() {
             // A late alarm (Doze, inexact fallback) that lands after the prayer has nothing to say.
             if (minutes > s.reminders.mosqueBeforeMinutes + 5) return
             notifier.prePrayer(snapshot.next.prayer, snapshot.next.time, snapshot.zone, minutes.coerceAtMost(s.reminders.mosqueBeforeMinutes), DateFormat.is24HourFormat(context))
+            return
+        }
+        if (type == ReminderType.SUHUR || type == ReminderType.IFTAR) {
+            val day = RamadanPrep.day(today, s.hijri) ?: return
+            val schedule = location?.let { calculator.schedule(today, it.latitude, it.longitude, zone, s.calculation, it.elevation) } ?: return
+            val at = if (type == ReminderType.SUHUR) schedule.fajr else schedule.maghrib
+            // A late alarm (Doze, inexact fallback) after sahur ended or after Maghrib has nothing to say.
+            if (!now.isBefore(at)) return
+            val minutes = ((Duration.between(now, at).seconds + 59) / 60).toInt()
+            notifier.ramadan(type, at, zone, minutes, day, DateFormat.is24HourFormat(context))
             return
         }
         val prayer = type.prayer

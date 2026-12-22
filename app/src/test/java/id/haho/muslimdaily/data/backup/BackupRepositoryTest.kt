@@ -98,7 +98,7 @@ class BackupRepositoryTest {
         val place = SavedPlaceEntity("p1", "HOME", "", "Bandung", -6.9175, 107.6191, "Asia/Jakarta", 768, 0, 5L)
         db.placeDao().upsert(place)
         db.placeDao().upsert(SavedPlaceEntity("p2", "OTHER", "Rumah ibu", "Garut", -7.2, 107.9, "Asia/Jakarta", 700, 1, 6L))
-        settings.update { dhikrCount = 17; dhikrTarget = 33; hijriStarts = "1448-10=2027-03-10"; missedFasts = 6; quranPlanYear = 1448; quranPage = 192 }
+        settings.update { dhikrCount = 17; dhikrTarget = 33; hijriStarts = "1448-10=2027-03-10"; missedFasts = 6; quranPlanYear = 1448; quranPage = 192; remSuhur = true; remSuhurMinutes = 75; remIftar = true; remIftarMinutes = 20 }
 
         val text = repo.export()
         settings.restore(emptyMap())
@@ -108,6 +108,8 @@ class BackupRepositoryTest {
         assertEquals(listOf(place.id, "p2"), db.placeDao().all().map { it.id })
         assertEquals(place, db.placeDao().place("p1"))
         assertEquals(17, settings.current().dhikrCount)
+        val r = settings.current().reminders
+        assertEquals(listOf(true, 75, true, 20), listOf(r.suhur, r.suhurMinutes, r.iftar, r.iftarMinutes))
         assertEquals(33, settings.current().dhikrTarget)
         assertEquals(mapOf(HijriMonth(1448, 10) to java.time.LocalDate.of(2027, 3, 10)), settings.current().hijriStarts)
         assertEquals(listOf(6, 1448, 192), settings.current().let { listOf(it.missedFasts, it.quranPlanYear, it.quranPage) })
