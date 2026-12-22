@@ -26,6 +26,9 @@ def go(k,mode,sd):
     q=difflib.SequenceMatcher(None,n(t),n(h)).ratio();f=f'pp/{k}{mode}-{sd}.wav';sf.write(f,x,R)
     res.append(dict(k=k,mode=mode,f=f,q=round(q,3),d=round(d,2),slot=round(P[k][-1][1]-P[k][0][0],1),h=h));json.dump(res,open('pp/res.json','w'));print(k,mode,sd,round(q,3),round(d,1),res[-1]['slot'],h,round(time.time()-z),flush=True)
 def PR(y):return P_.batch_decode(M.generate(P_(y,sampling_rate=16000,return_tensors='pt').input_features.to(torch.bfloat16),language='id',task='transcribe',max_new_tokens=140),skip_special_tokens=True)[0].strip()
-for sd in (1,2):
-    for k in range(6):
-        for mode in 'ab':go(k,mode,100*sd+k)
+# record.py [seeds] [passages]: "record.py 1,2,3 0,4" records takes 1 to 3 of passages 0 and 4; passage 6 is the closing line alone
+import sys
+P.append(P[5][-1:]);A=[[int(x) for x in a.split(',')] for a in sys.argv[1:]]
+if os.path.exists('pp/res.json'):res+=json.load(open('pp/res.json'))
+for sd in (A[0] if A else (1,2,3)):
+    for k in (A[1] if len(A)>1 else range(7)):go(k,'a',100*sd+k)
