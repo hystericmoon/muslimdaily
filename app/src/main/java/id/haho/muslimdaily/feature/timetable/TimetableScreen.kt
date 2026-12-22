@@ -157,6 +157,7 @@ class TimetableViewModel @Inject constructor(
     fun setMode(m: TimetableMode) { mode.value = m }
     fun previousMonth() { month.value = month.value.minusMonths(1) }
     fun nextMonth() { month.value = month.value.plusMonths(1) }
+    suspend fun masjidArt() = settings.current().masjidArt
     suspend fun colorTheme() = settings.current().colorTheme
 }
 
@@ -193,7 +194,7 @@ fun TimetableRoute(onBack: () -> Unit, onOpenLocation: () -> Unit, ramadan: Bool
                                     menu = false
                                     scope.launch {
                                         runCatching {
-                                            TimetableShare.share(context, ready.toSheet(context), viewModel.colorTheme(), format, ready.fileName())
+                                            TimetableShare.share(context, ready.toSheet(context), viewModel.colorTheme(), format, ready.fileName(), viewModel.masjidArt())
                                         }.onFailure { snackbar.show(failed) }
                                     }
                                 },

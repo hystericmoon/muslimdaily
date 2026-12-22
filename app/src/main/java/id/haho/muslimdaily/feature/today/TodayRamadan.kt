@@ -1,5 +1,8 @@
 package id.haho.muslimdaily.feature.today
 
+import id.haho.muslimdaily.core.designsystem.component.LocalMasjidArt
+import id.haho.muslimdaily.core.designsystem.component.AdwamMasjidArt
+import id.haho.design.component.isLargeFontScale
 import id.haho.muslimdaily.feature.duas.components.sourceLabel
 import id.haho.muslimdaily.feature.duas.components.gradeLabel
 import id.haho.muslimdaily.feature.duas.components.ReadingPrefs
@@ -82,11 +85,19 @@ internal fun RamadanHero(r: RamadanCard, data: TodayData, modifier: Modifier = M
     val day = if (r.awaited) stringResource(R.string.ramadan_day_awaited) else stringResource(R.string.ramadan_day, r.day)
     val note = if (r.awaited) stringResource(R.string.ramadan_awaited) else null
     Island(listOfNotNull("$title $left", at, day, note).joinToString(". "), modifier.fillMaxWidth(), emphasized = true) { muted ->
-        Text(title, style = MaterialTheme.typography.labelLarge, color = muted)
-        Text(left, style = bigStyle(), modifier = Modifier.padding(vertical = HahoTheme.spacing.xs))
-        Text(at, style = MaterialTheme.typography.titleMedium)
-        Text(day, style = MaterialTheme.typography.bodyMedium, color = muted)
-        note?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = muted) }
+        Row(verticalAlignment = Alignment.Bottom) {
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.labelLarge, color = muted)
+                Text(left, style = bigStyle(), modifier = Modifier.padding(vertical = HahoTheme.spacing.xs))
+                Text(at, style = MaterialTheme.typography.titleMedium)
+                Text(day, style = MaterialTheme.typography.bodyMedium, color = muted)
+                note?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = muted) }
+            }
+            // At large text sizes the words need the room.
+            if (LocalMasjidArt.current.onRamadanCard && !isLargeFontScale()) {
+                AdwamMasjidArt(Modifier.size(112.dp), on = MaterialTheme.colorScheme.primaryContainer)
+            }
+        }
     }
 }
 

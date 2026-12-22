@@ -1,5 +1,7 @@
 package id.haho.muslimdaily.feature.today
 
+import id.haho.muslimdaily.core.designsystem.component.AdwamMasjidArt
+import androidx.compose.foundation.layout.height
 import id.haho.muslimdaily.feature.ramadan.LastIftarRow
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.heightIn
@@ -61,11 +63,13 @@ internal fun LazyListScope.glanceItems(
     gutter: Dp,
     gap: Dp,
     smallGap: Dp,
+    showArt: Boolean = false,
 ) {
     val card = Modifier.padding(horizontal = gutter)
     item(key = "settings") {
         TodayTopBar(actions.onOpenSettings, Modifier.padding(top = HahoTheme.spacing.sm))
     }
+    if (showArt) item(key = "masjid-art") { AdwamMasjidArt(card.fillMaxWidth().height(152.dp)) }
     val ramadan = data.ramadan
     if (ramadan == null) {
         item(key = "dates") {

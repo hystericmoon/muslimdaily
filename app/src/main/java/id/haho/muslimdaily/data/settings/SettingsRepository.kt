@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.data.settings
 
+import id.haho.design.art.MasjidShape
 import id.haho.muslimdaily.core.designsystem.theme.ArabicFont
 import android.content.Context
 import androidx.datastore.core.DataStore
@@ -169,6 +170,14 @@ class SettingsRepository @Inject constructor(
             themeMode = enumOr(K.theme, d.themeMode),
             colorTheme = colorTheme(),
             glassEffect = this[K.glassEffect] ?: d.glassEffect,
+            masjidArt = MasjidArtSettings(
+                shape = enumOr(K.masjidShape, d.masjidArt.shape),
+                color = this[K.masjidColor]?.let { name -> ColorTheme.seeded.firstOrNull { it.name == name } },
+                goldLight = this[K.masjidGold] ?: d.masjidArt.goldLight,
+                onToday = this[K.masjidToday] ?: d.masjidArt.onToday,
+                onRamadanCard = this[K.masjidRamadan] ?: d.masjidArt.onRamadanCard,
+                onSharedImages = this[K.masjidShare] ?: d.masjidArt.onSharedImages,
+            ),
             // Until chosen, the translation follows the app language.
             translationMode = enumOr(
                 K.translation,
@@ -230,6 +239,13 @@ class SettingsEditor internal constructor(private val p: MutablePreferences) {
     var themeMode: ThemeMode by enumKey(K.theme, ThemeMode.SYSTEM)
     var colorTheme: ColorTheme by enumKey(K.colorTheme, ColorTheme.Default)
     var glassEffect: Boolean by key(K.glassEffect, true)
+    var masjidShape: MasjidShape by enumKey(K.masjidShape, MasjidShape.ARCH)
+    var masjidGold: Boolean by key(K.masjidGold, true)
+    var masjidToday: Boolean by key(K.masjidToday, false)
+    var masjidRamadan: Boolean by key(K.masjidRamadan, true)
+    var masjidShare: Boolean by key(K.masjidShare, true)
+    /** Null follows the app's colour theme. */
+    fun setMasjidColor(theme: ColorTheme?) { if (theme == null) p.remove(K.masjidColor) else p[K.masjidColor] = theme.name }
     var translationMode: TranslationMode by enumKey(K.translation, TranslationMode.INDONESIAN)
     var showTransliteration: Boolean by key(K.transliteration, false)
     var arabicScale: Float by key(K.arabicScale, 1f)
@@ -341,6 +357,12 @@ internal object K {
     val legacyDynamicColor = booleanPreferencesKey("dynamic_color")
     val legacyPalette = stringPreferencesKey("palette")
     val glassEffect = booleanPreferencesKey("glass_effect")
+    val masjidShape = stringPreferencesKey("masjid_shape")
+    val masjidColor = stringPreferencesKey("masjid_color")
+    val masjidGold = booleanPreferencesKey("masjid_gold")
+    val masjidToday = booleanPreferencesKey("masjid_today")
+    val masjidRamadan = booleanPreferencesKey("masjid_ramadan")
+    val masjidShare = booleanPreferencesKey("masjid_share")
     val translation = stringPreferencesKey("translation_mode")
     val transliteration = booleanPreferencesKey("transliteration")
     val arabicScale = floatPreferencesKey("arabic_scale")
@@ -427,6 +449,7 @@ internal object K {
      */
     private val fixedNames = setOf(
         "theme", "color_theme", "dynamic_color", "palette", "glass_effect", "translation_mode",
+        "masjid_shape", "masjid_color", "masjid_gold", "masjid_today", "masjid_ramadan", "masjid_share",
         "transliteration", "arabic_scale", "translation_scale", "calc_method", "custom_fajr_angle",
         "custom_isha_angle", "asr_method", "sunrise_rise_minutes", "zawal_minutes", "hijri_adjust",
         "loc_name", "loc_lat", "loc_lon", "loc_tz", "loc_source", "loc_updated", "loc_elevation",

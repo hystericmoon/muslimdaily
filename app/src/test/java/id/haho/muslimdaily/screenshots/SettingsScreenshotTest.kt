@@ -1,5 +1,8 @@
 package id.haho.muslimdaily.screenshots
 
+import id.haho.muslimdaily.feature.settings.MasjidArtSettingsContent
+import id.haho.muslimdaily.data.settings.MasjidArtSettings
+import id.haho.design.art.MasjidShape
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import id.haho.muslimdaily.feature.settings.SettingsSection
 import id.haho.muslimdaily.feature.settings.row
@@ -41,6 +44,13 @@ class SettingsScreenshotTest {
         }
     }
     @Test fun display() = captureVariants("45-settings-display") { DisplaySettingsContent(TodayPreviewData.settings) {} }
+    @Test fun masjidArt() = captureVariants("392-settings-masjid-art") { MasjidArtSettingsContent(TodayPreviewData.settings.copy(colorTheme = ColorTheme.MONOCHROME)) {} }
+    @Test fun masjidArtOwnColour() = captureVariants("393-settings-masjid-art-own-colour") {
+        MasjidArtSettingsContent(TodayPreviewData.settings.copy(masjidArt = MasjidArtSettings(MasjidShape.GATE, ColorTheme.TEAL, onToday = true))) {}
+    }
+    @Test fun masjidArtMonochrome() = captureVariants("394-settings-masjid-art-monochrome") {
+        MasjidArtSettingsContent(TodayPreviewData.settings.copy(masjidArt = MasjidArtSettings(MasjidShape.STRIPED, ColorTheme.MONOCHROME, goldLight = false))) {}
+    }
     @Test fun text() = captureVariants("252-settings-text") { TextSettingsContent(TodayPreviewData.settings) {} }
     @Test fun methodology() = captureVariants("46-settings-methodology") { MethodologyContent(3, versionName = "1.0.0") }
     @Test fun about() = captureVariants("47-settings-about") { AboutContent(versionName = "1.0.0") }

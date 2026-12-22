@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.data.settings
 
+import id.haho.design.art.MasjidShape
 import id.haho.muslimdaily.core.designsystem.theme.ArabicFont
 import id.haho.design.theme.ColorTheme
 import id.haho.design.theme.ThemeMode
@@ -120,11 +121,25 @@ data class MemorizeSettings(
     val advancedDuas: Set<String> = emptySet(),
 )
 
+/** The masjid art: what it looks like and where the reader wants it. The welcome screen, seen before Settings, always has it. */
+data class MasjidArtSettings(
+    val shape: MasjidShape = MasjidShape.ARCH,
+    /** The glass colour; null follows the app's colour theme. */
+    val color: ColorTheme? = null,
+    /** Gold light inside; off gives light in the colour of the glass. */
+    val goldLight: Boolean = true,
+    /** Off by default: it moves the prayer times down. */
+    val onToday: Boolean = false,
+    val onRamadanCard: Boolean = true,
+    val onSharedImages: Boolean = true,
+)
+
 data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val colorTheme: ColorTheme = ColorTheme.Default,
     /** Frosted glass surfaces. Off gives solid surfaces; the settings switch is "Reduce transparency" (inverted). */
     val glassEffect: Boolean = true,
+    val masjidArt: MasjidArtSettings = MasjidArtSettings(),
     val translationMode: TranslationMode = TranslationMode.INDONESIAN,
     val showTransliteration: Boolean = false,
     val phraseLayout: PhraseLayout = PhraseLayout.LINES,

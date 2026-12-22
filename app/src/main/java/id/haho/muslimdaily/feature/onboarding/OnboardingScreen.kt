@@ -1,5 +1,7 @@
 package id.haho.muslimdaily.feature.onboarding
 
+import id.haho.muslimdaily.core.designsystem.component.AdwamMasjidArt
+import androidx.compose.foundation.layout.height
 import android.Manifest
 import id.haho.design.theme.SquircleShape
 import id.haho.design.component.isLargeFontScale
@@ -244,6 +246,8 @@ fun OnboardingScreen(
                 .padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.xl),
             verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.lg),
         ) {
+            // At large text sizes the words need the room.
+            if (!isLargeFontScale()) AdwamMasjidArt(Modifier.fillMaxWidth().height(200.dp))
             Text(
                 stringResource(R.string.onboarding_title),
                 style = MaterialTheme.typography.headlineMedium,

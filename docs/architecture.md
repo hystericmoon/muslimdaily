@@ -45,6 +45,11 @@ highlight and count-complete fills), `TierBadge`, `AdwamDimens`, and `AdwamExpre
 - Owner-approved dependency (2026-10-28): `com.materialkolor:material-color-utilities` 4.1.1,
   used by `:design` for seed-colour schemes.
 
+Masjid art (`art/`): `MasjidArt.render` draws the fluted-glass shapes in code from one colour
+(no image files); it is slow, so screens use `MasjidArtImage`, which renders off the main thread.
+The app wraps it as `AdwamMasjidArt`, driven by `MasjidArtSettings` in DataStore. It is
+decoration only, so TalkBack skips it.
+
 ## Content pipeline
 
 ```

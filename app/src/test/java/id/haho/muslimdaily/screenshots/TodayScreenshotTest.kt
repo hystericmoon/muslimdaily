@@ -1,5 +1,9 @@
 package id.haho.muslimdaily.screenshots
 
+import id.haho.muslimdaily.data.settings.MasjidArtSettings
+import id.haho.muslimdaily.core.designsystem.component.LocalMasjidArt
+import id.haho.design.art.MasjidShape
+import androidx.compose.runtime.CompositionLocalProvider
 import id.haho.muslimdaily.domain.prayer.HijriConfig
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import id.haho.muslimdaily.data.location.City
@@ -37,6 +41,13 @@ class TodayScreenshotTest {
     @Test
     fun site() = captureSite("127-site-today") {
         TodayScreen(TodayPreviewData.ready(), TodayActions())
+    }
+
+    @Test
+    fun masjidArt() = captureVariants("395-today-masjid-art") {
+        CompositionLocalProvider(LocalMasjidArt provides MasjidArtSettings(MasjidShape.ARCADE, onToday = true)) {
+            TodayScreen(TodayPreviewData.ready(), TodayActions())
+        }
     }
 
     @Test
