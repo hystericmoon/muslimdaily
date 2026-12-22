@@ -40,6 +40,7 @@ import id.haho.muslimdaily.data.routine.Routine
 import id.haho.muslimdaily.core.model.PrayerTimeSlot
 import id.haho.muslimdaily.feature.ramadan.RamadanCountdownRow
 import id.haho.muslimdaily.feature.ramadan.RamadanPageRow
+import id.haho.muslimdaily.feature.ramadan.RamadanLinkRow
 import id.haho.muslimdaily.feature.routines.RoutinesCard
 import id.haho.design.component.InfoNote
 import id.haho.design.component.SectionHeader
@@ -82,6 +83,13 @@ internal fun LazyListScope.glanceItems(
         item(key = "ramadan-line") {
             RamadanDayLine(ramadan, data, { actions.onOpenEvent("iftar") }, card.enterReveal(0))
         }
+        ramadan.lastNight?.let { night ->
+            item(key = "last-nights") {
+                // The running last third has its own card further down when no dzikir shows.
+                val shownBelow = data.adhkar == null && data.lastThird?.let { data.now >= it.start && data.now < it.end } == true
+                LastNightsCard(ramadan, night, data, !shownBelow, card.enterReveal(0))
+            }
+        }
     }
     item(key = "now-next") {
         IslandPair(
@@ -93,11 +101,34 @@ internal fun LazyListScope.glanceItems(
     if (ramadan == null && data.lastIftar) {
         item(key = "last-iftar") { LastIftarRow({ actions.onOpenEvent("iftar") }, card.enterReveal(1)) }
     }
+    data.eid?.let { eid ->
+        item(key = "eid") { EidCard(eid, data, { actions.onOpenEvent("ramadan_eid") }, card.enterReveal(1)) }
+    }
     data.guide?.takeIf { it.moment == ramadan?.moment }?.let { guide ->
         item(key = "ramadan-moment") { RamadanMomentCard(guide, { actions.onOpenEvent(guide.moment.eventId) }, card.enterReveal(1)) }
     }
     if (ramadan != null) {
         item(key = "ramadan-page") { RamadanPageRow(actions.onOpenRamadan, card.enterReveal(1)) }
+    }
+    if (data.zakat) {
+        item(key = "zakat") {
+            RamadanLinkRow(
+                stringResource(R.string.zakat_row),
+                stringResource(R.string.zakat_row_summary),
+                { actions.onOpenEvent("ramadan_zakat") },
+                card.enterReveal(1),
+            )
+        }
+    }
+    if (data.afterRamadan) {
+        item(key = "after-ramadan") {
+            RamadanLinkRow(
+                stringResource(R.string.after_ramadan_title),
+                stringResource(R.string.after_ramadan_summary),
+                actions.onOpenRamadan,
+                card.enterReveal(1),
+            )
+        }
     }
     data.countdown?.let { c ->
         item(key = "ramadan-countdown") { RamadanCountdownRow(c, actions.onOpenRamadan, card.enterReveal(1)) }

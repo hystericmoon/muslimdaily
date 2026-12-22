@@ -7,7 +7,7 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 22 Dec 2026 (1.35.0 merged, not released; 1.36.0 built, in its PR).
+Last updated: 22 Dec 2026 (1.35.0 and 1.36.0 merged, not released; 1.37.0 screens built, seven new texts wait for the owner).
 
 ## In flight
 
@@ -15,9 +15,14 @@ Last updated: 22 Dec 2026 (1.35.0 merged, not released; 1.36.0 built, in its PR)
   - **Rules for the build**: calculated dates and countdowns are labelled estimates; ask what the isbat announced, never a personal Eid date; no "forbidden" until it is answered; "Dzahabazh zhama'u" is said after breaking the fast; Qur'an plan is optional help, not a sunnah; zakat al-fitr is food; no imsak; no reward claims of our own.
   - **Date fix released in 1.34.2 (#449)**: announced month starts are stored in `hijri_starts` (`HijriConfig`, `domain/prayer/HijriDate.kt`) instead of shifting the calendar. The day after 29 Ramadan is "awaited" until answered.
   - **Grades checked (al-Albani)**: `iftar_02` (Ibn Majah 1753, daif) removed with the owner's yes, content_version 61, reason in `WEAK`; its audio `hisn_177.opus` stays unused, like `hisn_098.opus`. The other fasting, new-moon and witr duas pass; the added phrase in `witr_05` (ad-Daraqutni) was not checked independently.
-  - **1.36.0 built (one PR)**: Ramadan Today (`feature/today/TodayRamadan.kt`), sahur and iftar reminders (settings keys `rem_suhur`, `rem_suhur_minutes`, `rem_iftar`, `rem_iftar_minutes`, in backups), widget iftar countdown, Ramadan timetable route, and the guide: 29 whole hadiths in category `ramadan` (`tools/hadeethenc/import_ramadan.py`; left-out ones with reasons in `EXCLUDED`), one moment card on Today (`domain/ramadan/RamadanMoment.kt`). Needs the owner's yes to merge (saved settings and religious content) and a separate yes to release.
-  - Well-known hadiths missing from the guide only because HadeethEnc has no (complete) Indonesian: fasting Ramadan with faith (4196), praying its nights (65512), false speech (66270), six days of Shawwal (65523), dates before Eid (65481). 1.37.0 needs another sourced translation for Shawwal.
-  - Laylat al-Qadr dua: Tirmidhi 3513, Ibn Majah 3850, sahih; still needs a sourced Indonesian translation. Not found: the Eid takbir wording, the weight of a sha'. Guide sources: HadeethEnc categories 137, 484, 509.
+  - **1.36.0 merged (#453, not released)**: Ramadan Today (`feature/today/TodayRamadan.kt`), sahur and iftar reminders (settings keys `rem_suhur`, `rem_suhur_minutes`, `rem_iftar`, `rem_iftar_minutes`, in backups), widget iftar countdown, Ramadan timetable route, and the guide: 29 whole hadiths in category `ramadan` (`tools/hadeethenc/import_ramadan.py`; left-out ones with reasons in `EXCLUDED`), one moment card on Today (`domain/ramadan/RamadanMoment.kt`). Needs the owner's yes to release.
+  - **1.37.0 screens built**: last ten nights (`domain/ramadan/LastNights.kt`, `feature/today/TodayLastNights.kt`), zakat al-fitr row from day 28 to sunrise on Eid, Eid card (settled dates only), "Setelah Ramadan" (`domain/ramadan/Shawwal.kt`). No saved data, no religious text. Shots 383-388.
+  - **Seven new texts proposed, not in the app**: https://claude.ai/artifact/DVnRS2Uk8Hu62GaiRLCLRy (text, source, grade, reasons for the six left out). Add only those the owner approves. Sources, all on IslamHouse unless noted:
+    - Laylat al-Qadr dua (Tirmidhi 3513, Ibn Majah 3850): Arabic Ibn Majah; Indonesian "Di Bawah Naungan Ramadan" p. 162 (`ih_books/single/id-di-bawah-naungan-ramadan.pdf`); English Saheeh International "Fasting in Islam" p. 20 (`en-fasting-in-islam.pdf`). Zubair Ali Zai grades it weak; at-Tirmidhi, al-Albani, Shakir, al-Arna'ut accept it.
+    - Eid takbir: Ibn Mas'ud's practice, not a hadith of the Prophet (Ibn Abi Shaybah 5633, 5652; sahih: Irwa' 3/125, Fadl ar-Rahim al-Wadud 12/273); Indonesian and vowelled Arabic same book p. 209; English Awad, "Fasting in Ramadan" p. 109. The narration is about Eid al-Adha; the book gives it for Eid al-Fitr from the Permanent Committee.
+    - HadeethEnc 5541 (illness), 6102 (someone setting out, hasan), 6113 (wound).
+    - Six days of Shawwal (Muslim 1164): Indonesian al-Qasim "Hadis-Hadis Puasa" no. 101 (`id-ahadeeth-alsyam-pp.pdf`), Arabic HadeethEnc 65523, English "Fasting in Islam". Dates before Eid (Bukhari 953): Indonesian same book no. 90, English Bulugh al-Maram no. 512. al-Qasim's English edition has misplaced commas: do not use.
+    - Still not found: the weight of a sha' as a hadith text. Still without a good Indonesian: 4196, 65512, 66270.
 
 - **1.34.2 is the latest release** (date fix, updater check, iftar_02 removed). Not checked on a phone after release. Sideload key is live; local A55 builds must be re-signed by the owner with `tools/sign_sideload.sh` (`docs/release.md`, "Sideload signing key"). Owner decisions: minSdk stays 26; do NOT shrink audio; glass on slow phones may fall back; TalkBack low priority.
   - **Update check NOT done** on the family phone still on 1.31.0 (not the Redmi): confirm the automatic update message appears and the update installs with data kept.
@@ -34,13 +39,14 @@ Last updated: 22 Dec 2026 (1.35.0 merged, not released; 1.36.0 built, in its PR)
 
 ## Next work
 
-0. Ramadan: release 1.35.0 and 1.36.0 (together or apart, owner's choice; 1.35.0 is wanted by 18 Jan), then 1.37.0 (last ten nights, zakat al-fitr, Eid, Shawwal) by 20 Feb.
+0. Ramadan: release 1.35.0 and 1.36.0 (together or apart, owner's choice; 1.35.0 is wanted by 18 Jan), then 1.37.0 by 20 Feb: import the approved new texts, put the Laylat al-Qadr dua and the takbir on Today.
 1. Family phone on 1.31.0: update message and update to 1.34.2 with data kept.
 2. If the owner wants it: background update check with a notification (Opus for the plan).
 3. Next glass tuning; old phone checks as the owner brings them.
 
 ## Waiting on the owner
 
+- **Promo video**: three storyboard directions (A one day of fasting, B question and answer, C one line): https://claude.ai/artifact/KUUXgnNXonp86BE1S5nqtu. Render nothing before the owner picks. No music, only released features; build it with the Motion artifact type.
 - Promo campaign (34 posts to 5 Jan, owner posts; media on orphan branch `promo-assets`, never merge): history, "Promo campaign".
 - IslamHouse licence: reply recorded (`docs/islamhouse-licence-request.md`), credits done.
 - Oppo user's widget feedback via Diagnostics (1.5.0): no reply recorded.

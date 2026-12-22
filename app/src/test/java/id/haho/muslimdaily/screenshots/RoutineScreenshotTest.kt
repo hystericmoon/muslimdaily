@@ -3,6 +3,7 @@ package id.haho.muslimdaily.screenshots
 import kotlin.test.assertEquals
 import id.haho.muslimdaily.feature.today.RamadanGuide
 import id.haho.muslimdaily.domain.ramadan.RamadanMoment
+import id.haho.muslimdaily.domain.prayer.HijriMonth
 import id.haho.muslimdaily.data.content.toModel
 import id.haho.muslimdaily.data.content.TaxonomyFile
 import id.haho.muslimdaily.data.content.RawatibFile
@@ -614,5 +615,43 @@ class RoutineScreenshotTest {
     @Test
     fun ramadanGuide() = captureVariants("382-ramadan-guide") {
         CategoryContent(ramadanCategory, onBack = {}, onOpenEvent = {})
+    }
+
+    // The last ten nights and Eid, 1448: Ramadan is calculated from 8 Feb 2027.
+
+    private fun shawwalToday(at: LocalDateTime, announced: Boolean = false): TodayUiState {
+        val starts = if (announced) mapOf(HijriMonth(1448, 10) to LocalDate.of(2027, 3, 10)) else emptyMap()
+        return TodayPreviewData.ready(at = at, settings = TodayPreviewData.settings.copy(hijriStarts = starts), checked = emptySet(), progress = emptyMap())
+    }
+
+    @Test
+    fun todayLastTenOdd() = captureVariants("383-today-last-ten-odd") {
+        TodayScreen(shawwalToday(LocalDateTime.of(2027, 2, 27, 20, 30)), TodayActions())
+    }
+
+    @Test
+    fun todayLastTenEven() = captureVariants("384-today-last-ten-even") {
+        TodayScreen(shawwalToday(LocalDateTime.of(2027, 3, 6, 20, 30)), TodayActions())
+    }
+
+    @Test
+    fun todayEidEve() = captureVariants("385-today-eid-eve") {
+        TodayScreen(shawwalToday(LocalDateTime.of(2027, 3, 9, 18, 30), announced = true), TodayActions())
+    }
+
+    @Test
+    fun todayEidMorning() = captureVariants("386-today-eid-morning") {
+        TodayScreen(shawwalToday(LocalDateTime.of(2027, 3, 10, 5, 15), announced = true), TodayActions())
+    }
+
+    @Test
+    fun todayAfterRamadan() = captureVariants("387-today-after-ramadan") {
+        TodayScreen(shawwalToday(LocalDateTime.of(2027, 3, 12, 13, 0), announced = true), TodayActions())
+    }
+
+    @Test
+    fun afterRamadanPage() = captureVariants("388-after-ramadan-page") {
+        val next = RamadanCountdown(1449, LocalDate.of(2028, 1, 28), 322, estimated = true)
+        RamadanScreen(RamadanUiState(next, 6, null, 0, afterRamadan = true), RamadanActions(), onBack = {})
     }
 }

@@ -19,6 +19,8 @@ import id.haho.muslimdaily.domain.fasting.FastKind
 import id.haho.muslimdaily.domain.fasting.FastingCalendar
 import id.haho.muslimdaily.domain.ramadan.RamadanCountdown
 import id.haho.muslimdaily.domain.ramadan.RamadanPrep
+import id.haho.muslimdaily.domain.ramadan.LastNights
+import id.haho.muslimdaily.domain.ramadan.Shawwal
 import id.haho.muslimdaily.domain.prayer.HijriCalendar
 import id.haho.muslimdaily.domain.prayer.HijriConfig
 import id.haho.muslimdaily.domain.prayer.HijriMonth
@@ -77,6 +79,12 @@ data class TodayData(
     val guide: RamadanGuide? = null,
     /** Maghrib to Isya after the month's last fast, when [ramadan] is already gone. */
     val lastIftar: Boolean = false,
+    /** Set on a settled 1 Shawwal, from the Maghrib before it to its own. */
+    val eid: EidDay? = null,
+    /** The link to the zakat al-fitr hadiths: from 28 Ramadan to sunrise on 1 Shawwal. */
+    val zakat: Boolean = false,
+    /** 1 to 7 Shawwal: the link to what follows Ramadan. */
+    val afterRamadan: Boolean = false,
     /** Eid is still to be announced, so today's Hijri date is only the calculation. */
     val hijriEstimated: Boolean = false,
     /** The last third of the night that is running or next: last night's after midnight, tonight's otherwise. */
@@ -191,6 +199,12 @@ data class RamadanCard(
     val awaited: Boolean = false,
     /** What Today's hadith card is about right now, if anything. */
     val moment: RamadanMoment? = null,
+    /** The start of this Ramadan has not been announced to the app. */
+    val estimated: Boolean = false,
+    /** Tonight's number in the last ten nights; null by day, before them and when [awaited]. */
+    val lastNight: Int? = null,
+    /** 29 or 30 once the start of Shawwal is announced, otherwise null. */
+    val length: Int? = null,
 ) {
     fun suhurNow(now: Instant): Boolean = now.isBefore(suhurEnds)
 
@@ -203,6 +217,9 @@ data class RamadanCard(
         return (Duration.between(from, now).toMillis().toFloat() / span).coerceIn(0f, 1f)
     }
 }
+
+/** Eid al-Fitr on Today. [eve]: it is tomorrow's date still. [sunrise] is set on its morning until the sun has risen. */
+data class EidDay(val eve: Boolean, val sunrise: Instant?)
 
 data class NextPrayer(
     val prayer: Prayer,
@@ -273,6 +290,7 @@ object TodayStateBuilder {
 
     const val MORNING = "morning"
     const val EVENING = "evening"
+    private const val ZAKAT_FROM = 28
 
     fun build(
         now: Instant,
@@ -320,6 +338,9 @@ object TodayStateBuilder {
 
         val lastThird = if (now.isBefore(today.fajr)) LastThird.of(yesterday.maghrib, today.fajr) else LastThird.of(today.maghrib, tomorrow.fajr)
 
+        val ramadan = ramadanCard(now, date, yesterday, today, tomorrow, settings.hijri)
+        val eid = eidDay(now, date, today, settings.hijri)
+
         return TodayUiState.Ready(
             TodayData(
                 date = date,
@@ -342,10 +363,13 @@ object TodayStateBuilder {
                 adhkar = adhkarCard(active, runProgress),
                 checked = checked,
                 travelSuggestionKm = travelSuggestionKm,
-                ramadan = ramadanCard(now, date, yesterday, today, tomorrow, settings.hijri),
+                ramadan = ramadan,
                 hijriCheck = hijriCheck(now, date, today, settings),
                 countdown = RamadanPrep.countdownInShaban(date, settings.hijri),
                 lastIftar = lastIftar(now, date, today, settings.hijri),
+                eid = eid,
+                zakat = (ramadan != null && ramadan.day >= ZAKAT_FROM) || (eid != null && (eid.eve || eid.sunrise != null)),
+                afterRamadan = Shawwal.inFirstWeek(date, settings.hijri),
                 hijriEstimated = HijriCalendar.awaitingEid(date, settings.hijri),
                 // Before Subuh it is still last night; after it, tonight's.
                 lastThird = lastThird,
@@ -393,10 +417,17 @@ object TodayStateBuilder {
         !now.isBefore(today.maghrib) && now.isBefore(today.isha) &&
             RamadanPrep.day(date, hijriConfig)?.awaited == false && RamadanPrep.day(date.plusDays(1), hijriConfig) == null
 
+    private fun eidDay(now: Instant, date: LocalDate, today: PrayerSchedule, hijriConfig: HijriConfig): EidDay? {
+        val evening = !now.isBefore(today.maghrib)
+        if (!Shawwal.isEid(if (evening) date.plusDays(1) else date, hijriConfig)) return null
+        return EidDay(evening, today.sunrise.takeIf { !evening && now.isBefore(it) })
+    }
+
     private fun ramadanCard(now: Instant, date: LocalDate, yesterday: PrayerSchedule, today: PrayerSchedule, tomorrow: PrayerSchedule, hijriConfig: HijriConfig): RamadanCard? {
         val evening = !now.isBefore(today.maghrib)
         val schedule = if (evening) tomorrow else today
-        val day = RamadanPrep.day(if (evening) date.plusDays(1) else date, hijriConfig) ?: return null
+        val fastDay = if (evening) date.plusDays(1) else date
+        val day = RamadanPrep.day(fastDay, hijriConfig) ?: return null
         val from = when {
             evening -> today.maghrib
             now.isBefore(today.fajr) -> yesterday.maghrib
@@ -406,7 +437,12 @@ object TodayStateBuilder {
         val fasted = RamadanPrep.day(date, hijriConfig) != null
         val showDua = fasted && !now.isBefore(today.fajr) && now.isBefore(today.isha)
         val moment = RamadanMoment.at(now, day.number, schedule.fajr, schedule.maghrib, schedule.asr, day.awaited)
-        return RamadanCard(day.number, schedule.fajr, schedule.maghrib, from, showDua, day.awaited, moment)
+        return RamadanCard(
+            day.number, schedule.fajr, schedule.maghrib, from, showDua, day.awaited, moment,
+            estimated = day.estimated,
+            lastNight = LastNights.tonight(now, day.number, schedule.fajr, day.awaited),
+            length = LastNights.settledLength(fastDay, hijriConfig),
+        )
     }
 
     private fun PrayerTimeSlot.toPrayer(): Prayer? = when (this) {
