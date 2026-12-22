@@ -70,6 +70,9 @@ class WidgetModelTest {
         assertEquals(NowLine(NowKind.SUHUR, null), line(d.isha.plusSeconds(600)))
         // The last evening of Sha'ban already looks to sahur.
         assertEquals(NowKind.SUHUR, line(day(LocalDate.of(2027, 2, 7)).isha.plusSeconds(600)).kind)
+        // The undecided 30th may be Eid, so the widget does not count to iftar.
+        assertEquals(NowKind.DUHA, line(at(8, 30, LocalDate.of(2027, 3, 9))).kind)
+        assertEquals(NowKind.WITR, line(day(LocalDate.of(2027, 3, 8)).isha.plusSeconds(600)).kind)
     }
 
     @Test

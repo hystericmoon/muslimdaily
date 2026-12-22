@@ -73,7 +73,7 @@ class MemorizePickerViewModel @Inject constructor(
                 }
             }
         } else {
-            flow { emit(listOf(PickerGroup("", content.search(q)))) }
+            flow { emit(listOf(PickerGroup("", content.search(q).filter { it.isRecitable }))) }
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 

@@ -38,6 +38,11 @@ import kotlinx.serialization.Serializable
 /** The timetable opened from the Ramadan screen, on its Ramadan view. */
 @Serializable data object TodayTimetableRoute
 @Serializable data object RamadanTimetableRoute
+/** The Ramadan guide (the "ramadan" category) opened from the Ramadan screen; stays in that tab. */
+@Serializable data class TodayRamadanGuideRoute(val categoryId: String = RAMADAN_CATEGORY)
+@Serializable data class RamadanGuideRoute(val categoryId: String = RAMADAN_CATEGORY)
+
+const val RAMADAN_CATEGORY = "ramadan"
 
 // Duas
 @Serializable data object DuaLibraryRoute

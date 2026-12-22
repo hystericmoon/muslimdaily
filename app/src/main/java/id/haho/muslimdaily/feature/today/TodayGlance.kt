@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.today
 
+import id.haho.muslimdaily.feature.ramadan.LastIftarRow
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.wrapContentHeight
@@ -88,6 +89,12 @@ internal fun LazyListScope.glanceItems(
             first = { NowIsland(data, it) },
             second = { NextIsland(data, actions.onOpenSchedule, it, emphasized = ramadan == null) },
         )
+    }
+    if (ramadan == null && data.lastIftar) {
+        item(key = "last-iftar") { LastIftarRow({ actions.onOpenEvent("iftar") }, card.enterReveal(1)) }
+    }
+    data.guide?.takeIf { it.moment == ramadan?.moment }?.let { guide ->
+        item(key = "ramadan-moment") { RamadanMomentCard(guide, { actions.onOpenEvent(guide.moment.eventId) }, card.enterReveal(1)) }
     }
     if (ramadan != null) {
         item(key = "ramadan-page") { RamadanPageRow(actions.onOpenRamadan, card.enterReveal(1)) }

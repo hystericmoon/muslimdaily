@@ -38,6 +38,21 @@ class RamadanCardTest {
     }
 
     @Test
+    fun `the iftar dua stays within reach after the last fast`() {
+        val starts = mapOf(shawwal to LocalDate.of(2027, 3, 10))
+        val last = data(LocalDateTime.of(2027, 3, 9, 18, 30), starts)
+        assertNull(last.ramadan)
+        assertTrue(last.lastIftar)
+        assertTrue(!data(LocalDateTime.of(2027, 3, 9, 21, 0), starts).lastIftar)
+        assertTrue(!data(LocalDateTime.of(2027, 3, 9, 12, 0), starts).lastIftar)
+        assertTrue(!data(LocalDateTime.of(2027, 3, 8, 18, 30), starts).lastIftar)
+        assertTrue(!data(LocalDateTime.of(2027, 2, 21, 18, 30), starts).lastIftar)
+        // Unannounced: neither the 29th's evening nor the awaited 30th says the month is over.
+        assertTrue(!data(LocalDateTime.of(2027, 3, 8, 18, 30)).lastIftar)
+        assertTrue(!data(LocalDateTime.of(2027, 3, 9, 18, 30)).lastIftar)
+    }
+
+    @Test
     fun `no card outside Ramadan`() = assertNull(data(LocalDateTime.of(2026, 10, 21, 12, 0)).ramadan)
 
     @Test

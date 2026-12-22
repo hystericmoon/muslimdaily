@@ -38,7 +38,9 @@ class ContentRepository @Inject constructor(
                     labelId = c.label,
                     order = c.sortOrder,
                     events = events.filter { it.categoryId == c.id && it.duaCount > 0 }
-                        .map { DuaEvent(it.id, it.categoryId, it.label, it.sortOrder, it.duaCount, it.labelEn, it.sequential) },
+                        .map {
+                            DuaEvent(it.id, it.categoryId, it.label, it.sortOrder, it.duaCount, it.labelEn, it.sequential, it.duaCount > 0 && it.hadithCount == it.duaCount)
+                        },
                     labelEn = c.labelEn,
                 )
             }.filter { it.events.isNotEmpty() }

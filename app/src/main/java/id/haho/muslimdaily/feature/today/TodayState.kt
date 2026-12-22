@@ -1,5 +1,8 @@
 package id.haho.muslimdaily.feature.today
 
+import id.haho.muslimdaily.core.model.DuaEvent
+import id.haho.muslimdaily.core.model.Dua
+import id.haho.muslimdaily.domain.ramadan.RamadanMoment
 import id.haho.muslimdaily.core.model.FIVE_PRAYERS
 import id.haho.muslimdaily.core.model.Fard
 import id.haho.muslimdaily.core.model.Prayer
@@ -70,6 +73,10 @@ data class TodayData(
     val hijriCheck: HijriCheck? = null,
     /** Days to Ramadan, during Sha'ban. */
     val countdown: RamadanCountdown? = null,
+    /** The hadith for [RamadanCard.moment], loaded by the view model. */
+    val guide: RamadanGuide? = null,
+    /** Maghrib to Isya after the month's last fast, when [ramadan] is already gone. */
+    val lastIftar: Boolean = false,
     /** Eid is still to be announced, so today's Hijri date is only the calculation. */
     val hijriEstimated: Boolean = false,
     /** The last third of the night that is running or next: last night's after midnight, tonight's otherwise. */
@@ -165,6 +172,9 @@ data class HijriCheck(
     fun startFor(startsNext: Boolean): LocalDate = eve.plusDays(if (startsNext) 1 else 2)
 }
 
+/** A hadith from the shipped content with its topic's name, for Today's card. */
+data class RamadanGuide(val moment: RamadanMoment, val dua: Dua, val event: DuaEvent)
+
 /**
  * The fasting day in Ramadan: today until Maghrib, then tomorrow. Suhur ends at Subuh (the app
  * shows no imsak); the fast is broken at Maghrib.
@@ -179,6 +189,8 @@ data class RamadanCard(
     val showIftarDua: Boolean,
     /** The 30th while the start of Shawwal is not announced yet: the times stay, the fast is not asserted. */
     val awaited: Boolean = false,
+    /** What Today's hadith card is about right now, if anything. */
+    val moment: RamadanMoment? = null,
 ) {
     fun suhurNow(now: Instant): Boolean = now.isBefore(suhurEnds)
 
@@ -333,6 +345,7 @@ object TodayStateBuilder {
                 ramadan = ramadanCard(now, date, yesterday, today, tomorrow, settings.hijri),
                 hijriCheck = hijriCheck(now, date, today, settings),
                 countdown = RamadanPrep.countdownInShaban(date, settings.hijri),
+                lastIftar = lastIftar(now, date, today, settings.hijri),
                 hijriEstimated = HijriCalendar.awaitingEid(date, settings.hijri),
                 // Before Subuh it is still last night; after it, tonight's.
                 lastThird = lastThird,
@@ -375,6 +388,11 @@ object TodayStateBuilder {
         return HijriCheck(key, h.month, h.year, calculatedNew = HijriCalendar.of(eveDate.plusDays(1), adj).day == 1, onEve = eveDate == date, eve = eveDate)
     }
 
+    /** A settled last day: an awaited 30th, or one that may follow, asserts nothing. */
+    private fun lastIftar(now: Instant, date: LocalDate, today: PrayerSchedule, hijriConfig: HijriConfig): Boolean =
+        !now.isBefore(today.maghrib) && now.isBefore(today.isha) &&
+            RamadanPrep.day(date, hijriConfig)?.awaited == false && RamadanPrep.day(date.plusDays(1), hijriConfig) == null
+
     private fun ramadanCard(now: Instant, date: LocalDate, yesterday: PrayerSchedule, today: PrayerSchedule, tomorrow: PrayerSchedule, hijriConfig: HijriConfig): RamadanCard? {
         val evening = !now.isBefore(today.maghrib)
         val schedule = if (evening) tomorrow else today
@@ -387,7 +405,8 @@ object TodayStateBuilder {
         // On the eve of 1 Ramadan nobody has fasted yet, so there is nothing to break.
         val fasted = RamadanPrep.day(date, hijriConfig) != null
         val showDua = fasted && !now.isBefore(today.fajr) && now.isBefore(today.isha)
-        return RamadanCard(day.number, schedule.fajr, schedule.maghrib, from, showDua, day.awaited)
+        val moment = RamadanMoment.at(now, day.number, schedule.fajr, schedule.maghrib, schedule.asr, day.awaited)
+        return RamadanCard(day.number, schedule.fajr, schedule.maghrib, from, showDua, day.awaited, moment)
     }
 
     private fun PrayerTimeSlot.toPrayer(): Prayer? = when (this) {

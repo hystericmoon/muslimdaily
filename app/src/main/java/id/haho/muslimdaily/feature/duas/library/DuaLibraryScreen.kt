@@ -1,5 +1,7 @@
 package id.haho.muslimdaily.feature.duas.library
 
+import id.haho.muslimdaily.feature.duas.category.eventCountLabel
+import id.haho.muslimdaily.feature.duas.category.topicCountLabel
 import id.haho.design.glass.dockBottom
 import id.haho.design.theme.SquircleShape
 import id.haho.design.glass.headerTop
@@ -95,7 +97,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -387,7 +388,7 @@ private fun NowSection(card: NowCardState, onOpen: () -> Unit, onStart: () -> Un
  */
 @Composable
 private fun NowCard(card: NowCardState, onOpen: () -> Unit, onStart: () -> Unit) {
-    val count = pluralStringResource(R.plurals.duas_in_event, card.event.duaCount, card.event.duaCount)
+    val count = eventCountLabel(card.event.duaCount, card.event.hadithOnly)
     val description = stringResource(R.string.library_now_description, card.event.label, count)
     // "Now" is the tertiary role (colour rule of 1.30.0); the Start button inside stays primary, as it is tapped.
     val onContainer = MaterialTheme.colorScheme.onTertiaryContainer
@@ -477,6 +478,7 @@ private fun categoryIcon(id: String): Int = when (id) {
     "death" -> R.drawable.ic_local_florist
     "hajj" -> R.drawable.ic_travel_explore
     "sunnah" -> R.drawable.ic_auto_stories
+    "ramadan" -> R.drawable.ic_nightlight
     else -> R.drawable.ic_menu_book
 }
 
@@ -561,9 +563,9 @@ private fun CategoryGrid(categories: List<DuaCategory>, onOpen: (String) -> Unit
 /** A category: its icon, name and "N momen · M doa". Opens the category page. */
 @Composable
 private fun CategoryTile(category: DuaCategory, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val occasions = pluralStringResource(R.plurals.library_event_count, category.events.size, category.events.size)
+    val occasions = topicCountLabel(category)
     val duaTotal = category.events.sumOf { it.duaCount }
-    val duas = pluralStringResource(R.plurals.duas_in_event, duaTotal, duaTotal)
+    val duas = eventCountLabel(duaTotal, category.events.all { it.hadithOnly })
     LibraryTile(
         icon = categoryIcon(category.id),
         title = category.label,

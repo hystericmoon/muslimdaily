@@ -287,6 +287,9 @@
 
     <!-- Duas -->
     <string name="duas_title">Doa dan dzikir</string>
+    <plurals name="hadiths_in_event">
+        <item quantity="other">%d hadis</item>
+    </plurals>
     <plurals name="duas_in_event">
         <item quantity="other">%d doa</item>
     </plurals>
@@ -666,7 +669,7 @@
     <string name="methodology_audio_title">Audio</string>
     <string name="methodology_audio_body">Hanya bacaan yang jelas, tanpa musik, intro bernada, atau efek suara. Audio dzikir dan doa Hisnul Muslim dibacakan oleh Hamad ad-Duraihim, diterbitkan IslamHouse.com, dan dimuat tanpa diubah. Doa dari Al-Qur\'an dibacakan per ayat oleh Syaikh Maher al-Muaiqly (riwayat Hafs), diterbitkan Kompleks Percetakan Al-Qur\'an Raja Fahd (qurancomplex.gov.sa) untuk digunakan secara gratis dalam aplikasi; ayat-ayatnya disambung berurutan tanpa diubah.</string>
     <string name="methodology_review_title">Sumber konten</string>
-    <string name="methodology_reviewer">Doa dan dzikir diambil dari Hisnul Muslim karya Sa\'id bin Ali al-Qahthani: terjemah dan takhrij dari edisi bahasa Indonesia, teks Arab dan terjemah bahasa Inggris dari hisnmuslim.com (IslamHouse.com), untuk satu entri yang salah cetak di situs itu, dari edisi bahasa Inggris IslamHouse (Fortress of the Muslim, 2025), dan untuk dua doa yang terjemahnya tidak ada di edisi bahasa Indonesia itu, terjemah bahasa Indonesia dari Hisnul Muslim terjemah Mahrus Ali (IslamHouse.com). Riwayat yang dinilai lemah oleh al-Albani tidak dimuat. Doa dari Al-Qur\'an dimuat per ayat utuh: teks Arab dari Tanzil, terjemah Kementerian Agama RI dan, dalam bahasa Inggris, Saheeh International melalui QuranEnc.com. Doa dari As-Sunnah di luar Hisnul Muslim diambil dari HadeethEnc.com (Ensiklopedia Hadis Terjemah): teks Arab, derajat, dan terjemah bahasa Indonesia dan Inggris, dimuat tanpa diubah. Lafal doa ditampilkan di atas, dan hadis utuhnya di bawah. Setiap doa menampilkan sumber dan takhrijnya.</string>
+    <string name="methodology_reviewer">Doa dan dzikir diambil dari Hisnul Muslim karya Sa\'id bin Ali al-Qahthani: terjemah dan takhrij dari edisi bahasa Indonesia, teks Arab dan terjemah bahasa Inggris dari hisnmuslim.com (IslamHouse.com), untuk satu entri yang salah cetak di situs itu, dari edisi bahasa Inggris IslamHouse (Fortress of the Muslim, 2025), dan untuk dua doa yang terjemahnya tidak ada di edisi bahasa Indonesia itu, terjemah bahasa Indonesia dari Hisnul Muslim terjemah Mahrus Ali (IslamHouse.com). Riwayat yang dinilai lemah oleh al-Albani tidak dimuat. Doa dari Al-Qur\'an dimuat per ayat utuh: teks Arab dari Tanzil, terjemah Kementerian Agama RI dan, dalam bahasa Inggris, Saheeh International melalui QuranEnc.com. Doa dari As-Sunnah di luar Hisnul Muslim dan hadis di Panduan Ramadan diambil dari HadeethEnc.com (Ensiklopedia Hadis Terjemah): teks Arab, derajat, dan terjemah bahasa Indonesia dan Inggris, dimuat tanpa diubah. Lafal doa ditampilkan di atas, dan hadis utuhnya di bawah. Setiap doa menampilkan sumber dan takhrijnya.</string>
     <string name="methodology_prayer_title">Waktu shalat</string>
     <string name="methodology_prayer_body">Perhitungan bawaan mengikuti Kemenag RI, termasuk koreksi ketinggian tempat untuk terbit dan Maghrib, dan dapat disesuaikan. Diuji terhadap jadwal resmi Kemenag untuk 16 kota di WIB, WITA dan WIT: selisih paling banyak 1 menit. Tidak menampilkan waktu imsak.</string>
     <string name="methodology_version_title">Versi</string>
@@ -862,7 +865,9 @@
     <string name="ramadan_iftar_in">Berbuka dalam</string>
     <string name="ramadan_page_title">Ramadan</string>
     <string name="ramadan_page_row">Halaman Ramadan</string>
-    <string name="ramadan_page_summary">Jadwal, puasa yang perlu diganti, dan rencana membaca Al-Qur\'an</string>
+    <string name="ramadan_page_summary">Panduan, jadwal, puasa yang perlu diganti, dan rencana membaca Al-Qur\'an</string>
+    <string name="ramadan_guide_row">Panduan Ramadan</string>
+    <string name="ramadan_guide_summary">Hadis sahih dan hasan menurut topik</string>
     <string name="ramadan_timetable_row">Jadwal Ramadan</string>
     <string name="ramadan_timetable_summary">Akhir sahur, berbuka, dan waktu shalat sebulan</string>
     <string name="reminders_suhur_title">Bangun sahur</string>
@@ -1011,6 +1016,9 @@
     <string name="dua_next">Berikutnya</string>
     <string name="dua_previous_description">Doa sebelumnya, %1$d dari %2$d</string>
     <string name="dua_next_description">Doa berikutnya, %1$d dari %2$d</string>
+    <plurals name="library_topic_count">
+        <item quantity="other">%d topik</item>
+    </plurals>
     <plurals name="library_event_count">
         <item quantity="other">%d momen</item>
     </plurals>

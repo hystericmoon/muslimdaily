@@ -68,6 +68,16 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
             restoreState = true
         }
     }
+    // A category page as a destination of any tab's graph; its occasions open like everywhere else.
+    val category: @Composable () -> Unit = {
+        CategoryRoute(
+            onBack = back,
+            onOpenEvent = { navController.navigate(EventRoute(it)) },
+            onOpenDua = { navController.navigate(DuaDetailRoute(it)) },
+            onStart = { navController.navigate(RunRoute(it)) },
+            onNewRoutine = { navController.navigate(RoutineEditRoute(withDua = it)) },
+        )
+    }
     val reduced = HahoTheme.motion.reduced
     NavHost(
         navController = navController,
@@ -103,7 +113,14 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
             composable<TodayLocationRoute> { LocationRoute(onBack = back) }
             composable<TodayIslamicCalendarRoute> { IslamicCalendarRoute(onBack = back) }
             composable<TodayFastingRoute> { FastingRoute(onBack = back, onOpenRamadan = { navController.navigate(TodayRamadanRoute) }) }
-            composable<TodayRamadanRoute> { RamadanRoute(onBack = back, onOpenTimetable = { navController.navigate(TodayTimetableRoute) }) }
+            composable<TodayRamadanRoute> {
+                RamadanRoute(
+                    onBack = back,
+                    onOpenTimetable = { navController.navigate(TodayTimetableRoute) },
+                    onOpenGuide = { navController.navigate(TodayRamadanGuideRoute()) },
+                )
+            }
+            composable<TodayRamadanGuideRoute> { category() }
             composable<TodayTimetableRoute> { TimetableRoute(onBack = back, onOpenLocation = { navController.navigate(TodayLocationRoute) }, ramadan = true) }
             composable<TodayPrayerSettingsRoute> {
                 PrayerSettingsRoute(
@@ -126,7 +143,14 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                 )
             }
             composable<FastingRoute> { FastingRoute(onBack = back, onOpenRamadan = { navController.navigate(RamadanRoute) }) }
-            composable<RamadanRoute> { RamadanRoute(onBack = back, onOpenTimetable = { navController.navigate(RamadanTimetableRoute) }) }
+            composable<RamadanRoute> {
+                RamadanRoute(
+                    onBack = back,
+                    onOpenTimetable = { navController.navigate(RamadanTimetableRoute) },
+                    onOpenGuide = { navController.navigate(RamadanGuideRoute()) },
+                )
+            }
+            composable<RamadanGuideRoute> { category() }
             composable<RamadanTimetableRoute> { TimetableRoute(onBack = back, onOpenLocation = { navController.navigate(SalatLocationRoute) }, ramadan = true) }
             composable<TimetableRoute> { TimetableRoute(onBack = back, onOpenLocation = { navController.navigate(SalatLocationRoute) }) }
             composable<QiblaRoute> { QiblaRoute(onBack = back, onOpenLocation = { navController.navigate(SalatLocationRoute) }) }
@@ -159,15 +183,7 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
             composable<SearchRoute> {
                 SearchRoute(onBack = back, onOpenDua = { navController.navigate(DuaDetailRoute(it)) })
             }
-            composable<CategoryRoute> {
-                CategoryRoute(
-                    onBack = back,
-                    onOpenEvent = { navController.navigate(EventRoute(it)) },
-                    onOpenDua = { navController.navigate(DuaDetailRoute(it)) },
-                    onStart = { navController.navigate(RunRoute(it)) },
-                    onNewRoutine = { navController.navigate(RoutineEditRoute(withDua = it)) },
-                )
-            }
+            composable<CategoryRoute> { category() }
             composable<EventRoute> {
                 EventRoute(
                     onBack = back,

@@ -22,6 +22,7 @@ import id.haho.muslimdaily.core.model.Prayer
 import id.haho.muslimdaily.core.ui.TimeFormatter
 import id.haho.muslimdaily.core.ui.labelRes
 import id.haho.muslimdaily.domain.prayer.PrayerSnapshot
+import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 import javax.inject.Inject
@@ -122,6 +123,8 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
             title = context.getString(if (suhur) R.string.notif_suhur_title else R.string.notif_iftar_title, durationText(minutes)),
             text = if (unsure) text + " " + context.getString(R.string.ramadan_awaited) else text,
             destination = Destination.TODAY,
+            // Once the time has come, "in 10 minutes" is no longer true.
+            expires = Duration.ofMinutes(minutes.toLong()),
         )
     }
 
@@ -192,7 +195,7 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 
-    private fun post(id: Int, channel: String, title: String, text: String, destination: Destination) {
+    private fun post(id: Int, channel: String, title: String, text: String, destination: Destination, expires: Duration? = null) {
         if (!canPost()) return
         val open = openIntent(id, destination)
         val notification = NotificationCompat.Builder(context, channel)
@@ -204,6 +207,7 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
             .setContentIntent(open)
             .setAutoCancel(true)
             .setCategory(if (channel == CHANNEL_ADHAN || channel == CHANNEL_ADHAN_SILENT || channel == CHANNEL_SUHUR) NotificationCompat.CATEGORY_ALARM else NotificationCompat.CATEGORY_REMINDER)
+            .apply { expires?.let { setTimeoutAfter(it.toMillis()) } }
             .build()
         try {
             NotificationManagerCompat.from(context).notify(id, notification)

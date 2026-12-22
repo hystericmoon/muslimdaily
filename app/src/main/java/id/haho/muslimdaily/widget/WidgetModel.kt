@@ -95,7 +95,8 @@ object WidgetModels {
         val calc = settings.calculation
         val risen = today.sunrise.plus(Duration.ofMinutes(calc.sunriseRiseMinutes.toLong()))
         val zawal = today.dhuhr.minus(Duration.ofMinutes(calc.zawalMinutes.toLong()))
-        fun fasting(d: LocalDate) = RamadanPrep.day(d, settings.hijri) != null
+        // Not on the undecided 30th: it may be Eid, and the widget has no room to say so.
+        fun fasting(d: LocalDate) = RamadanPrep.day(d, settings.hijri)?.awaited == false
         val line = when {
             now.isBefore(today.fajr) -> NowLine(if (fasting(date)) NowKind.SUHUR else NowKind.WITR, null)
             now.isBefore(today.sunrise) -> NowLine(NowKind.FAJR_ENDS, today.sunrise)

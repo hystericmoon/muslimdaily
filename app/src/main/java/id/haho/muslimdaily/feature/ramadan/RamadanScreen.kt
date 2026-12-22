@@ -115,10 +115,16 @@ data class RamadanActions(
     val onStopPlan: () -> Unit = {},
     val onSetPage: (Int) -> Unit = {},
     val onOpenTimetable: () -> Unit = {},
+    val onOpenGuide: () -> Unit = {},
 )
 
 @Composable
-fun RamadanRoute(onBack: () -> Unit, onOpenTimetable: () -> Unit = {}, viewModel: RamadanViewModel = hiltViewModel()) {
+fun RamadanRoute(
+    onBack: () -> Unit,
+    onOpenTimetable: () -> Unit = {},
+    onOpenGuide: () -> Unit = {},
+    viewModel: RamadanViewModel = hiltViewModel(),
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     RamadanScreen(
         state,
@@ -129,6 +135,7 @@ fun RamadanRoute(onBack: () -> Unit, onOpenTimetable: () -> Unit = {}, viewModel
             onStopPlan = { viewModel.stopPlan() },
             onSetPage = { viewModel.setPage(it) },
             onOpenTimetable = onOpenTimetable,
+            onOpenGuide = onOpenGuide,
         ),
         onBack,
     )
@@ -156,6 +163,9 @@ private fun RamadanContent(state: RamadanUiState, actions: RamadanActions) {
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
         state.countdown?.let { c -> item(key = "countdown") { CountdownCard(c, card) } }
+        item(key = "guide") {
+            RamadanLinkRow(stringResource(R.string.ramadan_guide_row), stringResource(R.string.ramadan_guide_summary), actions.onOpenGuide, card)
+        }
         item(key = "missed") { MissedCard(state.missed, actions.onMadeUpOne, { editing = Editing.MISSED }, card) }
         item(key = "quran") {
             QuranCard(state.pace, state.page, actions.onStartPlan, { editing = Editing.PAGE }, { confirmStop = true }, card)
@@ -312,8 +322,13 @@ internal fun RamadanCountdownRow(c: RamadanCountdown, onClick: () -> Unit, modif
 internal fun RamadanPageRow(onClick: () -> Unit, modifier: Modifier = Modifier) =
     RamadanLinkRow(stringResource(R.string.ramadan_page_row), stringResource(R.string.ramadan_page_summary), onClick, modifier)
 
+/** Today after the month's last fast, when the Ramadan card is gone: the dua after breaking it. */
 @Composable
-private fun RamadanLinkRow(title: String, summary: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+internal fun LastIftarRow(onClick: () -> Unit, modifier: Modifier = Modifier) =
+    RamadanLinkRow(stringResource(R.string.ramadan_iftar_dua), null, onClick, modifier)
+
+@Composable
+private fun RamadanLinkRow(title: String, summary: String?, onClick: () -> Unit, modifier: Modifier = Modifier) {
     GlassCard(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, onClick = onClick) {
         Row(
             Modifier.heightIn(min = 56.dp).padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.md),
@@ -322,7 +337,7 @@ private fun RamadanLinkRow(title: String, summary: String, onClick: () -> Unit, 
         ) {
             Column(Modifier.weight(1f)) {
                 Text(title, style = MaterialTheme.typography.titleMedium)
-                Supporting(summary)
+                summary?.let { Supporting(it) }
             }
             Icon(painterResource(R.drawable.ic_chevron_right), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }

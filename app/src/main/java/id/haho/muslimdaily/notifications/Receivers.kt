@@ -104,12 +104,16 @@ class ReminderReceiver : BroadcastReceiver() {
             return
         }
         if (type == ReminderType.SUHUR || type == ReminderType.IFTAR) {
-            val day = RamadanPrep.day(today, s.hijri) ?: return
-            val schedule = location?.let { calculator.schedule(today, it.latitude, it.longitude, zone, s.calculation, it.elevation) } ?: return
-            val at = if (type == ReminderType.SUHUR) schedule.fajr else schedule.maghrib
-            // A late alarm (Doze, inexact fallback) after sahur ended or after Maghrib has nothing to say.
-            if (!now.isBefore(at)) return
+            val suhur = type == ReminderType.SUHUR
+            // Where Subuh is soon after midnight, the sahur reminder comes the evening before.
+            val (date, at) = listOf(today, today.plusDays(1)).firstNotNullOfOrNull { d ->
+                val schedule = location?.let { calculator.schedule(d, it.latitude, it.longitude, zone, s.calculation, it.elevation) }
+                schedule?.let { if (suhur) it.fajr else it.maghrib }?.takeIf(now::isBefore)?.let { d to it }
+            } ?: return
+            val day = RamadanPrep.day(date, s.hijri) ?: return
             val minutes = ((Duration.between(now, at).seconds + 59) / 60).toInt()
+            // A late alarm (Doze, inexact fallback) after sahur ended or after Maghrib has nothing to say.
+            if (minutes > (if (suhur) s.reminders.suhurMinutes else s.reminders.iftarMinutes) + 1) return
             notifier.ramadan(type, at, zone, minutes, day, DateFormat.is24HourFormat(context))
             return
         }

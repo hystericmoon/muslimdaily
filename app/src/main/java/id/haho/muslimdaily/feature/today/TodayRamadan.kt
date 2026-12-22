@@ -1,5 +1,13 @@
 package id.haho.muslimdaily.feature.today
 
+import id.haho.muslimdaily.feature.duas.components.sourceLabel
+import id.haho.muslimdaily.feature.duas.components.gradeLabel
+import id.haho.muslimdaily.feature.duas.components.ReadingPrefs
+import id.haho.muslimdaily.feature.duas.components.DuaTranslations
+import id.haho.muslimdaily.data.settings.TranslationMode
+import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
+import id.haho.muslimdaily.core.designsystem.component.ArabicText
+import androidx.compose.ui.semantics.role
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -103,6 +111,35 @@ internal fun RamadanDayLine(r: RamadanCard, data: TodayData, onIftarDua: () -> U
                     Text(stringResource(R.string.ramadan_iftar_dua))
                 }
             }
+        }
+    }
+}
+
+/** A hadith that fits the hour, from the content, whole. One button that opens its topic. */
+@Composable
+internal fun RamadanMomentCard(guide: RamadanGuide, onOpen: () -> Unit, modifier: Modifier = Modifier) {
+    val dua = guide.dua
+    val english = AppLocale.language == "en"
+    val prefs = ReadingPrefs(translation = if (english) TranslationMode.ENGLISH else TranslationMode.INDONESIAN)
+    GlassCard(
+        modifier.fillMaxWidth().semantics(mergeDescendants = true) { role = Role.Button },
+        onClick = onOpen,
+    ) {
+        Column(Modifier.padding(HahoTheme.dimens.cardPadding), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
+            Text(
+                guide.event.label,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.semantics { heading() },
+            )
+            ArabicText(dua.arabic, style = AdwamTheme.arabic.body(dua.isQuran))
+            DuaTranslations(dua, prefs)
+            val source = dua.sources.joinToString(", ") { sourceLabel(it) }
+            Text(
+                listOf(source, gradeLabel(dua)).filter(String::isNotBlank).joinToString("\n"),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
