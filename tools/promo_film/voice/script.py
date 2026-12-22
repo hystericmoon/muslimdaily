@@ -1,0 +1,7 @@
+# (scene start, latest end, sentence); one list per continuous reading
+P=[[(.8,6.5,"Setiap hari punya waktunya. Dan Adwam membantu Anda menatanya."),(6.7,9.7,"Mulai dari waktu sholat, lengkap dengan iqamahnya."),(9.9,14.6,"Di layar utama pun, Anda bisa mengikuti hari, dari Subuh hingga malam.")],
+[(14.8,18.4,"Pengingat dan adzan, bisa Anda atur untuk setiap sholat."),(18.6,21.7,"Jadwal sebulan? Tinggal dibagikan ke keluarga."),(21.9,25.6,"Arah kiblat, ada di ponsel Anda."),(25.8,28.8,"Masjid terdekat juga ketemu, tanpa internet.")],
+[(29.0,32.6,"Ada ratusan doa dan dzikir, lengkap dengan sumbernya."),(32.8,37.2,"Dengarkan perlahan, frasa demi frasa."),(37.4,41.6,"Untuk dzikir pagi dan petang, cukup ketuk untuk menghitung."),(41.8,45.2,"Atau, pakai target Anda sendiri.")],
+[(45.4,48.8,"Doa pilihan Anda, bisa disusun sendiri."),(49.0,54.4,"Ingin menghafal? Pelan-pelan saja, tahap demi tahap."),(54.6,57.6,"Mencari doa pun mudah, dalam tiga bahasa."),(57.8,61.4,"Dan puasa sunnah, sudah tercatat di kalender.")],
+[(61.8,69.3,"Lalu, saat Ramadan tiba, Adwam tetap menemani. Dari sahur hingga berbuka, sampai Idulfitri."),(69.6,73.4,"Warnanya bisa Anda pilih, ada enam belas."),(73.6,77.6,"Terang di siang hari, gelap di malam hari.")],
+[(78.0,82.6,"Tampilan kacanya bergerak, mengikuti jari Anda."),(83.0,86.5,"Bagikan doa, sumbernya selalu ikut."),(86.7,90.2,"Di ponsel atau tablet. Bahasa Indonesia, atau Inggris."),(90.4,94.6,"Semuanya gratis. Tanpa iklan. Tanpa akun."),(95.0,99.0,"Adwam. Teman setia hari Anda.")]]
