@@ -16,7 +16,7 @@ Last updated: 22 Dec 2026 (promo film; 1.35.0 to 1.37.0 on main, not released).
   - **1.35.0, 1.36.0 and 1.37.0 are merged, not released** (#452 to #455, content_version 64). What each holds, the grades and what was left out: history, "Ramadan 1.34.2 to 1.37.0".
   - If a publisher objects to the English of `eid_02` (Bulugh al-Maram), blank its `translation_en`. The seven newest texts have no audio.
 
-- **Promo film (22 Dec)**: re-made with the copy the owner approved (opening A, closing A), Pakde's voice, vertical and widescreen, sent to the owner in the session; not in git. How to re-render: `tools/promo_film/README.md`; captions: `captions.md` there.
+- **Promo film (22 Dec)**: re-made with the copy the owner approved (opening A, closing A); since 23 Dec with the owner's own ElevenLabs recording instead of Pakde's voice; vertical and widescreen, sent to the owner in the session; not in git. How to re-render: `tools/promo_film/README.md`; captions: `captions.md` there.
   - Not to be posted before 1.37.0 is released (it shows its Ramadan screens). Offered: English version, square cut.
   - Copy style the owner approved: `alvinindra/bahasa-skills` (MIT), read but not installed; the owner decides. It also turned up in the app: "Bangun" for "build" in the memorise steps (`memorize_step_build`, `memorize_build_start`; "Ulangi" or "Susun" reads better) and "Jadwal salat" on the month poster where the app writes "shalat". Not fixed yet.
 
