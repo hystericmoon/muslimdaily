@@ -37,7 +37,7 @@ class ImportRamadanTest(unittest.TestCase):
     def test_topics_match_the_taxonomy(self):
         taxonomy = json.loads((ROOT / "content/taxonomy.json").read_text("utf-8"))
         ramadan = next(c for c in taxonomy["categories"] if c["id"] == "ramadan")
-        self.assertEqual(list(SELECTED), [e["id"] for e in ramadan["events"]])
+        self.assertEqual([*SELECTED, "ramadan_shawwal"], [e["id"] for e in ramadan["events"]])
 
     def test_the_csv_holds_the_imported_rows(self):
         with CSV_PATH.open(encoding="utf-8", newline="") as f:

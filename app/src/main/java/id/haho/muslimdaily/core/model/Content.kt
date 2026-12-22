@@ -1,5 +1,8 @@
 package id.haho.muslimdaily.core.model
 
+/** The category that holds the Ramadan guide. */
+const val RAMADAN_CATEGORY = "ramadan"
+
 data class Grading(val grade: String, val grader: String)
 
 data class Virtue(val text: String, val source: String)
@@ -132,6 +135,9 @@ data class DuaEvent(
     /** Every card is a hadith to read: counted as "hadis", and left out where duas are picked. */
     val hadithOnly: Boolean = false,
 ) {
+    /** A topic of the Ramadan guide with a dua among its hadiths: counted as "hadis dan doa". */
+    val mixed: Boolean get() = !hadithOnly && categoryId == RAMADAN_CATEGORY
+
     /** The name in the app's language; read on use so a language switch applies at once. */
     val label: String get() = localizedLabel(labelId, labelEn)
 }

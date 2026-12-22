@@ -39,8 +39,9 @@ class RamadanMomentTest {
         assertNull(at(night, day = 19))
         assertNull(at(night, day = 20))
         assertEquals(LAST_TEN, at(night, day = 21))
-        assertEquals(LAST_TEN, at(fajr.minusSeconds(2 * 3600 + 1), day = 29))
-        assertEquals(SUHUR, at(fajr.minusSeconds(3600), day = 25))
+        // The dua stays until dawn, over the suhur hadith.
+        assertEquals(LAST_TEN, at(fajr.minusSeconds(1), day = 29))
+        assertEquals(SUHUR, at(fajr.minusSeconds(3600), day = 20))
         // By day there is no night to speak of.
         assertNull(at(fajr.plusSeconds(3600), day = 25))
     }

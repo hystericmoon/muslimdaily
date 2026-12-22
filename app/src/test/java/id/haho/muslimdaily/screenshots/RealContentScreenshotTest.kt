@@ -101,6 +101,20 @@ class RealContentScreenshotTest {
         )
     }
 
+    private fun topic(name: String, id: String) = captureVariants(name) {
+        val canonical = ActiveSet.canonical(duas.filter { it.event == id })
+        EventContent(EventUiState(event(id), ActiveSet.items(canonical, Customization()), ReadingPrefs()), {}, { _, _ -> })
+    }
+
+    @Test
+    fun eidTopic() = topic("389-real-ramadan-eid", "ramadan_eid")
+
+    @Test
+    fun afterRamadanTopic() = topic("390-real-ramadan-shawwal", "ramadan_shawwal")
+
+    @Test
+    fun laylatAlQadrDua() = detail("391-real-laylat-al-qadr-dua", "lastten_01")
+
     @Test
     fun ayatKursi() = detail("62-real-detail-ayat-kursi", "morning_01")
 

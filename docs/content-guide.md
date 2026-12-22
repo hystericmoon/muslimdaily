@@ -69,6 +69,7 @@ incomplete it prints the problem and writes nothing. App builds run the same gat
 | `hajj` | `hajj`, `qurban` |
 | `quran` | `quran_forgiveness`, `quran_goodness`, `quran_ease`, `quran_family` |
 | `sunnah` | `sunnah_heart`, `sunnah_goodness`, `sunnah_refuge` |
+| `ramadan` | `ramadan_start`, `ramadan_virtue`, `ramadan_suhur`, `ramadan_iftar`, `ramadan_excused`, `ramadan_night`, `ramadan_last_ten`, `ramadan_itikaf`, `ramadan_zakat`, `ramadan_eid`, `ramadan_shawwal` |
 
 New events are added in `content/taxonomy.json` (ask the developer).
 
@@ -191,7 +192,19 @@ takhrij, Indonesian and English); `tools/hadeethenc/import_hadeethenc.py` turns 
   dua, a span cut from that text. The Arabic span gets `|` after each comma: no word changes.
 * **Grade**: HadeethEnc's own (grader `HadeethEnc`); anything but sahih or hasan stops the import.
 * **What is imported** is listed in the tool's `SELECTED`, and what was left out, with the
-  reason, in `EXCLUDED`.
+  reason, in `EXCLUDED`. New ones go at the end of `SELECTED` (ids are numbered in that order);
+  `--add` downloads only what the snapshot lacks. Three rows sit in Travel and Illness.
+* The Ramadan guide's whole hadiths: `tools/hadeethenc/import_ramadan.py`.
+
+## Imported content: IslamHouse's books (Ramadan and Eid)
+
+Four texts HadeethEnc has no usable Indonesian for: `lastten_01` (Laylat al-Qadr dua), `eid_01`
+(Eid takbir), `eid_02` and `shawwal_01` (hadith cards). `tools/islamhouse/import_books.py` cuts
+them from the books' PDFs and the hadith collections into
+`content/source/import/ramadan_books.json`, then writes the rows (`--fetch DIR` cuts them anew).
+Its header explains how the takbir got its vowel marks and which scan misreadings are corrected.
+The takbir is Ibn Mas'ud's, not a hadith of the Prophet ﷺ: the source line on every card says so,
+and a test keeps it.
 
 ## Only what the reader says (31 Oct 2026)
 

@@ -81,6 +81,8 @@ data class TodayData(
     val lastIftar: Boolean = false,
     /** Set on a settled 1 Shawwal, from the Maghrib before it to its own. */
     val eid: EidDay? = null,
+    /** What Today's card from the Ramadan guide is about right now, if anything. */
+    val moment: RamadanMoment? = null,
     /** The link to the zakat al-fitr hadiths: from 28 Ramadan to sunrise on 1 Shawwal. */
     val zakat: Boolean = false,
     /** 1 to 7 Shawwal: the link to what follows Ramadan. */
@@ -368,6 +370,7 @@ object TodayStateBuilder {
                 countdown = RamadanPrep.countdownInShaban(date, settings.hijri),
                 lastIftar = lastIftar(now, date, today, settings.hijri),
                 eid = eid,
+                moment = ramadan?.moment ?: RamadanMoment.EID.takeIf { eid != null && (eid.eve || now < RamadanMoment.takbirUntil(today.sunrise)) },
                 zakat = (ramadan != null && ramadan.day >= ZAKAT_FROM) || (eid != null && (eid.eve || eid.sunrise != null)),
                 afterRamadan = Shawwal.inFirstWeek(date, settings.hijri),
                 hijriEstimated = HijriCalendar.awaitingEid(date, settings.hijri),

@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "hadeethenc"))
 from build_content import is_part_of  # noqa: E402
-from import_hadeethenc import EXCLUDED, SELECTED, SNAPSHOT, mark_phrases, quote, rows, span  # noqa: E402
+from import_hadeethenc import EXCLUDED, SELECTED, SNAPSHOT, TEXTS, keep_edits, mark_phrases, quote, rows, span  # noqa: E402
 
 FIELDS = ["id", "category", "event", "order", "arabic", "arabic_full", "translation_id", "translation_id_full",
           "translation_en", "translation_en_full", "grade", "grader"] + [
@@ -29,6 +29,13 @@ class HadeethEncTest(unittest.TestCase):
 
     def test_excluded_hadiths_are_not_imported(self):
         self.assertFalse({s[0] for s in SELECTED} & set(EXCLUDED))
+
+    def test_importing_again_keeps_the_hadith_numbers_looked_up_later(self):
+        new = {k: "x" for k in TEXTS} | {"source_1_no": ""}
+        looked_up = {**new, "source_1_no": "12"}
+        self.assertIs(keep_edits(new, looked_up), looked_up)
+        self.assertIs(keep_edits(new, None), new)
+        self.assertIs(keep_edits(new, {**looked_up, "arabic": "y"}), new)
 
     def test_helpers_keep_the_text(self):
         self.assertEqual(quote("قَالَ: «أ ب»، ثُمَّ «ج»", 1), "ج")

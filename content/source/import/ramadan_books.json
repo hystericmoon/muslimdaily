@@ -1,0 +1,103 @@
+{
+ "terms": "IslamHouse.com: republished unchanged, source credited (docs/islamhouse-licence-request.md).",
+ "fetched": "2026-12-22",
+ "books": {
+  "naungan": {
+   "title": "Di Bawah Naungan Ramadan, Faisal asy-Syaddy, terjemah Tim Ilmiah Markaz Inayah",
+   "url": "https://d1.islamhouse.com/data/id/ih_books/single/id-di-bawah-naungan-ramadan.pdf",
+   "bytes": 2577181,
+   "sha256": "ca0aadf47d5a049c4be1f754172066e2a3031a9d1ba83fba3522bc182d2a350e"
+  },
+  "hadis_puasa": {
+   "title": "Hadis-Hadis Puasa, Abdul Malik al-Qasim",
+   "url": "https://d1.islamhouse.com/data/id/ih_books/single/id-ahadeeth-alsyam-pp.pdf",
+   "bytes": 5038414,
+   "sha256": "837f772191c3c626648ff944be6cfd99479a7ae510759dba9716ebcf30d6d46b"
+  },
+  "fasting_in_islam": {
+   "title": "Fasting in Islam, Saheeh International",
+   "url": "https://d1.islamhouse.com/data/en/ih_books/single2/en-fasting-in-islam.pdf",
+   "bytes": 412000,
+   "sha256": "c54ff9a615fb1535281eec644f8cf59d400ae91cff94483c8bbaa79504f261de"
+  },
+  "awad": {
+   "title": "Fasting in Ramadan according to the Qur'an and the Authentic Sunnah, Abdul Karim Awad",
+   "url": "https://d1.islamhouse.com/data/en/ih_books/single/en_fasting_in_ramadan_according_to_the_quran_and_the_authentic_sunnah.pdf",
+   "bytes": 29755111,
+   "sha256": "4279dbbc15dcf32e73d9cb15226424c6e0572137a3d3bdf65727c58cf72ea488"
+  },
+  "bulugh": {
+   "title": "Bulugh al-Maram, Ibn Hajar al-Asqalani, Dar Al-Manarah 2003",
+   "url": "https://d1.islamhouse.com/data/en/ih_books/single/en_Bulugh_Al-Maram.pdf",
+   "bytes": 233026180,
+   "sha256": "b72ddfe9614731290a252b0e410ef6bc61fc77f6ca78836f3741c37fc7e2f742"
+  }
+ },
+ "rows": {
+  "lastten_01": {
+   "ar": {
+    "text": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+    "from": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-ibnmajah/3850.json"
+   },
+   "id": {
+    "text": "Ya Allah, sesungguhnya Engkau Maha Pemaaf, Engkau menyukai maaf, maka maafkanlah aku.",
+    "book": "naungan",
+    "page": "162"
+   },
+   "en": {
+    "text": "O Allah, You are forgiving and love forgiveness, so forgive me",
+    "book": "fasting_in_islam",
+    "page": "20"
+   }
+  },
+  "eid_01": {
+   "ar": {
+    "text": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، لاَ إِلَهَ إِلاَّ اللَّهُ، وَاللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، وَلِلَّهِ الْحَمْدُ",
+    "from": "https://shamela.ws/book/261/5907",
+    "unvowelled": "اللَّه أكبر، اللَّه أكبر، لا إله إلا اللَّه، واللَّه أكبر، اللَّه أكبر، وللَّه الحمد"
+   },
+   "id": {
+    "text": "Allah Maha Besar, Allah Maha Besar, tidak ada Tuhan selain Allah, dan Allah Maha Besar, Allah Maha Besar, dan bagi Allah segala puji.",
+    "book": "naungan",
+    "page": "209"
+   },
+   "en": {
+    "text": "Allah is the Greatest, Allah is the Greatest. None has the right to be worshipped but Allah, and Allah is greatest. Allah is the Greatest and all praise is to Allah.",
+    "book": "awad",
+    "page": "109"
+   }
+  },
+  "eid_02": {
+   "ar": {
+    "text": "كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم لاَ يَغْدُو يَوْمَ الْفِطْرِ حَتَّى يَأْكُلَ تَمَرَاتٍ",
+    "from": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/953.json"
+   },
+   "id": {
+    "text": "Rasulullah -shallallahu ‘alaihi wasallam- tidak berangkat menuju salat idulfitri kecuali setelah memakan beberapa butir kurma.",
+    "book": "hadis_puasa",
+    "page": "40, no. 90"
+   },
+   "en": {
+    "text": "The messenger of Allâh ﷺ would not go out on the Day of ‘Îdul Fiṭr (Festival of breaking the fast) until he had eaten some dates.",
+    "book": "bulugh",
+    "page": "179, no. 512"
+   }
+  },
+  "shawwal_01": {
+   "ar": {
+    "text": "من صام رمضان ثم أتبعه ستًّا من شوال كان كصيام الدهر",
+    "from": "HadeethEnc.com 65523"
+   },
+   "id": {
+    "text": "Barangsiapa berpuasa pada bulan Ramadan, kemudian dia lanjutkan dengan berpuasa 6 hari di bulan Syawwal, maka seakan dia telah berpuasa setahun penuh.",
+    "book": "hadis_puasa",
+    "page": "44-45, no. 101"
+   },
+   "en": {
+    "text": "Whoever fasts Ramadhān and then follows it with six days from Shawwāl – it will be as if he fasted for all time.",
+    "book": "fasting_in_islam",
+    "page": "26"
+   }
+  }
+ }
+}

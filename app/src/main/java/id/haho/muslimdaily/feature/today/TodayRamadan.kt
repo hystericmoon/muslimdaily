@@ -44,6 +44,7 @@ import id.haho.design.glass.GlassTonalButton
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.ui.AppLocale
+import id.haho.muslimdaily.domain.ramadan.RamadanMoment
 import id.haho.muslimdaily.core.ui.durationLabel
 import id.haho.muslimdaily.core.ui.hijriLabel
 import id.haho.muslimdaily.core.ui.rememberTimeFormatter
@@ -115,7 +116,7 @@ internal fun RamadanDayLine(r: RamadanCard, data: TodayData, onIftarDua: () -> U
     }
 }
 
-/** A hadith that fits the hour, from the content, whole. One button that opens its topic. */
+/** A hadith or dua that fits the hour, from the content, whole. One button that opens its topic. */
 @Composable
 internal fun RamadanMomentCard(guide: RamadanGuide, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     val dua = guide.dua
@@ -127,7 +128,11 @@ internal fun RamadanMomentCard(guide: RamadanGuide, onOpen: () -> Unit, modifier
     ) {
         Column(Modifier.padding(HahoTheme.dimens.cardPadding), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
             Text(
-                guide.event.label,
+                when (guide.moment) {
+                    RamadanMoment.LAST_TEN -> stringResource(R.string.ramadan_laylat_al_qadr_dua)
+                    RamadanMoment.EID -> stringResource(R.string.ramadan_eid_takbir)
+                    else -> guide.event.label
+                },
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.semantics { heading() },
