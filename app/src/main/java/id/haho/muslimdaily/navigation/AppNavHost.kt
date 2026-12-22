@@ -49,6 +49,7 @@ import id.haho.muslimdaily.feature.settings.location.LocationRoute
 import id.haho.muslimdaily.feature.today.TodayRoute
 import id.haho.muslimdaily.feature.mosque.NearbyMosqueRoute
 import id.haho.muslimdaily.feature.qibla.QiblaRoute
+import id.haho.muslimdaily.feature.ramadan.RamadanRoute
 import id.haho.muslimdaily.feature.fasting.FastingRoute
 import id.haho.muslimdaily.feature.dhikr.DhikrRoute
 import id.haho.muslimdaily.feature.timetable.TimetableRoute
@@ -93,6 +94,7 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                     onOpenPrayerSettings = { navController.navigate(TodayPrayerSettingsRoute) },
                     onOpenCalendar = { navController.navigate(TodayIslamicCalendarRoute) },
                     onOpenFasting = { navController.navigate(TodayFastingRoute) },
+                    onOpenRamadan = { navController.navigate(TodayRamadanRoute) },
                     onOpenSchedule = openSalatTab,
                     onStartRun = { navController.navigate(RunRoute(it)) },
                     onOpenSettings = openSettings,
@@ -100,7 +102,8 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
             }
             composable<TodayLocationRoute> { LocationRoute(onBack = back) }
             composable<TodayIslamicCalendarRoute> { IslamicCalendarRoute(onBack = back) }
-            composable<TodayFastingRoute> { FastingRoute(onBack = back) }
+            composable<TodayFastingRoute> { FastingRoute(onBack = back, onOpenRamadan = { navController.navigate(TodayRamadanRoute) }) }
+            composable<TodayRamadanRoute> { RamadanRoute(onBack = back) }
             composable<TodayPrayerSettingsRoute> {
                 PrayerSettingsRoute(
                     onBack = back,
@@ -121,7 +124,8 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                     onOpenSettings = openSettings,
                 )
             }
-            composable<FastingRoute> { FastingRoute(onBack = back) }
+            composable<FastingRoute> { FastingRoute(onBack = back, onOpenRamadan = { navController.navigate(RamadanRoute) }) }
+            composable<RamadanRoute> { RamadanRoute(onBack = back) }
             composable<TimetableRoute> { TimetableRoute(onBack = back, onOpenLocation = { navController.navigate(SalatLocationRoute) }) }
             composable<QiblaRoute> { QiblaRoute(onBack = back, onOpenLocation = { navController.navigate(SalatLocationRoute) }) }
             composable<SalatLocationRoute> { LocationRoute(onBack = back) }

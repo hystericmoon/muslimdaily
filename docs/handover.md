@@ -7,24 +7,24 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 22 Dec 2026 (1.34.1 released, PR #442; details: history, "Shipped").
+Last updated: 22 Dec 2026 (1.34.2 released, PR #451; details: history, "Shipped").
 
 ## In flight
 
 - **Ramadan plan: owner chose 1B, 2B, Full (22 Dec)**: https://claude.ai/artifact/XHDVg7z9nwfi2U3TWon8gc. Today reshapes in Ramadan plus a Ramadan page; sourced cards at the right moment plus a library; full month scope. Releases: 1.34.2 by 10 Jan (dates), 1.35.0 by 18 Jan (countdown, missed fasts, Qur'an plan), 1.36.0 by 1 Feb (Ramadan Today, reminders, guide, widget), 1.37.0 by 20 Feb (last ten nights, Eid, Shawwal). Still ask before each release, before content ships, and before merging saved-data changes. Not in scope: full-screen alarm, zakat calculator, imsakiyah poster with a mosque name.
   - **Rules for the build**: calculated dates and countdowns are labelled estimates; ask what the isbat announced, never a personal Eid date; no "forbidden" until it is answered; "Dzahabazh zhama'u" is said after breaking the fast; Qur'an plan is optional help, not a sunnah; zakat al-fitr is food; no imsak; no reward claims of our own.
-  - **Date fix merged, not released (#449)**: announced month starts are stored in `hijri_starts` (`HijriConfig`, `domain/prayer/HijriDate.kt`) instead of shifting the calendar. The day after 29 Ramadan is "awaited" until answered.
+  - **Date fix released in 1.34.2 (#449)**: announced month starts are stored in `hijri_starts` (`HijriConfig`, `domain/prayer/HijriDate.kt`) instead of shifting the calendar. The day after 29 Ramadan is "awaited" until answered.
   - **Grades checked (al-Albani)**: `iftar_02` (Ibn Majah 1753, daif) removed with the owner's yes, content_version 61, reason in `WEAK`; its audio `hisn_177.opus` stays unused, like `hisn_098.opus`. The other fasting, new-moon and witr duas pass; the added phrase in `witr_05` (ad-Daraqutni) was not checked independently.
   - Laylat al-Qadr dua: Tirmidhi 3513, Ibn Majah 3850, sahih; still needs a sourced Indonesian translation. Not found: the Eid takbir wording, the weight of a sha'. Guide sources: HadeethEnc categories 137, 484, 509.
 
-- **1.34.1 is the latest release** (patch: smaller APK, privacy wording; 1.34.0 had glass shine, dua changes, security). Not checked on a phone after release. Sideload key is live; local A55 builds must be re-signed by the owner with `tools/sign_sideload.sh` (`docs/release.md`, "Sideload signing key"). Owner decisions: minSdk stays 26; do NOT shrink audio; glass on slow phones may fall back; TalkBack low priority.
+- **1.34.2 is the latest release** (date fix, updater check, iftar_02 removed). Not checked on a phone after release. Sideload key is live; local A55 builds must be re-signed by the owner with `tools/sign_sideload.sh` (`docs/release.md`, "Sideload signing key"). Owner decisions: minSdk stays 26; do NOT shrink audio; glass on slow phones may fall back; TalkBack low priority.
   - **Update check NOT done** on the family phone still on 1.31.0 (not the Redmi): confirm the automatic update message appears and the update installs with data kept.
   - Notifying users: no server, so no push. Offered: a background update check with a phone notification (1.34.0+ only); not decided.
 - **The local Mac folder is gone (owner, 18 Dec)**. Everything lives on GitHub. Audio-check tools: `tools/sound_check/` (whisper.cpp program `hear.cpp`, needs a build and the model; see its README). Dua audit CSVs: `docs/dua-audit-2026-12/`.
 - **Dua content**: #424, #425, #428 merged and released (content_version 59). Kept on purpose in rows: Arabic words in [ ], "(الثَّوْبَ)" in dress_01, "(بِاسْمِهِ)" in funeral_02, translator words in [ ], verse numbers (`docs/content-guide.md`). 8 Quran rows with medium support stay whole (quran_03, 06, 07, 11, 18, 19, 26, 30).
   - The assistant checks audio itself; never ask the owner to listen.
   - Idea pending: a simple sheet, or paste in chat, for adding new duas (owner can paste Arabic, English, Indonesian; checks stay with Opus).
-- **Release-ready audit (18 Dec)**: done in 1.34.1 (#436-#441, history). Updater SHA-256 check done 22 Dec (GitHub's asset `digest`, not released yet). Left: remove `HandoverProvider` after the migration window (check how many users are still on the old package first).
+- **Release-ready audit (18 Dec)**: done in 1.34.1 (#436-#441, history). Updater SHA-256 check done in 1.34.2 (GitHub's asset `digest`). Left: remove `HandoverProvider` after the migration window (check how many users are still on the old package first).
 - **Site refreshed and live (#446, 18 Dec)**: real A55 shots via `tools/site/capture_phone.py` (#444) and `tools/site/build_shots.py <png dir>`; Themes section (16 swatches, light/dark). Open: shots are in English (re-run capture with the phone in Indonesian for ID shots); burgundy-dark dzikir shows the Today shot (notification banner; re-shoot `--only dzikir-pagi --themes burgundy`).
 - **Glass is the owner's top priority**: match liquidglass.onemorethink.dev as closely as Android allows. Notes: `docs/liquid-glass-port.md`; live values `design/.../glass/GlassTuning.kt`; hidden Settings > Glass lab. Shine scroll test on the A55: no slowdown (history). Forbidden strip vs the Today timeline line: check after Asr.
 - **1.25.0 phone check**: feedback has not arrived. Ask once more.
@@ -32,8 +32,8 @@ Last updated: 22 Dec 2026 (1.34.1 released, PR #442; details: history, "Shipped"
 
 ## Next work
 
-0. Ramadan: release 1.34.2 (date fix, updater check, iftar_02 removed) once the owner says yes, then 1.35.0.
-1. Family phone on 1.31.0: update message and update to 1.34.1 with data kept.
+0. Ramadan 1.35.0: countdown, fasts to make up and Qur'an plan are built (`feature/ramadan`, `domain/ramadan`; saved as settings, no database change). Needs the owner's yes to merge and to release. Then 1.36.0: Ramadan Today, reminders, guide, widget.
+1. Family phone on 1.31.0: update message and update to 1.34.2 with data kept.
 2. If the owner wants it: background update check with a notification (Opus for the plan).
 3. Next glass tuning; old phone checks as the owner brings them.
 

@@ -1,5 +1,10 @@
 package id.haho.muslimdaily.screenshots
 
+import id.haho.muslimdaily.domain.ramadan.QuranPace
+import id.haho.muslimdaily.domain.ramadan.RamadanCountdown
+import id.haho.muslimdaily.feature.ramadan.RamadanActions
+import id.haho.muslimdaily.feature.ramadan.RamadanScreen
+import id.haho.muslimdaily.feature.ramadan.RamadanUiState
 import id.haho.muslimdaily.domain.prayer.HijriConfig
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import id.haho.muslimdaily.data.db.SavedPlaceEntity
@@ -519,5 +524,21 @@ class RoutineScreenshotTest {
     @Test
     fun todayRamadanAwaited() = captureVariants("370-today-ramadan-awaited") {
         TodayScreen(TodayPreviewData.ready(at = LocalDateTime.of(2027, 3, 9, 15, 0), checked = emptySet(), progress = emptyMap()), TodayActions())
+    }
+
+    /** 10 Sha'ban 1448: three weeks to an estimated Ramadan. */
+    @Test
+    fun todayBeforeRamadan() = captureVariants("371-today-ramadan-countdown") {
+        TodayScreen(TodayPreviewData.ready(at = LocalDateTime.of(2027, 1, 18, 13, 0), checked = emptySet(), progress = emptyMap()), TodayActions())
+    }
+
+    @Test
+    fun ramadanPrepEmpty() = captureVariants("372-ramadan-prep-empty") {
+        RamadanScreen(RamadanUiState(RamadanCountdown(1448, LocalDate.of(2027, 2, 8), 21, estimated = true), 0, null, 0), RamadanActions(), onBack = {})
+    }
+
+    @Test
+    fun ramadanPrep() = captureVariants("373-ramadan-prep") {
+        RamadanScreen(RamadanUiState(RamadanCountdown(1448, LocalDate.of(2027, 2, 8), 21, estimated = true), 6, QuranPace(412, 29), 192), RamadanActions(), onBack = {})
     }
 }

@@ -1472,4 +1472,38 @@
     <string name="glass_lab_tint">Warna dasar</string>
     <string name="glass_lab_card_glass">Kartu kaca penuh (blur dan lengkung)</string>
     <string name="glass_lab_reset">Atur ulang</string>
+    <string name="ramadan_title">Persiapan Ramadan</string>
+    <string name="ramadan_entry_summary">Puasa yang perlu diganti dan rencana membaca Al-Qur\'an</string>
+    <string name="ramadan_countdown_title">Menuju Ramadan %1$d H</string>
+    <string name="ramadan_countdown_estimated">Perkiraan. Awal Ramadan mengikuti hasil sidang isbat.</string>
+    <plurals name="ramadan_countdown_row">
+        <item quantity="other">Ramadan %d hari lagi</item>
+    </plurals>
+    <string name="ramadan_private">Catatan ini hanya tersimpan di ponsel Anda dan di berkas cadangan yang Anda buat.</string>
+    <string name="missed_title">Puasa yang perlu diganti</string>
+    <string name="missed_none">Tidak ada yang tercatat. Isi jumlahnya bila masih ada puasa Ramadan yang belum Anda ganti.</string>
+    <string name="missed_set">Isi jumlah</string>
+    <string name="missed_field">Jumlah hari</string>
+    <plurals name="missed_left">
+        <item quantity="other">Sisa %d hari</item>
+    </plurals>
+    <string name="missed_made_up">Sudah mengganti 1 hari</string>
+    <string name="missed_edit">Ubah</string>
+    <string name="quran_plan_title">Rencana membaca Al-Qur\'an</string>
+    <string name="quran_plan_off">Opsional. Aplikasi membagi halaman yang tersisa ke hari-hari Ramadan, agar mudah mengatur waktu. Sesuaikan dengan kemampuan Anda.</string>
+    <string name="quran_start">Buat rencana</string>
+    <plurals name="quran_pages_left">
+        <item quantity="other">Sisa %d halaman</item>
+    </plurals>
+    <plurals name="quran_per_day">
+        <item quantity="other">Sekitar %d halaman sehari selama Ramadan, dihitung untuk 29 hari.</item>
+    </plurals>
+    <string name="quran_read_to">Terakhir dibaca: halaman %1$d</string>
+    <string name="quran_done">Semua halaman sudah dibaca.</string>
+    <string name="quran_update">Perbarui halaman</string>
+    <string name="quran_page_field">Halaman terakhir yang dibaca (1–%1$d)</string>
+    <string name="quran_stop">Hentikan rencana</string>
+    <string name="quran_stop_title">Hentikan rencana?</string>
+    <string name="quran_stop_body">Catatan halaman terakhir ikut dihapus.</string>
+    <string name="number_too_big">Paling banyak %1$d</string>
 </resources>

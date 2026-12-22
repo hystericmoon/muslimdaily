@@ -32,6 +32,9 @@ import kotlinx.serialization.Serializable
 @Serializable data object TodayIslamicCalendarRoute
 /** The fasting calendar opened from Today's fasting row; stays in Today's tab. */
 @Serializable data object TodayFastingRoute
+/** Preparing for Ramadan, opened from Today's countdown or from the fasting calendar; stays in the tab it was opened from. */
+@Serializable data object TodayRamadanRoute
+@Serializable data object RamadanRoute
 
 // Duas
 @Serializable data object DuaLibraryRoute
