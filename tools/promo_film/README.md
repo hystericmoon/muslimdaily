@@ -31,6 +31,14 @@ must be true of the released app. On-screen text says "shalat", the narrator say
 - Write "sholat" in the script. "Adwam" is the hard word: check it in every take.
 - Captions must say the voice is AI ("Narasi dibuat dengan suara AI"): the model's authors ask it.
 
+- Two finished readings: `narration-a.opus` (closest to Pakde, every line on its scene; the
+  recommended one) and `narration-b.opus` (looser, two lines start late). Both include the taps and
+  whooshes and are 99.5 s: put one under a silent render with
+  `ffmpeg -i film.mp4 -i narration-a.opus -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k out.mp4`.
+- `pick.json` lists the takes used, `takes/` holds them. To mix again, convert them to 48 kHz WAV
+  in `pp/` (`22-0`, the closing line, in `ln/`). The connected takes slurred "Adwam" at the end
+  and said "jikir" in most of passage 2, so both readings share take `2a-202` and `22-0`.
+
 ## Tried and dropped
 
 - Humming background: five options were made; the owner first took a layered hum, then chose a

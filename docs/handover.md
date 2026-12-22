@@ -16,7 +16,7 @@ Last updated: 22 Dec 2026 (promo film; 1.35.0 to 1.37.0 on main, not released).
   - **1.35.0, 1.36.0 and 1.37.0 are merged, not released** (#452 to #455, content_version 64). What each holds, the grades and what was left out: history, "Ramadan 1.34.2 to 1.37.0".
   - If a publisher objects to the English of `eid_02` (Bulugh al-Maram), blank its `translation_en`. The seven newest texts have no audio.
 
-- **Promo film (22 Dec)**: 99 s, vertical and widescreen MP4, Indonesian, narrated by an AI voice ("Pakde, take 2"). Source, voice, how to re-render and what was dropped: `tools/promo_film/README.md`. The connected re-recording (24 takes) was still running when this was written.
+- **Promo film (22 Dec)**: 99 s, vertical and widescreen MP4, Indonesian, narrated by an AI voice ("Pakde, take 2"). Source, voice, how to re-render and what was dropped: `tools/promo_film/README.md`. Two connected readings were sent, A (recommended) and B; the owner picks one. Both are saved as `voice/narration-{a,b}.opus`. Don't post before 1.37.0 is out; captions in `captions.md`.
   - It shows 1.37.0's Ramadan screens: the owner must not post it before 1.37.0 is released.
   - Offered, not asked for yet: English version, square cut, captions for the posts.
 
