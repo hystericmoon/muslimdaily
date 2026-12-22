@@ -15,7 +15,6 @@ def n(s):
     return ' '.join(s.split())
 def trim(w):
     w=np.asarray(w).squeeze();i=librosa.effects.trim(w,top_db=38,frame_length=2048,hop_length=512)[1];return w[max(0,i[0]-int(.04*R)):i[1]+int(.12*R)]
-res=[]")])
 res=[]
 ST="(relaxed natural conversational storytelling, warm smile, connected sentences, unhurried)"
 def go(k,mode,sd):
