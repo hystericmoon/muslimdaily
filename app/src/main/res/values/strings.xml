@@ -1056,6 +1056,12 @@
     <string name="whats_new_ok">Oke</string>
     <string name="whats_new_settings">Apa yang baru</string>
     <string name="whats_new_settings_summary">Perubahan di versi ini</string>
+    <string-array name="whats_new_1_34_2">
+        <item>Ramadan kini bisa genap 30 hari. Setelah sidang isbat, jawab pertanyaan di Hari Ini dan kalender mengikuti pengumuman.</item>
+        <item>Selama awal Syawal belum pasti, waktu sahur dan berbuka tetap tampil dan tanggalnya ditandai sebagai perkiraan.</item>
+        <item>Satu doa berbuka (HR. Ibnu Majah no. 1753) dihapus karena dinilai lemah oleh al-Albani.</item>
+        <item>Berkas pembaruan diperiksa keasliannya sebelum dipasang.</item>
+    </string-array>
     <string-array name="whats_new_1_34_0">
         <item>Tombol dan kontrol kaca kini punya cahaya tepi yang lembut dan kilau.</item>
         <item>Teks doa lebih bersih: tanda yang tersasar dan catatan penerjemah dipindah dari teks utama (teks lengkap tetap ada di \"lihat teks lengkap\"). 10 doa kini hanya menampilkan doanya, ada 4 doa terpisah yang baru, dan 54 doa panjang dipecah menjadi frasa lebih pendek yang mengikuti audio.</item>

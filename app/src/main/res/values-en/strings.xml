@@ -1074,6 +1074,12 @@
     <string name="whats_new_ok">OK</string>
     <string name="whats_new_settings">What\'s new</string>
     <string name="whats_new_settings_summary">Changes in this version</string>
+    <string-array name="whats_new_1_34_2">
+        <item>Ramadan can now complete 30 days. After the sidang isbat, answer the question on Today and the calendar follows the announcement.</item>
+        <item>While the start of Shawwal is not certain, suhur and iftar times stay visible and the date is marked as estimated.</item>
+        <item>One iftar dua (Ibn Majah no. 1753) was removed because al-Albani graded it weak.</item>
+        <item>Update files are checked before they are installed.</item>
+    </string-array>
     <string-array name="whats_new_1_34_0">
         <item>Glass buttons and controls have a soft edge light and shine.</item>
         <item>Dua texts are cleaner: stray marks and translator notes moved out of the main text (full text is still under \"see full text\"). 10 duas now show only the dua itself, 4 new separate duas were added, and 54 long duas are split into shorter phrases that follow the audio.</item>
