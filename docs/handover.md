@@ -13,8 +13,8 @@ Last updated: 22 Dec 2026 (1.34.1 released, PR #442; details: history, "Shipped"
 
 - **Ramadan plan: owner chose 1B, 2B, Full (22 Dec)**: https://claude.ai/artifact/XHDVg7z9nwfi2U3TWon8gc. Today reshapes in Ramadan plus a Ramadan page; sourced cards at the right moment plus a library; full month scope. Releases: 1.34.2 by 10 Jan (dates), 1.35.0 by 18 Jan (countdown, missed fasts, Qur'an plan), 1.36.0 by 1 Feb (Ramadan Today, reminders, guide, widget), 1.37.0 by 20 Feb (last ten nights, Eid, Shawwal). Still ask before each release, before content ships, and before merging saved-data changes. Not in scope: full-screen alarm, zakat calculator, imsakiyah poster with a mosque name.
   - **Rules for the build**: calculated dates and countdowns are labelled estimates; ask what the isbat announced, never a personal Eid date; no "forbidden" until it is answered; "Dzahabazh zhama'u" is said after breaking the fast; Qur'an plan is optional help, not a sunnah; zakat al-fitr is food; no imsak; no reward claims of our own.
-  - **Date fix (needs the owner's yes: saved settings)**: announced month starts are stored in `hijri_starts` (`HijriConfig`, `domain/prayer/HijriDate.kt`) instead of shifting the calendar. The day after 29 Ramadan is "awaited" until answered.
-  - **Grades checked (al-Albani)**: `iftar_02` (Ibn Majah 1753) is daif, so by the app's standard it should go; waiting for the owner's yes. The other fasting, new-moon and witr duas pass; the added phrase in `witr_05` (ad-Daraqutni) was not checked independently.
+  - **Date fix merged, not released (#449)**: announced month starts are stored in `hijri_starts` (`HijriConfig`, `domain/prayer/HijriDate.kt`) instead of shifting the calendar. The day after 29 Ramadan is "awaited" until answered.
+  - **Grades checked (al-Albani)**: `iftar_02` (Ibn Majah 1753, daif) removed with the owner's yes, content_version 61, reason in `WEAK`; its audio `hisn_177.opus` stays unused, like `hisn_098.opus`. The other fasting, new-moon and witr duas pass; the added phrase in `witr_05` (ad-Daraqutni) was not checked independently.
   - Laylat al-Qadr dua: Tirmidhi 3513, Ibn Majah 3850, sahih; still needs a sourced Indonesian translation. Not found: the Eid takbir wording, the weight of a sha'. Guide sources: HadeethEnc categories 137, 484, 509.
 
 - **1.34.1 is the latest release** (patch: smaller APK, privacy wording; 1.34.0 had glass shine, dua changes, security). Not checked on a phone after release. Sideload key is live; local A55 builds must be re-signed by the owner with `tools/sign_sideload.sh` (`docs/release.md`, "Sideload signing key"). Owner decisions: minSdk stays 26; do NOT shrink audio; glass on slow phones may fall back; TalkBack low priority.
@@ -32,7 +32,7 @@ Last updated: 22 Dec 2026 (1.34.1 released, PR #442; details: history, "Shipped"
 
 ## Next work
 
-0. Ramadan: 1.34.2 (date fix, updater check), then 1.35.0.
+0. Ramadan: release 1.34.2 (date fix, updater check, iftar_02 removed) once the owner says yes, then 1.35.0.
 1. Family phone on 1.31.0: update message and update to 1.34.1 with data kept.
 2. If the owner wants it: background update check with a notification (Opus for the plan).
 3. Next glass tuning; old phone checks as the owner brings them.
@@ -52,7 +52,7 @@ Not to do: the Wear OS app (owner, 31 Oct); deleting count notes inside duas (af
 - Give every time to the owner in WIB (UTC+7); tool results print UTC.
 - Work on Adwam only (owner, 31 Oct). Clearing routine: the `session-clear` skill. CI details (#350): history.
 - **Orchestration (owner, 12 Dec)**: the main session only plans, briefs, reviews, merges and reports; Sonnet and Haiku sub-agents execute; Opus steps in only for a bug Sonnet can't solve.
-- **Screenshots**: CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR. Push nothing to the branch while CI runs (pull first).
+- **Screenshots**: CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR (`115-whats-new-font200` sometimes records blank, 9 KB: restore the old one). Push nothing to the branch while CI runs (pull first).
 - Last session: cloud, 18 Dec: #436-#442 and release 1.34.1. Before: local Mac, 17-18 Dec, #423-#434 and 1.34.0. Older: history, "Sessions (archive)".
 
 ## Session setup (cloud)

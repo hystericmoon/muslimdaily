@@ -351,6 +351,11 @@ WEAK = {
                   "ad-Darda' (al-Haythami as quoted by al-Munawi, Fayd al-Qadir 8811). The count of "
                   "ten and its virtue rest on this narration only",
     "evening_19": "the same entry as morning_19",
+    # Owner's yes, 22 Dec 2026.
+    "iftar_02": "Hisn no. 177, at breaking the fast (Ibn Majah 1753): al-Albani graded it weak in Da'if "
+                "Sunan Ibn Majah. al-Arna'ut and Zubair Ali Zai call it hasan, but al-Albani's grade is "
+                "the app's standard. In the narration the words are those of Abdullah ibn Amr, not the "
+                "Prophet's",
 }
 
 

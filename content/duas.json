@@ -1,5 +1,5 @@
 {
-  "content_version": 60,
+  "content_version": 61,
   "duas": [
     {
       "id": "wake_01",
@@ -14152,43 +14152,6 @@
       "phrase_breaks": [
         41
       ]
-    },
-    {
-      "id": "iftar_02",
-      "category": "fasting",
-      "event": "iftar",
-      "order": 2,
-      "variant_group": null,
-      "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِرَحْمَتِكَ الَّتِي وَسِعَتْ كُلَّ شَيْءٍ أَنْ تَغْفِرَ لِي",
-      "is_quran": false,
-      "translations": {
-        "id": "Ya Allah! Sesungguhnya aku memohon kepadaMu dengan rahmatMu yang meliputi segala sesuatu, supaya memberi ampunan atasku.",
-        "en": "O Allah, I ask You by Your mercy which envelopes all things, that You forgive me."
-      },
-      "transliteration": "Allāhumma innī as'aluka birahmatikallatī wasi'at kulla syai'in an taghfira lī",
-      "count": null,
-      "sources": [
-        {
-          "book": "Ibnu Majah",
-          "no": "1/557"
-        }
-      ],
-      "reference": "HR. Ibnu Majah 1/557. Menurut Al-Hafidz Ibnu Hajar dalam Takhrij Al-Adzkar, lihat Syarah Al-Adzkar 4/342. (Hisnul Muslim no. 177)",
-      "grading": {
-        "grade": "",
-        "grader": ""
-      },
-      "alt_gradings": [],
-      "virtue": null,
-      "audio": {
-        "file": "hisn_177.opus",
-        "segments": [],
-        "range": [
-          0.0,
-          6.24
-        ]
-      },
-      "phrase_breaks": []
     },
     {
       "id": "iftar_03",
