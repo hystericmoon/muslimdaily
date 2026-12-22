@@ -1143,6 +1143,12 @@
     <string name="whats_new_ok">OK</string>
     <string name="whats_new_settings">What\'s new</string>
     <string name="whats_new_settings_summary">Changes in this version</string>
+    <string-array name="whats_new_1_37_0">
+        <item>Today changes during Ramadan: a countdown to suhur and iftar, in the widget too, and suhur and iftar reminders you can turn on in Settings.</item>
+        <item>New Ramadan page: a guide of sourced hadiths, a month timetable you can share, a list of fasts to make up, and a Qur\'an reading plan.</item>
+        <item>The last ten nights, zakat al-fitr, Eid and the fasts of Shawwal appear on Today when their time comes.</item>
+        <item>Masjid art in ribbed glass: six shapes, including the Madinah arch and the Makkah gate. Choose the shape, the colour and where it shows in Settings &gt; Display &gt; Masjid art.</item>
+    </string-array>
     <string-array name="whats_new_1_34_2">
         <item>Ramadan can now complete 30 days. After the sidang isbat, answer the question on Today and the calendar follows the announcement.</item>
         <item>While the start of Shawwal is not certain, suhur and iftar times stay visible and the date is marked as estimated.</item>

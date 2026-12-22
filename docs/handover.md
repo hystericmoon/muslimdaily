@@ -7,25 +7,25 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 22 Dec 2026 (masjid art; promo film; 1.35.0 to 1.37.0 on main, not released).
+Last updated: 23 Dec 2026 (1.37.0 released with the Ramadan features and masjid art; promo film).
 
 ## In flight
 
-- **Masjid art (owner, Dec)**: built and merged with this handover. Not released; which version it ships in needs the owner's yes.
+- **Masjid art (owner, Dec)**: shipped in 1.37.0 (#460).
   - Owner's choices: fluted glass; six shapes (nested arch, ogee, eight-point star, arcade, Madinah striped arch, Makkah gate); umbrellas dropped; squarish; smooth light-to-dark gradient; dark mode at the calmer "Softer" strength (the first was too strong). Kaaba and Green Dome left out on purpose, out of respect.
   - Settings > Tampilan > Gambar masjid (owner asked for places, all colours and monochrome): shape; places (Today off by default, Ramadan card and shared images on; welcome screen always); colour (follows the app theme, or any of the 16 seeded themes); light gold or same colour.
   - Drawn in code (`design/.../art/`), no image files; hidden at large font scale (Today, Ramadan card, welcome screen); decorative for TalkBack; backed up by the generic settings export (no `BackupRepository` or database change).
   - Mock-up (private to the owner): https://claude.ai/artifact/4k2G8NowsNgQk54ZnH9PCf. New screenshots 392 to 395; next free number 396.
 - **Ramadan plan: owner chose 1B, 2B, Full (22 Dec)**: https://claude.ai/artifact/XHDVg7z9nwfi2U3TWon8gc. Today reshapes in Ramadan plus a Ramadan page; sourced cards at the right moment plus a library; full month scope. Releases: 1.34.2 by 10 Jan (dates), 1.35.0 by 18 Jan (countdown, missed fasts, Qur'an plan), 1.36.0 by 1 Feb (Ramadan Today, reminders, guide, widget), 1.37.0 by 20 Feb (last ten nights, Eid, Shawwal). Still ask before each release, before content ships, and before merging saved-data changes. Not in scope: full-screen alarm, zakat calculator, imsakiyah poster with a mosque name.
   - **Rules for the build**: calculated dates and countdowns are labelled estimates; ask what the isbat announced, never a personal Eid date; no "forbidden" until it is answered; "Dzahabazh zhama'u" is said after breaking the fast; Qur'an plan is optional help, not a sunnah; zakat al-fitr is food; no imsak; no reward claims of our own.
-  - **1.35.0, 1.36.0 and 1.37.0 are merged, not released** (#452 to #455, content_version 64). What each holds, the grades and what was left out: history, "Ramadan 1.34.2 to 1.37.0".
+  - **1.35.0, 1.36.0 and 1.37.0 shipped together as 1.37.0 on 23 Dec** (#452 to #455, content_version 64). What each holds, the grades and what was left out: history, "Ramadan 1.34.2 to 1.37.0".
   - If a publisher objects to the English of `eid_02` (Bulugh al-Maram), blank its `translation_en`. The seven newest texts have no audio.
 
 - **Promo film (22 Dec)**: re-made with the copy the owner approved (opening A, closing A); since 23 Dec with the owner's own ElevenLabs recording instead of Pakde's voice; vertical and widescreen, sent to the owner in the session; not in git. How to re-render: `tools/promo_film/README.md`; captions: `captions.md` there.
-  - Not to be posted before 1.37.0 is released (it shows its Ramadan screens). Offered: English version, square cut.
+  - Can be posted now that 1.37.0 is out; the caption keeps "Narasi dibuat dengan suara AI". Offered: English version, square cut.
   - Copy style the owner approved: `alvinindra/bahasa-skills` (MIT), read but not installed; the owner decides. It also turned up in the app: "Bangun" for "build" in the memorise steps (`memorize_step_build`, `memorize_build_start`; "Ulangi" or "Susun" reads better) and "Jadwal salat" on the month poster where the app writes "shalat". Not fixed yet.
 
-- **1.34.2 is the latest release** (date fix, updater check, iftar_02 removed). Not checked on a phone after release. Sideload key is live; local A55 builds must be re-signed by the owner with `tools/sign_sideload.sh` (`docs/release.md`, "Sideload signing key"). Owner decisions: minSdk stays 26; do NOT shrink audio; glass on slow phones may fall back; TalkBack low priority.
+- **1.37.0 is the latest release** (versionCode 83). Not checked on a phone after release: look at the masjid art in dark mode (faint on purpose, "Softer"). Sideload key is live; local A55 builds must be re-signed by the owner with `tools/sign_sideload.sh` (`docs/release.md`, "Sideload signing key"). Owner decisions: minSdk stays 26; do NOT shrink audio; glass on slow phones may fall back; TalkBack low priority.
   - **Update check NOT done** on the family phone still on 1.31.0 (not the Redmi): confirm the automatic update message appears and the update installs with data kept.
   - Notifying users: no server, so no push. Offered: a background update check with a phone notification (1.34.0+ only); not decided.
 - **The local Mac folder is gone (owner, 18 Dec)**. Everything lives on GitHub. Audio-check tools: `tools/sound_check/` (whisper.cpp program `hear.cpp`, needs a build and the model; see its README). Dua audit CSVs: `docs/dua-audit-2026-12/`.
@@ -40,15 +40,12 @@ Last updated: 22 Dec 2026 (masjid art; promo film; 1.35.0 to 1.37.0 on main, not
 
 ## Next work
 
-0. Ramadan: release 1.35.0, 1.36.0 and 1.37.0, proposed together as 1.37.0 before 18 Jan. Needs the owner's yes.
-1. Family phone on 1.31.0: update message and update to 1.34.2 with data kept.
+1. Family phone on 1.31.0: update message and update to 1.37.0 with data kept.
 2. If the owner wants it: background update check with a notification (Opus for the plan).
 3. Next glass tuning; old phone checks as the owner brings them.
 
 ## Waiting on the owner
 
-- **Release 1.37.0**: asked several times on 22 Dec, not answered yet.
-- Masjid art: which version it ships in.
 - Promo campaign (34 posts to 5 Jan, owner posts; media on orphan branch `promo-assets`, never merge): history, "Promo campaign".
 - IslamHouse licence: reply recorded (`docs/islamhouse-licence-request.md`), credits done.
 - Oppo user's widget feedback via Diagnostics (1.5.0): no reply recorded.
