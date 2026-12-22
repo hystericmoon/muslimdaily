@@ -1,0 +1,321 @@
+package id.haho.muslimdaily.screenshots
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.provider.Settings
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.core.graphics.createBitmap
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.captureRoboImage
+import com.kyant.backdrop.backdrops.layerBackdrop
+import id.haho.design.glass.DockDefaults
+import id.haho.design.glass.GlassBackdrop
+import id.haho.design.glass.GlassCard
+import id.haho.design.glass.GlassTier
+import id.haho.design.glass.LiquidDock
+import id.haho.design.glass.LocalDockInset
+import id.haho.design.glass.LocalFirstSnapshotTimeoutMs
+import id.haho.design.glass.LocalGlassBackdrop
+import id.haho.design.glass.LocalGlassTier
+import id.haho.design.glass.rememberGlassBackdrop
+import id.haho.design.theme.ColorTheme
+import id.haho.design.theme.ThemeMode
+import id.haho.muslimdaily.R
+import id.haho.muslimdaily.audio.PlaybackState
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
+import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
+import id.haho.muslimdaily.core.model.Dua
+import id.haho.muslimdaily.core.model.DuaCategory
+import id.haho.muslimdaily.core.model.DuaEvent
+import id.haho.muslimdaily.core.model.Prayer
+import id.haho.muslimdaily.core.model.PrayerTimeSlot
+import id.haho.muslimdaily.data.content.ContentJsonFormat
+import id.haho.muslimdaily.data.content.ContentMapper
+import id.haho.muslimdaily.data.content.DuasFile
+import id.haho.muslimdaily.data.content.RawatibFile
+import id.haho.muslimdaily.data.content.TaxonomyFile
+import id.haho.muslimdaily.data.content.toModel
+import id.haho.muslimdaily.data.db.SavedPlaceEntity
+import id.haho.muslimdaily.data.location.City
+import id.haho.muslimdaily.data.mosque.Mosque
+import id.haho.muslimdaily.data.review.ReviewItem
+import id.haho.muslimdaily.data.routine.Routine
+import id.haho.muslimdaily.data.run.RunItem
+import id.haho.muslimdaily.data.settings.AdhanMode
+import id.haho.muslimdaily.data.settings.AppSettings
+import id.haho.muslimdaily.data.settings.CalcMethod
+import id.haho.muslimdaily.data.settings.CalculationSettings
+import id.haho.muslimdaily.data.settings.LocationSource
+import id.haho.muslimdaily.data.settings.MemorizeSettings
+import id.haho.muslimdaily.data.settings.PhraseFill
+import id.haho.muslimdaily.data.settings.PhraseLayout
+import id.haho.muslimdaily.data.settings.ReminderSettings
+import id.haho.muslimdaily.data.settings.TranslationMode
+import id.haho.muslimdaily.domain.fasting.FastKind
+import id.haho.muslimdaily.domain.fasting.FastingCalendar
+import id.haho.muslimdaily.domain.fasting.IslamicDates
+import id.haho.muslimdaily.domain.memorize.FadeLadder
+import id.haho.muslimdaily.domain.memorize.FadeLevel
+import id.haho.muslimdaily.domain.memorize.FadeOrder
+import id.haho.muslimdaily.domain.memorize.LeitnerState
+import id.haho.muslimdaily.domain.memorize.Rating
+import id.haho.muslimdaily.domain.memorize.Recall
+import id.haho.muslimdaily.domain.myset.ActiveSet
+import id.haho.muslimdaily.domain.myset.Customization
+import id.haho.muslimdaily.domain.prayer.HijriConfig
+import id.haho.muslimdaily.domain.prayer.HijriMonth
+import id.haho.muslimdaily.domain.prayer.NextPrayer
+import id.haho.muslimdaily.domain.prayer.PrayerCalculator
+import id.haho.muslimdaily.domain.prayer.Timetable
+import id.haho.muslimdaily.domain.ramadan.QuranPace
+import id.haho.muslimdaily.domain.ramadan.RamadanCountdown
+import id.haho.muslimdaily.domain.ramadan.RamadanMoment
+import id.haho.muslimdaily.feature.dhikr.DhikrContent
+import id.haho.muslimdaily.feature.dhikr.DhikrState
+import id.haho.muslimdaily.feature.duas.DuaPreviewData
+import id.haho.muslimdaily.feature.duas.category.CategoryContent
+import id.haho.muslimdaily.feature.duas.components.ReadingPrefs
+import id.haho.muslimdaily.feature.duas.components.SourceDetails
+import id.haho.muslimdaily.feature.duas.components.sourceLabel
+import id.haho.muslimdaily.feature.duas.detail.DuaDetailActions
+import id.haho.muslimdaily.feature.duas.detail.DuaDetailContent
+import id.haho.muslimdaily.feature.duas.detail.DuaDetailState
+import id.haho.muslimdaily.feature.duas.detail.DuaShareCard
+import id.haho.muslimdaily.feature.duas.detail.EventNeighbours
+import id.haho.muslimdaily.feature.duas.event.EventContent
+import id.haho.muslimdaily.feature.duas.event.EventUiState
+import id.haho.muslimdaily.feature.duas.library.DuaLibraryContent
+import id.haho.muslimdaily.feature.duas.library.LibraryTab
+import id.haho.muslimdaily.feature.duas.library.NowCardState
+import id.haho.muslimdaily.feature.duas.search.SearchContent
+import id.haho.muslimdaily.feature.fasting.FastingContent
+import id.haho.muslimdaily.feature.fasting.FastingUiState
+import id.haho.muslimdaily.feature.islamic.IslamicCalendarScreen
+import id.haho.muslimdaily.feature.islamic.IslamicCalendarUiState
+import id.haho.muslimdaily.feature.memorize.HifzEntry
+import id.haho.muslimdaily.feature.memorize.ListenOnlyContent
+import id.haho.muslimdaily.feature.memorize.ListenOnlyState
+import id.haho.muslimdaily.feature.memorize.MemorizeHomeContent
+import id.haho.muslimdaily.feature.memorize.MemorizeHomeState
+import id.haho.muslimdaily.feature.memorize.MemorizePickerContent
+import id.haho.muslimdaily.feature.memorize.PickerGroup
+import id.haho.muslimdaily.feature.memorize.session.MemorizeActions
+import id.haho.muslimdaily.feature.memorize.session.MemorizeSessionScreen
+import id.haho.muslimdaily.feature.memorize.session.MemorizeUiState
+import id.haho.muslimdaily.feature.memorize.session.Playing
+import id.haho.muslimdaily.feature.memorize.session.Step
+import id.haho.muslimdaily.feature.mosque.MosqueActions
+import id.haho.muslimdaily.feature.mosque.MosqueHeader
+import id.haho.muslimdaily.feature.mosque.MosqueUiState
+import id.haho.muslimdaily.feature.mosque.NearbyMosqueContent
+import id.haho.muslimdaily.feature.mosque.Origin
+import id.haho.muslimdaily.feature.qibla.QiblaContent
+import id.haho.muslimdaily.feature.qibla.QiblaUiState
+import id.haho.muslimdaily.feature.ramadan.RamadanActions
+import id.haho.muslimdaily.feature.ramadan.RamadanScreen
+import id.haho.muslimdaily.feature.ramadan.RamadanUiState
+import id.haho.muslimdaily.feature.routines.RoutineEditActions
+import id.haho.muslimdaily.feature.routines.RoutineEditScreen
+import id.haho.muslimdaily.feature.routines.RoutineEditState
+import id.haho.muslimdaily.feature.run.RunActions
+import id.haho.muslimdaily.feature.run.RunScreen
+import id.haho.muslimdaily.feature.run.RunUiState
+import id.haho.muslimdaily.feature.salat.PlaceChoice
+import id.haho.muslimdaily.feature.salat.SalatScreen
+import id.haho.muslimdaily.feature.salat.SalatTiles
+import id.haho.muslimdaily.feature.settings.AboutContent
+import id.haho.muslimdaily.feature.settings.AudioSettingsContent
+import id.haho.muslimdaily.feature.settings.ColorThemePicker
+import id.haho.muslimdaily.feature.settings.DisplaySettingsContent
+import id.haho.muslimdaily.feature.settings.IqamahContent
+import id.haho.muslimdaily.feature.settings.MethodologyContent
+import id.haho.muslimdaily.feature.settings.PermissionState
+import id.haho.muslimdaily.feature.settings.PhraseLayoutGroup
+import id.haho.muslimdaily.feature.settings.PrayerOffsetsContent
+import id.haho.muslimdaily.feature.settings.PrayerSettingsContent
+import id.haho.muslimdaily.feature.settings.RemindersContent
+import id.haho.muslimdaily.feature.settings.SettingsDestinations
+import id.haho.muslimdaily.feature.settings.SettingsHomeContent
+import id.haho.muslimdaily.feature.settings.SettingsSection
+import id.haho.muslimdaily.feature.settings.TextSettingsContent
+import id.haho.muslimdaily.feature.settings.TextSizeRows
+import id.haho.muslimdaily.feature.settings.TranslationGroup
+import id.haho.muslimdaily.feature.settings.UpdateActions
+import id.haho.muslimdaily.feature.settings.UpdatesContent
+import id.haho.muslimdaily.feature.settings.data.MySetsDataContent
+import id.haho.muslimdaily.feature.settings.location.LocationContent
+import id.haho.muslimdaily.feature.settings.row
+import id.haho.muslimdaily.feature.timetable.TimetableContent
+import id.haho.muslimdaily.feature.timetable.TimetableMode
+import id.haho.muslimdaily.feature.timetable.TimetableShare
+import id.haho.muslimdaily.feature.timetable.TimetableUiState
+import id.haho.muslimdaily.feature.timetable.toSheet
+import id.haho.muslimdaily.feature.today.RamadanGuide
+import id.haho.muslimdaily.feature.today.RunProgress
+import id.haho.muslimdaily.feature.today.TodayActions
+import id.haho.muslimdaily.feature.today.TodayPreviewData
+import id.haho.muslimdaily.feature.today.TodayScreen
+import id.haho.muslimdaily.feature.today.TodayUiState
+import id.haho.muslimdaily.navigation.dockItems
+import id.haho.muslimdaily.update.AvailableUpdate
+import id.haho.muslimdaily.update.UpdateStatus
+import id.haho.muslimdaily.update.UpdateUiState
+import java.io.File
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
+import java.time.YearMonth
+import java.time.ZoneId
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "id-w400dp-h860dp-xxhdpi")
+class ZzFilm2Test {
+    private val content = File("../content")
+    private val taxonomy = ContentJsonFormat.decodeFromString(TaxonomyFile.serializer(), File(content, "taxonomy.json").readText())
+    private val bundle = ContentMapper.map(ContentJsonFormat.decodeFromString(DuasFile.serializer(), File(content, "duas.json").readText()), RawatibFile(), taxonomy)
+    private val duas = bundle.duas.map { it.toModel() }
+    private fun dua(id: String) = duas.first { it.id == id }
+    private fun event(id: String) = bundle.events.first { it.id == id }.let { DuaEvent(it.id, it.categoryId, it.label, it.sortOrder, sequential = it.sequential) }
+    private val categories = taxonomy.categories.sortedBy { it.order }.map { c ->
+        DuaCategory(c.id, c.label, c.order, c.events.sortedBy { it.order }.map { e ->
+            val cards = duas.filter { it.event == e.id }
+            DuaEvent(e.id, c.id, e.label, e.order, cards.size, hadithOnly = cards.none { it.isRecitable })
+        }.filter { it.duaCount > 0 }, c.labelEn)
+    }.filter { it.events.isNotEmpty() }
+
+    private fun shot(name: String, dark: Boolean = false, theme: ColorTheme = ColorTheme.MONOCHROME, body: @Composable () -> Unit) {
+        Settings.System.putString(ApplicationProvider.getApplicationContext<Context>().contentResolver, Settings.System.TIME_12_24, "24")
+        captureRoboImage("zz-$name.png") {
+            CompositionLocalProvider(LocalFirstSnapshotTimeoutMs provides Long.MAX_VALUE, LocalGlassTier provides GlassTier.LENS) {
+                AdwamTheme(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT, colorTheme = theme) { GlassBackdrop { body() } }
+            }
+        }
+    }
+    @Composable
+    private fun Shell(tab: Int, body: @Composable () -> Unit) {
+        val backdrop = rememberGlassBackdrop()
+        Box(Modifier.fillMaxSize()) {
+            CompositionLocalProvider(LocalDockInset provides PaddingValues(bottom = DockDefaults.bottomCover(0.dp))) {
+                Box(Modifier.fillMaxSize().layerBackdrop(backdrop)) { body() }
+            }
+            CompositionLocalProvider(LocalGlassBackdrop provides backdrop) {
+                LiquidDock(dockItems(reviewDueCount = 0), tab, {}, Modifier.align(Alignment.BottomCenter).padding(bottom = DockDefaults.Gap), haptics = false)
+            }
+        }
+    }
+    private val day = LocalDate.of(2027, 1, 18)
+    private val noon = LocalDateTime.of(2027, 1, 18, 11, 0)
+    private val zone = ZoneId.of("Asia/Jakarta")
+
+    @Test fun salat() {
+        val tiles = SalatTiles(day, 295, FastingCalendar.day(day.plusDays(1), HijriConfig()).sunnah())
+        val ready = TodayPreviewData.ready(at = noon, checked = emptySet(), progress = emptyMap())
+        shot("salat") { Shell(1) { SalatScreen(ready, tiles, TodayActions()) } }
+        shot("salat-sheet") { SalatScreen(ready, tiles, TodayActions(), initialSheet = PrayerTimeSlot.DHUHR) }
+    }
+    @Test fun places() {
+        val header = MosqueHeader(NextPrayer(Prayer.DHUHR, day.atTime(12, 6).atZone(zone).toInstant(), null), zone, noon.withMinute(51).atZone(zone).toInstant())
+        val list = listOf(
+            Mosque("Masjid Al-Ikhlas", -6.2141, 106.8455, 120), Mosque("Musholla Nurul Huda", -6.2160, 106.8470, 260),
+            Mosque("Masjid At-Taqwa", -6.2100, 106.8400, 540), Mosque("Masjid Baiturrahman", -6.2100, 106.8400, 1280), Mosque("Masjid Raya", -6.2000, 106.8300, 2350),
+        )
+        shot("mosque") { AdwamExpressiveScreen(title = stringResource(R.string.mosque_title), onBack = {}) { NearbyMosqueContent(MosqueUiState.Ready(Origin.Precise(-6.2146, 106.8451, 12), list), header, canOpenMaps = true, actions = MosqueActions()) } }
+    }
+    @Test fun timetable() {
+        val calculator = PrayerCalculator()
+        val schedule = { d: LocalDate -> calculator.schedule(d, -6.2146, 106.8451, zone, CalculationSettings()) }
+        val month = TimetableUiState.Ready(TimetableMode.MONTH, YearMonth.from(day), zone, "Jakarta", R.string.method_kemenag, Timetable.month(YearMonth.from(day), HijriConfig(), schedule), day)
+        shot("timetable") { AdwamExpressiveScreen(title = stringResource(R.string.timetable_title), onBack = {}) { TimetableContent(month, {}, {}, {}) } }
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val sheet = month.toSheet(context)
+        val height = 190 + 64 + sheet.rows.size * 60 + 96
+        val bmp = createBitmap(1080, height)
+        TimetableShare.render(context, sheet, ColorTheme.GREEN, 1080, height, Canvas(bmp))
+        bmp.captureRoboImage("zz-poster.png")
+    }
+    @Test fun fasting() {
+        fun state(sel: LocalDate) = FastingUiState(FastingCalendar.day(day, HijriConfig()), FastingCalendar.day(day.plusDays(1), HijriConfig()), FastingCalendar.month(day, HijriConfig()), FastingCalendar.day(sel, HijriConfig()), FastingCalendar.upcomingGroups(day, HijriConfig(), limit = 6))
+        shot("fasting") { AdwamExpressiveScreen(title = stringResource(R.string.fasting_title), onBack = {}) { FastingContent(state(LocalDate.of(2027, 1, 21)), {}, {}, {}) } }
+        shot("islamic") { IslamicCalendarScreen(IslamicCalendarUiState(day, IslamicDates.upcoming(day, HijriConfig(), limit = 12)), onBack = {}) }
+    }
+    @Test fun counter() = (27..33).forEach { n -> shot("dhikr-$n", true) { DhikrContent(DhikrState(n, 33, true), {}, {}, {}, {}) } }
+
+    private val m15 = dua("morning_15")
+    @Test fun duasScreens() {
+        shot("event") { EventContent(EventUiState(event("morning"), ActiveSet.items(ActiveSet.canonical(duas.filter { it.event == "morning" }), Customization()), ReadingPrefs()), {}, { _, _ -> }) }
+        for (i in 0 until m15.phrases.size) for (d in listOf(false, true)) shot("detail-$i-${if (d) "dark" else "light"}", d) {
+            DuaDetailContent(DuaDetailState(dua = m15, event = event("morning"), prefs = ReadingPrefs(TranslationMode.INDONESIAN, transliteration = true), playback = PlaybackState(duaId = m15.id, isPlaying = true, activePhrase = i)), DuaDetailActions())
+        }
+        shot("search") { SearchContent("tidur", duas.filter { it.event == "sleeping" || it.event == "waking_up" }.sortedBy { it.arabic.length }.take(5), ReadingPrefs(), {}, {}, autoFocus = false) }
+        shot("source") { GlassCard(Modifier.padding(16.dp), shape = MaterialTheme.shapes.extraLarge) { SourceDetails(dua("travel_12"), Modifier.padding(24.dp)) } }
+    }
+    @Test fun routines() {
+        val leave = duas.filter { it.event == "leaving_home" }.take(2) + dua("travel_11")
+        val sleep = listOf("sleep_07", "sleep_08", "sleep_14").map(::dua)
+        val rs = listOf(Routine("1", "Berangkat kerja", leave.map { it.id }), Routine("2", "Sebelum tidur", sleep.map { it.id }))
+        shot("routines") { Shell(2) { DuaLibraryContent(categories, routines = rs, previews = duas.associateBy { it.id }) {} } }
+        shot("routine-edit") { RoutineEditScreen(RoutineEditState(isNew = true, name = "Berangkat kerja", items = leave, categories = categories), onBack = {}, actions = RoutineEditActions()) }
+        val run = listOf("morning_10", "morning_12", "morning_15").map(::dua)
+        shot("run-done") { RunScreen(RunUiState("Dzikir pagi", run, run.map { RunItem(it.id, it.count) }, listOf(1, 100, 3), 3, false, ReadingPrefs(), autoAdvance = true, haptics = true), RunActions()) }
+    }
+    @Test fun memorize() {
+        val words = Recall.words(m15)
+        fun st(step: Step, fade: FadeLevel = FadeLevel.LIGHT) = MemorizeUiState(
+            dua = m15, eventLabel = "Dzikir pagi", step = step, playing = Playing.NONE, playback = PlaybackState(), settings = MemorizeSettings(), fade = fade, words = words,
+            hiddenWords = Recall.hiddenWords(words, fade, m15.id, FadeOrder.RANDOM), review = null, rated = null, fromReview = false, nextDueId = null, ab = 0..1, fadeOrder = FadeOrder.RANDOM, firstLetters = false, position = 15, positionOf = 17)
+        shot("mem-0") { MemorizeSessionScreen(st(Step.LISTEN), MemorizeActions(), talkBack = false) }
+        FadeLevel.entries.forEachIndexed { i, f -> shot("mem-r$i") { MemorizeSessionScreen(st(Step.RECALL, f), MemorizeActions(), talkBack = false) } }
+        shot("mem-c") { MemorizeSessionScreen(st(Step.CHECK), MemorizeActions(), talkBack = false) }
+    }
+    private val ramadanCategory by lazy { categories.single { it.id == "ramadan" } }
+    private fun moment(state: TodayUiState): TodayUiState {
+        val data = (state as TodayUiState.Ready).data
+        val m = data.moment ?: return state
+        return TodayUiState.Ready(data.copy(guide = RamadanGuide(m, dua(checkNotNull(m.duaId)), ramadanCategory.events.single { it.id == m.eventId })))
+    }
+    @Test fun ramadan() {
+        fun t(name: String, at: LocalDateTime, starts: Map<HijriMonth, LocalDate> = emptyMap()) = shot(name, true) {
+            Shell(0) { TodayScreen(moment(TodayPreviewData.ready(at = at, settings = TodayPreviewData.settings.copy(hijriStarts = starts), checked = emptySet(), progress = emptyMap())), TodayActions()) }
+        }
+        t("ram-lastten", LocalDateTime.of(2027, 2, 27, 20, 30))
+        t("ram-eid", LocalDateTime.of(2027, 3, 10, 5, 15), mapOf(HijriMonth(1448, 10) to LocalDate.of(2027, 3, 10)))
+        shot("ram-page", true) { RamadanScreen(RamadanUiState(null, 0, QuranPace(412, 16), 192), RamadanActions(), onBack = {}) }
+        shot("ram-guide", true) { CategoryContent(ramadanCategory, onBack = {}, onOpenEvent = {}) }
+    }
+    @Test fun settings() {
+        shot("reminders") { RemindersContent(settings = TodayPreviewData.settings.copy(reminders = ReminderSettings(adhan = mapOf(Prayer.FAJR to AdhanMode.SOUND, Prayer.DHUHR to AdhanMode.SILENT, Prayer.MAGHRIB to AdhanMode.SOUND), morningAdhkar = true, beforeSleep = true)), permissions = PermissionState(notifications = true, exactAlarms = true), onAskNotifications = {}, onAskExact = {}, update = {}) }
+    }
+    @Test @Config(qualifiers = "id-w1280dp-h800dp-xhdpi") fun tablet() = shot("tablet") { TodayScreen(TodayPreviewData.ready(at = day.atTime(5, 10), checked = emptySet(), progress = emptyMap()), TodayActions()) }
+    @Test @Config(qualifiers = "en-w400dp-h860dp-xxhdpi") fun english() = shot("english") { Shell(0) { TodayScreen(TodayPreviewData.ready(at = day.atTime(5, 10), checked = emptySet(), progress = emptyMap()), TodayActions()) } }
+    @Test fun shareCard() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        for ((n, c) in listOf("teal" to ColorTheme.TEAL, "rose" to ColorTheme.ROSE)) {
+            val d = m15
+            val bmp = DuaShareCard.render(context, d, "Dzikir pagi", d.sources.joinToString("; ") { sourceLabel(it) }, c)
+            File("../docs/screenshots/zz-share-$n.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
+    }
+}

@@ -7,19 +7,18 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 22 Dec 2026 (1.35.0 to 1.37.0 on main, not released).
+Last updated: 22 Dec 2026 (promo film; 1.35.0 to 1.37.0 on main, not released).
 
 ## In flight
 
 - **Ramadan plan: owner chose 1B, 2B, Full (22 Dec)**: https://claude.ai/artifact/XHDVg7z9nwfi2U3TWon8gc. Today reshapes in Ramadan plus a Ramadan page; sourced cards at the right moment plus a library; full month scope. Releases: 1.34.2 by 10 Jan (dates), 1.35.0 by 18 Jan (countdown, missed fasts, Qur'an plan), 1.36.0 by 1 Feb (Ramadan Today, reminders, guide, widget), 1.37.0 by 20 Feb (last ten nights, Eid, Shawwal). Still ask before each release, before content ships, and before merging saved-data changes. Not in scope: full-screen alarm, zakat calculator, imsakiyah poster with a mosque name.
   - **Rules for the build**: calculated dates and countdowns are labelled estimates; ask what the isbat announced, never a personal Eid date; no "forbidden" until it is answered; "Dzahabazh zhama'u" is said after breaking the fast; Qur'an plan is optional help, not a sunnah; zakat al-fitr is food; no imsak; no reward claims of our own.
-  - **Date fix released in 1.34.2 (#449)**: announced month starts are stored in `hijri_starts` (`HijriConfig`, `domain/prayer/HijriDate.kt`) instead of shifting the calendar. The day after 29 Ramadan is "awaited" until answered.
-  - **Grades checked (al-Albani)**: `iftar_02` (Ibn Majah 1753, daif) removed with the owner's yes, content_version 61, reason in `WEAK`; its audio `hisn_177.opus` stays unused, like `hisn_098.opus`. The other fasting, new-moon and witr duas pass; the added phrase in `witr_05` (ad-Daraqutni) was not checked independently.
-  - **1.36.0 merged (#453, not released)**: Ramadan Today (`feature/today/TodayRamadan.kt`), sahur and iftar reminders (settings keys `rem_suhur`, `rem_suhur_minutes`, `rem_iftar`, `rem_iftar_minutes`, in backups), widget iftar countdown, Ramadan timetable route, and the guide: 29 whole hadiths in category `ramadan` (`tools/hadeethenc/import_ramadan.py`; left-out ones with reasons in `EXCLUDED`), one moment card on Today (`domain/ramadan/RamadanMoment.kt`). Needs the owner's yes to release.
-  - **1.37.0 built, not released**: last ten nights (`domain/ramadan/LastNights.kt`), zakat al-fitr row, Eid card (settled dates only), "Setelah Ramadan" (#454). Then the seven texts the owner approved on 22 Dec (https://claude.ai/artifact/DVnRS2Uk8Hu62GaiRLCLRy), content_version 64: `sunnah_17` to `sunnah_19`, `lastten_01`, `eid_01`, `eid_02`, `shawwal_01`. How and from where: `docs/content-guide.md`, "IslamHouse's books".
-  - Today shows the Laylat al-Qadr dua all night in the last ten (over the suhur hadith) and the Eid takbir from Maghrib to an hour after sunrise (the prayer's time is unknown to the app).
-  - The seven texts have no audio. Left out, with reasons: `EXCLUDED` in both HadeethEnc importers. Still without a good Indonesian: 4196, 65512, 66270; not found: the weight of a sha'.
-  - Bulugh al-Maram (one English sentence, `eid_02`) and Di Bawah Naungan Ramadan are marked all rights reserved by their publishers; IslamHouse hosts both and its reply covers the English on its platforms. If anyone objects, blank `translation_en` of `eid_02`.
+  - **1.35.0, 1.36.0 and 1.37.0 are merged, not released** (#452 to #455, content_version 64). What each holds, the grades and what was left out: history, "Ramadan 1.34.2 to 1.37.0".
+  - If a publisher objects to the English of `eid_02` (Bulugh al-Maram), blank its `translation_en`. The seven newest texts have no audio.
+
+- **Promo film (22 Dec)**: 99 s, vertical and widescreen MP4, Indonesian, narrated by an AI voice ("Pakde, take 2"). Source, voice, how to re-render and what was dropped: `tools/promo_film/README.md`. The connected re-recording (24 takes) was still running when this was written.
+  - It shows 1.37.0's Ramadan screens: the owner must not post it before 1.37.0 is released.
+  - Offered, not asked for yet: English version, square cut, captions for the posts.
 
 - **1.34.2 is the latest release** (date fix, updater check, iftar_02 removed). Not checked on a phone after release. Sideload key is live; local A55 builds must be re-signed by the owner with `tools/sign_sideload.sh` (`docs/release.md`, "Sideload signing key"). Owner decisions: minSdk stays 26; do NOT shrink audio; glass on slow phones may fall back; TalkBack low priority.
   - **Update check NOT done** on the family phone still on 1.31.0 (not the Redmi): confirm the automatic update message appears and the update installs with data kept.
@@ -43,7 +42,7 @@ Last updated: 22 Dec 2026 (1.35.0 to 1.37.0 on main, not released).
 
 ## Waiting on the owner
 
-- **Promo video**: three storyboard directions (A one day of fasting, B question and answer, C one line): https://claude.ai/artifact/KUUXgnNXonp86BE1S5nqtu. Render nothing before the owner picks. No music, only released features; build it with the Motion artifact type.
+- **Release 1.37.0**: asked several times on 22 Dec, not answered yet.
 - Promo campaign (34 posts to 5 Jan, owner posts; media on orphan branch `promo-assets`, never merge): history, "Promo campaign".
 - IslamHouse licence: reply recorded (`docs/islamhouse-licence-request.md`), credits done.
 - Oppo user's widget feedback via Diagnostics (1.5.0): no reply recorded.
@@ -58,7 +57,7 @@ Not to do: the Wear OS app (owner, 31 Oct); deleting count notes inside duas (af
 - Work on Adwam only (owner, 31 Oct). Clearing routine: the `session-clear` skill. CI details (#350): history.
 - **Orchestration (owner, 12 Dec)**: the main session only plans, briefs, reviews, merges and reports; Sonnet and Haiku sub-agents execute; Opus steps in only for a bug Sonnet can't solve.
 - **Screenshots**: CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR (`115-whats-new-font200` sometimes records blank, 9 KB: restore the old one). Push nothing to the branch while CI runs (pull first).
-- Last session: cloud, 18 Dec: #436-#442 and release 1.34.1. Before: local Mac, 17-18 Dec, #423-#434 and 1.34.0. Older: history, "Sessions (archive)".
+- Last session: cloud, 18 to 22 Dec (session_01W2ZFMsFLyhveJYKUstp4CY): release 1.34.2, #449 to #455, the promo film. Before: cloud, 18 Dec: #436-#442 and release 1.34.1;  local Mac, 17-18 Dec, #423-#434 and 1.34.0. Older: history, "Sessions (archive)".
 
 ## Session setup (cloud)
 

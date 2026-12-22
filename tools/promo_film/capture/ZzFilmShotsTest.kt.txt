@@ -1,0 +1,135 @@
+package id.haho.muslimdaily.screenshots
+
+import android.content.Context
+import android.provider.Settings
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.captureRoboImage
+import com.kyant.backdrop.backdrops.layerBackdrop
+import id.haho.design.glass.DockDefaults
+import id.haho.design.glass.GlassBackdrop
+import id.haho.design.glass.GlassTier
+import id.haho.design.glass.LiquidDock
+import id.haho.design.glass.LocalDockInset
+import id.haho.design.glass.LocalFirstSnapshotTimeoutMs
+import id.haho.design.glass.LocalGlassBackdrop
+import id.haho.design.glass.LocalGlassTier
+import id.haho.design.glass.rememberGlassBackdrop
+import id.haho.design.theme.ColorTheme
+import id.haho.design.theme.ThemeMode
+import id.haho.muslimdaily.R
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
+import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
+import id.haho.muslimdaily.data.content.ContentJsonFormat
+import id.haho.muslimdaily.data.content.ContentMapper
+import id.haho.muslimdaily.data.content.DuasFile
+import id.haho.muslimdaily.data.content.RawatibFile
+import id.haho.muslimdaily.data.content.TaxonomyFile
+import id.haho.muslimdaily.data.content.toModel
+import id.haho.muslimdaily.core.model.DuaCategory
+import id.haho.muslimdaily.core.model.DuaEvent
+import id.haho.muslimdaily.data.run.RunItem
+import id.haho.muslimdaily.feature.duas.components.ReadingPrefs
+import id.haho.muslimdaily.feature.duas.library.DuaLibraryContent
+import id.haho.muslimdaily.feature.qibla.QiblaContent
+import id.haho.muslimdaily.feature.qibla.QiblaUiState
+import id.haho.muslimdaily.feature.run.RunActions
+import id.haho.muslimdaily.feature.run.RunScreen
+import id.haho.muslimdaily.feature.run.RunUiState
+import id.haho.muslimdaily.feature.today.RunProgress
+import id.haho.muslimdaily.feature.today.TodayActions
+import id.haho.muslimdaily.feature.today.TodayPreviewData
+import id.haho.muslimdaily.feature.today.TodayScreen
+import id.haho.muslimdaily.navigation.dockItems
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+import java.time.LocalDateTime
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "id-w400dp-h860dp-xxhdpi")
+class ZzFilmShotsTest {
+    private val content = File("../content")
+    private val taxonomy = ContentJsonFormat.decodeFromString(TaxonomyFile.serializer(), File(content, "taxonomy.json").readText())
+    private val duas = ContentMapper.map(ContentJsonFormat.decodeFromString(DuasFile.serializer(), File(content, "duas.json").readText()), RawatibFile(), taxonomy).duas.map { it.toModel() }
+
+    private fun shot(name: String, dark: Boolean, theme: ColorTheme = ColorTheme.MONOCHROME, body: @Composable () -> Unit) {
+        Settings.System.putString(ApplicationProvider.getApplicationContext<Context>().contentResolver, Settings.System.TIME_12_24, "24")
+        captureRoboImage("zz-$name.png") {
+            CompositionLocalProvider(LocalFirstSnapshotTimeoutMs provides Long.MAX_VALUE, LocalGlassTier provides GlassTier.LENS) {
+                AdwamTheme(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT, colorTheme = theme) { GlassBackdrop { body() } }
+            }
+        }
+    }
+
+    @Composable
+    private fun Shell(tab: Int, body: @Composable () -> Unit) {
+        val backdrop = rememberGlassBackdrop()
+        Box(Modifier.fillMaxSize()) {
+            CompositionLocalProvider(LocalDockInset provides PaddingValues(bottom = DockDefaults.bottomCover(0.dp))) {
+                Box(Modifier.fillMaxSize().layerBackdrop(backdrop)) { body() }
+            }
+            CompositionLocalProvider(LocalGlassBackdrop provides backdrop) {
+                LiquidDock(dockItems(reviewDueCount = 0), tab, {}, Modifier.align(Alignment.BottomCenter).padding(bottom = DockDefaults.Gap), haptics = false)
+            }
+        }
+    }
+
+    private fun today(name: String, at: LocalDateTime, dark: Boolean, theme: ColorTheme = ColorTheme.MONOCHROME, progress: Map<String, RunProgress> = emptyMap()) =
+        shot(name, dark, theme) { Shell(0) { TodayScreen(TodayPreviewData.ready(at = at, checked = emptySet(), progress = progress), TodayActions()) } }
+
+    private val day = LocalDateTime.of(2027, 1, 18, 5, 10)
+
+    @Test fun todays() {
+        for (d in listOf(false, true)) {
+            val s = if (d) "dark" else "light"
+            today("today-morning-$s", day, d)
+            today("today-noon-$s", day.withHour(13), d)
+            today("ramadan-$s", LocalDateTime.of(2027, 2, 21, 17, 40), d)
+            today("ramadan-night-$s", LocalDateTime.of(2027, 2, 21, 20, 30), d)
+        }
+    }
+
+    @Test fun themes() = ColorTheme.seeded.forEach { today("theme-${it.name.lowercase()}", day.withHour(13), false, it) }
+
+    @Test fun runs() {
+        val ids = listOf("morning_10", "morning_12", "morning_15")
+        val list = ids.map { id -> duas.first { it.id == id } }
+        for (d in listOf(false, true)) for (n in 30..34) shot("run-$n-${if (d) "dark" else "light"}", d) {
+            RunScreen(RunUiState("Dzikir pagi", list, list.map { RunItem(it.id, it.count) }, listOf(1, n, 0), 1, false, ReadingPrefs(), autoAdvance = true, haptics = true), RunActions())
+        }
+    }
+
+    @Test fun qibla() {
+        for (i in 0..24) {
+            val k = i / 24.0
+            val bearing = 295.15 - 74 * Math.pow(1 - k, 2.0)
+            shot("qibla-%02d".format(i), true) {
+                AdwamExpressiveScreen(title = stringResource(R.string.qibla_title), onBack = {}) { QiblaContent(QiblaUiState.Ready("Jakarta", 295.15, bearing, reliable = true)) {} }
+            }
+        }
+    }
+
+    @Test fun library() {
+        val categories = taxonomy.categories.sortedBy { it.order }.map { c ->
+            DuaCategory(c.id, c.label, c.order, c.events.sortedBy { it.order }.map { e ->
+                val cards = duas.filter { it.event == e.id }
+                DuaEvent(e.id, c.id, e.label, e.order, cards.size, hadithOnly = cards.none { it.isRecitable })
+            }.filter { it.duaCount > 0 })
+        }.filter { it.events.isNotEmpty() }
+        for (d in listOf(false, true)) shot("library-${if (d) "dark" else "light"}", d) { Shell(2) { DuaLibraryContent(categories) {} } }
+    }
+}
