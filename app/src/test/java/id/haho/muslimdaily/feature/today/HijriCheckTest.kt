@@ -1,5 +1,7 @@
 package id.haho.muslimdaily.feature.today
 
+import id.haho.muslimdaily.domain.prayer.HijriConfig
+import id.haho.muslimdaily.domain.prayer.HijriMonth
 import id.haho.muslimdaily.domain.prayer.HijriCalendar
 import org.junit.Test
 import java.time.LocalDate
@@ -17,7 +19,7 @@ class HijriCheckTest {
 
     /** The calculated 29 Syakban 1448. */
     private val eve: LocalDate = generateSequence(LocalDate.of(2027, 1, 20)) { it.plusDays(1) }
-        .first { HijriCalendar.of(it, 0).let { h -> h.month == 8 && h.day == 29 } }
+        .first { HijriCalendar.of(it, HijriConfig()).let { h -> h.month == 8 && h.day == 29 } }
 
     @Test
     fun `not asked before Maghrib on the 29th`() = assertNull(data(LocalDateTime.of(eve, LocalTime.NOON)).hijriCheck)
@@ -40,19 +42,18 @@ class HijriCheckTest {
     }
 
     @Test
-    fun `answers move the calendar only when they differ from the calculation`() {
-        val calcNew = HijriCheck("k", 8, 1448, calculatedNew = true, onEve = true)
-        assertEquals(0, calcNew.delta(startsNext = true))
-        assertEquals(-1, calcNew.delta(startsNext = false))
-        val calc30 = HijriCheck("k", 8, 1448, calculatedNew = false, onEve = true)
-        assertEquals(1, calc30.delta(startsNext = true))
-        assertEquals(0, calc30.delta(startsNext = false))
+    fun `an answer is the first day of the next month`() {
+        val check = HijriCheck("k", 9, 1448, calculatedNew = true, onEve = true, eve = LocalDate.of(2027, 3, 8))
+        assertEquals(HijriMonth(1448, 10), check.next)
+        assertEquals(LocalDate.of(2027, 3, 9), check.startFor(startsNext = true))
+        assertEquals(LocalDate.of(2027, 3, 10), check.startFor(startsNext = false))
+        assertEquals(HijriMonth(1449, 1), check.copy(month = 12).next)
     }
 
     @Test
     fun `other months are not asked`() {
         val rajab29 = generateSequence(LocalDate.of(2026, 12, 1)) { it.plusDays(1) }
-            .first { HijriCalendar.of(it, 0).let { h -> h.month == 7 && h.day == 29 } }
+            .first { HijriCalendar.of(it, HijriConfig()).let { h -> h.month == 7 && h.day == 29 } }
         assertNull(data(LocalDateTime.of(rajab29, LocalTime.of(19, 30))).hijriCheck)
     }
 }

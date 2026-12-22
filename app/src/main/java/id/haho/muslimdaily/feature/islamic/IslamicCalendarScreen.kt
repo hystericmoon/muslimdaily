@@ -60,7 +60,7 @@ class IslamicCalendarViewModel @Inject constructor(settings: SettingsRepository,
     }.distinctUntilChanged()
 
     val state: StateFlow<IslamicCalendarUiState?> = combine(settings.settings, todays) { s, today ->
-        IslamicCalendarUiState(today, IslamicDates.upcoming(today, s.hijriAdjustment, limit = DATES_SHOWN))
+        IslamicCalendarUiState(today, IslamicDates.upcoming(today, s.hijri, limit = DATES_SHOWN))
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 }
 

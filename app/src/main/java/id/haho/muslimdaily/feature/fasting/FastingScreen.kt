@@ -114,6 +114,7 @@ fun FastKind.labelRes(): Int = when (this) {
     FastKind.MONDAY -> R.string.fast_monday
     FastKind.THURSDAY -> R.string.fast_thursday
     FastKind.EID_FITR -> R.string.fast_eid_fitr
+    FastKind.EID_FITR_AWAITED -> R.string.fast_eid_fitr_awaited
     FastKind.EID_ADHA -> R.string.fast_eid_adha
     FastKind.TASHRIQ -> R.string.fast_tashriq
 }
@@ -131,7 +132,7 @@ fun IslamicOccasion.occasionLabelRes(): Int = when (this) {
 
 /** Where the day's ruling comes from, cited by collection and number. */
 @StringRes
-fun FastKind.dalilRes(): Int = when (this) {
+fun FastKind.dalilRes(): Int? = when (this) {
     FastKind.RAMADAN -> R.string.fast_dalil_ramadan
     FastKind.ARAFAH, FastKind.ASHURA -> R.string.fast_dalil_muslim_1162
     FastKind.TASUA -> R.string.fast_dalil_tasua
@@ -141,6 +142,8 @@ fun FastKind.dalilRes(): Int = when (this) {
     FastKind.THURSDAY -> R.string.fast_dalil_thursday
     FastKind.EID_FITR, FastKind.EID_ADHA -> R.string.fast_dalil_eid
     FastKind.TASHRIQ -> R.string.fast_dalil_tashriq
+    // Not a ruling, only that the date is still to be announced.
+    FastKind.EID_FITR_AWAITED -> null
 }
 
 data class FastingUiState(
@@ -171,7 +174,7 @@ class FastingViewModel @Inject constructor(settings: SettingsRepository, private
     }.distinctUntilChanged()
 
     val state: StateFlow<FastingUiState?> = combine(settings.settings, anchor, selected, todays) { s, a, sel, todayDate ->
-        val adj = s.hijriAdjustment
+        val adj = s.hijri
         val month = FastingCalendar.month(a, adj)
         FastingUiState(
             today = FastingCalendar.day(todayDate, adj),
@@ -400,7 +403,7 @@ private fun DayCell(day: FastDay, isToday: Boolean, selected: Boolean, onClick: 
     val colors = MaterialTheme.colorScheme
     val wasl = HahoTheme.wasl
     val description = formatLongDate(day.date) + ", " + hijriText(day.hijri) + ". " + kindsText(day)
-    val special = day.kinds.any { !it.weekly && !it.forbidden && !it.obligatory }
+    val special = day.kinds.any { !it.weekly && !it.forbidden && !it.obligatory && !it.awaited }
     val weekly = day.kinds.any { it.weekly }
     // One mark per meaning: sunnah = soft fill, Monday/Thursday = dot, forbidden = red date and red dot,
     // today = ring, selected = solid primary.
@@ -490,7 +493,7 @@ private fun DayDetails(day: FastDay, modifier: Modifier = Modifier) {
                         style = MaterialTheme.typography.titleSmall,
                         color = if (kind.forbidden) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
                     )
-                    Text(stringResource(kind.dalilRes()), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    kind.dalilRes()?.let { Text(stringResource(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
             }
         }

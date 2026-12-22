@@ -4,6 +4,9 @@ import id.haho.muslimdaily.core.designsystem.theme.ArabicFont
 import id.haho.design.theme.ColorTheme
 import id.haho.design.theme.ThemeMode
 import id.haho.muslimdaily.core.model.Prayer
+import id.haho.muslimdaily.domain.prayer.HijriConfig
+import id.haho.muslimdaily.domain.prayer.HijriMonth
+import java.time.LocalDate
 import java.time.LocalTime
 
 enum class CalcMethod { KEMENAG, MWL, UMM_AL_QURA, CUSTOM }
@@ -130,6 +133,8 @@ data class AppSettings(
     val calculation: CalculationSettings = CalculationSettings(),
     val iqamahOffsets: Map<Prayer, Int> = emptyMap(),
     val hijriAdjustment: Int = 0,
+    /** First days of Hijri months as announced, from the isbat question; they beat the calculation. */
+    val hijriStarts: Map<HijriMonth, LocalDate> = emptyMap(),
     val location: SavedLocation? = null,
     val travelMode: Boolean = false,
     /** Which authentic form of the qabliyah Dhuhr to show: 4 (default) or the narration of 2. */
@@ -165,7 +170,10 @@ data class AppSettings(
     val dhikrTarget: Int = 0,
     val memorize: MemorizeSettings = MemorizeSettings(),
     val reminders: ReminderSettings = ReminderSettings(),
-)
+) {
+    /** The reader's Hijri calendar: the general shift and the announced month starts. */
+    val hijri: HijriConfig get() = HijriConfig(hijriAdjustment, hijriStarts)
+}
 
 /** The dhikr counter's ceiling, for the tally and the target. */
 const val DHIKR_MAX = 99_999

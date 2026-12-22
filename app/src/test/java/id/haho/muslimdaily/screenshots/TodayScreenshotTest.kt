@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.screenshots
 
+import id.haho.muslimdaily.domain.prayer.HijriConfig
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import id.haho.muslimdaily.data.location.City
 import id.haho.muslimdaily.core.model.PrayerTimeSlot
@@ -120,7 +121,7 @@ class TodayScreenshotTest {
     @Test
     fun fastingTomorrow() = captureVariants("216-today-fasting-tomorrow") {
         val eve = generateSequence(LocalDate.of(2027, 4, 1)) { it.plusDays(1) }
-            .first { FastKind.ARAFAH in FastingCalendar.day(it, 0).kinds }.minusDays(1)
+            .first { FastKind.ARAFAH in FastingCalendar.day(it, HijriConfig()).kinds }.minusDays(1)
         TodayScreen(TodayPreviewData.ready(at = LocalDateTime.of(eve, LocalTime.of(14, 10)), checked = emptySet(), progress = emptyMap()), TodayActions())
     }
 

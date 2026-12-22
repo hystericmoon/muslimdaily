@@ -137,7 +137,7 @@ class SalatViewModel @Inject constructor(settings: SettingsRepository, clock: Cl
         SalatTiles(
             today = today,
             qiblaBearing = loc?.let { Qibla.bearing(it.latitude, it.longitude).roundToInt() % 360 },
-            tomorrowFasts = FastingCalendar.day(today.plusDays(1), s.hijriAdjustment).sunnah(),
+            tomorrowFasts = FastingCalendar.day(today.plusDays(1), s.hijri).sunnah(),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 }

@@ -15,6 +15,8 @@ import id.haho.design.theme.DayPhase
 import id.haho.muslimdaily.domain.fasting.FastKind
 import id.haho.muslimdaily.domain.fasting.FastingCalendar
 import id.haho.muslimdaily.domain.prayer.HijriCalendar
+import id.haho.muslimdaily.domain.prayer.HijriConfig
+import id.haho.muslimdaily.domain.prayer.HijriMonth
 import id.haho.muslimdaily.domain.prayer.HijriDate
 import id.haho.muslimdaily.domain.prayer.PrayerCalculator
 import id.haho.muslimdaily.domain.prayer.PrayerSchedule
@@ -64,6 +66,8 @@ data class TodayData(
     val ramadan: RamadanCard? = null,
     /** Asks, around the government's month-start announcement, which day the new month begins. */
     val hijriCheck: HijriCheck? = null,
+    /** Eid is still to be announced, so today's Hijri date is only the calculation. */
+    val hijriEstimated: Boolean = false,
     /** The last third of the night that is running or next: last night's after midnight, tonight's otherwise. */
     val lastThird: LastThird? = null,
     /** The part of the day, for the hero's tint. */
@@ -137,8 +141,9 @@ object DayPhases {
  * evening of the 29th, so the calculated calendar can be a day off. From Maghrib on the 29th
  * until the end of the following day the app asks once which way it went.
  *
- * [month] is the month ending; [calculatedNew] is whether the calculation already starts the
- * next month on the day after the 29th.
+ * [month] is the month ending and [eve] its 29th; [calculatedNew] is whether the calculation
+ * already starts the next month on the day after it. The answer is kept as the next month's
+ * first day, so the month that ended keeps its own days (29 or 30).
  */
 data class HijriCheck(
     val key: String,
@@ -147,22 +152,26 @@ data class HijriCheck(
     val calculatedNew: Boolean,
     /** Asked on the evening of the 29th itself (true) or on the following day. */
     val onEve: Boolean,
+    val eve: LocalDate,
 ) {
-    val nextMonth: Int get() = month % 12 + 1
+    val next: HijriMonth get() = HijriMonth(year, month) + 1
+    val nextMonth: Int get() = next.month
 
-    /** The change to the Hijri adjustment for an answer ("the new month starts the day after the 29th"). */
-    fun delta(startsNext: Boolean): Int = when {
-        startsNext && !calculatedNew -> 1
-        !startsNext && calculatedNew -> -1
-        else -> 0
-    }
+    /** The next month's first day for an answer ("it starts the day after the 29th"). */
+    fun startFor(startsNext: Boolean): LocalDate = eve.plusDays(if (startsNext) 1 else 2)
 }
 
 /**
  * The fasting day in Ramadan: today until Maghrib, then tomorrow. Suhur ends at Subuh (the app
  * shows no imsak); the fast is broken at Maghrib.
  */
-data class RamadanCard(val day: Int, val suhurEnds: Instant, val iftar: Instant) {
+data class RamadanCard(
+    val day: Int,
+    val suhurEnds: Instant,
+    val iftar: Instant,
+    /** The 30th while the start of Shawwal is not announced yet: the times stay, the fast is not asserted. */
+    val awaited: Boolean = false,
+) {
     fun suhurNow(now: Instant): Boolean = now.isBefore(suhurEnds)
 }
 
@@ -285,7 +294,7 @@ object TodayStateBuilder {
         return TodayUiState.Ready(
             TodayData(
                 date = date,
-                hijri = HijriCalendar.of(date, settings.hijriAdjustment),
+                hijri = HijriCalendar.of(date, settings.hijri),
                 zone = zone,
                 now = now,
                 locationName = location.name,
@@ -304,8 +313,9 @@ object TodayStateBuilder {
                 adhkar = adhkarCard(active, runProgress),
                 checked = checked,
                 travelSuggestionKm = travelSuggestionKm,
-                ramadan = ramadanCard(now, date, today, tomorrow, settings.hijriAdjustment),
+                ramadan = ramadanCard(now, date, today, tomorrow, settings.hijri),
                 hijriCheck = hijriCheck(now, date, today, settings),
+                hijriEstimated = HijriCalendar.awaitingEid(date, settings.hijri),
                 // Before Subuh it is still last night; after it, tonight's.
                 lastThird = lastThird,
                 phase = DayPhases.at(now, today.fajr, today.sunrise, today.dhuhr, today.asr, today.maghrib, today.isha),
@@ -323,7 +333,7 @@ object TodayStateBuilder {
 
     /** Today's special sunnah fasts until Maghrib, then tomorrow's. Mondays and Thursdays stay off Today (they are on the Shalat tab's Puasa tile). */
     private fun fastingNow(now: Instant, date: LocalDate, today: PrayerSchedule, settings: AppSettings): FastingNow? {
-        val adj = settings.hijriAdjustment
+        val adj = settings.hijri
         if (now.isBefore(today.maghrib)) {
             FastingCalendar.day(date, adj).sunnah(includeWeekly = false).takeIf { it.isNotEmpty() }?.let { return FastingNow(false, it) }
         }
@@ -334,7 +344,7 @@ object TodayStateBuilder {
     private val ISBAT_EVES = setOf(8, 9, 11)
 
     private fun hijriCheck(now: Instant, date: LocalDate, today: PrayerSchedule, settings: AppSettings): HijriCheck? {
-        val adj = settings.hijriAdjustment
+        val adj = settings.hijri
         fun eve(d: LocalDate) = HijriCalendar.of(d, adj).takeIf { it.day == 29 && it.month in ISBAT_EVES }
         val eveDate = when {
             !now.isBefore(today.maghrib) && eve(date) != null -> date
@@ -343,15 +353,17 @@ object TodayStateBuilder {
         }
         val h = eve(eveDate)!!
         val key = "${h.year}-${h.month}"
-        if (settings.hijriConfirmedFor == key) return null
-        return HijriCheck(key, h.month, h.year, calculatedNew = HijriCalendar.of(eveDate.plusDays(1), adj).day == 1, onEve = eveDate == date)
+        if (settings.hijriConfirmedFor == key || HijriMonth(h.year, h.month) + 1 in adj.starts) return null
+        return HijriCheck(key, h.month, h.year, calculatedNew = HijriCalendar.of(eveDate.plusDays(1), adj).day == 1, onEve = eveDate == date, eve = eveDate)
     }
 
-    private fun ramadanCard(now: Instant, date: LocalDate, today: PrayerSchedule, tomorrow: PrayerSchedule, hijriAdjustment: Int): RamadanCard? {
+    private fun ramadanCard(now: Instant, date: LocalDate, today: PrayerSchedule, tomorrow: PrayerSchedule, hijriConfig: HijriConfig): RamadanCard? {
         val (day, schedule) = if (now.isBefore(today.maghrib)) date to today else date.plusDays(1) to tomorrow
-        val hijri = HijriCalendar.of(day, hijriAdjustment)
-        if (hijri.month != 9) return null
-        return RamadanCard(hijri.day, schedule.fajr, schedule.maghrib)
+        val hijri = HijriCalendar.of(day, hijriConfig)
+        val yesterday = HijriCalendar.of(day.minusDays(1), hijriConfig)
+        val awaited = yesterday.month == 9 && yesterday.day == 29 && HijriCalendar.awaitingEid(day, hijriConfig)
+        if (hijri.month != 9 && !awaited) return null
+        return RamadanCard(if (awaited) 30 else hijri.day, schedule.fajr, schedule.maghrib, awaited)
     }
 
     private fun PrayerTimeSlot.toPrayer(): Prayer? = when (this) {

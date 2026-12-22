@@ -174,7 +174,7 @@ fun PrayerSettingsContent(
                             summary = stringResource(R.string.settings_hijri_adjust_summary),
                             options = listOf(-1, 0, 1),
                             selected = settings.hijriAdjustment,
-                            onSelect = { v -> update { hijriAdjustment = v } },
+                            onSelect = { v -> update { hijriAdjustment = v; hijriStarts = "" } },
                             label = { if (it > 0) "+$it" else it.toString() },
                         )
                     }

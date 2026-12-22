@@ -11,9 +11,11 @@ Last updated: 22 Dec 2026 (1.34.1 released, PR #442; details: history, "Shipped"
 
 ## In flight
 
-- **Ramadan plan (22 Dec), waiting for the owner's choice**: https://claude.ai/artifact/XHDVg7z9nwfi2U3TWon8gc. Recommended "1B, 2B, 3 Full": Today reshapes in Ramadan plus a Ramadan page; sourced guide cards at the right moment plus a library; full month scope. Releases: 1.34.2 by 10 Jan (dates), 1.35.0 by 18 Jan (prepare, missed fasts, Qur'an plan), 1.36.0 by 1 Feb (Ramadan Today, reminders, guide, widget), 1.37.0 by 20 Feb (last ten nights, Eid).
-  - **Known bug, fix first (Opus: settings and backup)**: Umm al-Qura gives Ramadan 1448 29 days (8 Feb to 8 Mar 2027, Eid 9 Mar); Kemenag's calendar and the holiday decree say Eid 10 Mar, Muhammadiyah 9 Mar. Unanswered, the app says fasting is forbidden on 9 Mar and hides suhur/iftar. Answering "30 days" sets `hijriAdjustment` -1, which shows 29 Ramadan twice and moves 1 Ramadan to 9 Feb. Fix: store each month's start date instead of shifting the calendar; never show "forbidden" until answered.
-  - Sources: HadeethEnc categories 137 (59 fasting hadiths, id and en), 484, 509. Not found yet: the Laylat al-Qadr dua, the Eid takbir, the weight of a sha'.
+- **Ramadan plan: owner chose 1B, 2B, Full (22 Dec)**: https://claude.ai/artifact/XHDVg7z9nwfi2U3TWon8gc. Today reshapes in Ramadan plus a Ramadan page; sourced cards at the right moment plus a library; full month scope. Releases: 1.34.2 by 10 Jan (dates), 1.35.0 by 18 Jan (countdown, missed fasts, Qur'an plan), 1.36.0 by 1 Feb (Ramadan Today, reminders, guide, widget), 1.37.0 by 20 Feb (last ten nights, Eid, Shawwal). Still ask before each release, before content ships, and before merging saved-data changes. Not in scope: full-screen alarm, zakat calculator, imsakiyah poster with a mosque name.
+  - **Rules for the build**: calculated dates and countdowns are labelled estimates; ask what the isbat announced, never a personal Eid date; no "forbidden" until it is answered; "Dzahabazh zhama'u" is said after breaking the fast; Qur'an plan is optional help, not a sunnah; zakat al-fitr is food; no imsak; no reward claims of our own.
+  - **Date fix (needs the owner's yes: saved settings)**: announced month starts are stored in `hijri_starts` (`HijriConfig`, `domain/prayer/HijriDate.kt`) instead of shifting the calendar. The day after 29 Ramadan is "awaited" until answered.
+  - **Grades checked (al-Albani)**: `iftar_02` (Ibn Majah 1753) is daif, so by the app's standard it should go; waiting for the owner's yes. The other fasting, new-moon and witr duas pass; the added phrase in `witr_05` (ad-Daraqutni) was not checked independently.
+  - Laylat al-Qadr dua: Tirmidhi 3513, Ibn Majah 3850, sahih; still needs a sourced Indonesian translation. Not found: the Eid takbir wording, the weight of a sha'. Guide sources: HadeethEnc categories 137, 484, 509.
 
 - **1.34.1 is the latest release** (patch: smaller APK, privacy wording; 1.34.0 had glass shine, dua changes, security). Not checked on a phone after release. Sideload key is live; local A55 builds must be re-signed by the owner with `tools/sign_sideload.sh` (`docs/release.md`, "Sideload signing key"). Owner decisions: minSdk stays 26; do NOT shrink audio; glass on slow phones may fall back; TalkBack low priority.
   - **Update check NOT done** on the family phone still on 1.31.0 (not the Redmi): confirm the automatic update message appears and the update installs with data kept.
@@ -30,7 +32,7 @@ Last updated: 22 Dec 2026 (1.34.1 released, PR #442; details: history, "Shipped"
 
 ## Next work
 
-0. Ramadan, once the owner has chosen (bug fix first).
+0. Ramadan: 1.34.2 (date fix, updater check), then 1.35.0.
 1. Family phone on 1.31.0: update message and update to 1.34.1 with data kept.
 2. If the owner wants it: background update check with a notification (Opus for the plan).
 3. Next glass tuning; old phone checks as the owner brings them.

@@ -17,6 +17,7 @@ import id.haho.muslimdaily.data.run.RunSessionRepository
 import id.haho.muslimdaily.data.settings.SettingsEditor
 import id.haho.muslimdaily.data.settings.SettingsRepository
 import id.haho.muslimdaily.feature.salat.PlaceChoice
+import id.haho.muslimdaily.domain.prayer.HijriConfig
 import id.haho.muslimdaily.domain.prayer.PrayerCalculator
 import id.haho.muslimdaily.notifications.ReminderScheduler
 import id.haho.muslimdaily.widget.isWidgetPlaced
@@ -156,11 +157,11 @@ class TodayViewModel @Inject constructor(
         travelKm.value = null
     }
 
-    /** [startsNext] null: dismissed without an answer; the calendar stays as calculated. */
+    /** [startsNext] null: no answer. The calendar stays as calculated, and Eid stays an estimate. */
     fun answerHijri(check: HijriCheck, startsNext: Boolean?) {
         viewModelScope.launch {
             settingsRepository.update {
-                if (startsNext != null) hijriAdjustment = (hijriAdjustment + check.delta(startsNext)).coerceIn(-1, 1)
+                if (startsNext != null) hijriStarts = HijriConfig.encode(HijriConfig.decode(hijriStarts) + (check.next to check.startFor(startsNext)))
                 hijriConfirmedFor = check.key
             }
         }

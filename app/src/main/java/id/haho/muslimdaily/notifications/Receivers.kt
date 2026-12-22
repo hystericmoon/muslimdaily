@@ -119,7 +119,7 @@ class ReminderReceiver : BroadcastReceiver() {
             ReminderType.BEFORE_SLEEP -> context.getString(R.string.notif_sleep_text)
             ReminderType.FRIDAY -> context.getString(R.string.notif_friday_text)
             ReminderType.FASTING -> {
-                val tomorrow = FastingCalendar.day(today.plusDays(1), s.hijriAdjustment)
+                val tomorrow = FastingCalendar.day(today.plusDays(1), s.hijri)
                 val kinds = tomorrow.sunnah(s.reminders.fastingWeekly)
                 if (kinds.isEmpty()) return
                 val names = kinds.joinToString(", ") { context.getString(it.labelRes()) }
@@ -133,10 +133,10 @@ class ReminderReceiver : BroadcastReceiver() {
                 }
             }
             ReminderType.ISLAMIC_DATE -> {
-                val tomorrow = IslamicDates.on(today.plusDays(1), s.hijriAdjustment) ?: return
+                val tomorrow = IslamicDates.on(today.plusDays(1), s.hijri) ?: return
                 val months = context.resources.getStringArray(R.array.hijri_months)
                 val hijri = context.getString(R.string.hijri_date, tomorrow.hijri.day, months[(tomorrow.hijri.month - 1).coerceIn(0, 11)], tomorrow.hijri.year)
-                context.getString(R.string.notif_islamic_text, context.getString(tomorrow.occasion.occasionLabelRes()), hijri)
+                context.getString(if (tomorrow.estimated) R.string.notif_islamic_text_estimated else R.string.notif_islamic_text, context.getString(tomorrow.occasion.occasionLabelRes()), hijri)
             }
             ReminderType.REVIEW -> {
                 val due = reviews.dueCountOnce(today)

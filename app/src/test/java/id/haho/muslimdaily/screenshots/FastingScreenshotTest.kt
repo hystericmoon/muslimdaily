@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.screenshots
 
+import id.haho.muslimdaily.domain.prayer.HijriConfig
 import androidx.compose.ui.res.stringResource
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import id.haho.muslimdaily.R
@@ -18,11 +19,11 @@ import java.time.LocalDate
 @Config(qualifiers = "id-w400dp-h2000dp-xhdpi")
 class FastingScreenshotTest {
     private fun state(today: LocalDate, selected: LocalDate = today) = FastingUiState(
-        today = FastingCalendar.day(today, 0),
-        tomorrow = FastingCalendar.day(today.plusDays(1), 0),
-        month = FastingCalendar.month(today, 0),
-        selected = FastingCalendar.day(selected, 0),
-        upcoming = FastingCalendar.upcomingGroups(today, 0, limit = 6),
+        today = FastingCalendar.day(today, HijriConfig()),
+        tomorrow = FastingCalendar.day(today.plusDays(1), HijriConfig()),
+        month = FastingCalendar.month(today, HijriConfig()),
+        selected = FastingCalendar.day(selected, HijriConfig()),
+        upcoming = FastingCalendar.upcomingGroups(today, HijriConfig(), limit = 6),
     )
 
     private fun shot(name: String, s: FastingUiState) = captureVariants(name) {

@@ -18,6 +18,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import id.haho.design.theme.ColorTheme
 import id.haho.design.theme.ThemeMode
 import id.haho.muslimdaily.core.model.Prayer
+import id.haho.muslimdaily.domain.prayer.HijriConfig
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -178,6 +179,7 @@ class SettingsRepository @Inject constructor(
             calculation = calc,
             iqamahOffsets = Prayer.entries.mapNotNull { p -> this[K.iqamah(p)]?.let { p to it } }.toMap(),
             hijriAdjustment = this[K.hijri] ?: d.hijriAdjustment,
+            hijriStarts = this[K.hijriStarts]?.let(HijriConfig::decode) ?: d.hijriStarts,
             location = location,
             travelMode = this[K.travel] ?: d.travelMode,
             dhuhrQabliyahRakah = this[K.dhuhrQabliyah] ?: d.dhuhrQabliyahRakah,
@@ -252,6 +254,7 @@ class SettingsEditor internal constructor(private val p: MutablePreferences) {
     var elevationChecked: Boolean by key(K.elevationChecked, false)
     var dhikrCount: Int by key(K.dhikrCount, 0)
     var dhikrTarget: Int by key(K.dhikrTarget, 0)
+    var hijriStarts: String by key(K.hijriStarts, "")
     var hijriConfirmedFor: String by key(K.hijriConfirmedFor, "")
     var widgetAlarmNoteDismissed: Boolean by key(K.widgetAlarmNoteDismissed, false)
     var duaToggleHintSeen: Boolean by key(K.duaToggleHintSeen, false)
@@ -365,6 +368,7 @@ internal object K {
     val elevationChecked = booleanPreferencesKey("elevation_checked")
     val dhikrCount = intPreferencesKey("dhikr_count")
     val dhikrTarget = intPreferencesKey("dhikr_target")
+    val hijriStarts = stringPreferencesKey("hijri_starts")
     val hijriConfirmedFor = stringPreferencesKey("hijri_confirmed_for")
     val widgetAlarmNoteDismissed = booleanPreferencesKey("widget_alarm_note_dismissed")
     val duaToggleHintSeen = booleanPreferencesKey("dua_toggle_hint_seen")
@@ -407,7 +411,7 @@ internal object K {
         "travel_mode", "dhuhr_qabliyah_rakah", "checklist_history", "audio_speed", "reciter", "auto_advance",
         "haptics", "run_from_memory", "widget_opacity", "widget_text_mode", "arabic_font", "phrase_layout",
         "phrase_fill", "hide_fill_while_playing", "show_phrase_track", "dua_library_tab", "onboarding_done",
-        "whats_new_seen", "elevation_checked", "dhikr_count", "dhikr_target", "hijri_confirmed_for",
+        "whats_new_seen", "elevation_checked", "dhikr_count", "dhikr_target", "hijri_confirmed_for", "hijri_starts",
         "widget_alarm_note_dismissed", "dua_toggle_hint_seen", "run_mark_hint_seen", "mem_loops",
         "mem_pause_mode", "mem_pause_seconds", "mem_speed", "mem_advanced", "rem_morning",
         "rem_morning_offset", "rem_evening", "rem_evening_offset", "rem_sleep", "rem_sleep_time",

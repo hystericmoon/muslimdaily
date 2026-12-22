@@ -292,7 +292,7 @@ internal fun RamadanCardView(r: RamadanCard, data: TodayData, onIftarDua: () -> 
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
                 Icon(painterResource(R.drawable.ic_dark_mode), null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(HahoTheme.dimens.icon))
                 Text(
-                    stringResource(R.string.ramadan_day, r.day),
+                    if (r.awaited) stringResource(R.string.ramadan_day_awaited) else stringResource(R.string.ramadan_day, r.day),
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.semantics { heading() },
                 )
@@ -306,6 +306,13 @@ internal fun RamadanCardView(r: RamadanCard, data: TodayData, onIftarDua: () -> 
                 stringResource(if (suhur) R.string.ramadan_suhur_left else R.string.ramadan_iftar_left, durationLabel(left)),
                 style = MaterialTheme.typography.titleMedium,
             )
+            if (r.awaited) {
+                Text(
+                    stringResource(R.string.ramadan_awaited),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             GlassTonalButton(onClick = onIftarDua) {
                 Icon(painterResource(R.drawable.ic_restaurant), null, Modifier.size(textIconSize()))
                 Spacer(Modifier.width(HahoTheme.spacing.sm))
