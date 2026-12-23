@@ -70,8 +70,8 @@ class SettingsRepositoryTest {
 
     @Test fun `masjid art is off on Today only, and its choices survive a backup`() = runTest {
         assertEquals(MasjidArtSettings(), settings.current().masjidArt)
-        settings.update { masjidShape = MasjidShape.GATE; setMasjidColor(ColorTheme.MONOCHROME); masjidGold = false; masjidToday = true; masjidShare = false }
-        val chosen = MasjidArtSettings(MasjidShape.GATE, ColorTheme.MONOCHROME, goldLight = false, onToday = true, onSharedImages = false)
+        settings.update { masjidShape = MasjidShape.GATE; setMasjidColor(ColorTheme.MONOCHROME); masjidGold = false; masjidToday = true; masjidBehind = true; masjidShare = false }
+        val chosen = MasjidArtSettings(MasjidShape.GATE, ColorTheme.MONOCHROME, goldLight = false, onToday = true, behindToday = true, onSharedImages = false)
         assertEquals(chosen, settings.current().masjidArt)
         val backup = settings.export()
         settings.restore(emptyMap())

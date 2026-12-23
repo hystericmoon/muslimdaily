@@ -20,6 +20,9 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.drawscope.ContentDrawScope
+import com.kyant.backdrop.backdrops.LayerBackdrop
+import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import kotlin.random.Random
 
 /** Peak alpha of the top glow in dark and light themes. Calm; checked by `GlowContrastTest`. */
@@ -102,6 +105,27 @@ internal fun DrawScope.drawGlows(color: Color, peak: Float, width: Float, height
         )
         scale(1f, g.halfH / g.halfW, pivot = c) { drawCircle(brush, radius = g.halfW, center = c) }
     }
+}
+
+/**
+ * A backdrop for glass cards over a picture: the page colour and its glow, then the content of the box
+ * that records it (`Modifier.layerBackdrop`). The page itself already draws the first two on screen.
+ */
+@Composable
+fun rememberPictureBackdrop(): LayerBackdrop {
+    val scheme = MaterialTheme.colorScheme
+    val dark = scheme.background.luminance() < 0.5f
+    val base = Glass.colors.base
+    val onDraw = remember(scheme, base) {
+        val peak = glowAlpha(scheme.primary, scheme.background, dark, listOf(scheme.onSurface, scheme.onSurfaceVariant))
+        val draw: ContentDrawScope.() -> Unit = {
+            drawRect(base)
+            drawGlows(scheme.primary, peak, size.width, size.height)
+            drawContent()
+        }
+        draw
+    }
+    return rememberLayerBackdrop(onDraw = onDraw)
 }
 
 /** One glow: an ellipse centred at ([cx], [cy]) with half sizes [halfW] x [halfH], peak [alpha]. */

@@ -130,6 +130,8 @@ data class MasjidArtSettings(
     val goldLight: Boolean = true,
     /** Off by default: it moves the prayer times down. */
     val onToday: Boolean = false,
+    /** On Today: behind the glass cards instead of above the date. */
+    val behindToday: Boolean = false,
     val onRamadanCard: Boolean = true,
     val onSharedImages: Boolean = true,
 )

@@ -680,7 +680,10 @@
     <string name="masjid_shape_gate">Makkah gate</string>
     <string name="masjid_art_places">Show it on</string>
     <string name="masjid_art_today">Today screen</string>
-    <string name="masjid_art_today_summary">Above the date. Moves the prayer times down a little.</string>
+    <string name="masjid_art_today_summary">Above the date, or as a background behind the cards.</string>
+    <string name="masjid_art_place">Position on Today</string>
+    <string name="masjid_art_place_above">Above the date</string>
+    <string name="masjid_art_place_behind">Background</string>
     <string name="masjid_art_ramadan">Ramadan card</string>
     <string name="masjid_art_ramadan_summary">Beside the suhur and iftar countdown.</string>
     <string name="masjid_art_share">Shared images</string>

@@ -1,6 +1,11 @@
 package id.haho.muslimdaily.screenshots
 
 import id.haho.muslimdaily.data.settings.MasjidArtSettings
+import id.haho.design.glass.GlassTier
+import id.haho.design.glass.LocalCardBackdrop
+import id.haho.design.glass.LocalGlassTier
+import id.haho.design.glass.rememberGlassBackdrop
+import id.haho.design.theme.ColorTheme
 import id.haho.muslimdaily.core.designsystem.component.LocalMasjidArt
 import id.haho.design.art.MasjidShape
 import androidx.compose.runtime.CompositionLocalProvider
@@ -47,6 +52,40 @@ class TodayScreenshotTest {
     fun masjidArt() = captureVariants("395-today-masjid-art") {
         CompositionLocalProvider(LocalMasjidArt provides MasjidArtSettings(MasjidShape.ARCADE, onToday = true)) {
             TodayScreen(TodayPreviewData.ready(), TodayActions())
+        }
+    }
+
+    /** The art as the background: glass cards frost and bend it. */
+    @Test
+    fun masjidArtBehind() = behind("396-today-masjid-art-behind", MasjidArtSettings(MasjidShape.ARCH, onToday = true, behindToday = true))
+
+    @Test
+    fun masjidArtBehindMono() = behind(
+        "397-today-masjid-art-behind-mono",
+        MasjidArtSettings(MasjidShape.ARCADE, color = ColorTheme.MONOCHROME, onToday = true, behindToday = true),
+    )
+
+    /** The words that have no card of their own elsewhere (Ramadan's date line, the routines title) get one over the art. */
+    @Test
+    fun masjidArtBehindRamadan() = behind(
+        "398-today-masjid-art-behind-ramadan",
+        MasjidArtSettings(MasjidShape.GATE, ColorTheme.TEAL, onToday = true, behindToday = true, onRamadanCard = false),
+        TodayPreviewData.ready(at = LocalDateTime.of(2027, 2, 21, 15, 0), checked = emptySet(), progress = emptyMap()),
+        listOf(id.haho.muslimdaily.data.routine.Routine("1", "Doa saya", listOf("morning_01"))),
+    )
+
+    private fun behind(
+        name: String,
+        art: MasjidArtSettings,
+        state: TodayUiState = TodayPreviewData.ready(),
+        routines: List<id.haho.muslimdaily.data.routine.Routine> = emptyList(),
+    ) = captureVariants(name) {
+        CompositionLocalProvider(
+            LocalMasjidArt provides art,
+            LocalGlassTier provides GlassTier.LENS,
+            LocalCardBackdrop provides rememberGlassBackdrop(),
+        ) {
+            TodayScreen(state, TodayActions(), routines = routines)
         }
     }
 

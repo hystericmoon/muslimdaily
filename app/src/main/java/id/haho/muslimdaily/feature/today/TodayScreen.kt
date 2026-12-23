@@ -1,7 +1,17 @@
 package id.haho.muslimdaily.feature.today
 
 import id.haho.muslimdaily.core.designsystem.component.LocalMasjidArt
+import id.haho.design.art.MasjidShape
 import id.haho.design.component.isLargeFontScale
+import id.haho.design.glass.LocalCardBackdrop
+import id.haho.design.glass.LocalCardBackdropIsPicture
+import id.haho.design.glass.cardGlassActive
+import id.haho.design.glass.rememberPictureBackdrop
+import id.haho.muslimdaily.core.designsystem.component.AdwamMasjidArt
+import com.kyant.backdrop.backdrops.layerBackdrop
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.draw.alpha
 import id.haho.design.glass.dockBottom
 import androidx.compose.ui.text.font.FontWeight
 import android.Manifest
@@ -230,17 +240,44 @@ private fun TodayContent(
     // One drawing per screen: in Ramadan the hero may already have it. At large text sizes the words need the room.
     val art = LocalMasjidArt.current
     val showArt = art.onToday && !(art.onRamadanCard && data.ramadan != null) && !isLargeFontScale()
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+    val behind = showArt && art.behindToday
+    val page: @Composable () -> Unit = { Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         // The list starts below the status bar, so scrolled content never runs under the clock.
         LazyColumn(
             Modifier.widthIn(max = HahoTheme.dimens.maxContentWidth).fillMaxSize().statusBarsPadding(),
             contentPadding = PaddingValues(bottom = dockBottom() + HahoTheme.spacing.xxl),
             verticalArrangement = Arrangement.spacedBy(smallGap),
         ) {
-            glanceItems(data, actions, routines, widgetAlarmNote, headerFocus, gutter, gap, smallGap, showArt)
+            glanceItems(data, actions, routines, widgetAlarmNote, headerFocus, gutter, gap, smallGap, showArt && !behind, behind)
+        }
+    } }
+    if (behind) ArtBehindCards(page) else page()
+}
+
+/**
+ * [page] over the masjid art, which stays still while the cards scroll over it. The cards sample a layer
+ * with the art in it, so their glass frosts and bends it.
+ */
+@Composable
+private fun ArtBehindCards(page: @Composable () -> Unit) {
+    val glass = cardGlassActive()
+    val backdrop = rememberPictureBackdrop()
+    Box(Modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxSize().layerBackdrop(backdrop).statusBarsPadding().padding(top = 56.dp), contentAlignment = Alignment.TopCenter) {
+            AdwamMasjidArt(Modifier.widthIn(max = ArtBehindMaxWidth).fillMaxWidth().aspectRatio(if (LocalMasjidArt.current.shape == MasjidShape.ARCADE) 1.18f else 0.95f).alpha(ArtBehindAlpha))
+        }
+        if (glass) {
+            CompositionLocalProvider(LocalCardBackdrop provides backdrop, LocalCardBackdropIsPicture provides true) { page() }
+        } else {
+            page()
         }
     }
 }
+
+private val ArtBehindMaxWidth = 480.dp
+
+/** Behind the cards the art steps back a little, so the words stay the clearest thing on the page. */
+internal const val ArtBehindAlpha = 0.85f
 
 /**
  * The Adwam mark and name at the left, the settings gear at the right. The gear's glass circle

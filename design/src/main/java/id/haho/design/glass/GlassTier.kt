@@ -59,6 +59,12 @@ val LocalGlassBackdrop = staticCompositionLocalOf<LayerBackdrop?> { null }
 val LocalCardBackdrop = staticCompositionLocalOf<LayerBackdrop?> { null }
 
 /**
+ * True where [LocalCardBackdrop] holds a picture and not only the smooth glow. A card's tint alone would
+ * leave that picture sharp behind its words, so cards then frost and bend it ([glassCardSurface]).
+ */
+val LocalCardBackdropIsPicture = staticCompositionLocalOf { false }
+
+/**
  * True inside a list group that draws one glass card for all its rows (owner, 11 Dec 2026: one big
  * card, no lines between rows). Rows then draw no glass of their own; a coloured row keeps its colour.
  */

@@ -113,8 +113,8 @@ private const val SCENE_H = 508f
 private const val BOTTOM = 500f
 
 /** Softer in the dark: the whole drawing, and the glow inside it, step back so text stays the brightest thing. */
-private const val DARK_OPACITY = 0.76f
-private const val DARK_GLOW = 0.62f
+private const val DARK_OPACITY = 0.94f
+private const val DARK_GLOW = 0.8f
 
 /** Half widths and tops of the nested levels, outermost first; the last is the light. */
 private val HalfWidths = floatArrayOf(235f, 194f, 154f, 116f, 80f, 48f)
@@ -182,7 +182,7 @@ private class Tones(glass: Color, private val goldLight: Boolean, val dark: Bool
 
     /** Lightness and share of the chroma per level, outermost first. */
     private val levels = if (dark) {
-        arrayOf(0.33f to 0.45f, 0.39f to 0.7f, 0.36f to 0.75f, 0.29f to 0.65f, 0.22f to 0.5f)
+        arrayOf(0.42f to 0.5f, 0.48f to 0.8f, 0.43f to 0.85f, 0.34f to 0.72f, 0.25f to 0.55f)
     } else {
         arrayOf(0.86f to 0.34f, 0.67f to 0.72f, 0.5f to 0.88f, 0.375f to 0.78f, 0.29f to 0.55f)
     }
@@ -200,7 +200,7 @@ private class Tones(glass: Color, private val goldLight: Boolean, val dark: Bool
     /** Reflections on the glass. */
     fun shine(alpha: Float) = glass(0.99f, 0.12f, alpha)
 
-    val shineFactor = if (dark) 0.62f else 1f
+    val shineFactor = if (dark) 0.78f else 1f
     val glowFactor = if (dark) DARK_GLOW else 1f
 }
 
