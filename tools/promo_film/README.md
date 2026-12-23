@@ -1,7 +1,7 @@
 # Promo film
 
-Source of the 99.5 s Adwam film (Dec 2026): vertical 1080x1920 and widescreen 1920x1080, 60 fps,
-Indonesian. The finished MP4s (~55 MB each) are not in git; the owner has them from the session.
+Source of the 99.5 s Adwam film (Dec 2026): vertical 1080x1920, widescreen 1920x1080 and square
+1080x1080 (`#s`, only check stills so far), 60 fps, Indonesian. The finished MP4s (~55 MB each) are not in git; the owner has them from the session.
 
 Rules the owner set: a real MP4, not a Motion page; every screen is a real capture; no music and
 no figures of people; religious text only as the app shows it, whole and with its source; claims
@@ -9,7 +9,7 @@ must be true of the released app. On-screen text says "shalat", the narrator say
 
 ## Files
 
-- `film.html`: the film as one timeline (`#h` widescreen, `#v` vertical), `draw(t)` paints any
+- `film.html`: the film as one timeline (`#h` widescreen, `#v` vertical, `#s` square), `draw(t)` paints any
   moment. `img/` holds the captures, `capture/*.kt.txt` the throwaway Robolectric tests that made
   them (copy into `app/src/test/.../screenshots/` as `.kt`, run `recordRoborazziDebug --tests`,
   then delete and `git checkout -- docs app`).
