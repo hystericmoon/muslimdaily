@@ -16,3 +16,6 @@ Captions, alt text and the posting calendar: `marketing/copy.md`, `alt-text.md`,
   1080x1920, 1080x1080 and 1920x1080. Captions: `tools/promo_film/captions.md` on `main`; keep the line
   that says the narration was made with an AI voice. Source: `tools/promo_film/`.
 - `carousel-features/`: 8 slides in Indonesian and 8 in English, 2160x2700 PNG. Source: `tools/promo_carousel/`.
+- `films/stills/`: contact sheets of the six films. `films/earlier-look/`: the 23 Dec films before the carousel
+  look (three Indonesian, one English); superseded, kept for reference. `films/launch-film-41s/`: the first
+  41 s cut (22 Dec), superseded, do not post. `films/sound-options/`: five background sounds, not used.
