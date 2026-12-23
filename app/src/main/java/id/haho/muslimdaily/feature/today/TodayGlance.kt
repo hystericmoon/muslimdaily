@@ -5,9 +5,12 @@ import androidx.compose.foundation.layout.height
 import id.haho.muslimdaily.feature.ramadan.LastIftarRow
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import id.haho.muslimdaily.feature.fasting.labelRes
 import id.haho.design.glass.enterReveal
 import id.haho.design.glass.GlassCard
@@ -49,6 +52,8 @@ import id.haho.design.component.SectionHeader
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.core.ui.labelRes
 
+private val ArtCrown = 88.dp
+
 /**
  * A bento of islands, in reading (and TalkBack) order: the date card, "Sekarang" and "Berikutnya"
  * (which opens the Shalat tab), then the full-width ones that show only while they apply: Ramadan,
@@ -64,12 +69,16 @@ internal fun LazyListScope.glanceItems(
     gap: Dp,
     smallGap: Dp,
     showArt: Boolean = false,
+    /** The art stands behind the list: words with no card of their own get one, to stay readable over it. */
+    overArt: Boolean = false,
 ) {
     val card = Modifier.padding(horizontal = gutter)
     item(key = "settings") {
         TodayTopBar(actions.onOpenSettings, Modifier.padding(top = HahoTheme.spacing.sm))
     }
-    if (showArt) item(key = "masjid-art") { AdwamMasjidArt(card.fillMaxWidth().height(152.dp)) }
+    if (showArt) item(key = "masjid-art") { AdwamMasjidArt(card.fillMaxWidth().height(232.dp)) }
+    // Behind the cards the top of the art still shows, or nobody can tell what stands there.
+    if (overArt) item(key = "masjid-crown") { Spacer(Modifier.height(ArtCrown)) }
     val ramadan = data.ramadan
     if (ramadan == null) {
         item(key = "dates") {
@@ -78,7 +87,12 @@ internal fun LazyListScope.glanceItems(
     } else {
         // In Ramadan sahur and iftar come first; the date becomes one line above them.
         item(key = "dates") {
-            RamadanDateLine(data, actions.onOpenCalendar, card.focusRequester(headerFocus).focusable())
+            val line = Modifier.focusRequester(headerFocus).focusable()
+            if (overArt) {
+                GlassCard(card.fillMaxWidth()) { RamadanDateLine(data, actions.onOpenCalendar, line.padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.sm)) }
+            } else {
+                RamadanDateLine(data, actions.onOpenCalendar, card.then(line))
+            }
         }
         item(key = "ramadan") { RamadanHero(ramadan, data, card.enterReveal(0)) }
         if (ramadan.awaited) data.hijriCheck?.let { c ->
@@ -161,7 +175,17 @@ internal fun LazyListScope.glanceItems(
     if (routines.isNotEmpty()) {
         item(key = "routines") {
             Column {
-                SectionHeader(stringResource(R.string.today_routines))
+                if (overArt) {
+                    GlassCard(card.padding(top = HahoTheme.spacing.md, bottom = HahoTheme.spacing.sm)) {
+                        Text(
+                            stringResource(R.string.today_routines),
+                            Modifier.padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.sm).semantics { heading() },
+                            style = MaterialTheme.typography.titleSmall,
+                        )
+                    }
+                } else {
+                    SectionHeader(stringResource(R.string.today_routines))
+                }
                 RoutinesCard(
                     routines = routines,
                     onStart = actions.onStartRoutine,

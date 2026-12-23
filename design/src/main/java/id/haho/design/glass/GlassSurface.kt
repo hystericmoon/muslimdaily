@@ -239,6 +239,9 @@ fun Modifier.glassCardSurface(
     if (LocalInGroupCard.current) return this
     val backdrop = LocalCardBackdrop.current
     if (tier == GlassTier.SOLID || backdrop == null) return this
+    if (LocalCardBackdropIsPicture.current) {
+        return glassSurface(shape, tier, PictureCardTint, PictureCardBlur, elevation, backdrop, tint, rim = rim)
+    }
     val full = GlassTuning.cardGlass
     if (!blur && !full) {
         // Page background only sits behind a card, and it is smooth (glow, faint grain): blurring it
@@ -308,6 +311,10 @@ private val CardEdgeLight = floatArrayOf(0.7f, 0.15f, 0.45f)
 
 /** The same in dark mode: near the dark rim's flat white 14%, a little brighter at the top. */
 private val CardEdgeDark = floatArrayOf(0.2f, 0.08f, 0.12f)
+
+/** A card over a picture: more tint than elsewhere, so its text keeps 4.5:1 over the brightest part. */
+const val PictureCardTint = 0.72f
+private val PictureCardBlur = 5.dp
 
 /** Cards blur like floating glass ([GlassTuning.blur]); no edge lens on cards (cost of many lensed cards in a list). */
 private const val CardLens = false

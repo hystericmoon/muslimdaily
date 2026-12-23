@@ -6,6 +6,9 @@ import id.haho.muslimdaily.core.share.ShareFiles
 import id.haho.muslimdaily.core.ui.AppLocale
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapShader
+import android.graphics.Matrix
+import android.graphics.Shader
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
@@ -22,6 +25,7 @@ import android.text.TextPaint
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.createBitmap
+import androidx.core.graphics.scale
 import androidx.core.graphics.withTranslation
 import id.haho.muslimdaily.R
 import id.haho.design.theme.ColorTheme
@@ -46,8 +50,12 @@ object DuaShareCard {
     // Footer mark: 20 dp at the card's 3x scale, with a 10 dp gap to the name.
     private const val LOGO = 60
     private const val LOGO_GAP = 30f
-    private const val ART = 380
-    private const val ART_GAP = 24f
+    /** The art fills the image's width; the card starts below its top and lies over the rest as frosted glass. */
+    private const val ART = 1130
+    private const val ART_TOP = 48f
+    private const val ART_CROWN = 250f
+    internal const val CARD_TINT = 0.8f
+    private const val FROST = 10
     private const val PAD = 64f
     private const val CARD_PAD = 72f
     private const val CORNER = 60f
@@ -106,7 +114,9 @@ object DuaShareCard {
 
         val onSurface = scheme.onSurface.toArgb()
         val muted = scheme.onSurfaceVariant.toArgb()
-        val label = layout(title.uppercase(AppLocale), latinFace, 30f * textScale, wasl.goldText.toArgb(), bold = true)
+        // Over the art the accent colour would fall under 4.5:1 (MasjidArtContrastTest).
+        val labelColor = if (art?.onSharedImages == true) muted else wasl.goldText.toArgb()
+        val label = layout(title.uppercase(AppLocale), latinFace, 30f * textScale, labelColor, bold = true)
         // The same ornament and note spans the app draws (ArabicText, withBookNotes), so the image
         // matches the screen: ornate verse marks, and the book's bracketed notes smaller and muted.
         val ornamentFace = ResourcesCompat.getFont(context, R.font.amiri_quran) ?: arabicFace
@@ -122,8 +132,8 @@ object DuaShareCard {
         val gap = 44f
         val cardHeight = CARD_PAD * 2 + label.height + gap + arabic.height + gap + 6f + gap +
             (translation?.let { it.height + gap } ?: 0f) + sourceLayout.height
-        // The masjid art stands above the card, never behind the words.
-        val artHeight = if (art?.onSharedImages == true) ART + ART_GAP else 0f
+        // The masjid art is the background (owner, 23 Dec 2026): its top shows above the card, the rest through it.
+        val artHeight = if (art?.onSharedImages == true) ART_CROWN else 0f
         val height = (PAD * 2 + artHeight + cardHeight + 28f + footerRowHeight + 8f + urlLayout.height).toInt()
         if (height > MAX_HEIGHT && textScale > MIN_TEXT_SCALE) {
             return render(context, dua, title, source, colorTheme, (textScale * 0.85f).coerceAtLeast(MIN_TEXT_SCALE), font, art)
@@ -134,11 +144,20 @@ object DuaShareCard {
         // Wasl: the flat page colour, and one card with a hairline, 20dp corners at 3x.
         c.drawColor(scheme.surface.toArgb())
         art?.forSharing(colorTheme, WIDTH, ART)?.let {
-            c.drawBitmap(it, 0f, PAD, null)
+            c.drawBitmap(it, 0f, ART_TOP, null)
             it.recycle()
         }
         val card = RectF(PAD, PAD + artHeight, WIDTH - PAD, PAD + artHeight + cardHeight)
-        c.drawRoundRect(card, CORNER, CORNER, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = scheme.surfaceContainerLow.toArgb() })
+        val tint = scheme.surfaceContainerLow
+        if (artHeight > 0f) {
+            // Frosted glass: the page behind, blurred by shrinking and growing it, under the card's tint.
+            val small = bmp.scale(WIDTH / FROST, height / FROST)
+            val shader = BitmapShader(small, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply {
+                setLocalMatrix(Matrix().apply { setScale(WIDTH / small.width.toFloat(), height / small.height.toFloat()) })
+            }
+            c.drawRoundRect(card, CORNER, CORNER, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply { this.shader = shader })
+        }
+        c.drawRoundRect(card, CORNER, CORNER, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = (if (artHeight > 0f) tint.copy(alpha = CARD_TINT) else tint).toArgb() })
         val hair = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
             strokeWidth = 3f

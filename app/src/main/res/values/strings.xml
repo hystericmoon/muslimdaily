@@ -427,7 +427,7 @@
     <string name="memorize_dock_state_collapsed">Tertutup</string>
     <string name="memorize_dock_state_expanded">Terbuka</string>
     <string name="memorize_step_listen">Dengar</string>
-    <string name="memorize_step_build">Bangun</string>
+    <string name="memorize_step_build">Susun</string>
     <string name="memorize_step_recall">Ingat</string>
     <string name="memorize_step_check">Cek</string>
     <string name="memorize_step_of">Langkah %1$d dari %2$d · %3$s</string>
@@ -461,7 +461,7 @@
     <string name="memorize_repeat_once">Putar sekali</string>
     <string name="memorize_restart">Dari awal</string>
     <string name="memorize_not_segmented">Audio doa ini belum dipotong per frasa, jadi latihan memakai doa utuh.</string>
-    <string name="memorize_build_start">Mulai bangun hafalan</string>
+    <string name="memorize_build_start">Mulai susun hafalan</string>
     <string name="memorize_your_turn">Giliran Anda: ulangi dengan suara</string>
     <string name="memorize_listen_now">Dengarkan</string>
     <string name="memorize_build_progress">Potongan %1$d dari %2$d · putaran %3$d dari %4$d</string>
@@ -663,7 +663,10 @@
     <string name="masjid_shape_gate">Gerbang Makkah</string>
     <string name="masjid_art_places">Tampilkan di</string>
     <string name="masjid_art_today">Layar Hari ini</string>
-    <string name="masjid_art_today_summary">Di atas tanggal. Waktu shalat turun sedikit.</string>
+    <string name="masjid_art_today_summary">Di atas tanggal, atau sebagai latar di belakang kartu.</string>
+    <string name="masjid_art_place">Posisi di Hari ini</string>
+    <string name="masjid_art_place_above">Di atas tanggal</string>
+    <string name="masjid_art_place_behind">Latar belakang</string>
     <string name="masjid_art_ramadan">Kartu Ramadan</string>
     <string name="masjid_art_ramadan_summary">Di samping hitung mundur sahur dan berbuka.</string>
     <string name="masjid_art_share">Gambar yang dibagikan</string>
@@ -1478,7 +1481,7 @@
         <item>Warna tema kini memenuhi lebar layar.</item>
     </string-array>
     <!-- Timetable -->
-    <string name="timetable_title">Jadwal salat</string>
+    <string name="timetable_title">Jadwal shalat</string>
     <string name="timetable_open">Jadwal bulanan</string>
     <string name="timetable_month">Bulan</string>
     <string name="timetable_ramadan">Ramadan</string>

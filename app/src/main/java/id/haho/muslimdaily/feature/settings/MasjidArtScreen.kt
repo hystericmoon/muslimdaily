@@ -79,6 +79,17 @@ fun MasjidArtSettingsContent(settings: AppSettings, update: (SettingsEditor.() -
                         onCheckedChange = { v -> update { masjidToday = v } },
                     )
                 }
+                if (art.onToday) {
+                    row {
+                        SegmentedRow(
+                            title = stringResource(R.string.masjid_art_place),
+                            options = listOf(false, true),
+                            selected = art.behindToday,
+                            onSelect = { v -> update { masjidBehind = v } },
+                            label = { stringResource(if (it) R.string.masjid_art_place_behind else R.string.masjid_art_place_above) },
+                        )
+                    }
+                }
                 row {
                     SwitchRow(
                         title = stringResource(R.string.masjid_art_ramadan),

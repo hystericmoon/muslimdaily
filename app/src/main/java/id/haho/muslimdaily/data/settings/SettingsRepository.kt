@@ -175,6 +175,7 @@ class SettingsRepository @Inject constructor(
                 color = this[K.masjidColor]?.let { name -> ColorTheme.seeded.firstOrNull { it.name == name } },
                 goldLight = this[K.masjidGold] ?: d.masjidArt.goldLight,
                 onToday = this[K.masjidToday] ?: d.masjidArt.onToday,
+                behindToday = this[K.masjidBehind] ?: d.masjidArt.behindToday,
                 onRamadanCard = this[K.masjidRamadan] ?: d.masjidArt.onRamadanCard,
                 onSharedImages = this[K.masjidShare] ?: d.masjidArt.onSharedImages,
             ),
@@ -242,6 +243,7 @@ class SettingsEditor internal constructor(private val p: MutablePreferences) {
     var masjidShape: MasjidShape by enumKey(K.masjidShape, MasjidShape.ARCH)
     var masjidGold: Boolean by key(K.masjidGold, true)
     var masjidToday: Boolean by key(K.masjidToday, false)
+    var masjidBehind: Boolean by key(K.masjidBehind, false)
     var masjidRamadan: Boolean by key(K.masjidRamadan, true)
     var masjidShare: Boolean by key(K.masjidShare, true)
     /** Null follows the app's colour theme. */
@@ -361,6 +363,7 @@ internal object K {
     val masjidColor = stringPreferencesKey("masjid_color")
     val masjidGold = booleanPreferencesKey("masjid_gold")
     val masjidToday = booleanPreferencesKey("masjid_today")
+    val masjidBehind = booleanPreferencesKey("masjid_today_behind")
     val masjidRamadan = booleanPreferencesKey("masjid_ramadan")
     val masjidShare = booleanPreferencesKey("masjid_share")
     val translation = stringPreferencesKey("translation_mode")
@@ -449,7 +452,7 @@ internal object K {
      */
     private val fixedNames = setOf(
         "theme", "color_theme", "dynamic_color", "palette", "glass_effect", "translation_mode",
-        "masjid_shape", "masjid_color", "masjid_gold", "masjid_today", "masjid_ramadan", "masjid_share",
+        "masjid_shape", "masjid_color", "masjid_gold", "masjid_today", "masjid_today_behind", "masjid_ramadan", "masjid_share",
         "transliteration", "arabic_scale", "translation_scale", "calc_method", "custom_fajr_angle",
         "custom_isha_angle", "asr_method", "sunrise_rise_minutes", "zawal_minutes", "hijri_adjust",
         "loc_name", "loc_lat", "loc_lon", "loc_tz", "loc_source", "loc_updated", "loc_elevation",

@@ -11,12 +11,13 @@ Last updated: 23 Dec 2026 (1.37.0 released with the Ramadan features and masjid 
 
 ## In flight
 
-- **After 1.37.0 (23 Dec)**: nothing half-built. Phone checks to ask the owner for: masjid art in dark mode, monochrome above all (faint on purpose, the "Softer" strength; if too faint, `DARK_OPACITY` in `design/.../art/MasjidArt.kt`); the update installs over 1.34.2 with data kept. Next free screenshot number: 396.
+- **After 1.37.0 (23 Dec), on main or in a PR, not released** (proposed 1.38.0, needs the owner's yes, a What's New entry): the owner found the dark masjid art too faint and small on Today. Dark is now between "Softer" and full strength (`DARK_OPACITY`, `DARK_GLOW`, `Tones` in `design/.../art/MasjidArt.kt`), the art above the date is 232 dp, new option "Posisi di Hari ini": Latar belakang (`masjid_today_behind`, off by default; cards then blur the art, `LocalCardBackdropIsPicture`), and a shared dua has the art as background under a frosted card. Contrast: `MasjidArtContrastTest`. Copy fixed: "Susun", "Jadwal shalat".
+  - To check on the phone: scrolling Today with the background on (blur per card was janky on the A55 before; if so, fewer blurred cards); the update installs with data kept; the speed button "0,85×" is not cut off (its × wraps in shots 51 and 280). Next free screenshot number: 399.
 - **Ramadan (1 Ramadan is 8 Feb 2027 by the app's calculation)**: rules for any change: dates and countdowns are labelled estimates; ask what the isbat announced, never a personal Eid date; zakat al-fitr is food; no imsak; no reward claims of our own. Plan, grades, what was left out, and the masjid art decisions: history, "Ramadan 1.34.2 to 1.37.0" and "Masjid art".
 
 - **Promo film (22 Dec)**: re-made with the copy the owner approved (opening A, closing A); since 23 Dec with the owner's own ElevenLabs recording instead of Pakde's voice; vertical and widescreen, sent to the owner in the session; not in git. How to re-render: `tools/promo_film/README.md`; captions: `captions.md` there.
   - Can be posted now that 1.37.0 is out; the caption keeps "Narasi dibuat dengan suara AI". Offered: English version, square cut.
-  - Copy style the owner approved: `alvinindra/bahasa-skills` (MIT), read but not installed; the owner decides. It also turned up in the app: "Bangun" for "build" in the memorise steps (`memorize_step_build`, `memorize_build_start`; "Ulangi" or "Susun" reads better) and "Jadwal salat" on the month poster where the app writes "shalat". Not fixed yet.
+  - Copy style the owner approved: `alvinindra/bahasa-skills` (MIT), read but not installed; the owner decides.
 
 - **1.37.0 is the latest release** (versionCode 83). Not checked on a phone after release. Sideload key is live; local A55 builds must be re-signed by the owner with `tools/sign_sideload.sh` (`docs/release.md`, "Sideload signing key"). Owner decisions: minSdk stays 26; do NOT shrink audio; glass on slow phones may fall back; TalkBack low priority.
   - **Update check NOT done** on the family phone still on 1.31.0 (not the Redmi): confirm the automatic update message appears and the update installs with data kept.
@@ -35,8 +36,7 @@ Last updated: 23 Dec 2026 (1.37.0 released with the Ramadan features and masjid 
 
 1. Family phone on 1.31.0: update message and update to 1.37.0 with data kept.
 2. If the owner wants it: background update check with a notification (Opus for the plan).
-3. Small copy fixes (Sonnet, offered, not chosen yet): "Bangun" in the memorise steps, "salat" on the month poster (see Promo film).
-4. Next glass tuning; old phone checks as the owner brings them.
+3. Next glass tuning; old phone checks as the owner brings them.
 
 ## Waiting on the owner
 
