@@ -197,7 +197,7 @@ text([['Tampilan seperti kaca',V?112:104],['Ikut bergerak saat digeser',V?56:56,
 Q=9.45;
 // 17 share cards
 GRP([73.35,'warm']);snd(73.1,'wh');snd(73.9,'tick');snd(74.15,'tick');
-const CO=el(S,'w full'),CQ=['share-teal','share-rose'].map(n=>{const q=el(CO,'o'),w=V?800:660,h=w*1299/1080,i=pre(n);i.style.cssText=`position:absolute;width:${w}px;height:${h}px;left:${-w/2}px;top:${-h/2}px;border-radius:40px;box-shadow:0 50px 110px rgba(80,50,20,.34)`;q.append(i);return q});
+const CO=el(S,'w full'),CQ=['share-teal','share-rose'].map(n=>{const q=el(CO,'o'),w=V?720:570,h=w*1549/1080,i=pre(n);i.style.cssText=`position:absolute;width:${w}px;height:${h}px;left:${-w/2}px;top:${-h/2}px;border-radius:40px;box-shadow:0 50px 110px rgba(80,50,20,.34)`;q.append(i);return q});
 SCP(t=>{const on=t>73&&t<77.3;CO.style.visibility=on?'visible':'hidden';if(!on)return;const x=E.i(seg(t,76.5,77.1)),dr=seg(t,73,77);[1,0].forEach((n,z)=>{const i=E.o(seg(t,73.1+(z?.18:0),74.3+(z?.18:0)));CQ[n].style.transform=`translate3d(${V?(n?70:-30):(n?640:330)}px,${lp(1700,V?(n?160:380):(n?-60:60),i)-x*2300}px,${n?-160:60}px) rotateX(${lp(40,8,i)}deg) rotateY(${lp(-40,-16,i)+dr*8}deg) rotateZ(${n?7:-4+dr*2}deg)`})});
 text([['Bagikan sebagai gambar',V?108:98],['Sumbernya ikut tercantum',58,'#5b4022']],73.7,76.8,{side:'L',w:640});
 // 18 tablet + english

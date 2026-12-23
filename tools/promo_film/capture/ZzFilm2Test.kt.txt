@@ -24,6 +24,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.kyant.backdrop.backdrops.layerBackdrop
+import id.haho.design.art.LocalMasjidArtInFirstFrame
 import id.haho.design.glass.DockDefaults
 import id.haho.design.glass.GlassBackdrop
 import id.haho.design.glass.GlassCard
@@ -62,6 +63,7 @@ import id.haho.muslimdaily.data.settings.AppSettings
 import id.haho.muslimdaily.data.settings.CalcMethod
 import id.haho.muslimdaily.data.settings.CalculationSettings
 import id.haho.muslimdaily.data.settings.LocationSource
+import id.haho.muslimdaily.data.settings.MasjidArtSettings
 import id.haho.muslimdaily.data.settings.MemorizeSettings
 import id.haho.muslimdaily.data.settings.PhraseFill
 import id.haho.muslimdaily.data.settings.PhraseLayout
@@ -209,7 +211,7 @@ class ZzFilm2Test {
     private fun shot(name: String, dark: Boolean = false, theme: ColorTheme = ColorTheme.MONOCHROME, body: @Composable () -> Unit) {
         Settings.System.putString(ApplicationProvider.getApplicationContext<Context>().contentResolver, Settings.System.TIME_12_24, "24")
         captureRoboImage("zz-$name.png") {
-            CompositionLocalProvider(LocalFirstSnapshotTimeoutMs provides Long.MAX_VALUE, LocalGlassTier provides GlassTier.LENS) {
+            CompositionLocalProvider(LocalFirstSnapshotTimeoutMs provides Long.MAX_VALUE, LocalMasjidArtInFirstFrame provides true, LocalGlassTier provides GlassTier.LENS) {
                 AdwamTheme(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT, colorTheme = theme) { GlassBackdrop { body() } }
             }
         }
@@ -253,7 +255,7 @@ class ZzFilm2Test {
         val sheet = month.toSheet(context)
         val height = 190 + 64 + sheet.rows.size * 60 + 96
         val bmp = createBitmap(1080, height)
-        TimetableShare.render(context, sheet, ColorTheme.GREEN, 1080, height, Canvas(bmp))
+        TimetableShare.render(context, sheet, ColorTheme.GREEN, 1080, height, Canvas(bmp), MasjidArtSettings())
         bmp.captureRoboImage("zz-poster.png")
     }
     @Test fun fasting() {
@@ -314,7 +316,7 @@ class ZzFilm2Test {
         val context = ApplicationProvider.getApplicationContext<Context>()
         for ((n, c) in listOf("teal" to ColorTheme.TEAL, "rose" to ColorTheme.ROSE)) {
             val d = m15
-            val bmp = DuaShareCard.render(context, d, "Dzikir pagi", d.sources.joinToString("; ") { sourceLabel(it) }, c)
+            val bmp = DuaShareCard.render(context, d, "Dzikir pagi", d.sources.joinToString("; ") { sourceLabel(it) }, c, art = MasjidArtSettings())
             File("../docs/screenshots/zz-share-$n.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }
     }

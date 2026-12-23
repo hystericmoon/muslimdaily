@@ -16,6 +16,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.kyant.backdrop.backdrops.layerBackdrop
+import id.haho.design.art.LocalMasjidArtInFirstFrame
 import id.haho.design.glass.DockDefaults
 import id.haho.design.glass.GlassBackdrop
 import id.haho.design.glass.GlassTier
@@ -29,6 +30,7 @@ import id.haho.design.theme.ColorTheme
 import id.haho.design.theme.ThemeMode
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
+import id.haho.muslimdaily.core.designsystem.component.LocalMasjidArt
 import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
 import id.haho.muslimdaily.data.content.ContentJsonFormat
 import id.haho.muslimdaily.data.content.ContentMapper
@@ -39,6 +41,7 @@ import id.haho.muslimdaily.data.content.toModel
 import id.haho.muslimdaily.core.model.DuaCategory
 import id.haho.muslimdaily.core.model.DuaEvent
 import id.haho.muslimdaily.data.run.RunItem
+import id.haho.muslimdaily.data.settings.MasjidArtSettings
 import id.haho.muslimdaily.feature.duas.components.ReadingPrefs
 import id.haho.muslimdaily.feature.duas.library.DuaLibraryContent
 import id.haho.muslimdaily.feature.qibla.QiblaContent
@@ -69,7 +72,7 @@ class ZzFilmShotsTest {
     private fun shot(name: String, dark: Boolean, theme: ColorTheme = ColorTheme.MONOCHROME, body: @Composable () -> Unit) {
         Settings.System.putString(ApplicationProvider.getApplicationContext<Context>().contentResolver, Settings.System.TIME_12_24, "24")
         captureRoboImage("zz-$name.png") {
-            CompositionLocalProvider(LocalFirstSnapshotTimeoutMs provides Long.MAX_VALUE, LocalGlassTier provides GlassTier.LENS) {
+            CompositionLocalProvider(LocalFirstSnapshotTimeoutMs provides Long.MAX_VALUE, LocalMasjidArtInFirstFrame provides true, LocalGlassTier provides GlassTier.LENS) {
                 AdwamTheme(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT, colorTheme = theme) { GlassBackdrop { body() } }
             }
         }
@@ -97,7 +100,12 @@ class ZzFilmShotsTest {
         for (d in listOf(false, true)) {
             val s = if (d) "dark" else "light"
             today("today-morning-$s", day, d)
-            today("today-noon-$s", day.withHour(13), d)
+            // The light and dark scene shows the masjid art behind the cards (a setting, off by default).
+            shot("today-noon-$s", d, ColorTheme.TEAL) {
+                CompositionLocalProvider(LocalMasjidArt provides MasjidArtSettings(onToday = true, behindToday = true)) {
+                    Shell(0) { TodayScreen(TodayPreviewData.ready(at = day.withHour(13), checked = emptySet(), progress = emptyMap()), TodayActions()) }
+                }
+            }
             today("ramadan-$s", LocalDateTime.of(2027, 2, 21, 17, 40), d)
             today("ramadan-night-$s", LocalDateTime.of(2027, 2, 21, 20, 30), d)
         }

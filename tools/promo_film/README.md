@@ -19,6 +19,10 @@ must be true of the released app. On-screen text says "shalat", the narrator say
 - `sfx.py`: taps and whooshes from `snd.json` into `s2.wav`. `encode.sh`: frames to MP4.
 - `voice/`: the narrator.
 
+The captures match 1.38.0 (23 Dec 2026): "Jadwal shalat", "Susun", and the masjid art on the Ramadan
+card, the month poster and shared duas. The light and dark scene turns on the art behind the cards,
+a setting that is off by default.
+
 ## Voice
 
 - The film uses the owner's ElevenLabs recording of the whole script (23 Dec 2026):
