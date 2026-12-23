@@ -13,6 +13,8 @@ must be true of the released app. On-screen text says "shalat", the narrator say
   moment. `img/` holds the captures, `capture/*.kt.txt` the throwaway Robolectric tests that made
   them (copy into `app/src/test/.../screenshots/` as `.kt`, run `recordRoborazziDebug --tests`,
   then delete and `git checkout -- docs app`).
+- `phone3d.js`: the 3D phone, drawn with three.js r188. The library is not in git: put `three.core.js` and
+  `three.module.js` from the npm package `three@0.188` (`build/`) in `lib/`. `art/` holds the arches behind it.
 - `blur.js` and `blur.py`: motion blur (owner, 23 Dec 2026) on every turn from one phone to the next, and
   only there. After `render.js`, `node blur.js h 0 4` renders every 4th of those frames into `bh/`; run
   four (0 to 3) at once, one format at a time. `encode.sh` puts them over the sharp frames. The app
@@ -27,8 +29,10 @@ must be true of the released app. On-screen text says "shalat", the narrator say
   behind the status bar). `rec(p,name,t0)` in `film.html` plays a recording from film second t0.
   `FILM_STEP=20` records every 20th frame for a quick look. Stop Gradle (`./gradlew --stop`) before
   rendering, or a render runs out of memory. `RANGES=37.05-45.05,73.1-78 node render.js run v 0 4 60`
-  renders only those seconds. Still pictures: the 16 colours, the shared duas, the month poster, the
-  phone at the back of the light and dark scene, and the widget (one picture per 15 minutes of the day).
+  renders only those seconds. `capture/ZzWidgetTest.kt.txt` records the two widgets through one day;
+  `python3 home.py` (and `home.py en`) then builds the home screen in `rec/home` and the stills of the
+  16 colours and the Doa tab in `img/`. Run it before `top.py`. Roborazzi writes stills only with
+  `-Proborazzi.test.record=true`. Other still pictures: the shared duas and the month poster.
 - English: `#h-en`, `#v-en`, `#s-en`. `FILM_LANG=en` before `render.js`, `blur.js` or `encode.sh` uses it and
   writes to folders ending in `-en`. Text: the `EN` table in `film.html` (a missing line stops the render).
   Recordings: `capture/ZzMotionEnTest.kt.txt` into `/tmp/film-en`, `ln -s /tmp/film-en rec-en`,
