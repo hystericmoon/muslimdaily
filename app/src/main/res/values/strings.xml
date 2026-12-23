@@ -1140,6 +1140,12 @@
     <string name="whats_new_ok">Oke</string>
     <string name="whats_new_settings">Apa yang baru</string>
     <string name="whats_new_settings_summary">Perubahan di versi ini</string>
+    <string-array name="whats_new_1_40_0">
+        <item>Adwam kini memberi tahu Anda lewat notifikasi saat ada versi baru: tanpa suara, sekali untuk setiap versi. Ketuk untuk membuka Pembaruan aplikasi.</item>
+        <item>Notifikasi ini bisa dimatikan di Pengaturan &gt; Pembaruan aplikasi &gt; Beri tahu lewat notifikasi.</item>
+        <item>Gambar doa yang Anda bagikan kini memakai terjemahan pilihan Anda: Indonesia, Inggris, atau keduanya.</item>
+        <item>Daftar doa saat menyusun rutinitas juga mengikuti pilihan terjemahan itu.</item>
+    </string-array>
     <string-array name="whats_new_1_39_0">
         <item>Widget baru, Lengkung: gambar masjid Anda di bawah lengkung, dengan matahari atau bulan yang bergerak dari Subuh sampai Isya.</item>
         <item>Widget baru, Dua kartu: waktu yang sedang berjalan dan shalat berikutnya, berdampingan.</item>
