@@ -68,7 +68,11 @@ class WidgetData(
     val opacity: Float = WIDGET_OPACITY_DEFAULT,
     /** Light or dark text and glass (see [AppSettings.widgetTextMode]). */
     val textMode: WidgetTextMode = WidgetTextMode.LIGHT,
-)
+    /** Set only for the arch widget (see [loadArchData]). */
+    val arch: ArchData? = null,
+) {
+    fun with(arch: ArchData) = WidgetData(model, time, now, precise, liveClock, opacity, textMode, arch)
+}
 
 suspend fun loadWidgetData(context: Context): WidgetData {
     val deps = EntryPointAccessors.fromApplication(context.applicationContext, WidgetEntryPoint::class.java)
@@ -93,9 +97,9 @@ val WidgetRefreshKey = longPreferencesKey("refreshed_at")
  * read once in provideGlance would go stale.
  */
 @Composable
-fun rememberWidgetData(context: Context, initial: WidgetData): WidgetData {
+fun rememberWidgetData(context: Context, initial: WidgetData, load: suspend (Context) -> WidgetData = ::loadWidgetData): WidgetData {
     val stamp = currentState(WidgetRefreshKey) ?: 0L
-    val data by produceState(initial, stamp) { if (stamp != 0L) value = loadWidgetData(context) }
+    val data by produceState(initial, stamp) { if (stamp != 0L) value = load(context) }
     return data
 }
 

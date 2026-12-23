@@ -725,7 +725,10 @@
     <string name="about_licenses">Licenses and attribution</string>
 
     <!-- Widgets -->
-    <string name="widget_name">Prayer times</string>
+    <string name="widget_name">Horizon</string>
+    <string name="widget_arch_name">Arch</string>
+    <string name="widget_arch_description">The next prayer and the time left, with the sun or moon travelling round a masjid arch.</string>
+    <string name="widget_left">in %s</string>
     <string name="widget_description_picker">The time now, the next prayer and today\'s times. Resize it to any size.</string>
     <!-- The countdown and the prayer it runs to, e.g. "2 jam 47 menit until Maghrib 17.51". -->
     <string name="widget_until">%1$s until %2$s</string>

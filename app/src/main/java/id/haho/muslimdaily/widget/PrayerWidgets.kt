@@ -266,7 +266,7 @@ private fun GlassBackground(opacity: Float, ink: WidgetInk) {
  * The widget's spacing, shared by every layout so edges and gaps line up between sizes. Text sits
  * [Pad] inside the glass ([PadSmall] on one-column widgets).
  */
-private object Space {
+internal object Space {
     val Pad = 14.dp
     val PadSmall = 8.dp
     val PadShort = 10.dp
@@ -574,7 +574,7 @@ internal class Layout(
  * itself. Small cells keep just the pin and the short label. Drawn on the reader's glass opacity.
  */
 @Composable
-private fun NoLocation(opacity: Float, ink: WidgetInk) {
+internal fun NoLocation(opacity: Float, ink: WidgetInk) {
     val context = LocalContext.current
     val size = LocalSize.current
     val d = scale(context)
