@@ -17,7 +17,7 @@ Last updated: 23 Dec 2026 (1.39.0: two new widgets, next prayer on Cakrawala).
   - **Cakrawala** (the old widget, renamed): setting "Angka besar di Cakrawala" (Jam, the default, or Shalat berikutnya), key `widget_big_number`. "Warna teks" is for this one only.
   - **Lengkung** (#471): `widget/Arch*.kt`, `GateGeometry.kt`. Masjid art under an arch; follows the app theme and art settings.
   - **Dua kartu**: `widget/Cards*.kt`. "Sekarang" is `TodayStateBuilder`'s `data.current`, as on Hari ini: never a second rule.
-  - Not checked on a phone: adding each from the widget list, live refresh, the wallpaper-colour theme, TalkBack. A dark/light system switch shows at the next redraw (about a minute).
+  - Checked by the owner on the phone (23 Dec): "widget all good". TalkBack not checked. A dark/light system switch shows at the next redraw (about a minute).
   - Glance silently drops a Box's children past the tenth: group them (`CardsLayout.kt`).
 - **Ramadan (1 Ramadan is 8 Feb 2027 by the app's calculation)**: rules for any change: dates and countdowns are labelled estimates; ask what the isbat announced, never a personal Eid date; zakat al-fitr is food; no imsak; no reward claims of our own. Plan, grades, what was left out, and the masjid art decisions: history, "Ramadan 1.34.2 to 1.37.0" and "Masjid art".
 
@@ -26,7 +26,7 @@ Last updated: 23 Dec 2026 (1.39.0: two new widgets, next prayer on Cakrawala).
   - The caption keeps "Narasi dibuat dengan suara AI". Offered: English version, square cut.
   - Copy style the owner approved: `alvinindra/bahasa-skills` (MIT), read but not installed; the owner decides.
 
-- **1.39.0 is the latest release** (versionCode 85). 1.38.0 was checked on the owner's phone; 1.39.0 not yet. Sideload key is live; local A55 builds must be re-signed by the owner with `tools/sign_sideload.sh` (`docs/release.md`, "Sideload signing key"). Owner decisions: minSdk stays 26; do NOT shrink audio; glass on slow phones may fall back; TalkBack low priority.
+- **1.39.0 is the latest release** (versionCode 85). Checked on the owner's phone: "widget all good" (23 Dec). Sideload key is live; local A55 builds must be re-signed by the owner with `tools/sign_sideload.sh` (`docs/release.md`, "Sideload signing key"). Owner decisions: minSdk stays 26; do NOT shrink audio; glass on slow phones may fall back; TalkBack low priority.
   - **Update check NOT done** on the family phone still on 1.31.0 (not the Redmi): confirm the automatic update message appears and the update installs with data kept.
   - Notifying users: no server, so no push. Offered: a background update check with a phone notification (1.34.0+ only); not decided.
 - **The local Mac folder is gone (owner, 18 Dec)**. Everything lives on GitHub. Audio-check tools: `tools/sound_check/` (whisper.cpp program `hear.cpp`, needs a build and the model; see its README). Dua audit CSVs: `docs/dua-audit-2026-12/`.
@@ -61,7 +61,7 @@ Not to do: the Wear OS app (owner, 31 Oct); an iPhone/iPad version (owner, 22 De
 - Work on Adwam only (owner, 31 Oct). Clearing routine: the `session-clear` skill. CI details (#350): history.
 - **Orchestration (owner, 12 Dec)**: the main session only plans, briefs, reviews, merges and reports; Sonnet and Haiku sub-agents execute; Opus steps in only for a bug Sonnet can't solve.
 - **Screenshots**: CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR (`115-whats-new-font200` sometimes records blank, 9 KB: restore the old one). Push nothing to the branch while CI runs (pull first).
-- Last session: cloud, 18 to 23 Dec (session_01W2ZFMsFLyhveJYKUstp4CY): releases 1.34.2, 1.37.0, 1.38.0 and 1.39.0, #449 to #473, the promo film, the masjid art, the widgets. Before: cloud, 18 Dec: #436-#442 and release 1.34.1;  local Mac, 17-18 Dec, #423-#434 and 1.34.0. Older: history, "Sessions (archive)".
+- Last session: cloud, 18 to 23 Dec (session_01W2ZFMsFLyhveJYKUstp4CY): releases 1.34.2, 1.37.0, 1.38.0 and 1.39.0, #449 to #475, the promo film, the masjid art, the widgets. Before: cloud, 18 Dec: #436-#442 and release 1.34.1;  local Mac, 17-18 Dec, #423-#434 and 1.34.0. Older: history, "Sessions (archive)".
 
 ## Session setup (cloud)
 
