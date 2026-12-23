@@ -85,6 +85,14 @@ and the owner starts and clears them. Don't start or archive sessions yourself.
 
 More: `docs/architecture.md`, `docs/design-tokens.md`, `docs/accent.md`, `docs/accessibility.md`, `docs/fonts.md`, `docs/roadmap-2026-11.md` (decisions and build order for the free features, motion and the third accent).
 
+## Assets
+
+Standing instruction from the owner (24 Dec 2026): never leave an asset only in the chat. Every finished
+file you send (film, image, carousel, audio, PDF) also goes to GitHub in the same step, with its source:
+media to the orphan branch `promo-assets` (never merged; add it to that branch's README), source to `main`.
+Then give the GitHub link. The repo is public: ask first about anything private or not ready to be seen.
+Never put media in a GitHub Release (the app reads releases for updates).
+
 ## Token guard
 
 - Be concise. Lead with the answer; no restating the question, no recap of what was just done.
