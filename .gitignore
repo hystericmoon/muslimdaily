@@ -31,6 +31,7 @@ site/whatsnew.json
 # Promo film: recorded frames and renders
 tools/promo_film/rec
 tools/promo_film/f[vh]/
+tools/promo_film/b[vh]/
 tools/promo_film/st[vh]/
 tools/promo_film/s2.wav
 tools/promo_film/mask?.png
