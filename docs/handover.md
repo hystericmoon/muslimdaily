@@ -7,7 +7,7 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 23 Dec 2026 (1.40.0 released, English film rendering).
+Last updated: 23 Dec 2026 (1.40.0 released, feature carousel done, English film paused).
 
 ## In flight
 
@@ -15,20 +15,21 @@ Last updated: 23 Dec 2026 (1.40.0 released, English film rendering).
 - **Update notification (owner chose A for all, 23 Dec)**: silent, one tap to the update page; once per version; own switch under "Periksa otomatis", on by default. A background check must not reset the 20 h in-app check. Code: `app/.../update/`, `Notifier.kt`.
 - **Promo film**: version 3 (vertical, widescreen, Indonesian) is final and was sent; the owner posts it with `tools/promo_film/captions.md`. Not in git: re-render with the README there. Never post the 22 Dec film. Captions keep "Narasi dibuat dengan suara AI".
   - **Square (1080x1080)**: done and sent, 23 Dec.
-  - **English**: the owner approved the stills (23 Dec). Full renders started 23 Dec, order `h`, `v`, `s`, each sent when done; not in git, so if they were not sent, render again (`FILM_LANG=en`, README). The recordings (`/tmp/film-en`) are lost with the container. Ask the owner to listen for "Adwam" in the first film.
+  - **English**: landscape sent 23 Dec; vertical paused, square not started. **The app screens in every film so far (Indonesian too) show opaque cards, not the frosted glass**: the capture lacked `LocalCardBackdrop`. Fixed in `tools/promo_film/capture/` (`AsInApp`), films not re-captured: owner to decide. Not in git: render again with `FILM_LANG=en` (README). Ask the owner to listen for "Adwam".
   - The source line under the Eid takbir (`eid_01`) stays Indonesian in the English film (owner agreed, 23 Dec).
+- **Feature carousel**: 8 slides, Indonesian and English, 3D phones, on the canvas https://claude.ai/artifact/KWTNEsGBh6LTeMgC9z1KN2 (23 Dec); the owner exports and posts. Scripts: `tools/promo_carousel/README.md`.
 - **Rules that stay**: Ramadan (1 Ramadan is 8 Feb 2027 by the app's calculation; dates are labelled estimates) and the masjid art: history, "Ramadan 1.34.2 to 1.37.0", "Masjid art" and "Moved from handover, 23 Dec". Widgets: "Sekarang" is `TodayStateBuilder`'s `data.current`, never a second rule. minSdk stays 26; do not shrink audio; TalkBack low priority. The assistant checks audio itself. Glass is done (owner); no more tuning unless asked. Next free screenshot number: check `RoutineScreenshotTest`.
 
 ## Next work
 
 1. 1.40.0 phone check by the owner: the switch in App updates, a shared dua image in English.
-2. English film: finish and send the full renders.
+2. English film: after the owner's answer on glass, finish and send the renders.
 3. Website screenshots in Indonesian: the owner runs `tools/site/capture_phone.py --package id.haho.adwam.debug` with the phone in Indonesian and sends the zip; then `tools/site/build_shots.py`, Indonesian alt text, burgundy dark dzikir banner (Sonnet).
 4. Small: remove `HandoverProvider` after the migration window. Idea: a simple sheet for adding duas (checks stay with Opus).
 
 ## Waiting on the owner
 
-- GitHub tidy-up: the owner has the commands for 61 merged branches (keep `promo-assets` and `release-1.10.2`) and deletes the unused secret `HAHO_DESIGN_DEPLOY_KEY`.
+- GitHub tidy-up: approved 23 Dec, but the session's git may not delete branches (403), so the owner runs `delete-old-branches.sh` (sent in chat; 61 branches, keeps `promo-assets` and `release-1.10.2`) and deletes the unused secret `HAHO_DESIGN_DEPLOY_KEY`.
 - 1.25.0 phone check: no feedback yet; ask once more.
 - Promo campaign (34 posts to 5 Jan, owner posts; media on orphan branch `promo-assets`, never merge): history, "Promo campaign".
 - IslamHouse licence: reply recorded (`docs/islamhouse-licence-request.md`), credits done.

@@ -1,5 +1,7 @@
 package id.haho.muslimdaily.screenshots
 
+import id.haho.design.glass.glowBackground
+import androidx.compose.foundation.background
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -233,7 +235,7 @@ abstract class ZzMotion {
         rule.mainClock.autoAdvance = false
         rule.setContent {
             CompositionLocalProvider(LocalFirstSnapshotTimeoutMs provides Long.MAX_VALUE, LocalMasjidArtInFirstFrame provides true, LocalGlassTier provides GlassTier.LENS) {
-                AdwamTheme(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT, colorTheme = theme) { GlassBackdrop { body() } }
+                AdwamTheme(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT, colorTheme = theme) { GlassBackdrop { AsInApp { body() } } }
             }
         }
         rule.mainClock.advanceTimeBy(warm)
@@ -257,12 +259,22 @@ abstract class ZzMotion {
         if (first(b)) release()
     }
 
+    /** The page glow behind the content and the layer glass cards sample, as in AppRoot. Without it cards draw opaque. */
+    @Composable
+    protected fun AsInApp(body: @Composable () -> Unit) {
+        val page = rememberGlassBackdrop()
+        Box(Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxSize().layerBackdrop(page).background(id.haho.design.glass.Glass.colors.base).glowBackground())
+            CompositionLocalProvider(id.haho.design.glass.LocalCardBackdrop provides page) { body() }
+        }
+    }
+
     @Composable
     protected fun Shell(tab: Int, body: @Composable () -> Unit) {
         val backdrop = rememberGlassBackdrop()
         Box(Modifier.fillMaxSize()) {
             CompositionLocalProvider(LocalDockInset provides PaddingValues(bottom = DockDefaults.bottomCover(0.dp))) {
-                Box(Modifier.fillMaxSize().layerBackdrop(backdrop)) { body() }
+                Box(Modifier.fillMaxSize().layerBackdrop(backdrop)) { AsInApp { body() } }
             }
             CompositionLocalProvider(LocalGlassBackdrop provides backdrop) {
                 LiquidDock(dockItems(reviewDueCount = 0), tab, {}, Modifier.align(Alignment.BottomCenter).padding(bottom = DockDefaults.Gap), haptics = false)
