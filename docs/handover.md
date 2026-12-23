@@ -23,27 +23,27 @@ Last updated: 23 Dec 2026 (1.39.0: two new widgets, next prayer on Cakrawala).
 
 - **Promo film (22 Dec)**: re-made with the copy the owner approved (opening A, closing A); since 23 Dec with the owner's own ElevenLabs recording instead of Pakde's voice; vertical and widescreen, sent to the owner in the session; not in git. How to re-render: `tools/promo_film/README.md`; captions: `captions.md` there.
   - **Do not post the 22 Dec film.** The 23 Dec film replaces it: every app screen is a recording of 1.38.0 in motion, the phone stays in place between scenes (owner's choice), same voice and copy. Both formats were rendered and sent on 23 Dec (not in git; re-render with the README if they are not in the session), then the owner asked to soften the memorise step change (now slides) and the grey flash on dhikr taps (a recorder artefact, removed), and chose motion blur on the phone's turns (`blur.js`). That is **version 3, the final film**; the owner posts it with `captions.md`.
-  - The caption keeps "Narasi dibuat dengan suara AI". Offered: English version, square cut.
+  - The caption keeps "Narasi dibuat dengan suara AI". Square cut (`#s`, 1080x1080): layout done 23 Dec. English version (owner wants it): narration sent for approval, the owner records it; needs English app recordings, and the app must first show `translationEn` in `DuaShareCard.kt` and `RoutineEditScreen.kt` (both always use `translationId`; fix not approved yet).
   - Copy style the owner approved: `alvinindra/bahasa-skills` (MIT), read but not installed; the owner decides.
 
 - **1.39.0 is the latest release** (versionCode 85). Checked on the owner's phone: "widget all good" (23 Dec). Sideload key is live; local A55 builds must be re-signed by the owner with `tools/sign_sideload.sh` (`docs/release.md`, "Sideload signing key"). Owner decisions: minSdk stays 26; do NOT shrink audio; glass on slow phones may fall back; TalkBack low priority.
-  - **Update check NOT done** on the family phone still on 1.31.0 (not the Redmi): confirm the automatic update message appears and the update installs with data kept.
-  - Notifying users: no server, so no push. Offered: a background update check with a phone notification (1.34.0+ only); not decided.
+  - Update check on the family phone (1.31.0): dropped by the owner (23 Dec).
+  - Notifying users: no server, so no push. Owner wants a background update check with a phone notification (23 Dec). Options, A recommended for all three, not chosen yet: https://claude.ai/artifact/RDvNeTUyJtgMhQG6avtuwg
 - **The local Mac folder is gone (owner, 18 Dec)**. Everything lives on GitHub. Audio-check tools: `tools/sound_check/` (whisper.cpp program `hear.cpp`, needs a build and the model; see its README). Dua audit CSVs: `docs/dua-audit-2026-12/`.
 - **Dua content**: #424, #425, #428 merged and released (content_version 59). Kept on purpose in rows: Arabic words in [ ], "(الثَّوْبَ)" in dress_01, "(بِاسْمِهِ)" in funeral_02, translator words in [ ], verse numbers (`docs/content-guide.md`). 8 Quran rows with medium support stay whole (quran_03, 06, 07, 11, 18, 19, 26, 30).
   - The assistant checks audio itself; never ask the owner to listen.
   - Idea pending: a simple sheet, or paste in chat, for adding new duas (owner can paste Arabic, English, Indonesian; checks stay with Opus).
 - **Release-ready audit (18 Dec)**: done in 1.34.1 (#436-#441, history). Updater SHA-256 check done in 1.34.2 (GitHub's asset `digest`). Left: remove `HandoverProvider` after the migration window (check how many users are still on the old package first).
 - **Site refreshed and live (#446, 18 Dec)**: real A55 shots via `tools/site/capture_phone.py` (#444) and `tools/site/build_shots.py <png dir>`; Themes section (16 swatches, light/dark). Open: shots are in English (re-run capture with the phone in Indonesian for ID shots); burgundy-dark dzikir shows the Today shot (notification banner; re-shoot `--only dzikir-pagi --themes burgundy`).
-- **Glass is the owner's top priority**: match liquidglass.onemorethink.dev as closely as Android allows. Notes: `docs/liquid-glass-port.md`; live values `design/.../glass/GlassTuning.kt`; hidden Settings > Glass lab. Shine scroll test on the A55: no slowdown (history). Forbidden strip vs the Today timeline line: check after Asr.
+- **Glass is done (owner, 23 Dec: "good already")**; no more tuning unless asked. It should match liquidglass.onemorethink.dev as closely as Android allows. Notes: `docs/liquid-glass-port.md`; live values `design/.../glass/GlassTuning.kt`; hidden Settings > Glass lab. Shine scroll test on the A55: no slowdown (history). Forbidden strip vs the Today timeline line: check after Asr.
 - **1.25.0 phone check**: feedback has not arrived. Ask once more.
-- **Owner housekeeping**: delete the unused secret `HAHO_DESIGN_DEPLOY_KEY` and ~50 old merged `claude/*` branches (list: history; the cloud proxy refuses `git push --delete`).
+- **Owner housekeeping**: the owner has the command for 61 merged branches (keep `promo-assets`; `release-1.10.2` was closed unmerged) and deletes the unused secret `HAHO_DESIGN_DEPLOY_KEY`.
 
 ## Next work
 
-1. Family phone on 1.31.0: update message and update to 1.39.0 with data kept.
-2. If the owner wants it: background update check with a notification (Opus for the plan).
-3. Next glass tuning; old phone checks as the owner brings them.
+1. Update notification, once the owner picks (Opus for the plan).
+2. Website screenshots in Indonesian: the owner runs `capture_phone.py --package id.haho.adwam.debug` and sends the zip; then `build_shots.py`, alt text and the site.
+3. English film, once the owner approves the narration.
 
 ## Waiting on the owner
 
