@@ -1,10 +1,13 @@
 package id.haho.muslimdaily.update
 
+import android.Manifest
+import android.app.Application
 import android.app.NotificationManager
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import id.haho.muslimdaily.notifications.Notifier
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Shadows.shadowOf
@@ -16,6 +19,10 @@ import kotlin.test.assertTrue
 class UpdateNoticeTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
     private val manager = context.getSystemService(NotificationManager::class.java)
+
+    /** Android 13 and up post nothing without it. */
+    @Before fun allowNotifications() =
+        shadowOf(context as Application).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
 
     @Test fun checksInTheBackgroundOnlyWithEverythingOn() {
         assertTrue(backgroundCheckWanted(enabled = true, autoCheck = true, notify = true))
