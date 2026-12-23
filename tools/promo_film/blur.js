@@ -1,8 +1,12 @@
-// node blur.js v|h i n from to [subframes]: film frames from..to with motion blur, captured without loss, to b<v|h>/<frame>_<sub>.png; blur.py averages them.
-// Each frame is <subframes> moments of a 180 degree shutter. The app screens stay on their own frame (RT), so text in them is never smeared by a scroll.
-const {chromium}=require('playwright'),fs=require('fs');const [,,v,...a]=process.argv,[i,n,A,B,K=8]=a.map(Number),V=v=='v';
+// node blur.js v|h i n [from-to,from-to...]: every n-th frame from i with motion blur, to b<v|h>/<frame>.jpg. Without ranges: every turn from one phone to the next.
+// Each frame is 4 to 14 moments (one per 2 px the phone moves) of a 180 degree shutter, captured without loss and averaged by blur.py. The app screens stay on their own frame (RT), so a scroll never smears text in them.
+const {chromium}=require('playwright'),fs=require('fs'),{spawn}=require('child_process');const [,,v,i,n,ranges]=process.argv,V=v=='v';
 (async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files','--force-color-profile=srgb']});const p=await b.newPage({viewport:V?{width:1080,height:1920}:{width:1920,height:1080}});
 p.on('pageerror',e=>console.log('ERR',e.stack));await p.goto('file://'+__dirname+'/film.html#'+v);await p.evaluate(()=>ready);const c=await p.context().newCDPSession(p);fs.mkdirSync('b'+v,{recursive:true});
-const D=(t,r)=>p.evaluate(([t,r])=>{window.RT=r;draw(t);return Promise.all(DEC.splice(0)).then(()=>1)},[t,r]);for(let k=0;k<3;k++){await D(A,A);await p.screenshot({type:'jpeg',quality:20})}
-for(let f=Math.round(A*60)+i;f<Math.round(B*60);f+=n)for(let k=0;k<K;k++){const t=f/60;await D(t+((k+.5)/K-.5)*.5/60,t);const{data}=await c.send('Page.captureScreenshot',{format:'png',optimizeForSpeed:true});fs.writeFileSync(`b${v}/${String(f).padStart(5,'0')}_${k}.png`,Buffer.from(data,'base64'))}
-await b.close()})()
+const R=ranges?ranges.split(',').map(x=>x.split('-').map(Number)):await p.evaluate(()=>SCN.filter(m=>m.pr).map(m=>[m.s-.35,m.s+.55]));
+const F=[];for(const [a,z] of R)for(let f=Math.round(a*60);f<=Math.round(z*60);f++)F.push(f);const mine=F.filter((f,k)=>k%n==i&&!fs.existsSync(`b${v}/${String(f).padStart(5,'0')}.jpg`));if(!mine.length)return b.close();
+const KS=await p.evaluate(F=>F.map(f=>{let d=0;for(const m of SCN)if(m.pr&&f/60>=m.s-.36&&f/60<=m.s+.56){const o=u=>mix(m.pr.P(u),m.P(u),E.io(seg(u,m.s-.35,m.s+.55))),x=o((f-.25)/60),y=o((f+.25)/60);d=Math.hypot(x[0]-y[0],x[1]-y[1])+Math.abs(x[4]-y[4])*7+Math.abs(x[5]-y[5])*12}return Math.max(4,Math.min(14,Math.ceil(d/2)))}),mine);
+const D=(t,r)=>p.evaluate(([t,r])=>{window.RT=r;draw(t);return Promise.all(DEC.splice(0)).then(()=>1)},[t,r]);for(let k=0;k<3;k++){await D(mine[0]/60,mine[0]/60);await p.screenshot({type:'jpeg',quality:20})}
+const py=spawn('python3',[__dirname+'/blur.py','b'+v],{stdio:['pipe','inherit','inherit']}),done=new Promise((r,x)=>py.on('exit',q=>q?x(new Error('blur.py '+q)):r()));
+for(const [j,f] of mine.entries())for(let k=0,K=KS[j];k<K;k++){const t=f/60;await D(t+((k+.5)/K-.5)*.5/60,t);const{data}=await c.send('Page.captureScreenshot',{format:'png',optimizeForSpeed:true});const d=Buffer.from(data,'base64');if(!py.stdin.write(Buffer.concat([Buffer.from(`${f} ${k+1==K?K:0} ${d.length}\n`),d])))await new Promise(r=>py.stdin.once('drain',r))}
+py.stdin.end();await done;await b.close()})().catch(e=>{console.error(e);process.exit(1)})
