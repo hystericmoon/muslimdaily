@@ -7,22 +7,22 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 23 Dec 2026 (update notification merged, square film sent, English stills sent).
+Last updated: 23 Dec 2026 (1.40.0 released, English film rendering).
 
 ## In flight
 
-- **1.39.0 is the latest release** (versionCode 85). Next: **1.40.0** (versionCode 86): the update notification and the chosen translation in shared images and the routine editor, both on main (#478). Version and What's New text were proposed on 23 Dec: **wait for the owner's yes before merging a `versionName` change**.
+- **1.40.0 is the latest release** (versionCode 86, #480): update notification, chosen translation in shared images and the routine editor. The first notification users can get is for the version after it. Not yet checked on the owner's phone.
 - **Update notification (owner chose A for all, 23 Dec)**: silent, one tap to the update page; once per version; own switch under "Periksa otomatis", on by default. A background check must not reset the 20 h in-app check. Code: `app/.../update/`, `Notifier.kt`.
 - **Promo film**: version 3 (vertical, widescreen, Indonesian) is final and was sent; the owner posts it with `tools/promo_film/captions.md`. Not in git: re-render with the README there. Never post the 22 Dec film. Captions keep "Narasi dibuat dengan suara AI".
   - **Square (1080x1080)**: done and sent, 23 Dec.
-  - **English**: recordings, stills, on-screen text and narration are done; check stills in all formats were sent on 23 Dec. **Wait for the owner's yes**, then render with `FILM_LANG=en` (README), one format at a time. The recordings (`/tmp/film-en`) are lost with the container: record again if it is new. Ask the owner to listen for "Adwam" in the first film sent.
-  - Seen in the English app: the source line under the Eid takbir (`eid_01`) is Indonesian ("takbir sahabat Ibnu Mas'ud"); asked the owner whether to leave it.
+  - **English**: the owner approved the stills (23 Dec). Full renders started 23 Dec, order `h`, `v`, `s`, each sent when done; not in git, so if they were not sent, render again (`FILM_LANG=en`, README). The recordings (`/tmp/film-en`) are lost with the container. Ask the owner to listen for "Adwam" in the first film.
+  - The source line under the Eid takbir (`eid_01`) stays Indonesian in the English film (owner agreed, 23 Dec).
 - **Rules that stay**: Ramadan (1 Ramadan is 8 Feb 2027 by the app's calculation; dates are labelled estimates) and the masjid art: history, "Ramadan 1.34.2 to 1.37.0", "Masjid art" and "Moved from handover, 23 Dec". Widgets: "Sekarang" is `TodayStateBuilder`'s `data.current`, never a second rule. minSdk stays 26; do not shrink audio; TalkBack low priority. The assistant checks audio itself. Glass is done (owner); no more tuning unless asked. Next free screenshot number: check `RoutineScreenshotTest`.
 
 ## Next work
 
-1. Finish and release 1.40.0, once the owner says yes (Sonnet for the release).
-2. English film: the full renders, after the owner approves the stills.
+1. 1.40.0 phone check by the owner: the switch in App updates, a shared dua image in English.
+2. English film: finish and send the full renders.
 3. Website screenshots in Indonesian: the owner runs `tools/site/capture_phone.py --package id.haho.adwam.debug` with the phone in Indonesian and sends the zip; then `tools/site/build_shots.py`, Indonesian alt text, burgundy dark dzikir banner (Sonnet).
 4. Small: remove `HandoverProvider` after the migration window. Idea: a simple sheet for adding duas (checks stay with Opus).
 
@@ -44,7 +44,7 @@ Not to do: the Wear OS app (owner, 31 Oct); an iPhone/iPad version (owner, 22 De
 - Work on Adwam only (owner, 31 Oct). Clearing routine: the `session-clear` skill. CI details (#350): history.
 - **Orchestration (owner, 12 Dec)**: the main session only plans, briefs, reviews, merges and reports; Sonnet and Haiku sub-agents execute; Opus steps in only for a bug Sonnet can't solve.
 - **Screenshots**: CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR (`115-whats-new-font200` sometimes records blank, 9 KB: restore the old one). Push nothing to the branch while CI runs (pull first).
-- Last session: cloud, 18 to 23 Dec (session_01W2ZFMsFLyhveJYKUstp4CY): releases 1.34.2, 1.37.0, 1.38.0 and 1.39.0, #449 to #477 and later, the promo film, the masjid art, the widgets. Before: cloud, 18 Dec: #436-#442 and release 1.34.1;  local Mac, 17-18 Dec, #423-#434 and 1.34.0. Older: history, "Sessions (archive)".
+- Last session: cloud, 18 to 23 Dec (session_01W2ZFMsFLyhveJYKUstp4CY): releases 1.34.2, 1.37.0, 1.38.0, 1.39.0 and 1.40.0, #449 to #480 and later, the promo film, the masjid art, the widgets. Before: cloud, 18 Dec: #436-#442 and release 1.34.1;  local Mac, 17-18 Dec, #423-#434 and 1.34.0. Older: history, "Sessions (archive)".
 
 ## Session setup (cloud)
 

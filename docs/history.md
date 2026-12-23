@@ -65,6 +65,8 @@ The owner posts; nothing has been posted. Details of batch 2: history, "Promo ba
 
 ## Shipped
 
+1.40.0 (versionCode 86, 23 Dec 2026, ~20:16 WIB, release PR #480, owner: "Yes" to the version and What's New text): a silent notification once per new version, with its own switch under "Periksa otomatis" (on by default); shared dua images and the routine editor use the chosen translation (both #478). No content change.
+
 1.39.0 (versionCode 85, 23 Dec 2026, release PR #473, owner: "yes" to "release 1.39.0 to users once that pull request is merged and the release checks pass"): new home screen widgets Lengkung (#471) and Dua kartu (#472); the existing widget is now called Cakrawala, looks the same, and can show the next prayer time as its big number (Pengaturan > Tampilan, default "Jam") (#472). No content change.
 
 1.38.0 (versionCode 84, 23 Dec 2026, release PR #464, owner: "Yes" to "fix the speed button and then release everything as 1.38.0"): masjid art brighter in dark mode, 232 dp above the date on Today, new option "Latar belakang" behind the glass cards, art as the background of a shared dua, "Susun" and "Jadwal shalat" (#463); the player's speed button shows "0,85×" whole, also at 200% text size (#464). No content change.
