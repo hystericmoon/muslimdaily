@@ -15,6 +15,7 @@ must be true of the released app. On-screen text says "shalat", the narrator say
   then delete and `git checkout -- docs app`).
 - `phone3d.js`: the 3D phone, drawn with three.js r188. The library is not in git: put `three.core.js` and
   `three.module.js` from the npm package `three@0.188` (`build/`) in `lib/`. `art/` holds the arches behind it.
+- `render_all.sh`: all six films, or `sh render_all.sh h: h:en` for some: frames, blur, MP4. Can be stopped and run again.
 - `blur.js` and `blur.py`: motion blur (owner, 23 Dec 2026) on every turn from one phone to the next, and
   only there. After `render.js`, `node blur.js h 0 4` renders every 4th of those frames into `bh/`; run
   four (0 to 3) at once, one format at a time. `encode.sh` puts them over the sharp frames. The app
