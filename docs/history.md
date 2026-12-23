@@ -19,8 +19,8 @@ State as of 1.39.0, verbatim; `docs/handover.md` wins where they differ.
   - Glance silently drops a Box's children past the tenth: group them (`CardsLayout.kt`).
 - **Ramadan (1 Ramadan is 8 Feb 2027 by the app's calculation)**: rules for any change: dates and countdowns are labelled estimates; ask what the isbat announced, never a personal Eid date; zakat al-fitr is food; no imsak; no reward claims of our own. Plan, grades, what was left out, and the masjid art decisions: history, "Ramadan 1.34.2 to 1.37.0" and "Masjid art".
 
-- **Promo film (22 Dec)**: re-made with the copy the owner approved (opening A, closing A); since 23 Dec with the owner's own ElevenLabs recording instead of Pakde's voice; vertical and widescreen, sent to the owner in the session; not in git. How to re-render: `tools/promo_film/README.md`; captions: `captions.md` there.
-  - **Do not post the 22 Dec film.** The 23 Dec film replaces it: every app screen is a recording of 1.38.0 in motion, the phone stays in place between scenes (owner's choice), same voice and copy. Both formats were rendered and sent on 23 Dec (not in git; re-render with the README if they are not in the session), then the owner asked to soften the memorise step change (now slides) and the grey flash on dhikr taps (a recorder artefact, removed), and chose motion blur on the phone's turns (`blur.js`). That is **version 3, the final film**; the owner posts it with `captions.md`.
+- **Promo film (22 Dec)**: re-made with the copy the owner approved (opening A, closing A); since 23 Dec with the owner's own ElevenLabs recording instead of Pakde's voice; vertical and widescreen, sent to the owner in the session; replaced, not kept in git. How to re-render: `tools/promo_film/README.md`; captions: `captions.md` there.
+  - **Do not post the 22 Dec film.** The 23 Dec film replaces it: every app screen is a recording of 1.38.0 in motion, the phone stays in place between scenes (owner's choice), same voice and copy. Both formats were rendered and sent on 23 Dec (now in `films/earlier-look/` on `promo-assets`; re-render with the README if they are not in the session), then the owner asked to soften the memorise step change (now slides) and the grey flash on dhikr taps (a recorder artefact, removed), and chose motion blur on the phone's turns (`blur.js`). That is **version 3, the final film**; the owner posts it with `captions.md`.
   - The caption keeps "Narasi dibuat dengan suara AI". Square cut (`#s`, 1080x1080): layout done 23 Dec. English version (owner wants it): narration sent for approval, the owner records it; needs English app recordings, and the app must first show `translationEn` in `DuaShareCard.kt` and `RoutineEditScreen.kt` (both always use `translationId`; fix not approved yet).
   - Copy style the owner approved: `alvinindra/bahasa-skills` (MIT), read but not installed; the owner decides.
 
@@ -48,7 +48,7 @@ The owner posts; nothing has been posted. Details of batch 2: history, "Promo ba
   Instagram carousels), Copy, Alt text, Extra files (.srt, slide names); filled for all 34 rows from
   `copy.md`/`alt-text.md` verbatim. Update them in Notion if copy changes (property key is `Media link`,
   no `userDefined:` prefix). Links open only while signed in to GitHub (private repo).
-- Media: orphan branch `promo-assets` (never merge it; head 15d6316) and the review page
+- Media: orphan branch `promo-assets` (never merge it; public since the repo is; films and feature carousel added 24 Dec with the owner's yes) and the review page
   https://claude.ai/artifact/MTfXg3ptJcNMLLqRhVSMsj (private; the owner shares it).
 - Source: `marketing/` (`README.md` how to render, `brief.md`, `batch2.md`, `copy.md`, `alt-text.md`,
   scenes, engine). Last four slots: imgP1, imgP2, imgT1, imgD1 (26, 28, 31 Dec, 2 Jan; ID only).

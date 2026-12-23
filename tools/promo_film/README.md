@@ -1,7 +1,7 @@
 # Promo film
 
 Source of the 99.5 s Adwam film (Dec 2026): vertical 1080x1920, widescreen 1920x1080 and square
-1080x1080 (`#s`), 60 fps, Indonesian; English is the same timeline with `-en`. The finished MP4s (~55 MB each) are not in git; the owner has them from the session.
+1080x1080 (`#s`), 60 fps, Indonesian; English is the same timeline with `-en`. The finished MP4s are in `films/` on the `promo-assets` branch (public, never merged).
 
 Rules the owner set: a real MP4, not a Motion page; every screen is a real capture; no music and
 no figures of people; religious text only as the app shows it, whole and with its source; claims
