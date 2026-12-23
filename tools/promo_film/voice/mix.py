@@ -1,10 +1,11 @@
-import os,json,subprocess,numpy as np,soundfile as sf,librosa
+import sys,os,json,subprocess,numpy as np,soundfile as sf,librosa
 from scipy.signal import butter,sosfilt,sosfiltfilt,fftconvolve
-SR=48000;D=99.5;N=int(SR*D);from script import P
-mode='final'
+SR=48000;D=99.5;N=int(SR*D);EN='en' in sys.argv # python3 mix.py en: the English film
+P=__import__('script_en' if EN else 'script').P
+mode='final-en' if EN else 'final'
 v=np.zeros(N);end=0;log=[]
 # cuts.json: one recording of the whole script, and where each sentence starts and ends in it (seconds)
-c=json.load(open('cuts.json'));y=librosa.load(c['file'],sr=SR)[0].astype(float);y=np.pad(y,(0,SR//5));C=c['cuts'];L=[(k,i,z) for k,p in enumerate(P) for i,z in enumerate(p)];assert len(C)==len(L)
+c=json.load(open('cuts-en.json' if EN else 'cuts.json'));y=librosa.load(c['file'],sr=SR)[0].astype(float);y=np.pad(y,(0,SR//5));C=c['cuts'];L=[(k,i,z) for k,p in enumerate(P) for i,z in enumerate(p)];assert len(C)==len(L)
 S=[(*l,y[max(0,int((a-.05)*SR)):int((b+.12)*SR)].copy(),.45) for l,(a,b) in zip(L,C)]
 for j,(k,i,(a,b,t),x,pz) in enumerate(S):
     x=sosfilt(butter(2,75,'high',fs=SR,output='sos'),x);f=int(.02*SR);x[:f]*=np.linspace(0,1,f);x[-f:]*=np.linspace(1,0,f)

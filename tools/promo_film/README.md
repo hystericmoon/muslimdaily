@@ -46,6 +46,10 @@ a setting that is off by default.
   `voice/elevenlabs.flac`. `cuts.json` holds where each sentence starts and ends in it, `script.py`
   the sentences with their scene times. `mix.py` places them on the scenes and ducks the effects
   (needs `s2.wav` one folder up); `check.py` transcribes the result (needs `./wh`, Whisper medium).
+- English: the owner's recording of the approved script (23 Dec 2026) is `voice/elevenlabs-en.flac`, with
+  `cuts-en.json` and `script_en.py`; `python3 mix.py en` makes the track, finished as `narration-en.opus`.
+  Checked with Whisper: all 24 lines are there and fit their scenes. The picture is not made yet:
+  `english-draft.md` has the on-screen text and what must be recorded again in English.
 - New recording: one file, voice only, with a pause between sentences; put it in `cuts.json` with
   its new times (silences, checked with Whisper) and run `mix.py`.
 - `narration.opus` is the finished track (voice, taps and whooshes, 99.5 s); `encode.sh` puts it in
