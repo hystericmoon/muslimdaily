@@ -84,7 +84,8 @@ and the per-app language are per package, so people set those again. See `data/h
    release yet, builds the sideload APK (`:app:assembleSideload`),
    and creates the `vX.Y.Z` tag and GitHub release with the APK attached. (Pushing a `vX.Y.Z`
    tag yourself, or running the workflow by hand, does the same.)
-3. Phones check once a day on launch (Settings → Pembaruan aplikasi → Periksa otomatis), or on
+3. Phones check about once a day, on launch and in the background (Settings → Pembaruan aplikasi →
+   Periksa otomatis and Beri tahu lewat notifikasi, which posts one notification per version), or on
    demand from that screen, then download and hand the APK to the system installer.
 
 Notes:

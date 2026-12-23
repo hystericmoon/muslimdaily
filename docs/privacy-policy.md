@@ -26,8 +26,11 @@ pilih. Aplikasi tidak mengunggahnya ke mana pun.
 
 **Pembaruan (hanya versi dari GitHub).** Versi yang dipasang dari GitHub Releases memeriksa
 api.github.com untuk versi baru dan mengunduh APK dari GitHub. Permintaan ini memuat alamat IP Anda
-seperti permintaan web biasa; tidak ada data lain yang dikirim. Pemeriksaan berjalan otomatis
-sekitar sekali sehari dan dapat dimatikan di Pengaturan. Pemasangan selalu meminta konfirmasi Anda.
+dan versi aplikasi seperti permintaan web biasa; tidak ada data lain yang dikirim. Pemeriksaan
+berjalan otomatis sekitar sekali sehari, juga di latar belakang saat aplikasi tidak dibuka, agar
+aplikasi dapat memberi tahu Anda lewat notifikasi. Di Pengaturan → Pembaruan aplikasi Anda dapat
+mematikan pemeriksaan latar belakang (Beri tahu lewat notifikasi) atau semua pemeriksaan otomatis
+(Periksa otomatis). Pemasangan selalu meminta konfirmasi Anda.
 Aplikasi hanya terhubung ke GitHub, dan hanya untuk ini; selebihnya berjalan sepenuhnya offline.
 Versi Play Store tidak memiliki izin internet sama sekali.
 
@@ -63,9 +66,11 @@ it before sending.
 app does not upload it anywhere.
 
 **Updates (GitHub builds only).** Builds installed from GitHub Releases check api.github.com for a
-newer version and download the APK from GitHub. These requests carry your IP address like any web
-request; no other data is sent. The check runs automatically about once a day and can be turned
-off in Settings. Installing always asks for your confirmation. The app connects only to GitHub,
+newer version and download the APK from GitHub. These requests carry your IP address and the app's
+version like any web request; no other data is sent. The check runs automatically about once a day,
+also in the background while the app is closed, so the app can notify you. In Settings → App
+updates you can turn off the background check (Notify me) or all automatic checks (Check
+automatically). Installing always asks for your confirmation. The app connects only to GitHub,
 and only for this; everything else works fully offline. The Play Store build has no internet
 permission at all.
 

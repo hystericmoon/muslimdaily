@@ -46,7 +46,13 @@
     <string name="update_never_checked">Never checked</string>
     <string name="update_last_checked">Last checked %1$s</string>
     <string name="update_auto">Check automatically</string>
-    <string name="update_auto_summary">Once a day when the app is opened</string>
+    <string name="update_auto_summary">Once a day</string>
+    <string name="update_notify">Notify me</string>
+    <string name="update_notify_summary">Once for each new version</string>
+    <string name="update_notify_blocked">Notifications are blocked</string>
+    <string name="update_notify_permission">Allow notifications to be told when there is a new version.</string>
+    <string name="notif_update_text">Tap to view and download.</string>
+    <string name="channel_updates_desc">Tells you when there is a new version of the app</string>
     <string name="update_privacy">Checking only fetches release info from GitHub. No personal data is sent. Installing always asks for your confirmation.</string>
 
 
@@ -234,7 +240,7 @@
     <string name="settings_kw_report">error, mistake, wrong, correction, report, email, content maintainer, translation, source</string>
     <string name="settings_kw_feedback">feedback, diagnostics, reminder not ringing, permissions, notifications, battery, alarm, crash reports, widget, beta, email</string>
     <string name="settings_kw_about">version, licenses, attribution, open source, libraries, about, no ads</string>
-    <string name="settings_kw_updates">updates, upgrade, latest version, download, install, beta, early access, auto check, github</string>
+    <string name="settings_kw_updates">updates, upgrade, latest version, download, install, beta, early access, auto check, notification, github</string>
     <string name="settings_no_ads">No ads, no account, no tracking. All data is stored on this device.</string>
     <string name="settings_method">Calculation method</string>
     <string name="settings_fajr_angle">Fajr angle</string>

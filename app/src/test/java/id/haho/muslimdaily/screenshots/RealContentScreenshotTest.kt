@@ -200,6 +200,21 @@ class RealContentScreenshotTest {
         }
     }
 
+    /** The share image for a reader of English, and of both translations. */
+    @Test
+    fun shareCardTranslations() {
+        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        val d = dua("morning_01")
+        val source = d.sources.joinToString("; ") { sourceLabel(it) }
+        for ((name, mode) in listOf(
+            "452-share-english" to id.haho.muslimdaily.data.settings.TranslationMode.ENGLISH,
+            "453-share-both" to id.haho.muslimdaily.data.settings.TranslationMode.BOTH,
+        )) {
+            val bmp = DuaShareCard.render(context, d, event(d.event).labelEn, source, ColorTheme.TEAL, translationMode = mode)
+            java.io.File("../docs/screenshots/$name.png").outputStream().use { bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+        }
+    }
+
     /** The same Hisn dua and Qur'anic dua in each Arabic typeface the reader can choose. */
     @Test
     fun arabicFonts() {

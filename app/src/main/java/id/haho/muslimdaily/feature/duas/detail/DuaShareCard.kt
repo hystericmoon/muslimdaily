@@ -35,12 +35,14 @@ import id.haho.design.theme.waslColorsFor
 import id.haho.muslimdaily.core.designsystem.component.ORNAMENTS
 import id.haho.muslimdaily.core.designsystem.component.bookNoteRanges
 import id.haho.muslimdaily.core.model.Dua
+import id.haho.muslimdaily.data.settings.TranslationMode
+import id.haho.muslimdaily.feature.duas.components.shownTranslations
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * A dua as a shareable image: the Arabic, the Indonesian translation and the source with its
- * grading, on the Wasl card (flat, with a hairline and a gold rule) in the light version of the user's colour theme. The source travels
+ * A dua as a shareable image: the Arabic, the reader's translation or translations and the source
+ * with its grading, on the Wasl card (flat, with a hairline and a gold rule) in the light version of the user's colour theme. The source travels
  * with the dua, so a forwarded image still says where it comes from.
  */
 object DuaShareCard {
@@ -75,6 +77,7 @@ object DuaShareCard {
         textScale: Float = 1f,
         font: ArabicFont = ArabicFont.NASKH,
         art: MasjidArtSettings? = null,
+        translationMode: TranslationMode = TranslationMode.INDONESIAN,
     ): Bitmap {
         val scheme = colorSchemeFor(colorTheme, dark = false)
         val wasl = waslColorsFor(colorTheme, dark = false)
@@ -121,8 +124,14 @@ object DuaShareCard {
         // matches the screen: ornate verse marks, and the book's bracketed notes smaller and muted.
         val ornamentFace = ResourcesCompat.getFont(context, R.font.amiri_quran) ?: arabicFace
         val arabic = layout(withShareNotes(withShareOrnaments(dua.arabic, ornamentFace), muted), arabicFace, 64f * textScale, onSurface, rtl = true, spacing = 1.3f)
-        val translation = dua.translationId.takeIf { it.isNotBlank() }
-            ?.let { layout(withShareNotes(SpannableString(it), muted), latinFace, 36f * textScale, onSurface, spacing = 1.35f) }
+        // The same languages, order and colours as the dua page (DuaTranslations).
+        val shown = shownTranslations(dua.translationId, dua.translationEn, translationMode)
+        val translations = listOfNotNull(
+            dua.translationId.takeIf { shown.indonesian },
+            dua.translationEn.takeIf { shown.english },
+        ).mapIndexed { i, text ->
+            layout(withShareNotes(SpannableString(text), muted), latinFace, 36f * textScale, if (i == 0) onSurface else muted, spacing = 1.35f)
+        }
         val sourceLayout = layout(source, latinFace, 28f * textScale, muted)
         val footer = layout(res.getString(R.string.share_footer), latinFace, 26f, muted, bold = true)
         // Owner, 9 Dec 2026: the footer is the Adwam mark + name, centred as one row, with the link under it.
@@ -131,12 +140,12 @@ object DuaShareCard {
 
         val gap = 44f
         val cardHeight = CARD_PAD * 2 + label.height + gap + arabic.height + gap + 6f + gap +
-            (translation?.let { it.height + gap } ?: 0f) + sourceLayout.height
+            translations.fold(0f) { sum, t -> sum + t.height + gap } + sourceLayout.height
         // The masjid art is the background (owner, 23 Dec 2026): its top shows above the card, the rest through it.
         val artHeight = if (art?.onSharedImages == true) ART_CROWN else 0f
         val height = (PAD * 2 + artHeight + cardHeight + 28f + footerRowHeight + 8f + urlLayout.height).toInt()
         if (height > MAX_HEIGHT && textScale > MIN_TEXT_SCALE) {
-            return render(context, dua, title, source, colorTheme, (textScale * 0.85f).coerceAtLeast(MIN_TEXT_SCALE), font, art)
+            return render(context, dua, title, source, colorTheme, (textScale * 0.85f).coerceAtLeast(MIN_TEXT_SCALE), font, art, translationMode)
         }
 
         val bmp = createBitmap(WIDTH, height)
@@ -176,7 +185,7 @@ object DuaShareCard {
         y += gap
         c.drawRoundRect(RectF(card.left + CARD_PAD, y, card.left + CARD_PAD + 96f, y + 6f), 3f, 3f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = wasl.gold.toArgb() })
         y += 6f + gap
-        translation?.let { draw(it); y += gap }
+        translations.forEach { draw(it); y += gap }
         draw(sourceLayout)
 
         y = card.bottom + 28f
@@ -222,9 +231,9 @@ object DuaShareCard {
     }
 
     /** Renders and hands the image to the share sheet, with the source as text alongside. */
-    suspend fun share(context: Context, dua: Dua, title: String, source: String, colorTheme: ColorTheme, font: ArabicFont, art: MasjidArtSettings) {
+    suspend fun share(context: Context, dua: Dua, title: String, source: String, colorTheme: ColorTheme, font: ArabicFont, art: MasjidArtSettings, translationMode: TranslationMode) {
         val file = withContext(Dispatchers.Default) {
-            val bmp = render(context, dua, title, source, colorTheme, font = font, art = art)
+            val bmp = render(context, dua, title, source, colorTheme, font = font, art = art, translationMode = translationMode)
             withContext(Dispatchers.IO) {
                 ShareFiles.exportDir(context).resolve("doa-${dua.id}.png").apply {
                     outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }

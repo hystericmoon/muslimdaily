@@ -124,6 +124,23 @@ class RoutineScreenshotTest {
         )
     }
 
+    /** The routine's duas preview in English for a reader of English. */
+    @Test
+    @Config(qualifiers = "en-w400dp-h900dp-xhdpi")
+    fun editorEnglish() = captureVariants("454-routine-editor-english") {
+        RoutineEditScreen(
+            RoutineEditState(
+                isNew = true,
+                name = "Leaving for work",
+                items = DuaPreviewData.duas.take(3),
+                categories = categories,
+                prefs = id.haho.muslimdaily.feature.duas.components.ReadingPrefs(id.haho.muslimdaily.data.settings.TranslationMode.ENGLISH),
+            ),
+            onBack = {},
+            actions = RoutineEditActions(),
+        )
+    }
+
     @Test
     fun picker() = captureVariants("113-routine-picker") {
         val event = categories.first().events.first().id

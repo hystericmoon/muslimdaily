@@ -48,11 +48,39 @@ class UpdateRepository @Inject constructor(@param:ApplicationContext private val
         get() = prefs.getLong(KEY_LAST, 0L)
         private set(value) = prefs.edit { putLong(KEY_LAST, value) }
 
+    /** "Notify me": a background check posts one notification for each new version. */
+    var notifyUpdates: Boolean
+        get() = prefs.getBoolean(KEY_NOTIFY, true)
+        set(value) = prefs.edit { putBoolean(KEY_NOTIFY, value) }
+
+    /**
+     * Kept apart from [lastCheckMillis]: a background check must not make the start-up check
+     * "not due", or the in-app message would never appear.
+     */
+    private var lastBackgroundCheckMillis: Long
+        get() = prefs.getLong(KEY_LAST_BACKGROUND, 0L)
+        set(value) = prefs.edit { putLong(KEY_LAST_BACKGROUND, value) }
+
+    /** What "Last checked" shows: the later of the two kinds of check. */
+    val lastShownCheckMillis: Long get() = maxOf(lastCheckMillis, lastBackgroundCheckMillis)
+
+    /** The newest version the reader has been told about, by notification or in the app. */
+    var notifiedVersion: String?
+        get() = prefs.getString(KEY_NOTIFIED, null)
+        set(value) = prefs.edit { putString(KEY_NOTIFIED, value) }
+
+    internal fun recordCheck(nowMillis: Long, background: Boolean) {
+        if (background) lastBackgroundCheckMillis = nowMillis else lastCheckMillis = nowMillis
+    }
+
     fun isAutoCheckDue(nowMillis: Long): Boolean =
         enabled && autoCheck && nowMillis - lastCheckMillis >= AUTO_INTERVAL_MS
 
     /** Returns the newer release, or null when up to date. Throws [IOException] when offline. */
-    suspend fun check(nowMillis: Long = System.currentTimeMillis()): AvailableUpdate? = withContext(Dispatchers.IO) {
+    suspend fun check(
+        nowMillis: Long = System.currentTimeMillis(),
+        background: Boolean = false,
+    ): AvailableUpdate? = withContext(Dispatchers.IO) {
         val beta = betaChannel
         val url = URL(
             "https://api.github.com/repos/${BuildConfig.UPDATE_REPO}/" +
@@ -68,12 +96,12 @@ class UpdateRepository @Inject constructor(@param:ApplicationContext private val
             when (conn.responseCode) {
                 HttpURLConnection.HTTP_OK -> {
                     val body = conn.inputStream.bufferedReader().use { it.readText() }
-                    lastCheckMillis = nowMillis
+                    recordCheck(nowMillis, background)
                     if (beta) parseNewestRelease(body, BuildConfig.VERSION_NAME) else parseLatestRelease(body, BuildConfig.VERSION_NAME)
                 }
                 // No release published yet.
                 HttpURLConnection.HTTP_NOT_FOUND -> {
-                    lastCheckMillis = nowMillis
+                    recordCheck(nowMillis, background)
                     null
                 }
                 else -> throw IOException("HTTP ${conn.responseCode}")
@@ -191,6 +219,9 @@ class UpdateRepository @Inject constructor(@param:ApplicationContext private val
         const val KEY_BETA = "beta_channel"
         const val BETA_PAGE = 15
         const val KEY_LAST = "last_check"
+        const val KEY_NOTIFY = "notify_updates"
+        const val KEY_LAST_BACKGROUND = "last_background_check"
+        const val KEY_NOTIFIED = "notified_version"
         const val TIMEOUT_MS = 15_000
         const val MAX_APK_BYTES = 200L * 1024 * 1024
         const val AUTO_INTERVAL_MS = 20L * 60 * 60 * 1000
