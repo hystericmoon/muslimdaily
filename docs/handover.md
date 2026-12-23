@@ -11,8 +11,14 @@ Last updated: 23 Dec 2026 (1.38.0: masjid art as a background, speed button).
 
 ## In flight
 
-- **After 1.38.0 (23 Dec)**: nothing half-built. Checked by the owner on the phone: the update kept the data, and Today scrolls smoothly with the masjid art as "Latar belakang" (every card blurs it, so no need to cut back). The dark art is strong enough (owner). Next free screenshot number: 399.
+- **After 1.38.0 (23 Dec)**: Checked by the owner on the phone: the update kept the data, and Today scrolls smoothly with the masjid art as "Latar belakang" (every card blurs it, so no need to cut back). The dark art is strong enough (owner). Next free screenshot number: 450.
   - Masjid art strength, dark: `DARK_OPACITY`, `DARK_GLOW`, `Tones` in `design/.../art/MasjidArt.kt`, between "Softer" and full. Text over the art: `MasjidArtContrastTest`.
+- **Three widgets (23 Dec, owner chose all three; built, NOT released)**: separate entries in Android's widget list. Drawings: https://claude.ai/artifact/PtSbw9qvFUhiFN1PykUx6F. Ship them together; the owner's yes to the version is needed.
+  - **Cakrawala** (the old widget, renamed): setting "Angka besar di Cakrawala" (Jam, the default, or Shalat berikutnya), key `widget_big_number`. "Warna teks" is for this one only.
+  - **Lengkung** (#471): `widget/Arch*.kt`, `GateGeometry.kt`. Masjid art under an arch; follows the app theme and art settings.
+  - **Dua kartu**: `widget/Cards*.kt`. "Sekarang" is `TodayStateBuilder`'s `data.current`, as on Hari ini: never a second rule.
+  - Not checked on a phone: adding each from the widget list, live refresh, the wallpaper-colour theme, TalkBack. A dark/light system switch shows at the next redraw (about a minute).
+  - Glance silently drops a Box's children past the tenth: group them (`CardsLayout.kt`).
 - **Ramadan (1 Ramadan is 8 Feb 2027 by the app's calculation)**: rules for any change: dates and countdowns are labelled estimates; ask what the isbat announced, never a personal Eid date; zakat al-fitr is food; no imsak; no reward claims of our own. Plan, grades, what was left out, and the masjid art decisions: history, "Ramadan 1.34.2 to 1.37.0" and "Masjid art".
 
 - **Promo film (22 Dec)**: re-made with the copy the owner approved (opening A, closing A); since 23 Dec with the owner's own ElevenLabs recording instead of Pakde's voice; vertical and widescreen, sent to the owner in the session; not in git. How to re-render: `tools/promo_film/README.md`; captions: `captions.md` there.
@@ -41,7 +47,6 @@ Last updated: 23 Dec 2026 (1.38.0: masjid art as a background, speed button).
 
 ## Waiting on the owner
 
-- **Widget redesign (23 Dec), nothing built yet**: three options drawn on https://claude.ai/artifact/PtSbw9qvFUhiFN1PykUx6F. A: horizon arc with the next prayer in the centre; B (recommended): the masjid art as an arch the sun or moon travels around, next prayer beside it, no clock; C: the Sekarang and Berikutnya cards. All follow the app theme. Rollout recommended: a "Gaya" choice in the widget settings, placed widgets unchanged. Waiting for the owner's choice (the new settings key must go into `K.fixedNames`).
 - Promo campaign (34 posts to 5 Jan, owner posts; media on orphan branch `promo-assets`, never merge): history, "Promo campaign".
 - IslamHouse licence: reply recorded (`docs/islamhouse-licence-request.md`), credits done.
 - Oppo user's widget feedback via Diagnostics (1.5.0): no reply recorded.
