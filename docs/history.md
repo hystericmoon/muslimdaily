@@ -33,6 +33,8 @@ The owner posts; nothing has been posted. Details of batch 2: history, "Promo ba
 
 ## Shipped
 
+1.39.0 (versionCode 85, 23 Dec 2026, release PR #473, owner: "yes" to "release 1.39.0 to users once that pull request is merged and the release checks pass"): new home screen widgets Lengkung (#471) and Dua kartu (#472); the existing widget is now called Cakrawala, looks the same, and can show the next prayer time as its big number (Pengaturan > Tampilan, default "Jam") (#472). No content change.
+
 1.38.0 (versionCode 84, 23 Dec 2026, release PR #464, owner: "Yes" to "fix the speed button and then release everything as 1.38.0"): masjid art brighter in dark mode, 232 dp above the date on Today, new option "Latar belakang" behind the glass cards, art as the background of a shared dua, "Susun" and "Jadwal shalat" (#463); the player's speed button shows "0,85×" whole, also at 200% text size (#464). No content change.
 
 1.37.0 (versionCode 83, 23 Dec 2026, release PR #461, owner: "yes, release 1.37.0 with the masjid art"): 1.35.0, 1.36.0 and 1.37.0 in one update, as the owner chose. Ramadan countdown, missed fasts and Qur'an plan (#452); Ramadan Today, reminders, guide, widget (#453); last ten nights, Eid, Shawwal (#454, #455), content_version 64; masjid art with settings (#460). One What's New entry covers all of it. Details: "Ramadan 1.34.2 to 1.37.0" below and "Masjid art" in the handover.
