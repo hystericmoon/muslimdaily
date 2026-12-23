@@ -17,7 +17,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Redraws everything glanceable: the prayer-times widgets (Cakrawala under both of its receivers, and Lengkung), the
+ * Redraws everything glanceable: the prayer-times widgets (Cakrawala under both of its receivers, Lengkung and Dua kartu), the
  * lock-screen next-prayer notification. Called when the next prayer changes (REFRESH alarm), on
  * boot and time changes, and when settings they show change.
  */
@@ -50,7 +50,7 @@ class GlanceRefresher @Inject constructor(
     suspend fun refreshWidgets() {
         val manager = GlanceAppWidgetManager(context)
         val stamp = System.currentTimeMillis()
-        for (widget in listOf(NextPrayerWidget(), DayScheduleWidget(), ArchWidget())) {
+        for (widget in listOf(NextPrayerWidget(), DayScheduleWidget(), ArchWidget(), CardsWidget())) {
             manager.getGlanceIds(widget.javaClass).forEach { id ->
                 updateAppWidgetState(context, id) { it[WidgetRefreshKey] = stamp }
                 widget.update(context, id)

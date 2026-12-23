@@ -41,10 +41,10 @@ Every screen is captured in light, dark and 200% font in [docs/screenshots](docs
   (1/3/7/14/30 days), listen-only hands-free mode. No streaks.
 * **Reminders**: adhan per prayer (sound or silent), morning/evening adhkar, before sleep,
   Friday, review queue. All off by default.
-* **Widgets and tiles**: one prayer-times widget that resizes from 1×1 to 5×3 and adds detail
-  as it grows (the time now, the time until the next prayer in words, a bar of how far the
-  day has gone, the sun or tonight's moon, the date and Hijri date, the place, the day's
-  times, what matters now, a sunnah fast tomorrow) on translucent black glass, which
+* **Widgets and tiles**: three prayer-times widgets, each from 1×1 to 5×3, adding detail as they
+  grow. Horizon has the clock (or the next prayer, a setting) inside the day's arc on
+  translucent glass; Arch sends the sun or tonight's moon around the masjid art; Two cards
+  shows what runs now and what is next. The last two follow the app theme. All of them
   can sit on the lock screen where the phone allows it; an optional lock-screen next-prayer
   notification (a Live Update on Android 16); and a Quick Settings tile.
 * **Nearby mosques**: an optional reminder before each prayer opens a list of mosques and

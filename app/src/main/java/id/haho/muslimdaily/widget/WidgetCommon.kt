@@ -41,6 +41,7 @@ import java.time.Instant
 import java.time.ZoneId
 import id.haho.muslimdaily.data.settings.AppSettings
 import id.haho.muslimdaily.data.settings.WIDGET_OPACITY_DEFAULT
+import id.haho.muslimdaily.data.settings.WidgetBigNumber
 import id.haho.muslimdaily.data.settings.WidgetTextMode
 import java.time.format.DateTimeFormatter
 
@@ -68,10 +69,15 @@ class WidgetData(
     val opacity: Float = WIDGET_OPACITY_DEFAULT,
     /** Light or dark text and glass (see [AppSettings.widgetTextMode]). */
     val textMode: WidgetTextMode = WidgetTextMode.LIGHT,
+    /** Cakrawala's large number (see [AppSettings.widgetBigNumber]). */
+    val bigNumber: WidgetBigNumber = WidgetBigNumber.CLOCK,
     /** Set only for the arch widget (see [loadArchData]). */
     val arch: ArchData? = null,
+    /** Set only for the two cards widget (see [loadCardsData]). */
+    val cards: CardsData? = null,
 ) {
-    fun with(arch: ArchData) = WidgetData(model, time, now, precise, liveClock, opacity, textMode, arch)
+    fun with(arch: ArchData) = WidgetData(model, time, now, precise, liveClock, opacity, textMode, bigNumber, arch)
+    fun with(cards: CardsData) = WidgetData(model, time, now, precise, liveClock, opacity, textMode, bigNumber, cards = cards)
 }
 
 suspend fun loadWidgetData(context: Context): WidgetData {
@@ -85,6 +91,7 @@ suspend fun loadWidgetData(context: Context): WidgetData {
         precise = WidgetTicker.precise(context),
         opacity = settings.widgetOpacity,
         textMode = settings.widgetTextMode,
+        bigNumber = settings.widgetBigNumber,
     )
 }
 
@@ -263,18 +270,18 @@ class TextFit(context: Context) {
 
 /**
  * The current time in [pattern] (the letters TextClock and java.time share: "HH.mm", "h:mm", "a"),
- * Bold, or Regular when [regular] (the "AM"/"PM" beside the digits). [live] makes it a TextClock the launcher keeps current every minute, in [zone]; otherwise
+ * Bold, SemiBold when [semibold], or Regular when [regular] (the "AM"/"PM" beside the digits). [live] makes it a TextClock the launcher keeps current every minute, in [zone]; otherwise
  * it is drawn once from [now], for tests and the picker preview.
  */
 @Composable
-fun Clock(pattern: String, sizeSp: Float, zone: ZoneId, now: Instant, live: Boolean, color: Int = OnSky, modifier: GlanceModifier = GlanceModifier, regular: Boolean = false) {
+fun Clock(pattern: String, sizeSp: Float, zone: ZoneId, now: Instant, live: Boolean, color: Int = OnSky, modifier: GlanceModifier = GlanceModifier, regular: Boolean = false, semibold: Boolean = false) {
     if (!live) {
-        Label(DateTimeFormatter.ofPattern(pattern, AppLocale).format(now.atZone(zone)), sizeSp, modifier, bold = !regular, color = color)
+        Label(DateTimeFormatter.ofPattern(pattern, AppLocale).format(now.atZone(zone)), sizeSp, modifier, bold = !regular && !semibold, semibold = semibold, color = color)
         return
     }
     val context = LocalContext.current
     val ink = LocalInk.current
-    val views = RemoteViews(context.packageName, if (regular) R.layout.widget_clock_regular else R.layout.widget_clock).apply {
+    val views = RemoteViews(context.packageName, when { regular -> R.layout.widget_clock_regular; semibold -> R.layout.widget_clock_semibold; else -> R.layout.widget_clock }).apply {
         setCharSequence(R.id.text, "setFormat12Hour", pattern)
         setCharSequence(R.id.text, "setFormat24Hour", pattern)
         setString(R.id.text, "setTimeZone", zone.id)

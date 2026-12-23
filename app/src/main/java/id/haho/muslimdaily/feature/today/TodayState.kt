@@ -1,5 +1,8 @@
 package id.haho.muslimdaily.feature.today
 
+import androidx.annotation.StringRes
+import id.haho.muslimdaily.R
+import id.haho.muslimdaily.core.ui.labelRes
 import id.haho.muslimdaily.core.model.DuaEvent
 import id.haho.muslimdaily.core.model.Dua
 import id.haho.muslimdaily.domain.ramadan.RamadanMoment
@@ -115,6 +118,18 @@ enum class PeriodKind { PRAYER, SUNRISE, DUHA }
  * Friday). When no prayer time runs and no named period does, it is the last prayer, whose [end] has passed.
  */
 data class CurrentPeriod(val kind: PeriodKind, val prayer: Prayer?, val start: Instant, val end: Instant)
+
+/** The period's name, as the island and the two cards widget show it. */
+@StringRes
+fun CurrentPeriod.nameRes(): Int = when (kind) {
+    PeriodKind.SUNRISE -> R.string.prayer_sunrise
+    PeriodKind.DUHA -> R.string.duha_title
+    PeriodKind.PRAYER -> (prayer ?: Prayer.FAJR).labelRes()
+}
+
+/** The line under the start time: "hingga <end>", or that it ended once [now] is past the end. */
+@StringRes
+fun CurrentPeriod.untilRes(now: Instant): Int = if (!end.isAfter(now)) R.string.today_isha_ended else R.string.today_until
 
 /** The sunnah fasts the fasting row names: [kinds] fall today, or tomorrow when [tomorrow] is true. */
 data class FastingNow(val tomorrow: Boolean, val kinds: List<FastKind>)

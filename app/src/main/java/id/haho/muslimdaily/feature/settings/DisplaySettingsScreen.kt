@@ -43,6 +43,7 @@ import id.haho.muslimdaily.data.settings.AppSettings
 import id.haho.muslimdaily.data.settings.SettingsEditor
 import id.haho.muslimdaily.data.settings.WIDGET_OPACITY_DEFAULT
 import id.haho.muslimdaily.data.settings.WIDGET_OPACITY_MIN
+import id.haho.muslimdaily.data.settings.WidgetBigNumber
 import id.haho.muslimdaily.data.settings.WidgetTextMode
 import kotlin.math.roundToInt
 
@@ -122,6 +123,31 @@ fun DisplaySettingsContent(settings: AppSettings, onMasjidArt: () -> Unit = {}, 
                         canIncrement = opacity < 1f,
                     )
                 }
+                row {
+                    Text(
+                        stringResource(
+                            if (opacity < WIDGET_OPACITY_DEFAULT) R.string.display_widget_opacity_low else R.string.display_widget_opacity_note,
+                            (WIDGET_OPACITY_DEFAULT * 100).roundToInt(),
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm),
+                    )
+                }
+                row { SegmentedRow(
+                    title = stringResource(R.string.display_widget_big_number),
+                    options = WidgetBigNumber.entries,
+                    selected = settings.widgetBigNumber,
+                    onSelect = { n -> update { widgetBigNumber = n } },
+                    label = {
+                        stringResource(
+                            when (it) {
+                                WidgetBigNumber.CLOCK -> R.string.display_widget_big_clock
+                                WidgetBigNumber.NEXT_PRAYER -> R.string.display_widget_big_next
+                            },
+                        )
+                    },
+                ) }
                 row { SegmentedRow(
                     title = stringResource(R.string.display_widget_text),
                     options = WidgetTextMode.entries,
@@ -138,10 +164,7 @@ fun DisplaySettingsContent(settings: AppSettings, onMasjidArt: () -> Unit = {}, 
                 ) }
                 row {
                     Text(
-                        stringResource(
-                            if (opacity < WIDGET_OPACITY_DEFAULT) R.string.display_widget_opacity_low else R.string.display_widget_opacity_note,
-                            (WIDGET_OPACITY_DEFAULT * 100).roundToInt(),
-                        ),
+                        stringResource(R.string.display_widget_follow_theme),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm),

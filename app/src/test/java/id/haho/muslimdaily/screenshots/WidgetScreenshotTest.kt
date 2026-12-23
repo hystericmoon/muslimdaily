@@ -1,8 +1,11 @@
 package id.haho.muslimdaily.screenshots
 
 import id.haho.muslimdaily.data.settings.WIDGET_OPACITY_DEFAULT
+import id.haho.muslimdaily.data.settings.WidgetBigNumber
 import id.haho.muslimdaily.data.settings.WidgetTextMode
 import id.haho.muslimdaily.widget.ArchWidgetContent
+import id.haho.muslimdaily.widget.CardsData
+import id.haho.muslimdaily.widget.CardsWidgetContent
 import id.haho.muslimdaily.widget.ArchData
 import id.haho.muslimdaily.widget.ArchArt
 import id.haho.muslimdaily.widget.ArchArtKey
@@ -93,7 +96,13 @@ class WidgetScreenshotTest {
             locale?.let { setLocale(it) }
         }
         val context = base.createConfigurationContext(config)
-        val views = Fake { if (arch) ArchWidgetContent(data) else PrayerWidgetContent(data) }.compose(context, size = size)
+        val views = Fake {
+            when {
+                data.cards != null -> CardsWidgetContent(data)
+                arch -> ArchWidgetContent(data)
+                else -> PrayerWidgetContent(data)
+            }
+        }.compose(context, size = size)
         val density = context.resources.displayMetrics.density
         val pad = if (preview) 0 else (16 * density).toInt()
         val w = (size.width.value * density).toInt()
@@ -189,6 +198,43 @@ class WidgetScreenshotTest {
         }
     }
 
+    /** Cakrawala with the next prayer in the centre and the clock in the corner. */
+    @Test
+    fun nextPrayerFirst() = runTest {
+        suspend fun shot(name: String, w: Int, h: Int, time: Instant, is24: Boolean = true, fontScale: Float = 1f, locale: Locale? = null, textMode: WidgetTextMode = WidgetTextMode.LIGHT, opacity: Float = WIDGET_OPACITY_DEFAULT) {
+            val data = data(time, is24 = is24, textMode = textMode, opacity = opacity).let {
+                WidgetData(it.model, it.time, it.now, liveClock = false, opacity = opacity, textMode = textMode, bigNumber = WidgetBigNumber.NEXT_PRAYER)
+            }
+            render(name, DpSize(w.dp, h.dp), data, fontScale, locale = locale)
+        }
+        for ((label, t) in listOf("0445" to at(4, 45), "0830" to at(8, 30), "1730" to at(17, 30), "2100" to at(21, 0))) shot("420-next-4x2-$label", 340, 164, t)
+        shot("421-next-4x2-0830-dark-text", 340, 164, at(8, 30), textMode = WidgetTextMode.DARK)
+        shot("422-next-4x3", 340, 252, at(8, 30))
+        shot("422-next-5x2", 428, 164, at(8, 30))
+        shot("423-next-3x2", 252, 164, at(8, 30))
+        shot("423-next-2x2", 164, 164, at(8, 30))
+        shot("423-next-2x3", 164, 252, at(21, 0))
+        shot("424-next-4x1", 340, 76, at(8, 30))
+        shot("424-next-4x1-short", 340, 56, at(8, 30))
+        shot("424-next-3x1", 252, 76, at(8, 30))
+        shot("425-next-2x1", 164, 76, at(8, 30))
+        shot("425-next-1x1", 76, 76, at(8, 30))
+        shot("426-next-1x2", 76, 164, at(8, 30))
+        shot("426-next-1x3", 76, 252, at(8, 30))
+        shot("427-next-4x2-font200", 340, 164, at(8, 30), fontScale = 2f)
+        shot("427-next-4x3-font130", 340, 252, at(8, 30), fontScale = 1.3f)
+        val default = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale.ENGLISH)
+            shot("428-next-4x2-en-12h", 340, 164, at(8, 30), is24 = false, locale = Locale.ENGLISH)
+            shot("428-next-1x3-en-12h", 84, 240, at(8, 30), is24 = false, locale = Locale.ENGLISH)
+        } finally {
+            Locale.setDefault(default)
+        }
+        fun fast(h: Int): Instant = LocalDateTime.of(2027, 2, 21, h, 0).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
+        shot("429-next-4x2-ramadan", 340, 164, fast(13))
+    }
+
     /** The arch widget (Lengkung): sizes, the day and night, its themes and the art's shapes. */
     @Test
     fun archWidgets() = runTest {
@@ -252,6 +298,74 @@ class WidgetScreenshotTest {
             shot("${415 + n}-arch-4x2-${shape.name.lowercase(Locale.ROOT)}", 340, 164, day, shape = shape)
         }
         shot("widget_preview_arch", 340, 164, day, theme = ColorTheme.Default, preview = true)
+    }
+
+    /** The two cards widget (Dua kartu): sizes, day and night, its themes and a Friday Dhuhr running. */
+    @Test
+    fun cardsWidgets() = runTest {
+        suspend fun shot(
+            name: String,
+            w: Int,
+            h: Int,
+            time: Instant,
+            theme: ColorTheme = ColorTheme.TEAL,
+            mode: ThemeMode = ThemeMode.LIGHT,
+            is24: Boolean = true,
+            fontScale: Float = 1f,
+            locale: Locale? = null,
+            preview: Boolean = false,
+        ) {
+            val settings = TodayPreviewData.settings.copy(colorTheme = theme, themeMode = mode)
+            val data = data(time, is24 = is24).with(CardsData.of(time, settings, PrayerCalculator())!!)
+            render(name, DpSize(w.dp, h.dp), data, fontScale, preview, locale)
+        }
+        val day = at(8, 30)
+        val night = at(21, 0)
+        for ((themeName, theme) in listOf("teal" to ColorTheme.TEAL, "mono" to ColorTheme.MONOCHROME)) {
+            for ((modeName, mode) in listOf("light" to ThemeMode.LIGHT, "dark" to ThemeMode.DARK)) {
+                if (theme == ColorTheme.TEAL) {
+                    shot("430-cards-4x2-day-$modeName", 340, 164, day, theme, mode)
+                    shot("431-cards-4x2-night-$modeName", 340, 164, night, theme, mode)
+                    shot("432-cards-4x3-$modeName", 340, 252, day, theme, mode)
+                } else {
+                    shot("433-cards-4x2-$themeName-$modeName", 340, 164, day, theme, mode)
+                }
+            }
+        }
+        shot("434-cards-5x2", 428, 164, day)
+        shot("434-cards-5x3", 428, 252, night, mode = ThemeMode.DARK)
+        shot("435-cards-3x2", 252, 164, day)
+        shot("436-cards-2x2", 164, 164, day)
+        shot("437-cards-2x3", 164, 252, day)
+        shot("438-cards-4x1", 340, 76, day)
+        shot("438-cards-4x1-short", 340, 56, day)
+        shot("439-cards-3x1", 252, 76, day)
+        shot("440-cards-2x1", 164, 76, day)
+        shot("441-cards-1x1", 76, 76, day)
+        shot("442-cards-1x2", 76, 164, day)
+        shot("442-cards-1x3", 76, 252, day)
+        shot("442-cards-1x2-friday-dhuhr", 76, 164, at(12, 30))
+        shot("443-cards-4x2-font130", 340, 164, day, fontScale = 1.3f)
+        shot("443-cards-4x2-font200", 340, 164, day, fontScale = 2f)
+        shot("443-cards-4x3-font130", 340, 252, day, fontScale = 1.3f)
+        shot("443-cards-2x2-font200", 164, 164, day, fontScale = 2f)
+        shot("444-cards-4x2-samsung", 352, 200, day)
+        shot("449-cards-3x2-after-isha", 252, 164, night)
+        shot("449-cards-4x1-after-isha", 340, 76, night)
+        shot("444-cards-4x3-tall", 412, 340, day)
+        shot("445-cards-4x2-friday-dhuhr", 340, 164, at(12, 30))
+        shot("446-cards-4x2-after-isha", 340, 164, at(3, 0), mode = ThemeMode.DARK)
+        shot("447-cards-4x2-sunrise", 340, 164, at(5, 35))
+        val default = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale.ENGLISH)
+            shot("448-cards-4x2-en-12h", 340, 164, day, is24 = false, locale = Locale.ENGLISH)
+            shot("448-cards-3x2-en-12h", 252, 164, day, is24 = false, locale = Locale.ENGLISH)
+            shot("448-cards-2x2-en-12h", 164, 164, at(17, 30), is24 = false, locale = Locale.ENGLISH)
+        } finally {
+            Locale.setDefault(default)
+        }
+        shot("widget_preview_cards", 340, 164, day, theme = ColorTheme.Default, preview = true)
     }
 
     /** The moon reads as a moon at every phase: no pixel of its disc is darker than the unlit colour (the card's faint lift). */

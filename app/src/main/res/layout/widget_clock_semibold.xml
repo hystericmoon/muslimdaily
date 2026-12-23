@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- widget_clock in SemiBold, for the clock in Cakrawala's header when the next prayer takes the centre. -->
+<TextClock xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/text"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:fontFamily="google-sans-flex"
+    android:fontFeatureSettings="tnum"
+    android:fontVariationSettings="'wght' 600"
+    android:includeFontPadding="false"
+    android:maxLines="1"
+    android:textColor="#FFFFFFFF"
+    android:textStyle="bold" />

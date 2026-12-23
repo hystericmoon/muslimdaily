@@ -12,7 +12,9 @@ import androidx.glance.appwidget.compose
 import androidx.glance.appwidget.provideContent
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.ui.TimeFormatter
+import id.haho.muslimdaily.data.settings.WidgetBigNumber
 import id.haho.muslimdaily.domain.prayer.PrayerCalculator
 import id.haho.muslimdaily.feature.today.TodayPreviewData
 import kotlinx.coroutines.test.runTest
@@ -89,7 +91,21 @@ class WidgetFitTest {
         assertTrue("${problems.size} problems:\n" + problems.distinct().take(60).joinToString("\n"), problems.isEmpty())
     }
 
-    private suspend fun check(case: Case, date: LocalDate = LocalDate.of(2026, 10, 23)): List<String> {
+    /** Cakrawala with the next prayer in the centre: the same checks, and its time never shown twice. */
+    @Test fun nextPrayerFirst() = runTest(timeout = 8.minutes) {
+        val problems = mutableListOf<String>()
+        for ((locale, is24) in listOf(Locale.forLanguageTag("id-ID") to true, Locale.ENGLISH to false)) {
+            for ((h, m) in listOf(4 to 45, 8 to 30, 11 to 35, 17 to 30, 21 to 0)) for (w in widths) for (ht in heights) for (fontScale in listOf(1f, 1.3f, 2f)) {
+                problems += check(Case(locale, is24, h, m, DpSize(w.dp, ht.dp), fontScale), big = WidgetBigNumber.NEXT_PRAYER)
+            }
+            for (h in listOf(8, 13, 21)) for (w in widths) for (ht in heights) {
+                problems += check(Case(locale, is24, h, 0, DpSize(w.dp, ht.dp), 1.3f), LocalDate.of(2027, 2, 21), WidgetBigNumber.NEXT_PRAYER)
+            }
+        }
+        assertTrue("${problems.size} problems:\n" + problems.distinct().take(60).joinToString("\n"), problems.isEmpty())
+    }
+
+    private suspend fun check(case: Case, date: LocalDate = LocalDate.of(2026, 10, 23), big: WidgetBigNumber = WidgetBigNumber.CLOCK): List<String> {
         Locale.setDefault(case.locale)
         val base = ApplicationProvider.getApplicationContext<Context>()
         val config = Configuration(base.resources.configuration).apply {
@@ -98,7 +114,7 @@ class WidgetFitTest {
         }
         val context = base.createConfigurationContext(config)
         val now = date.atTime(case.hour, case.minute).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
-        val data = WidgetData(WidgetModels.at(now, TodayPreviewData.settings, PrayerCalculator()), TimeFormatter(case.is24), now, liveClock = false)
+        val data = WidgetData(WidgetModels.at(now, TodayPreviewData.settings, PrayerCalculator()), TimeFormatter(case.is24), now, liveClock = false, bigNumber = big)
         val model = data.model!!
         val text = WidgetText(context, model, data.time, now)
         // What must always show in full: the clock, the times, the prayer names and the countdown.
@@ -110,6 +126,17 @@ class WidgetFitTest {
 
         val footer = setOfNotNull(text.fast, text.now.toString())
         val views = Fake(data).compose(context, size = case.size)
-        return WidgetFitChecker.problems(case.toString(), context, views, case.size) { s -> s in whole || whole.any { it.isNotEmpty() && s.startsWith(it) } }
+        val first = big == WidgetBigNumber.NEXT_PRAYER
+        val left = context.getString(R.string.widget_left, text.countdown)
+        val must = if (first) whole + left + "${text.dateNarrow} · ${text.hijriShort}" + text.nextName else whole
+        // Under three rows nothing lists the day's times, so the next one may show only once.
+        val once = first && WidgetGrid.of(case.size.width.value, case.size.height.value, case.fontScale).rows < 3
+        return WidgetFitChecker.problems(
+            case.toString(), context, views, case.size,
+            also = { texts, _ ->
+                val shown = texts.count { it.first.text.toString().let { s -> s.contains(text.nextTime) || s.contains(clockDigits(text.nextTime)) } }
+                if (once && shown > 1) listOf("$case: ${text.nextTime} shows $shown times") else emptyList()
+            },
+        ) { s -> s in must || must.any { it.isNotEmpty() && s.startsWith(it) } }
     }
 }

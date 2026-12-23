@@ -81,6 +81,16 @@ class SettingsRepositoryTest {
         assertEquals(null, settings.current().masjidArt.color)
     }
 
+    @Test fun `Cakrawala's big number is saved and survives a backup`() = runTest {
+        assertEquals(WidgetBigNumber.CLOCK, settings.current().widgetBigNumber)
+        settings.update { widgetBigNumber = WidgetBigNumber.NEXT_PRAYER }
+        val backup = settings.export()
+        settings.restore(emptyMap())
+        assertEquals(WidgetBigNumber.CLOCK, settings.current().widgetBigNumber)
+        settings.restore(backup)
+        assertEquals(WidgetBigNumber.NEXT_PRAYER, settings.current().widgetBigNumber)
+    }
+
     @Test fun `leftover island keys never break a read and are cleared on the next write`() = runTest {
         // Restore skips them, so write them the way an old 1.29 file would have left them.
         settings.store.edit {
