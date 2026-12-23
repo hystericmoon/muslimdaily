@@ -11,7 +11,7 @@ Last updated: 23 Dec 2026 (1.38.0: masjid art as a background, speed button).
 
 ## In flight
 
-- **After 1.38.0 (23 Dec)**: nothing half-built. Phone checks to ask the owner for: scrolling Today with Pengaturan > Tampilan > Gambar masjid > "Latar belakang" on (blur per card was janky on the A55 before; if so, blur fewer cards, `LocalCardBackdropIsPicture` in `GlassSurface.kt`); the update installs with data kept (1.37.0: not answered yet). Next free screenshot number: 399.
+- **After 1.38.0 (23 Dec)**: nothing half-built. Checked by the owner on the phone: the update kept the data, and Today scrolls smoothly with the masjid art as "Latar belakang" (every card blurs it, so no need to cut back). Still open: is the dark art strong enough, monochrome above all. Next free screenshot number: 399.
   - Masjid art strength, dark: `DARK_OPACITY`, `DARK_GLOW`, `Tones` in `design/.../art/MasjidArt.kt`, between "Softer" and full. Text over the art: `MasjidArtContrastTest`.
 - **Ramadan (1 Ramadan is 8 Feb 2027 by the app's calculation)**: rules for any change: dates and countdowns are labelled estimates; ask what the isbat announced, never a personal Eid date; zakat al-fitr is food; no imsak; no reward claims of our own. Plan, grades, what was left out, and the masjid art decisions: history, "Ramadan 1.34.2 to 1.37.0" and "Masjid art".
 
@@ -19,7 +19,7 @@ Last updated: 23 Dec 2026 (1.38.0: masjid art as a background, speed button).
   - Can be posted now that 1.37.0 is out; the caption keeps "Narasi dibuat dengan suara AI". Offered: English version, square cut.
   - Copy style the owner approved: `alvinindra/bahasa-skills` (MIT), read but not installed; the owner decides.
 
-- **1.38.0 is the latest release** (versionCode 84). Not checked on a phone after release. Sideload key is live; local A55 builds must be re-signed by the owner with `tools/sign_sideload.sh` (`docs/release.md`, "Sideload signing key"). Owner decisions: minSdk stays 26; do NOT shrink audio; glass on slow phones may fall back; TalkBack low priority.
+- **1.38.0 is the latest release** (versionCode 84). Checked on the owner's phone. Sideload key is live; local A55 builds must be re-signed by the owner with `tools/sign_sideload.sh` (`docs/release.md`, "Sideload signing key"). Owner decisions: minSdk stays 26; do NOT shrink audio; glass on slow phones may fall back; TalkBack low priority.
   - **Update check NOT done** on the family phone still on 1.31.0 (not the Redmi): confirm the automatic update message appears and the update installs with data kept.
   - Notifying users: no server, so no push. Offered: a background update check with a phone notification (1.34.0+ only); not decided.
 - **The local Mac folder is gone (owner, 18 Dec)**. Everything lives on GitHub. Audio-check tools: `tools/sound_check/` (whisper.cpp program `hear.cpp`, needs a build and the model; see its README). Dua audit CSVs: `docs/dua-audit-2026-12/`.
