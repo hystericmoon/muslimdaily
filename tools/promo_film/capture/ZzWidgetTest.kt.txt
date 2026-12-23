@@ -1,0 +1,280 @@
+package id.haho.muslimdaily.screenshots
+
+import android.content.Context
+import android.content.res.Configuration
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.RectF
+import android.graphics.Shader
+import android.provider.Settings
+import android.view.View
+import android.widget.FrameLayout
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
+import androidx.core.graphics.createBitmap
+import androidx.glance.ExperimentalGlanceApi
+import androidx.glance.GlanceId
+import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.SizeMode
+import androidx.glance.appwidget.compose
+import androidx.glance.appwidget.provideContent
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.captureRoboImage
+import com.kyant.backdrop.backdrops.layerBackdrop
+import id.haho.design.art.LocalMasjidArtInFirstFrame
+import id.haho.design.art.MasjidArt
+import id.haho.design.art.MasjidShape
+import id.haho.design.glass.DockDefaults
+import id.haho.design.glass.GlassBackdrop
+import id.haho.design.glass.GlassCard
+import id.haho.design.glass.GlassTier
+import id.haho.design.glass.LiquidDock
+import id.haho.design.glass.LocalDockInset
+import id.haho.design.glass.LocalFirstSnapshotTimeoutMs
+import id.haho.design.glass.LocalGlassBackdrop
+import id.haho.design.glass.LocalGlassTier
+import id.haho.design.glass.rememberGlassBackdrop
+import id.haho.design.theme.ColorTheme
+import id.haho.design.theme.ThemeMode
+import id.haho.design.theme.colorSchemeFor
+import id.haho.muslimdaily.R
+import id.haho.muslimdaily.audio.PlaybackState
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
+import id.haho.muslimdaily.core.designsystem.component.LocalMasjidArt
+import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
+import id.haho.muslimdaily.core.model.Dua
+import id.haho.muslimdaily.core.model.DuaCategory
+import id.haho.muslimdaily.core.model.DuaEvent
+import id.haho.muslimdaily.core.model.Prayer
+import id.haho.muslimdaily.core.model.PrayerTimeSlot
+import id.haho.muslimdaily.core.ui.TimeFormatter
+import id.haho.muslimdaily.data.content.ContentJsonFormat
+import id.haho.muslimdaily.data.content.ContentMapper
+import id.haho.muslimdaily.data.content.DuasFile
+import id.haho.muslimdaily.data.content.RawatibFile
+import id.haho.muslimdaily.data.content.TaxonomyFile
+import id.haho.muslimdaily.data.content.toModel
+import id.haho.muslimdaily.data.db.SavedPlaceEntity
+import id.haho.muslimdaily.data.location.City
+import id.haho.muslimdaily.data.mosque.Mosque
+import id.haho.muslimdaily.data.review.ReviewItem
+import id.haho.muslimdaily.data.routine.Routine
+import id.haho.muslimdaily.data.run.RunItem
+import id.haho.muslimdaily.data.settings.AdhanMode
+import id.haho.muslimdaily.data.settings.AppSettings
+import id.haho.muslimdaily.data.settings.CalcMethod
+import id.haho.muslimdaily.data.settings.CalculationSettings
+import id.haho.muslimdaily.data.settings.LocationSource
+import id.haho.muslimdaily.data.settings.MasjidArtSettings
+import id.haho.muslimdaily.data.settings.MemorizeSettings
+import id.haho.muslimdaily.data.settings.PhraseFill
+import id.haho.muslimdaily.data.settings.PhraseLayout
+import id.haho.muslimdaily.data.settings.ReminderSettings
+import id.haho.muslimdaily.data.settings.TranslationMode
+import id.haho.muslimdaily.data.settings.WIDGET_OPACITY_DEFAULT
+import id.haho.muslimdaily.data.settings.WidgetBigNumber
+import id.haho.muslimdaily.data.settings.WidgetTextMode
+import id.haho.muslimdaily.domain.fasting.FastKind
+import id.haho.muslimdaily.domain.fasting.FastingCalendar
+import id.haho.muslimdaily.domain.fasting.IslamicDates
+import id.haho.muslimdaily.domain.memorize.FadeLadder
+import id.haho.muslimdaily.domain.memorize.FadeLevel
+import id.haho.muslimdaily.domain.memorize.FadeOrder
+import id.haho.muslimdaily.domain.memorize.LeitnerState
+import id.haho.muslimdaily.domain.memorize.Rating
+import id.haho.muslimdaily.domain.memorize.Recall
+import id.haho.muslimdaily.domain.myset.ActiveSet
+import id.haho.muslimdaily.domain.myset.Customization
+import id.haho.muslimdaily.domain.prayer.HijriConfig
+import id.haho.muslimdaily.domain.prayer.HijriMonth
+import id.haho.muslimdaily.domain.prayer.NextPrayer
+import id.haho.muslimdaily.domain.prayer.PrayerCalculator
+import id.haho.muslimdaily.domain.prayer.Timetable
+import id.haho.muslimdaily.domain.ramadan.QuranPace
+import id.haho.muslimdaily.domain.ramadan.RamadanCountdown
+import id.haho.muslimdaily.domain.ramadan.RamadanMoment
+import id.haho.muslimdaily.feature.dhikr.DhikrContent
+import id.haho.muslimdaily.feature.dhikr.DhikrState
+import id.haho.muslimdaily.feature.duas.DuaPreviewData
+import id.haho.muslimdaily.feature.duas.category.CategoryContent
+import id.haho.muslimdaily.feature.duas.components.ReadingPrefs
+import id.haho.muslimdaily.feature.duas.components.SourceDetails
+import id.haho.muslimdaily.feature.duas.components.sourceLabel
+import id.haho.muslimdaily.feature.duas.detail.DuaDetailActions
+import id.haho.muslimdaily.feature.duas.detail.DuaDetailContent
+import id.haho.muslimdaily.feature.duas.detail.DuaDetailState
+import id.haho.muslimdaily.feature.duas.detail.DuaShareCard
+import id.haho.muslimdaily.feature.duas.detail.EventNeighbours
+import id.haho.muslimdaily.feature.duas.event.EventContent
+import id.haho.muslimdaily.feature.duas.event.EventUiState
+import id.haho.muslimdaily.feature.duas.library.DuaLibraryContent
+import id.haho.muslimdaily.feature.duas.library.LibraryTab
+import id.haho.muslimdaily.feature.duas.library.NowCardState
+import id.haho.muslimdaily.feature.duas.search.SearchContent
+import id.haho.muslimdaily.feature.fasting.FastingContent
+import id.haho.muslimdaily.feature.fasting.FastingUiState
+import id.haho.muslimdaily.feature.islamic.IslamicCalendarScreen
+import id.haho.muslimdaily.feature.islamic.IslamicCalendarUiState
+import id.haho.muslimdaily.feature.memorize.HifzEntry
+import id.haho.muslimdaily.feature.memorize.ListenOnlyContent
+import id.haho.muslimdaily.feature.memorize.ListenOnlyState
+import id.haho.muslimdaily.feature.memorize.MemorizeHomeContent
+import id.haho.muslimdaily.feature.memorize.MemorizeHomeState
+import id.haho.muslimdaily.feature.memorize.MemorizePickerContent
+import id.haho.muslimdaily.feature.memorize.PickerGroup
+import id.haho.muslimdaily.feature.memorize.session.MemorizeActions
+import id.haho.muslimdaily.feature.memorize.session.MemorizeSessionScreen
+import id.haho.muslimdaily.feature.memorize.session.MemorizeUiState
+import id.haho.muslimdaily.feature.memorize.session.Playing
+import id.haho.muslimdaily.feature.memorize.session.Step
+import id.haho.muslimdaily.feature.mosque.MosqueActions
+import id.haho.muslimdaily.feature.mosque.MosqueHeader
+import id.haho.muslimdaily.feature.mosque.MosqueUiState
+import id.haho.muslimdaily.feature.mosque.NearbyMosqueContent
+import id.haho.muslimdaily.feature.mosque.Origin
+import id.haho.muslimdaily.feature.qibla.QiblaContent
+import id.haho.muslimdaily.feature.qibla.QiblaUiState
+import id.haho.muslimdaily.feature.ramadan.RamadanActions
+import id.haho.muslimdaily.feature.ramadan.RamadanScreen
+import id.haho.muslimdaily.feature.ramadan.RamadanUiState
+import id.haho.muslimdaily.feature.routines.RoutineEditActions
+import id.haho.muslimdaily.feature.routines.RoutineEditScreen
+import id.haho.muslimdaily.feature.routines.RoutineEditState
+import id.haho.muslimdaily.feature.run.RunActions
+import id.haho.muslimdaily.feature.run.RunScreen
+import id.haho.muslimdaily.feature.run.RunUiState
+import id.haho.muslimdaily.feature.salat.PlaceChoice
+import id.haho.muslimdaily.feature.salat.SalatScreen
+import id.haho.muslimdaily.feature.salat.SalatTiles
+import id.haho.muslimdaily.feature.settings.AboutContent
+import id.haho.muslimdaily.feature.settings.AudioSettingsContent
+import id.haho.muslimdaily.feature.settings.ColorThemePicker
+import id.haho.muslimdaily.feature.settings.DisplaySettingsContent
+import id.haho.muslimdaily.feature.settings.IqamahContent
+import id.haho.muslimdaily.feature.settings.MethodologyContent
+import id.haho.muslimdaily.feature.settings.PermissionState
+import id.haho.muslimdaily.feature.settings.PhraseLayoutGroup
+import id.haho.muslimdaily.feature.settings.PrayerOffsetsContent
+import id.haho.muslimdaily.feature.settings.PrayerSettingsContent
+import id.haho.muslimdaily.feature.settings.RemindersContent
+import id.haho.muslimdaily.feature.settings.SettingsDestinations
+import id.haho.muslimdaily.feature.settings.SettingsHomeContent
+import id.haho.muslimdaily.feature.settings.SettingsSection
+import id.haho.muslimdaily.feature.settings.TextSettingsContent
+import id.haho.muslimdaily.feature.settings.TextSizeRows
+import id.haho.muslimdaily.feature.settings.TranslationGroup
+import id.haho.muslimdaily.feature.settings.UpdateActions
+import id.haho.muslimdaily.feature.settings.UpdatesContent
+import id.haho.muslimdaily.feature.settings.data.MySetsDataContent
+import id.haho.muslimdaily.feature.settings.location.LocationContent
+import id.haho.muslimdaily.feature.settings.row
+import id.haho.muslimdaily.feature.timetable.TimetableContent
+import id.haho.muslimdaily.feature.timetable.TimetableMode
+import id.haho.muslimdaily.feature.timetable.TimetableShare
+import id.haho.muslimdaily.feature.timetable.TimetableUiState
+import id.haho.muslimdaily.feature.timetable.toSheet
+import id.haho.muslimdaily.feature.today.RamadanGuide
+import id.haho.muslimdaily.feature.today.RunProgress
+import id.haho.muslimdaily.feature.today.TodayActions
+import id.haho.muslimdaily.feature.today.TodayPreviewData
+import id.haho.muslimdaily.feature.today.TodayScreen
+import id.haho.muslimdaily.feature.today.TodayUiState
+import id.haho.muslimdaily.navigation.dockItems
+import id.haho.muslimdaily.update.AvailableUpdate
+import id.haho.muslimdaily.update.UpdateStatus
+import id.haho.muslimdaily.update.UpdateUiState
+import id.haho.muslimdaily.widget.ArchArt
+import id.haho.muslimdaily.widget.ArchArtKey
+import id.haho.muslimdaily.widget.ArchArtSize
+import id.haho.muslimdaily.widget.ArchData
+import id.haho.muslimdaily.widget.ArchWidgetContent
+import id.haho.muslimdaily.widget.CardsData
+import id.haho.muslimdaily.widget.CardsWidgetContent
+import id.haho.muslimdaily.widget.PrayerWidgetContent
+import id.haho.muslimdaily.widget.WidgetData
+import id.haho.muslimdaily.widget.WidgetModels
+import id.haho.muslimdaily.widget.WidgetTestFont
+import java.io.File
+import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
+import java.time.YearMonth
+import java.time.ZoneId
+import java.util.Locale
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.minutes
+import kotlinx.coroutines.test.runTest
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** The widgets on the film's home screen, one picture per minute the film shows: 05.10 to 19.20 between 10.6 s and 13.6 s (film.html, HM). */
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "en-xxhdpi")
+@OptIn(ExperimentalGlanceApi::class)
+class ZzWidgetTest {
+    @Before
+    fun widgetFont() = WidgetTestFont.install(ApplicationProvider.getApplicationContext())
+    private class Fake(private val body: @Composable () -> Unit) : GlanceAppWidget() {
+        override val sizeMode = SizeMode.Single
+        override suspend fun provideGlance(context: Context, id: GlanceId) = provideContent { body() }
+    }
+
+    @Test fun indonesian() = day(Locale.forLanguageTag("id-ID"), "/tmp/film/widget")
+    @Test fun english() = day(Locale.ENGLISH, "/tmp/film-en/widget")
+
+    private fun day(loc: Locale, out: String) = runTest(timeout = 40.minutes) {
+        File(out).mkdirs()
+        val default = Locale.getDefault()
+        try {
+            Locale.setDefault(loc)
+            val base = ApplicationProvider.getApplicationContext<Context>()
+            Settings.System.putString(base.contentResolver, Settings.System.TIME_12_24, "24")
+            val context = base.createConfigurationContext(Configuration(base.resources.configuration).apply { setLocale(loc) })
+            val set = TodayPreviewData.settings.copy(colorTheme = ColorTheme.TEAL, themeMode = ThemeMode.LIGHT)
+            val art = ArchArt(MasjidArt.render(ArchArtSize.WIDTH, ArchArtSize.HEIGHT, MasjidShape.ARCH, colorSchemeFor(ColorTheme.TEAL, false).primary, true, false), MasjidShape.ARCH)
+            val minutes = (0..180).map { Math.round(310 + 850 * (.5 - Math.cos(Math.PI * it / 180) / 2)).toInt() }.distinct()
+            for (m in minutes) for (n in listOf("arch", "cards")) {
+                val now = LocalDateTime.of(2027, 1, 18, m / 60, m % 60).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
+                val d0 = WidgetData(WidgetModels.at(now, set, PrayerCalculator()), TimeFormatter(true), now, liveClock = false, opacity = WIDGET_OPACITY_DEFAULT, textMode = WidgetTextMode.LIGHT)
+                val data = if (n == "arch") d0.with(ArchData(ColorTheme.TEAL, ThemeMode.LIGHT, art)) else d0.with(CardsData.of(now, set, PrayerCalculator())!!)
+                val views = Fake { if (n == "arch") ArchWidgetContent(data) else CardsWidgetContent(data) }.compose(context, size = DpSize(340.dp, 164.dp))
+                val density = context.resources.displayMetrics.density
+                val w = (340 * density).toInt(); val h = (164 * density).toInt()
+                val host = FrameLayout(context)
+                host.addView(views.apply(context, host), FrameLayout.LayoutParams(w, h))
+                host.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
+                host.layout(0, 0, w, h)
+                val b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+                val c = Canvas(b)
+                c.clipPath(Path().apply { addRoundRect(RectF(0f, 0f, w.toFloat(), h.toFloat()), 24 * density, 24 * density, Path.Direction.CW) })
+                host.draw(c)
+                File("$out/$n-%04d.png".format(m)).outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            }
+        } finally { Locale.setDefault(default) }
+    }
+}

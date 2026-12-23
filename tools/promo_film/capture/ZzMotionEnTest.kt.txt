@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.screenshots
 
 import id.haho.design.glass.glowBackground
+import id.haho.design.art.MasjidShape
 import androidx.compose.foundation.background
 import android.content.Context
 import android.graphics.Bitmap
@@ -230,7 +231,7 @@ abstract class ZzMotionEn {
     protected val context = ApplicationProvider.getApplicationContext<Context>()
     protected val step = System.getenv("FILM_STEP")?.toInt() ?: 1
 
-    protected fun record(name: String, from: Double, to: Double, dark: Boolean, theme: ColorTheme = ColorTheme.MONOCHROME, events: (t: Double, first: (Double) -> Boolean) -> Unit, screen: Boolean = false, warm: Long = 1500, body: @Composable () -> Unit) {
+    protected fun record(name: String, from: Double, to: Double, dark: Boolean, theme: ColorTheme = ColorTheme.TEAL, events: (t: Double, first: (Double) -> Boolean) -> Unit, screen: Boolean = false, warm: Long = 1500, body: @Composable () -> Unit) {
         Settings.System.putString(context.contentResolver, Settings.System.TIME_12_24, "24")
         rule.mainClock.autoAdvance = false
         rule.setContent {
@@ -345,7 +346,7 @@ class ZzMotionEnATest : ZzMotionEn() {
     @Test fun dhikr() {
         var count by mutableStateOf(27)
         val taps = listOf(42.2, 42.5, 42.8, 43.1, 43.4, 43.75)
-        record("dhikr", 41.1, 45.46, true, events = { _, first ->
+        record("dhikr", 41.1, 45.46, false, events = { _, first ->
             taps.forEach { if (first(it)) press(200f, 223f); if (first(it + .08)) release() }
         }) { DhikrContent(DhikrState(count, 33, false), { count++ }, {}, {}, {}) }
     }
@@ -368,6 +369,32 @@ class ZzMotionEnATest : ZzMotionEn() {
             Shell(0) { TodayScreen(TodayPreviewData.ready(at = LocalDateTime.of(2027, 1, 18, 7, 0), checked = emptySet(), progress = emptyMap()), TodayActions(), routines = sets) }
         }
     }
+    /** Stills: Today in each of the 16 colours in film order (every third one dark, the arch shapes in turn), and the dua tab in light and dark. */
+    @Test fun colours() = still("monochrome,burgundy,lilac,sand,indigo,teal,coral,green,lavender,peach,blue,rose,sage,purple,red,mocha".split(",").map { "theme-$it" to ColorTheme.valueOf(it.uppercase()) }, dark = { it % 3 == 1 }) { i ->
+        CompositionLocalProvider(LocalMasjidArt provides MasjidArtSettings(onToday = true, behindToday = true, shape = MasjidShape.entries[(i + i / 6) % 6])) {
+            Shell(0) { TodayScreen(TodayPreviewData.ready(at = LocalDateTime.of(2027, 1, 18, 7, 0), checked = emptySet(), progress = emptyMap()), TodayActions(), routines = sets) }
+        }
+    }
+    @Test fun libraries() = still(listOf("library-light" to ColorTheme.TEAL, "library-dark" to ColorTheme.TEAL), dark = { it == 1 }) { Shell(2) { DuaLibraryContent(categories) {} } }
+    private fun still(names: List<Pair<String, ColorTheme>>, dark: (Int) -> Boolean, body: @Composable (Int) -> Unit) {
+        var i by mutableStateOf(0)
+        Settings.System.putString(context.contentResolver, Settings.System.TIME_12_24, "24")
+        rule.mainClock.autoAdvance = false
+        rule.setContent {
+            CompositionLocalProvider(LocalFirstSnapshotTimeoutMs provides Long.MAX_VALUE, LocalMasjidArtInFirstFrame provides true, LocalGlassTier provides GlassTier.LENS) {
+                androidx.compose.runtime.key(i) { AdwamTheme(themeMode = if (dark(i)) ThemeMode.DARK else ThemeMode.LIGHT, colorTheme = names[i].second) { GlassBackdrop { AsInApp { body(i) } } } }
+            }
+        }
+        for (n in names.indices) {
+            i = n
+            androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
+            repeat(3) { rule.mainClock.advanceTimeByFrame() }
+            rule.mainClock.advanceTimeBy(2500)
+            rule.waitForIdle()
+            rule.onRoot().captureRoboImage("/tmp/film-en/still/${names[n].first}.png")
+        }
+    }
+
     @Test fun todayLight() = today(false)
     @Test fun todayDark() = today(true)
 
@@ -382,7 +409,9 @@ class ZzMotionEnBTest : ZzMotionEn() {
     /** The app opening: its cards settle in one after another; later the page moves up a little. */
     @Test fun open() = record("open", 3.75, 8.0, false, warm = 0, events = { t, first -> drag(t, first, 6.45, 7.5, 6f, 640f, -150f) }) {
         val rs = listOf("Before work", "Before sleep", "After prayer", "Travelling", "Fridays", "With the children").mapIndexed { i, n -> Routine("$i", n, List(2 + i % 3) { "morning_01" }) }
-        Shell(0) { TodayScreen(TodayPreviewData.ready(at = day.atTime(5, 10), checked = emptySet(), progress = emptyMap()), TodayActions(), routines = rs) }
+        CompositionLocalProvider(LocalMasjidArt provides MasjidArtSettings(onToday = true, behindToday = true)) {
+            Shell(0) { TodayScreen(TodayPreviewData.ready(at = day.atTime(5, 10), checked = emptySet(), progress = emptyMap()), TodayActions(), routines = rs) }
+        }
     }
 
     @Test fun islamic() = record("islamic", 59.3, 59.32, false, events = { _, _ -> }) {
@@ -415,7 +444,7 @@ class ZzMotionEnBTest : ZzMotionEn() {
     @Test fun qibla() {
         var heading by mutableStateOf(295.15 - 74)
         fun io(x: Double) = if (x < .5) 8 * x * x * x * x else 1 - (-2 * x + 2).let { it * it * it * it } / 2
-        record("qibla", 21.4, 25.0, true, events = { t, _ -> heading = 295.15 - 74 * (1 - io(((t - 22.4) / 1.95).coerceIn(0.0, 1.0))) }) {
+        record("qibla", 21.4, 25.0, false, events = { t, _ -> heading = 295.15 - 74 * (1 - io(((t - 22.4) / 1.95).coerceIn(0.0, 1.0))) }) {
             AdwamExpressiveScreen(title = stringResource(R.string.qibla_title), onBack = {}) { QiblaContent(QiblaUiState.Ready("Jakarta", 295.15, heading, reliable = true)) {} }
         }
     }
@@ -508,7 +537,7 @@ class ZzMotionEnCTest : ZzMotionEn() {
         var state = TodayPreviewData.ready(at = at, settings = TodayPreviewData.settings.copy(hijriStarts = starts), checked = emptySet(), progress = emptyMap())
         val data = (state as TodayUiState.Ready).data
         data.moment?.let { m -> if (name.startsWith("ram-last") || name == "ram-eid") state = TodayUiState.Ready(data.copy(guide = RamadanGuide(m, dua(checkNotNull(m.duaId)), ramadanCategory.events.single { it.id == m.eventId }))) }
-        record(name, from, to, true, events = { t, first -> drag(t, first, a, b, 6f, 640f, dy) }) { Shell(0) { TodayScreen(state, TodayActions()) } }
+        record(name, from, to, false, events = { t, first -> drag(t, first, a, b, 6f, 640f, dy) }) { Shell(0) { TodayScreen(state, TodayActions()) } }
     }
     @Test fun ramadanDay() = ramadan("ram-dark", LocalDateTime.of(2027, 2, 21, 17, 40), 61.0, 64.1, 62.3, 63.2, -260f)
     @Test fun ramadanNight() = ramadan("ram-night", LocalDateTime.of(2027, 2, 21, 20, 30), 63.2, 65.7, 64.1, 64.95, -200f)

@@ -1,7 +1,7 @@
 // node blur.js v|h|s i n [from-to,from-to...]: every n-th frame from i with motion blur, to b<v|h|s>/<frame>.jpg. Without ranges: every turn from one phone to the next.
 // Each frame is 4 to 14 moments (one per 2 px the phone moves) of a 180 degree shutter, captured without loss and averaged by blur.py. The app screens stay on their own frame (RT), so a scroll never smears text in them.
 const {chromium}=require('playwright'),fs=require('fs'),{spawn}=require('child_process');const [,,v,i,n,ranges]=process.argv,V=v=='v',L=process.env.FILM_LANG=='en'?'-en':'';
-(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files','--force-color-profile=srgb']});const p=await b.newPage({viewport:V?{width:1080,height:1920}:{width:v=='s'?1080:1920,height:1080}});
+(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files','--force-color-profile=srgb','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:V?{width:1080,height:1920}:{width:v=='s'?1080:1920,height:1080}});
 p.on('pageerror',e=>console.log('ERR',e.stack));await p.goto('file://'+__dirname+'/film.html#'+v+L);await p.evaluate(()=>ready);const c=await p.context().newCDPSession(p);fs.mkdirSync('b'+v+L,{recursive:true});
 const R=ranges?ranges.split(',').map(x=>x.split('-').map(Number)):await p.evaluate(()=>SCN.filter(m=>m.pr).map(m=>[m.s-.35,m.s+.55]));
 const F=[];for(const [a,z] of R)for(let f=Math.round(a*60);f<=Math.round(z*60);f++)F.push(f);const mine=F.filter((f,k)=>k%n==i&&!fs.existsSync(`b${v}${L}/${String(f).padStart(5,'0')}.jpg`));if(!mine.length)return b.close();
