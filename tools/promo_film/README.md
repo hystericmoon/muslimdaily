@@ -62,6 +62,9 @@ a setting that is off by default.
   holds the first draft of the on-screen text; the final text is the `EN` table in `film.html`.
 - New recording: one file, voice only, with a pause between sentences; put it in `cuts.json` with
   its new times (silences, checked with Whisper) and run `mix.py`.
+- A word that comes out wrong: `patch` in the cuts file lays a clearer take of it from the same recording over it
+  (English, last line: "Adwam" ended like "Adwan", so it uses the one from "Check Adwam."). Put the new track in the
+  finished films with `-c:v copy`; no rendering.
 - `narration.opus` is the finished track (voice, taps and whooshes, 99.5 s); `encode.sh` puts it in
   both films (`ffmpeg -i mix-final.wav -c:a libopus -b:a 256k narration.opus`). For a new voice the
   picture need not be rendered again. When a tap in the film moves: `node render.js stills h 1` writes

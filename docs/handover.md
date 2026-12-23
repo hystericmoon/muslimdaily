@@ -21,7 +21,7 @@ Last updated: 24 Dec 2026 WIB (1.40.0 released, feature carousel done, all six f
 ## Next work
 
 1. 1.40.0 phone check by the owner: the switch in App updates, a shared dua image in English.
-2. Films: ask the owner how they look and to listen for "Adwam" in the English narration. A change means recording again first (README, about 50 min), then `tools/promo_film/render_all.sh`.
+2. Films: the last English "Adwam" sounded like "Adwan" (owner, 24 Dec); fixed with the clearer take from the first line, new English films on `promo-assets`. Ask if it sounds right now and how the films look. Sound only: `mix.py`, then swap the audio; picture: README.
 3. Website screenshots in Indonesian: the owner runs `tools/site/capture_phone.py --package id.haho.adwam.debug` with the phone in Indonesian and sends the zip; then `tools/site/build_shots.py`, Indonesian alt text, burgundy dark dzikir banner (Sonnet).
 4. Small: remove `HandoverProvider` after the migration window. Idea: a simple sheet for adding duas (checks stay with Opus).
 
