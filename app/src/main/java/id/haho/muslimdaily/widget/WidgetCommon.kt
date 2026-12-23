@@ -73,8 +73,11 @@ class WidgetData(
     val bigNumber: WidgetBigNumber = WidgetBigNumber.CLOCK,
     /** Set only for the arch widget (see [loadArchData]). */
     val arch: ArchData? = null,
+    /** Set only for the two cards widget (see [loadCardsData]). */
+    val cards: CardsData? = null,
 ) {
     fun with(arch: ArchData) = WidgetData(model, time, now, precise, liveClock, opacity, textMode, bigNumber, arch)
+    fun with(cards: CardsData) = WidgetData(model, time, now, precise, liveClock, opacity, textMode, bigNumber, cards = cards)
 }
 
 suspend fun loadWidgetData(context: Context): WidgetData {

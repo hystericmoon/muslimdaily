@@ -39,7 +39,6 @@ import id.haho.design.component.isLargeFontScale
 import id.haho.design.glass.GlassCard
 import id.haho.design.theme.HahoTheme
 import id.haho.muslimdaily.R
-import id.haho.muslimdaily.core.model.Prayer
 import id.haho.muslimdaily.core.ui.AppLocale
 import id.haho.muslimdaily.core.ui.durationLabel
 import id.haho.muslimdaily.core.ui.hijriLabel
@@ -173,17 +172,10 @@ internal fun DateIsland(data: TodayData, onOpenCalendar: () -> Unit, modifier: M
 internal fun NowIsland(data: TodayData, modifier: Modifier = Modifier) {
     val period = data.current ?: return
     val time = rememberTimeFormatter()
-    val name = stringResource(
-        when (period.kind) {
-            PeriodKind.SUNRISE -> R.string.prayer_sunrise
-            PeriodKind.DUHA -> R.string.duha_title
-            PeriodKind.PRAYER -> (period.prayer ?: Prayer.FAJR).labelRes()
-        },
-    )
+    val name = stringResource(period.nameRes())
     val clock = time.format(period.start, data.zone)
     val end = time.format(period.end, data.zone)
-    val ended = !period.end.isAfter(data.now)
-    val until = stringResource(if (ended) R.string.today_isha_ended else R.string.today_until, end)
+    val until = stringResource(period.untilRes(data.now), end)
     val title = stringResource(R.string.today_now_badge)
     Island(stringResource(R.string.today_hero_description, title, name, clock, until), modifier) { muted ->
         Text(title, style = MaterialTheme.typography.labelLarge, color = muted)
