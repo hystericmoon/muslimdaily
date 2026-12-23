@@ -1,7 +1,7 @@
 # Promo film
 
 Source of the 99.5 s Adwam film (Dec 2026): vertical 1080x1920, widescreen 1920x1080 and square
-1080x1080 (`#s`, only check stills so far), 60 fps, Indonesian. The finished MP4s (~55 MB each) are not in git; the owner has them from the session.
+1080x1080 (`#s`), 60 fps, Indonesian; English is the same timeline with `-en`. The finished MP4s (~55 MB each) are not in git; the owner has them from the session.
 
 Rules the owner set: a real MP4, not a Motion page; every screen is a real capture; no music and
 no figures of people; religious text only as the app shows it, whole and with its source; claims
@@ -29,6 +29,11 @@ must be true of the released app. On-screen text says "shalat", the narrator say
   rendering, or a render runs out of memory. `RANGES=37.05-45.05,73.1-78 node render.js run v 0 4 60`
   renders only those seconds. Still pictures: the 16 colours, the shared duas, the month poster, the
   phone at the back of the light and dark scene, and the widget (one picture per 15 minutes of the day).
+- English: `#h-en`, `#v-en`, `#s-en`. `FILM_LANG=en` before `render.js`, `blur.js` or `encode.sh` uses it and
+  writes to folders ending in `-en`. Text: the `EN` table in `film.html` (a missing line stops the render).
+  Recordings: `capture/ZzMotionEnTest.kt.txt` into `/tmp/film-en`, `ln -s /tmp/film-en rec-en`,
+  `python3 top.py rec-en`; stills: `ZzStillsEnTest.kt.txt` into `img-en/`. Scene and frame numbers are
+  the same as in Indonesian. To record again add `:app:cleanTestDebugUnitTest --no-build-cache`.
 - Changes of scene (owner, 23 Dec 2026): the phone stays in place and turns to its next angle while
   the new screen wipes across; what does not follow another phone fades in and out where it stands.
   Nothing flies up or in from the side. No lifted or invented parts inside a screen. Two layers of
@@ -48,8 +53,8 @@ a setting that is off by default.
   (needs `s2.wav` one folder up); `check.py` transcribes the result (needs `./wh`, Whisper medium).
 - English: the owner's recording of the approved script (23 Dec 2026) is `voice/elevenlabs-en.flac`, with
   `cuts-en.json` and `script_en.py`; `python3 mix.py en` makes the track, finished as `narration-en.opus`.
-  Checked with Whisper: all 24 lines are there and fit their scenes. The picture is not made yet:
-  `english-draft.md` has the on-screen text and what must be recorded again in English.
+  Checked with Whisper: all 24 lines are there and fit their scenes. `english-draft.md`
+  holds the first draft of the on-screen text; the final text is the `EN` table in `film.html`.
 - New recording: one file, voice only, with a pause between sentences; put it in `cuts.json` with
   its new times (silences, checked with Whisper) and run `mix.py`.
 - `narration.opus` is the finished track (voice, taps and whooshes, 99.5 s); `encode.sh` puts it in
