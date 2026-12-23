@@ -63,6 +63,9 @@ private class Plan(
 /** Where a gate may still be drawn as an arch with art in it. */
 private const val MinRadius = 30f
 
+/** From this height a narrow card has room to spare above and below. */
+private const val TallCell = 215f
+
 /** Legs are this much of the radius, as on the drawing of the small sizes. */
 private const val SmallLegs = 0.85f
 
@@ -296,6 +299,12 @@ private class Planner(
 
     // ---- two rows and more ----
 
+    /**
+     * How far down a tall cell's arch and text move to look centred: the ring stands above the
+     * arch's top, and the last line's box reaches below its letters.
+     */
+    private fun tallNudge() = if (h >= TallCell) Space.S.value + Space.XS.value else 0f
+
     /** One column: the name, time and countdown, with a small arch above when it fits. */
     fun narrow(): Plan {
         val pad = Space.S.value
@@ -310,8 +319,9 @@ private class Planner(
         val room = h - 2 * Space.Pad.value - textH - Space.M.value
         val r = minOf(w / 2f - Space.L.value, 34f, room / (1 + SmallLegs))
         if (r < 20f) return Plan(listOf(Block(lines, f, pad, 0f, w - pad, h, Alignment.CenterHorizontally)))
-        val gateH = r + min(room - r, r * 1.1f)
-        val apex = (h - gateH - Space.M.value - textH) / 2f
+        // A tall cell: longer legs, and the group centred as it is seen (see [tallNudge]).
+        val gateH = r + min(room - r, r * if (h >= TallCell) 1.8f else 1.1f)
+        val apex = (h - gateH - Space.M.value - textH) / 2f + tallNudge()
         val textTop = apex + gateH + Space.M.value
         return Plan(
             listOf(Block(lines, f, pad, textTop, w - pad, h, Alignment.CenterHorizontally, Alignment.Top)),
@@ -340,8 +350,8 @@ private class Planner(
         val room = h - apexMin - textH - Space.M.value - Space.L.value
         val r = minOf(room / (1 + SmallLegs), (w - 2 * apexMin) / 2f, 64f * k)
         if (r < 22f) return Plan(listOf(Block(lines, f, pad, 0f, w - pad, h, Alignment.CenterHorizontally)))
-        val gateH = r + min(room - r, r * 1.1f)
-        val apex = max(apexMin, (h - gateH - Space.M.value - textH) / 2f)
+        val gateH = r + min(room - r, r * if (h >= TallCell) 1.4f else 1.1f)
+        val apex = max(apexMin, (h - gateH - Space.M.value - textH) / 2f + tallNudge())
         val textTop = apex + gateH + Space.M.value
         return Plan(
             listOf(Block(lines, f, pad, textTop, w - pad, h, Alignment.CenterHorizontally, Alignment.Top)),

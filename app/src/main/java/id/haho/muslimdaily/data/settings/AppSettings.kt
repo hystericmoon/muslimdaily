@@ -23,6 +23,9 @@ enum class TranslationMode { INDONESIAN, ENGLISH, BOTH }
 /** The widgets' text and glass: white on graphite, or near-black on white (for a very transparent glass over a light wallpaper). */
 enum class WidgetTextMode { LIGHT, DARK }
 
+/** What Cakrawala sets large in its centre: the current time, or the next prayer's. */
+enum class WidgetBigNumber { CLOCK, NEXT_PRAYER }
+
 enum class PhraseLayout { LINES, INLINE, FOCUS }
 
 /**
@@ -172,6 +175,7 @@ data class AppSettings(
     /** How opaque the home-screen widgets' glass is, 0.1–1. The default keeps text AA over any wallpaper. */
     val widgetOpacity: Float = WIDGET_OPACITY_DEFAULT,
     val widgetTextMode: WidgetTextMode = WidgetTextMode.LIGHT,
+    val widgetBigNumber: WidgetBigNumber = WidgetBigNumber.CLOCK,
     /** The Duas page's last tab, "mine" or "all"; blank until one is chosen (see DuaLibraryRoute). */
     val duaLibraryTab: String = "",
     /** The first-launch setup was finished or skipped. */

@@ -206,6 +206,7 @@ class SettingsRepository @Inject constructor(
             runFromMemory = this[K.runFromMemory] ?: d.runFromMemory,
             widgetOpacity = (this[K.widgetOpacity] ?: d.widgetOpacity).coerceIn(WIDGET_OPACITY_MIN, 1f),
             widgetTextMode = enumOr(K.widgetTextMode, d.widgetTextMode),
+            widgetBigNumber = enumOr(K.widgetBigNumber, d.widgetBigNumber),
             arabicFont = enumOr(K.arabicFont, d.arabicFont),
             duaLibraryTab = this[K.duaLibraryTab] ?: d.duaLibraryTab,
             onboardingDone = this[K.onboardingDone] ?: d.onboardingDone,
@@ -269,6 +270,7 @@ class SettingsEditor internal constructor(private val p: MutablePreferences) {
     var runFromMemory: Boolean by key(K.runFromMemory, true)
     var widgetOpacity: Float by key(K.widgetOpacity, WIDGET_OPACITY_DEFAULT)
     var widgetTextMode: WidgetTextMode by enumKey(K.widgetTextMode, WidgetTextMode.LIGHT)
+    var widgetBigNumber: WidgetBigNumber by enumKey(K.widgetBigNumber, WidgetBigNumber.CLOCK)
     var arabicFont: ArabicFont by enumKey(K.arabicFont, ArabicFont.NASKH)
     var phraseLayout: PhraseLayout by enumKey(K.phraseLayout, PhraseLayout.LINES)
     var phraseFill: PhraseFill by enumKey(K.phraseFill, PhraseFill.NONE)
@@ -397,6 +399,7 @@ internal object K {
     val runFromMemory = booleanPreferencesKey("run_from_memory")
     val widgetOpacity = floatPreferencesKey("widget_opacity")
     val widgetTextMode = stringPreferencesKey("widget_text_mode")
+    val widgetBigNumber = stringPreferencesKey("widget_big_number")
     val arabicFont = stringPreferencesKey("arabic_font")
     val phraseLayout = stringPreferencesKey("phrase_layout")
     val phraseFill = stringPreferencesKey("phrase_fill")
@@ -457,7 +460,7 @@ internal object K {
         "custom_isha_angle", "asr_method", "sunrise_rise_minutes", "zawal_minutes", "hijri_adjust",
         "loc_name", "loc_lat", "loc_lon", "loc_tz", "loc_source", "loc_updated", "loc_elevation",
         "travel_mode", "dhuhr_qabliyah_rakah", "checklist_history", "audio_speed", "reciter", "auto_advance",
-        "haptics", "run_from_memory", "widget_opacity", "widget_text_mode", "arabic_font", "phrase_layout",
+        "haptics", "run_from_memory", "widget_opacity", "widget_text_mode", "widget_big_number", "arabic_font", "phrase_layout",
         "phrase_fill", "hide_fill_while_playing", "show_phrase_track", "dua_library_tab", "onboarding_done",
         "whats_new_seen", "elevation_checked", "dhikr_count", "dhikr_target", "hijri_confirmed_for", "hijri_starts",
         "missed_fasts", "quran_plan_year", "quran_page",

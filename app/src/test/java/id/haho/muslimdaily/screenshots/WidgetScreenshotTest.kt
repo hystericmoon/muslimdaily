@@ -1,6 +1,7 @@
 package id.haho.muslimdaily.screenshots
 
 import id.haho.muslimdaily.data.settings.WIDGET_OPACITY_DEFAULT
+import id.haho.muslimdaily.data.settings.WidgetBigNumber
 import id.haho.muslimdaily.data.settings.WidgetTextMode
 import id.haho.muslimdaily.widget.ArchWidgetContent
 import id.haho.muslimdaily.widget.ArchData
@@ -187,6 +188,43 @@ class WidgetScreenshotTest {
         } finally {
             Locale.setDefault(default)
         }
+    }
+
+    /** Cakrawala with the next prayer in the centre and the clock in the corner. */
+    @Test
+    fun nextPrayerFirst() = runTest {
+        suspend fun shot(name: String, w: Int, h: Int, time: Instant, is24: Boolean = true, fontScale: Float = 1f, locale: Locale? = null, textMode: WidgetTextMode = WidgetTextMode.LIGHT, opacity: Float = WIDGET_OPACITY_DEFAULT) {
+            val data = data(time, is24 = is24, textMode = textMode, opacity = opacity).let {
+                WidgetData(it.model, it.time, it.now, liveClock = false, opacity = opacity, textMode = textMode, bigNumber = WidgetBigNumber.NEXT_PRAYER)
+            }
+            render(name, DpSize(w.dp, h.dp), data, fontScale, locale = locale)
+        }
+        for ((label, t) in listOf("0445" to at(4, 45), "0830" to at(8, 30), "1730" to at(17, 30), "2100" to at(21, 0))) shot("420-next-4x2-$label", 340, 164, t)
+        shot("421-next-4x2-0830-dark-text", 340, 164, at(8, 30), textMode = WidgetTextMode.DARK)
+        shot("422-next-4x3", 340, 252, at(8, 30))
+        shot("422-next-5x2", 428, 164, at(8, 30))
+        shot("423-next-3x2", 252, 164, at(8, 30))
+        shot("423-next-2x2", 164, 164, at(8, 30))
+        shot("423-next-2x3", 164, 252, at(21, 0))
+        shot("424-next-4x1", 340, 76, at(8, 30))
+        shot("424-next-4x1-short", 340, 56, at(8, 30))
+        shot("424-next-3x1", 252, 76, at(8, 30))
+        shot("425-next-2x1", 164, 76, at(8, 30))
+        shot("425-next-1x1", 76, 76, at(8, 30))
+        shot("426-next-1x2", 76, 164, at(8, 30))
+        shot("426-next-1x3", 76, 252, at(8, 30))
+        shot("427-next-4x2-font200", 340, 164, at(8, 30), fontScale = 2f)
+        shot("427-next-4x3-font130", 340, 252, at(8, 30), fontScale = 1.3f)
+        val default = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale.ENGLISH)
+            shot("428-next-4x2-en-12h", 340, 164, at(8, 30), is24 = false, locale = Locale.ENGLISH)
+            shot("428-next-1x3-en-12h", 84, 240, at(8, 30), is24 = false, locale = Locale.ENGLISH)
+        } finally {
+            Locale.setDefault(default)
+        }
+        fun fast(h: Int): Instant = LocalDateTime.of(2027, 2, 21, h, 0).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
+        shot("429-next-4x2-ramadan", 340, 164, fast(13))
     }
 
     /** The arch widget (Lengkung): sizes, the day and night, its themes and the art's shapes. */

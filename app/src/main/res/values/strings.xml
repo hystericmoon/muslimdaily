@@ -223,7 +223,7 @@
     <string name="settings_kw_location">gps, kota, tempat tersimpan, rumah, kerja, nama tempat, cari kota, lokasi saat ini, manual, geonames</string>
     <string name="settings_kw_reminders">adzan, dzikir pagi, dzikir petang, sebelum tidur, jumat, puasa sunnah, senin kamis, tanggal islam, ramadan, sahur, berbuka, notifikasi, suara, senyap, jangan ganggu, ingatkan sebelum shalat, masjid terdekat, layar kunci, alarm tepat waktu, ulang hafalan, widget</string>
     <string name="settings_kw_text">ukuran teks arab, huruf arab, naskh, scheherazade, amiri, terjemahan, bahasa indonesia, bahasa inggris, transliterasi, latin, tata letak doa, frasa, warna frasa, bahasa aplikasi</string>
-    <string name="settings_kw_display">tema, gelap, terang, sistem, warna, palet, warna wallpaper, kurangi transparansi, transparansi, widget, kepekatan latar, warna teks widget, pemutar, garis kemajuan masjid gambar lengkung hiasan</string>
+    <string name="settings_kw_display">tema, gelap, terang, sistem, warna, palet, warna wallpaper, kurangi transparansi, transparansi, widget, kepekatan latar, warna teks widget, warna teks cakrawala, angka besar, jam, shalat berikutnya, lengkung, dua kartu, pemutar, garis kemajuan masjid gambar lengkung hiasan</string>
     <string name="settings_kw_audio">kecepatan, qari, pemutaran, mode baca, lanjut otomatis, getaran, haptik, hafalan, jeda, pengulangan, ulangi, kecepatan hafalan, lama jeda, otomatis, manual</string>
     <string name="settings_kw_my_sets">cadangan, backup, pulihkan, restore, ekspor, berkas, set saya, hafalan, ceklis, pengaturan, ponsel baru, drive</string>
     <string name="settings_kw_checklist_history">ceklis, riwayat, hapus setiap hari, privasi, tidak dibagikan</string>
@@ -679,10 +679,14 @@
     <string name="display_widget">Widget layar utama</string>
     <string name="display_widget_opacity">Kepekatan latar</string>
     <string name="display_widget_opacity_note">Makin rendah, makin tembus pandang wallpaper di belakangnya. Pada %1$d%% atau lebih, teks tetap mudah dibaca di wallpaper apa pun.</string>
-    <string name="display_widget_opacity_low">Di bawah %1$d%%, keterbacaan bergantung pada wallpaper: teks terang butuh wallpaper gelap, teks gelap butuh wallpaper terang.</string>
-    <string name="display_widget_text">Warna teks</string>
+    <string name="display_widget_opacity_low">Di bawah %1$d%%, keterbacaan bergantung pada wallpaper: teks terang atau tema gelap butuh wallpaper gelap, teks gelap atau tema terang butuh wallpaper terang.</string>
+    <string name="display_widget_big_number">Angka besar di Cakrawala</string>
+    <string name="display_widget_big_clock">Jam</string>
+    <string name="display_widget_big_next">Shalat berikutnya</string>
+    <string name="display_widget_text">Warna teks Cakrawala</string>
     <string name="display_widget_text_light">Terang</string>
     <string name="display_widget_text_dark">Gelap</string>
+    <string name="display_widget_follow_theme">Lengkung dan Dua kartu mengikuti tema aplikasi.</string>
 
     <!-- Methodology -->
     <string name="methodology_scope_title">Cakupan</string>

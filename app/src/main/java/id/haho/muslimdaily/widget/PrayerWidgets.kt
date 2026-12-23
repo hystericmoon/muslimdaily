@@ -48,6 +48,7 @@ import id.haho.muslimdaily.core.ui.AppLocale
 import id.haho.muslimdaily.core.ui.TimeFormatter
 import id.haho.muslimdaily.notifications.Destination
 import id.haho.muslimdaily.core.ui.clockPattern
+import id.haho.muslimdaily.data.settings.WidgetBigNumber
 import id.haho.muslimdaily.core.ui.labelRes
 import id.haho.muslimdaily.data.handover.Handover
 import id.haho.muslimdaily.feature.fasting.labelRes
@@ -238,7 +239,11 @@ private fun PrayerWidgetBody(data: WidgetData, ink: WidgetInk) {
     val t = WidgetText(context, model, data.time, data.now, data.precise, ink)
     Box(GlanceModifier.fillMaxSize().cornerRadius(corner(context)).openToday(context).semantics { contentDescription = t.description }) {
         GlassBackground(data.opacity, ink)
-        val l = Layout(model, t, grid.scale, grid.tight, size.width, size.height, TextFit(context), context.resources.configuration.fontScale, data.now, data.liveClock)
+        val l = Layout(
+            model, t, grid.scale, grid.tight, size.width, size.height, TextFit(context), context.resources.configuration.fontScale, data.now, data.liveClock,
+            nextFirst = data.bigNumber == WidgetBigNumber.NEXT_PRAYER,
+            left = context.getString(R.string.widget_left, t.countdown),
+        )
         when (grid.rows) {
             1 -> when (grid.columns) {
                 1 -> l.OneByOne()
@@ -299,8 +304,14 @@ internal class Layout(
     val fontScale: Float,
     val now: Instant,
     val live: Boolean,
+    /** The next prayer's time takes the clock's place (see [WidgetBigNumber.NEXT_PRAYER]). */
+    val nextFirst: Boolean = false,
+    /** "3 jam 10 menit lagi", for that look. */
+    val left: String = "",
 ) {
     val next = model.nextSlot
+    /** The next prayer's name, as the centre or the line under it shows it. */
+    val nextName: String get() = t.name(model.nextSlot)
     /** Where the next prayer sits among the bar's stops, or -1. */
     val nextStop = model.track.stops.indexOfFirst { it.slot == next && it.time == model.next.time }
 
@@ -324,8 +335,21 @@ internal class Layout(
         ('0'..'9').map { d -> t.clockSample.replace(Regex("\\d"), d.toString()) }.maxBy { fit.boldWidth(it, 20f) }
     }
 
-    /** The factor (at most 1) for the clock at [sp] to fit [room]. */
-    fun clockFit(room: Dp, sp: Float): Float = shrink(room) { clockWidth(sp * it) }
+    /** The next prayer's time as set large: a narrow card drops the "AM"/"PM", which its name says. */
+    private val bigTime: String get() = if (width < 130.dp) clockDigits(t.nextTime) else t.nextTime
+
+    /** The width of the large number at [sp]: the clock, or the next prayer's time when that takes its place. */
+    fun bigWidth(sp: Float): Float =
+        if (nextFirst) clockParts(bigTime, sp).sumOf { (s, size) -> fit.boldWidth(s, size).toDouble() }.toFloat() else clockWidth(sp)
+
+    /** The factor (at most 1) for the large number at [sp] to fit [room]. */
+    fun clockFit(room: Dp, sp: Float): Float = shrink(room) { bigWidth(sp * it) }
+
+    /** The large number at [sp]: the current time, or the next prayer's time. */
+    @Composable
+    fun Big(sp: Float) {
+        if (nextFirst) Label(clockText(bigTime), sp, bold = true) else Now(sp)
+    }
 
     /**
      * The factor (at most 1) for a line [width] measures at each factor to fit [room].
@@ -392,7 +416,8 @@ internal class Layout(
     fun TwoByOne() {
         val pad = Space.PadShort
         val inner = inner(Space.L)
-        val target = t.target(long = false)
+        // The prayer's time is already large when it takes the clock's place.
+        val target = if (nextFirst) nextName else t.target(long = false)
         val s = k * minOf(fit.factor(inner, FitLine(Space.M, target to 11f * k, t.countdownShort to 10f * k)), clockFit(inner, 28f * k))
         val base = line(11f * s) + Space.XS + line(28f * s)
         val showDate = innerHeight(pad) >= line(11f * s) + Space.XS + line(20f * s) + Space.S + line(10f * s) + Space.S + Space.BarThin
@@ -409,7 +434,7 @@ internal class Layout(
             }
             if (!tight) {
                 Spacer(GlanceModifier.height(Space.XS))
-                Now(28f * s * hv)
+                Big(28f * s * hv)
                 if (showDate) {
                     Spacer(GlanceModifier.height(Space.S))
                     Label("${t.dateShort} · ${t.hijriShort}", 10f * s * hv, GlanceModifier.fillMaxWidth().wrapContentHeight(), color = Muted, fill = true)
@@ -433,19 +458,20 @@ internal class Layout(
         val datesWidth = if (dates) dateW.dp + Space.L else 0.dp
         val vertical = if (tight) Space.S else Space.PadShort
         val timeSp = if (tight) 22f else 28f
-        val target = t.target(long = false)
+        val target = if (nextFirst) nextName else t.target(long = false)
         val tall = (innerHeight(vertical) / (if (tight) line(timeSp * k) else maxOf(line(timeSp * k), line(14f * k) + Space.S + line(12f * k)))).coerceAtMost(1f)
-        val untilTarget = t.untilTarget(false).toString()
+        val first = if (nextFirst) nextName else t.countdown
+        val second: CharSequence = if (nextFirst) left else t.untilTarget(false)
         val s = k * tall * shrink(inner - datesWidth) { f ->
             val q = k * tall * f
-            clockWidth(timeSp * q) + if (tight) {
+            bigWidth(timeSp * q) + if (tight) {
                 Space.S.value + Space.XS.value + fit.width(target, 11f * q) + Space.S.value + fit.width(t.countdownShort, 11f * q)
             } else {
-                Space.L.value * 2 + maxOf(fit.width(t.countdown, 14f * q), fit.width(untilTarget, 12f * q))
+                Space.L.value * 2 + maxOf(fit.width(first, 14f * q), fit.width(second.toString(), 12f * q))
             }
         }
         Row(GlanceModifier.fillMaxSize().padding(horizontal = pad, vertical = vertical), verticalAlignment = Alignment.CenterVertically) {
-            Now(timeSp * s)
+            Big(timeSp * s)
             if (tight) {
                 // Too short for two lines: the prayer and the time left beside the clock.
                 Spacer(GlanceModifier.width(Space.S + Space.XS))
@@ -455,9 +481,9 @@ internal class Layout(
             } else {
                 Spacer(GlanceModifier.width(Space.L * 2))
                 Column {
-                    Label(t.countdown, 14f * s, medium = true)
+                    Label(first, 14f * s, medium = !nextFirst, semibold = nextFirst, color = if (nextFirst) Accent else OnSky)
                     Spacer(GlanceModifier.height(Space.S))
-                    Label(t.untilTarget(false), 12f * s)
+                    Label(second, 12f * s, color = if (nextFirst) Muted else OnSky)
                 }
             }
             Spacer(GlanceModifier.defaultWeight())
@@ -506,10 +532,18 @@ internal class Layout(
                 Spacer(GlanceModifier.height(Space.M))
             }
             Column(GlanceModifier.defaultWeight(), verticalAlignment = Alignment.CenterVertically) {
-                Clock(t.clockHoursPattern, figSp * f, model.zone, now, live)
-                Label("\u2022", 10f * s, color = Muted)
-                Clock("mm", figSp * f, model.zone, now, live)
-                if (marker != null) Clock(marker, 10f * s, model.zone, now, live, color = Muted)
+                if (nextFirst) {
+                    fun part(pattern: String) = DateTimeFormatter.ofPattern(pattern, AppLocale).format(model.next.time.atZone(model.zone))
+                    Label(part(t.clockHoursPattern), figSp * f, bold = true)
+                    Label("\u2022", 10f * s, color = Muted)
+                    Label(part("mm"), figSp * f, bold = true)
+                    if (marker != null) Label(part(marker), 10f * s, color = Muted)
+                } else {
+                    Clock(t.clockHoursPattern, figSp * f, model.zone, now, live)
+                    Label("\u2022", 10f * s, color = Muted)
+                    Clock("mm", figSp * f, model.zone, now, live)
+                    if (marker != null) Clock(marker, 10f * s, model.zone, now, live, color = Muted)
+                }
             }
             Spacer(GlanceModifier.height(Space.XS))
             Label(t.nextName, 12f * s, semibold = true, color = Accent)

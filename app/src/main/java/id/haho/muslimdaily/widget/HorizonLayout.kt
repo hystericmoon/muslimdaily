@@ -66,13 +66,16 @@ internal fun Layout.Horizon(columns: Int, rows: Int) {
     // ---- type sizes ----
     val headerSp = (if (wide) 14f else 12f) * k
     val labelSp = 11f * k
-    val baseTimeSp = (if (wide) 56f else if (medium) 44f else 36f) * k
+    // A tall small card with the next prayer in the centre: a taller arc and larger type use the height.
+    val tallSquare = square && nextFirst && hgt >= 215f
+    val baseTimeSp = (if (wide) 56f else if (medium) 44f else if (tallSquare) 42f else 36f) * k
     val cdSp = (if (wide) 14f else 12f) * k
 
     // ---- header texts ----
-    val headerLeft = if (wide) "${t.place} · ${t.dateNarrow}" else t.dateNarrow
-    val headerRight = if (wide) t.hijriLong else t.hijriShort
-    val headerSize = headerSp * fit.factor((w - 2 * SideInset).dp, FitLine(8.dp, headerLeft to headerSp, headerRight to headerSp))
+    // With the next prayer in the centre, the dates share the left side and the clock takes the right.
+    val headerLeft = if (nextFirst) "${t.dateNarrow} · ${t.hijriShort}" else if (wide) "${t.place} · ${t.dateNarrow}" else t.dateNarrow
+    val headerRight = if (nextFirst) t.time(now) else if (wide) t.hijriLong else t.hijriShort
+    val headerSize = headerSp * fit.factor((w - 2 * SideInset).dp, FitLine(if (nextFirst) 12.dp else 8.dp, headerLeft to headerSp, headerRight to headerSp))
 
     // ---- vertical budget ----
     val showHeader = !square
@@ -81,37 +84,55 @@ internal fun Layout.Horizon(columns: Int, rows: Int) {
     val chipSp = 10f * k
     val chipTimeSp = 12f * k
     val chipH = line(chipSp).value + line(chipTimeSp).value + 2f + 10f
+    // Under a small card's arc: the dates, or (next prayer in the centre) its name and countdown.
+    val underGap = if (tallSquare) 14f else 8f
+    val underNameSp = (if (tallSquare) 16f else 13f) * k
+    val underLeftSp = (if (tallSquare) 14f else 12f) * k
     val below = when {
+        square && nextFirst -> underGap + line(underNameSp).value + 3f + line(underLeftSp).value + 10f
         tall -> 10f + chipH + 12f
         square -> 8f + line(11f * k).value + 3f + line(10f * k).value + 12f
         else -> 6f + line(labelSp).value + 10f
     }
     val halfChord = w / 2f - 14f
-    val ratio = if (square) 0.9f else 0.62f
+    val ratio = if (tallSquare) 1.4f else if (square) 0.9f else 0.62f
     val footerH = 8f + maxOf(line(11f * k).value, 12f)
     var arcH = ratio * halfChord
+    // The name over the time needs a taller arc than the clock alone, where the card has the room.
+    if (nextFirst && !square) arcH = maxOf(arcH, line(15f * k).value + fit.boldBox(baseTimeSp * 0.75f) + line(cdSp).value + 16f)
     arcH = min(arcH, hgt - below - apexMin).coerceAtLeast(0.25f * halfChord)
     val spare = hgt - (apexMin + arcH + below)
     val footer = tall && spare >= footerH + 6f
-    val shift = ((spare - if (footer) footerH else 0f) / 2f).coerceAtLeast(0f)
+    var shift = ((spare - if (footer) footerH else 0f) / 2f).coerceAtLeast(0f)
+    // The sign on the top edge makes an evenly centred small card look high.
+    if (square && nextFirst) shift += minOf(shift, 4f)
     val apexY = apexMin + shift
     val horizonY = apexY + arcH
     val arc = ArcGeometry(w / 2f, horizonY, halfChord, arcH)
 
     // ---- the time and the time left, inside the arc, right above the horizon ----
     val bottomY = horizonY - (if (square) 6f else 5f)
-    val cdFit = if (square) 1f else fit.factor((halfChord * 1.1f).dp, FitLine(0.dp, t.untilName().toString() to cdSp))
+    val cdText: CharSequence = if (nextFirst) left else t.untilName()
+    val cdFit = if (square) 1f else fit.factor((halfChord * 1.1f).dp, FitLine(0.dp, cdText.toString() to cdSp))
     val cdSize = cdSp * cdFit
     val cdH = if (square) 0f else line(cdSize).value + 1f
     val timeBottom = bottomY - cdH
-    var timeSp = baseTimeSp
-    val floor = baseTimeSp * 0.5f
+    // The next prayer's name, over its time.
+    val named = nextFirst && !square
+    val nameSize = 15f * k * (if (wide) 1f else 0.9f) * cdFit
+    val nameH = if (named) line(nameSize).value else 0f
+    val nameW = if (named) fit.width(nextName, nameSize) else 0f
+    // A prayer time with "AM" is wider than the clock with its small marker: it starts no wider than the arc.
+    var timeSp = if (nextFirst) baseTimeSp * clockFit((halfChord * if (w < 130f) 1.2f else 1.6f).dp, baseTimeSp) else baseTimeSp
+    val floor = minOf(timeSp, baseTimeSp * 0.5f)
     while (timeSp > floor) {
-        val half = clockWidth(timeSp) / 2f
+        val half = bigWidth(timeSp) / 2f
         val glyphTop = timeBottom - fit.boldHeight(timeSp) * 0.86f
         val ya = arc.yAt(w / 2f - half) ?: break
         val yb = arc.yAt(w / 2f + half) ?: break
-        if (glyphTop >= maxOf(ya, yb) + 7f && half < halfChord * 0.8f) break
+        // The name stays clear of the arc's crown and of a dot on it.
+        val nameClear = !named || timeBottom - fit.boldBox(timeSp) - nameH >= maxOf(arc.yAt(w / 2f - nameW / 2f) ?: apexY, apexY + 6f) + 1f
+        if (glyphTop >= maxOf(ya, yb) + 7f && half < halfChord * 0.8f && nameClear) break
         timeSp *= 0.96f
     }
     val rider = arc.x(progress) to arc.y(progress)
@@ -123,18 +144,21 @@ internal fun Layout.Horizon(columns: Int, rows: Int) {
     val labels = ArrayList<ArcLabel>()
     dropped = 0
     outside = 0
-    val timeW = clockWidth(timeSp)
+    val timeW = bigWidth(timeSp)
     val timeTop = timeBottom - fit.boldBox(timeSp)
     if (!square && !tall) {
         val obstacles = ArrayList<Box2>()
+        // With the next prayer in the centre, a label close to it reads as part of it.
+        val centre = ArrayList<Box2>()
         if (showHeader) {
             obstacles += Box2(SideInset, 0f, SideInset + fit.width(headerLeft, headerSize) + 2f, headerBottom)
             obstacles += Box2(w - SideInset - fit.width(headerRight, headerSize) - 2f, 0f, w - SideInset, headerBottom)
         }
-        obstacles += Box2(w / 2f - timeW / 2f - 3f, timeTop, w / 2f + timeW / 2f + 3f, timeBottom + 2f)
+        centre += Box2(w / 2f - timeW / 2f - 3f, timeTop, w / 2f + timeW / 2f + 3f, timeBottom + 2f)
+        if (named) centre += Box2(w / 2f - nameW / 2f - 3f, timeTop - nameH, w / 2f + nameW / 2f + 3f, timeTop)
         if (!square) {
-            val cdW = fit.width(t.untilName().toString(), cdSize) + 4f
-            obstacles += Box2(w / 2f - cdW / 2f - 3f, timeBottom, w / 2f + cdW / 2f + 3f, bottomY + 2f)
+            val cdW = fit.width(cdText.toString(), cdSize) + 4f
+            centre += Box2(w / 2f - cdW / 2f - 3f, timeBottom, w / 2f + cdW / 2f + 3f, bottomY + 2f)
         }
         obstacles += Box2(0f, horizonY - 3f, w, horizonY + 3f)
         obstacles += Box2(rider.first - 14f, rider.second - 14f, rider.first + 14f, rider.second + 14f)
@@ -148,6 +172,12 @@ internal fun Layout.Horizon(columns: Int, rows: Int) {
         val lh = line(labelSp).value
         // The ends first: below the horizon, at the line's ends.
         for (i in listOf(0, items.size - 1)) {
+            // The next prayer is named in the centre: its own label would repeat it. Its place stays taken,
+            // so nothing is set on top of the dot.
+            if (nextFirst && i == nextIndex) {
+                placed += if (i == 0) Box2(12f, horizonY, 12f, horizonY) else Box2(w - 12f, horizonY, w - 12f, horizonY)
+                continue
+            }
             val txt = text(i, wide || i == nextIndex)
             val lw = fit.width(txt, labelSp) + 4f
             val x = if (i == 0) 12f else w - 12f - lw
@@ -165,6 +195,7 @@ internal fun Layout.Horizon(columns: Int, rows: Int) {
         }
         for (i in 1 until items.size - 1) {
             if (!wide && i != nextIndex) continue
+            if (nextFirst && i == nextIndex) continue
             val txt = text(i, true)
             val lw = fit.width(txt, labelSp) + 4f
             val f = dots[i]
@@ -182,6 +213,7 @@ internal fun Layout.Horizon(columns: Int, rows: Int) {
             fun free(b: Box2): Boolean {
                 if (b.l < 6f || b.r > w - 6f || b.t < 4f || b.b > hgt - 4f) return false
                 if (obstacles.any { o -> o.hits(b, 2f) }) return false
+                if (centre.any { o -> o.hits(b, if (nextFirst) 16f else 2f) }) return false
                 // Clear of the arc itself, sampled along its length.
                 val onArc = (0..160).any { n ->
                     val f = n / 160f
@@ -213,7 +245,8 @@ internal fun Layout.Horizon(columns: Int, rows: Int) {
     var labels = layoutLabels(timeSp)
     var least = dropped * 10 + outside
     val fitted = timeSp
-    if (least >= 10 || least > 0) {
+    // The next prayer's time is what that look is for: it never shrinks to make room for a label.
+    if (!nextFirst && (least >= 10 || least > 0)) {
         for (less in listOf(2f, 4f, 6f, 8f)) {
             val trial = fitted - less * k
             val l = layoutLabels(trial)
@@ -241,7 +274,7 @@ internal fun Layout.Horizon(columns: Int, rows: Int) {
                 Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Label(headerLeft, headerSize, GlanceModifier.defaultWeight().wrapContentHeight(), color = Muted, fill = true)
                     Spacer(GlanceModifier.width(8.dp))
-                    Label(headerRight, headerSize, color = Muted)
+                    if (nextFirst) HeaderClock(headerSize) else Label(headerRight, headerSize, color = Muted)
                 }
             }
         }
@@ -249,10 +282,11 @@ internal fun Layout.Horizon(columns: Int, rows: Int) {
         // The time and the time left, centred, their bottom edge fixed above the horizon.
         Box(GlanceModifier.fillMaxSize().padding(bottom = (hgt - bottomY).coerceAtLeast(0f).dp), contentAlignment = Alignment.BottomCenter) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Now(timeSp)
+                if (named) Label(nextName, nameSize, color = Accent, semibold = true)
+                Big(timeSp)
                 if (!square) {
                     Spacer(GlanceModifier.height(1.dp))
-                    Label(t.untilName(), cdSize, medium = true)
+                    Label(cdText, cdSize, medium = true, color = if (nextFirst) Muted else OnSky)
                 }
             }
         }
@@ -267,7 +301,17 @@ internal fun Layout.Horizon(columns: Int, rows: Int) {
             }
         }
 
-        if (square) {
+        if (square && nextFirst) {
+            val room = (w - 2 * 10f).dp
+            val s = fit.factor(room, FitLine(0.dp, nextName to underNameSp), FitLine(0.dp, left to underLeftSp))
+            Box(GlanceModifier.fillMaxSize().padding(top = (horizonY + underGap).dp), contentAlignment = Alignment.TopCenter) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Label(nextName, underNameSp * s, color = Accent, semibold = true)
+                    Spacer(GlanceModifier.height(3.dp))
+                    Label(left, underLeftSp * s, color = Muted)
+                }
+            }
+        } else if (square) {
             val s = fit.factor((w - 2 * 10f).dp, FitLine(0.dp, t.nameIn().toString() to 11f * k), FitLine(0.dp, "${t.dateNarrow} · ${t.hijriShort}" to 10f * k))
             Box(GlanceModifier.fillMaxSize().padding(top = (horizonY + 8f).dp), contentAlignment = Alignment.TopCenter) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -284,6 +328,18 @@ internal fun Layout.Horizon(columns: Int, rows: Int) {
             Box(GlanceModifier.fillMaxSize().padding(start = SideInset.dp, end = SideInset.dp, bottom = 12.dp), contentAlignment = Alignment.BottomStart) {
                 Column(GlanceModifier.fillMaxWidth()) { Footer(11f * k, (w - 2 * SideInset).dp) }
             }
+        }
+    }
+}
+
+/** The launcher-kept clock in the header's corner, a 12-hour "AM"/"PM" a little smaller. */
+@Composable
+private fun Layout.HeaderClock(sp: Float) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Clock(t.clockDigitsPattern, sp, model.zone, now, live, semibold = true)
+        t.clockMarker?.let {
+            Spacer(GlanceModifier.width(2.dp))
+            Clock(it, sp * 0.8f, model.zone, now, live, regular = true)
         }
     }
 }
