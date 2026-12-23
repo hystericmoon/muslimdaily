@@ -2,6 +2,9 @@
 
 Promo material for Adwam. Not part of the app build (nothing here is referenced by Gradle).
 
+**Ended (24 Dec 2026):** this campaign shows the old app design. Do not post it; its media was removed from
+`promo-assets` (still in that branch's history, commit `e8a6596e`). Use the films and the feature carousel there.
+
 - `brief.md`: idea, look, motion rules, claims and where the app proves each one.
 - `copy.md`, `alt-text.md`: post captions (Instagram in Indonesian, LinkedIn in English), video
   descriptions and image alt text.

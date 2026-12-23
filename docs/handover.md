@@ -21,7 +21,7 @@ Last updated: 24 Dec 2026 WIB (1.40.0 released, feature carousel done, all six f
 ## Next work
 
 1. 1.40.0 phone check by the owner: the switch in App updates, a shared dua image in English.
-2. Films: ask the owner how they look and to listen for "Adwam" in the English narration. A change means recording again first (README, about 50 min), then `tools/promo_film/render_all.sh`.
+2. Films: the last English "Adwam" sounded like "Adwan" (owner, 24 Dec); fixed with the clearer take from the first line, new English films on `promo-assets`; the owner accepted them as they are (24 Dec), so do not raise the word again. Sound only: `mix.py`, then swap the audio; picture: README.
 3. Website screenshots in Indonesian: the owner runs `tools/site/capture_phone.py --package id.haho.adwam.debug` with the phone in Indonesian and sends the zip; then `tools/site/build_shots.py`, Indonesian alt text, burgundy dark dzikir banner (Sonnet).
 4. Small: remove `HandoverProvider` after the migration window. Idea: a simple sheet for adding duas (checks stay with Opus).
 
@@ -29,7 +29,7 @@ Last updated: 24 Dec 2026 WIB (1.40.0 released, feature carousel done, all six f
 
 - GitHub tidy-up: branches done (main, `promo-assets`, `release-1.10.2` stay). Left for the owner: delete the unused secret `HAHO_DESIGN_DEPLOY_KEY` (Settings, Secrets and variables, Actions).
 - 1.25.0 phone check: no feedback yet; ask once more.
-- Promo campaign (34 posts to 5 Jan, owner posts; media on orphan branch `promo-assets`, never merge): history, "Promo campaign".
+- Old promo campaign (34 posts): ended, it shows the old app; media removed from `promo-assets` 24 Dec (owner). The Notion calendar still lists it with dead links: offer to mark those posts "Don't post".
 - IslamHouse licence: reply recorded (`docs/islamhouse-licence-request.md`), credits done.
 - Oppo user's widget feedback via Diagnostics (1.5.0): no reply recorded.
 - Play release on hold (no budget, 1 Nov): "Needs doing" in `docs/play-store.md`. Empty `source_1_no` (5 rows) and widget QA left (5.4c, 5.4 legacy, a third-party launcher): history, "Closed open-work items".
