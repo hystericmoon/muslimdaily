@@ -29,7 +29,7 @@ Last updated: 24 Dec 2026 WIB (1.40.0 released, feature carousel done, all six f
 
 - GitHub tidy-up: branches done (main, `promo-assets`, `release-1.10.2` stay). Left for the owner: delete the unused secret `HAHO_DESIGN_DEPLOY_KEY` (Settings, Secrets and variables, Actions).
 - 1.25.0 phone check: no feedback yet; ask once more.
-- Promo campaign (34 posts to 5 Jan, owner posts; media on orphan branch `promo-assets`, never merge): history, "Promo campaign".
+- Old promo campaign (34 posts): ended, it shows the old app; media removed from `promo-assets` 24 Dec (owner). The Notion calendar still lists it with dead links: offer to mark those posts "Don't post".
 - IslamHouse licence: reply recorded (`docs/islamhouse-licence-request.md`), credits done.
 - Oppo user's widget feedback via Diagnostics (1.5.0): no reply recorded.
 - Play release on hold (no budget, 1 Nov): "Needs doing" in `docs/play-store.md`. Empty `source_1_no` (5 rows) and widget QA left (5.4c, 5.4 legacy, a third-party launcher): history, "Closed open-work items".
