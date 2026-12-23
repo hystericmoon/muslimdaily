@@ -7,15 +7,13 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 23 Dec 2026 (1.40.0 released, feature carousel done, English film paused).
+Last updated: 23 Dec 2026 (1.40.0 released, feature carousel done, six films rendering).
 
 ## In flight
 
 - **1.40.0 is the latest release** (versionCode 86, #480): update notification, chosen translation in shared images and the routine editor. The first notification users can get is for the version after it. Not yet checked on the owner's phone.
 - **Update notification (owner chose A for all, 23 Dec)**: silent, one tap to the update page; once per version; own switch under "Periksa otomatis", on by default. A background check must not reset the 20 h in-app check. Code: `app/.../update/`, `Notifier.kt`.
-- **Promo film**: version 3 (vertical, widescreen, Indonesian) is final and was sent; the owner posts it with `tools/promo_film/captions.md`. Not in git: re-render with the README there. Never post the 22 Dec film. Captions keep "Narasi dibuat dengan suara AI".
-  - **Square (1080x1080)**: done and sent, 23 Dec.
-  - **English**: landscape sent 23 Dec; vertical paused, square not started. **The app screens in every film so far (Indonesian too) show opaque cards, not the frosted glass**: the capture lacked `LocalCardBackdrop`. Fixed in `tools/promo_film/capture/` (`AsInApp`), films not re-captured: owner to decide. Not in git: render again with `FILM_LANG=en` (README). Ask the owner to listen for "Adwam".
+- **Promo film, carousel look** (owner approved 23 Dec): 3D phones, arch artwork, real glass; vertical, square and widescreen in Indonesian and English. Replaces every earlier film. The session renders and sends the MP4s (vertical Indonesian sent 23 Dec, the other five follow). Not in git: re-render with `tools/promo_film/README.md`. The owner posts with `tools/promo_film/captions.md`; captions keep "Narasi dibuat dengan suara AI".
   - The source line under the Eid takbir (`eid_01`) stays Indonesian in the English film (owner agreed, 23 Dec).
 - **Feature carousel**: 8 slides, Indonesian and English, 3D phones, on the canvas https://claude.ai/artifact/KWTNEsGBh6LTeMgC9z1KN2 (23 Dec); the owner exports and posts. Scripts: `tools/promo_carousel/README.md`.
 - **Rules that stay**: Ramadan (1 Ramadan is 8 Feb 2027 by the app's calculation; dates are labelled estimates) and the masjid art: history, "Ramadan 1.34.2 to 1.37.0", "Masjid art" and "Moved from handover, 23 Dec". Widgets: "Sekarang" is `TodayStateBuilder`'s `data.current`, never a second rule. minSdk stays 26; do not shrink audio; TalkBack low priority. The assistant checks audio itself. Glass is done (owner); no more tuning unless asked. Next free screenshot number: check `RoutineScreenshotTest`.
@@ -23,7 +21,7 @@ Last updated: 23 Dec 2026 (1.40.0 released, feature carousel done, English film 
 ## Next work
 
 1. 1.40.0 phone check by the owner: the switch in App updates, a shared dua image in English.
-2. English film: after the owner's answer on glass, finish and send the renders.
+2. Films: finish and send the remaining renders (#483). Ask the owner to listen for "Adwam" in the English narration.
 3. Website screenshots in Indonesian: the owner runs `tools/site/capture_phone.py --package id.haho.adwam.debug` with the phone in Indonesian and sends the zip; then `tools/site/build_shots.py`, Indonesian alt text, burgundy dark dzikir banner (Sonnet).
 4. Small: remove `HandoverProvider` after the migration window. Idea: a simple sheet for adding duas (checks stay with Opus).
 

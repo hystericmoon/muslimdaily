@@ -12,5 +12,5 @@ for v in '$*'.split() or 'hvs':
                 if os.path.lexists(p):os.remove(p)
                 os.symlink('../'+d+'/'+f,p)"
 for v in ${@:-h v s}; do [ -d f$v$L ] || continue
-ffmpeg -y -loglevel error -framerate 60 -i m$v$L/%05d.jpg -i voice/narration$L.opus -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -map 0:v -map 1:a -c:v libx264 -preset medium -crf 18 -maxrate 14M -bufsize 28M -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -ar 48000 -b:a 192k -movflags +faststart -t 99.5 long-$v$L.mp4 &
+ffmpeg -y -loglevel error -framerate 60 -i m$v$L/%05d.jpg -i voice/narration$L.opus -vf scale=out_color_matrix=bt709:out_range=tv:flags=bicubic+accurate_rnd+full_chroma_int,format=yuv420p -map 0:v -map 1:a -c:v libx264 -preset medium -crf 18 -maxrate 14M -bufsize 28M -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -ar 48000 -b:a 192k -movflags +faststart -t 99.5 long-$v$L.mp4 &
 done; wait
