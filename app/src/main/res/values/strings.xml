@@ -1134,6 +1134,12 @@
     <string name="whats_new_ok">Oke</string>
     <string name="whats_new_settings">Apa yang baru</string>
     <string name="whats_new_settings_summary">Perubahan di versi ini</string>
+    <string-array name="whats_new_1_39_0">
+        <item>Widget baru, Lengkung: gambar masjid Anda di bawah lengkung, dengan matahari atau bulan yang bergerak dari Subuh sampai Isya.</item>
+        <item>Widget baru, Dua kartu: waktu yang sedang berjalan dan shalat berikutnya, berdampingan.</item>
+        <item>Widget lama kini bernama Cakrawala, dan tampilannya tetap sama. Angka besarnya bisa diganti ke waktu shalat berikutnya di Pengaturan &gt; Tampilan.</item>
+        <item>Untuk memasang widget: tekan lama layar utama, pilih Widget, lalu Adwam.</item>
+    </string-array>
     <string-array name="whats_new_1_38_0">
         <item>Gambar masjid kini bisa menjadi latar belakang Hari Ini, di belakang kartu kaca. Pilih posisinya di Pengaturan &gt; Tampilan &gt; Gambar masjid.</item>
         <item>Gambar masjid di Hari Ini lebih besar, dan lebih jelas dalam mode gelap.</item>

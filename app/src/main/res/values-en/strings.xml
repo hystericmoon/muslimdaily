@@ -1155,6 +1155,12 @@
     <string name="whats_new_ok">OK</string>
     <string name="whats_new_settings">What\'s new</string>
     <string name="whats_new_settings_summary">Changes in this version</string>
+    <string-array name="whats_new_1_39_0">
+        <item>New widget, Arch: your masjid art under an arch, with the sun or moon moving from Fajr to Isha.</item>
+        <item>New widget, Two cards: the time running now and the next prayer, side by side.</item>
+        <item>The earlier widget is now called Horizon and looks the same. Its big number can show the next prayer time instead: Settings &gt; Display.</item>
+        <item>To add a widget: press and hold the home screen, choose Widgets, then Adwam.</item>
+    </string-array>
     <string-array name="whats_new_1_38_0">
         <item>Masjid art can now be the background of Today, behind the glass cards. Choose its position in Settings &gt; Display &gt; Masjid art.</item>
         <item>Masjid art on Today is larger, and clearer in dark mode.</item>
