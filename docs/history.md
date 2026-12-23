@@ -48,7 +48,7 @@ The owner posts; nothing has been posted. Details of batch 2: history, "Promo ba
   Instagram carousels), Copy, Alt text, Extra files (.srt, slide names); filled for all 34 rows from
   `copy.md`/`alt-text.md` verbatim. Update them in Notion if copy changes (property key is `Media link`,
   no `userDefined:` prefix). Links open only while signed in to GitHub (private repo).
-- Media: orphan branch `promo-assets` (never merge it; head 15d6316) and the review page
+- Media: orphan branch `promo-assets` (never merge it; public since the repo is; films and feature carousel added 24 Dec with the owner's yes) and the review page
   https://claude.ai/artifact/MTfXg3ptJcNMLLqRhVSMsj (private; the owner shares it).
 - Source: `marketing/` (`README.md` how to render, `brief.md`, `batch2.md`, `copy.md`, `alt-text.md`,
   scenes, engine). Last four slots: imgP1, imgP2, imgT1, imgD1 (26, 28, 31 Dec, 2 Jan; ID only).
