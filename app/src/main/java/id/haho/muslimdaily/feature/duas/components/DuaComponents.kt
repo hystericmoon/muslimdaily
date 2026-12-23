@@ -1,12 +1,13 @@
 package id.haho.muslimdaily.feature.duas.components
 
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.foundation.shape.CircleShape
 import id.haho.design.glass.GlassButton
 import id.haho.design.glass.glassButtonSurface
 import id.haho.design.glass.GlassButtonKind
 import id.haho.design.glass.GlassTonalIconButton
-import androidx.compose.material3.ButtonDefaults
 import id.haho.design.glass.GlassTonalButton
 import androidx.compose.material3.RichTooltip
 import androidx.compose.material3.TooltipAnchorPosition
@@ -493,12 +494,14 @@ internal fun SpeedButton(speed: Float, enabled: Boolean, onSpeed: (Float) -> Uni
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         val speedDescription = stringResource(R.string.player_speed, speedLabel(speed))
         // Tonal glass like the previous and next buttons beside it (owner, 9 Dec 2026: the outline stood out).
-        GlassTonalButton(contentPadding = ButtonDefaults.TextButtonContentPadding,
+        GlassTonalButton(
+            // Little padding, and as wide as the text needs: "0,85×" stays on one line, whole, also at 200% text size.
+            contentPadding = PaddingValues(horizontal = 6.dp),
             onClick = { speedMenu = true },
             enabled = enabled,
-            modifier = Modifier.semantics { contentDescription = speedDescription }.size(width = PLAYER_TARGET * 1.25f, height = PLAYER_TARGET),
+            modifier = Modifier.semantics { contentDescription = speedDescription }.widthIn(min = PLAYER_TARGET * 1.25f).height(PLAYER_TARGET),
         ) {
-            Text(speedLabel(speed), style = MaterialTheme.typography.labelLarge)
+            Text(speedLabel(speed), style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false)
         }
         GlassMenu(expanded = speedMenu, onDismissRequest = { speedMenu = false }) {
             speeds.forEach { s ->
