@@ -1125,6 +1125,12 @@
     <string name="whats_new_ok">Oke</string>
     <string name="whats_new_settings">Apa yang baru</string>
     <string name="whats_new_settings_summary">Perubahan di versi ini</string>
+    <string-array name="whats_new_1_38_0">
+        <item>Gambar masjid kini bisa menjadi latar belakang Hari Ini, di belakang kartu kaca. Pilih posisinya di Pengaturan &gt; Tampilan &gt; Gambar masjid.</item>
+        <item>Gambar masjid di Hari Ini lebih besar, dan lebih jelas dalam mode gelap.</item>
+        <item>Saat Anda membagikan doa, gambar masjid menjadi latar belakangnya.</item>
+        <item>Tombol kecepatan audio tidak lagi terpotong, juga pada ukuran teks besar.</item>
+    </string-array>
     <string-array name="whats_new_1_37_0">
         <item>Hari Ini berubah selama Ramadan: hitung mundur sahur dan berbuka, juga di widget, serta pengingat sahur dan berbuka yang bisa dinyalakan di Pengaturan.</item>
         <item>Halaman Ramadan baru: panduan berisi hadis bersumber, jadwal sebulan yang bisa dibagikan, catatan puasa yang perlu diganti, dan rencana membaca Al-Qur\'an.</item>
