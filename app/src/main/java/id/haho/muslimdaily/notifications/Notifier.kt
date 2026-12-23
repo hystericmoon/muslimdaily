@@ -16,6 +16,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import dagger.hilt.android.qualifiers.ApplicationContext
+import id.haho.muslimdaily.BuildConfig
 import id.haho.muslimdaily.MainActivity
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.core.model.Prayer
@@ -29,7 +30,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /** Where a notification tap should land. */
-enum class Destination { TODAY, MORNING_RUN, EVENING_RUN, SLEEP_EVENT, MEMORIZE, MOSQUES, FASTING, LOCATION }
+enum class Destination { TODAY, MORNING_RUN, EVENING_RUN, SLEEP_EVENT, MEMORIZE, MOSQUES, FASTING, LOCATION, UPDATES }
 
 @Singleton
 class Notifier @Inject constructor(@ApplicationContext private val context: Context) {
@@ -71,6 +72,14 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
                 },
             ),
         )
+        // Only builds with the updater have the channel (see UpdateRepository.enabled).
+        if (BuildConfig.SELF_UPDATE && BuildConfig.UPDATE_REPO.isNotBlank()) {
+            nm.createNotificationChannel(
+                NotificationChannel(CHANNEL_UPDATES, context.getString(R.string.update_title), NotificationManager.IMPORTANCE_LOW).apply {
+                    description = context.getString(R.string.channel_updates_desc)
+                },
+            )
+        }
     }
 
     fun canPost(): Boolean {
@@ -127,6 +136,24 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
             expires = Duration.ofMinutes(minutes.toLong()),
         )
     }
+
+    /** Whether the update notification would show: notifications on for the app and its channel. */
+    fun canPostUpdate(): Boolean {
+        if (!canPost()) return false
+        val channel = context.getSystemService(NotificationManager::class.java).getNotificationChannel(CHANNEL_UPDATES)
+        return channel != null && channel.importance != NotificationManager.IMPORTANCE_NONE
+    }
+
+    /** True only when the notification was really posted. */
+    fun updateAvailable(version: String): Boolean = canPostUpdate() && post(
+        id = ID_UPDATE,
+        channel = CHANNEL_UPDATES,
+        title = context.getString(R.string.update_available, version),
+        text = context.getString(R.string.notif_update_text),
+        destination = Destination.UPDATES,
+    )
+
+    fun cancelUpdate() = NotificationManagerCompat.from(context).cancel(ID_UPDATE)
 
     private fun durationText(minutes: Int): String = when {
         minutes > 60 -> context.getString(R.string.duration_hours_minutes, minutes / 60, minutes % 60)
@@ -195,8 +222,8 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 
-    private fun post(id: Int, channel: String, title: String, text: String, destination: Destination, expires: Duration? = null) {
-        if (!canPost()) return
+    private fun post(id: Int, channel: String, title: String, text: String, destination: Destination, expires: Duration? = null): Boolean {
+        if (!canPost()) return false
         val open = openIntent(id, destination)
         val notification = NotificationCompat.Builder(context, channel)
             .setSmallIcon(R.drawable.ic_notification)
@@ -211,8 +238,10 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
             .build()
         try {
             NotificationManagerCompat.from(context).notify(id, notification)
+            return true
         } catch (_: SecurityException) {
             // Permission revoked between the check and the post; nothing to do.
+            return false
         }
     }
 
@@ -224,9 +253,12 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
         const val CHANNEL_NEXT_PRAYER = "next_prayer"
         const val CHANNEL_SUHUR = "suhur"
         const val CHANNEL_IFTAR = "iftar"
+        const val CHANNEL_UPDATES = "updates"
         /** Channel of the removed island (1.30.0); deleted on startup so it leaves the system settings. */
         private const val REMOVED_CHANNEL_ISLAND = "island"
         private const val ID_NEXT_PRAYER = 100
+        /** Apart from [ID_NEXT_PRAYER] and every [ReminderType.requestCode]. */
+        private const val ID_UPDATE = 200
         const val EXTRA_DESTINATION = "destination"
     }
 }

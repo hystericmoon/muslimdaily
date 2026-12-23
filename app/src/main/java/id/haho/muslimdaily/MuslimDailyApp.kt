@@ -9,6 +9,7 @@ import id.haho.muslimdaily.core.diagnostics.CrashLog
 import id.haho.muslimdaily.core.ui.AppLanguage
 import id.haho.muslimdaily.data.location.LocationRepository
 import id.haho.muslimdaily.notifications.ReminderSync
+import id.haho.muslimdaily.update.UpdateCheckScheduler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -23,6 +24,7 @@ class MuslimDailyApp : Application(), Configuration.Provider {
     @Inject lateinit var reminderSync: ReminderSync
     @Inject lateinit var locations: LocationRepository
     @Inject lateinit var setsToRoutines: SetsToRoutines
+    @Inject lateinit var updateChecks: UpdateCheckScheduler
 
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -35,6 +37,7 @@ class MuslimDailyApp : Application(), Configuration.Provider {
             logCatching(TAG) { locations.backfillElevation() }
             // Occasions customised with the removed Sesuaikan become routines (once).
             logCatching(TAG) { setsToRoutines.run() }
+            logCatching(TAG) { updateChecks.sync() }
         }
     }
 

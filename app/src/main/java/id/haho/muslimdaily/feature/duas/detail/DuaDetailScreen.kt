@@ -217,7 +217,7 @@ fun DuaDetailRoute(
                             onNewRoutine = { onNewRoutine(s.dua.id) },
                             onOpenDua = onOpenDua,
                             onDismissToggleHint = viewModel::dismissToggleHint,
-                            onShare = { scope.launch { DuaShareCard.share(context, s.dua, title, shareSource, viewModel.colorTheme(), viewModel.arabicFont(), viewModel.masjidArt()) } },
+                            onShare = { scope.launch { DuaShareCard.share(context, s.dua, title, shareSource, viewModel.colorTheme(), viewModel.arabicFont(), viewModel.masjidArt(), s.prefs.translation) } },
                             onReport = { scope.launch { reportError(context, viewModel.duaId, viewModel.contentVersion()) } },
                         ),
                         bottomPadding = barHeight,

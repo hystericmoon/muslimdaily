@@ -80,6 +80,13 @@ fun AppRoot(
             Destination.MOSQUES -> MosquesRoute
             Destination.FASTING -> FastingRoute
             Destination.LOCATION -> TodayLocationRoute
+            Destination.UPDATES -> UpdatesRoute
+        }
+        // Settings goes underneath App updates, so back leads where it does when opened by hand.
+        if (pendingDestination == Destination.UPDATES &&
+            navController.currentDestination?.hierarchy?.any { it.hasRoute(SettingsGraph::class) } != true
+        ) {
+            navController.navigate(SettingsGraph)
         }
         navController.navigate(target) { launchSingleTop = true }
         onDestinationHandled()

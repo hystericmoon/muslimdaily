@@ -45,7 +45,13 @@
     <string name="update_never_checked">Belum pernah diperiksa</string>
     <string name="update_last_checked">Terakhir diperiksa %1$s</string>
     <string name="update_auto">Periksa otomatis</string>
-    <string name="update_auto_summary">Sekali sehari saat aplikasi dibuka</string>
+    <string name="update_auto_summary">Sekali sehari</string>
+    <string name="update_notify">Beri tahu lewat notifikasi</string>
+    <string name="update_notify_summary">Sekali untuk setiap versi baru</string>
+    <string name="update_notify_blocked">Notifikasi diblokir</string>
+    <string name="update_notify_permission">Izinkan notifikasi agar Anda diberi tahu saat ada versi baru.</string>
+    <string name="notif_update_text">Ketuk untuk melihat dan mengunduh.</string>
+    <string name="channel_updates_desc">Memberi tahu saat ada versi baru aplikasi</string>
     <string name="update_privacy">Pemeriksaan hanya mengambil info rilis dari GitHub. Tidak ada data pribadi yang dikirim. Pemasangan selalu meminta konfirmasi Anda.</string>
 
 
@@ -231,7 +237,7 @@
     <string name="settings_kw_report">kesalahan, salah, koreksi, laporkan, email, pengelola konten, terjemahan, sumber</string>
     <string name="settings_kw_feedback">masukan, diagnosa, diagnostik, pengingat tidak berbunyi, izin, notifikasi, baterai, alarm, laporan kerusakan, crash, widget, beta, email</string>
     <string name="settings_kw_about">versi, lisensi, atribusi, open source, pustaka, tentang, tanpa iklan</string>
-    <string name="settings_kw_updates">pembaruan, update, versi terbaru, unduh, pasang, beta, uji coba, periksa otomatis, github</string>
+    <string name="settings_kw_updates">pembaruan, update, versi terbaru, unduh, pasang, beta, uji coba, periksa otomatis, notifikasi, github</string>
     <string name="settings_no_ads">Tanpa iklan, tanpa akun, tanpa pelacakan. Semua data tersimpan di perangkat ini.</string>
     <string name="settings_method">Metode perhitungan</string>
     <string name="settings_fajr_angle">Sudut Subuh</string>

@@ -306,7 +306,7 @@ Channels: Prayer times (with sound), Prayer times (silent), Reminders (no sound)
 
 ### 3.13 App updates
 
-- Check for updates (manual; automatic once a day when the app opens, toggle "Check automatically").
+- Check for updates (manual; automatic once a day, toggle "Check automatically"; "Notify me" also checks in the background and notifies once per new version).
 - States: never checked, checking, up to date ("The app is up to date."), available ("Version %1$s available"), downloading (percent), ready ("Version %1$s is ready to install."), failed ("Failed. Check your internet connection and try again.").
 - Install always asks for confirmation. Privacy copy: "Checking only fetches release info from GitHub. No personal data is sent."
 - Beta toggle: "Join the beta": "Get beta versions early to try them. They may still have bugs; report them through Feedback and diagnostics."
@@ -471,7 +471,8 @@ Defaults: all reminders off.
 
 | Setting | Options |
 |---|---|
-| Check automatically | On / off (once a day when opened) |
+| Check automatically | On / off (once a day) |
+| Notify me | On / off (once for each new version) |
 | Join the beta | On / off |
 | Check for updates | Button |
 

@@ -66,6 +66,14 @@ class SettingsScreenshotTest {
         UpdatesContent(UpdateUiState(enabled = true, betaChannel = true, status = UpdateStatus.Failed(update)), UpdateActions(), versionName = "1.0.0")
     }
 
+    @Test fun updatesAutoCheckOff() = captureVariants("450-settings-updates-auto-off") {
+        UpdatesContent(UpdateUiState(enabled = true, autoCheck = false, lastCheckMillis = 1L), UpdateActions(), versionName = "1.0.0")
+    }
+
+    @Test fun updatesNotificationsBlocked() = captureVariants("451-settings-updates-blocked") {
+        UpdatesContent(UpdateUiState(enabled = true, notificationsBlocked = true, lastCheckMillis = 1L), UpdateActions(), versionName = "1.0.0")
+    }
+
     /** The groups of the reading sheet opened from the dua page, without the sheet around them. */
     @Test fun readingSettings() = captureVariants("312-settings-reading") {
         Column(Modifier.verticalScroll(rememberScrollState())) {

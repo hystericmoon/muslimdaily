@@ -94,6 +94,12 @@ import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
 import id.haho.muslimdaily.core.model.Dua
 import id.haho.muslimdaily.feature.duas.components.DuaTranslations
 import id.haho.muslimdaily.feature.duas.components.ReadingPrefs
+import id.haho.muslimdaily.feature.duas.components.previewTranslation
+import id.haho.muslimdaily.core.ui.isEnglish
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.text.withStyle
 import id.haho.design.component.HahoTextField
 
 class RoutineEditActions(
@@ -216,6 +222,7 @@ private fun EditorContent(state: RoutineEditState, actions: RoutineEditActions, 
                 count = order.size,
                 dua = dua,
                 eventLabel = labels[dua.event].orEmpty(),
+                prefs = state.prefs,
                 dragging = dragging,
                 actions = actions,
                 modifier = Modifier
@@ -284,6 +291,7 @@ private fun RoutineRow(
     count: Int,
     dua: Dua,
     eventLabel: String,
+    prefs: ReadingPrefs,
     dragging: Boolean,
     actions: RoutineEditActions,
     modifier: Modifier,
@@ -316,7 +324,7 @@ private fun RoutineRow(
             Box(handleModifier.size(HahoTheme.dimens.minTouchTarget), contentAlignment = Alignment.Center) {
                 Icon(painterResource(R.drawable.ic_drag_indicator), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            DuaSummary(index + 1, dua, eventLabel, Modifier.weight(1f).padding(vertical = HahoTheme.spacing.sm))
+            DuaSummary(index + 1, dua, eventLabel, prefs, Modifier.weight(1f).padding(vertical = HahoTheme.spacing.sm))
             // The visible alternative to dragging (WCAG 2.5.7), for anyone who can't drag.
             var menu by remember { mutableStateOf(false) }
             Box {
@@ -337,7 +345,7 @@ private fun RoutineRow(
 
 /** Number, occasion and the start of the translation: enough to tell duas apart in a list. */
 @Composable
-private fun DuaSummary(number: Int?, dua: Dua, eventLabel: String, modifier: Modifier = Modifier) {
+private fun DuaSummary(number: Int?, dua: Dua, eventLabel: String, prefs: ReadingPrefs, modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xxs)) {
         Text(
             listOfNotNull(number?.let { "$it." }, eventLabel.ifBlank { null }).joinToString(" "),
@@ -346,7 +354,10 @@ private fun DuaSummary(number: Int?, dua: Dua, eventLabel: String, modifier: Mod
         )
         // A cut preview ends at a whole word (audit M10); the Arabic fallback is cut the same way.
         WordClampedText(
-            AnnotatedString(dua.translationId.ifBlank { dua.arabic }),
+            previewTranslation(dua.translationId, dua.translationEn, prefs.translation, isEnglish)
+                // Tagged with its language, as DuaTranslations does, for TalkBack's voice.
+                ?.let { (text, lang) -> buildAnnotatedString { withStyle(SpanStyle(localeList = LocaleList(lang))) { append(text) } } }
+                ?: AnnotatedString(dua.arabic),
             style = MaterialTheme.typography.bodyMedium,
             maxLines = 2,
         )

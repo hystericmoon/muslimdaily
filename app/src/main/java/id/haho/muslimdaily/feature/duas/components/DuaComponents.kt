@@ -141,10 +141,7 @@ fun DuaTranslations(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        // The few entries with no Indonesian at any source (translation_id_from "none") show the English.
-        val showEn = dua.translationEn.isNotBlank() && (prefs.translation != TranslationMode.INDONESIAN || dua.translationId.isBlank())
-        // The few entries with no English at the source show the Indonesian rather than the Arabic alone.
-        val showId = dua.translationId.isNotBlank() && (prefs.translation != TranslationMode.ENGLISH || !showEn)
+        val (showId, showEn) = shownTranslations(dua.translationId, dua.translationEn, prefs.translation)
         if (showId) {
             // Tagged as Indonesian so TalkBack keeps the Indonesian voice in the English UI.
             WordClampedText(

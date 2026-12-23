@@ -19,6 +19,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import id.haho.muslimdaily.update.version
 import id.haho.design.theme.isDark
 import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
@@ -90,6 +92,7 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         destination.value = intent.destination()
+        if (destination.value == Destination.UPDATES) updates.openFromNotification()
     }
 
     private fun Intent.destination(): Destination? =
@@ -108,7 +111,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(restored)
         if (restored == null) {
             destination.value = intent.destination()
-            updates.autoCheck()
+            // From the update notification the App updates screen shows the result instead of a dialog.
+            if (destination.value == Destination.UPDATES) updates.openFromNotification() else updates.autoCheck()
         }
         setContent {
             val pending by destination.collectAsStateWithLifecycle()
@@ -188,6 +192,7 @@ class MainActivity : ComponentActivity() {
                     }
                     val update by updates.state.collectAsStateWithLifecycle()
                     if (update.prompt) {
+                        update.status.version?.let { version -> LaunchedEffect(version) { updates.markSeen(version) } }
                         UpdatePromptDialog(
                             state = update,
                             actions = UpdateActions(

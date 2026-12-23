@@ -7,7 +7,20 @@ import id.haho.design.glass.GlassActionButton
 import id.haho.design.glass.GlassActionState
 import id.haho.design.glass.GlassButtonKind
 import id.haho.design.glass.GlassButtonGroup
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import android.provider.Settings
 import android.text.format.DateUtils
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.draw.alpha
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import id.haho.muslimdaily.update.version
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -56,6 +69,8 @@ data class UpdateActions(
     val onInstall: () -> Unit = {},
     val onAutoCheck: (Boolean) -> Unit = {},
     val onBetaChannel: (Boolean) -> Unit = {},
+    val onNotifyUpdates: (Boolean) -> Unit = {},
+    val onFixNotifications: () -> Unit = {},
 )
 
 /** The activity-scoped updater, shared by the start-up prompt and this screen. */
@@ -68,6 +83,33 @@ fun UpdatesRoute(onBack: () -> Unit) {
     val viewModel = activityUpdateViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val activity = LocalActivity.current
+    val openNotificationSettings = {
+        context.startActivity(
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName),
+        )
+    }
+    val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        viewModel.refresh()
+        // Refused for good: Android answers without asking, so only the settings page helps.
+        if (!granted && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            activity?.shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS) == false
+        ) {
+            openNotificationSettings()
+        }
+    }
+    // As on the Reminders screen: ask for the permission, or open the system settings.
+    val fixNotifications = {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            openNotificationSettings()
+        }
+    }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
+    state.status.version?.let { version -> LaunchedEffect(version) { viewModel.markSeen(version) } }
     AdwamExpressiveScreen(title = stringResource(R.string.update_title), onBack = onBack) {
         UpdatesContent(
             state,
@@ -77,6 +119,11 @@ fun UpdatesRoute(onBack: () -> Unit) {
                 onInstall = { viewModel.installIntent()?.let(context::startActivity) },
                 onAutoCheck = viewModel::setAutoCheck,
                 onBetaChannel = viewModel::setBetaChannel,
+                onNotifyUpdates = { on ->
+                    viewModel.setNotifyUpdates(on)
+                    if (on && state.notificationsBlocked) fixNotifications()
+                },
+                onFixNotifications = fixNotifications,
             ),
         )
     }
@@ -116,6 +163,27 @@ fun UpdatesContent(state: UpdateUiState, actions: UpdateActions, versionName: St
                     onCheckedChange = actions.onAutoCheck,
                 )
             }
+            val blocked = state.autoCheck && state.notifyUpdates && state.notificationsBlocked
+            row {
+                SwitchRow(
+                    title = stringResource(R.string.update_notify),
+                    summary = stringResource(if (blocked) R.string.update_notify_blocked else R.string.update_notify_summary),
+                    checked = state.notifyUpdates,
+                    onCheckedChange = actions.onNotifyUpdates,
+                    enabled = state.autoCheck,
+                    modifier = if (state.autoCheck) Modifier else Modifier.alpha(DISABLED_ALPHA),
+                )
+            }
+            if (blocked) {
+                row {
+                    PermissionCard(
+                        stringResource(R.string.update_notify_permission),
+                        stringResource(R.string.reminders_allow),
+                        actions.onFixNotifications,
+                        inGroup = true,
+                    )
+                }
+            }
             row {
                 SwitchRow(
                     title = stringResource(R.string.update_beta),
@@ -132,6 +200,8 @@ fun UpdatesContent(state: UpdateUiState, actions: UpdateActions, versionName: St
         )
     }
 }
+
+private const val DISABLED_ALPHA = 0.38f
 
 @Composable
 private fun lastCheckedLabel(millis: Long): String =
