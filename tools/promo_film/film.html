@@ -77,7 +77,12 @@ function scene(s,e,o){const p=phone(o.imgs,o.time||'11.00',!!o.dark),A=(V?PV:PRE
   if(o.on)o.on(t,p)});return p}
 // a recorded screen: one frame of rec/<name> per film frame, starting at film second t0 (see capture/ZzMotionTest)
 // p: a phone, or {o,c,im}. TOP: the top colour of every frame, for the status strip above the recording (rec/top.js)
-const DEC=window.DEC=[],REC=[],rec=(p,name,t0,st)=>{const m=document.createElement('img');m.decoding='sync';if(st)m.style.cssText=st;p.c.append(m);p.im[name]=m;let cur=-1;const top=window.TOP[name],n=top.length;REC.push(t=>{if(p.o.style.visibility=='hidden'||m.style.visibility=='hidden')return;const f=Math.max(0,Math.min(n-1,Math.round((t-t0)*60)));if(p.gl)p.c.style.background=top[f];if(f==cur)return;cur=f;m.src=`rec/${name}/${String(f).padStart(3,'0')}.png`;DEC.push(m.decode())})};
+// CLEAN: the recorder's very short press leaves the dhikr card grey for one or two frames; the next clean frame is shown instead
+const CLEAN={run:{145:147,146:147,178:179,211:212}};
+const DEC=window.DEC=[],REC=[],rec=(p,name,t0,st)=>{const m=document.createElement('img');m.decoding='sync';if(st)m.style.cssText=st;p.c.append(m);p.im[name]=m;let cur=-1;const top=window.TOP[name],n=top.length;REC.push(t=>{if(p.o.style.visibility=='hidden'||m.style.visibility=='hidden')return;let f=Math.max(0,Math.min(n-1,Math.round((t-t0)*60)));if(p.gl)p.c.style.background=top[f];if(f==cur)return;cur=f;f=CLEAN[name]?.[f]??f;m.src=`rec/${name}/${String(f).padStart(3,'0')}.png`;DEC.push(m.decode())})};
+// a step of a recorded screen that changes in one frame: frame f0 is pushed out as f1 comes in, from film second a; the app's top bar and tabs (y0..y1 stay between them) do not move
+const push=(p,name,a,f0,f1,y0=144,y1=1872)=>{const d=el(p.c,'','position:absolute;left:0;bottom:0;width:900px;height:1935px;overflow:hidden;background:#f9f9f9;visibility:hidden;clip-path:inset('+y0*.9375+'px 0 '+(2064-y1)*.9375+'px 0)');const im=[f0,f1].map(f=>{const i=new Image;i.decoding='sync';i.style.cssText='position:absolute;left:0;top:0;width:900px;height:1935px';wait.push(new Promise((r,x)=>{i.onload=r;i.onerror=x}));i.src=`rec/${name}/${String(f).padStart(3,'0')}.png`;d.append(i);return i});
+ return t=>{const k=E.s(seg(t,a,a+.42)),on=k>0&&k<1&&p.o.style.visibility!='hidden';d.style.visibility=on?'visible':'hidden';im[0].style.transform=`translateX(${-900*k}px)`;im[1].style.transform=`translateX(${900-900*k}px)`}};
 // things that do not follow another phone: in at a, out at z; they stay where they are
 const fade=(t,a,z)=>[seg(t,a,a+.3)*(1-seg(t,z,z+.32)),1-(1-E.o(seg(t,a-.1,a+.7)))*.07-E.io(seg(t,z,z+.5))*.07];
 const taps=(p,ts,cx,cy)=>{const rip=el(p,'abs',`left:${cx}px;top:${cy}px;width:0;height:0`);const c=p.dark?'#81D5CE':'#1F5F5B';const r=ts.map(()=>el(rip,'abs',`width:640px;height:640px;left:-320px;top:-320px;border-radius:50%;border:10px solid ${c};transform:scale(0)`));ts.forEach(t=>snd(t,'tap'));return t=>ts.forEach((a,i)=>{const k=seg(t,a,a+.6);r[i].style.visibility=k>0&&k<1?'visible':'hidden';r[i].style.transform=`translateZ(3px) scale(${E.o(k)})`;r[i].style.opacity=(1-k)*.55})};
@@ -147,7 +152,7 @@ scene(45.1,48.6,{imgs:[],pose:'L',sc:[.94,.9],foc:[[45.1,720],[46.7,760,'l'],[47
 text([['Kumpulkan doa pilihan',V?108:98],['Urutannya bisa diatur',58,'#34435f']],45.45,48.5,{side:'R',w:730});
 // 12 memorise
 GR.push([48.65,'warm']);
-scene(48.7,54.3,{imgs:[],pose:'F',sc:[1,.88],foc:[[48.7,600],[52.7,700,'l'],[53.2,820],[54.3,850,'l']],setup:p=>{rec(p,'mem',48.3);[49.8,50.5,51.2,51.9,52.9].forEach(t=>snd(t,'tick'))}});
+scene(48.7,54.3,{imgs:[],pose:'F',sc:[1,.88],foc:[[48.7,600],[52.7,700,'l'],[53.2,820],[54.3,850,'l']],setup:p=>{rec(p,'mem',48.3);p.ps=[push(p,'mem',49.8,90,95),push(p,'mem',52.9,275,290)];[49.8,50.5,51.2,51.9,52.9].forEach(t=>snd(t,'tick'))},on:(t,p)=>p.ps.forEach(f=>f(t))});
 text([['Menghafal sedikit demi sedikit',V?108:100],['Dengarkan, ulangi, ingat, lalu cek',58,'#5b4022']],49.05,54.2,{side:'L',w:680});
 // 13 search
 GR.push([54.35,'light']);
@@ -219,7 +224,7 @@ window.draw=t=>{
  let gi=0;GR.forEach((g,i)=>{if(t>=g[0]-.22)gi=i});const k=gi?E.s(seg(t,GR[gi][0]-.22,GR[gi][0]+.3)):1,cur=GR[gi][1],prv=gi?GR[gi-1][1]:null;
  for(const n in BG){vis(BG[n],0);BG[n].style.zIndex=0}
  const put=(n,o,z)=>{if(n=='wid'){[['night',1],['day',cl((wm-330)/110)*cl((1090-wm)/90)],['dusk',cl((wm-960)/90)*cl((1190-wm)/80)]].forEach(([q,a])=>{vis(BG[q],a*o);BG[q].style.zIndex=z})}else{vis(BG[n],o);BG[n].style.zIndex=z}};
- SC.forEach(f=>f(t));REC.forEach(f=>f(t));if(prv&&prv!=cur&&k<1)put(prv,1,0);put(cur,prv==cur?1:k,1);
+ SC.forEach(f=>f(t));REC.forEach(f=>f(window.RT??t));if(prv&&prv!=cur&&k<1)put(prv,1,0);put(cur,prv==cur?1:k,1);
  for(const n in BG)BG[n].B.forEach((b,i)=>b.style.transform=`translate(${Math.sin(t*.35+i*2)*90}px,${Math.cos(t*.3+i*1.7)*60}px)`);
  const g0=GR[gi][0];[rD,rL,rN,rW,rC].forEach(r=>{r.q.setAttribute('transform',`translate(${(V?60:520)-(t-g0)*16},${V?200:-190}) scale(${3.6+(t-g0)*.02}) rotate(-14 250 250)`);r.p.forEach(x=>x.setAttribute('stroke-dashoffset',30-(t-g0)*13))});
  // logo
