@@ -1,6 +1,6 @@
 # Captions for the film
 
-Post only after 1.37.0 is released: the film shows its Ramadan screens. Each caption keeps the
+The film shows 1.38.0, which is released (23 Dec 2026). Each caption keeps the
 line about the AI voice. Every claim below is shown in the film.
 
 ## Reels, TikTok, Shorts (vertical)

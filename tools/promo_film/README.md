@@ -16,16 +16,23 @@ must be true of the released app. On-screen text says "shalat", the narrator say
 - `render.js`: `node render.js stills h 8.5 24` for checks (`contact_sheet.py h` tiles them);
   `node render.js run h 0 4 60` renders every 4th frame from 0 into `fh/`. Run four (0 to 3) at
   once per format and one format at a time (more runs out of memory). About 15 min per format.
-- Moving screens (sample, 23 Dec 2026: dzikir, counter, search, light and dark): `capture/ZzMotionTest.kt.txt`
-  drives the real app and writes one PNG per film frame to `/tmp/film/<scene>/` (~4 min, 550 MB, not
-  in git). Record first, then `ln -s /tmp/film rec` here; `rec(p,name,t0,n)` in `film.html` plays
-  them. Stop Gradle (`./gradlew --stop`) before rendering, or a render runs out of memory.
-  `RANGES=37.05-45.05,73.1-78 node render.js run v 0 4 60` renders only those seconds.
-  Only motion the app has: no lifted or invented parts in these scenes.
+- Moving screens: every app screen in the film is a recording of the real app.
+  `capture/ZzMotionTest.kt.txt` drives it (scrolls, taps, drags, the player's state) and writes one
+  PNG per film frame to `/tmp/film/<scene>/` (about 12 min, 1.2 GB, not in git). Record first, then
+  `ln -s /tmp/film rec` here and run `python3 top.py` (the top colour of each frame, for the strip
+  behind the status bar). `rec(p,name,t0)` in `film.html` plays a recording from film second t0.
+  `FILM_STEP=20` records every 20th frame for a quick look. Stop Gradle (`./gradlew --stop`) before
+  rendering, or a render runs out of memory. `RANGES=37.05-45.05,73.1-78 node render.js run v 0 4 60`
+  renders only those seconds. Still pictures: the 16 colours, the shared duas, the month poster, the
+  phone at the back of the light and dark scene, and the widget (one picture per 15 minutes of the day).
+- Changes of scene (owner, 23 Dec 2026): the phone stays in place and turns to its next angle while
+  the new screen wipes across; what does not follow another phone fades in and out where it stands.
+  Nothing flies up or in from the side. No lifted or invented parts inside a screen. Two layers of
+  Arabic are never see-through over each other: fade a group as one.
 - `sfx.py`: taps and whooshes from `snd.json` into `s2.wav`. `encode.sh`: frames to MP4.
 - `voice/`: the narrator.
 
-The captures match 1.38.0 (23 Dec 2026): "Jadwal shalat", "Susun", and the masjid art on the Ramadan
+The recordings match 1.38.0 (23 Dec 2026): "Jadwal shalat", "Susun", and the masjid art on the Ramadan
 card, the month poster and shared duas. The light and dark scene turns on the art behind the cards,
 a setting that is off by default.
 
@@ -38,7 +45,9 @@ a setting that is off by default.
 - New recording: one file, voice only, with a pause between sentences; put it in `cuts.json` with
   its new times (silences, checked with Whisper) and run `mix.py`.
 - `narration.opus` is the finished track (voice, taps and whooshes, 99.5 s); `encode.sh` puts it in
-  both films. For a new voice the picture need not be rendered again.
+  both films (`ffmpeg -i mix-final.wav -c:a libopus -b:a 256k narration.opus`). For a new voice the
+  picture need not be rendered again. When a tap in the film moves: `node render.js stills h 1` writes
+  `snd.json`, then `sfx.py`, `mix.py` (needs `librosa`).
 - Write "sholat" in the script. "Adwam" is the hard word: check it in every recording.
 - Captions must say the voice is AI ("Narasi dibuat dengan suara AI").
 - Before that the voice was "Pakde" (VoxCPM2, https://huggingface.co/openbmb/VoxCPM2, on the CPU,
