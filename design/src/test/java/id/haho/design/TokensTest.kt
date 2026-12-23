@@ -16,11 +16,11 @@ import org.junit.Test
 
 class TokensTest {
 
-    @Test fun enterStaggerCapsAtEightSiblings() {
+    @Test fun enterStaggerCapsAtTwelveSiblings() {
         assertEquals(0, Motion.enterDelayMillis(0))
-        assertEquals(40, Motion.enterDelayMillis(1))
-        assertEquals(320, Motion.enterDelayMillis(8))
-        assertEquals(320, Motion.enterDelayMillis(50))
+        assertEquals(30, Motion.enterDelayMillis(1))
+        assertEquals(360, Motion.enterDelayMillis(12))
+        assertEquals(360, Motion.enterDelayMillis(50))
         assertEquals(0, Motion.enterDelayMillis(-3))
     }
 

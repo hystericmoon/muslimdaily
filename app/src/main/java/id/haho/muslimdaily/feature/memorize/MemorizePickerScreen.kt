@@ -129,7 +129,7 @@ fun MemorizePickerContent(
                     }
                 }
                 item(key = "g:" + group.label) {
-                    ListGroup(Modifier.animateItem()) {
+                    ListGroup(Modifier.animateItem(), rise = false) {
                         group.duas.forEach { dua ->
                             custom { shape -> PickerRow(dua, prefs, shape) { onPick(dua.id) } }
                         }

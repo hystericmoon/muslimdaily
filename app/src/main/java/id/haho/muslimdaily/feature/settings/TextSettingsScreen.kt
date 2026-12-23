@@ -72,12 +72,12 @@ fun TextSettingsContent(settings: AppSettings, update: (SettingsEditor.() -> Uni
         item { TranslationGroup(settings, update) }
         item { PhraseLayoutGroup(settings, update) }
         item {
-            SettingsSection(stringResource(R.string.display_arabic_font)) {
+            SettingsSection(stringResource(R.string.display_arabic_font), rise = false) {
                 row { ArabicFontPicker(settings.arabicFont, settings.arabicScale) { f -> update { arabicFont = f } } }
             }
         }
         item {
-            SettingsSection(stringResource(R.string.display_text_size)) {
+            SettingsSection(stringResource(R.string.display_text_size), rise = false) {
                 row { TextSizeRows(settings, update) }
             }
         }

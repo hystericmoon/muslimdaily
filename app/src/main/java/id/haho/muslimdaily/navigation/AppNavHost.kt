@@ -15,6 +15,17 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import id.haho.design.theme.HahoTheme
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.IntState
+import androidx.compose.runtime.MutableIntState
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavGraphBuilder
+import id.haho.design.glass.ArrivalPage
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -58,11 +69,17 @@ import id.haho.muslimdaily.feature.salat.SalatRoute
 import id.haho.muslimdaily.feature.islamic.IslamicCalendarRoute
 
 @Composable
-fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) {
+fun AppNavHost(
+    navController: NavHostController,
+    modifier: Modifier = Modifier,
+    /** Counts tab changes; a tab's cards and times arrive again when it goes up (see [ArrivalPage]). */
+    tabArrivals: MutableIntState = rememberSaveable { mutableIntStateOf(0) },
+) {
     val back: () -> Unit = { navController.popBackStack() }
     val openSettings: () -> Unit = { navController.navigate(SettingsGraph) { launchSingleTop = true } }
     // Same navigation as tapping the Shalat tab in the dock, so the tab keeps its state.
     val openSalatTab: () -> Unit = {
+        tabArrivals.intValue++
         navController.navigate(SalatGraph) {
             popUpTo(navController.graph.findStartDestination().id) { saveState = true }
             launchSingleTop = true
@@ -80,13 +97,14 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
         )
     }
     val reduced = HahoTheme.motion.reduced
+    CompositionLocalProvider(LocalTabArrival provides tabArrivals) {
     NavHost(
         navController = navController,
         startDestination = TodayGraph,
         modifier = modifier,
         // Material shared-axis (x): the new screen fades in while drifting a short distance.
-        enterTransition = { if (reduced) EnterTransition.None else sharedAxisIn(forward = true) },
-        exitTransition = { if (reduced) ExitTransition.None else sharedAxisOut(forward = true) },
+        enterTransition = { if (reduced) EnterTransition.None else if (toTab()) tabIn() else sharedAxisIn(forward = true) },
+        exitTransition = { if (reduced) ExitTransition.None else if (toTab()) tabOut() else sharedAxisOut(forward = true) },
         popEnterTransition = { if (reduced) EnterTransition.None else sharedAxisIn(forward = false) },
         popExitTransition = { if (reduced) ExitTransition.None else sharedAxisOut(forward = false) },
         // Predictive back seeks the transition with the finger and can hold it part-way. Screens are
@@ -97,7 +115,7 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
         predictivePopExitTransition = { if (reduced) ExitTransition.None else fadeThroughOut() },
     ) {
         navigation<TodayGraph>(startDestination = TodayRoute) {
-            composable<TodayRoute> {
+            page<TodayRoute> {
                 TodayRoute(
                     onStartAdhkar = { navController.navigate(RunRoute(it)) },
                     onOpenEvent = { navController.navigate(EventRoute(it)) },
@@ -111,10 +129,10 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                     onOpenSettings = openSettings,
                 )
             }
-            composable<TodayLocationRoute> { LocationRoute(onBack = back) }
-            composable<TodayIslamicCalendarRoute> { IslamicCalendarRoute(onBack = back) }
-            composable<TodayFastingRoute> { FastingRoute(onBack = back, onOpenRamadan = { navController.navigate(TodayRamadanRoute) }) }
-            composable<TodayRamadanRoute> {
+            page<TodayLocationRoute> { LocationRoute(onBack = back) }
+            page<TodayIslamicCalendarRoute> { IslamicCalendarRoute(onBack = back) }
+            page<TodayFastingRoute> { FastingRoute(onBack = back, onOpenRamadan = { navController.navigate(TodayRamadanRoute) }) }
+            page<TodayRamadanRoute> {
                 RamadanRoute(
                     onBack = back,
                     onOpenTimetable = { navController.navigate(TodayTimetableRoute) },
@@ -122,9 +140,9 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                     onOpenGuide = { navController.navigate(TodayRamadanGuideRoute()) },
                 )
             }
-            composable<TodayRamadanGuideRoute> { category() }
-            composable<TodayTimetableRoute> { TimetableRoute(onBack = back, onOpenLocation = { navController.navigate(TodayLocationRoute) }, ramadan = true) }
-            composable<TodayPrayerSettingsRoute> {
+            page<TodayRamadanGuideRoute> { category() }
+            page<TodayTimetableRoute> { TimetableRoute(onBack = back, onOpenLocation = { navController.navigate(TodayLocationRoute) }, ramadan = true) }
+            page<TodayPrayerSettingsRoute> {
                 PrayerSettingsRoute(
                     onBack = back,
                     onOffsets = { navController.navigate(PrayerOffsetsRoute) },
@@ -133,7 +151,7 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
             }
         }
         navigation<SalatGraph>(startDestination = SalatRoute) {
-            composable<SalatRoute> {
+            page<SalatRoute> {
                 SalatRoute(
                     onOpenLocation = { navController.navigate(SalatLocationRoute) },
                     onOpenPrayerSettings = { navController.navigate(SalatPrayerSettingsRoute) },
@@ -144,8 +162,8 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                     onOpenSettings = openSettings,
                 )
             }
-            composable<FastingRoute> { FastingRoute(onBack = back, onOpenRamadan = { navController.navigate(RamadanRoute) }) }
-            composable<RamadanRoute> {
+            page<FastingRoute> { FastingRoute(onBack = back, onOpenRamadan = { navController.navigate(RamadanRoute) }) }
+            page<RamadanRoute> {
                 RamadanRoute(
                     onBack = back,
                     onOpenTimetable = { navController.navigate(RamadanTimetableRoute) },
@@ -153,23 +171,23 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                     onOpenGuide = { navController.navigate(RamadanGuideRoute()) },
                 )
             }
-            composable<RamadanGuideRoute> { category() }
-            composable<RamadanTimetableRoute> { TimetableRoute(onBack = back, onOpenLocation = { navController.navigate(SalatLocationRoute) }, ramadan = true) }
-            composable<TimetableRoute> { TimetableRoute(onBack = back, onOpenLocation = { navController.navigate(SalatLocationRoute) }) }
-            composable<QiblaRoute> { QiblaRoute(onBack = back, onOpenLocation = { navController.navigate(SalatLocationRoute) }) }
-            composable<SalatLocationRoute> { LocationRoute(onBack = back) }
-            composable<SalatPrayerSettingsRoute> {
+            page<RamadanGuideRoute> { category() }
+            page<RamadanTimetableRoute> { TimetableRoute(onBack = back, onOpenLocation = { navController.navigate(SalatLocationRoute) }, ramadan = true) }
+            page<TimetableRoute> { TimetableRoute(onBack = back, onOpenLocation = { navController.navigate(SalatLocationRoute) }) }
+            page<QiblaRoute> { QiblaRoute(onBack = back, onOpenLocation = { navController.navigate(SalatLocationRoute) }) }
+            page<SalatLocationRoute> { LocationRoute(onBack = back) }
+            page<SalatPrayerSettingsRoute> {
                 PrayerSettingsRoute(
                     onBack = back,
                     onOffsets = { navController.navigate(PrayerOffsetsRoute) },
                     onIqamah = { navController.navigate(IqamahRoute) },
                 )
             }
-            composable<MosquesRoute> { NearbyMosqueRoute(onBack = back) }
-            composable<IslamicCalendarRoute> { IslamicCalendarRoute(onBack = back) }
+            page<MosquesRoute> { NearbyMosqueRoute(onBack = back) }
+            page<IslamicCalendarRoute> { IslamicCalendarRoute(onBack = back) }
         }
         navigation<DuasGraph>(startDestination = DuaLibraryRoute) {
-            composable<DuaLibraryRoute> {
+            page<DuaLibraryRoute> {
                 DuaLibraryRoute(
                     onOpenEvent = { navController.navigate(EventRoute(it)) },
                     onOpenCategory = { navController.navigate(CategoryRoute(it)) },
@@ -182,12 +200,12 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                     onOpenSettings = openSettings,
                 )
             }
-            composable<RoutineEditRoute> { RoutineEditRoute(onBack = back) }
-            composable<SearchRoute> {
+            page<RoutineEditRoute> { RoutineEditRoute(onBack = back) }
+            page<SearchRoute> {
                 SearchRoute(onBack = back, onOpenDua = { navController.navigate(DuaDetailRoute(it)) })
             }
-            composable<CategoryRoute> { category() }
-            composable<EventRoute> {
+            page<CategoryRoute> { category() }
+            page<EventRoute> {
                 EventRoute(
                     onBack = back,
                     onOpenDua = { navController.navigate(DuaDetailRoute(it)) },
@@ -204,10 +222,10 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                 )
             }
             composable<RunRoute> { RunRoute(onClose = back) }
-            composable<DhikrRoute> { DhikrRoute(onBack = back) }
+            page<DhikrRoute> { DhikrRoute(onBack = back) }
         }
         navigation<MemorizeGraph>(startDestination = MemorizeHomeRoute) {
-            composable<MemorizeHomeRoute> {
+            page<MemorizeHomeRoute> {
                 MemorizeHomeRoute(
                     onOpen = { id, fromReview -> navController.navigate(MemorizeSessionRoute(id, fromReview)) },
                     onListenOnly = { navController.navigate(ListenOnlyRoute(it)) },
@@ -215,7 +233,7 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                     onOpenSettings = openSettings,
                 )
             }
-            composable<MemorizePickerRoute> {
+            page<MemorizePickerRoute> {
                 MemorizePickerRoute(onBack = back, onPick = {
                     navController.navigate(MemorizeSessionRoute(it)) { popUpTo<MemorizeHomeRoute>() }
                 })
@@ -230,7 +248,7 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
             composable<ListenOnlyRoute> { ListenOnlyRoute(onClose = back) }
         }
         navigation<SettingsGraph>(startDestination = SettingsHomeRoute) {
-            composable<SettingsHomeRoute> {
+            page<SettingsHomeRoute> {
                 SettingsHomeRoute(
                     onBack = back,
                     destinations = SettingsDestinations(
@@ -249,30 +267,53 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                     ),
                 )
             }
-            composable<PrayerSettingsRoute> {
+            page<PrayerSettingsRoute> {
                 PrayerSettingsRoute(
                     onBack = back,
                     onOffsets = { navController.navigate(PrayerOffsetsRoute) },
                     onIqamah = { navController.navigate(IqamahRoute) },
                 )
             }
-            composable<PrayerOffsetsRoute> { PrayerOffsetsRoute(onBack = back) }
-            composable<IqamahRoute> { IqamahRoute(onBack = back) }
-            composable<LocationRoute> { LocationRoute(onBack = back) }
-            composable<MySetsDataRoute> { MySetsDataRoute(onBack = back) }
-            composable<AudioSettingsRoute> { AudioSettingsRoute(onBack = back) }
-            composable<RemindersRoute> { RemindersRoute(onBack = back) }
-            composable<TextSettingsRoute> { TextSettingsRoute(onBack = back) }
-            composable<DisplaySettingsRoute> { DisplaySettingsRoute(onBack = back, onMasjidArt = { navController.navigate(MasjidArtRoute) }) }
-            composable<MasjidArtRoute> { MasjidArtSettingsRoute(onBack = back) }
-            composable<MethodologyRoute> { MethodologyRoute(onBack = back) }
-            composable<AboutRoute> { AboutRoute(onBack = back) }
-            composable<DiagnosticsRoute> { DiagnosticsRoute(onBack = back) }
-            composable<UpdatesRoute> { UpdatesRoute(onBack = back) }
-            composable<GlassLabRoute> { GlassLabRoute(onBack = back) }
+            page<PrayerOffsetsRoute> { PrayerOffsetsRoute(onBack = back) }
+            page<IqamahRoute> { IqamahRoute(onBack = back) }
+            page<LocationRoute> { LocationRoute(onBack = back) }
+            page<MySetsDataRoute> { MySetsDataRoute(onBack = back) }
+            page<AudioSettingsRoute> { AudioSettingsRoute(onBack = back) }
+            page<RemindersRoute> { RemindersRoute(onBack = back) }
+            page<TextSettingsRoute> { TextSettingsRoute(onBack = back) }
+            page<DisplaySettingsRoute> { DisplaySettingsRoute(onBack = back, onMasjidArt = { navController.navigate(MasjidArtRoute) }) }
+            page<MasjidArtRoute> { MasjidArtSettingsRoute(onBack = back) }
+            page<MethodologyRoute> { MethodologyRoute(onBack = back) }
+            page<AboutRoute> { AboutRoute(onBack = back) }
+            page<DiagnosticsRoute> { DiagnosticsRoute(onBack = back) }
+            page<UpdatesRoute> { UpdatesRoute(onBack = back) }
+            page<GlassLabRoute> { GlassLabRoute(onBack = back) }
         }
     }
+    }
 }
+
+private val LocalTabArrival = staticCompositionLocalOf<IntState> { error("Only inside AppNavHost") }
+
+/**
+ * A destination whose cards arrive when it opens. The focus screens (run, session, listen, one dua)
+ * use plain `composable` instead: people read there, so nothing moves.
+ */
+private inline fun <reified T : Any> NavGraphBuilder.page(noinline content: @Composable () -> Unit) =
+    composable<T> { ArrivalPage(LocalTabArrival.current.intValue, content) }
+
+private val tabRoots = listOf(TodayRoute::class, SalatRoute::class, DuaLibraryRoute::class, MemorizeHomeRoute::class)
+
+/** From one tab to another: the cards bring the movement, so the page itself only fades. */
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.toTab(): Boolean =
+    tabRoots.any { targetState.destination.hasRoute(it) }
+
+private const val TAB_IN_MS = 120
+private const val TAB_OUT_MS = 90
+
+private fun tabIn(): EnterTransition = fadeIn(tween(TAB_IN_MS, easing = LinearOutSlowInEasing))
+
+private fun tabOut(): ExitTransition = fadeOut(tween(TAB_OUT_MS, easing = FastOutLinearInEasing))
 
 private const val AXIS_IN_MS = 260
 private const val AXIS_OUT_MS = 120

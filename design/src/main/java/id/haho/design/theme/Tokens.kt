@@ -89,16 +89,24 @@ data class Motion(val reduced: Boolean = false) {
     fun <T> layout(): FiniteAnimationSpec<T> =
         if (reduced) snap() else spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMediumLow)
 
-    /** Elements entering the screen for the first time (staggered by [index], capped at 8). */
+    /** Cards entering when a page opens (staggered by [index], capped at 12); see `ArrivalPage`. */
     fun <T> enter(index: Int = 0): FiniteAnimationSpec<T> =
-        if (reduced) snap() else tween(320, delayMillis = enterDelayMillis(index), easing = EaseOutCubic)
+        if (reduced) snap() else tween(ENTER_MILLIS, delayMillis = enterDelayMillis(index), easing = EaseOutCubic)
 
     companion object {
         /** Stagger between siblings entering together. */
-        const val STAGGER_MILLIS = 40
+        const val STAGGER_MILLIS = 30
 
-        /** Delay for the [index]th sibling; later siblings share the 8th slot. */
-        fun enterDelayMillis(index: Int): Int = index.coerceIn(0, 8) * STAGGER_MILLIS
+        /** One card's rise and fade when its page opens. */
+        const val ENTER_MILLIS = 280
+
+        /** One digit sliding into place, the step to the next digit, and the wait after its card starts. */
+        const val DIGIT_MILLIS = 300
+        const val DIGIT_STAGGER_MILLIS = 22
+        const val DIGIT_START_MILLIS = 50
+
+        /** Delay for the [index]th sibling; later siblings (below the fold) share the 12th slot. */
+        fun enterDelayMillis(index: Int): Int = index.coerceIn(0, 12) * STAGGER_MILLIS
     }
 }
 

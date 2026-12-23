@@ -1,5 +1,6 @@
 package id.haho.design.component
 
+import id.haho.design.glass.enterReveal
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import id.haho.design.theme.SquircleShape
@@ -107,6 +108,8 @@ class ListGroupScope internal constructor() {
 @Composable
 fun ListGroup(
     modifier: Modifier = Modifier,
+    /** False when a row holds Arabic: the card then only fades in with its page, it never moves. */
+    rise: Boolean = true,
     content: ListGroupScope.() -> Unit,
 ) {
     val scope = ListGroupScope().apply(content)
@@ -115,7 +118,7 @@ fun ListGroup(
     // and one shadow to draw instead of one per row. Rows get the shape of their place for the press ripple.
     val container = MaterialTheme.colorScheme.surfaceContainer
     val shape = SquircleShape(ListGroupDefaults.OuterCorner)
-    Column(modifier.fillMaxWidth().glassCardSurface(shape, container).background(glassCardContainer(container), shape).padding(vertical = ListGroupDefaults.GroupPadding)) {
+    Column(modifier.fillMaxWidth().enterReveal(rise).glassCardSurface(shape, container).background(glassCardContainer(container), shape).padding(vertical = ListGroupDefaults.GroupPadding)) {
         CompositionLocalProvider(LocalInGroupCard provides true) {
             // Each row sits RowInset in from the card's sides with all corners round, so a selected or
             // pressed row reads as a pill inside the card (owner, 11 Dec 2026).

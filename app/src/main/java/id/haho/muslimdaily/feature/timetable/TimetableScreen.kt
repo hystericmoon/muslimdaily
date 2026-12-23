@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.timetable
 
+import id.haho.design.glass.enterReveal
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.draw.drawBehind
@@ -258,19 +259,19 @@ fun TimetableContent(
                 selected = state.mode,
                 onSelect = onMode,
                 label = { if (it == TimetableMode.MONTH) month else ramadan },
-                modifier = Modifier.padding(horizontal = gutter),
+                modifier = Modifier.padding(horizontal = gutter).enterReveal(),
             )
         }
-        item { PeriodHeader(state, onPrevious, onNext, Modifier.padding(horizontal = gutter)) }
+        item { PeriodHeader(state, onPrevious, onNext, Modifier.padding(horizontal = gutter).enterReveal()) }
         item(key = TABLE_KEY) {
             // Opaque: the sticky date column hides the times scrolling under it.
-            WaslCard(Modifier.fillMaxWidth().padding(horizontal = gutter), glass = false) {
+            WaslCard(Modifier.fillMaxWidth().padding(horizontal = gutter).enterReveal(), glass = false) {
                 // Inset, so today's rounded band sits inside the card instead of on its edges.
                 TimetableTable(state, time, widths, scroll, Modifier.padding(horizontal = HahoTheme.spacing.sm, vertical = HahoTheme.spacing.sm))
             }
         }
         item {
-            Column(Modifier.padding(horizontal = gutter), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+            Column(Modifier.padding(horizontal = gutter).enterReveal(), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
                 InfoNote(stringResource(R.string.timetable_basis, state.place, stringResource(state.methodRes)))
                 if (state.mode == TimetableMode.RAMADAN) {
                     val awaited = state.rows.any { it.awaited }

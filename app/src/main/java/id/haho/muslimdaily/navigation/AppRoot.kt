@@ -21,6 +21,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -98,7 +100,10 @@ fun AppRoot(
     val tabs = TopLevelDestination.entries
     val items = dockItems(reviewDueCount)
     val selectedIndex = tabs.indexOfFirst { item -> destination?.hierarchy?.any { it.hasRoute(item.graph::class) } == true }
+    val tabArrivals = rememberSaveable { mutableIntStateOf(0) }
     val onSelect: (Int) -> Unit = { index ->
+        // A tap on the open tab moves nothing; any other tab arrives anew.
+        if (index != selectedIndex) tabArrivals.intValue++
         // Settings opened from a gear sits on top of the tab it came from: close it first, so it
         // is not saved with that tab and restored with it later.
         if (destination?.hierarchy?.any { it.hasRoute(SettingsGraph::class) } == true) {
@@ -148,6 +153,7 @@ fun AppRoot(
                 ) {
                     AppNavHost(
                         navController = navController,
+                        tabArrivals = tabArrivals,
                         modifier = Modifier
                             .fillMaxSize()
                             .then(if (side && !immersive) Modifier.padding(start = DockDefaults.startCover(systemStart)) else Modifier),

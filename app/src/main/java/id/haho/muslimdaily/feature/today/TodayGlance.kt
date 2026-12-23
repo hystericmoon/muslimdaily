@@ -82,51 +82,51 @@ internal fun LazyListScope.glanceItems(
     val ramadan = data.ramadan
     if (ramadan == null) {
         item(key = "dates") {
-            DateIsland(data, actions.onOpenCalendar, card.enterReveal(0).focusRequester(headerFocus).focusable())
+            DateIsland(data, actions.onOpenCalendar, card.enterReveal().focusRequester(headerFocus).focusable())
         }
     } else {
         // In Ramadan sahur and iftar come first; the date becomes one line above them.
         item(key = "dates") {
             val line = Modifier.focusRequester(headerFocus).focusable()
             if (overArt) {
-                GlassCard(card.fillMaxWidth()) { RamadanDateLine(data, actions.onOpenCalendar, line.padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.sm)) }
+                GlassCard(card.fillMaxWidth().enterReveal()) { RamadanDateLine(data, actions.onOpenCalendar, line.padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.sm)) }
             } else {
-                RamadanDateLine(data, actions.onOpenCalendar, card.then(line))
+                RamadanDateLine(data, actions.onOpenCalendar, card.enterReveal().then(line))
             }
         }
-        item(key = "ramadan") { RamadanHero(ramadan, data, card.enterReveal(0)) }
+        item(key = "ramadan") { RamadanHero(ramadan, data, card.enterReveal()) }
         if (ramadan.awaited) data.hijriCheck?.let { c ->
-            item(key = "hijri") { HijriCheckCard(c, actions.onAnswerHijri, card.enterReveal(0)) }
+            item(key = "hijri") { HijriCheckCard(c, actions.onAnswerHijri, card.enterReveal()) }
         }
         item(key = "ramadan-line") {
-            RamadanDayLine(ramadan, data, { actions.onOpenEvent("iftar") }, card.enterReveal(0))
+            RamadanDayLine(ramadan, data, { actions.onOpenEvent("iftar") }, card.enterReveal())
         }
         ramadan.lastNight?.let { night ->
             item(key = "last-nights") {
                 // The running last third has its own card further down when no dzikir shows.
                 val shownBelow = data.adhkar == null && data.lastThird?.let { data.now >= it.start && data.now < it.end } == true
-                LastNightsCard(ramadan, night, data, !shownBelow, card.enterReveal(0))
+                LastNightsCard(ramadan, night, data, !shownBelow, card.enterReveal())
             }
         }
     }
     item(key = "now-next") {
         IslandPair(
-            card.enterReveal(0),
-            first = { NowIsland(data, it) },
-            second = { NextIsland(data, actions.onOpenSchedule, it, emphasized = ramadan == null) },
+            card,
+            first = { NowIsland(data, it.enterReveal()) },
+            second = { NextIsland(data, actions.onOpenSchedule, it.enterReveal(), emphasized = ramadan == null) },
         )
     }
     if (ramadan == null && data.lastIftar) {
-        item(key = "last-iftar") { LastIftarRow({ actions.onOpenEvent("iftar") }, card.enterReveal(1)) }
+        item(key = "last-iftar") { LastIftarRow({ actions.onOpenEvent("iftar") }, card.enterReveal()) }
     }
     data.eid?.let { eid ->
-        item(key = "eid") { EidCard(eid, data, { actions.onOpenEvent("ramadan_eid") }, card.enterReveal(1)) }
+        item(key = "eid") { EidCard(eid, data, { actions.onOpenEvent("ramadan_eid") }, card.enterReveal()) }
     }
     data.guide?.takeIf { it.moment == data.moment }?.let { guide ->
-        item(key = "ramadan-moment") { RamadanMomentCard(guide, { actions.onOpenEvent(guide.moment.eventId) }, card.enterReveal(1)) }
+        item(key = "ramadan-moment") { RamadanMomentCard(guide, { actions.onOpenEvent(guide.moment.eventId) }, card.enterReveal()) }
     }
     if (ramadan != null) {
-        item(key = "ramadan-page") { RamadanPageRow(actions.onOpenRamadan, card.enterReveal(1)) }
+        item(key = "ramadan-page") { RamadanPageRow(actions.onOpenRamadan, card.enterReveal()) }
     }
     if (data.zakat) {
         item(key = "zakat") {
@@ -134,7 +134,7 @@ internal fun LazyListScope.glanceItems(
                 stringResource(R.string.zakat_row),
                 stringResource(R.string.zakat_row_summary),
                 { actions.onOpenEvent("ramadan_zakat") },
-                card.enterReveal(1),
+                card.enterReveal(),
             )
         }
     }
@@ -144,39 +144,39 @@ internal fun LazyListScope.glanceItems(
                 stringResource(R.string.after_ramadan_title),
                 stringResource(R.string.after_ramadan_summary),
                 actions.onOpenRamadan,
-                card.enterReveal(1),
+                card.enterReveal(),
             )
         }
     }
     data.countdown?.let { c ->
-        item(key = "ramadan-countdown") { RamadanCountdownRow(c, actions.onOpenRamadan, card.enterReveal(1)) }
+        item(key = "ramadan-countdown") { RamadanCountdownRow(c, actions.onOpenRamadan, card.enterReveal()) }
     }
     if (data.prohibited.isNotEmpty()) {
-        item(key = "prohibited") { ProhibitedNowStrip(data, card.enterReveal(1)) }
+        item(key = "prohibited") { ProhibitedNowStrip(data, card.enterReveal()) }
     }
     data.adhkar?.let { adhkar ->
-        item(key = "adhkar") { AdhkarCardView(adhkar, data, actions, card.enterReveal(1)) }
+        item(key = "adhkar") { AdhkarCardView(adhkar, data, actions, card.enterReveal()) }
     }
     if (data.adhkar == null && data.lastThird?.let { data.now >= it.start && data.now < it.end } == true) {
-        item(key = "last-third") { LastThirdNowCard(data, card.enterReveal(1)) }
+        item(key = "last-third") { LastThirdNowCard(data, card.enterReveal()) }
     }
     data.fasting?.let { fasting ->
-        item(key = "fasting") { FastingRow(fasting, actions.onOpenFasting, card.enterReveal(1)) }
+        item(key = "fasting") { FastingRow(fasting, actions.onOpenFasting, card.enterReveal()) }
     }
     if (ramadan?.awaited != true) data.hijriCheck?.let { c ->
-        item(key = "hijri") { HijriCheckCard(c, actions.onAnswerHijri, card.enterReveal(1)) }
+        item(key = "hijri") { HijriCheckCard(c, actions.onAnswerHijri, card.enterReveal()) }
     }
     data.travelSuggestionKm?.let { km ->
-        item(key = "travel") { TravelSuggestion(km, data.locationName, actions, card) }
+        item(key = "travel") { TravelSuggestion(km, data.locationName, actions, card.enterReveal()) }
     }
     if (widgetAlarmNote) {
-        item(key = "widget-alarms") { WidgetAlarmNote(actions, card) }
+        item(key = "widget-alarms") { WidgetAlarmNote(actions, card.enterReveal()) }
     }
     if (routines.isNotEmpty()) {
         item(key = "routines") {
             Column {
                 if (overArt) {
-                    GlassCard(card.padding(top = HahoTheme.spacing.md, bottom = HahoTheme.spacing.sm)) {
+                    GlassCard(card.enterReveal().padding(top = HahoTheme.spacing.md, bottom = HahoTheme.spacing.sm)) {
                         Text(
                             stringResource(R.string.today_routines),
                             Modifier.padding(horizontal = HahoTheme.spacing.lg, vertical = HahoTheme.spacing.sm).semantics { heading() },
@@ -192,7 +192,7 @@ internal fun LazyListScope.glanceItems(
                     onEdit = {},
                     onNew = {},
                     compact = true,
-                    modifier = Modifier.padding(horizontal = gutter).enterReveal(1),
+                    modifier = Modifier.padding(horizontal = gutter).enterReveal(),
                 )
             }
         }
@@ -249,13 +249,13 @@ internal fun LazyListScope.scheduleItems(
             data = data,
             onOpenPrayer = onOpenPrayer,
             onToggle = actions.onToggle,
-            modifier = Modifier.padding(horizontal = HahoTheme.spacing.xs).enterReveal(2),
+            modifier = Modifier.padding(horizontal = HahoTheme.spacing.xs),
         )
     }
     item(key = "private-note") {
         InfoNote(
             stringResource(R.string.today_private_note),
-            Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm),
+            Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm).enterReveal(),
             icon = R.drawable.ic_lock,
         )
     }

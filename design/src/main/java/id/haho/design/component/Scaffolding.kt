@@ -102,12 +102,12 @@ fun SectionHeader(
         )
     }
     if (trailing != null && LocalDensity.current.fontScale >= 1.5f) {
-        Column(modifier.fillMaxWidth().padding(padding)) {
+        Column(modifier.fillMaxWidth().enterReveal().padding(padding)) {
             title(Modifier)
             Row(verticalAlignment = Alignment.CenterVertically) { trailing() }
         }
     } else {
-        Row(modifier.fillMaxWidth().padding(padding), verticalAlignment = Alignment.CenterVertically) {
+        Row(modifier.fillMaxWidth().enterReveal().padding(padding), verticalAlignment = Alignment.CenterVertically) {
             title(Modifier.weight(1f))
             trailing?.invoke(this)
         }

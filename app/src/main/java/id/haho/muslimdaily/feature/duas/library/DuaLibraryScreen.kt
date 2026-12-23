@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.duas.library
 
+import id.haho.design.glass.ArrivingText
 import id.haho.muslimdaily.feature.duas.category.eventCountLabel
 import id.haho.muslimdaily.feature.duas.category.topicCountLabel
 import id.haho.design.glass.dockBottom
@@ -329,10 +330,10 @@ fun DuaLibraryContent(
         // and scrolls with the page; outside the list it slid under the status bar.
         val header = @Composable { modifier: Modifier ->
             Column(modifier, verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md)) {
-                if (onSearch != null) WaslSearchButton(stringResource(R.string.search_hint), onSearch)
+                if (onSearch != null) WaslSearchButton(stringResource(R.string.search_hint), onSearch, Modifier.enterReveal())
                 if (nowCard != null) NowSection(nowCard, onOpen = { onOpenEvent(nowCard.event.id) }, onStart = { onStartEvent(nowCard.event.id) })
                 // The counter tile is hidden for now (TasbihTileRow / TasbihTile, route and data stay).
-                if (routines != null) LibraryTabs(tab, onTab)
+                if (routines != null) LibraryTabs(tab, onTab, Modifier.enterReveal())
             }
         }
         if (routines != null && tab == LibraryTab.MINE) {
@@ -369,7 +370,8 @@ private fun TasbihTile(onClick: () -> Unit, modifier: Modifier = Modifier) {
 /** "Sekarang" over the card for the time of day. */
 @Composable
 private fun NowSection(card: NowCardState, onOpen: () -> Unit, onStart: () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+    // Fades only: the card shows a line of Arabic.
+    Column(Modifier.enterReveal(rise = false), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
         Text(
             stringResource(R.string.library_now),
             style = MaterialTheme.typography.labelLarge,
@@ -428,7 +430,7 @@ private fun NowCard(card: NowCardState, onOpen: () -> Unit, onStart: () -> Unit)
                 Box(
                     modifier.heightIn(min = HahoTheme.dimens.minTouchTarget).clickable(onClick = onOpen).clearAndSetSemantics {},
                     contentAlignment = Alignment.CenterStart,
-                ) { Text(count, style = MaterialTheme.typography.bodyMedium) }
+                ) { ArrivingText(count, style = MaterialTheme.typography.bodyMedium) }
             }
             val start = @Composable {
                 GlassButton(onClick = onStart, modifier = Modifier.heightIn(min = HahoTheme.dimens.minTouchTarget)) {
@@ -499,23 +501,23 @@ private fun MyRoutines(
         item(key = "header") { header(gutter) }
         if (routines.isEmpty()) {
             item(key = "empty") {
-                Column(gutter, verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
+                Column(gutter.enterReveal(), verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.sm)) {
                     RoutinesCard(routines = routines, onStart = actions.onStart, onEdit = actions.onEdit, onNew = actions.onNew)
                     GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = onBrowse) { Text(stringResource(R.string.library_browse_all)) }
                 }
             }
         } else {
-            itemsIndexed(routines, key = { _, r -> r.id }, contentType = { _, _ -> "routine-card" }) { index, r ->
+            itemsIndexed(routines, key = { _, r -> r.id }, contentType = { _, _ -> "routine-card" }) { _, r ->
                 RoutineCard(
                     routine = r,
                     previews = previews,
                     onStart = { actions.onStart(r) },
                     onEdit = { actions.onEdit(r) },
-                    modifier = gutter.enterReveal(index),
+                    modifier = gutter.enterReveal(rise = false),
                 )
             }
             item(key = "new") {
-                GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = actions.onNew, modifier = Modifier.padding(horizontal = HahoTheme.spacing.sm)) {
+                GlassOutlinedButton(contentPadding = ButtonDefaults.TextButtonContentPadding, onClick = actions.onNew, modifier = Modifier.padding(horizontal = HahoTheme.spacing.sm).enterReveal()) {
                     Icon(painterResource(R.drawable.ic_add), null, Modifier.size(HahoTheme.dimens.smallIcon))
                     Spacer(Modifier.width(HahoTheme.spacing.sm))
                     Text(stringResource(R.string.routine_new))
@@ -553,7 +555,7 @@ private fun CategoryGrid(categories: List<DuaCategory>, onOpen: (String) -> Unit
                 Modifier.fillMaxWidth().height(IntrinsicSize.Max),
                 horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
             ) {
-                row.forEach { tile -> tile(Modifier.weight(1f).fillMaxHeight()) }
+                row.forEach { tile -> tile(Modifier.weight(1f).fillMaxHeight().enterReveal()) }
                 repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
@@ -594,7 +596,7 @@ private fun LibraryTile(@DrawableRes icon: Int, title: String, meta: String, onC
             IconTile(icon)
             Column(verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xxs)) {
                 Text(title, style = MaterialTheme.typography.titleSmall)
-                Text(meta, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                ArrivingText(meta, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

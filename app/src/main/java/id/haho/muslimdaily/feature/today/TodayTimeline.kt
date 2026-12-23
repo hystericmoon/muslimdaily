@@ -1,5 +1,7 @@
 package id.haho.muslimdaily.feature.today
 
+import id.haho.design.glass.ArrivingText
+import id.haho.design.glass.enterReveal
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.BasicText
@@ -98,6 +100,7 @@ internal fun TodayTimeline(
     Column(
         modifier
             .fillMaxWidth()
+            .enterReveal(rise = false, joined = true)
             .drawBehind {
                 // One rail behind all the nodes, from the first node to the last.
                 drawLine(rail, Offset(RailX.toPx(), 24.dp.toPx()), Offset(RailX.toPx(), size.height - 28.dp.toPx()), 2.dp.toPx())
@@ -172,7 +175,8 @@ private fun TimelineRow(kind: NodeKind, modifier: Modifier = Modifier, content: 
     val muted = colors.onSurfaceVariant
     val page = colors.background
     val tint = colors.error.copy(alpha = 0.7f)
-    Row(modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(end = HahoTheme.spacing.sm)) {
+    // Row by row when the page opens; a forbidden time only fades (its range must not draw the eye).
+    Row(modifier.fillMaxWidth().enterReveal(rise = kind != NodeKind.Forbidden).height(IntrinsicSize.Min).padding(end = HahoTheme.spacing.sm)) {
         Box(
             Modifier
                 .width(NodeColumn)
@@ -270,9 +274,9 @@ private fun PrayerLine(row: PrayerRow, data: TodayData, onOpenPrayer: (PrayerTim
                         }
                     }
                     PrayerMeta(row, data)
-                    if (stacked) Text(time.format(row.time, data.zone), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = textColor)
+                    if (stacked) ArrivingText(time.format(row.time, data.zone), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = textColor)
                 }
-                if (!stacked) Text(time.format(row.time, data.zone), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = textColor)
+                if (!stacked) ArrivingText(time.format(row.time, data.zone), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = textColor)
             }
         }
     }

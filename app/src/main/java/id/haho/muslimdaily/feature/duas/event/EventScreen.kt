@@ -246,7 +246,7 @@ fun EventContent(
                         onDismissHint = onDismissToggleHint,
                     )
                 },
-                modifier = Modifier.animateItem().enterReveal(index),
+                modifier = Modifier.animateItem().enterReveal(rise = false),
             )
         }
     }

@@ -34,10 +34,12 @@ internal fun SettingsSection(
     title: String?,
     modifier: Modifier = Modifier,
     titleModifier: Modifier = Modifier,
+    /** False when a row shows Arabic, see [ListGroup]. */
+    rise: Boolean = true,
     content: ListGroupScope.() -> Unit,
 ) {
     Column(modifier) {
         if (title != null) SectionHeader(title, titleModifier = titleModifier)
-        ListGroup(Modifier.padding(horizontal = HahoTheme.dimens.screenGutter), content)
+        ListGroup(Modifier.padding(horizontal = HahoTheme.dimens.screenGutter), rise, content)
     }
 }

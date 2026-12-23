@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.memorize
 
+import id.haho.design.glass.ArrivingText
 import id.haho.design.glass.dockBottom
 import id.haho.design.glass.headerTop
 import id.haho.design.component.isLargeFontScale
@@ -217,7 +218,7 @@ fun MemorizeHomeContent(
         contentPadding = PaddingValues(top = headerTop(), start = HahoTheme.dimens.screenGutter, end = HahoTheme.dimens.screenGutter, bottom = dockBottom() + HahoTheme.spacing.xxxl * 2),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
-        item(key = "queue") { Box(Modifier.enterReveal(0)) { ContinueCard(state, onOpen) } }
+        item(key = "queue") { Box(Modifier.enterReveal()) { ContinueCard(state, onOpen) } }
         if (state.entries.isEmpty()) {
             item(key = "empty") {
                 EmptyState(
@@ -230,7 +231,7 @@ fun MemorizeHomeContent(
             item(key = "header") {
                 // Title left, count right; the count drops under the title when the text is large.
                 FlowRow(
-                    Modifier.fillMaxWidth().padding(horizontal = HahoTheme.spacing.xs).padding(top = HahoTheme.spacing.md),
+                    Modifier.fillMaxWidth().enterReveal().padding(horizontal = HahoTheme.spacing.xs).padding(top = HahoTheme.spacing.md),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs),
                     itemVerticalAlignment = Alignment.CenterVertically,
@@ -240,7 +241,7 @@ fun MemorizeHomeContent(
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.semantics { heading() },
                     )
-                    Text(
+                    ArrivingText(
                         pluralStringResource(R.plurals.duas_in_event, state.entries.size, state.entries.size),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -248,7 +249,7 @@ fun MemorizeHomeContent(
                 }
             }
             item(key = "rows") {
-                ListGroup {
+                ListGroup(rise = false) {
                     state.sorted.forEach { entry ->
                         custom { shape -> HifzRow(entry, shape) { sheetFor = entry } }
                     }
@@ -256,14 +257,14 @@ fun MemorizeHomeContent(
             }
         }
         item(key = "add") {
-            GlassButtonGroup(vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Tonal) {
+            GlassButtonGroup(Modifier.enterReveal(), vertical = isLargeFontScale(), fill = true, kind = GlassButtonKind.Tonal) {
                 item(onClick = onPick) {
                     Icon(painterResource(R.drawable.ic_add), null, Modifier.size(HahoTheme.dimens.smallIcon))
                     Text(stringResource(R.string.memorize_add), Modifier.padding(start = HahoTheme.spacing.sm))
                 }
             }
         }
-        item(key = "note") { InfoNote(stringResource(R.string.memorize_no_streaks)) }
+        item(key = "note") { InfoNote(stringResource(R.string.memorize_no_streaks), Modifier.enterReveal()) }
     }
 }
 
@@ -285,7 +286,7 @@ private fun ContinueCard(state: MemorizeHomeState, onOpen: (String, Boolean) -> 
             } else {
                 Column(Modifier.semantics(mergeDescendants = true) {}) {
                     val due = state.dueEntries.size
-                    Text(
+                    ArrivingText(
                         if (next.due) pluralStringResource(R.plurals.memorize_review_due, due, due) else stringResource(R.string.memorize_not_started),
                         style = MaterialTheme.typography.titleLarge,
                     )

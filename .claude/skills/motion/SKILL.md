@@ -49,11 +49,30 @@ Spring.StiffnessMediumLow)`. Keep these as shared constants in one file under
    slides between prayer rows instead of jumping (one shared highlight, transform only).
 2. **Mark as read**: the check draws itself, one soft scale (1.0, 1.08, 1.0), one haptic tap.
 3. **Qibla**: damped needle; pulses once and gives one haptic when aligned, then stays still.
-4. **Screens**: tab and screen changes use a short fade plus an 8 dp slide (Standard).
+4. **Screens**: a tab change is a 120 ms fade and the page's cards bring the movement ("Numbers arrive", below); other pages keep the short sideways slide.
 5. **Empty states, onboarding**: staggered fade-in, 40 ms apart, top to bottom.
 6. **Listen and Routine**: the gold phrase highlight glides to the next phrase (scroll already follows).
 
 Status of each: `docs/handover.md`. Related decisions: `docs/roadmap-2026-11.md`.
+
+## Numbers arrive (owner, 24 Dec 2026, option B)
+
+On every tab change, and whenever a page opens, its cards rise 14 dp in order (280 ms, 30 ms apart, 12 places,
+at most 8 steps) and the big times and counts slide in digit by digit (300 ms, 22 ms apart). About
+0.6 s in all. Going back shows everything at once. Decision page:
+https://claude.ai/artifact/JbTk3D7Nv17x47YubzSMic (private). Code: `design/.../glass/Arrival.kt`.
+
+- `ArrivalPage(arrival)` wraps each destination (`page<Route>` in `AppNavHost`). `AppRoot` counts tab
+  changes; the page plays when the count differs from the one it last played. The focus screens (run,
+  session, listen, one dua) use plain `composable`: nothing moves where people recite.
+- `Modifier.enterReveal(rise)` on a card or section; the order is the order of composition, no index.
+  Put it before the glass surface. `ListGroup` and `SectionHeader` already have it.
+  **Anything holding Arabic: `rise = false`** (it only fades); same for `ListGroup` and `SettingsSection`.
+- `ArrivingText` for a time or a count, never for Arabic. Drawing only: layout and TalkBack get the plain text.
+- Rows composed later than 0.9 s (scrolling) are simply there, and so is everything with Reduce motion
+  on, in a sheet, or in a preview or screenshot test.
+
+Preview: `ARRIVAL_STRIP=<dir> ./gradlew :app:testDebugUnitTest --tests '*ArrivalStripPreviewTest' -Proborazzi.test.record=true` (never commit the images). Test: `ArrivalTest`.
 
 ## Liquid motion (1.30.0, dinggao feel)
 

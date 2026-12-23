@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.salat
 
+import id.haho.design.glass.enterReveal
 import androidx.annotation.DrawableRes
 import id.haho.design.glass.pressScale
 import id.haho.design.glass.glassButtonSurface
@@ -98,7 +99,7 @@ internal fun ToolGrid(tools: List<SalatTool>, modifier: Modifier = Modifier) {
     ) {
         tools.chunked(2).forEach { pair ->
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(gap)) {
-                pair.forEach { SalatTile(it, Modifier.weight(1f).fillMaxHeight()) }
+                pair.forEach { SalatTile(it, Modifier.weight(1f).fillMaxHeight().enterReveal()) }
             }
         }
     }
