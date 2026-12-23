@@ -120,6 +120,18 @@
         </receiver>
 
         <receiver
+            android:name=".widget.ArchWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_arch_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_arch" />
+        </receiver>
+
+        <receiver
             android:name=".widget.DayScheduleWidgetReceiver"
             android:enabled="@bool/legacy_widget_enabled"
             android:exported="true"

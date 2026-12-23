@@ -36,7 +36,7 @@ class ReminderSync @Inject constructor(
         scope.launch {
             // Everything the widgets and the lock-screen notification draw.
             settings.settings
-                .map { listOf(it.location, it.calculation, it.iqamahOffsets, it.colorTheme, it.themeMode, it.reminders.nextPrayerOngoing, it.hijri, it.widgetOpacity, it.widgetTextMode) }
+                .map { listOf(it.location, it.calculation, it.iqamahOffsets, it.colorTheme, it.themeMode, it.reminders.nextPrayerOngoing, it.hijri, it.widgetOpacity, it.widgetTextMode, it.masjidArt) }
                 .distinctUntilChanged()
                 .collect { glance.refresh() }
         }

@@ -2,6 +2,18 @@ package id.haho.muslimdaily.screenshots
 
 import id.haho.muslimdaily.data.settings.WIDGET_OPACITY_DEFAULT
 import id.haho.muslimdaily.data.settings.WidgetTextMode
+import id.haho.muslimdaily.widget.ArchWidgetContent
+import id.haho.muslimdaily.widget.ArchData
+import id.haho.muslimdaily.widget.ArchArt
+import id.haho.muslimdaily.widget.ArchArtKey
+import id.haho.muslimdaily.widget.ArchArtSize
+import id.haho.design.art.MasjidArt
+import id.haho.design.art.MasjidShape
+import id.haho.design.theme.ColorTheme
+import id.haho.design.theme.ThemeMode
+import id.haho.design.theme.colorSchemeFor
+import id.haho.muslimdaily.data.settings.MasjidArtSettings
+import androidx.compose.ui.graphics.Color
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Bitmap
@@ -73,7 +85,7 @@ class WidgetScreenshotTest {
      * [preview] renders for the widget picker instead: no wallpaper, clipped to the widget's
      * corners (Robolectric does not apply the sky's own rounding), into the app's resources.
      */
-    private suspend fun render(name: String, size: DpSize, data: WidgetData, fontScale: Float = 1f, preview: Boolean = false, locale: Locale? = null) {
+    private suspend fun render(name: String, size: DpSize, data: WidgetData, fontScale: Float = 1f, preview: Boolean = false, locale: Locale? = null, arch: Boolean = false) {
         val base = ApplicationProvider.getApplicationContext<Context>()
         Settings.System.putString(base.contentResolver, Settings.System.TIME_12_24, "24")
         val config = Configuration(base.resources.configuration).apply {
@@ -81,7 +93,7 @@ class WidgetScreenshotTest {
             locale?.let { setLocale(it) }
         }
         val context = base.createConfigurationContext(config)
-        val views = Fake { PrayerWidgetContent(data) }.compose(context, size = size)
+        val views = Fake { if (arch) ArchWidgetContent(data) else PrayerWidgetContent(data) }.compose(context, size = size)
         val density = context.resources.displayMetrics.density
         val pad = if (preview) 0 else (16 * density).toInt()
         val w = (size.width.value * density).toInt()
@@ -175,6 +187,71 @@ class WidgetScreenshotTest {
         } finally {
             Locale.setDefault(default)
         }
+    }
+
+    /** The arch widget (Lengkung): sizes, the day and night, its themes and the art's shapes. */
+    @Test
+    fun archWidgets() = runTest {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        suspend fun shot(
+            name: String,
+            w: Int,
+            h: Int,
+            time: Instant,
+            theme: ColorTheme = ColorTheme.TEAL,
+            mode: ThemeMode = ThemeMode.LIGHT,
+            shape: MasjidShape = MasjidShape.ARCH,
+            is24: Boolean = true,
+            fontScale: Float = 1f,
+            locale: Locale? = null,
+            preview: Boolean = false,
+        ) {
+            val dark = mode == ThemeMode.DARK
+            val key = ArchArtKey.of(MasjidArtSettings(shape = shape), colorSchemeFor(theme, dark), dark)
+            val art = MasjidArt.render(ArchArtSize.WIDTH, ArchArtSize.HEIGHT, key.shape, Color(key.glass), key.goldLight, key.dark)
+            val data = data(time, is24 = is24).with(ArchData(theme, mode, ArchArt(art, shape)))
+            render(name, DpSize(w.dp, h.dp), data, fontScale, preview, locale, arch = true)
+        }
+        val day = at(8, 30)
+        val night = at(21, 0)
+        for ((themeName, theme) in listOf("teal" to ColorTheme.TEAL, "mono" to ColorTheme.MONOCHROME)) {
+            for ((modeName, mode) in listOf("light" to ThemeMode.LIGHT, "dark" to ThemeMode.DARK)) {
+                if (theme == ColorTheme.TEAL) {
+                    for ((label, t) in listOf("0830" to day, "1730" to at(17, 30), "2100" to night)) shot("399-arch-4x2-$label-$themeName-$modeName", 340, 164, t, theme, mode)
+                    shot("400-arch-4x3-$modeName", 340, 252, day, theme, mode)
+                } else {
+                    shot("401-arch-4x2-0830-$themeName-$modeName", 340, 164, day, theme, mode)
+                }
+            }
+        }
+        shot("402-arch-5x2", 428, 164, day)
+        shot("403-arch-3x2", 252, 164, day)
+        shot("404-arch-2x2-day", 164, 164, day)
+        shot("404-arch-2x2-night", 164, 164, night, mode = ThemeMode.DARK)
+        shot("405-arch-2x3", 164, 252, day)
+        shot("406-arch-4x1", 340, 76, day)
+        shot("406-arch-4x1-short", 340, 56, day)
+        shot("407-arch-3x1", 252, 76, day)
+        shot("408-arch-2x1", 164, 76, day)
+        shot("409-arch-1x1", 76, 76, day)
+        shot("410-arch-1x2", 76, 164, day)
+        shot("410-arch-1x3", 76, 252, day)
+        shot("411-arch-4x2-font200", 340, 164, day, fontScale = 2f)
+        shot("411-arch-4x2-font130", 340, 164, day, fontScale = 1.3f)
+        shot("413-arch-5x3", 428, 252, night, mode = ThemeMode.DARK)
+        shot("414-arch-4x2-samsung", 352, 200, day)
+        val default = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale.ENGLISH)
+            shot("412-arch-4x2-en-12h", 340, 164, day, is24 = false, locale = Locale.ENGLISH)
+            shot("412-arch-2x2-en-12h", 164, 164, at(17, 30), is24 = false, locale = Locale.ENGLISH)
+        } finally {
+            Locale.setDefault(default)
+        }
+        for ((n, shape) in listOf(MasjidShape.STAR, MasjidShape.GATE, MasjidShape.OGEE, MasjidShape.ARCADE, MasjidShape.STRIPED).withIndex()) {
+            shot("${415 + n}-arch-4x2-${shape.name.lowercase(Locale.ROOT)}", 340, 164, day, shape = shape)
+        }
+        shot("widget_preview_arch", 340, 164, day, theme = ColorTheme.Default, preview = true)
     }
 
     /** The moon reads as a moon at every phase: no pixel of its disc is darker than the unlit colour (the card's faint lift). */
