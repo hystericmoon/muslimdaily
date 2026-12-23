@@ -41,6 +41,7 @@ Last updated: 23 Dec 2026 (1.38.0: masjid art as a background, speed button).
 
 ## Waiting on the owner
 
+- **Widget redesign (23 Dec), nothing built yet**: three options drawn on https://claude.ai/artifact/PtSbw9qvFUhiFN1PykUx6F. A: horizon arc with the next prayer in the centre; B (recommended): the masjid art as an arch the sun or moon travels around, next prayer beside it, no clock; C: the Sekarang and Berikutnya cards. All follow the app theme. Rollout recommended: a "Gaya" choice in the widget settings, placed widgets unchanged. Waiting for the owner's choice (the new settings key must go into `K.fixedNames`).
 - Promo campaign (34 posts to 5 Jan, owner posts; media on orphan branch `promo-assets`, never merge): history, "Promo campaign".
 - IslamHouse licence: reply recorded (`docs/islamhouse-licence-request.md`), credits done.
 - Oppo user's widget feedback via Diagnostics (1.5.0): no reply recorded.
