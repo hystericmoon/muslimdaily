@@ -1,17 +1,7 @@
 # Adwam film: English text
 
 The owner recorded the narration on 23 Dec 2026; the final words are in `voice/script_en.py`, not in the
-narration column below. The on-screen text is a draft: show it to the owner as stills before rendering.
-
-What the English film needs:
-- App recordings: `capture/ZzMotionTest.kt.txt` again with `en-` configs, `TranslationMode.ENGLISH` in `ReadingPrefs`,
-  `labelEn` for events and categories, English routine names (the ones the `english` test uses), "Morning adhkar", the
-  search word "sleep". Check tap positions: English text wraps differently. `/tmp/film/english` is English already.
-- Stills in `img/`: library, poster, share cards, the 16 themes, and the 68 widget pictures `w-*` (their test is
-  not in the repo, so write it again).
-- `film.html`: a language switch, status bar times as 05:10, and an Indonesian phone beside the English tablet.
-- The share card and the routine editor must show the English translation (1.40.0 work, see the handover).
-
+narration column below. The final on-screen text is the `EN` table in `film.html`; this table is the first draft.
 
 Film: 99.5 s. On-screen rows use the text's own on/off times; narration rows use the scene window from `voice/script.py`. `/` = new line.
 Slot = scene window in seconds; (ID n.n) = how long the Indonesian sentence actually takes in the recording. Word limit checked at 2.5 words/s against the ID length.

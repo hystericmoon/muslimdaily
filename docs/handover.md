@@ -7,21 +7,22 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 23 Dec 2026 (update notification, English narration, square film).
+Last updated: 23 Dec 2026 (update notification merged, square film sent, English stills sent).
 
 ## In flight
 
-- **1.39.0 is the latest release** (versionCode 85), checked by the owner on the phone. Next: **1.40.0** (update notification, English translations in shared images and the routine editor). The owner has approved the work but **not the release: ask before merging a `versionName` change**.
-- **Update notification (owner chose A for all, 23 Dec)**: silent, one tap to the update page; once per version; own switch under "Periksa otomatis", on by default. A background check must not reset the 20 h in-app check. Code: `app/.../update/`, `Notifier.kt`. Options page: https://claude.ai/artifact/RDvNeTUyJtgMhQG6avtuwg. State: code written with tests, app code read through by the main session, but the **final lint and unit test run was not finished** when the session was stopped. It is in the open PR from `claude/notion-promo-batch-1-o2p0c4`: check CI, review the new shots 450 to 454, fix what fails, then merge (no version bump in it).
+- **1.39.0 is the latest release** (versionCode 85). Next: **1.40.0** (versionCode 86): the update notification and the chosen translation in shared images and the routine editor, both on main (#478). Version and What's New text were proposed on 23 Dec: **wait for the owner's yes before merging a `versionName` change**.
+- **Update notification (owner chose A for all, 23 Dec)**: silent, one tap to the update page; once per version; own switch under "Periksa otomatis", on by default. A background check must not reset the 20 h in-app check. Code: `app/.../update/`, `Notifier.kt`.
 - **Promo film**: version 3 (vertical, widescreen, Indonesian) is final and was sent; the owner posts it with `tools/promo_film/captions.md`. Not in git: re-render with the README there. Never post the 22 Dec film. Captions keep "Narasi dibuat dengan suara AI".
-  - **Square (1080x1080)**: layout is on main and its stills were checked, but the film was never finished: render it (README, format `s`; about 1.5 hours with the blur), watch the turns, send it to the owner.
-  - **English**: the owner's narration is in git, cut, mixed and checked (`voice/narration-en.opus`; 24 lines, all fit). Ask the owner to listen for "Adwam" in the first film sent: only its vowels could be measured. Still to do, listed in `tools/promo_film/english-draft.md`: English app recordings and stills, on-screen text, then stills to the owner before the full renders.
+  - **Square (1080x1080)**: done and sent, 23 Dec.
+  - **English**: recordings, stills, on-screen text and narration are done; check stills in all formats were sent on 23 Dec. **Wait for the owner's yes**, then render with `FILM_LANG=en` (README), one format at a time. The recordings (`/tmp/film-en`) are lost with the container: record again if it is new. Ask the owner to listen for "Adwam" in the first film sent.
+  - Seen in the English app: the source line under the Eid takbir (`eid_01`) is Indonesian ("takbir sahabat Ibnu Mas'ud"); asked the owner whether to leave it.
 - **Rules that stay**: Ramadan (1 Ramadan is 8 Feb 2027 by the app's calculation; dates are labelled estimates) and the masjid art: history, "Ramadan 1.34.2 to 1.37.0", "Masjid art" and "Moved from handover, 23 Dec". Widgets: "Sekarang" is `TodayStateBuilder`'s `data.current`, never a second rule. minSdk stays 26; do not shrink audio; TalkBack low priority. The assistant checks audio itself. Glass is done (owner); no more tuning unless asked. Next free screenshot number: check `RoutineScreenshotTest`.
 
 ## Next work
 
 1. Finish and release 1.40.0, once the owner says yes (Sonnet for the release).
-2. English film (Opus: several parts; sub-agents record and build).
+2. English film: the full renders, after the owner approves the stills.
 3. Website screenshots in Indonesian: the owner runs `tools/site/capture_phone.py --package id.haho.adwam.debug` with the phone in Indonesian and sends the zip; then `tools/site/build_shots.py`, Indonesian alt text, burgundy dark dzikir banner (Sonnet).
 4. Small: remove `HandoverProvider` after the migration window. Idea: a simple sheet for adding duas (checks stay with Opus).
 

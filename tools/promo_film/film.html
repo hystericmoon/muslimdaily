@@ -19,13 +19,14 @@
 .t{font-weight:480;letter-spacing:-.022em;line-height:1.08;text-wrap:balance}
 .t span{display:inline-block;white-space:pre}
 .dof{inset:0;backdrop-filter:blur(13px)}
-</style><div id=s></div><script src=rec/top.js></script><script>
+</style><div id=s></div><script>document.write(`<script src=rec${location.hash.endsWith('-en')?'-en':''}/top.js><\/script>`)</script><script>
 // #h widescreen, #v vertical, #s square (its own layout: phone on one side, words on the other)
-const V=location.hash=='#v',SQ=location.hash=='#s',CW=V||SQ?1080:1920,CH=V?1920:1080;document.documentElement.style.setProperty('--w',CW+'px');document.documentElement.style.setProperty('--h',CH+'px');const S=document.getElementById('s'),el=(p,c,st='',h='')=>{const d=document.createElement('div');d.className=c;d.style.cssText=st;d.innerHTML=h;p.append(d);return d};
+// ...-en: the English film (recordings in rec-en/, stills in img-en/, words from EN)
+const V=location.hash[1]=='v',SQ=location.hash[1]=='s',L=location.hash.endsWith('-en')?'-en':'',CW=V||SQ?1080:1920,CH=V?1920:1080;document.documentElement.style.setProperty('--w',CW+'px');document.documentElement.style.setProperty('--h',CH+'px');const S=document.getElementById('s'),el=(p,c,st='',h='')=>{const d=document.createElement('div');d.className=c;d.style.cssText=st;d.innerHTML=h;p.append(d);return d};
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),lp=(a,b,k)=>a+(b-a)*k;
 const E={o:x=>1-(1-x)**4,i:x=>x**3,io:x=>x<.5?8*x**4:1-(-2*x+2)**4/2,s:x=>.5-Math.cos(Math.PI*x)/2,l:x=>x,b:x=>1+2.2*(x-1)**3+1.2*(x-1)**2};
 const K=(t,ks)=>{if(t<=ks[0][0])return ks[0][1];for(let i=1;i<ks.length;i++)if(t<ks[i][0])return lp(ks[i-1][1],ks[i][1],E[ks[i][2]||'io'](seg(t,ks[i-1][0],ks[i][0])));return ks.at(-1)[1]};
-const IM='img/',wait=[];const pre=n=>{const i=new Image;i.decoding='sync';wait.push(new Promise((r,x)=>{i.onload=r;i.onerror=()=>x(new Error('missing '+n))}));i.src=IM+n+'.webp';return i};
+const IM='img'+L+'/',wait=[];const pre=n=>{const i=new Image;i.decoding='sync';wait.push(new Promise((r,x)=>{i.onload=r;i.onerror=()=>x(new Error('missing '+n))}));i.src=IM+n+'.webp';return i};
 const vis=(d,o)=>{d.style.visibility=o>.002?'visible':'hidden';d.style.opacity=o};
 // ---------- grounds
 const BG={};
@@ -46,16 +47,42 @@ const rD=ribbon(BG.dark,'#1c5e59','#d9f3ef'),rL=ribbon(BG.light,'#ffffff','#ffff
 function phone(img,time,dark){const o=el(S,'w full'),q=el(o,'o'),p=el(q,'ph');p.sh=el(p,'sh',`background:url(img/${dark?'shd':'shl'}.webp) 0 0/100% 100%;transform:translateZ(-150px) translate(30px,70px)`);
  [44,34,24,14,5].forEach((z,i)=>el(p,'e',`transform:translateZ(${-z}px);background:${['#0c1110','#71807d','#71807d','#71807d','#c9d4d2'][i]}`));
  el(p,'fr');const c=el(p,'sc','background:'+(dark?'#131313':'#f9f9f9')),im=imgs=>{const i=pre(imgs);c.append(i);return i};
- const fg=dark?'#eee':'#1a1a1a';el(c,'st','color:'+fg,time+`<svg width=86 height=26 fill="${fg}"><path d="M0 22L24 0V22Z"/><rect x=38 y=2 width=44 height=20 rx=6 /></svg>`);el(c,'cam');
+ const fg=dark?'#eee':'#1a1a1a';el(c,'st','color:'+fg,(L?time.includes(':')?time.replace(':','.'):time.replace('.',':'):time)+`<svg width=86 height=26 fill="${fg}"><path d="M0 22L24 0V22Z"/><rect x=38 y=2 width=44 height=20 rx=6 /></svg>`);el(c,'cam');
  p.gl=el(p,'gl');p.o=o;p.q=q;p.im={};[].concat(img).forEach(n=>p.im[n]=im(n));p.c=c;p.dark=dark;
  p.set=(x,y,z,rx,ry,rz,sc)=>{q.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale3d(${sc},${sc},${sc})`;const g=50+ry*1.3+rx*.6+rz;p.gl.style.background=`linear-gradient(${115+rz}deg,transparent ${g-26}%,rgba(255,255,255,${dark?.09:.22}) ${g-8}%,rgba(255,255,255,${dark?.02:.06}) ${g}%,transparent ${g+.3}%)`};return p}
 
 let Q=0;const SND=[],snd=(t,k)=>SND.push([+(t+Q).toFixed(3),k]),SCP=f=>{const q=Q;SC.push(t=>f(t-q))},GRP=g=>GR.push([g[0]+Q,g[1]]);
+// ---------- the English words, by their Indonesian line
+const EN={
+'Shalat, dzikir, dan doa':'Prayer, dhikr and duas',
+'Waktu shalat':'Prayer times','Lengkap dengan iqamah':'Iqamah included',
+'Jadwal di layar utama':'Prayer times on your home screen','Lewat widget, dari Subuh sampai Isya':'With a widget, from Fajr to Isha',
+'Pengingat shalat':'Prayer reminders','Adzan dan iqamah diatur per shalat':'Adhan and iqamah, set for each prayer',
+'Jadwal sebulan':'A month of prayer times','Bisa dikirim ke grup keluarga':'Send it to the family group',
+'Arah kiblat':'Qibla direction',
+'Masjid terdekat':'Nearby mosques','75.000 masjid dan mushalla di Indonesia, tanpa internet':'75,000 mosques and musallas in Indonesia, offline',
+'300+ doa dan dzikir':'300+ duas and dhikr','Semua ada sumbernya':'Every one with its source',
+'Dengarkan bacaannya':'Listen to the recitation','Sepotong demi sepotong, dengan arti dan Latin':'Phrase by phrase, with meaning and transliteration',
+'Dzikir pagi dan petang':'Morning and evening adhkar','Ketuk layar untuk menghitung':'Tap the screen to count',
+'Penghitung dzikir':'Dhikr counter','Targetnya bisa diatur':'Set your own target',
+'Kumpulkan doa pilihan':'Gather your chosen duas','Urutannya bisa diatur':'Put them in your order',
+'Menghafal sedikit demi sedikit':'Memorize little by little','Dengarkan, ulangi, ingat, lalu cek':'Listen, repeat, recall, then check',
+'Cari doa':'Search duas','Pakai bahasa Arab, Indonesia, atau Inggris':'In Arabic, Indonesian or English',
+'Kalender puasa sunnah':'Sunnah fasting calendar','Tanggal penting Islam juga ada':'Key Islamic dates too',
+'Panduan Ramadan':'Ramadan guide','Waktu sahur dan berbuka setiap hari':'Suhur and iftar times, every day',
+'Sepuluh malam terakhir':'The last ten nights','Sampai Idulfitri':'Through to Eid al-Fitr',
+'Ada 16 warna':'16 colours',
+'Mode terang dan gelap':'Light and dark mode','Supaya tidak silau di malam hari':'Easier on the eyes at night',
+'Tampilan seperti kaca':'A glass-like look','Ikut bergerak saat digeser':'It moves as you slide',
+'Bagikan sebagai gambar':'Share as an image','Sumbernya ikut tercantum':'The source comes with it',
+'Bahasa Indonesia dan Inggris':'English and Indonesian','Di ponsel dan tablet':'On phones and tablets',
+'Gratis.':'Free.','Tanpa iklan.':'No ads.','Tidak perlu daftar.':'No sign-up.','Bisa tanpa internet.':'Works offline.',
+'Unduh untuk Android':'Download for Android','hystericmoon.github.io/muslimdaily':'hystericmoon.github.io/muslimdaily'};
 // ---------- words
 const TX=[];
 function text(lines,a,b,o={}){a+=Q;b+=Q; // o.side: L R C ; lines: [str,size,color]
- const side=V?'C':SQ&&o.sq||o.side||'C',w=V?930:SQ?(side=='C'?952:380):side=='C'?1700:o.w||740,d=el(S,'t',`width:${w}px;text-align:${side=='C'?'center':'left'};left:${side=='L'?(SQ?64:130):side=='R'?CW-w-(SQ?64:90):(CW-w)/2}px;top:${V?(o.vy??190):SQ?o.sy??(side=='C'?74:0):o.y??(side=='C'?78:0)}px;z-index:5`);if(o.parent)o.parent.append(d);
- const inner=el(d,'','');let n=0;const sp=[];lines.forEach(([str,size,col],i)=>{const l=el(inner,'',`font-size:${SQ?Math.max(i?33:58,size*(i?.66:.68)):size*(V?(i?1.04:1.0):1)}px;color:${col||'inherit'};margin-top:${i?size*.32:0}px;text-wrap:balance`);str.split(' ').forEach((x,j,A)=>{const s=document.createElement('span');s.textContent=x+(j<A.length-1?' ':'');s.style.whiteSpace='pre';l.append(s);l.append(document.createElement('wbr'));sp.push([s,n++*.07+i*.12])})});
+ const side=V?'C':SQ&&o.sq||o.side||'C',w=V?930:SQ?(side=='C'?952:L&&side=='L'&&lines[0][0]!='Waktu shalat'?425:380):side=='C'?1700:o.w||740,d=el(S,'t',`width:${w}px;text-align:${side=='C'?'center':'left'};left:${side=='L'?(SQ?64:130):side=='R'?CW-w-(SQ?64:90):(CW-w)/2}px;top:${V?(o.vy??190):SQ?o.sy??(side=='C'?74:0):o.y??(side=='C'?78:0)}px;z-index:5`);if(o.parent)o.parent.append(d);
+ const inner=el(d,'','');let n=0;const sp=[];lines.forEach(([str,size,col],i)=>{if(L&&!(str=EN[str]))throw new Error('no English for a line');const l=el(inner,'',`font-size:${SQ?Math.max(i?33:58,size*(i?.66:.68)):size*(V?(i?1.04:1.0):1)}px;color:${col||'inherit'};margin-top:${i?size*.32:0}px;text-wrap:balance`);str.split(' ').forEach((x,j,A)=>{const s=document.createElement('span');s.textContent=x+(j<A.length-1?' ':'');s.style.whiteSpace='pre';l.append(s);l.append(document.createElement('wbr'));sp.push([s,n++*.07+i*.12])})});
  if(!V&&side!='C'){d.style.top='0';d.style.height='1080px';d.style.display='grid';d.style.alignContent='center'}
  TX.push(t=>{const on=t>a-.05&&t<b+.02;d.style.visibility=on?'visible':'hidden';if(!on)return;const x=E.i(seg(t,b-.32,b));sp.forEach(([s,q])=>{const k=E.o(seg(t,a+q,a+q+.7));s.style.opacity=k*(1-x);s.style.transform=`translateY(${(1-k)*44-x*60}px)`;const f=(1-k)*10+x*8;s.style.filter=f>.1?`blur(${f}px)`:'none'})})}
 const INK2='#33524e',W='#f4f6f3';
@@ -81,9 +108,9 @@ function scene(s,e,o){const p=phone(o.imgs,o.time||'11.00',!!o.dark),A=(V?PV:SQ?
 // p: a phone, or {o,c,im}. TOP: the top colour of every frame, for the status strip above the recording (rec/top.js)
 // CLEAN: the recorder's very short press leaves the dhikr card grey for one or two frames; the next clean frame is shown instead
 const CLEAN={run:{145:147,146:147,178:179,211:212}};
-const DEC=window.DEC=[],REC=[],rec=(p,name,t0,st)=>{const m=document.createElement('img');m.decoding='sync';if(st)m.style.cssText=st;p.c.append(m);p.im[name]=m;let cur=-1;const top=window.TOP[name],n=top.length;REC.push(t=>{if(p.o.style.visibility=='hidden'||m.style.visibility=='hidden')return;let f=Math.max(0,Math.min(n-1,Math.round((t-t0)*60)));if(p.gl)p.c.style.background=top[f];if(f==cur)return;cur=f;f=CLEAN[name]?.[f]??f;m.src=`rec/${name}/${String(f).padStart(3,'0')}.png`;DEC.push(m.decode())})};
+const DEC=window.DEC=[],REC=[],rec=(p,name,t0,st)=>{const m=document.createElement('img');m.decoding='sync';if(st)m.style.cssText=st;p.c.append(m);p.im[name]=m;let cur=-1;const top=window.TOP[name],n=top.length;REC.push(t=>{if(p.o.style.visibility=='hidden'||m.style.visibility=='hidden')return;let f=Math.max(0,Math.min(n-1,Math.round((t-t0)*60)));if(p.gl)p.c.style.background=top[f];if(f==cur)return;cur=f;f=CLEAN[name]?.[f]??f;m.src=`rec${L}/${name}/${String(f).padStart(3,'0')}.png`;DEC.push(m.decode())})};
 // a step of a recorded screen that changes in one frame: frame f0 is pushed out as f1 comes in, from film second a; the app's top bar and tabs (y0..y1 stay between them) do not move
-const push=(p,name,a,f0,f1,y0=144,y1=1872)=>{const d=el(p.c,'','position:absolute;left:0;bottom:0;width:900px;height:1935px;overflow:hidden;background:#f9f9f9;visibility:hidden;clip-path:inset('+y0*.9375+'px 0 '+(2064-y1)*.9375+'px 0)');const im=[f0,f1].map(f=>{const i=new Image;i.decoding='sync';i.style.cssText='position:absolute;left:0;top:0;width:900px;height:1935px';wait.push(new Promise((r,x)=>{i.onload=r;i.onerror=x}));i.src=`rec/${name}/${String(f).padStart(3,'0')}.png`;d.append(i);return i});
+const push=(p,name,a,f0,f1,y0=144,y1=1872)=>{const d=el(p.c,'','position:absolute;left:0;bottom:0;width:900px;height:1935px;overflow:hidden;background:#f9f9f9;visibility:hidden;clip-path:inset('+y0*.9375+'px 0 '+(2064-y1)*.9375+'px 0)');const im=[f0,f1].map(f=>{const i=new Image;i.decoding='sync';i.style.cssText='position:absolute;left:0;top:0;width:900px;height:1935px';wait.push(new Promise((r,x)=>{i.onload=r;i.onerror=x}));i.src=`rec${L}/${name}/${String(f).padStart(3,'0')}.png`;d.append(i);return i});
  return t=>{const k=E.s(seg(t,a,a+.42)),on=k>0&&k<1&&p.o.style.visibility!='hidden';d.style.visibility=on?'visible':'hidden';im[0].style.transform=`translateX(${-900*k}px)`;im[1].style.transform=`translateX(${900-900*k}px)`}};
 // things that do not follow another phone: in at a, out at z; they stay where they are
 const fade=(t,a,z)=>[seg(t,a,a+.3)*(1-seg(t,z,z+.32)),1-(1-E.o(seg(t,a-.1,a+.7)))*.07-E.io(seg(t,z,z+.5))*.07];
@@ -202,7 +229,7 @@ text([['Tampilan seperti kaca',V?112:104],['Ikut bergerak saat digeser',V?56:56,
 Q=9.45;
 // 17 share cards
 GRP([73.35,'warm']);snd(73.1,'wh');snd(73.9,'tick');snd(74.15,'tick');
-const CO=el(S,'w full'),CQ=['share-teal','share-rose'].map(n=>{const q=el(CO,'o'),w=V?720:SQ?420:570,h=w*1549/1080,i=pre(n);i.style.cssText=`position:absolute;width:${w}px;height:${h}px;left:${-w/2}px;top:${-h/2}px;border-radius:40px;box-shadow:0 50px 110px rgba(80,50,20,.34)`;q.append(i);return q});
+const CO=el(S,'w full'),CQ=['share-teal','share-rose'].map(n=>{const q=el(CO,'o'),w=V?720:SQ?420:570,h=w*(L?1492:1549)/1080,i=pre(n);i.style.cssText=`position:absolute;width:${w}px;height:${h}px;left:${-w/2}px;top:${-h/2}px;border-radius:40px;box-shadow:0 50px 110px rgba(80,50,20,.34)`;q.append(i);return q});
 SCP(t=>{const on=t>73&&t<77.3;CO.style.visibility=on?'visible':'hidden';if(!on)return;const dr=seg(t,73,77);[1,0].forEach((n,z)=>{const a=73.4+(z?.12:0),i=E.o(seg(t,a-.1,a+1)),[op,q]=fade(t,73.4,76.5);CO.style.opacity=op;CQ[n].style.transform=`translate3d(${V?(n?70:-30):SQ?(n?292:178):(n?640:330)}px,${V?(n?160:380):SQ?(n?-90:80):(n?-60:60)}px,${n?-160:60}px) rotateX(${lp(14,8,i)}deg) rotateY(${lp(-24,-16,i)+dr*8}deg) rotateZ(${n?7:-4+dr*2}deg) scale(${q})`})});
 text([['Bagikan sebagai gambar',V?108:98],['Sumbernya ikut tercantum',58,'#5b4022']],73.7,76.8,{side:'L',w:640});
 // 18 tablet + english
