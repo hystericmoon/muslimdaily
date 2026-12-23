@@ -13,8 +13,10 @@ must be true of the released app. On-screen text says "shalat", the narrator say
   moment. `img/` holds the captures, `capture/*.kt.txt` the throwaway Robolectric tests that made
   them (copy into `app/src/test/.../screenshots/` as `.kt`, run `recordRoborazziDebug --tests`,
   then delete and `git checkout -- docs app`).
-- `blur.js` and `blur.py`: a sample with motion blur and lossless capture (`node blur.js h 0 1 48.2 49.5`,
-  then `python3 blur.py h`, frames in `bh/out/`). It takes 8 captures a frame, and the app screens stay sharp.
+- `blur.js` and `blur.py`: motion blur (owner, 23 Dec 2026) on every turn from one phone to the next, and
+  only there. After `render.js`, `node blur.js h 0 4` renders every 4th of those frames into `bh/`; run
+  four (0 to 3) at once, one format at a time. `encode.sh` puts them over the sharp frames. The app
+  screens stay on their own frame, so a scroll never smears text. Changed scene times: delete `bv/`, `bh/`.
 - `render.js`: `node render.js stills h 8.5 24` for checks (`contact_sheet.py h` tiles them);
   `node render.js run h 0 4 60` renders every 4th frame from 0 into `fh/`. Run four (0 to 3) at
   once per format and one format at a time (more runs out of memory). About 15 min per format.
