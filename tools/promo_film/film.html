@@ -74,6 +74,8 @@ function scene(s,e,o){const p=phone(o.imgs,o.time||'11.00',!!o.dark),A=(V?PV:PRE
   p.set(A.x+dr*-26*Math.sign(A.x||0)+(o.dx||0),A.y+(1005-f)*sc*Math.cos(A.rx*Math.PI/180)+(1-i)*(V?1750:1350)-x*(V?2300:1900),(1-i)*-300,A.rx+(1-i)*16-dr*3,A.ry*(1+(1-i)*1.1)-dr*5*Math.sign(A.ry||0),A.rz*(1+(1-i)*.9)-dr*2*Math.sign(A.rz||0),sc*(1+dr*.035));
   const frames=o.frame?o.frame(t,p):null;if(frames!=null)Object.keys(p.im).forEach((k,n)=>p.im[k].style.visibility=n==frames?'visible':'hidden');
   if(o.on)o.on(t,p,frames)});return p}
+// a recorded screen: one frame of rec/<name> per film frame, starting at film second t0 (see capture/ZzMotionTest)
+const DEC=window.DEC=[],REC=[],rec=(p,name,t0,n)=>{const m=document.createElement('img');m.decoding='sync';p.c.append(m);p.im={rec:m};let cur=-1;REC.push(t=>{if(p.o.style.visibility=='hidden')return;const f=Math.max(0,Math.min(n-1,Math.round((t-t0)*60)));if(f==cur)return;cur=f;m.src=`rec/${name}/${String(f).padStart(3,'0')}.png`;DEC.push(m.decode())})};
 const show=(p,n)=>Object.keys(p.im).forEach((k,i)=>p.im[k].style.visibility=i==n?'visible':'hidden');
 const rise=(t,a,d=.9)=>E.o(seg(t,a,a+d));
 const taps=(p,ts,cx,cy)=>{const rip=el(p,'abs',`left:${cx}px;top:${cy}px;width:0;height:0`);const c=p.dark?'#81D5CE':'#1F5F5B';const r=ts.map(()=>el(rip,'abs',`width:640px;height:640px;left:-320px;top:-320px;border-radius:50%;border:10px solid ${c};transform:scale(0)`));ts.forEach(t=>snd(t,'tap'));return t=>ts.forEach((a,i)=>{const k=seg(t,a,a+.6);r[i].style.visibility=k>0&&k<1?'visible':'hidden';r[i].style.transform=`translateZ(3px) scale(${E.o(k)})`;r[i].style.opacity=(1-k)*.55})};
@@ -132,13 +134,13 @@ scene(32.5,37,{imgs:DN,pose:'R',sc:[1,1.02],foc:[[32.5,620],[37,680,'l']],setup:
 text([['Dengarkan bacaannya',V?108:98],['Sepotong demi sepotong, dengan arti dan Latin',58,'#5b4022']],32.85,36.9,{side:'L',w:660});
 // 9 run
 GR.push([37.05,'light']);
-const RN=[30,31,32,33,34].map(n=>`run-${n}-light`),rt=[39.0,39.55,40.1,40.65];
-scene(37.1,41.4,{imgs:RN,pose:'R',time:'05.16',sc:[.98,.62],foc:[[37.1,560],[38,590,'l'],[38.8,1480],[41.4,1500,'l']],setup:p=>{p.L=RN.map(n=>p.lift(397,2222,579,152,76,n));p.tp=taps(p,rt,450,1300)},frame:t=>rt.filter(x=>t>=x+.05).length,on:(t,p,f)=>{const sq=rt.reduce((s,a)=>s+Math.sin(Math.PI*seg(t,a,a+.22)),0);p.L.forEach((l,i)=>up(l,i==f?rise(t,38.1,.8)*160-sq*70+.6:0,0));p.tp(t)}});
+const rt=[39.0,39.55,40.1];
+scene(37.1,41.4,{imgs:[],pose:'R',time:'05.16',sc:[.98,.7],foc:[[37.1,V?1300:560],[38,V?1300:590,'l'],[38.8,V?1300:1480],[41.4,V?1300:1500,'l']],setup:p=>{rec(p,'run',36.7,309);p.tp=taps(p,rt,450,1300)},on:(t,p)=>p.tp(t)});
 text([['Dzikir pagi dan petang',V?108:100],['Ketuk layar untuk menghitung',58,INK2]],37.45,41.3,{side:'L',w:700});
 // 10 counter
 GR.push([41.45,'dark']);
-const CN=[27,28,29,30,31,32,33].map(n=>'dhikr-'+n),ct=[42.2,42.5,42.8,43.1,43.4,43.75];
-scene(41.5,45,{imgs:CN,dark:1,pose:'C',sc:[.86,1.04],foc:[[41.5,V?640:560],[45,V?690:610,'l']],setup:p=>{p.tp=taps(p,ct,450,502);p.h=el(p,'abs','left:36px;top:87px;width:828px;height:828px;border-radius:50%');snd(43.85,'lock')},frame:t=>ct.filter(x=>t>=x+.04).length,on:(t,p)=>{p.tp(t);const h=Math.sin(Math.PI*cl(seg(t,43.8,44.7)*.8));p.h.style.visibility=h>.01?'visible':'hidden';p.h.style.boxShadow=`0 0 ${80*h}px ${16*h}px rgba(233,214,150,.6)`}});
+const ct=[42.2,42.5,42.8,43.1,43.4,43.75];
+scene(41.5,45,{imgs:[],dark:1,pose:'C',sc:[.86,1.04],foc:[[41.5,V?640:560],[45,V?690:610,'l']],setup:p=>{rec(p,'dhikr',41.1,261);p.tp=taps(p,ct,450,502);p.h=el(p,'abs','left:36px;top:87px;width:828px;height:828px;border-radius:50%');snd(43.85,'lock')},on:(t,p)=>{p.tp(t);const h=Math.sin(Math.PI*cl(seg(t,43.8,44.7)*.8));p.h.style.visibility=h>.01?'visible':'hidden';p.h.style.boxShadow=`0 0 ${80*h}px ${16*h}px rgba(233,214,150,.6)`}});
 text([['Penghitung dzikir',V?108:88,W],['Targetnya bisa diatur',V?56:50,'#c9d8d5']],41.85,44.9);
 // 11 routines
 GR.push([45.05,'cool']);
@@ -151,7 +153,7 @@ scene(48.7,54.3,{imgs:MN,pose:'F',sc:[1,.88],foc:[[48.7,600],[52.7,700,'l'],[53.
 text([['Menghafal sedikit demi sedikit',V?108:100],['Dengarkan, ulangi, ingat, lalu cek',58,'#5b4022']],49.05,54.2,{side:'L',w:680});
 // 13 search
 GR.push([54.35,'light']);
-scene(54.4,57.4,{imgs:['search'],pose:'G',sc:[.96,1],foc:[[54.4,640],[57.4,900,'l']]});
+scene(54.4,57.4,{imgs:[],pose:'G',sc:[.96,1],foc:[[54.4,640],[57.4,680,'l']],setup:p=>rec(p,'search',54,231)});
 text([['Cari doa',V?112:104],['Pakai bahasa Arab, Indonesia, atau Inggris',58,INK2]],54.75,57.3,{side:'R',w:700});
 // 14 fasting
 GR.push([57.45,'cool']);
@@ -176,7 +178,7 @@ text([['Ada 16 warna',V?124:112]],69.75,73.2,{y:66});
 snd(73.1,'wh');snd(74.95,'whd');snd(75.75,'thud');GR.push([73.35,'light']);
 const LL=['light','dark'].map((m,k)=>{const d=el(S,'full','z-index:2;overflow:hidden;background:'+(k?'linear-gradient(170deg,#0c1716,#060b0b 60%,#0a1413)':'linear-gradient(160deg,#fffaf0,#e6ecea 60%,#c6d8d5)'));
  el(d,'full',`background:radial-gradient(${V?'900px 900px':'1100px 700px'} at 78% 88%,${k?'#12433f':'#a9cdc8'},transparent)`);
- d.a=phone(['today-noon-'+m],'13.00',!!k);d.b=phone(['library-'+m],'13.00',!!k);d.append(d.b.o,d.a.o);text([['Mode terang dan gelap',V?112:108,k?W:'#14201e'],['Supaya tidak silau di malam hari',V?56:54,k?'#c9d8d5':INK2]],73.75,77.45,{parent:d});return d});
+ d.a=phone([],'07.00',!!k);rec(d.a,k?'today-d':'today-l',73.05,303);d.a.c.style.background=k?'#0e1416':'#f5fafc';d.b=phone(['library-'+m],'07.00',!!k);d.append(d.b.o,d.a.o);text([['Mode terang dan gelap',V?112:108,k?W:'#14201e'],['Supaya tidak silau di malam hari',V?56:54,k?'#c9d8d5':INK2]],73.75,77.45,{parent:d});return d});
 SC.push(t=>{const on=t>73.05&&t<78.1;LL.forEach((d,k)=>{d.style.visibility=on?'visible':'hidden';[d.a,d.b].forEach(p=>{p.o.style.visibility=on?'visible':'hidden';p.im[Object.keys(p.im)[0]].style.visibility=on?'visible':'hidden'});if(!on)return;const i=E.o(seg(t,73.1,74.3)),j=E.o(seg(t,73.25,74.5)),g=seg(t,73.2,78),x=E.i(seg(t,77.3,77.95));
   d.style.opacity=seg(t,73.08,73.4);
   d.a.set(V?-130:-330,lp(1800,V?660:540,i)-g*30-x*2300,V?80:0,lp(50,24,i)-g*4,lp(36,14,i)-g*4,lp(-20,-7,i),V?.72:.66);d.b.set(V?250:340,lp(1900,V?760:560,j)-g*50-x*2300,V?-140:-60,lp(50,24,j)-g*4,lp(-36,-14,j)-g*3,lp(20,7,j),V?.68:.66);
@@ -221,7 +223,7 @@ window.draw=t=>{
  let gi=0;GR.forEach((g,i)=>{if(t>=g[0]-.22)gi=i});const k=gi?E.s(seg(t,GR[gi][0]-.22,GR[gi][0]+.3)):1,cur=GR[gi][1],prv=gi?GR[gi-1][1]:null;
  for(const n in BG){vis(BG[n],0);BG[n].style.zIndex=0}
  const put=(n,o,z)=>{if(n=='wid'){[['night',1],['day',cl((wm-330)/110)*cl((1090-wm)/90)],['dusk',cl((wm-960)/90)*cl((1190-wm)/80)]].forEach(([q,a])=>{vis(BG[q],a*o);BG[q].style.zIndex=z})}else{vis(BG[n],o);BG[n].style.zIndex=z}};
- SC.forEach(f=>f(t));if(prv&&prv!=cur&&k<1)put(prv,1,0);put(cur,prv==cur?1:k,1);
+ SC.forEach(f=>f(t));REC.forEach(f=>f(t));if(prv&&prv!=cur&&k<1)put(prv,1,0);put(cur,prv==cur?1:k,1);
  for(const n in BG)BG[n].B.forEach((b,i)=>b.style.transform=`translate(${Math.sin(t*.35+i*2)*90}px,${Math.cos(t*.3+i*1.7)*60}px)`);
  const g0=GR[gi][0];[rD,rL,rN,rW,rC].forEach(r=>{r.q.setAttribute('transform',`translate(${(V?60:520)-(t-g0)*16},${V?200:-190}) scale(${3.6+(t-g0)*.02}) rotate(-14 250 250)`);r.p.forEach(x=>x.setAttribute('stroke-dashoffset',30-(t-g0)*13))});
  // logo

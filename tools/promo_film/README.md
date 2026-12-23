@@ -16,6 +16,12 @@ must be true of the released app. On-screen text says "shalat", the narrator say
 - `render.js`: `node render.js stills h 8.5 24` for checks (`contact_sheet.py h` tiles them);
   `node render.js run h 0 4 60` renders every 4th frame from 0 into `fh/`. Run four (0 to 3) at
   once per format and one format at a time (more runs out of memory). About 15 min per format.
+- Moving screens (sample, 23 Dec 2026: dzikir, counter, search, light and dark): `capture/ZzMotionTest.kt.txt`
+  drives the real app and writes one PNG per film frame to `/tmp/film/<scene>/` (~4 min, 550 MB, not
+  in git). Record first, then `ln -s /tmp/film rec` here; `rec(p,name,t0,n)` in `film.html` plays
+  them. Stop Gradle (`./gradlew --stop`) before rendering, or a render runs out of memory.
+  `RANGES=37.05-45.05,73.1-78 node render.js run v 0 4 60` renders only those seconds.
+  Only motion the app has: no lifted or invented parts in these scenes.
 - `sfx.py`: taps and whooshes from `snd.json` into `s2.wav`. `encode.sh`: frames to MP4.
 - `voice/`: the narrator.
 
