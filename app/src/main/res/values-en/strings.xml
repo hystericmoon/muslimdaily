@@ -1161,6 +1161,11 @@
     <string name="whats_new_ok">OK</string>
     <string name="whats_new_settings">What\'s new</string>
     <string name="whats_new_settings_summary">Changes in this version</string>
+    <string-array name="whats_new_1_42_0">
+        <item>Prayer times and other big numbers now count up when a page opens. If animations are turned off on your phone, they simply appear.</item>
+        <item>Times in the prayer list line up neatly.</item>
+        <item>Small labels such as Now are no longer cut off when you use large text.</item>
+    </string-array>
     <string-array name="whats_new_1_41_0">
         <item>Pages now move softly: cards appear one by one and prayer times slide into place. Dua text stays still.</item>
         <item>If animations are turned off on your phone, everything simply appears.</item>
