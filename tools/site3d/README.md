@@ -24,9 +24,10 @@ steps, what's new, the rest of the features, credits, and the privacy policy on 
   its own shader that bends the picture behind it. At a stop the phone is placed in the part of the window the text
   leaves free (`pose`); between stops it steps back, turns and banks while the next screen wipes across. It draws only
   while something moves, and steps down through three quality levels, then to stills, when frames are slow.
-- Stills show for reduced motion, no WebGL 2, data saver, 2 GB memory or 2 cores or less, a lost graphics context, and
-  when "Gerak 3D" is switched off. Then a flat phone stands in the still corridor and every control still works. The
-  switch and the language are remembered.
+- Stills show for reduced motion, no WebGL 2, data saver, 2 GB memory or 2 cores or less, or a lost graphics context. There is no
+  switch (owner, 24 Dec); nothing moves by itself, only on scroll, touch or a tap. Then a flat phone stands in the still corridor and every control still works. The
+  language is remembered.
+- Phones: the text is anchored with `dvh`, so it follows the address bar (`try.js` imitates one); cards stay low so the scene shows.
 - The four times are Subuh, Siang, Maghrib, Isya. "Siang", not Dzuhur, so it does not read as the five prayers with one missing.
 - Kept from the owner's notes on the film: nothing covers the Arabic, no parts lifted out of a screen, the phone turns
   while the screen wipes. The gold dot keeps to the phone's edge.

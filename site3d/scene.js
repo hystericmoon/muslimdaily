@@ -362,13 +362,15 @@ export async function createScene(canvas, { level, stops, paint }) {
   }
   // free: for each stop, the part of the window (px) that its text leaves for the phone
   function resize(w, h, side, free) {
-    Object.assign(st, { w, h, side, free });
+    Object.assign(st, { w, h, side, free: free.map((f) => ({ ...f })), room: free });
     const dpr = Math.min(devicePixelRatio || 1, [1, 1.35, 2][lvl]);
     renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
     const k = dpr * [.6, .75, 1][lvl]; scenePic.setSize(Math.round(w * k), Math.round(h * k));
     split.value = lvl ? .02 : 0;
     shape(); wake();
   }
+
+  const room = (free) => { st.room = free; wake(); };   // only the room beside the text changed: glide there
 
   function setTime(u) {
     const i = Math.min(2, Math.floor(u)), f = u - i;
@@ -397,6 +399,7 @@ export async function createScene(canvas, { level, stops, paint }) {
     if (st.reveal < 1) { st.reveal = Math.min(1, st.reveal + dt / 1.5); moving = true; }
     lits.forEach((l, i) => { l.value = mix(.28, 1, smooth(clamp(st.reveal * 2 - (SHEETS - 1 - i) / SHEETS))); });
 
+    st.free.forEach((f, k) => { const to = st.room[k]; for (const key in to) f[key] = Math.abs(to[key] - f[key]) < .3 ? to[key] : ease(f[key], to[key], 9); });
     const s = clamp(st.s, 0, N), n = st.narrow, i = Math.min(N - 1, Math.floor(s)), q = s - i, at0 = Math.round(s), away = smooth(clamp(s));
     st.fy = ease(st.fy, st.focus[at0].y, 5); st.fz = ease(st.fz, st.focus[at0].z, 5); st.twistNow = ease(st.twistNow, st.twist[at0], 9);
     // the camera walks the whole corridor, through the first arches
@@ -493,7 +496,7 @@ export async function createScene(canvas, { level, stops, paint }) {
   function judge(gap) {
     slow.push(gap); if (slow.length < 40) return;
     const mid = slow.slice(8).sort((a, b) => a - b)[16]; slow = [];
-    if (mid > 25 && lvl > 0) { lvl--; resize(st.w, st.h, st.side, st.free); canvas.dataset.level = lvl; }
+    if (mid > 25 && lvl > 0) { lvl--; resize(st.w, st.h, st.side, st.room); canvas.dataset.level = lvl; }
     else if (mid > 62 && onSlow) onSlow();
   }
   function wake() { dirty = true; if (!raf && !dead) { last = performance.now() - 16; raf = requestAnimationFrame(frame); } }
@@ -505,7 +508,7 @@ export async function createScene(canvas, { level, stops, paint }) {
   })();
 
   return {
-    resize,
+    resize, room, fits: (w, h) => st.w === w && st.h === h,
     state: () => ({ s: st.s, z: camera.position.z, running: !!raf, level: lvl, tilt: things.flatMap((t) => t.a.slice(0, 2)), box: st.box }),
     rest, screen,
     // s: which stop, with the way to the next as a fraction; u: how long the page has stayed at it (0..1)
