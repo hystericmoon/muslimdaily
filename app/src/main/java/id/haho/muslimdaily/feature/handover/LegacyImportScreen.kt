@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.handover
 
+import id.haho.muslimdaily.core.ui.startActivitySafely
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.foundation.layout.Box
@@ -84,7 +85,7 @@ fun LegacyImportScreen(step: LegacyImportViewModel.Step, legacyPackage: String?,
                 body = stringResource(R.string.legacy_import_manual_body),
             ) {
                 legacyPackage?.let { context.packageManager.getLaunchIntentForPackage(it) }?.let { open ->
-                    GlassOutlinedButton(onClick = { context.startActivity(open) }, modifier = Modifier.fillMaxWidth()) {
+                    GlassOutlinedButton(onClick = { context.startActivitySafely(open) }, modifier = Modifier.fillMaxWidth()) {
                         Text(stringResource(R.string.legacy_import_open_old))
                     }
                 }
@@ -99,7 +100,7 @@ fun LegacyImportScreen(step: LegacyImportViewModel.Step, legacyPackage: String?,
                 legacyPackage?.let { legacy ->
                     GlassOutlinedButton(
                         onClick = {
-                            context.startActivity(
+                            context.startActivitySafely(
                                 Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$legacy".toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                             )
                         },

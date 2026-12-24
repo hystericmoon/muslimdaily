@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.handover
 
+import id.haho.muslimdaily.core.ui.startActivitySafely
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,13 +33,13 @@ fun MovedScreen(newPackage: String) {
             body = stringResource(R.string.handover_moved_body),
         ) {
             if (open != null) {
-                GlassButton(onClick = { context.startActivity(open) }, modifier = Modifier.fillMaxWidth()) {
+                GlassButton(onClick = { context.startActivitySafely(open) }, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.handover_open_new))
                 }
             }
             GlassOutlinedButton(
                 onClick = {
-                    context.startActivity(
+                    context.startActivitySafely(
                         Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri())
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                     )

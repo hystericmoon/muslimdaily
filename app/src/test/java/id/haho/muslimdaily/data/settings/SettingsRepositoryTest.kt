@@ -104,4 +104,23 @@ class SettingsRepositoryTest {
         assertEquals(33, settings.current().dhikrTarget)
         assertEquals(setOf("dhikr_target"), settings.export().keys)
     }
+
+    @Test fun `a restore leaves out values the app could not read back`() = runTest {
+        settings.restore(
+            mapOf(
+                "theme" to ("int" to "3"),
+                "arabic_scale" to ("float" to "NaN"),
+                "rem_sleep_time" to ("int" to "99999999"),
+                "travel_mode" to ("boolean" to "true"),
+                "loc_lat" to ("string" to "north"),
+                "loc_name" to ("string" to "Bandung"),
+            ),
+        )
+        val read = settings.current()
+        assertEquals(AppSettings().themeMode, read.themeMode)
+        assertEquals(AppSettings().arabicScale, read.arabicScale)
+        assertEquals(AppSettings().reminders.beforeSleepTime, read.reminders.beforeSleepTime)
+        assertEquals(null, read.location)
+        assertEquals(true, read.travelMode)
+    }
 }

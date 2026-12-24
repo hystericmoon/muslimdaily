@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.notifications
 
+import id.haho.muslimdaily.core.logCatching
 import id.haho.muslimdaily.data.settings.SettingsRepository
 import id.haho.muslimdaily.widget.GlanceRefresher
 import kotlinx.coroutines.CoroutineScope
@@ -31,14 +32,14 @@ class ReminderSync @Inject constructor(
             settings.settings
                 .map { listOf(it.reminders, it.location, it.calculation, it.hijri) }
                 .distinctUntilChanged()
-                .collect { scheduler.rescheduleAll() }
+                .collect { logCatching("ReminderSync") { scheduler.rescheduleAll() } }
         }
         scope.launch {
             // Everything the widgets and the lock-screen notification draw.
             settings.settings
                 .map { listOf(it.location, it.calculation, it.iqamahOffsets, it.colorTheme, it.themeMode, it.reminders.nextPrayerOngoing, it.hijri, it.widgetOpacity, it.widgetTextMode, it.widgetBigNumber, it.masjidArt) }
                 .distinctUntilChanged()
-                .collect { glance.refresh() }
+                .collect { logCatching("ReminderSync") { glance.refresh() } }
         }
     }
 }

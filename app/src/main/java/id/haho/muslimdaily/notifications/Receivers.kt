@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.notifications
 
+import id.haho.muslimdaily.core.logCatching
 import id.haho.muslimdaily.data.settings.zone
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -37,6 +38,8 @@ import java.time.Instant
 import java.time.LocalDate
 import javax.inject.Inject
 
+private const val TAG = "Receivers"
+
 private val receiverScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
 /** Fires a reminder, then points the alarm at the next occurrence. */
@@ -67,8 +70,9 @@ class ReminderReceiver : BroadcastReceiver() {
         val pending = goAsync()
         receiverScope.launch {
             try {
-                deliver(context, type, silent, due)
-                scheduler.rescheduleAll()
+                // Whatever goes wrong with one reminder, the next ones are still set.
+                logCatching(TAG) { deliver(context, type, silent, due) }
+                logCatching(TAG) { scheduler.rescheduleAll() }
             } finally {
                 pending.finish()
             }
@@ -175,8 +179,8 @@ class SystemEventsReceiver : BroadcastReceiver() {
         val pending = goAsync()
         receiverScope.launch {
             try {
-                scheduler.rescheduleAll()
-                glance.refresh()
+                logCatching(TAG) { scheduler.rescheduleAll() }
+                logCatching(TAG) { glance.refresh() }
             } finally {
                 pending.finish()
             }
