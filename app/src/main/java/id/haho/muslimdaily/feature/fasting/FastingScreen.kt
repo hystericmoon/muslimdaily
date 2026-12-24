@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.fasting
 
+import id.haho.design.glass.enterReveal
 import id.haho.design.glass.dockBottom
 import id.haho.design.glass.headerTop
 import id.haho.design.glass.GlassTonalIconButton
@@ -236,8 +237,8 @@ fun FastingContent(
         contentPadding = PaddingValues(top = headerTop(), bottom = dockBottom() + HahoTheme.spacing.xxl),
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
-        item { TodayCard(state.today, state.tomorrow, Modifier.padding(horizontal = gutter)) }
-        item { MonthCard(state, onPrevious, onNext, onSelect, onToday, Modifier.padding(horizontal = gutter)) }
+        item { TodayCard(state.today, state.tomorrow, Modifier.padding(horizontal = gutter).enterReveal()) }
+        item { MonthCard(state, onPrevious, onNext, onSelect, onToday, Modifier.padding(horizontal = gutter).enterReveal()) }
         item {
             ListGroup(Modifier.padding(horizontal = gutter)) {
                 custom { shape ->

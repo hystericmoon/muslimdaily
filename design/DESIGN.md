@@ -169,11 +169,11 @@ Every card and container uses continuous (Apple-style, Figma 60 % smoothing) cor
 | `press()` | spring, damping 0.6 | Press scale (97% buttons, 98.5% cards) |
 | `fade()` | 220ms, fast-out-slow-in | Colour and opacity |
 | `layout()` | spring, no bounce, medium-low | Size changes, list placement, chevrons |
-| `enter(i)` | 320ms ease-out-cubic, 40ms stagger (max 8) | First appearance, fade + 16dp lift, once per screen |
+| `enter(i)` | 280ms ease-out-cubic, 30ms stagger (max 12) | A page opening: fade + 14dp lift, card by card |
 | `cardAdvance()` | spring, no bounce | Moving to the next card/page |
 | `countTap()` | spring, medium bounce | The one deliberate bounce (a counter step) |
 
-Modifiers: `pressScale`, `enterReveal(index)`, `popOn(trigger)`, `chevronRotation(expanded)`.
+Modifiers: `pressScale`, `enterReveal(rise)` (inside an `ArrivalPage`), `popOn(trigger)`, `chevronRotation(expanded)`.
 
 ## Components
 

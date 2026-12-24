@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.settings
 
+import id.haho.design.glass.enterReveal
 import id.haho.design.glass.dockBottom
 import id.haho.design.glass.headerTop
 import androidx.activity.compose.BackHandler
@@ -230,7 +231,7 @@ fun SettingsHomeContent(
                 { query = it },
                 stringResource(R.string.settings_search_placeholder),
                 stringResource(R.string.settings_search_clear),
-                Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm),
+                Modifier.padding(horizontal = HahoTheme.dimens.screenGutter, vertical = HahoTheme.spacing.sm).enterReveal(),
             )
         }
         if (query.isBlank()) {
@@ -244,7 +245,7 @@ fun SettingsHomeContent(
                     stringResource(R.string.settings_no_ads),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(HahoTheme.dimens.screenGutter),
+                    modifier = Modifier.enterReveal().padding(HahoTheme.dimens.screenGutter),
                 )
             }
         } else if (results.isEmpty()) {

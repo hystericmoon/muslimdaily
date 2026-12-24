@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.ramadan
 
+import id.haho.design.glass.enterReveal
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -174,29 +175,29 @@ private fun RamadanContent(state: RamadanUiState, actions: RamadanActions) {
         verticalArrangement = Arrangement.spacedBy(HahoTheme.spacing.md),
     ) {
         val guide: @Composable () -> Unit = {
-            RamadanLinkRow(stringResource(R.string.ramadan_guide_row), stringResource(R.string.ramadan_guide_summary), actions.onOpenGuide, card)
+            RamadanLinkRow(stringResource(R.string.ramadan_guide_row), stringResource(R.string.ramadan_guide_summary), actions.onOpenGuide, card.enterReveal())
         }
-        val missed: @Composable () -> Unit = { MissedCard(state.missed, actions.onMadeUpOne, { editing = Editing.MISSED }, card) }
+        val missed: @Composable () -> Unit = { MissedCard(state.missed, actions.onMadeUpOne, { editing = Editing.MISSED }, card.enterReveal()) }
         val quran: @Composable () -> Unit = {
-            QuranCard(state.pace, state.page, actions.onStartPlan, { editing = Editing.PAGE }, { confirmStop = true }, card)
+            QuranCard(state.pace, state.page, actions.onStartPlan, { editing = Editing.PAGE }, { confirmStop = true }, card.enterReveal())
         }
         val timetable: @Composable () -> Unit = {
-            RamadanLinkRow(stringResource(R.string.ramadan_timetable_row), stringResource(R.string.ramadan_timetable_summary), actions.onOpenTimetable, card)
+            RamadanLinkRow(stringResource(R.string.ramadan_timetable_row), stringResource(R.string.ramadan_timetable_summary), actions.onOpenTimetable, card.enterReveal())
         }
         if (state.afterRamadan) {
             item(key = "missed") { missed() }
-            item(key = "shawwal") { RamadanLinkRow(stringResource(R.string.fast_shawwal), null, actions.onOpenFasting, card) }
+            item(key = "shawwal") { RamadanLinkRow(stringResource(R.string.fast_shawwal), null, actions.onOpenFasting, card.enterReveal()) }
             item(key = "guide") { guide() }
             item(key = "timetable") { timetable() }
             if (state.pace != null) item(key = "quran") { quran() }
         } else {
-            state.countdown?.let { c -> item(key = "countdown") { CountdownCard(c, card) } }
+            state.countdown?.let { c -> item(key = "countdown") { CountdownCard(c, card.enterReveal()) } }
             item(key = "guide") { guide() }
             item(key = "missed") { missed() }
             item(key = "quran") { quran() }
             item(key = "timetable") { timetable() }
         }
-        item(key = "private") { InfoNote(stringResource(R.string.ramadan_private), card) }
+        item(key = "private") { InfoNote(stringResource(R.string.ramadan_private), card.enterReveal()) }
     }
     when (editing) {
         Editing.MISSED -> NumberDialog(

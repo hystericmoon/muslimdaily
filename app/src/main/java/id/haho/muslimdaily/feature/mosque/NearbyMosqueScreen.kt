@@ -1,5 +1,7 @@
 package id.haho.muslimdaily.feature.mosque
 
+import id.haho.design.glass.ArrivingText
+import id.haho.design.glass.enterReveal
 import id.haho.design.glass.dockBottom
 import id.haho.design.glass.headerTop
 import id.haho.design.glass.GlassTonalIconButton
@@ -197,9 +199,9 @@ private fun MosqueList(state: MosqueUiState.Ready, header: MosqueHeader?, canOpe
     ) {
         header?.let { h ->
             item { SectionHeader(stringResource(R.string.today_next)) }
-            item { NextPrayerCard(h, Modifier.padding(horizontal = gutter)) }
+            item { NextPrayerCard(h, Modifier.padding(horizontal = gutter).enterReveal()) }
         }
-        item { OriginNote(state.origin, actions, Modifier.padding(horizontal = gutter)) }
+        item { OriginNote(state.origin, actions, Modifier.padding(horizontal = gutter).enterReveal()) }
         if (state.mosques.isEmpty()) {
             item {
                 EmptyState(
@@ -220,7 +222,7 @@ private fun MosqueList(state: MosqueUiState.Ready, header: MosqueHeader?, canOpe
             item {
                 GlassOutlinedButton(
                     onClick = { actions.onSearchMaps(state.origin.latitude, state.origin.longitude) },
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = gutter),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = gutter).enterReveal(),
                 ) {
                     Icon(painterResource(R.drawable.ic_travel_explore), null)
                     Spacer(Modifier.width(HahoTheme.spacing.sm))
@@ -233,7 +235,7 @@ private fun MosqueList(state: MosqueUiState.Ready, header: MosqueHeader?, canOpe
                 stringResource(R.string.mosque_attribution),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = gutter),
+                modifier = Modifier.padding(horizontal = gutter).enterReveal(),
             )
         }
     }
@@ -253,7 +255,7 @@ private fun NextPrayerCard(h: MosqueHeader, modifier: Modifier = Modifier) {
             // The one gold mark: the prayer coming up.
             Box(Modifier.padding(top = 10.dp).size(8.dp).clip(CircleShape).background(HahoTheme.wasl.gold))
             Column {
-                Text(
+                ArrivingText(
                     stringResource(R.string.notif_next_prayer_title, name, time.format(h.next.time, h.zone)),
                     style = MaterialTheme.typography.titleLarge,
                 )

@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.today
 
+import id.haho.design.glass.ArrivingText
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -180,7 +181,7 @@ internal fun NowIsland(data: TodayData, modifier: Modifier = Modifier) {
     Island(stringResource(R.string.today_hero_description, title, name, clock, until), modifier) { muted ->
         Text(title, style = MaterialTheme.typography.labelLarge, color = muted)
         Text(name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = HahoTheme.spacing.xs))
-        Text(clock, style = bigStyle())
+        ArrivingText(clock, style = bigStyle())
         Text(until, style = MaterialTheme.typography.bodyMedium, color = muted)
     }
 }
@@ -205,7 +206,7 @@ internal fun NextIsland(data: TodayData, onOpenSchedule: () -> Unit, modifier: M
     ) { muted ->
         Text(title, style = MaterialTheme.typography.labelLarge, color = muted)
         Text(name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = HahoTheme.spacing.xs))
-        Text(clock, style = bigStyle())
+        ArrivingText(clock, style = bigStyle())
         val motion = HahoTheme.motion
         AnimatedContent(
             targetState = countdown,

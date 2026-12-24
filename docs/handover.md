@@ -7,11 +7,13 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 24 Dec 2026 WIB (1.40.0 released, feature carousel done, all six films sent).
+Last updated: 24 Dec 2026 WIB (motion built, release check started).
 
 ## In flight
 
 - **1.40.0 is the latest release** (versionCode 86, #480): update notification, chosen translation in shared images and the routine editor. The first notification users can get is for the version after it. Not yet checked on the owner's phone.
+- **Motion "Numbers arrive" (owner chose B, 24 Dec)**: on every tab change and page opening, cards rise in order and times slide in digit by digit; Back shows everything at once. Code: `design/.../glass/Arrival.kt`; rules and preview: the `motion` skill. Not released yet: propose 1.41.0.
+- **Release check (owner asked, 24 Dec)**: security, speed, size, stability, before going public; findings by severity, safe fixes done, ask before user data or permissions. Found so far: one failed reminder stops the next ones; a damaged settings file or a backup with a wrong value type crashes every start; settings buttons without a fallback; on GitHub `main` is unprotected and secret scanning and dependency alerts are off. The baseline profile predates the motion.
 - **Update notification (owner chose A for all, 23 Dec)**: silent, one tap to the update page; once per version; own switch under "Periksa otomatis", on by default. A background check must not reset the 20 h in-app check. Code: `app/.../update/`, `Notifier.kt`.
 - **Promo film, carousel look** (owner approved 23 Dec): 3D phones, arch artwork, real glass; vertical, square and widescreen in Indonesian and English. Replaces every earlier film. **All six done, 24 Dec (WIB)** (#483), stored in `films/` on `promo-assets` (public); the owner has not commented on them yet. Not in git: re-render with `tools/promo_film/README.md`. three.js (MIT) draws the phone; it is not committed. The owner posts with `tools/promo_film/captions.md`; captions keep "Narasi dibuat dengan suara AI".
   - The source line under the Eid takbir (`eid_01`) stays Indonesian in the English film (owner agreed, 23 Dec).

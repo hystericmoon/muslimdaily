@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.today
 
+import id.haho.design.glass.ArrivingText
 import id.haho.muslimdaily.core.designsystem.component.LocalMasjidArt
 import id.haho.muslimdaily.core.designsystem.component.AdwamMasjidArt
 import id.haho.design.component.isLargeFontScale
@@ -88,7 +89,7 @@ internal fun RamadanHero(r: RamadanCard, data: TodayData, modifier: Modifier = M
         Row(verticalAlignment = Alignment.Bottom) {
             Column(Modifier.weight(1f)) {
                 Text(title, style = MaterialTheme.typography.labelLarge, color = muted)
-                Text(left, style = bigStyle(), modifier = Modifier.padding(vertical = HahoTheme.spacing.xs))
+                ArrivingText(left, style = bigStyle(), modifier = Modifier.padding(vertical = HahoTheme.spacing.xs))
                 Text(at, style = MaterialTheme.typography.titleMedium)
                 Text(day, style = MaterialTheme.typography.bodyMedium, color = muted)
                 note?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = muted) }
