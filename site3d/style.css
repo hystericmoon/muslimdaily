@@ -1,0 +1,92 @@
+@font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+
+/* Each time of day has its own paper: --p panel, --i ink, --s softer ink. All pairs are 7:1 or more,
+   and stay above 4.5:1 at the panel's 88% opacity over any picture (tools/site3d/check.js). */
+:root, #subuh, [data-time="0"] .chip, [data-time="0"] #day { --p: 238 243 252; --i: #13233f; --s: #33456a; --wall: #5f79b0; }
+#siang, [data-time="1"] .chip, [data-time="1"] #day { --p: 250 253 252; --i: #0d3431; --s: #2e514e; }
+#petang, [data-time="2"] .chip, [data-time="2"] #day { --p: 255 243 238; --i: #471525; --s: #6a3341; }
+#malam, [data-time="3"] .chip, [data-time="3"] #day { --p: 11 35 48; --i: #eaf4f7; --s: #bdd2da; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--wall); }
+body { margin: 0; color: var(--i); font: 500 1rem/1.5 "Plus Jakarta Sans", system-ui, sans-serif; overflow-x: clip; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+#view { position: fixed; inset: 0; height: 100lvh; overflow: hidden; }
+#view > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.still { opacity: 0; transition: opacity .5s; }
+.still.on { opacity: 1; }
+.still img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#gl { opacity: 0; visibility: hidden; transition: opacity .6s, visibility 0s .6s; }
+.live #gl { opacity: 1; visibility: visible; transition: opacity .6s; }
+/* once the canvas covers them, the stills need not be composited */
+.live .still { visibility: hidden; transition: visibility 0s .7s; }
+
+.chip, .panel, #day { background: rgb(var(--p) / .88); color: var(--i); }
+.sharp :is(.chip, .panel, #day) { -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); }
+.panel, .chip, #day { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .28), 0 10px 30px -14px rgb(0 0 0 / .45); }
+:focus-visible { outline: 3px solid var(--i); outline-offset: 3px; box-shadow: 0 0 0 3px rgb(var(--p)), 0 0 0 7px var(--i); }
+
+.skip { position: fixed; z-index: 5; left: 16px; top: -80px; padding: 14px 20px; border-radius: 16px; background: rgb(var(--p)); color: var(--i); font-weight: 700; }
+.skip:focus { top: 12px; }
+
+header { position: fixed; z-index: 3; inset: 0 0 auto; display: flex; justify-content: space-between; gap: 8px; pointer-events: none;
+  padding: calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left)); }
+header > * { pointer-events: auto; }
+.tools { display: flex; gap: 8px; }
+.chip { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 48px; min-height: 48px; padding: 0 16px; border: 0; border-radius: 24px; font: 700 .9375rem/1 "Plus Jakarta Sans", system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.chip[hidden] { display: none; }
+.chip svg { width: 30px; height: 20px; overflow: visible; }
+[data-time="3"] .chip { --mark: #81d5ce; }
+#mark path:first-child { fill: var(--mark, #1f5f5b); }
+#live i { width: 28px; height: 16px; border-radius: 8px; border: 2px solid currentColor; position: relative; }
+#live i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 8px; height: 8px; border-radius: 50%; background: currentColor; transition: transform .2s; }
+#live[aria-pressed="true"] i { background: currentColor; }
+#live[aria-pressed="true"] i::after { background: rgb(var(--p)); transform: translateX(12px); }
+
+/* Each stop is held in place for half a screen, then moves on with the page. */
+main { position: relative; z-index: 1; pointer-events: none; }
+section { height: 150vh; height: 150lvh; }
+section:last-of-type { height: 100vh; height: 100svh; }
+.hold { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: flex-end; padding: 80px 12px calc(84px + env(safe-area-inset-bottom)); }
+.panel { pointer-events: auto; width: 100%; padding: 20px 20px 18px; border-radius: 28px; }
+h1, h2 { margin: 0; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; text-wrap: balance; font-size: clamp(1.625rem, 1.1rem + 2.3vw, 3.25rem); }
+.panel p { margin: 10px 0 0; color: var(--s); max-width: 34rem; }
+.go { display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 16px; padding: 0 28px; border-radius: 26px; background: var(--i); color: rgb(var(--p)); font-weight: 800; text-decoration: none; }
+.go:hover { text-decoration: underline; text-underline-offset: .25em; }
+.more { display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 4px 0 -8px; color: var(--i); font-weight: 700; text-underline-offset: .25em; }
+small { display: block; margin-top: 12px; font-size: .875rem; color: var(--s); }
+
+/* The day: the mark's own line, with its gold dot at the present moment. */
+#day { position: fixed; z-index: 3; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: 60px; border-radius: 30px; padding: 0 8px; }
+#day a { display: flex; align-items: flex-end; justify-content: center; min-height: 60px; padding-bottom: 11px; border-radius: 22px; color: var(--s); font-size: .875rem; font-weight: 600; text-decoration: none; }
+#day a[aria-current] { color: var(--i); font-weight: 800; }
+#day a:hover { text-decoration: underline; text-underline-offset: .25em; }
+#day a:focus-visible { outline-offset: -4px; box-shadow: none; }
+.line { position: absolute; left: calc(8px + (100% - 16px) / 8); right: calc(8px + (100% - 16px) / 8); top: 18px; height: 4px; border-radius: 2px; background: var(--i); }
+.line i { position: absolute; left: calc(var(--at, 0) * 100%); top: 50%; width: 16px; height: 16px; margin: -8px; border-radius: 50%; background: #d9a520; box-shadow: 0 0 0 4px rgb(var(--p)); }
+
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) {
+  header { padding-inline: 32px; padding-top: 24px; }
+  .hold { align-items: center; padding: 88px 32px 100px; }
+  .panel { width: min(37vw, 31rem); padding: clamp(24px, 2.6vw, 40px); }
+  .panel p { margin-top: 16px; font-size: 1.0625rem; }
+  .go { display: inline-flex; margin-top: 28px; }
+  .more { display: inline-flex; margin: 0 0 0 20px; }
+  #day { left: 32px; right: auto; width: min(37vw, 31rem); min-width: 20rem; bottom: 24px; }
+}
+/* Short windows (a phone on its side): let the text take the height it needs. */
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+  .hold { padding: 68px 16px 76px; }
+  .panel { width: min(46vw, 31rem); padding: 16px 20px; border-radius: 22px; }
+  h1, h2 { font-size: 1.375rem; }
+  .panel p { margin-top: 6px; font-size: .9375rem; line-height: 1.4; }
+  .go { margin-top: 10px; min-height: 48px; }
+  #day { bottom: 8px; }
+}
+/* Large text or a very small screen: no holding, no fixed heights, so nothing is cut off. */
+.tall section { height: auto; min-height: 100vh; }
+.tall .hold { position: static; height: auto; min-height: 100vh; }
+.tall #day { position: static; margin: 0 12px 12px; }
+
+@media (forced-colors: active) { .chip, .panel, #day, .go { border: 1px solid; } .line { background: CanvasText; } .line i { background: Highlight; } }

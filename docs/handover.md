@@ -11,7 +11,7 @@ Last updated: 24 Dec 2026 WIB (1.42.1 released, 3D website planned).
 
 ## In flight
 
-- **3D website (owner chose direction A, the paper corridor, 24 Dec; hosted on Vercel)**: being built, the opening scene only, for the owner to judge on their phone. No other scene, and `site/` stays as it is, until the owner approves it. Plan page https://claude.ai/artifact/HkTVtsQQf3mENS3BZYjDhj; Blender scenes, decisions and order: `tools/site3d/README.md`; frames (`tunnel-*` is the look to match): `website-concept/` on `promo-assets`.
+- **3D website (owner chose direction A, the paper corridor, 24 Dec; hosted on Vercel)**: the opening scene is built in `site3d/`, waiting for the owner to judge it on their phone: https://claude.ai/artifact/UYrkfx8f74VHEwYEevA9RR (private). No other scene, and `site/` stays as it is, until they approve it. Real phone speed is not measured (the cloud has no graphics chip). How it works, scripts, decisions: `tools/site3d/README.md`. Plan page https://claude.ai/artifact/HkTVtsQQf3mENS3BZYjDhj.
 - **1.42.1 is the latest release** (versionCode 89, #494): one failing reminder no longer stops the next (#493). 1.42.0: numbers count up (#491). 1.41.0: motion on every page (#487, #488). None since 1.40.0 is checked on the owner's phone yet.
 - **Motion "Numbers arrive" (owner chose B, 24 Dec)**: on every tab change and page opening, cards rise in order and numbers count up from 0 (owner, 24 Dec; replaced the sliding digits of 1.41.0); Back shows everything at once. Code: `design/.../glass/Arrival.kt`; rules and preview: the `motion` skill.
 - **Release check (owner asked, 24 Dec)**: results in history, "Release check, 24 Dec". Open: scrolling and battery on a real phone, a TalkBack pass; the owner turns on secret scanning, push protection and Dependabot alerts in the repository's security settings (blocked from the cloud).
@@ -21,7 +21,7 @@ Last updated: 24 Dec 2026 WIB (1.42.1 released, 3D website planned).
 
 ## Next work
 
-0. 3D website, direction A: the opening scene, live in the browser, for the owner to judge on their phone (Opus); then connect Vercel with the owner. Adds three.js to the site only, not to the app.
+0. 3D website: the owner's verdict on the opening scene; fix what they name; then connect Vercel with them (root directory `site3d`, preset "Other", no build command), then the other scenes (Opus). three.js is on the site only, not in the app.
 1. 1.42.1 phone check by the owner: how the motion and the count-up feel (shorter if a half-counted time gets in the way), scrolling, battery over a day; from 1.40.0 the switch in App updates and a shared dua image in English.
 2. Website screenshots in Indonesian: the owner runs `tools/site/capture_phone.py --package id.haho.adwam.debug` with the phone in Indonesian and sends the zip; then `tools/site/build_shots.py`, Indonesian alt text, burgundy dark dzikir banner (Sonnet).
 3. Small: remove `HandoverProvider` after the migration window. Idea: a simple sheet for adding duas (checks stay with Opus).

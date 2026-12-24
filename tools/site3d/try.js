@@ -1,0 +1,31 @@
+// Uses the page the way a person does: scroll, pointer, touch, the switches. node tools/site3d/try.js
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = path.resolve(__dirname, '../../site3d'), TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', webp: 'image/webp', woff2: 'font/woff2' };
+let bytes = 0; const srv = http.createServer((q, r) => { const f = path.join(ROOT, q.url.split('?')[0].replace(/\/$/, '/index.html')); fs.readFile(f, (e, d) => { bytes += d ? d.length : 0; r.writeHead(e ? 404 : 200, { 'content-type': TYPE[f.split('.').pop()] || 'text/plain' }); r.end(d || ''); }); });
+let bad = 0; const ok = (c, m) => { if (!c) bad++; console.log(c ? 'ok  ' : 'FAIL', m); };
+(async () => {
+  await new Promise((r) => srv.listen(0, r)); const url = `http://localhost:${srv.address().port}/`;
+  const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const ctx = await br.newContext({ viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 }), pg = await ctx.newPage();
+  pg.on('pageerror', (e) => ok(false, 'script error ' + e.message)); await pg.route('https://**', (r) => r.abort());
+  await pg.addInitScript(() => { window.ADWAM_TEST = true; window.ADWAM_LEVEL = 0; });
+  await pg.goto(url); await pg.waitForFunction(() => document.documentElement.classList.contains('live'), null, { timeout: 30000 }); ok(true, 'live scene starts by itself');
+  await pg.evaluate(() => ADWAM.rest); console.log('     everything loaded: ' + (bytes / 1e6).toFixed(2) + ' MB before compression');
+  const s = () => pg.evaluate(() => ADWAM.state()); const settle = async () => { for (let i = 0; i < 60; i++) { if (!(await s()).running) return true; await pg.waitForTimeout(150); } return false; };
+  ok(await settle(), 'stops drawing when nothing moves (battery)');
+  await pg.tap('#day a:nth-of-type(3)'); await pg.waitForTimeout(1500); await settle(); let a = await s();
+  ok(Math.abs(a.p - 2 / 3) < .02, 'tapping Maghrib walks there: ' + a.p.toFixed(2)); ok(await pg.getAttribute('#day a:nth-of-type(3)', 'aria-current') === 'true', 'Maghrib is marked as current');
+  await pg.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await settle(); a = await s(); ok(a.z > 44, 'scrolling back returns the camera');
+  const cdp = await ctx.newCDPSession(pg), t = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+  const rest = (await s()).tilt; await t('touchStart', 60, 250); await t('touchMove', 70, 240); await pg.waitForTimeout(700); const held = (await s()).tilt; await t('touchEnd'); await settle(); const back = (await s()).tilt;
+  const d = (p, q) => Math.max(...p.map((v, i) => Math.abs(v - q[i]))); ok(d(rest, held) > .05, 'glass leans under a finger: ' + (d(rest, held) * 57.3).toFixed(0) + ' degrees'); ok(d(rest, back) < .01, 'and springs back');
+  await pg.tap('#lang'); await pg.waitForTimeout(600); ok(await pg.getAttribute('html', 'lang') === 'en' && /Prayer/.test(await pg.textContent('h1')), 'English switch'); ok(/English/.test(await pg.evaluate(() => (ADWAM.state().screen))) || (await s()).screen === 'en', 'English app screens');
+  await pg.tap('#live'); await pg.waitForTimeout(500); ok(!(await pg.evaluate(() => document.documentElement.classList.contains('live'))) && await pg.evaluate(() => !!document.querySelector('.still.on')), '3D off shows a still');
+  await pg.reload(); await pg.waitForTimeout(1200); ok(!(await pg.evaluate(() => window.ADWAM)) && await pg.getAttribute('html', 'lang') === 'en', 'both choices are remembered');
+  await pg.tap('#live'); await pg.waitForFunction(() => document.documentElement.classList.contains('live'), null, { timeout: 30000 }); ok(true, '3D on again');
+  await pg.evaluate(() => document.querySelector('#gl').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()); await pg.waitForTimeout(500); ok(!(await pg.evaluate(() => document.documentElement.classList.contains('live'))), 'a lost graphics context falls back to the still');
+  // no WebGL at all
+  const p2 = await (await br.newContext({ viewport: { width: 390, height: 844 } })).newPage(); await p2.route('https://**', (r) => r.abort()); await p2.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
+  await p2.goto(url); await p2.waitForTimeout(500); ok(await p2.evaluate(() => document.querySelector('#live').hidden && !!document.querySelector('.still.on')), 'no WebGL: stills, and no 3D switch');
+  await br.close(); srv.close(); process.exit(bad ? 1 : 0);
+})().catch((e) => { console.error(e.message); process.exit(1); });
