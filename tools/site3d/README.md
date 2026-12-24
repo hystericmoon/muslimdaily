@@ -53,6 +53,7 @@ Scripts, run from the repo root (`shots.js`, `check.js` and `try.js` need Playwr
 | Screenshots | `node tools/site3d/shots.js look <folder> p,l,t,w,s,x 0,1,1.5,2 id` (1.5 is halfway to stop 2); `TAP`, `F`, `SUN` press a button, stop a colour change halfway, move the sun |
 | Contrast, targets, keyboard, 200% text | `node tools/site3d/check.js` |
 | Behaviour: scroll, touch, switches, fallbacks | `node tools/site3d/try.js` |
+| The live site after a merge: errors, links, screenshots | `node tools/site3d/live.js [output folder]` |
 
 ## The Blender frames
 
