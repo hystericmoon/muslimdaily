@@ -21,6 +21,7 @@ Last updated: 24 Dec 2026 WIB (1.42.1 released, 3D website built).
 
 ## Next work
 
+0. 3D website, next step: the owner asked (24 Dec) for wilder ideas; five are drawn at https://claude.ai/artifact/2wdeyeLi5fPHLpH7BouZQu (recommended: dive into the phone, the corridor takes the chosen colour and shape, a night courtyard as the ending). Build only what they pick (Opus). The 3D on/off button was removed at their request; keep it out.
 0. 3D website: the owner's verdict on a real phone (smoothness, APK download); fix what they name; when they say launch, drop `noindex` in `index.html` and `privasi.html` (Opus). three.js is on the site only, not in the app.
 1. 1.42.1 phone check by the owner: how the motion and the count-up feel (shorter if a half-counted time gets in the way), scrolling, battery over a day; from 1.40.0 the switch in App updates and a shared dua image in English.
 2. Website screenshots in Indonesian: the owner runs `tools/site/capture_phone.py --package id.haho.adwam.debug` with the phone in Indonesian and sends the zip; then `tools/site/build_shots.py`, Indonesian alt text, burgundy dark dzikir banner (Sonnet).
