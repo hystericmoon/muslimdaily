@@ -41,6 +41,7 @@ object WhatsNew {
     data class Release(val version: String, @ArrayRes val items: Int)
 
     val releases = listOf(
+        Release("1.42.0", R.array.whats_new_1_42_0),
         Release("1.41.0", R.array.whats_new_1_41_0),
         Release("1.40.0", R.array.whats_new_1_40_0),
         Release("1.39.0", R.array.whats_new_1_39_0),
