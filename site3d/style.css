@@ -66,9 +66,13 @@ small { display: block; margin-top: 12px; font-size: .875rem; color: var(--s); }
 .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .opt { min-height: 48px; min-width: 48px; padding: 0 16px; border: 2px solid rgb(from var(--s) r g b / .75); border-radius: 24px; background: transparent; color: var(--i); font: 700 .9375rem/1.1 "Plus Jakarta Sans", system-ui, sans-serif; cursor: pointer; }
 .opt[aria-pressed="true"] { background: var(--i); border-color: var(--i); color: rgb(var(--p)); }
-/* the gold line: how far scrolling has played this screen */
-.opt[data-key][aria-pressed="true"] { background: linear-gradient(#d9a520, #d9a520) 0 100% / calc(var(--f, 0) * 100%) 5px no-repeat var(--i); }
-.tall .opt[data-key][aria-pressed="true"] { background: var(--i); }
+/* the gold ring: how far scrolling has played this screen. The button is 48 px high, so its edge is a 24 px curve. */
+.opt[data-key] { position: relative; }
+.ring { display: none; position: absolute; inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px); pointer-events: none; }
+.opt[aria-pressed="true"] > .ring { display: block; }
+.ring rect { x: 2px; y: 2px; width: calc(100% - 4px); height: calc(100% - 4px); rx: 22px; fill: none; stroke: #e0ac25; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1 2; stroke-dashoffset: calc(1 - var(--f, 0)); }
+[data-t="3"] .ring rect { stroke: #8f6200; }
+:is(.tall, .open) .opt > .ring { display: none; }
 .opt:hover, .sw:hover { text-decoration: underline; text-underline-offset: .25em; }
 .ctl { display: flex; align-items: center; gap: 16px; min-height: 52px; margin-top: 8px; visibility: hidden; }
 .ctl.on { visibility: visible; }

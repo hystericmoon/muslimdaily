@@ -21,7 +21,8 @@ steps, what's new, the rest of the features, credits, and the privacy policy on 
 - Scrolling plays every stop (owner, 24 Dec 2026): `acts` in `app.js` lists what a stop shows, and `drive` presses its
   buttons and moves its sliders as the page scrolls, so all screens are seen without a tap. A stop is as tall as its
   acts (`--n`). A tap goes to that act; a slider or bead the visitor moves is left alone until they leave the stop; a
-  colour, shape or mode they choose stays for good. What scrolling changes is not read out (`aria-live` off).
+  colour, shape or mode they choose stays for good. What scrolling changes is not read out (`aria-live` off). On cards, a gold
+  ring runs around the pressed button as its screen plays (`.ring`, owner, 25 Dec 2026).
 - Upright phones have no cards (`.open`): each stop starts with the whole phone and the title, then the camera moves in
   and a caption with gold steps stays, over a shade in the scene's own dark colour. The other controls are still there
   for keyboard and screen reader, and show on focus; the full texts are repeated in `#each` on the plain page. With very large text the cards
