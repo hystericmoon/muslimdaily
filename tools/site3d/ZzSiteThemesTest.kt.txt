@@ -2,6 +2,18 @@ package id.haho.muslimdaily.screenshots
 
 import android.content.Context
 import android.provider.Settings
+import androidx.compose.foundation.background
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onRoot
+import id.haho.design.glass.Glass
+import id.haho.design.glass.LocalCardBackdrop
+import org.junit.Rule
+import id.haho.design.glass.glowBackground
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +28,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.kyant.backdrop.backdrops.layerBackdrop
 import id.haho.design.art.LocalMasjidArtInFirstFrame
+import id.haho.design.art.MasjidShape
 import id.haho.design.glass.DockDefaults
 import id.haho.design.glass.GlassBackdrop
 import id.haho.design.glass.GlassTier
@@ -27,7 +40,10 @@ import id.haho.design.glass.LocalGlassTier
 import id.haho.design.glass.rememberGlassBackdrop
 import id.haho.design.theme.ColorTheme
 import id.haho.design.theme.ThemeMode
+import id.haho.muslimdaily.core.designsystem.component.LocalMasjidArt
 import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
+import id.haho.muslimdaily.data.routine.Routine
+import id.haho.muslimdaily.data.settings.MasjidArtSettings
 import id.haho.muslimdaily.feature.today.TodayActions
 import id.haho.muslimdaily.feature.today.TodayPreviewData
 import id.haho.muslimdaily.feature.today.TodayScreen
@@ -38,16 +54,19 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** Today in all 16 colours, light and dark, in the evening, for the website (site3d/): /tmp/site3d-cap/<lang>/. */
-abstract class ZzSiteThemes(private val lang: String) {
+/** Today in all 16 colours, light and dark, in the evening, with each of the six masjid art shapes behind the cards, for the website (site3d/): /tmp/site3d-cap/<lang>/. */
+abstract class ZzSiteThemes(private val lang: String, private val dark: Boolean) {
     private val day = LocalDate.of(2027, 1, 18)
 
-    private fun shot(name: String, dark: Boolean, theme: ColorTheme, body: @Composable () -> Unit) {
-        Settings.System.putString(ApplicationProvider.getApplicationContext<Context>().contentResolver, Settings.System.TIME_12_24, "24")
-        captureRoboImage("/tmp/site3d-cap/$lang/$name.png") {
-            CompositionLocalProvider(LocalFirstSnapshotTimeoutMs provides Long.MAX_VALUE, LocalMasjidArtInFirstFrame provides true, LocalGlassTier provides GlassTier.LENS) {
-                AdwamTheme(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT, colorTheme = theme) { GlassBackdrop { body() } }
-            }
+    @get:Rule val rule = createComposeRule()
+
+    /** The page glow behind the content and the layer glass cards sample, as in AppRoot. Without it cards draw opaque. */
+    @Composable
+    private fun AsInApp(body: @Composable () -> Unit) {
+        val page = rememberGlassBackdrop()
+        Box(Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxSize().layerBackdrop(page).background(Glass.colors.base).glowBackground())
+            CompositionLocalProvider(LocalCardBackdrop provides page) { body() }
         }
     }
 
@@ -56,7 +75,7 @@ abstract class ZzSiteThemes(private val lang: String) {
         val backdrop = rememberGlassBackdrop()
         Box(Modifier.fillMaxSize()) {
             CompositionLocalProvider(LocalDockInset provides PaddingValues(bottom = DockDefaults.bottomCover(0.dp))) {
-                Box(Modifier.fillMaxSize().layerBackdrop(backdrop)) { body() }
+                Box(Modifier.fillMaxSize().layerBackdrop(backdrop)) { AsInApp { body() } }
             }
             CompositionLocalProvider(LocalGlassBackdrop provides backdrop) {
                 LiquidDock(dockItems(reviewDueCount = 0), tab, {}, Modifier.align(Alignment.BottomCenter).padding(bottom = DockDefaults.Gap), haptics = false)
@@ -64,20 +83,60 @@ abstract class ZzSiteThemes(private val lang: String) {
         }
     }
 
-    private fun all(dark: Boolean) = ColorTheme.seeded.forEach {
-        shot("${it.name.lowercase()}-${if (dark) "dark" else "light"}", dark, it) { Shell(0) { TodayScreen(TodayPreviewData.ready(at = day.atTime(19, 40), checked = emptySet(), progress = emptyMap()), TodayActions()) } }
+    private val sets = (if (lang == "en") listOf("Before work", "Before sleep", "After prayer", "Travelling") else listOf("Berangkat kerja", "Sebelum tidur", "Setelah shalat", "Perjalanan"))
+        .zip(listOf(listOf("travel_01", "travel_02"), listOf("sleeping_01", "sleeping_02", "sleeping_03"), listOf("after_prayer_01", "after_prayer_02"), listOf("travel_01", "travel_02", "travel_03")))
+        .mapIndexed { i, (name, duas) -> Routine("$i", name, duas) }
+
+    private fun all(colours: List<ColorTheme>) {
+        val shots = colours.flatMap { c -> MasjidShape.entries.map { c to it } }
+        var i by mutableStateOf(0)
+        Settings.System.putString(ApplicationProvider.getApplicationContext<Context>().contentResolver, Settings.System.TIME_12_24, "24")
+        rule.mainClock.autoAdvance = false
+        rule.setContent {
+            CompositionLocalProvider(LocalFirstSnapshotTimeoutMs provides Long.MAX_VALUE, LocalMasjidArtInFirstFrame provides true, LocalGlassTier provides GlassTier.LENS) {
+                key(i) {
+                    AdwamTheme(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT, colorTheme = shots[i].first) {
+                        GlassBackdrop {
+                            AsInApp {
+                                CompositionLocalProvider(LocalMasjidArt provides MasjidArtSettings(onToday = true, behindToday = true, shape = shots[i].second)) {
+                                    Shell(0) { TodayScreen(TodayPreviewData.ready(at = day.atTime(19, 40), checked = emptySet(), progress = emptyMap()), TodayActions(), routines = sets) }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        shots.forEachIndexed { n, (c, shape) ->
+            i = n
+            Snapshot.sendApplyNotifications()
+            repeat(3) { rule.mainClock.advanceTimeByFrame() }
+            rule.mainClock.advanceTimeBy(2500)
+            rule.waitForIdle()
+            rule.onRoot().captureRoboImage("/tmp/site3d-cap/$lang/${c.name.lowercase()}-${if (dark) "dark" else "light"}-${shape.name.lowercase()}.png")
+        }
     }
 
-    @Test fun light() = all(false)
-    @Test fun dark() = all(true)
+    @Test fun first() = all(ColorTheme.seeded.take(8))
+    @Test fun second() = all(ColorTheme.seeded.drop(8))
 }
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "in-rID-w400dp-h860dp-384dpi")
-class ZzSiteThemesIdTest : ZzSiteThemes("id")
+class ZzSiteThemesIdLightTest : ZzSiteThemes("id", false)
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "in-rID-w400dp-h860dp-384dpi")
+class ZzSiteThemesIdDarkTest : ZzSiteThemes("id", true)
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "en-w400dp-h860dp-384dpi")
-class ZzSiteThemesEnTest : ZzSiteThemes("en")
+class ZzSiteThemesEnLightTest : ZzSiteThemes("en", false)
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "en-w400dp-h860dp-384dpi")
+class ZzSiteThemesEnDarkTest : ZzSiteThemes("en", true)

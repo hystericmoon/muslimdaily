@@ -34,6 +34,9 @@ SEQ = {
 }
 COLOURS = "monochrome green blue purple red burgundy teal mocha sand indigo sage rose lavender peach lilac coral".split()
 
+SHAPES = "arch ogee star arcade striped gate".split()
+ART = {"id": [0, 96, 960, 1100], "en": [0, 96, 960, 1100]}                    # where the art shows: x, y, width, height
+
 def bar(im, clock, ink):
     k = 4; o = Image.new("RGBA", (960 * k, 96 * k), (0, 0, 0, 0)); d = ImageDraw.Draw(o); f = ImageFont.truetype(FONT, 36 * k)
     try: f.set_variation_by_axes([600])
@@ -54,7 +57,14 @@ def clock_at(m, lang): return f"{m // 60:02d}{'.' if lang == 'id' else ':'}{m % 
 def one(job):
     lang, key = job; d = OUT / lang; d.mkdir(parents=True, exist_ok=True)
     if key in ONE: rec, n, c = ONE[key]; full(REC[lang] / rec / f"{n:03d}.png", c, lang).save(d / f"{key}.webp", quality=76, method=6); return key, None
-    if key.startswith("c-"): full(CAP / lang / f"{key[2:]}.png", "19.40", lang).save(d / f"{key}.webp", quality=72, method=6); return key, None
+    if key.startswith("c-"):   # the screen with the first shape, and the part the masjid art shines through in all six, 3 x 2
+        ims = [full(CAP / lang / f"{key[2:]}-{s}.png", "19.40", lang) for s in SHAPES]; ims[0].save(d / f"{key}.webp", quality=72, method=6)
+        x, y, w, h = ART[lang]; k = 720 / 960; w2, h2 = round(w * k), round(h * k); sheet = Image.new("RGB", (w2 * 3, h2 * 2))
+        for i, im in enumerate(ims):
+            sheet.paste(im.crop((x, y, x + w, y + h)).resize((w2, h2), Image.LANCZOS), (i % 3 * w2, i // 3 * h2))
+            out = ImageChops.difference(ims[0], im).convert("L").point(lambda v: 255 * (v > 10)); out.paste(0, (x, y, x + w, y + h))
+            assert not out.getbbox(), (lang, key, i, out.getbbox())
+        sheet.save(d / f"{key}-art.webp", quality=74, method=6); return key, None
     rec, frames, c = SEQ[key]
     ims = [full(REC[lang] / rec / f"{n:03d}.png", c, lang) for n in frames]
     if key == "home":
@@ -75,4 +85,4 @@ if __name__ == "__main__":
         jobs = [(l, k) for l in ("id", "en") for k in keys]
         for (l, _), (k, s) in zip(jobs, pool.map(one, jobs)):
             if s: seq[l][k] = s
-    if not sys.argv[1:]: (OUT / "screens.js").write_text("// Written by tools/site3d/screens.py: where the moving part of each sequence sits on its 960 x 2160 screen.\nexport const SEQ = " + json.dumps(seq) + ";\n")
+    if not sys.argv[1:]: (OUT / "screens.js").write_text("// Written by tools/site3d/screens.py: where the moving part of each sequence sits on its 960 x 2160 screen.\nexport const SEQ = " + json.dumps(seq) + ";\n// Where the masjid art shows on the colour screens.\nexport const ART = " + json.dumps(ART) + ";\n")

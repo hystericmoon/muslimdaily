@@ -31,9 +31,9 @@ const sel = stops.map((x) => { const o = x.querySelector('.opt[data-key]'); retu
 const at = (id) => stops.findIndex((x) => x.id === id);
 const COUNT = at('dzikir'), THEME = at('tema');
 sel[0] = sel[1];   // the opening shows the first feature's screen
-let colour = 'indigo', mode = 'dark';
+let colour = 'indigo', mode = 'light', shape = 0;
 Object.assign(sel[at('widget')], { key: 'home', i: 6, y: .28, z: 1.04 });
-Object.assign(sel[THEME], { key: 'c-indigo-dark', y: .42 }); Object.assign(sel[LAST], { key: 'c-teal-light' });
+Object.assign(sel[THEME], { key: 'c-indigo-light', y: .3, z: 1.02 }); Object.assign(sel[LAST], { key: 'c-teal-light' });
 const flat = $('#flat'), fc = flat.firstElementChild.getContext('2d', { alpha: false });
 const show = (c, k, w, h) => paint(c, w, h, lang, sel[k].key, sel[k].i);
 const run = {};
@@ -83,9 +83,11 @@ let tally = 0;
 const sayTally = () => { $('#tally').textContent = lang === 'en' ? `${27 + tally} of 33` : `${27 + tally} dari 33`; };
 function count() { tally = tally === 6 ? 0 : tally + 1; sel[COUNT].i = tally; sayTally(); put(COUNT); }
 $('#tap').addEventListener('click', count);
-const dress = () => { $('#cname').textContent = $('.sw[aria-pressed="true"]').getAttribute('aria-label'); };
-$$('.sw').forEach((b) => b.addEventListener('click', () => { pressed(b); colour = b.dataset.c; dress(); choose(THEME, { key: `c-${colour}-${mode}` }); }));
-$$('[data-mode]').forEach((b) => b.addEventListener('click', () => { pressed(b); mode = b.dataset.mode; choose(THEME, { key: `c-${colour}-${mode}` }); }));
+const dress = () => { $('#cname').textContent = $('.sw[aria-pressed="true"]').getAttribute('aria-label') + ' · ' + $('.shape[aria-pressed="true"]').getAttribute('aria-label'); };
+const wear = () => { dress(); choose(THEME, { key: `c-${colour}-${mode}`, i: shape }); };
+$$('.shape').forEach((b, i) => b.addEventListener('click', () => { pressed(b); shape = i; wear(); }));
+$$('.sw').forEach((b) => b.addEventListener('click', () => { pressed(b); colour = b.dataset.c; wear(); }));
+$$('[data-mode]').forEach((b) => b.addEventListener('click', () => { pressed(b); mode = b.dataset.mode; wear(); }));
 function sayAll() { $$('input[type=range]').forEach(say); sayTally(); dress(); }
 
 /* ---------- stills: the hero as one picture; at the other stops the empty corridor with a flat phone ---------- */

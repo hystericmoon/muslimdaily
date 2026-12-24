@@ -82,6 +82,12 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
 .sw { flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; display: grid; place-items: center; cursor: pointer; }
 .sw i { width: 30px; height: 30px; border-radius: 50%; background: var(--c); border: 2px solid var(--i); }
 .sw[aria-pressed="true"] i { box-shadow: 0 0 0 3px rgb(var(--p)), 0 0 0 6px var(--i); }
+.shapes { display: flex; margin: 0 -9px; }
+.shape { flex: none; width: 48px; height: 48px; padding: 0; border: 2px solid transparent; border-radius: 14px; background: none; color: var(--i); display: grid; place-items: center; cursor: pointer; }
+.shape svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.shape:hover { border-color: rgb(from var(--s) r g b / .75); }
+.shape[aria-pressed="true"] { background: var(--i); color: rgb(var(--p)); }
+.mode output { flex: 1 1 9rem; font-size: .9375rem; }
 .mode { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
 .mode .opts { margin: 0; flex-wrap: nowrap; }
 
@@ -137,8 +143,15 @@ dd { margin: 4px 0 0; }
 }
 /* Short windows (a phone on its side): let the text take the height it needs. */
 @media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+  .sws { flex-wrap: nowrap; overflow-x: auto; margin: 0 -9px; }
+  .opts { gap: 6px; margin-top: 10px; }
+  .opt { padding: 0 11px; }
+  #tema .panel { padding-block: 10px; }
+  #tema .panel p { margin-top: 2px; }
+  #tema .mode { margin-top: 0; }
+  header { top: 0; padding-top: 12px; }
   .hold { padding: 68px 16px 76px; }
-  .panel { width: min(46vw, 31rem); padding: 16px 20px; border-radius: 22px; }
+  .panel { width: min(48vw, 31rem); padding: 12px 20px; border-radius: 22px; }
   h1, h2 { font-size: 1.375rem; }
   .panel p { margin-top: 6px; font-size: .9375rem; line-height: 1.4; }
   .go { margin-top: 10px; min-height: 48px; }

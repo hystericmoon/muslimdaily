@@ -13,7 +13,7 @@ serve `site3d/` with any static server. Update the test page with `publish_files
 `df197648-37cf-4dc4-988c-92fa174e1d40`; at most 256 files a call, so the two languages go separately).
 
 Ten stops in one day: opening, prayer times, dhikr (tap the phone to count), qibla (drag to turn), widgets (slide
-through the hours), memorising, Ramadan and fasting, 16 colours, duas and sources, install. Then plain paper: install
+through the hours), memorising, Ramadan and fasting, 16 colours with the masjid art in six shapes, duas and sources, install. Then plain paper: install
 steps, what's new, the rest of the features, credits, and the privacy policy on its own page.
 
 - `index.html`, `style.css`, `app.js`: text, languages, what each stop can show, scroll, pointer and touch, live or stills.
@@ -40,7 +40,7 @@ Scripts, run from the repo root (`shots.js`, `check.js` and `try.js` need Playwr
 | Pack the bakes into `site3d/light/` | `python tools/site3d/pack.py <bake folder>` |
 | Rebuild three.js after `scene.js` uses a new part of it | `sh tools/site3d/vendor_three.sh` |
 | Cut the app screens into `site3d/screens/` (needs the film's recordings and the 16 colours) | `python3 tools/site3d/screens.py` |
-| Capture the 16 colours | copy `ZzSiteThemesTest.kt.txt` to `app/src/test/java/id/haho/muslimdaily/screenshots/ZzSiteThemesTest.kt`, record it, delete the copy |
+| Capture the 16 colours with the six masjid shapes (384 shots, about 0.5 GB in `/tmp/site3d-cap`; a full disk breaks it) | copy `ZzSiteThemesTest.kt.txt` to `app/src/test/java/id/haho/muslimdaily/screenshots/ZzSiteThemesTest.kt`, record it, delete the copy |
 | Refresh what's new and the privacy page (every release) | `python3 tools/site3d/build_pages.py` |
 | Redo the stills, after any change to the look | `node tools/site3d/shots.js stills` |
 | Screenshots | `node tools/site3d/shots.js look <folder> p,l,t,w,s,x 0,1,1.5,2 id` (1.5 is halfway to stop 2) |

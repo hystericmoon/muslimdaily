@@ -33,7 +33,7 @@ const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
       }, i);
       for (const [t, fg, bg, a] of r.txt) for (const under of [0, 255]) { const k = ratio(fg, bg.map((v) => v * a + under * (1 - a))); worst = Math.min(worst, k); ok(k >= 4.5, `${n} stop ${i}: "${t}" ${k.toFixed(2)}:1`); }
       for (const [t, w, h] of r.hit) ok(w >= 48 && h >= 48, `${n}: "${t}" is ${w.toFixed(0)}x${h.toFixed(0)}`);
-      ok(!r.wide, `${n}: scrolls sideways`); ok(!r.clash, `${n} stop ${i}: panel overlaps the bars ${r.p}`);
+      ok(!r.wide, `${n}: scrolls sideways`); ok(!r.tall, `${n}: a panel is too tall for the screen`); ok(!r.clash, `${n} stop ${i}: panel overlaps the bars ${r.p}`);
     }
     // keyboard: every control is reached, has a name and shows focus
     await pg.evaluate(() => { scrollTo(0, 0); document.activeElement.blur(); });
