@@ -9,6 +9,7 @@ import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import dagger.hilt.android.qualifiers.ApplicationContext
+import id.haho.muslimdaily.core.logCatching
 import id.haho.muslimdaily.data.handover.Handover
 import id.haho.muslimdaily.data.settings.SettingsRepository
 import id.haho.muslimdaily.domain.prayer.PrayerCalculator
@@ -42,16 +43,20 @@ class ReminderScheduler @Inject constructor(
         // After handing its data to the new app, this one sends nothing (the new app does).
         val moved = Handover.movedTo(context) != null
         // A window that ended while no alarm was awake (reboot, Doze) is closed here, on any re-plan.
-        silencer.reconcile(force = moved)
+        // It must not take the reminders down with it.
+        logCatching(TAG) { silencer.reconcile(force = moved) }
         val planned = if (moved) emptyList() else ReminderPlanner.plan(Instant.now(clock), settings.current(), calculator)
         val byType = planned.associateBy { it.type }
         ReminderType.entries.forEach { type ->
-            val next = byType[type]
-            val pending = pendingIntent(type, next?.silent ?: false, next?.at?.toEpochMilli() ?: 0L)
-            if (next == null) {
-                alarms.cancel(pending)
-            } else {
-                schedule(next.at.toEpochMilli(), pending)
+            // One alarm the system refuses must not cost the reader the ones after it.
+            logCatching(TAG) {
+                val next = byType[type]
+                val pending = pendingIntent(type, next?.silent ?: false, next?.at?.toEpochMilli() ?: 0L)
+                if (next == null) {
+                    alarms.cancel(pending)
+                } else {
+                    schedule(next.at.toEpochMilli(), pending)
+                }
             }
         }
         ensureSafetyNet(planned.isNotEmpty())
@@ -94,6 +99,8 @@ class ReminderScheduler @Inject constructor(
     }
 
     companion object {
+        private const val TAG = "ReminderScheduler"
+
         /** The shortest window apps without the exact-alarm permission may ask for. */
         private const val INEXACT_WINDOW_MS = 10 * 60 * 1000L
         const val ACTION_REMINDER = "id.haho.muslimdaily.action.REMINDER"

@@ -19,4 +19,6 @@ are only needed to change a phone or its screen. Run them from the repo root wit
 5. `mix.py`: body + screen into `up/{id,en}-p<n>.webp`. Upload them to the canvas, put the urls in `urls.json`.
 6. `slides.py`: the slide files (`--local` for a copy that opens from disk).
 
+Alt text for every slide, both languages: `alt-text.md`. Update it when a slide changes.
+
 Copy rules: same terms as the app, no religious text, no claim the app does not back.

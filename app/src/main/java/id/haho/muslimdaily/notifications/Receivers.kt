@@ -42,6 +42,12 @@ private const val TAG = "Receivers"
 
 private val receiverScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
+/** Whatever goes wrong with one reminder, the next ones are still set. */
+internal suspend fun deliverThenReplan(deliver: suspend () -> Unit, replan: suspend () -> Unit) {
+    logCatching(TAG) { deliver() }
+    logCatching(TAG) { replan() }
+}
+
 /** Fires a reminder, then points the alarm at the next occurrence. */
 @AndroidEntryPoint
 class ReminderReceiver : BroadcastReceiver() {
@@ -70,9 +76,7 @@ class ReminderReceiver : BroadcastReceiver() {
         val pending = goAsync()
         receiverScope.launch {
             try {
-                // Whatever goes wrong with one reminder, the next ones are still set.
-                logCatching(TAG) { deliver(context, type, silent, due) }
-                logCatching(TAG) { scheduler.rescheduleAll() }
+                deliverThenReplan({ deliver(context, type, silent, due) }, scheduler::rescheduleAll)
             } finally {
                 pending.finish()
             }
