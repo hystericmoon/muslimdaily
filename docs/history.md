@@ -13,6 +13,10 @@ don't read it end to end at session start. Newest first within each section.
 
 ## Moved from handover, 24 Dec
 
+- **Update notification** (owner chose A, 23 Dec): a background check must not reset the 20 h in-app check. Details: history, "Moved from handover, 24 Dec".
+- **Motion "Numbers arrive" (owner chose B, 24 Dec)**: on every tab change and page opening, cards rise in order and numbers count up from 0 (owner, 24 Dec; replaced the sliding digits of 1.41.0); Back shows everything at once. Code: `design/.../glass/Arrival.kt`; rules and preview: the `motion` skill.
+- Oppo user's widget feedback via Diagnostics (1.5.0): no reply recorded.
+
 - **Update notification (owner chose A for all, 23 Dec)**: silent, one tap to the update page; once per version; own switch under "Periksa otomatis", on by default. A background check must not reset the 20 h in-app check. Code: `app/.../update/`, `Notifier.kt`.
 
 - **Promo film, carousel look** (owner approved 23 Dec): 3D phones, arch artwork, real glass; vertical, square and widescreen in Indonesian and English. Replaces every earlier film. **All six done, 24 Dec (WIB)** (#483), stored in `films/` on `promo-assets` (public); the owner has not commented on them yet. Not in git: re-render with `tools/promo_film/README.md`. three.js (MIT) draws the phone; it is not committed. The owner posts with `tools/promo_film/captions.md`; captions keep "Narasi dibuat dengan suara AI".

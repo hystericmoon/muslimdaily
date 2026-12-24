@@ -35,7 +35,6 @@ steps, what's new, the rest of the features, credits, and the privacy policy on 
   Every frame is drawn once into a picture, with its depth; the glass is then drawn on top and looks through that
   same picture. The phone itself is only 3,900 triangles: the cost is pixels, not the model, so a Blender phone would
   not make it lighter.
-  Before the hall, gallery or courtyard is drawn, the phone's outline goes in at the nearest depth (`hide`), so nothing behind it is coloured.
 - `worlds.js` (owner chose all five ideas, 24 Dec), fetched after the first view: the masjid of ribbed glass inside the
   phone (opening to stop 1, the screen shows the same view you land in), the ring of 33 beads (dhikr), the gallery where
   the slider moves the sun (widgets; scrolling carries it from Subuh to Isya), the corridor that parts and closes in the chosen

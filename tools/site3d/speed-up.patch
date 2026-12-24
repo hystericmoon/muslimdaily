@@ -1,0 +1,39 @@
+diff --git a/site3d/scene.js b/site3d/scene.js
+index d10a9684..e419e36d 100644
+--- a/site3d/scene.js
++++ b/site3d/scene.js
+@@ -333,6 +333,13 @@ export async function createScene(canvas, { level, stops, paint, at }) {
+   ph.add(new T.Mesh(scr, shader(SOLID_V, SCREEN_F, { ...airU, ...screenU })));
+   for (const [y, h] of [[1.7, 1.25], [4.1, 2.3]]) { const k = metal(prism(roundRect(.12, h, .055, 5), [], rounded(.05, -.15, .15, 3)), '#aab2b2', .75); k.position.set(W / 2 + .02, y, 0); ph.add(k); }
+ 
++  // The phone hides much of what stands behind it. In the corridor it is drawn first; before another place its outline
++  // goes in at the nearest depth, without colour, so the graphics chip skips every hidden pixel.
++  phoneG.traverse((o) => { o.renderOrder = -1; });
++  const mask = new T.Scene(), body = ph.children[0], outline = new T.Mesh(body.geometry, shader('void main(){ gl_Position=projectionMatrix*viewMatrix*(modelMatrix*vec4(position,1.)); gl_Position.z=-.9999*gl_Position.w; }', 'void main(){ gl_FragColor=vec4(0.); }', {}));
++  outline.material.colorWrite = false; outline.matrixAutoUpdate = false; outline.frustumCulled = false; mask.add(outline);
++  const hide = () => { if (!props.visible) return; body.updateWorldMatrix(true, false); outline.matrix.copy(body.matrixWorld); outline.matrixWorldNeedsUpdate = true; renderer.render(mask, camera); };
++
+   const shPhone = blob(9, 6, .5), shMark = blob(8.6, 3.4, .42), shDot = blob(2, 1.7, .55), shBall = blob(4.2, 3, .42);
+   const glowMark = blob(5, 2.6, .12, C.uDoor, true), glowBall = blob(1.6, 2.4, .22, C.uDoor, true);
+ 
+@@ -564,7 +571,7 @@ export async function createScene(canvas, { level, stops, paint, at }) {
+     if (b || plan.gate) { renderer.setRenderTarget(otherPic); renderer.clear(); behind(b, eyes[1]); }
+     let mx = .5, my = .5; if (plan.gate) { const e = a ? eyes[0] : camera; v3.set(...FAR[a ? a.name : 'corridor']); if (!a) v3.x = stage.position.x; v3.project(e); mx = v3.x / 2 + .5; my = v3.y / 2 + .5; }
+     renderer.setRenderTarget(scenePic); renderer.clear(); screenU.uRes.value.set(scenePic.width, scenePic.height);
+-    if (apart) { behind(a, plan.eyeA); if (plan.gate) door2.draw(renderer, k, mx, my, st.w / st.h); renderer.clearDepth(); stage.visible = false; renderer.render(world, camera); stage.visible = true; }
++    if (apart) { hide(); behind(a, plan.eyeA); if (plan.gate) door2.draw(renderer, k, mx, my, st.w / st.h); renderer.clearDepth(); stage.visible = false; renderer.render(world, camera); stage.visible = true; }
+     else renderer.render(world, camera);
+     // everything is drawn once: that picture goes on the page, and the glass, which looks through it, on top
+     renderer.setRenderTarget(null); renderer.clear(); renderer.render(copy, copyEye); camera.layers.set(1); renderer.render(world, camera); camera.layers.set(0);
+diff --git a/tools/site3d/README.md b/tools/site3d/README.md
+index b2f28259..a7dfc899 100644
+--- a/tools/site3d/README.md
++++ b/tools/site3d/README.md
+@@ -35,6 +35,7 @@ steps, what's new, the rest of the features, credits, and the privacy policy on
+   Every frame is drawn once into a picture, with its depth; the glass is then drawn on top and looks through that
+   same picture. The phone itself is only 3,900 triangles: the cost is pixels, not the model, so a Blender phone would
+   not make it lighter.
++  Before the hall, gallery or courtyard is drawn, the phone's outline goes in at the nearest depth (`hide`), so nothing behind it is coloured.
+ - `worlds.js` (owner chose all five ideas, 24 Dec), fetched after the first view: the masjid of ribbed glass inside the
+   phone (opening to stop 1, the screen shows the same view you land in), the ring of 33 beads (dhikr), the gallery where
+   the slider moves the sun (widgets; scrolling carries it from Subuh to Isya), the corridor that parts and closes in the chosen
