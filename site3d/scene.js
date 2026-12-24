@@ -5,7 +5,7 @@
 import * as T from './vendor/three.js';
 
 export const TIMES = ['fajr', 'day', 'maghrib', 'isha'];
-const FLOOR = -9.6;
+const FLOOR = -9.6, DIVE = .62;   // DIVE: the share of the way to the first feature spent going into the phone
 const SHEETS = 8;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const mix = (a, b, t) => a + (b - a) * t;
@@ -53,6 +53,11 @@ void main(){
   c+=(hash(gl_FragCoord.xy)-.5)/170.;   // hides the steps in very dark paper
   gl_FragColor=vec4(c,1.);
 }`;
+
+// The arch sheets can open wide: they part to let another corridor in (worlds.js).
+const SHEET_V = /* glsl */`
+uniform float uWide; varying vec2 vUv; varying vec3 vP;
+void main(){ vUv=uv; vec3 p=position; p.xy=(p.xy-vec2(0.,-2.))*uWide+vec2(0.,-2.); vec4 w=modelMatrix*vec4(p,1.); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
 
 const EDGE_F = /* glsl */`
 uniform sampler2D uA,uB; uniform float uF,uLit,uZ; uniform vec3 uRim; varying vec2 vUv; varying vec3 vP;
@@ -118,7 +123,7 @@ void main(){
 }`;
 
 const SCREEN_F = /* glsl */`
-uniform sampler2D uA,uB; uniform float uF,uDir; varying vec3 vN,vW,vL; varying vec2 vUv;${AIR_GLSL}
+uniform sampler2D uA,uB,uPic; uniform vec2 uRes; uniform float uF,uDir,uOpen; varying vec3 vN,vW,vL; varying vec2 vUv;${AIR_GLSL}
 void main(){
   float k=mix(uDir>0.?vUv.x:1.-vUv.x,1.-vUv.y,.3), e=uF*1.16-.08;      // the next screen wipes across at a slant
   vec3 c=mix(texture2D(uA,vUv).rgb,texture2D(uB,vUv).rgb,smoothstep(k-.05,k+.05,e));
@@ -128,6 +133,12 @@ void main(){
   c=mix(c,air(reflect(I,normalize(vN))),f*.7);
   float h=length((vUv-vec2(.5,.9766))*vec2(6.74,15.32));   // the front camera
   c=mix(vec3(.012),c,smoothstep(.165,.185,h));
+  if(uOpen>0.){                                            // an arch opens in the screen, onto the masjid behind the glass
+    vec2 p=(vUv-vec2(.5,.60))*vec2(1.,2.273); float z=uOpen*2.6, r=1.28*z;
+    float d=min(r-length(vec2(abs(p.x)+r-z,max(p.y,0.))),p.y+1.25*z), w=fwidth(d), t=.006+z*.03;
+    vec3 in_=texture2D(uPic,gl_FragCoord.xy/uRes).rgb*mix(.7,1.,smoothstep(t,t+z*.25,d));
+    c=mix(c*mix(1.,.55,exp(min(d,0.)/(z*.2+.01))),mix(uDoor*1.1,in_,smoothstep(t-w,t+w,d)),smoothstep(0.,w,d));
+  }
   gl_FragColor=vec4(c,1.);
 }`;
 
@@ -204,10 +215,10 @@ const atlas = (i, x, y) => {
 
 /* ---------- the scene ---------- */
 
-export async function createScene(canvas, { level, stops, paint }) {
+export async function createScene(canvas, { level, stops, paint, at }) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance', stencil: false });
   renderer.outputColorSpace = T.LinearSRGBColorSpace;   // colours pass straight through
-  renderer.autoClear = true;
+  renderer.autoClear = false;                           // a frame can be laid over another
   const world = new T.Scene(), stage = new T.Group(); world.add(stage);
   const camera = new T.PerspectiveCamera(28, 1, 1, 160);
   const loader = new T.TextureLoader();
@@ -226,14 +237,14 @@ export async function createScene(canvas, { level, stops, paint }) {
   const lamp = { value: new T.Vector3(-.5, .52, .69).normalize() };
   const airU = { uDoor: C.uDoor, uKey: C.uKey, uFront: C.uFront, uDeep: C.uDeep, uFloorC: C.uFloorC, uBody: C.uBody, uLamp: lamp };
   const light = { uA: { value: null }, uB: { value: null }, uF: { value: 0 } };
-  const screenU = { uA: { value: null }, uB: { value: null }, uF: { value: 0 }, uDir: { value: 1 } };
+  const screenU = { uA: { value: null }, uB: { value: null }, uF: { value: 0 }, uDir: { value: 1 }, uPic: { value: null }, uRes: { value: new T.Vector2(1, 1) }, uOpen: { value: 0 } };
   const grain = { value: grainTexture() };
 
   /* paper */
-  const lits = [];
+  const lits = [], parts = [];
   for (let i = 0; i < SHEETS; i++) {
     const s = sheet(i), hole = archLine(s.w, s.h, -29), lit = { value: 0 }; lits.push(lit);
-    const u = { ...light, uGrain: grain, uLit: lit, uFace: { value: 0 }, uRim: C.uRim };
+    const u = { ...light, uGrain: grain, uLit: lit, uFace: { value: 0 }, uRim: C.uRim, uWide: { value: 1 } };
     // front face: fan from the arch line out to the baked rectangle, so the light picture is never stretched
     const pts = [[-s.X, -10], [s.X, -10], [s.X, s.Y], [-s.X, s.Y]].map((p) => new T.Vector2(...p));
     const line = hole.map(([x, y]) => new T.Vector2(x, Math.max(y, -9.99)));
@@ -242,7 +253,7 @@ export async function createScene(canvas, { level, stops, paint }) {
     T.ShapeUtils.triangulateShape(pts, [line.slice().reverse()]).forEach((t) => {
       idx.push(...t.map((k) => (k < 4 ? k : 4 + (line.length - 1 - (k - 4)))));
     });
-    stage.add(new T.Mesh(geo(pos, null, uv, idx), shader(PAPER_V, PAPER_F, u, T.DoubleSide)));
+    const face = new T.Mesh(geo(pos, null, uv, idx), shader(SHEET_V, PAPER_F, u, T.DoubleSide)); face.frustumCulled = false;
     // the cut edge, which catches the light from the doorway
     const ep = [], eu = [], ei = [];
     line.forEach((p, k) => {
@@ -252,7 +263,8 @@ export async function createScene(canvas, { level, stops, paint }) {
       eu.push(...q, ...q, ...q);
       if (k) { const a = (k - 1) * 3; ei.push(a, a + 1, a + 4, a, a + 4, a + 3, a + 1, a + 2, a + 5, a + 1, a + 5, a + 4); }
     });
-    stage.add(new T.Mesh(geo(ep, null, eu, ei), shader(PAPER_V, EDGE_F, { ...u, uZ: { value: s.z } }, T.DoubleSide)));
+    const edge = new T.Mesh(geo(ep, null, eu, ei), shader(SHEET_V, EDGE_F, { ...u, uZ: { value: s.z } }, T.DoubleSide)); edge.frustumCulled = false;
+    stage.add(face, edge); parts.push({ face, edge, wide: u.uWide });
   }
   { // floor, baked from above: x +-22, z -36..44 (then stretched to the sides)
     const pos = [], uv = [], idx = [], xs = [-60, -21.8, 21.8, 60], zs = [-36, 44];
@@ -273,6 +285,7 @@ export async function createScene(canvas, { level, stops, paint }) {
 
   /* glass, metal, phone */
   const scenePic = new T.WebGLRenderTarget(4, 4, { samples: 4, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter });
+  const otherPic = new T.WebGLRenderTarget(4, 4, { samples: level ? 4 : 0 }); screenU.uPic.value = otherPic.texture;   // the place that is coming
   const vp = { value: new T.Matrix4() }, split = { value: .02 };
   const things = [];
   function thing(o, home, rot, reach) {   // something that leans towards the finger and springs back
@@ -335,14 +348,14 @@ export async function createScene(canvas, { level, stops, paint }) {
   function screen(k, animate) {   // paint stop k's screen as the page has it now
     let x = slotOf(k); const old = x;
     if (!x || animate) { if (animate) wipe = null; x = spare(k); if (x === old) x = slots.find((y) => y !== old); }
-    paint(x.c, k, SW, SH); x.t.needsUpdate = true;
-    if (animate && old && x !== old) { old.stop = -1; wipe = { stop: k, from: old, to: x, f: 0 }; }
+    x.ok = paint(x.c, k, SW, SH); x.t.needsUpdate = true;
+    if (animate && old && old.ok && x !== old) { old.stop = -1; wipe = { stop: k, from: old, to: x, f: 0 }; }
     x.stop = k; wake();
   }
 
   /* state */
   const N = stops.length - 1;
-  const st = { s: 0, sGoal: 0, u: 0, uGoal: 0, turn: 0, twist: stops.map(() => 0), twistNow: 0, focus: stops.map(() => ({ y: .5, z: 1 })), fy: .5, fz: 1, box: null, px: 0, py: 0, gx: 0, gy: 0, reveal: 0, w: 1, h: 1, side: true, hold: 0 };
+  const st = { s: 0, sGoal: 0, us: stops.map(() => 0), ug: stops.map(() => 0), beads: 27, beadsGoal: 27, ring: 0, ringGoal: 1, sun: .24, sunGoal: .24, spin: 0, turn: 0, twist: stops.map(() => 0), twistNow: 0, focus: stops.map(() => ({ y: .5, z: 1 })), fy: .5, fz: 1, box: null, px: 0, py: 0, gx: 0, gy: 0, reveal: 0, w: 1, h: 1, side: true, hold: 0 };
   let dirty = true, last = 0, raf = 0, dead = false, slow = [], lvl = level, onSlow = null;
 
   function shape() {   // composition for this window
@@ -365,12 +378,36 @@ export async function createScene(canvas, { level, stops, paint }) {
     Object.assign(st, { w, h, side, free: free.map((f) => ({ ...f })), room: free });
     const dpr = Math.min(devicePixelRatio || 1, [1, 1.35, 2][lvl]);
     renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
-    const k = dpr * [.6, .75, 1][lvl]; scenePic.setSize(Math.round(w * k), Math.round(h * k));
+    const k = dpr * [.6, .75, 1][lvl]; scenePic.setSize(Math.round(w * k), Math.round(h * k)); const o = dpr * [.7, .8, 1][lvl]; otherPic.setSize(Math.round(w * o), Math.round(h * o));   // two places at once are the heaviest moments
     split.value = lvl ? .02 : 0;
     shape(); wake();
   }
 
   const room = (free) => { st.room = free; wake(); };   // only the room beside the text changed: glide there
+
+  /* the places the corridor leads to; they arrive after the first view (worlds.js) */
+  const places = {}, eyes = [0, 1].map(() => new T.PerspectiveCamera(45, 1, .1, 320)), plan = { a: null, b: null, k: 0, dive: 0 }, FAR = { corridor: [0, -4.4, -36], hall: [0, 3.1, -31], gallery: [0, 3.2, -32] };
+  let ring = null, dressed = null, door2 = null, bareNow = false, empty = false; const wear = { f: 1, next: null, want: null };
+  const placeAt = (k) => (bareNow ? null : k === at.hall ? places.hall : k === at.sun ? places.gallery : k === at.court ? places.court : null) || null;
+  async function furnish() {
+    const W3 = await import('./worlds.js'); if (dead) return;
+    const gold = (g) => metal(g, '#ffc13a', 1.15, .8), pause = () => new Promise((r) => setTimeout(r, 30));
+    door2 = W3.gate({ value: otherPic.texture }, C.uDoor); dressed = W3.leaves({ sheets: SHEETS, sheet, stage, grain, uDoor: C.uDoor, FLOOR }); dressed.dress = W3.dress;
+    ring = W3.beads(airU, AIR_GLSL); props.add(ring.m); if (wear.want) dressed.set(W3.dress(wear.want[0], wear.want[1]), wear.want[2]);
+    for (const k of ['hall', 'gallery', 'court']) { await pause(); if (dead) return; const p = W3[k]({ metal: gold, level }); await renderer.compileAsync(p.s, eyes[0]); if (dead) return; p.name = k; places[k] = p; if (k === 'gallery') p.sun(st.sun); wake(); }
+  }
+  // Which place is behind the phone, and how far the arch into the next one has opened.
+  function route(i, q, shift) {
+    const A = placeAt(i), B = placeAt(i + 1); plan.a = A; plan.b = null; plan.k = 0; plan.dive = 0; let ka = 0;
+    if (i === 0 && B) { if (q < DIVE) { if (q > .02) { plan.dive = smooth(clamp((q - .04) / (DIVE - .1))); plan.b = B; } } else { plan.a = B; plan.b = null; } }
+    else if ((A || B) && A !== B) { ka = clamp((q - .06) / .62); if (ka >= 1) plan.a = B; else if (ka > 0) { plan.k = ka; plan.b = B; } }
+    plan.gate = !plan.dive && plan.k > 0; plan.out = ka;
+    const see = (p, eye, on, stay, out) => { eye.aspect = st.w / st.h; eye.fov = st.narrow ? 60 : 44; eye.setViewOffset(st.w, st.h, p === places.court && !st.narrow ? 0 : shift[0], shift[1], st.w, st.h); p.cam(eye, { on, stay, out, px: st.px, py: st.py }); eye.updateMatrixWorld(); };
+    const came = i ? smooth(clamp((q - .06) / .94)) : smooth(q);
+    if (A && plan.a === A) see(A, eyes[0], 1, st.us[i], smooth(ka)); if (B) see(B, eyes[1], came, st.us[i + 1], 0);
+    plan.eyeA = plan.a === B ? eyes[1] : eyes[0];
+    return [A, B, i === 0 ? (q < DIVE ? 0 : 1) : ka];
+  }
 
   function setTime(u) {
     const i = Math.min(2, Math.floor(u)), f = u - i;
@@ -388,6 +425,8 @@ export async function createScene(canvas, { level, stops, paint }) {
     const f = st.free[k], n = st.narrow, dir = f.cx < st.w / 2 ? 1 : -1, last = k === N;
     let px = n ? f.w * .9 / WIDE : Math.min(f.w * .74 / WIDE, Math.max(st.h * 1.3, 620));
     if (last) px = n ? f.h * .94 : Math.min(st.h * .8, px);
+    if (k === at.beads && ring) px *= mix(1, n ? .74 : .86, st.ring);   // room for the beads around it
+    if (n && k === at.sun && places.gallery) px *= .76;                // and for the light
     px *= (last ? 1 : st.fz) * mix(1, last ? 1 : 1.07, u);
     const y = f.cy + (last ? 0 : (.5 - st.fy) * px);
     return { x: f.cx / st.w * 2 - 1, y: 1 - y / st.h * 2, h: px / st.h, cy: 1 - f.cy / st.h * 2, ry: dir * rad(n ? mix(11, 5, u) : mix(21, 11, u)), rx: rad(-2.5), rz: -dir * rad(n ? 1 : 1.6) };
@@ -395,7 +434,7 @@ export async function createScene(canvas, { level, stops, paint }) {
   function step(dt) {
     let moving = false;
     const ease = (a, b, k) => { const d = b - a; if (Math.abs(d) < 2e-4) return b; moving = true; return a + d * (1 - Math.exp(-dt * k)); };
-    st.s = ease(st.s, st.sGoal, 8); st.u = ease(st.u, st.uGoal, 6); st.px = ease(st.px, st.gx, 6); st.py = ease(st.py, st.gy, 6);
+    st.s = ease(st.s, st.sGoal, 8); st.us.forEach((v, k) => { st.us[k] = ease(v, st.ug[k], 6); }); st.px = ease(st.px, st.gx, 6); st.py = ease(st.py, st.gy, 6);
     if (st.reveal < 1) { st.reveal = Math.min(1, st.reveal + dt / 1.5); moving = true; }
     lits.forEach((l, i) => { l.value = mix(.28, 1, smooth(clamp(st.reveal * 2 - (SHEETS - 1 - i) / SHEETS))); });
 
@@ -408,12 +447,14 @@ export async function createScene(canvas, { level, stops, paint }) {
     camera.lookAt(mix(.2, .1, away) + st.px * .15, -.6, cz - 49);
     const fa = st.free[i], fb = st.free[i + 1], g = smooth(q);
     if (n) camera.setViewOffset(st.w, st.h, 0, st.h / 2 + 1.9 * st.unit - mix(fa.cy, fb.cy, g), st.w, st.h);
-    else { const off = (k) => (k ? (st.free[k].cx - st.w / 2) * .55 : st.w * .165); camera.setViewOffset(st.w, st.h, -mix(off(i), off(i + 1), g), 0, st.w, st.h); }
+    const off = (k) => (k ? (st.free[k].cx - st.w / 2) * .55 : st.w * .165), aside = -mix(off(i), off(i + 1), g); if (!n) camera.setViewOffset(st.w, st.h, aside, 0, st.w, st.h);
     camera.updateMatrixWorld(); eye.copy(camera.position); camera.getWorldDirection(fwd);
 
+    const [plA, plB, here] = route(i, q, n ? [0, (st.h / 2 - mix(fa.cy, fb.cy, g)) * .8] : [aside, 0]);
+
     /* the phone glides: a step back, a turn and a bank on the way, then in close again */
-    const A = pose(Math.max(1, i), i ? st.u : 0), B = pose(i + 1, i + 1 === at0 ? st.u : 0), bump = Math.sin(Math.PI * q), swing = Math.sign(B.x - A.x) * (Math.abs(B.x - A.x) > .1 ? 1 : 0) || (i % 2 ? 1 : -1);
-    const m = (k) => mix(A[k], B[k], g), first = i === 0;
+    const A = pose(Math.max(1, i), i ? st.us[i] : 0), B = pose(i + 1, st.us[i + 1]), bump = Math.sin(Math.PI * q), swing = Math.sign(B.x - A.x) * (Math.abs(B.x - A.x) > .1 ? 1 : 0) || (i % 2 ? 1 : -1);
+    const m = (k) => mix(A[k], B[k], g), first = i === 0, dive = first && !!plB, thru = dive ? smooth(clamp((q - DIVE) / (1 - DIVE))) : g;
     const P = first ? B : { x: m('x') + (n ? swing * .42 * bump : 0), y: m('y'), h: m('h') * (1 - .3 * bump), cy: m('cy'), ry: m('ry'), rx: m('rx'), rz: m('rz') };
     const k = P.h * 2 * st.tan * NEAR / TALL, po = phone.o;
     inView(po.position, P.x, P.y + .05 * bump, NEAR);
@@ -421,13 +462,22 @@ export async function createScene(canvas, { level, stops, paint }) {
     if (first) { po.position.lerpVectors(phone.home, tmp.copy(po.position), g); size = mix(1, k, g); }
     po.scale.setScalar(size);
     phone.rot[0] = first ? mix(rad(-3), P.rx, g) : P.rx; phone.rot[2] = (first ? mix(rad(1.5), P.rz, g) : P.rz) - swing * rad(8) * bump + st.twistNow;
-    phone.rot[1] = (first ? mix(rad(-17), P.ry, g) : P.ry) + swing * rad(first ? 26 : 44) * bump;
+    if (dive && q < DIVE) {   // straight at the glass, until the screen is all there is
+      const e = smooth(q / DIVE), full = Math.max(1.42, st.w / st.h / WIDE * 1.2); inView(tmp, 0, 0, NEAR); po.position.lerpVectors(phone.home, tmp, e); v3.copy(phone.home).sub(eye);
+      const near0 = NEAR / v3.dot(fwd), s1 = full * 2 * st.tan * NEAR / TALL, d = tmp.copy(po.position).sub(eye).dot(fwd); size = Math.exp(mix(Math.log(near0), Math.log(s1), e)) * d / NEAR; po.scale.setScalar(size);
+      phone.rot[0] = mix(rad(-3), 0, e); phone.rot[1] = mix(rad(-17), 0, e); phone.rot[2] = mix(rad(1.5), 0, e);
+    } else if (dive) {        // inside, it comes back from the light at the far end
+      P.h = Math.exp(mix(Math.log(.035), Math.log(B.h), thru)); P.x = mix(n ? 0 : -aside / st.w * 2, B.x, thru); P.y = mix(n ? B.cy : .02, B.y, thru); P.cy = mix(P.y, B.cy, thru);
+      inView(po.position, P.x, P.y, NEAR); po.scale.setScalar(P.h * 2 * st.tan * NEAR / TALL); phone.rot[0] = P.rx; phone.rot[2] = P.rz; phone.rot[1] = P.ry - 2 * Math.PI * (1 - thru);
+    } else phone.rot[1] = (first ? mix(rad(-17), P.ry, g) : P.ry) + swing * rad(first ? 26 : 44) * bump;
+    if (st.spin > 0) { st.spin = Math.max(0, st.spin - dt / 1.25); moving = true; phone.rot[1] -= 2 * Math.PI * smooth(st.spin); }
 
     /* the two cards and the gold dot travel with it; the mark and the ball stay behind until the end */
     const hw = P.h * WIDE * st.h / st.w, out = hw + (n ? .22 : .17), lag = smooth(clamp(q * 1.3 - .3)) - g;
     const follow = (t, x, y, d, sc) => {
       inView(tmp, P.x + x + lag * (A.x - B.x) * -.6, P.y * 0 + P.cy + y, d);
-      if (first) { t.o.position.lerpVectors(t.home, tmp, g); t.o.scale.setScalar(mix(1, sc, g)); } else { t.o.position.copy(tmp); t.o.scale.setScalar(sc); }
+      if (dive) { if (q < DIVE) { t.o.position.copy(t.home); t.o.position.x += Math.sign(x) * 5 * q; t.o.scale.setScalar(1); } else { t.o.position.copy(tmp); t.o.scale.setScalar(sc * Math.max(.001, thru)); } }
+      else if (first) { t.o.position.lerpVectors(t.home, tmp, g); t.o.scale.setScalar(mix(1, sc, g)); } else { t.o.position.copy(tmp); t.o.scale.setScalar(sc); }
     };
     const cs = .3 * (n ? .62 : 1) * st.tan / .26;
     follow(card1, -out, n ? .3 : .52, 9.7, cs); follow(card2, out, n ? -.22 : -.46, 9.4, cs);
@@ -435,7 +485,7 @@ export async function createScene(canvas, { level, stops, paint }) {
     ball.o.position.copy(ball.home); ball.o.position.x += 4 * smooth(clamp(s - .6));
     const end = smooth(clamp(s - (N - 1)));
     if (s > N - 1) { const sc = st.tan / .26 * (n ? .105 : .26); inView(mark.o.position, P.x - hw - (n ? .27 : .24), P.cy - mix(1.9, n ? .3 : .52, end), 9.6); mark.o.scale.setScalar(sc); }
-    mark.o.visible = s > N - 1 || cz > mark.home.z + 2; ball.o.visible = cz > ball.home.z + 2;
+    mark.o.visible = s > N - 1 || !dressed && cz > mark.home.z + 2 || dive && q < DIVE; ball.o.visible = dive ? q < DIVE : !dressed && cz > ball.home.z + 2;
 
     for (const t of things) {
       v3.copy(t.o.position).project(camera);
@@ -449,6 +499,7 @@ export async function createScene(canvas, { level, stops, paint }) {
         t.v[k] += acc * dt; t.a[k] += t.v[k] * dt;
         if (Math.abs(t.v[k]) > 6e-4 || Math.abs(t.goal[k] - t.a[k]) > 6e-4) moving = true;
       }
+      if (dive && t === phone) { const calm = q < DIVE ? 1 - smooth(q / DIVE) : thru; t.a[0] *= calm; t.a[1] *= calm; t.a[2] *= calm; }
       t.o.rotation.set(t.rot[0] + t.a[0], t.rot[1] + t.a[1], t.rot[2]);
       t.o.position.z += t.a[2];
     }
@@ -460,12 +511,12 @@ export async function createScene(canvas, { level, stops, paint }) {
     const day = Math.PI * clamp((s - .6) / (N - 1.2)), onMark = first || s > N - 1;
     inView(tmp, P.x + (n ? -Math.min(hw + .06, .98) : -Math.sign(P.x) * (hw + .07) * Math.min(1, Math.abs(P.x) * 5)), P.cy + (n ? .36 : .5) * Math.sin(day) * 1.3 - (n ? .1 : .2), 9.2);
     const ds = st.tan / .26 * (n ? .17 : .3), ms = markG.scale.x;
-    if (onMark) { const w = first ? g : 1 - end; goldBall.position.lerpVectors(dot, tmp, w); goldBall.scale.setScalar(mix(ms, ds, w)); } else { goldBall.position.copy(tmp); goldBall.scale.setScalar(ds); }
+    if (onMark) { const w = dive ? thru : first ? g : 1 - end; goldBall.position.lerpVectors(dot, tmp, w); goldBall.scale.setScalar(mix(ms, ds, w)); if (dive && q >= DIVE) { goldBall.position.copy(tmp); goldBall.scale.setScalar(ds * Math.max(.001, thru)); } } else { goldBall.position.copy(tmp); goldBall.scale.setScalar(ds); }
 
-    const at = (o, x, z) => { o.position.x = x; o.position.z = z; };
+    const lay = (o, x, z) => { o.position.x = x; o.position.z = z; };
     const mp = mark.o.position, b = ball.o.position, f = phone.o.position;
-    at(shPhone, f.x + .3, f.z - .3); at(shMark, mp.x + .5, mp.z - .4); at(shDot, mp.x + 3.6, mp.z - 1.2); at(shBall, b.x + .3, b.z - .4);
-    at(glowMark, mp.x + .2, mp.z + 1); at(glowBall, b.x, b.z + 1.3);
+    lay(shPhone, f.x + .3, f.z - .3); lay(shMark, mp.x + .5, mp.z - .4); lay(shDot, mp.x + 3.6, mp.z - 1.2); lay(shBall, b.x + .3, b.z - .4);
+    lay(glowMark, mp.x + .2, mp.z + 1); lay(glowBall, b.x, b.z + 1.3);
     shPhone.material.uniforms.uPow.value = .5 * (1 - away); shDot.material.uniforms.uPow.value = .55 * (1 - away);
     for (const o of [shMark, glowMark]) o.visible = s < N - 1 && mark.o.visible; shBall.visible = glowBall.visible = ball.o.visible;
 
@@ -476,13 +527,38 @@ export async function createScene(canvas, { level, stops, paint }) {
     else if (wipe) { screenU.uA.value = wipe.from.t; screenU.uB.value = wipe.to.t; screenU.uF.value = smooth(wipe.f); screenU.uDir.value = 1; }
     else { screenU.uA.value = (slotOf(i) || any).t; screenU.uB.value = (slotOf(i + 1) || any).t; screenU.uF.value = smooth(clamp((q - .28) / .44)); screenU.uDir.value = -swing; }
     setTime(mix(stops[i], stops[i + 1], smooth(clamp((q - .15) / .7))));
+    screenU.uOpen.value = plan.dive; if (plan.dive) screenU.uF.value = 0;
+
+    /* the visitor's colours, the sun, the beads */
+    if (dressed) {
+      if (wear.f < 1) { wear.f = Math.min(1, wear.f + dt / (wear.next ? .5 : 1.35)); moving = true; if (wear.f === 1 && wear.next) { dressed.set(...wear.next, true); wear.next = null; wear.f = 0; } }
+      const come = bareNow ? 0 : clamp((s - at.theme + .85) / .75);
+      dressed.show(come, wear.f, (j, w, on) => { parts[j].face.visible = parts[j].edge.visible = on; parts[j].wide.value = w; });
+      if (come > 0) { const k = smooth(come), d = dressed.air; C.uFront.value.lerp(d.front, k); C.uDeep.value.lerp(d.deep, k); C.uFloorC.value.lerp(d.floor, k); }
+    }
+    st.sun = ease(st.sun, st.sunGoal, 5); if (plB === places.gallery || plA === places.gallery) places.gallery?.sun(st.sun);
+    for (const [p, k] of [[plA, 1 - here], [plB, here]]) if (p && k > 0) for (const key in p.air) C[key].value.lerp(p.air[key], k);
+    if (ring) {
+      st.beads = ease(st.beads, st.beadsGoal, 7); st.ring = ease(st.ring, st.ringGoal, 6); const k = smooth(clamp(1.15 - Math.abs(s - at.beads) * 2.3)) * st.ring; ring.m.visible = k > .002;
+      if (ring.m.visible) {
+        const sc = size * TALL / 2;                       // half the phone's height, in scene units
+        inView(tmp, P.x, P.cy - (n ? .34 * st.free[at.beads].h / st.h : .28), NEAR); ring.m.position.copy(tmp); ring.m.rotation.set(rad(n ? 17 : 15), 0, rad(-7)); ring.m.scale.setScalar(sc * (n ? .07 : .078)); ring.set(st.beads, st.beads - 27 - (1 - k) * 9, (n ? 8.6 : 9.4) * mix(1.9, 1, k));
+      }
+    }
     st.box = [P.x, P.y, hw, P.h];
     return moving;
   }
+  const behind = (p, eye) => { if (p) renderer.render(p.s, eye); else { props.visible = false; renderer.render(world, camera); props.visible = !empty; } };
   function draw() {
-    vp.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
-    camera.layers.set(0); renderer.setRenderTarget(scenePic); renderer.render(world, camera);
-    camera.layers.enable(1); renderer.setRenderTarget(null); renderer.render(world, camera);
+    vp.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); camera.layers.set(0);
+    const { a, b, k } = plan, apart = a || plan.gate;       // the phone stands in front of another place
+    if (b || plan.gate) { renderer.setRenderTarget(otherPic); renderer.clear(); behind(b, eyes[1]); }
+    let mx = .5, my = .5; if (plan.gate) { const e = a ? eyes[0] : camera; v3.set(...FAR[a ? a.name : 'corridor']); if (!a) v3.x = stage.position.x; v3.project(e); mx = v3.x / 2 + .5; my = v3.y / 2 + .5; }
+    for (const t of [scenePic, null]) {
+      if (!t) camera.layers.enable(1); renderer.setRenderTarget(t); renderer.clear(); screenU.uRes.value.set(t ? t.width : canvas.width, t ? t.height : canvas.height);
+      if (apart) { camera.layers.set(0); behind(a, plan.eyeA); if (plan.gate) door2.draw(renderer, k, mx, my, st.w / st.h); renderer.clearDepth(); if (!t) camera.layers.enable(1); stage.visible = false; renderer.render(world, camera); stage.visible = true; }
+      else renderer.render(world, camera);
+    }
   }
   function frame(now) {
     raf = 0; if (dead) return;
@@ -504,15 +580,22 @@ export async function createScene(canvas, { level, stops, paint }) {
   canvas.dataset.level = lvl;
   const rest = (async () => {
     for (let i = 1; i < 4; i++) { lights[i] = await load(`light/${TIMES[i]}.webp`); renderer.initTexture(lights[i]); }
-    wake();
+    wake(); await furnish().catch((e) => console.warn('The corridor alone:', e)); wake();
   })();
 
   return {
     resize, room, fits: (w, h) => st.w === w && st.h === h,
-    state: () => ({ s: st.s, z: camera.position.z, running: !!raf, level: lvl, tilt: things.flatMap((t) => t.a.slice(0, 2)), box: st.box }),
+    state: () => ({ s: st.s, z: camera.position.z, running: !!raf, place: plan.a?.name || 'corridor', dive: plan.dive, beads: st.beads, sun: st.sun, dressed: wear.want, changing: wear.f < 1, level: lvl, tilt: things.flatMap((t) => t.a.slice(0, 2)), box: st.box }),
     rest, screen,
     // s: which stop, with the way to the next as a fraction; u: how long the page has stayed at it (0..1)
-    scroll(s, u) { st.sGoal = clamp(s, 0, N); st.uGoal = clamp(u); wake(); },
+    scroll(s, u) { st.sGoal = clamp(s, 0, N); const k = Math.floor(st.sGoal); st.ug = st.ug.map((_, j) => (j < k ? 1 : j > k ? 0 : clamp(u))); wake(); },
+    // the dhikr ring: how many beads are gold; the sun: share of the day; the corridor's own colours and masjid shape
+    beads(n, on = true) { st.beadsGoal = n; st.ringGoal = +on; wake(); },
+    sun(v) { st.sunGoal = clamp(v); wake(); },
+    world(hex, mode, kind, turn) {
+      wear.want = [hex, mode, kind]; if (!dressed) return; const d = [dressed.dress(hex, mode), kind];
+      if (!turn) dressed.set(...d); else { if (wear.f < 1) wear.next = d; else { dressed.set(...d, true); wear.f = 0; } if (st.spin < .05) st.spin = 1; } wake();
+    },
     // the part of the screen to look at (0 top, 1 bottom) and how close; a twist for the compass
     focus(k, y, z) { st.focus[k] = { y, z }; wake(); },
     twist(k, a) { st.twist[k] = a; wake(); },
@@ -528,8 +611,8 @@ export async function createScene(canvas, { level, stops, paint }) {
     },
     onSlow(fn) { onSlow = fn; },
     // for the still pictures: jump to a moment and draw it once, with the phone and its glass or without
-    snap(s, u = 0, bare = false) {
-      st.s = st.sGoal = s; st.u = st.uGoal = u; st.reveal = 1; st.px = st.py = st.gx = st.gy = 0; wipe = null; const k = Math.round(s);
+    snap(s, u = 0, bare = false, f = 1) {   // bare: true the empty paper corridor, 'place' the empty place of that stop; f: how far a change of colour has come
+      st.s = st.sGoal = s; st.ug = st.us.map((_, j) => (j < Math.floor(s) ? 1 : j > Math.floor(s) ? 0 : u)); st.us = [...st.ug]; st.reveal = 1; st.sun = st.sunGoal; st.beads = st.beadsGoal; st.ring = st.ringGoal; st.spin = f < 1 ? 1 - f : 0; wear.f = f; empty = !!bare; bareNow = bare === true; st.px = st.py = st.gx = st.gy = 0; wipe = null; const k = Math.round(s);
       st.fy = st.focus[k].y; st.fz = st.focus[k].z; st.twistNow = st.twist[k]; things.forEach((t) => { t.a.fill(0); t.v.fill(0); });
       props.visible = !bare; step(.001); draw();
     },

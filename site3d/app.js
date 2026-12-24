@@ -29,7 +29,7 @@ const stops = $$('main > section'), panels = $$('.panel'), times = stops.map((x)
 const near = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const sel = stops.map((x) => { const o = x.querySelector('.opt[data-key]'); return { key: o?.dataset.key || 'salat', i: 0, y: +(o?.dataset.y || .5), z: +(o?.dataset.z || 1) }; });
 const at = (id) => stops.findIndex((x) => x.id === id);
-const COUNT = at('dzikir'), THEME = at('tema');
+const COUNT = at('dzikir'), THEME = at('tema'), SUN = at('widget'), LONG = 25;
 sel[0] = sel[1];   // the opening shows the first feature's screen
 let colour = 'indigo', mode = 'light', shape = 0;
 Object.assign(sel[at('widget')], { key: 'home', i: 6, y: .28, z: 1.04 });
@@ -47,7 +47,7 @@ async function prep(k, all) {
   }
 }
 function put(k, animate) {
-  if (scene) { if (Math.abs(k - now) < 3) scene.screen(k, animate); scene.focus(k, sel[k].y, sel[k].z); if (sel[k].key === 'qibla') scene.twist(k, -(37 - sel[k].i) / 37 * .22); else scene.twist(k, 0); }
+  if (scene) { if (Math.abs(k - now) < 3) scene.screen(k, animate); scene.focus(k, sel[k].y, sel[k].z); if (k === SUN) scene.sun(sel[k].i / LONG); if (k === COUNT) scene.beads(27 + tally, sel[k].key === 'count'); if (sel[k].key === 'qibla') scene.twist(k, -(37 - sel[k].i) / 37 * .22); else scene.twist(k, 0); }
   if (k === now) { show(fc, k, 960, 2160); flat.style.setProperty('--y', sel[k].y); }
 }
 let ticket = 0;
@@ -84,10 +84,13 @@ const sayTally = () => { $('#tally').textContent = lang === 'en' ? `${27 + tally
 function count() { tally = tally === 6 ? 0 : tally + 1; sel[COUNT].i = tally; sayTally(); put(COUNT); }
 $('#tap').addEventListener('click', count);
 const dress = () => { $('#cname').textContent = $('.sw[aria-pressed="true"]').getAttribute('aria-label') + ' · ' + $('.shape[aria-pressed="true"]').getAttribute('aria-label'); };
-const wear = () => { dress(); choose(THEME, { key: `c-${colour}-${mode}`, i: shape }); };
+const hue = () => getComputedStyle($(`.sw[data-c="${colour}"]`)).getPropertyValue('--c').trim();
+const wear = () => { dress(); scene?.world(hue(), mode, shape, true); choose(THEME, { key: `c-${colour}-${mode}`, i: shape }); };
 $$('.shape').forEach((b, i) => b.addEventListener('click', () => { pressed(b); shape = i; wear(); }));
 $$('.sw').forEach((b) => b.addEventListener('click', () => { pressed(b); colour = b.dataset.c; wear(); }));
 $$('[data-mode]').forEach((b) => b.addEventListener('click', () => { pressed(b); mode = b.dataset.mode; wear(); }));
+// the light starts at the visitor's own time of day
+if (!window.ADWAM_TEST) { const d = new Date(), r = $('#widget input'); r.value = near(Math.round((d.getHours() * 60 + d.getMinutes() - 310) / 34), 0, LONG); sel[SUN].i = +r.value; }
 function sayAll() { $$('input[type=range]').forEach(say); sayTally(); dress(); }
 
 /* ---------- stills: the hero as one picture; at the other stops the empty corridor with a flat phone ---------- */
@@ -105,7 +108,8 @@ function still(name) {
   }
   return pics[name];
 }
-const stillName = () => (now ? 'bg-' + times[now] : lang);
+const PLACE = { 1: 'hall', [SUN]: 'gallery', [LAST]: 'court' };
+const stillName = () => (now ? 'bg-' + (PLACE[now] || times[now]) : lang);
 async function setStill() {
   if (scene) return;
   const name = stillName(), p = still(name); flat.classList.toggle('on', now > 0);
@@ -131,9 +135,9 @@ async function start() {
     const old = $('#gl'), c = old.cloneNode(); old.replaceWith(c);          // a fresh canvas after an earlier stop
     const phone = matchMedia('(pointer: coarse)').matches, cores = navigator.hardwareConcurrency || 4;
     const level = window.ADWAM_LEVEL ?? (phone && cores <= 6 ? 1 : 2);
-    const s = await createScene(c, { level, stops: times, paint: (ctx, k, w, h) => show(ctx, k, w, h) });
+    const s = await createScene(c, { level, stops: times, paint: (ctx, k, w, h) => show(ctx, k, w, h), at: { hall: 1, beads: COUNT, sun: SUN, theme: THEME, court: LAST } });
     if (!wantLive()) { s.destroy(); return; }
-    scene = s; size(); onScroll(); await ready(lang, sel[now].key, sel[now].i); put(now); prep(now, true); s.rest.then(() => stops.forEach((_, k) => s.focus(k, sel[k].y, sel[k].z)));
+    scene = s; s.world(hue(), mode, shape); put(SUN); put(COUNT); size(); onScroll(); await ready(lang, sel[now].key, sel[now].i); put(now); prep(now, true); s.rest.then(() => stops.forEach((_, k) => s.focus(k, sel[k].y, sel[k].z)));
     c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); stop(); });
     if (!window.ADWAM_TEST) scene.onSlow(() => { stop(); });               // too slow even at the lowest level
     root.classList.toggle('sharp', level === 2);
@@ -159,7 +163,7 @@ function size() {
   });
   free.forEach((f, k) => { stops[k].style.setProperty('--cx', f.cx + 'px'); });
   const f = free[now]; flat.style.cssText += `;--cx:${f.cx}px;--cy:${f.cy}px;--fw:${f.w}px`;
-  view.free = free; tops = stops.map((x) => x.offsetTop); holds = stops.map((x) => Math.max(1, x.offsetHeight - ih));
+  view.free = free; tops = stops.map((x) => x.offsetTop); holds = stops.map((x) => Math.max(1, x.offsetHeight - ih)); holds[0] = Math.min(holds[0], ih * .22);   // the rest of the opening is the way into the phone
   if (same && scene?.fits(W, H)) scene.room(free); else scene?.resize(W, H, side, free);
 }
 // With very large text a panel can be taller than the window: then the page flows normally.

@@ -44,7 +44,7 @@ header > * { pointer-events: auto; }
 /* Each stop is held in place for half a screen, then moves on with the page. */
 main { position: relative; z-index: 1; pointer-events: none; }
 section { height: 190vh; height: 190lvh; }
-#mulai { height: 130vh; height: 130lvh; }
+#mulai { height: 210vh; height: 210lvh; }
 section:last-of-type { height: 130vh; height: 130svh; }
 /* dvh: the text keeps its place above the day line when a phone's address bar slides away. */
 .hold { position: sticky; top: 0; height: 100vh; height: 100dvh; display: flex; align-items: flex-end; padding: 80px 12px calc(84px + env(safe-area-inset-bottom)); }
