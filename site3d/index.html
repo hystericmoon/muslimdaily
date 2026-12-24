@@ -22,6 +22,7 @@
   <picture class="still on"><source media="(max-width: 767px), (max-aspect-ratio: 1/1)" srcset="still/p-id.webp"><img src="still/l-id.webp" alt="" fetchpriority="high"></picture>
   <canvas id="gl" aria-hidden="true"></canvas>
   <div id="flat" aria-hidden="true"><canvas width="960" height="2160"></canvas></div>
+  <div id="shade" aria-hidden="true"></div>
 </div>
 
 <header>
@@ -65,7 +66,7 @@
   <section id="widget" data-t="1"><div class="hold"><div class="panel">
     <h2 data-en="At a glance from the home screen">Sekilas dari layar utama</h2>
     <div class="say" aria-live="polite"><p data-for="home" data-en="Widgets that follow the day, from 1×1 to 5×3. Slide through the hours and watch the sun move.">Widget yang mengikuti jalannya hari, dari 1×1 sampai 5×3. Geser waktunya dan lihat matahari berjalan.</p></div>
-    <div class="ctl on" data-ctl="home"><input type="range" min="0" max="25" value="6" aria-label="Waktu" data-en-label="Time of day"></div>
+    <div class="ctl on" data-ctl="home"><input type="range" min="0" max="25" value="0" aria-label="Waktu" data-en-label="Time of day"></div>
   </div></div></section>
 
   <section id="hafalan" data-t="2"><div class="hold"><div class="panel">
@@ -113,6 +114,7 @@
     </div>
     <div id="news" hidden><h2 data-en="New in the latest version">Baru di versi terakhir</h2><div id="newslist"></div></div>
   </div>
+  <div class="wrap" id="each"><h2 data-en="Feature by feature">Fitur satu per satu</h2><dl></dl></div>
   <div class="wrap">
     <h2 data-en="And also">Dan juga</h2>
     <dl><div><dt data-en="Masjid art">Gambar masjid</dt><dd data-en="Off at first. Turn it on for Today in Settings, above the date or behind the cards, with gold light or your own colour.">Awalnya mati. Nyalakan untuk Hari ini di Pengaturan, di atas tanggal atau di balik kartu, dengan cahaya emas atau sewarna tema.</dd></div><div><dt data-en="Liquid glass">Kaca cair</dt><dd data-en="Full effect on Android 13 and newer; turn it off with Reduce transparency. Colours can follow your wallpaper too.">Efek penuh di Android 13 ke atas; matikan lewat Kurangi transparansi. Warna juga bisa mengikuti gambar latar ponsel.</dd></div><div><dt data-en="Adhan reminders per prayer">Pengingat adzan per shalat</dt><dd data-en="Plus morning and evening adhkar, before sleep and Friday. All off until you turn them on.">Ditambah dzikir pagi dan petang, sebelum tidur, dan Jumat. Semuanya mati sampai Anda menyalakannya.</dd></div><div><dt data-en="Phone quiet during prayer">Ponsel hening saat shalat</dt><dd data-en="An option to put the phone in Do Not Disturb for a few minutes from each prayer time, then back as it was. Off by default.">Pilihan agar ponsel masuk mode Jangan Ganggu beberapa menit sejak waktu shalat, lalu kembali seperti semula. Mati secara bawaan.</dd></div><div><dt data-en="Saved places and travel mode">Tempat tersimpan dan mode safar</dt><dd data-en="Save home, work or another place and switch in one tap. Times and qibla follow.">Simpan rumah, kantor, atau tempat lain, lalu pindah dengan satu ketukan. Jadwal dan kiblat mengikuti.</dd></div><div><dt data-en="Searchable settings">Pengaturan yang bisa dicari</dt><dd data-en="Calculation method, location, reminders, text, display and audio, with a search field.">Metode hitung, lokasi, pengingat, huruf, tampilan, dan audio, dengan kolom cari.</dd></div><div><dt data-en="Backup and language">Cadangan dan bahasa</dt><dd data-en="One backup file for settings, sets, memorisation and checklist. In Indonesian or English, on tablets too.">Satu berkas cadangan untuk pengaturan, rangkaian, hafalan, dan centang. Dalam bahasa Indonesia atau Inggris, juga di tablet.</dd></div><div><dt data-en="Readable for everyone">Terbaca untuk semua</dt><dd data-en="WCAG AA contrast, text up to 200%, and TalkBack on every screen.">Kontras WCAG AA, huruf hingga 200%, dan TalkBack di setiap layar.</dd></div></dl>
