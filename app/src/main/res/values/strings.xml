@@ -1140,6 +1140,12 @@
     <string name="whats_new_ok">Oke</string>
     <string name="whats_new_settings">Apa yang baru</string>
     <string name="whats_new_settings_summary">Perubahan di versi ini</string>
+    <string-array name="whats_new_1_41_0">
+        <item>Halaman kini bergerak lembut: kartu muncul satu per satu dan waktu shalat bergeser ke tempatnya. Teks doa tetap diam.</item>
+        <item>Jika animasi dimatikan di ponsel Anda, semuanya langsung tampil.</item>
+        <item>Adwam lebih stabil: satu pengingat yang gagal tidak lagi menghentikan pengingat berikutnya.</item>
+        <item>Jika berkas pengaturan rusak, Adwam tetap bisa dibuka dengan pengaturan awal. Doa, catatan, dan hafalan Anda tetap ada.</item>
+    </string-array>
     <string-array name="whats_new_1_40_0">
         <item>Adwam kini memberi tahu Anda lewat notifikasi saat ada versi baru: tanpa suara, sekali untuk setiap versi. Ketuk untuk membuka Pembaruan aplikasi.</item>
         <item>Notifikasi ini bisa dimatikan di Pengaturan &gt; Pembaruan aplikasi &gt; Beri tahu lewat notifikasi.</item>
