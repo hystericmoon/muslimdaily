@@ -65,6 +65,8 @@ The owner posts; nothing has been posted. Details of batch 2: history, "Promo ba
 
 ## Shipped
 
+1.42.1 (versionCode 89, 24 Dec 2026, release PR #494, owner: "yes, release 1.42.1"): each reminder alarm is set on its own, so one the system refuses, or a damaged silence state, no longer stops the ones after it (#493). No content change.
+
 1.42.0 (versionCode 88, 24 Dec 2026, release PR #492, owner: "yes, release 1.42.0 once it's merged"): numbers count up from 0 when a page opens, with equal-width digits (#491); labels such as Sekarang and 3x grow with large text instead of being cut off at 200% (#491). No content change.
 
 1.41.0 (versionCode 87, 24 Dec 2026, release PR #489, owner: "yes, merge it and release 1.41.0"): motion on every page, cards in order and times digit by digit (#487); one failed reminder or widget redraw no longer stops the next ones, a damaged settings file resets to the defaults instead of crashing every start, a restore leaves out unreadable values, settings buttons have a fallback, startup profile regenerated (#488). No content change.
