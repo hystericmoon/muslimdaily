@@ -6,8 +6,16 @@ const view = $('#view'), langBtn = $('#lang');
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const sideMq = matchMedia('(min-width: 768px) and (min-aspect-ratio: 1/1)');
+const openMq = matchMedia('(max-width: 767px) and (max-aspect-ratio: 1/1)');
 const tallMq = '(max-width: 767px), (max-aspect-ratio: 1/1)';
 let lang = 'id', scene = null, starting = false, now = 0;
+
+// Upright phones have no cards (.open): there each stop's texts are repeated on the plain page below the walk.
+$$('main > section').slice(1, -1).forEach((x) => {
+  const d = document.createElement('div'), t = document.createElement('dt'), h = x.querySelector('h2'); t.dataset.en = h.dataset.en; t.innerHTML = h.innerHTML; d.append(t);
+  x.querySelectorAll('.say > p, .panel > p').forEach((p) => { const e = document.createElement('dd'); e.dataset.en = p.dataset.en; e.innerHTML = p.innerHTML; d.append(e); });
+  $('#each dl').append(d);
+});
 
 /* ---------- language: Indonesian is in the page, English in data-en ---------- */
 const texts = $$('[data-en]').map((el) => [el, el.innerHTML, el.dataset.en]);
@@ -20,19 +28,19 @@ function setLang(l) {
   document.title = TITLE[l];
   langBtn.textContent = en ? 'ID' : 'EN'; langBtn.lang = en ? 'id' : 'en';
   langBtn.setAttribute('aria-label', en ? 'Ganti ke bahasa Indonesia' : 'Switch to English');
-  sayAll(); fit(); size(); onScroll(); news();
+  sayAll(); fit(); size(); onScroll(); news(); caption(now);
   prep(now, true);
 }
 
 /* ---------- the stops, and what the phone shows at each ---------- */
-const stops = $$('main > section'), panels = $$('.panel'), times = stops.map((x) => +x.dataset.t), LAST = stops.length - 1;
+const stops = $$('main > section'), panels = $$('.panel'), times = stops.map((x) => +x.dataset.t), LAST = stops.length - 1, heads = panels.map((p) => p.querySelector('h1, h2'));
 const near = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const sel = stops.map((x) => { const o = x.querySelector('.opt[data-key]'); return { key: o?.dataset.key || 'salat', i: 0, y: +(o?.dataset.y || .5), z: +(o?.dataset.z || 1) }; });
 const at = (id) => stops.findIndex((x) => x.id === id);
 const COUNT = at('dzikir'), THEME = at('tema'), SUN = at('widget'), LONG = 25;
 sel[0] = sel[1];   // the opening shows the first feature's screen
 let colour = 'indigo', mode = 'light', shape = 0;
-Object.assign(sel[at('widget')], { key: 'home', i: 6, y: .28, z: 1.04 });
+Object.assign(sel[SUN], { key: 'home', i: 0, y: .28, z: 1.04 });
 Object.assign(sel[THEME], { key: 'c-indigo-light', y: .3, z: 1.02 }); Object.assign(sel[LAST], { key: 'c-teal-light' });
 const flat = $('#flat'), fc = flat.firstElementChild.getContext('2d', { alpha: false });
 const show = (c, k, w, h) => paint(c, w, h, lang, sel[k].key, sel[k].i);
@@ -45,6 +53,7 @@ async function prep(k, all) {
     await ready(lang, sel[j].key, sel[j].i); if (key !== lang + sel[j].key) continue;
     run[j] = key; put(j); fill(lang, sel[j].key).then(() => put(j));
   }
+  acts[k]?.forEach((a) => ready(lang, a.key, 0));   // scrolling will ask for these next
 }
 function put(k, animate) {
   if (scene) { if (Math.abs(k - now) < 3) scene.screen(k, animate); scene.focus(k, sel[k].y, sel[k].z); if (k === SUN) scene.sun(sel[k].i / LONG); if (k === COUNT) scene.beads(27 + tally, sel[k].key === 'count'); if (sel[k].key === 'qibla') scene.twist(k, -(37 - sel[k].i) / 37 * .22); else scene.twist(k, 0); }
@@ -56,22 +65,63 @@ async function choose(k, to) {   // another screen at the same stop
   await ready(lang, sel[k].key, sel[k].i); if (mine !== ticket) return;
   run[k] = lang + sel[k].key; put(k, true); fill(lang, sel[k].key).then(() => put(k)); play(k);
 }
-// "Listen": the highlight runs through the phrases once
+// "Listen" where scrolling cannot play a stop (very large text): the highlight runs through the phrases once
 let playing = 0;
 function play(k) {
-  clearInterval(playing); if (sel[k].key !== 'listen' || calm.matches) return;
+  clearInterval(playing); if (sel[k].key !== 'listen' || calm.matches || !root.classList.contains('tall')) return;
   sel[k].i = 0; playing = setInterval(() => { if (k !== now || sel[k].key !== 'listen' || sel[k].i >= steps(lang, 'listen') - 1) { clearInterval(playing); return; } sel[k].i++; put(k); }, 950);
 }
 function pressed(btn) { btn.parentElement.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === btn)); }
 stops.forEach((x, k) => {
-  x.querySelectorAll('.opt[data-key]').forEach((b) => b.addEventListener('click', () => {
-    const key = b.dataset.key, ctl = x.querySelector(`[data-ctl="${key}"] input`); pressed(b);
-    x.querySelectorAll('[data-for]').forEach((p) => p.classList.toggle('off', p.dataset.for !== key));
-    x.querySelectorAll('[data-ctl]').forEach((c) => c.classList.toggle('on', c.dataset.ctl === key));
-    choose(k, { key, i: ctl ? +ctl.value : key === 'count' ? tally : 0, y: +b.dataset.y, z: +b.dataset.z });
+  x.querySelectorAll('.opt[data-key]').forEach((b, a) => b.addEventListener('click', () => {
+    quiet(k, false); const y = placeOf(k, a); held[k] = false;
+    if (y == null) pick(k, a); else { scrollTo({ top: y, behavior: 'instant' }); onScroll(); }
   }));
-  x.querySelectorAll('input[type=range]').forEach((r) => r.addEventListener('input', () => { sel[k].i = +r.value; say(r); put(k); }));
+  x.querySelectorAll('input[type=range]').forEach((r) => r.addEventListener('input', () => { held[k] = true; sel[k].i = +r.value; say(r); put(k); caption(k); }));
 });
+
+/* ---------- scrolling plays each stop: it presses the buttons and moves the sliders, one after the other ---------- */
+// n: how many steps the act has inside it; len: how long it lasts, in window heights.
+const LOOKS = [['indigo', 'light', 0], ['green', 'light', 1], ['burgundy', 'dark', 5], ['teal', 'light', 2]];
+const acts = stops.map((x, k) => {
+  if (k === THEME) return LOOKS.map((look) => ({ look, key: `c-${look[0]}-${look[1]}`, n: 0, len: .5 }));
+  if (k === SUN) return [{ key: 'home', ctl: x.querySelector('input'), n: LONG, len: 1.3 }];
+  const o = [...x.querySelectorAll('.opt[data-key]')]; if (!o.length) return null;
+  return o.map((b) => { const key = b.dataset.key, ctl = x.querySelector(`[data-ctl="${key}"] input`), n = ctl ? +ctl.max : key === 'count' ? 6 : key === 'listen' ? 4 : 0; return { b, key, ctl, n, len: n ? .8 : .5 }; });
+});
+const long = acts.map((a) => (a ? a.reduce((s, x) => s + x.len, 0) : 0)), WIDE = .55;   // WIDE: on an upright phone a stop first shows the whole phone
+const on = stops.map(() => 0), held = stops.map(() => false);     // the act each stop is in; held: the visitor moved something, so scrolling leaves it alone
+const lead = (k) => (root.classList.contains('open') ? WIDE / (WIDE + long[k]) : 0);
+const caps = panels.map((p, k) => { if (!acts[k]) return null; const c = document.createElement('span'); c.className = 'cap'; c.setAttribute('aria-hidden', 'true'); p.append(c); return c; });
+// What scrolling changes is not read out; what the visitor changes is.
+const quiet = (k, q) => stops[k].querySelectorAll('[aria-live]').forEach((x) => x.setAttribute('aria-live', q ? 'off' : 'polite'));
+function caption(k) {
+  const c = caps[k]; if (!c) return; const a = acts[k][on[k]];
+  c.textContent = k === THEME ? $('#cname').textContent : a.key === 'count' ? $('#tally').textContent : a.key === 'home' ? a.ctl.getAttribute('aria-valuetext') : a.b.textContent;
+}
+function pick(k, a, i) {
+  const x = stops[k], t = acts[k][a]; on[k] = a;
+  if (t.look) { [colour, mode, shape] = t.look; pressed($(`.sw[data-c="${colour}"]`)); pressed($(`[data-mode="${mode}"]`)); pressed($$('.shape')[shape]); wear(); return; }
+  if (t.b) pressed(t.b);
+  x.querySelectorAll('[data-for]').forEach((p) => p.classList.toggle('off', p.dataset.for !== t.key));
+  x.querySelectorAll('[data-ctl]').forEach((c) => c.classList.toggle('on', c.dataset.ctl === t.key));
+  if (i != null) step(k, t, i);
+  choose(k, { key: t.key, i: t.ctl ? +t.ctl.value : t.key === 'count' ? tally : i || 0, y: t.b ? +t.b.dataset.y : sel[k].y, z: t.b ? +t.b.dataset.z : sel[k].z }); caption(k);
+}
+function step(k, t, i) { if (t.ctl) { t.ctl.value = i; say(t.ctl); } else if (t.key === 'count') { tally = i; sayTally(); } }
+// where to scroll to for an act; null when the page flows without holding its stops
+function placeOf(k, a) {
+  if (root.classList.contains('tall')) return null;
+  const w = lead(k), before = acts[k].slice(0, a).reduce((s, x) => s + x.len, 0) + acts[k][a].len * .06;
+  return Math.ceil(tops[k] + holds[k] * (w + (1 - w) * before / long[k]));
+}
+function drive(k, u) {
+  const list = acts[k]; if (!list || root.classList.contains('tall') || held[k] === 'kept') return;
+  const w = lead(k); let t = near((u - w) / (1 - w), 0, 1) * long[k], a = 0; while (a < list.length - 1 && t >= list[a].len) t -= list[a++].len;
+  const x = list[a], f = near(t / x.len, 0, 1), i = Math.round(x.n * near((f - .1) / .75, 0, 1));
+  if (a !== on[k]) { held[k] = false; pick(k, a, i); } else if (x.n && !held[k] && i !== sel[k].i) { step(k, x, i); sel[k].i = i; put(k); caption(k); }
+  x.b?.style.setProperty('--f', f);
+}
 const pad = (n) => String(n).padStart(2, '0');
 function say(r) {   // what the slider means, in words
   const v = +r.value, en = lang === 'en', key = r.closest('.ctl').dataset.ctl, m = 310 + 34 * v, deg = 74 - 2 * v;
@@ -81,17 +131,17 @@ function say(r) {   // what the slider means, in words
 }
 let tally = 0;
 const sayTally = () => { $('#tally').textContent = lang === 'en' ? `${27 + tally} of 33` : `${27 + tally} dari 33`; };
-function count() { tally = tally === 6 ? 0 : tally + 1; sel[COUNT].i = tally; sayTally(); put(COUNT); }
+function count() { tally = tally === 6 ? 0 : tally + 1; sel[COUNT].i = tally; held[COUNT] = true; quiet(COUNT, false); sayTally(); put(COUNT); caption(COUNT); }
 $('#tap').addEventListener('click', count);
 const dress = () => { $('#cname').textContent = $('.sw[aria-pressed="true"]').getAttribute('aria-label') + ' · ' + $('.shape[aria-pressed="true"]').getAttribute('aria-label'); };
 const hue = () => getComputedStyle($(`.sw[data-c="${colour}"]`)).getPropertyValue('--c').trim();
-const wear = () => { dress(); scene?.world(hue(), mode, shape, true); choose(THEME, { key: `c-${colour}-${mode}`, i: shape }); };
-$$('.shape').forEach((b, i) => b.addEventListener('click', () => { pressed(b); shape = i; wear(); }));
-$$('.sw').forEach((b) => b.addEventListener('click', () => { pressed(b); colour = b.dataset.c; wear(); }));
-$$('[data-mode]').forEach((b) => b.addEventListener('click', () => { pressed(b); mode = b.dataset.mode; wear(); }));
-// the light starts at the visitor's own time of day
-if (!window.ADWAM_TEST) { const d = new Date(), r = $('#widget input'); r.value = near(Math.round((d.getHours() * 60 + d.getMinutes() - 310) / 34), 0, LONG); sel[SUN].i = +r.value; }
-function sayAll() { $$('input[type=range]').forEach(say); sayTally(); dress(); }
+const wear = () => { dress(); scene?.world(hue(), mode, shape, true); choose(THEME, { key: `c-${colour}-${mode}`, i: shape }); caption(THEME); };
+// a look the visitor chose stays: scrolling no longer changes the colours
+const mine = () => { held[THEME] = 'kept'; quiet(THEME, false); wear(); };
+$$('.shape').forEach((b, i) => b.addEventListener('click', () => { pressed(b); shape = i; mine(); }));
+$$('.sw').forEach((b) => b.addEventListener('click', () => { pressed(b); colour = b.dataset.c; mine(); }));
+$$('[data-mode]').forEach((b) => b.addEventListener('click', () => { pressed(b); mode = b.dataset.mode; mine(); }));
+function sayAll() { $$('input[type=range]').forEach(say); sayTally(); dress(); caps.forEach((_, k) => caption(k)); }
 
 /* ---------- stills: the hero as one picture; at the other stops the empty corridor with a flat phone ---------- */
 const pics = {};
@@ -156,26 +206,30 @@ function size() {
   const same = W === view.clientWidth && H === view.clientHeight;
   W = view.clientWidth; H = view.clientHeight; const ih = innerHeight, side = sideMq.matches;
   // the part of the window that each stop's text leaves for the phone
+  const open = root.classList.contains('open');
   const free = panels.map((p, k) => {
     const h = p.offsetHeight, w = p.offsetWidth;
-    if (!side) { const f = Math.max(150, ih - h - 72 - 64); return { cx: W / 2, cy: 64 + f / 2, w: W, h: f }; }
+    if (!side) { const f = Math.max(150, ih - h - 72 - 64); return { cx: W / 2, cy: 64 + f / 2, w: W, h: f, t: open && acts[k] ? heads[k].offsetHeight : 0 }; }
     const x0 = k % 2 ? 0 : w + 32, fw = W - w - 32; return { cx: x0 + fw / 2, cy: ih / 2, w: fw, h: ih };
   });
   free.forEach((f, k) => { stops[k].style.setProperty('--cx', f.cx + 'px'); });
   const f = free[now]; flat.style.cssText += `;--cx:${f.cx}px;--cy:${f.cy}px;--fw:${f.w}px`;
   view.free = free; tops = stops.map((x) => x.offsetTop); holds = stops.map((x) => Math.max(1, x.offsetHeight - ih)); holds[0] = Math.min(holds[0], ih * .22);   // the rest of the opening is the way into the phone
-  if (same && scene?.fits(W, H)) scene.room(free); else scene?.resize(W, H, side, free);
+  if (same && scene?.fits(W, H)) scene.room(free); else scene?.resize(W, H, side, free, open);
 }
 // With very large text a panel can be taller than the window: then the page flows normally.
 function fit() {
-  root.classList.remove('tall');
+  const play = () => stops.forEach((x, k) => { x.classList.toggle('plays', !!acts[k]); if (acts[k]) x.style.setProperty('--n', long[k] + (root.classList.contains('open') ? WIDE : 0)); });
+  root.classList.remove('tall'); root.classList.toggle('open', openMq.matches); play();
+  if (openMq.matches && panels.some((p, k) => p.offsetHeight + (acts[k] ? heads[k].offsetHeight : 0) > innerHeight * .62)) { root.classList.remove('open'); play(); }
   root.classList.toggle('tall', panels.some((p) => p.offsetHeight > innerHeight - 136));
 }
 let where = 0;
 function onScroll() {
   const y = scrollY, vh = innerHeight; let k = 0; while (k < LAST && y >= tops[k + 1]) k++;
   const u = Math.min(1, (y - tops[k]) / holds[k]), q = k < LAST ? near((y - tops[k] - holds[k]) / Math.max(1, tops[k + 1] - tops[k] - holds[k]), 0, 1) : 0;
-  where = k + q; scene?.scroll(where, u);
+  const open = root.classList.contains('open'), w = acts[k] ? lead(k) : 0;
+  where = k + q; scene?.scroll(where, open && acts[k] ? (u < w ? u / w / 2 : .5 + (u - w) / (1 - w) / 2) : u);   // open: the first half is the way in to the phone
   // text steps aside while the phone glides
   panels.forEach((p, j) => { const d = where - j; p.style.opacity = root.classList.contains('tall') || d === 0 ? '' : near(d > 0 ? 1 - d * 2.6 : 1 + (d + .04) * 2.6, 0, 1); });
   const first = [0, 1, 2, 3].map((t) => times.indexOf(t)); let a = 1;
@@ -186,8 +240,13 @@ function onScroll() {
     now = i; const t = times[i]; root.dataset.time = t; root.dataset.stop = i;
     links.forEach((x, j) => (j === t ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current')));
     const f = view.free[i]; flat.style.cssText += `;--cx:${f.cx}px;--cy:${f.cy}px;--fw:${f.w}px`;
+    held.forEach((h, j) => { if (h === true && j !== i) held[j] = false; }); quiet(i, true);
     prep(i); put(i); setStill(); play(i);
   }
+  drive(i, i === k ? u : 0);
+  // without cards: the title leaves as the camera moves in, and the shade behind the text follows the text
+  heads.forEach((h, j) => { h.style.opacity = open && acts[j] ? near(1.5 - (j < k ? 1 : j > k ? 0 : u / (w || 1)) * 3.5, 0, 1) : ''; });
+  if (open) root.style.setProperty('--th', (panels[i].offsetHeight + view.free[i].t * heads[i].style.opacity) * (panels[i].style.opacity || 1) + 'px');
 }
 addEventListener('scroll', onScroll, { passive: true });
 let sized; const again = () => { fit(); size(); onScroll(); };

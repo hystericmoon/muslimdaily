@@ -285,6 +285,10 @@ export async function createScene(canvas, { level, stops, paint, at }) {
 
   /* glass, metal, phone */
   const scenePic = new T.WebGLRenderTarget(4, 4, { samples: 4, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter });
+  scenePic.depthTexture = new T.DepthTexture(4, 4);
+  const copy = new T.Scene(), copyEye = new T.PerspectiveCamera();
+  { const m = shader('varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }', 'uniform sampler2D uPic, uDeepPic; varying vec2 vUv; void main(){ gl_FragColor=vec4(textureLod(uPic,vUv,0.).rgb,1.); gl_FragDepth=texture2D(uDeepPic,vUv).r; }', { uPic: { value: scenePic.texture }, uDeepPic: { value: scenePic.depthTexture } });
+    m.depthFunc = T.AlwaysDepth; const q = new T.Mesh(new T.PlaneGeometry(2, 2), m); q.frustumCulled = false; copy.add(q); }
   const otherPic = new T.WebGLRenderTarget(4, 4, { samples: level ? 4 : 0 }); screenU.uPic.value = otherPic.texture;   // the place that is coming
   const vp = { value: new T.Matrix4() }, split = { value: .02 };
   const things = [];
@@ -374,11 +378,12 @@ export async function createScene(canvas, { level, stops, paint, at }) {
     camera.updateProjectionMatrix();
   }
   // free: for each stop, the part of the window (px) that its text leaves for the phone
-  function resize(w, h, side, free) {
-    Object.assign(st, { w, h, side, free: free.map((f) => ({ ...f })), room: free });
+  // open: an upright phone without cards, where each stop starts with the whole phone and then moves in
+  function resize(w, h, side, free, open = false) {
+    Object.assign(st, { w, h, side, open, free: free.map((f) => ({ ...f })), room: free });
     const dpr = Math.min(devicePixelRatio || 1, [1, 1.35, 2][lvl]);
     renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
-    const k = dpr * [.6, .75, 1][lvl]; scenePic.setSize(Math.round(w * k), Math.round(h * k)); const o = dpr * [.7, .8, 1][lvl]; otherPic.setSize(Math.round(w * o), Math.round(h * o));   // two places at once are the heaviest moments
+    scenePic.setSize(canvas.width, canvas.height); const o = dpr * [.7, .8, 1][lvl]; otherPic.setSize(Math.round(w * o), Math.round(h * o));   // two places at once are the heaviest moments
     split.value = lvl ? .02 : 0;
     shape(); wake();
   }
@@ -402,7 +407,7 @@ export async function createScene(canvas, { level, stops, paint, at }) {
     if (i === 0 && B) { if (q < DIVE) { if (q > .02) { plan.dive = smooth(clamp((q - .04) / (DIVE - .1))); plan.b = B; } } else { plan.a = B; plan.b = null; } }
     else if ((A || B) && A !== B) { ka = clamp((q - .06) / .62); if (ka >= 1) plan.a = B; else if (ka > 0) { plan.k = ka; plan.b = B; } }
     plan.gate = !plan.dive && plan.k > 0; plan.out = ka;
-    const see = (p, eye, on, stay, out) => { eye.aspect = st.w / st.h; eye.fov = st.narrow ? 60 : 44; eye.setViewOffset(st.w, st.h, p === places.court && !st.narrow ? 0 : shift[0], shift[1], st.w, st.h); p.cam(eye, { on, stay, out, px: st.px, py: st.py }); eye.updateMatrixWorld(); };
+    const see = (p, eye, on, stay, out) => { eye.aspect = st.w / st.h; eye.fov = st.narrow ? 60 : 44; eye.setViewOffset(st.w, st.h, p === places.court ? (st.open ? -st.w * .17 : st.narrow ? shift[0] : 0) : shift[0], shift[1], st.w, st.h); p.cam(eye, { on, stay, out, px: st.px, py: st.py }); eye.updateMatrixWorld(); };
     const came = i ? smooth(clamp((q - .06) / .94)) : smooth(q);
     if (A && plan.a === A) see(A, eyes[0], 1, st.us[i], smooth(ka)); if (B) see(B, eyes[1], came, st.us[i + 1], 0);
     plan.eyeA = plan.a === B ? eyes[1] : eyes[0];
@@ -428,8 +433,12 @@ export async function createScene(canvas, { level, stops, paint, at }) {
     if (k === at.beads && ring) px *= mix(1, n ? .74 : .86, st.ring);   // room for the beads around it
     if (n && k === at.sun && places.gallery) px *= .76;                // and for the light
     px *= (last ? 1 : st.fz) * mix(1, last ? 1 : 1.07, u);
-    const y = f.cy + (last ? 0 : (.5 - st.fy) * px);
-    return { x: f.cx / st.w * 2 - 1, y: 1 - y / st.h * 2, h: px / st.h, cy: 1 - f.cy / st.h * 2, ry: dir * rad(n ? mix(11, 5, u) : mix(21, 11, u)), rx: rad(-2.5), rz: -dir * rad(n ? 1 : 1.6) };
+    let x = f.cx, y = f.cy + (last ? 0 : (.5 - st.fy) * px);
+    if (st.open && last) { px = f.h * .92; x = st.w * .26; }          // the masjid stands beside it
+    else if (st.open) {
+      const e = smooth(clamp(u * 2)), far = f.h - f.t; px *= .84; y = mix(64 + far / 2, f.cy + (.5 - st.fy) * px + 8, e); px = mix(far * .98, px, e); x = st.w / 2 + (k % 2 ? -1 : 1) * st.w * mix(.1, .045, e);
+    }
+    return { x: x / st.w * 2 - 1, y: 1 - y / st.h * 2, h: px / st.h, cy: 1 - f.cy / st.h * 2, ry: dir * rad(n ? mix(11, 5, u) : mix(21, 11, u)), rx: rad(-2.5), rz: -dir * rad(n ? 1 : 1.6) };
   }
   function step(dt) {
     let moving = false;
@@ -554,11 +563,11 @@ export async function createScene(canvas, { level, stops, paint, at }) {
     const { a, b, k } = plan, apart = a || plan.gate;       // the phone stands in front of another place
     if (b || plan.gate) { renderer.setRenderTarget(otherPic); renderer.clear(); behind(b, eyes[1]); }
     let mx = .5, my = .5; if (plan.gate) { const e = a ? eyes[0] : camera; v3.set(...FAR[a ? a.name : 'corridor']); if (!a) v3.x = stage.position.x; v3.project(e); mx = v3.x / 2 + .5; my = v3.y / 2 + .5; }
-    for (const t of [scenePic, null]) {
-      if (!t) camera.layers.enable(1); renderer.setRenderTarget(t); renderer.clear(); screenU.uRes.value.set(t ? t.width : canvas.width, t ? t.height : canvas.height);
-      if (apart) { camera.layers.set(0); behind(a, plan.eyeA); if (plan.gate) door2.draw(renderer, k, mx, my, st.w / st.h); renderer.clearDepth(); if (!t) camera.layers.enable(1); stage.visible = false; renderer.render(world, camera); stage.visible = true; }
-      else renderer.render(world, camera);
-    }
+    renderer.setRenderTarget(scenePic); renderer.clear(); screenU.uRes.value.set(scenePic.width, scenePic.height);
+    if (apart) { behind(a, plan.eyeA); if (plan.gate) door2.draw(renderer, k, mx, my, st.w / st.h); renderer.clearDepth(); stage.visible = false; renderer.render(world, camera); stage.visible = true; }
+    else renderer.render(world, camera);
+    // everything is drawn once: that picture goes on the page, and the glass, which looks through it, on top
+    renderer.setRenderTarget(null); renderer.clear(); renderer.render(copy, copyEye); camera.layers.set(1); renderer.render(world, camera); camera.layers.set(0);
   }
   function frame(now) {
     raf = 0; if (dead) return;
@@ -569,18 +578,20 @@ export async function createScene(canvas, { level, stops, paint, at }) {
     if (moving || dirty) { dirty = false; raf = requestAnimationFrame(frame); }
   }
   // Steps down when frames take too long: sharpness first, then a word to the page, which can show stills.
+  // Loading makes any phone stutter, so frames only count once everything has arrived, and one slow stretch is not enough.
+  let calmed = false, bad = 0;
   function judge(gap) {
-    slow.push(gap); if (slow.length < 40) return;
+    if (!calmed) return; slow.push(gap); if (slow.length < 40) return;
     const mid = slow.slice(8).sort((a, b) => a - b)[16]; slow = [];
-    if (mid > 25 && lvl > 0) { lvl--; resize(st.w, st.h, st.side, st.room); canvas.dataset.level = lvl; }
-    else if (mid > 62 && onSlow) onSlow();
+    if (mid > 25 && lvl > 0) { lvl--; resize(st.w, st.h, st.side, st.room, st.open); canvas.dataset.level = lvl; }
+    else if (mid > 62 && onSlow) { if (++bad > 1) onSlow(); } else bad = 0;
   }
   function wake() { dirty = true; if (!raf && !dead) { last = performance.now() - 16; raf = requestAnimationFrame(frame); } }
 
   canvas.dataset.level = lvl;
   const rest = (async () => {
     for (let i = 1; i < 4; i++) { lights[i] = await load(`light/${TIMES[i]}.webp`); renderer.initTexture(lights[i]); }
-    wake(); await furnish().catch((e) => console.warn('The corridor alone:', e)); wake();
+    wake(); await furnish().catch((e) => console.warn('The corridor alone:', e)); wake(); setTimeout(() => { calmed = true; }, 1500);
   })();
 
   return {
@@ -612,7 +623,7 @@ export async function createScene(canvas, { level, stops, paint, at }) {
     onSlow(fn) { onSlow = fn; },
     // for the still pictures: jump to a moment and draw it once, with the phone and its glass or without
     snap(s, u = 0, bare = false, f = 1) {   // bare: true the empty paper corridor, 'place' the empty place of that stop; f: how far a change of colour has come
-      st.s = st.sGoal = s; st.ug = st.us.map((_, j) => (j < Math.floor(s) ? 1 : j > Math.floor(s) ? 0 : u)); st.us = [...st.ug]; st.reveal = 1; st.sun = st.sunGoal; st.beads = st.beadsGoal; st.ring = st.ringGoal; st.spin = f < 1 ? 1 - f : 0; wear.f = f; empty = !!bare; bareNow = bare === true; st.px = st.py = st.gx = st.gy = 0; wipe = null; const k = Math.round(s);
+      st.s = st.sGoal = s; if (u != null) st.ug = st.us.map((_, j) => (j < Math.floor(s) ? 1 : j > Math.floor(s) ? 0 : u)); st.us = [...st.ug]; st.reveal = 1; st.sun = st.sunGoal; st.beads = st.beadsGoal; st.ring = st.ringGoal; st.spin = f < 1 ? 1 - f : 0; wear.f = f; empty = !!bare; bareNow = bare === true; st.px = st.py = st.gx = st.gy = 0; wipe = null; const k = Math.round(s);
       st.fy = st.focus[k].y; st.fz = st.focus[k].z; st.twistNow = st.twist[k]; things.forEach((t) => { t.a.fill(0); t.v.fill(0); });
       props.visible = !bare; step(.001); draw();
     },

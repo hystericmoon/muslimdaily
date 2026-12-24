@@ -44,6 +44,8 @@ header > * { pointer-events: auto; }
 /* Each stop is held in place for half a screen, then moves on with the page. */
 main { position: relative; z-index: 1; pointer-events: none; }
 section { height: 190vh; height: 190lvh; }
+/* --n: how long scrolling plays this stop, in window heights (app.js) */
+section.plays { height: calc(100vh + var(--n, .9) * 100vh); height: calc(100lvh + var(--n, .9) * 100lvh); }
 #mulai { height: 210vh; height: 210lvh; }
 section:last-of-type { height: 130vh; height: 130svh; }
 /* dvh: the text keeps its place above the day line when a phone's address bar slides away. */
@@ -64,6 +66,9 @@ small { display: block; margin-top: 12px; font-size: .875rem; color: var(--s); }
 .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .opt { min-height: 48px; min-width: 48px; padding: 0 16px; border: 2px solid rgb(from var(--s) r g b / .75); border-radius: 24px; background: transparent; color: var(--i); font: 700 .9375rem/1.1 "Plus Jakarta Sans", system-ui, sans-serif; cursor: pointer; }
 .opt[aria-pressed="true"] { background: var(--i); border-color: var(--i); color: rgb(var(--p)); }
+/* the gold line: how far scrolling has played this screen */
+.opt[data-key][aria-pressed="true"] { background: linear-gradient(#d9a520, #d9a520) 0 100% / calc(var(--f, 0) * 100%) 5px no-repeat var(--i); }
+.tall .opt[data-key][aria-pressed="true"] { background: var(--i); }
 .opt:hover, .sw:hover { text-decoration: underline; text-underline-offset: .25em; }
 .ctl { display: flex; align-items: center; gap: 16px; min-height: 52px; margin-top: 8px; visibility: hidden; }
 .ctl.on { visibility: visible; }
@@ -158,6 +163,35 @@ dd { margin: 4px 0 0; }
   #day a { min-height: 56px; padding-bottom: 9px; }
   .line { top: 16px; }
 }
+/* Upright phones, no cards: a title and a caption straight on the scene, over a shade in the scene's own dark colour.
+   The caption row holds the stop's buttons as small steps. Other controls appear when a keyboard reaches them;
+   the phone itself can be tapped and dragged. With very large text .open goes and the cards return. */
+@property --shade { syntax: "<color>"; inherits: true; initial-value: #060e34; }
+#shade, #each, .cap { display: none; }
+.open { --shade: #060e34; }
+.open[data-time="1"] { --shade: #04261e; }
+.open[data-time="2"] { --shade: #2c0510; }
+.open[data-time="3"] { --shade: #05121e; }
+@media (prefers-reduced-motion: no-preference) { .open { transition: --shade .6s; } }
+.open #shade { display: block; inset: auto 0 0; height: calc(var(--th, 0px) + 190px + env(safe-area-inset-bottom) + 100lvh - 100dvh); background: linear-gradient(transparent, rgb(from var(--shade) r g b / .7) 125px, rgb(from var(--shade) r g b / .95) calc(100% - 92px)); }
+.open #each { display: block; }
+.open :is(.panel, #day) { --p: 5 18 30; --i: #fff; --s: #fff; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.open .panel { position: relative; padding: 0 12px; }
+.open h1, .open main h2 { font-size: 1.75rem; }
+.open #pasang .panel { padding-bottom: 8px; }
+.open section.plays .panel { display: flex; flex-wrap: wrap; align-items: center; min-height: 48px; }
+.open section.plays h2 { position: absolute; left: 12px; right: 12px; bottom: 100%; }
+.open .cap { display: block; flex: 1 1 7rem; min-width: 0; font-weight: 700; font-size: 1.0625rem; line-height: 1.2; }
+.open .panel > .opts { order: 1; flex: none; margin: 0 -8px 0 0; padding: 0; gap: 0; overflow: visible; }
+.open .opts:not(.mode .opts) .opt { width: 48px; height: 48px; padding: 0 5px; border: 0; background: none; font-size: 0; line-height: 0; display: grid; align-content: center; }
+.open .opts:not(.mode .opts) .opt::before { content: ""; height: 5px; border-radius: 3px; background: linear-gradient(#ffc93c, #ffc93c) 0 / 0 100% no-repeat rgb(255 255 255 / .55); }
+.open .opts:not(.mode .opts) .opt[aria-pressed="true"]::before { background-size: max(30%, calc(var(--f, 0) * 100%)) 100%; }
+.open .sws { flex: 0 0 calc(100% + 24px); order: -1; margin: 0 -12px; padding: 0 5px; }
+.open section.plays :is(.say, .panel > p), .open :is(.ctl, .shapes, .mode):not(:focus-within) { position: absolute; width: 1px; height: 1px; min-height: 0; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.open :is(.ctl, .shapes, .mode):focus-within { flex: 0 0 100%; min-width: 0; order: -1; margin: 0; }
+.open .line { background: rgb(255 255 255 / .6); }
+.open .line i { box-shadow: 0 0 0 3px #fff; }
+
 /* Short windows (a phone on its side): let the text take the height it needs. */
 @media (max-height: 560px) and (min-aspect-ratio: 1/1) {
   .sws { flex-wrap: nowrap; overflow-x: auto; margin: 0 -9px; }
@@ -175,7 +209,7 @@ dd { margin: 4px 0 0; }
   #day { bottom: 8px; }
 }
 /* Large text or a very small screen: no holding, no fixed heights, so nothing is cut off. */
-.tall section { height: auto; min-height: 100vh; }
+.tall section, .tall section.plays { height: auto; min-height: 100vh; }
 .tall .hold { position: static; height: auto; min-height: 100vh; }
 .tall #day { display: none; }
 
