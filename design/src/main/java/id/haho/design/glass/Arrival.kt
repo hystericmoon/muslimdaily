@@ -2,8 +2,8 @@ package id.haho.design.glass
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseOutCubic
-import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,28 +20,30 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
-import androidx.compose.ui.graphics.drawscope.clipRect
-import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import id.haho.design.theme.HahoTheme
 import id.haho.design.theme.Motion
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 /**
  * One opening of a page ("Numbers arrive", owner, 24 Dec 2026): its cards rise in one after another
- * and its times slide in digit by digit. Only what is composed within [WINDOW_MILLIS] of the first
+ * and its numbers count up. Only what is composed within [WINDOW_MILLIS] of the first
  * card takes part, so rows scrolled to later are simply there.
  */
 @Stable
@@ -52,7 +54,7 @@ internal class Arrival(playing: Boolean, private val scope: CoroutineScope, priv
     private var started = false
     private var count = 0
 
-    /** The place of the card composed last; the digits inside it wait for it. */
+    /** The place of the card composed last; the numbers inside it wait for it. */
     var lastIndex = 0
         private set
 
@@ -98,8 +100,8 @@ private fun joinArrival(): Arrival? {
 
 /**
  * Fades and lifts a card in when its page opens (see [ArrivalPage]). Cards follow each other in the
- * order they are composed, 30 ms apart; [joined] shares the place of the card before it. Anything holding Arabic passes [rise] = false: it only fades,
- * Arabic text never moves. No motion outside a page or with "remove animations" on.
+ * order they are composed, 30 ms apart; [joined] shares the place of the card before it. Anything
+ * holding Arabic passes [rise] = false: it only fades, Arabic text never moves. No motion outside a page or with "remove animations" on.
  */
 @Composable
 fun Modifier.enterReveal(rise: Boolean = true, joined: Boolean = false): Modifier {
@@ -119,9 +121,9 @@ fun Modifier.enterReveal(rise: Boolean = true, joined: Boolean = false): Modifie
 }
 
 /**
- * A text whose digits slide up into place one by one when its page opens; letters and separators stay
- * still. Only the drawing moves: the text is laid out and read by TalkBack as a plain [Text], always
- * with the right digits. For times and counts, never for Arabic.
+ * A text whose numbers count up from 0 when its page opens; letters and separators stay still. Only
+ * the drawing counts: the text is laid out at its final size and read by TalkBack as a plain [Text],
+ * always with the real number. For times and counts, never for Arabic.
  */
 @Composable
 fun ArrivingText(
@@ -131,52 +133,67 @@ fun ArrivingText(
     style: TextStyle = LocalTextStyle.current,
     fontWeight: FontWeight? = null,
 ) {
+    // Digits of one width: they don't touch while counting, and times in a list line up.
+    val even = style.copy(fontFeatureSettings = "tnum")
     val arrival = joinArrival()
     if (arrival == null) {
-        Text(text, modifier, color = color, style = style, fontWeight = fontWeight)
+        Text(text, modifier, color = color, style = even, fontWeight = fontWeight)
         return
     }
-    val startAt = remember(arrival) { Motion.enterDelayMillis(arrival.lastIndex) + Motion.DIGIT_START_MILLIS }
-    val total = remember(arrival) { startAt + text.count(::isDigit) * Motion.DIGIT_STAGGER_MILLIS + Motion.DIGIT_MILLIS }
-    val elapsed = remember(arrival) { Animatable(0f) }
+    val startAt = remember(arrival) { Motion.enterDelayMillis(arrival.lastIndex) + Motion.COUNT_START_MILLIS }
+    val progress = remember(arrival) { Animatable(0f) }
     LaunchedEffect(arrival) {
         arrival.start()
-        elapsed.animateTo(total.toFloat(), tween(total, easing = LinearEasing))
+        progress.animateTo(1f, tween(Motion.COUNT_MILLIS, startAt, EaseOutCubic))
     }
+    val ink = color.takeOrElse { style.color.takeOrElse { LocalContentColor.current } }
+    val measurer = rememberTextMeasurer()
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
+    val glyphs = remember(layout?.layoutInput?.style) {
+        layout?.let { l -> ('0'..'9').map { measurer.measure(it.toString(), l.layoutInput.style) } }
+    }
     Text(
         text,
         modifier.drawWithContent {
-            val now = elapsed.value
+            val p = progress.value
             val result = layout
-            if (now >= total || result == null) {
+            if (p >= 1f || result == null || glyphs == null) {
                 drawContent()
                 return@drawWithContent
             }
             val laidOut = result.layoutInput.text.text
-            val boxes = laidOut.indices.filter { isDigit(laidOut[it]) }.map(result::getBoundingBox)
-            val digits = Path().apply { boxes.forEach(::addRect) }
-            clipPath(digits, ClipOp.Difference) { this@drawWithContent.drawContent() }
-            boxes.forEachIndexed { i, box ->
-                val p = digitProgress(now, startAt, i)
-                // The box is the window (it stays put) and the digit moves up behind it.
-                window(box) { translate(top = (1f - p) * box.height) { window(box) { this@drawWithContent.drawContent() } } }
+            val digits = laidOut.indices.filter { isDigit(laidOut[it]) }
+            val boxes = Path().apply { digits.forEach { addRect(result.getBoundingBox(it)) } }
+            clipPath(boxes, ClipOp.Difference) { this@drawWithContent.drawContent() }
+            val counted = countedText(laidOut, p)
+            digits.forEach { i ->
+                if (!isDigit(counted[i])) return@forEach
+                val box = result.getBoundingBox(i)
+                val glyph = glyphs[counted[i] - '0']
+                val top = result.getLineBaseline(result.getLineForOffset(i)) - glyph.firstBaseline
+                drawText(glyph, ink, Offset(box.center.x - glyph.size.width / 2f, top))
             }
         },
         color = color,
-        style = style,
+        style = even,
         fontWeight = fontWeight,
         onTextLayout = { layout = it },
     )
 }
 
-private inline fun androidx.compose.ui.graphics.drawscope.DrawScope.window(
-    box: Rect,
-    block: androidx.compose.ui.graphics.drawscope.DrawScope.() -> Unit,
-) = clipRect(box.left, box.top, box.right, box.bottom, block = block)
-
 private fun isDigit(c: Char) = c in '0'..'9'
 
-/** How far the [index]th digit has come, 0 (below its window) to 1 (in place), [elapsed] ms in. */
-internal fun digitProgress(elapsed: Float, startAt: Int, index: Int): Float =
-    EaseOutCubic.transform(((elapsed - startAt - index * Motion.DIGIT_STAGGER_MILLIS) / Motion.DIGIT_MILLIS).coerceIn(0f, 1f))
+private val number = Regex("[0-9]+")
+private val clock = Regex("[0-9]{1,2}[.:][0-9]{2}")
+
+/**
+ * [text] with every number at [progress] (0..1) of its value, same length. A clock keeps its zeros
+ * ("03.07"); any other number leaves the places it has not reached empty (" 7 dari 40").
+ */
+internal fun countedText(text: String, progress: Float): String {
+    val filler = if (clock.containsMatchIn(text)) '0' else ' '
+    return number.replace(text) { match ->
+        val value = match.value.toIntOrNull() ?: return@replace match.value
+        (value * progress).roundToInt().toString().padStart(match.value.length, if (match.value[0] == '0') '0' else filler)
+    }
+}

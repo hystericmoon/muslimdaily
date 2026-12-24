@@ -100,10 +100,9 @@ data class Motion(val reduced: Boolean = false) {
         /** One card's rise and fade when its page opens. */
         const val ENTER_MILLIS = 280
 
-        /** One digit sliding into place, the step to the next digit, and the wait after its card starts. */
-        const val DIGIT_MILLIS = 300
-        const val DIGIT_STAGGER_MILLIS = 22
-        const val DIGIT_START_MILLIS = 50
+        /** A number counting up from 0, and the wait after its card starts. */
+        const val COUNT_MILLIS = 600
+        const val COUNT_START_MILLIS = 50
 
         /** Delay for the [index]th sibling; later siblings (below the fold) share the 12th slot. */
         fun enterDelayMillis(index: Int): Int = index.coerceIn(0, 12) * STAGGER_MILLIS

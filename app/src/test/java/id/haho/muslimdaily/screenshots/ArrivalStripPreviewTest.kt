@@ -34,7 +34,7 @@ import javax.imageio.ImageIO
 
 /**
  * Local preview of "Numbers arrive", skipped on CI. Set `ARRIVAL_STRIP=<dir>` and run with
- * `-Proborazzi.test.record=true`: one strip per tab with the first 0.8 s, frame by frame.
+ * `-Proborazzi.test.record=true`: one strip per tab with the first 1.1 s, frame by frame.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -66,7 +66,7 @@ class ArrivalStripPreviewTest {
         }
         val dir = File(out!!).also { it.mkdirs() }
         var now = 0
-        val frames = listOf(60, 180, 300, 400, 500, 760).map { t ->
+        val frames = listOf(60, 160, 260, 400, 600, 1100).map { t ->
             rule.mainClock.advanceTimeBy((t - now).toLong())
             now = t
             // Twice: a layer that was still at alpha 0 in the last shot is only drawn from the next one on.
