@@ -14,6 +14,8 @@ import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
 import id.haho.design.theme.ColorTheme
@@ -29,7 +31,17 @@ import java.time.LocalTime
 import javax.inject.Inject
 import javax.inject.Singleton
 
-private val Context.settingsStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
+/**
+ * A settings file the phone damaged (power loss, a full disk) can't be read any more, and would crash
+ * the app at every start. It starts again from the defaults instead; duas, notes and progress live in
+ * user.db and are untouched. A readable file is never replaced.
+ */
+internal val resetDamagedSettings = ReplaceFileCorruptionHandler { emptyPreferences() }
+
+private val Context.settingsStore: DataStore<Preferences> by preferencesDataStore(
+    name = "settings",
+    corruptionHandler = resetDamagedSettings,
+)
 
 @Singleton
 class SettingsRepository @Inject constructor(
@@ -44,16 +56,20 @@ class SettingsRepository @Inject constructor(
     suspend fun update(block: SettingsEditor.() -> Unit) {
         store.edit {
             SettingsEditor(it).block()
-            dropRemovedKeys(it)
+            it.drop(::isRemovedKey)
         }
     }
 
-    /** Settings of removed features (the island, 1.30.0): never read; cleared from the file on the next write. */
     @Suppress("UNCHECKED_CAST")
-    private fun dropRemovedKeys(prefs: MutablePreferences) {
-        prefs.asMap().keys.filter { isRemovedKey(it.name) }.forEach { prefs.remove(it as Preferences.Key<Any>) }
+    private fun MutablePreferences.drop(which: (String) -> Boolean) {
+        asMap().keys.filter { which(it.name) }.forEach { remove(it as Preferences.Key<Any>) }
     }
 
+    private fun AppSettings.hasFiniteNumbers(): Boolean =
+        listOf(arabicScale, translationScale, audioSpeed, widgetOpacity).all(Float::isFinite) &&
+            listOfNotNull(location?.latitude, location?.longitude, calculation.customFajrAngle, calculation.customIshaAngle).all(Double::isFinite)
+
+    /** Settings of removed features (the island, 1.30.0): never read; cleared from the file on the next write. */
     private fun isRemovedKey(name: String) = name.startsWith("island_") || name == "rem_next_prayer_island"
 
     /** Every stored setting as (type, value text), for backups. Unset keys use their defaults. */
@@ -70,7 +86,7 @@ class SettingsRepository @Inject constructor(
         }
     }
 
-    /** Replaces all settings with a backup's. Unknown types, unknown names and the keys of removed features (old island backups) are skipped. */
+    /** Replaces all settings with a backup's. Unknown types, unknown names and the keys of removed features (old island backups) are skipped, and so is a value the app could not read back (a wrong type, a time past midnight): it would crash every start. */
     suspend fun restore(values: Map<String, Pair<String, String>>) {
         store.edit { prefs ->
             prefs.clear()
@@ -87,7 +103,8 @@ class SettingsRepository @Inject constructor(
                         "string" -> prefs[stringPreferencesKey(name)] = v
                         "string_set" -> prefs[stringSetPreferencesKey(name)] = if (v.isEmpty()) emptySet() else v.split("\u001F").toSet()
                     }
-                }
+                    check(prefs.toSettings().hasFiniteNumbers()) { "Unusable value" }
+                }.onFailure { prefs.drop { it == name } }
             }
         }
     }

@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.onboarding
 
+import id.haho.muslimdaily.core.ui.startActivitySafely
 import id.haho.muslimdaily.core.designsystem.component.AdwamMasjidArt
 import androidx.compose.foundation.layout.height
 import android.Manifest
@@ -199,9 +200,7 @@ fun OnboardingRoute(viewModel: OnboardingViewModel = hiltViewModel()) {
             onAdhkarReminders = { on -> if (on) enable(viewModel::setAdhkarReminders) else viewModel.setAdhkarReminders(false) },
             onAllowExact = {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                    runCatching {
-                        context.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, "package:${context.packageName}".toUri()))
-                    }
+                    context.startActivitySafely(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, "package:${context.packageName}".toUri()))
                 }
             },
             onFinish = viewModel::finish,

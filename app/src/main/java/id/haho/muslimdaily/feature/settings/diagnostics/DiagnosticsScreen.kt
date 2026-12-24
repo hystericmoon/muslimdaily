@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.settings.diagnostics
 
+import id.haho.muslimdaily.core.ui.startActivitySafely
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
 import id.haho.muslimdaily.core.share.ShareFiles
@@ -378,14 +379,6 @@ private fun oemHint(manufacturer: String): String? = when {
     manufacturer == "samsung" -> "samsung"
     manufacturer == "infinix" || manufacturer == "tecno" -> "transsion"
     else -> null
-}
-
-private fun Context.startActivitySafely(intent: Intent) {
-    try {
-        startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-    } catch (_: ActivityNotFoundException) {
-        startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-    }
 }
 
 /** The diagnostics as plain text for the feedback email. */

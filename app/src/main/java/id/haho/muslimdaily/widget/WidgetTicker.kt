@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.widget
 
+import id.haho.muslimdaily.core.logCatching
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -69,8 +70,9 @@ class WidgetTickReceiver : BroadcastReceiver() {
         val pending = goAsync()
         tickScope.launch {
             try {
-                glance.refreshWidgets()
-                WidgetTicker.schedule(context)
+                // One failed redraw must not stop the clock of the widget.
+                logCatching("WidgetTicker") { glance.refreshWidgets() }
+                logCatching("WidgetTicker") { WidgetTicker.schedule(context) }
             } finally {
                 pending.finish()
             }

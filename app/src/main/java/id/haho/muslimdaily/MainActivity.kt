@@ -1,5 +1,6 @@
 package id.haho.muslimdaily
 
+import id.haho.muslimdaily.core.ui.startActivitySafely
 import id.haho.muslimdaily.core.designsystem.component.LocalMasjidArt
 import androidx.compose.runtime.CompositionLocalProvider
 import kotlinx.coroutines.flow.onEach
@@ -197,7 +198,7 @@ class MainActivity : ComponentActivity() {
                             state = update,
                             actions = UpdateActions(
                                 onDownload = updates::download,
-                                onInstall = { updates.installIntent()?.let(::startActivity) },
+                                onInstall = { updates.installIntent()?.let(::startActivitySafely) },
                             ),
                             onDismiss = updates::dismissPrompt,
                         )

@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.today
 
+import id.haho.muslimdaily.core.ui.startActivitySafely
 import id.haho.muslimdaily.core.designsystem.component.LocalMasjidArt
 import id.haho.design.art.MasjidShape
 import id.haho.design.component.isLargeFontScale
@@ -181,7 +182,7 @@ fun TodayRoute(
             onStartRoutine = { onStartRun(it.runKey) },
             onAllowExactAlarms = {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                    context.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, "package:${context.packageName}".toUri()))
+                    context.startActivitySafely(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, "package:${context.packageName}".toUri()))
                 }
             },
             onDismissWidgetAlarms = {

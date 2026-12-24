@@ -1,5 +1,6 @@
 package id.haho.muslimdaily.feature.settings
 
+import id.haho.muslimdaily.core.ui.startActivitySafely
 import id.haho.design.glass.dockBottom
 import id.haho.design.glass.headerTop
 import id.haho.design.component.isLargeFontScale
@@ -85,7 +86,7 @@ fun UpdatesRoute(onBack: () -> Unit) {
     val context = LocalContext.current
     val activity = LocalActivity.current
     val openNotificationSettings = {
-        context.startActivity(
+        context.startActivitySafely(
             Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName),
         )
     }
@@ -116,7 +117,7 @@ fun UpdatesRoute(onBack: () -> Unit) {
             UpdateActions(
                 onCheck = viewModel::checkNow,
                 onDownload = viewModel::download,
-                onInstall = { viewModel.installIntent()?.let(context::startActivity) },
+                onInstall = { viewModel.installIntent()?.let(context::startActivitySafely) },
                 onAutoCheck = viewModel::setAutoCheck,
                 onBetaChannel = viewModel::setBetaChannel,
                 onNotifyUpdates = { on ->
