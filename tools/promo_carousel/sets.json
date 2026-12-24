@@ -1,0 +1,39 @@
+{
+ "artwork": {"slides": [
+  {"pose": "three", "ground": "#dff0ef", "art": "teal-arch", "logo": true, "screens": ["cover-purple", "cover-teal", "cover-coral"],
+   "id": ["Enam gambar. 16 warna.", "Pasang gambar masjid di layar Hari ini."], "en": ["Six artworks. 16 colours.", "Set the masjid art on your Today screen."]},
+  {"pose": "left", "ground": "#fbeed2", "art": "sand-arcade", "screens": ["art-shapes"],
+   "id": ["Pilih bentuknya", "Dari lengkung bertingkat sampai Gerbang Makkah."], "en": ["Pick a shape", "From a nested arch to the Makkah gate."]},
+  {"pose": "two", "ground": "#ececec", "art": "monochrome-ogee", "screens": ["art-above", "art-behind"],
+   "id": ["Di atas tanggal, atau latar belakang", "Pilih posisinya di Hari ini."], "en": ["Above the date, or behind the cards", "Choose its position on Today."]},
+  {"pose": "hang", "ground": "#ddf1e2", "art": "green-arch", "screens": ["art-colour"],
+   "id": ["Ikuti warna aplikasi", "Atau pilih warna sendiri untuk gambarnya."], "en": ["Follows the app colour", "Or pick a colour just for the art."]},
+  {"pose": "two", "zoom": 1.08, "art_top": 320, "ground": "#fbdfe3", "art": "rose-star", "screens": ["art-gold", "art-same"],
+   "id": ["Cahaya di dalam", "Emas, atau sewarna gambarnya."], "en": ["Light inside", "Gold, or the same colour as the art."]},
+  {"pose": "two", "zoom": 1.08, "ground": "#20265a", "art": "indigo-ogee-dark", "dark": true, "screens": ["today-light", "today-dark"],
+   "id": ["Terang dan gelap", "Gambarnya ikut menyesuaikan."], "en": ["Light and dark", "The art adapts to both."]},
+  {"pose": "right", "ground": "#dff0ef", "art": "teal-ogee", "screens": ["iftar"],
+   "id": ["Juga di kartu Ramadan", "Di samping hitung mundur berbuka."], "en": ["On the Ramadan card too", "Beside the iftar countdown."]},
+  {"pose": "end", "ground": "#fbe3d9", "art": "coral-striped", "logo": true, "address": true, "screens": ["cover-coral"],
+   "id": ["Atur sekarang", "Pengaturan → Tampilan → Gambar masjid"], "en": ["Set it up now", "Settings → Display → Masjid art"]}
+ ]},
+ "memorising": {"slides": [
+  {"pose": "right", "dy": 110, "ground": "#e2e4fb", "art": "indigo-arch", "logo": true, "screens": ["mem-recall-1"],
+   "id": ["Hafalkan doa, pelan-pelan.", "Empat langkah, tanpa skor."], "en": ["Memorize duas, step by step.", "Four steps, no scores."]},
+  {"pose": "left", "ground": "#e2e4fb", "art": "indigo-gate", "screens": ["mem-home"],
+   "id": ["Pilih doanya", "Semua hafalan ada di satu tempat."], "en": ["Choose a dua", "Everything you are learning is in one place."]},
+  {"pose": "right", "ground": "#e2e4fb", "art": "indigo-ogee", "screens": ["mem-listen"],
+   "id": ["1. Dengar", "Dengarkan dua kali sambil membaca teksnya."], "en": ["1. Listen", "Listen twice while reading the text."]},
+  {"pose": "left", "art_top": 320, "ground": "#e2e4fb", "art": "indigo-star", "screens": ["mem-build"],
+   "id": ["2. Susun", "Potongannya bertambah satu frasa setiap kali."], "en": ["2. Build", "The segment grows by one phrase each time."]},
+  {"pose": "two", "ground": "#e2e4fb", "art": "indigo-arcade", "screens": ["mem-recall-1", "mem-recall-2"],
+   "id": ["3. Ingat", "Makin lancar, makin banyak kata yang disembunyikan."], "en": ["3. Recall", "The better you know it, the more words are hidden."]},
+  {"pose": "right", "ground": "#e2e4fb", "art": "indigo-striped", "screens": ["mem-check"],
+   "id": ["4. Cek", "Tandai kata yang terlewat, lalu latih lagi."], "en": ["4. Check", "Mark the words you missed, then practice them."]},
+  {"pose": "left", "dy": 150, "ground": "#e2e4fb", "art": "indigo-arch", "chips": [1, 3, 7, 14, 30], "screens": ["mem-rated"],
+   "id": ["Muncul lagi pada waktunya", "Jeda pengulangan, dalam hari:"], "en": ["It comes back when it is due", "Review intervals in days:"]},
+  {"pose": "end", "ground": "#e2e4fb", "art": "indigo-ogee", "logo": true, "address": true, "screens": ["mem-home-dark"],
+   "id": ["Tanpa runtunan. Tanpa skor.", "Hanya Anda dan doanya."], "en": ["No streaks. No scores.", "Just you and the dua."]}
+ ]},
+ "end": {"id": "Gratis. Tanpa iklan. Tanpa akun.", "en": "Free. No ads. No account.", "address": "hystericmoon.github.io/muslimdaily"}
+}

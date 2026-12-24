@@ -1,0 +1,229 @@
+package id.haho.muslimdaily.screenshots
+
+import android.content.Context
+import android.provider.Settings
+import androidx.compose.foundation.background
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onRoot
+import id.haho.design.glass.Glass
+import id.haho.design.glass.LocalCardBackdrop
+import org.junit.Rule
+import id.haho.design.art.MasjidArt
+import id.haho.design.theme.colorSchemeFor
+import id.haho.muslimdaily.core.designsystem.component.SettingsGearButton
+import id.haho.muslimdaily.navigation.TopLevelDestination
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.res.stringResource
+import id.haho.muslimdaily.R
+import id.haho.muslimdaily.audio.PlaybackState
+import id.haho.muslimdaily.core.designsystem.component.AdwamExpressiveScreen
+import id.haho.muslimdaily.data.content.ContentJsonFormat
+import id.haho.muslimdaily.data.content.ContentMapper
+import id.haho.muslimdaily.data.content.DuasFile
+import id.haho.muslimdaily.data.content.RawatibFile
+import id.haho.muslimdaily.data.content.TaxonomyFile
+import id.haho.muslimdaily.data.content.toModel
+import id.haho.muslimdaily.data.review.ReviewItem
+import id.haho.muslimdaily.data.settings.AppSettings
+import id.haho.muslimdaily.data.settings.MemorizeSettings
+import id.haho.muslimdaily.data.settings.TranslationMode
+import id.haho.muslimdaily.domain.memorize.FadeLevel
+import id.haho.muslimdaily.domain.memorize.LeitnerState
+import id.haho.muslimdaily.domain.memorize.Rating
+import id.haho.muslimdaily.domain.memorize.Recall
+import id.haho.muslimdaily.feature.duas.components.ReadingPrefs
+import id.haho.muslimdaily.feature.memorize.HifzEntry
+import id.haho.muslimdaily.feature.memorize.MemorizeHomeContent
+import id.haho.muslimdaily.feature.memorize.MemorizeHomeState
+import id.haho.muslimdaily.feature.memorize.session.MemorizeActions
+import id.haho.muslimdaily.feature.memorize.session.MemorizeSessionScreen
+import id.haho.muslimdaily.feature.memorize.session.MemorizeUiState
+import id.haho.muslimdaily.feature.memorize.session.Playing
+import id.haho.muslimdaily.feature.memorize.session.Step
+import id.haho.muslimdaily.feature.settings.MasjidArtSettingsContent
+import java.io.File
+import id.haho.design.glass.glowBackground
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.captureRoboImage
+import com.kyant.backdrop.backdrops.layerBackdrop
+import id.haho.design.art.LocalMasjidArtInFirstFrame
+import id.haho.design.art.MasjidShape
+import id.haho.design.glass.DockDefaults
+import id.haho.design.glass.GlassBackdrop
+import id.haho.design.glass.GlassTier
+import id.haho.design.glass.LiquidDock
+import id.haho.design.glass.LocalDockInset
+import id.haho.design.glass.LocalFirstSnapshotTimeoutMs
+import id.haho.design.glass.LocalGlassBackdrop
+import id.haho.design.glass.LocalGlassTier
+import id.haho.design.glass.rememberGlassBackdrop
+import id.haho.design.theme.ColorTheme
+import id.haho.design.theme.ThemeMode
+import id.haho.muslimdaily.core.designsystem.component.LocalMasjidArt
+import id.haho.muslimdaily.core.designsystem.theme.AdwamTheme
+import id.haho.muslimdaily.data.routine.Routine
+import id.haho.muslimdaily.data.settings.MasjidArtSettings
+import id.haho.muslimdaily.feature.today.TodayActions
+import id.haho.muslimdaily.feature.today.TodayPreviewData
+import id.haho.muslimdaily.feature.today.TodayScreen
+import id.haho.muslimdaily.navigation.dockItems
+import java.time.LocalDate
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** The artwork and memorising carousels (tools/promo_carousel/sets.py): /tmp/carousel-cap/<lang>/<name>.png. The dua is morning_15 from the shipped content. */
+abstract class ZzCarouselSets(private val lang: String) {
+    private val day = LocalDate.of(2027, 1, 18)
+
+    @get:Rule val rule = createComposeRule()
+
+    private val content = File("../content")
+    private val taxonomy = ContentJsonFormat.decodeFromString(TaxonomyFile.serializer(), File(content, "taxonomy.json").readText())
+    private val bundle = ContentMapper.map(ContentJsonFormat.decodeFromString(DuasFile.serializer(), File(content, "duas.json").readText()), RawatibFile(), taxonomy)
+    private val duas = bundle.duas.map { it.toModel() }
+    private fun dua(id: String) = duas.first { it.id == id }
+    private fun label(id: String) = bundle.events.first { it.id == id }.let { if (lang == "en") it.labelEn else it.label }
+
+    /** The page glow behind the content and the layer glass cards sample, as in AppRoot. Without it cards draw opaque. */
+    @Composable
+    private fun AsInApp(body: @Composable () -> Unit) {
+        val page = rememberGlassBackdrop()
+        Box(Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxSize().layerBackdrop(page).background(Glass.colors.base).glowBackground())
+            CompositionLocalProvider(LocalCardBackdrop provides page) { body() }
+        }
+    }
+
+    @Composable
+    private fun Shell(tab: Int, body: @Composable () -> Unit) {
+        val backdrop = rememberGlassBackdrop()
+        Box(Modifier.fillMaxSize()) {
+            CompositionLocalProvider(LocalDockInset provides PaddingValues(bottom = DockDefaults.bottomCover(0.dp))) {
+                Box(Modifier.fillMaxSize().layerBackdrop(backdrop)) { AsInApp { body() } }
+            }
+            CompositionLocalProvider(LocalGlassBackdrop provides backdrop) {
+                LiquidDock(dockItems(reviewDueCount = 0), tab, {}, Modifier.align(Alignment.BottomCenter).padding(bottom = DockDefaults.Gap), haptics = false)
+            }
+        }
+    }
+
+    private val sets = (if (lang == "en") listOf("Before work", "Before sleep", "After prayer", "Travelling") else listOf("Berangkat kerja", "Sebelum tidur", "Setelah shalat", "Perjalanan"))
+        .zip(listOf(listOf("travel_01", "travel_02"), listOf("sleeping_01", "sleeping_02", "sleeping_03"), listOf("after_prayer_01", "after_prayer_02"), listOf("travel_01", "travel_02", "travel_03")))
+        .mapIndexed { i, (name, duas) -> Routine("$i", name, duas) }
+
+
+    private class Shot(val name: String, val theme: ColorTheme, val dark: Boolean = false, val scrollTo: Int? = null, val body: @Composable () -> Unit)
+
+    @Composable private fun Today(art: MasjidArtSettings) = CompositionLocalProvider(LocalMasjidArt provides art) {
+        Shell(0) { TodayScreen(TodayPreviewData.ready(at = day.atTime(19, 40), checked = emptySet(), progress = emptyMap()), TodayActions(), routines = sets) }
+    }
+
+    @Composable private fun ArtSettings(theme: ColorTheme, art: MasjidArtSettings) = AdwamExpressiveScreen(title = stringResource(R.string.masjid_art), onBack = {}) {
+        MasjidArtSettingsContent(AppSettings(colorTheme = theme, masjidArt = art)) {}
+    }
+
+    private val today = MasjidArtSettings(onToday = true)
+
+    @Test fun artwork() = all(listOf(
+        Shot("art-shapes", ColorTheme.SAND) { ArtSettings(ColorTheme.SAND, today.copy(shape = MasjidShape.GATE)) },
+        Shot("art-above", ColorTheme.MONOCHROME) { Today(today.copy(shape = MasjidShape.OGEE)) },
+        Shot("art-behind", ColorTheme.MONOCHROME) { Today(today.copy(shape = MasjidShape.OGEE, behindToday = true)) },
+        Shot("art-colour", ColorTheme.GREEN, scrollTo = 1) { ArtSettings(ColorTheme.GREEN, today.copy(color = ColorTheme.PURPLE)) },
+        Shot("art-gold", ColorTheme.ROSE) { Today(today.copy(shape = MasjidShape.STAR)) },
+        Shot("art-same", ColorTheme.ROSE) { Today(today.copy(shape = MasjidShape.STAR, goldLight = false)) },
+    ))
+
+    private fun session(step: Step, playing: Playing = Playing.NONE, playback: PlaybackState = PlaybackState(), fade: FadeLevel = FadeLevel.LIGHT, missed: Set<Int> = emptySet(), rated: LeitnerState? = null, with: Rating? = null): @Composable () -> Unit = {
+        val m = dua("morning_15"); val words = Recall.words(m)
+        MemorizeSessionScreen(
+            MemorizeUiState(
+                dua = m, eventLabel = label("morning"), step = step, playing = playing, playback = playback, settings = MemorizeSettings(), phraseLayout = AppSettings().phraseLayout, fade = fade, words = words,
+                hiddenWords = Recall.hiddenWords(words, fade, m.id), review = null, rated = rated, fromReview = false, nextDueId = null, ab = 0..m.phrases.lastIndex,
+                reading = ReadingPrefs(if (lang == "en") TranslationMode.ENGLISH else TranslationMode.INDONESIAN), position = 15, positionOf = 17, missedWords = missed, ratedWith = with,
+            ),
+            MemorizeActions(), talkBack = false,
+        )
+    }
+
+    private fun entry(id: String, box: Int, due: Long, last: Long?) = dua(id).let { HifzEntry(ReviewItem(id, LeitnerState(box, day.plusDays(due)), last?.let(day::minusDays)), it, label(it.event), due = due == 0L && last != null) }
+
+    @Test fun memorising() {
+        val home: @Composable () -> Unit = {
+            Shell(TopLevelDestination.MEMORIZE.ordinal) {
+                AdwamExpressiveScreen(title = stringResource(R.string.nav_memorize), actions = { SettingsGearButton({}) }) {
+                    MemorizeHomeContent(MemorizeHomeState(day, listOf(entry("wake_01", 2, 0, 3), entry("morning_15", 3, 4, 3), entry("sleep_06", 5, 21, 9), entry("leave_home_01", 1, 0, null)))) { _, _ -> }
+                }
+            }
+        }
+        val i = ColorTheme.INDIGO
+        all(listOf(
+            Shot("mem-home", i, body = home),
+            Shot("mem-home-dark", i, true, body = home),
+            Shot("mem-listen", i, body = session(Step.LISTEN, Playing.LISTEN, PlaybackState("morning_15", true, 1, 0, 2, speed = .85f))),
+            Shot("mem-build", i, body = session(Step.BUILD, Playing.BUILD, PlaybackState("morning_15", true, 2, 14, 30, speed = .85f))),
+            Shot("mem-recall-1", i, body = session(Step.RECALL, fade = FadeLevel.entries[1])),
+            Shot("mem-recall-2", i, body = session(Step.RECALL, fade = FadeLevel.entries[2])),
+            Shot("mem-recall-dark", i, true, body = session(Step.RECALL, fade = FadeLevel.entries[1])),
+            Shot("mem-check", i, body = session(Step.CHECK, missed = setOf(3, 7))),
+            Shot("mem-rated", i, body = session(Step.CHECK, rated = LeitnerState(2, day.plusDays(3)), with = Rating.EASY)),
+        ))
+    }
+
+    /** The art alone, for the ground behind the phones: the same drawing the app uses on shared images. */
+    @Test fun backgrounds() {
+        listOf(ColorTheme.TEAL to "arch", ColorTheme.TEAL to "ogee", ColorTheme.SAND to "arcade", ColorTheme.MONOCHROME to "ogee", ColorTheme.GREEN to "arch", ColorTheme.ROSE to "star", ColorTheme.CORAL to "striped").plus(MasjidShape.entries.map { ColorTheme.INDIGO to it.name.lowercase() }).forEach { (c, s) ->
+            listOf(false, true).filter { !it || c == ColorTheme.INDIGO }.forEach { dark ->
+                val f = File("/tmp/carousel-cap/art/${c.name.lowercase()}-$s${if (dark) "-dark" else ""}.png"); f.parentFile!!.mkdirs()
+                f.outputStream().use { MasjidArt.render(1200, 1260, MasjidShape.valueOf(s.uppercase()), colorSchemeFor(c, dark = false).primary, true, dark = dark)!!.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+            }
+        }
+    }
+
+    private fun all(shots: List<Shot>) {
+        var i by mutableStateOf(0)
+        Settings.System.putString(ApplicationProvider.getApplicationContext<Context>().contentResolver, Settings.System.TIME_12_24, "24")
+        rule.mainClock.autoAdvance = false
+        rule.setContent {
+            CompositionLocalProvider(LocalFirstSnapshotTimeoutMs provides Long.MAX_VALUE, LocalMasjidArtInFirstFrame provides true, LocalGlassTier provides GlassTier.LENS) {
+                key(i) { AdwamTheme(themeMode = if (shots[i].dark) ThemeMode.DARK else ThemeMode.LIGHT, colorTheme = shots[i].theme) { GlassBackdrop { AsInApp { shots[i].body() } } } }
+            }
+        }
+        shots.forEachIndexed { n, s ->
+            i = n
+            Snapshot.sendApplyNotifications()
+            repeat(3) { rule.mainClock.advanceTimeByFrame() }
+            rule.mainClock.advanceTimeBy(2500)
+            s.scrollTo?.let { rule.onNode(hasScrollAction()).performScrollToIndex(it); rule.mainClock.advanceTimeBy(1500) }
+            rule.waitForIdle()
+            rule.onRoot().captureRoboImage("/tmp/carousel-cap/$lang/${s.name}.png")
+        }
+    }
+}
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "in-rID-w400dp-h860dp-384dpi")
+class ZzCarouselSetsIdTest : ZzCarouselSets("id")
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "en-w400dp-h860dp-384dpi")
+class ZzCarouselSetsEnTest : ZzCarouselSets("en")

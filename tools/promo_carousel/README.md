@@ -22,3 +22,22 @@ are only needed to change a phone or its screen. Run them from the repo root wit
 Alt text for every slide, both languages: `alt-text.md`. Update it when a slide changes.
 
 Copy rules: same terms as the app, no religious text, no claim the app does not back.
+
+## Artwork and memorising sets
+
+Two sets of eight slides, both languages. Look: a colour for each set. Artwork uses each slide's
+own app colour; memorising is all indigo (owner's choice, 24 Dec 2026). Use its own `CAROUSEL_DIR`
+(`shots.json` is overwritten). `pip install bpy` needs about 1.5 GB of free disk.
+
+1. Capture: copy `ZzCarouselSetsTest.kt.txt` to
+   `app/src/test/java/id/haho/muslimdaily/screenshots/ZzCarouselSetsTest.kt`, run
+   `./gradlew :app:testDebugUnitTest --tests '*ZzCarouselSets*' -Proborazzi.test.record=true`
+   (about 1.5 min, output in `/tmp/carousel-cap`), then delete the copy.
+2. `sets_shots.py`: adds the status bar, writes `scr/` and `shots.json`.
+3. `phone.py pose-left pose-right pose-two pose-hang pose-end pose-three`: six body renders shared by
+   every slide and language (about 2 min each).
+4. `phone.py --scr <lang>-<set>-<n>`: the screens of each slide (about 10 s each).
+5. `sets.py`: 2160x2700 PNGs in `$CAROUSEL_DIR/sets/`. It checks text contrast and width.
+
+All words are in `sets.json`; if the renders still exist, a wording change only needs step 5.
+Captions: `captions-sets.md`.
