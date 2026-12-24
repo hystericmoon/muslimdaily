@@ -1,0 +1,24 @@
+[
+ {
+  "version": "1.42.1",
+  "id": [
+   "Pengingat lebih andal: jika satu pengingat gagal dipasang, yang lain tetap terpasang."
+  ],
+  "en": [
+   "Reminders are more reliable: if one can’t be set, the others still are."
+  ]
+ },
+ {
+  "version": "1.42.0",
+  "id": [
+   "Waktu shalat dan angka besar lainnya kini menghitung naik saat halaman dibuka. Jika animasi dimatikan di ponsel Anda, angkanya langsung tampil.",
+   "Jam di daftar shalat kini tersusun lurus.",
+   "Label kecil seperti Sekarang tidak lagi terpotong saat Anda memakai teks besar."
+  ],
+  "en": [
+   "Prayer times and other big numbers now count up when a page opens. If animations are turned off on your phone, they simply appear.",
+   "Times in the prayer list line up neatly.",
+   "Small labels such as Now are no longer cut off when you use large text."
+  ]
+ }
+]
