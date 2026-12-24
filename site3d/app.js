@@ -17,6 +17,12 @@ $$('main > section').slice(1, -1).forEach((x) => {
   $('#each dl').append(d);
 });
 
+// a screen button's label moves into a span, so changing the language leaves its progress ring alone
+$$('.opt[data-key]').forEach((b) => {
+  const s = document.createElement('span'); s.dataset.en = b.dataset.en; b.removeAttribute('data-en'); s.append(...b.childNodes);
+  b.append(s); b.insertAdjacentHTML('beforeend', '<svg class="ring" aria-hidden="true"><rect pathLength="1"/></svg>');
+});
+
 /* ---------- language: Indonesian is in the page, English in data-en ---------- */
 const texts = $$('[data-en]').map((el) => [el, el.innerHTML, el.dataset.en]);
 const labels = $$('[data-en-label]').map((el) => [el, el.getAttribute('aria-label'), el.dataset.enLabel]);
