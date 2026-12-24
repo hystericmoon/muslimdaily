@@ -7,6 +7,8 @@ Finished files only; the source is on `main`. This orphan branch is never merged
   narration was made with an AI voice. Source: `tools/promo_film/`.
 - `carousel-features/`: 8 slides in Indonesian and 8 in English, 2160x2700 PNG. Source: `tools/promo_carousel/`.
 - `captions.md`: the story post for LinkedIn (English) and Instagram (Indonesian), with the lines to swap for the film.
+- `website-concept/`: Blender frames for the planned 3D website (24 Dec 2026, drafts, no direction chosen yet) and, in
+  `screens/`, the app screens they use. Source: `tools/site3d/`.
 - `films/stills/`: contact sheets of the six films.
 
 The Oct and Nov 2026 set (`images/`, `videos/`, `carousels/`) was removed on 24 Dec 2026 because it showed the old
