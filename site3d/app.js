@@ -2,7 +2,7 @@
 // and where scroll and pointer go. three.js (scene.js) is only fetched when the live scene will really be shown.
 import { paint, ready, fill, steps } from './phone.js';
 const root = document.documentElement, $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
-const view = $('#view'), liveBtn = $('#live'), langBtn = $('#lang');
+const view = $('#view'), langBtn = $('#lang');
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const sideMq = matchMedia('(min-width: 768px) and (min-aspect-ratio: 1/1)');
@@ -119,14 +119,9 @@ const canLive = (() => {
   try { const c = document.createElement('canvas'), g = c.getContext('webgl2', { failIfMajorPerformanceCaveat: !window.ADWAM_TEST }); if (!g) return false; g.getExtension('WEBGL_lose_context')?.loseContext(); return true; } catch { return false; }
 })();
 const weak = () => navigator.connection?.saveData || (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
-function wantLive() {
-  const said = store.get('adwam-3d');
-  if (!canLive) return false;
-  if (said) return said === 'on';
-  return !calm.matches && !weak();
-}
+const wantLive = () => canLive && !calm.matches && !weak();
 function showLive(on) {
-  root.classList.toggle('live', on); liveBtn.setAttribute('aria-pressed', on);
+  root.classList.toggle('live', on);
   if (!on) { root.classList.remove('sharp'); setStill(); }
 }
 async function start() {
@@ -148,27 +143,24 @@ async function start() {
   finally { starting = false; }
 }
 function stop() { if (scene) { scene.destroy(); scene = null; } showLive(false); put(now); }
-liveBtn.addEventListener('click', () => {
-  const on = liveBtn.getAttribute('aria-pressed') !== 'true';
-  store.set('adwam-3d', on ? 'on' : 'off'); on ? start() : stop();
-});
-calm.addEventListener('change', () => { store.set('adwam-3d', ''); wantLive() ? start() : stop(); });
+calm.addEventListener('change', () => { wantLive() ? start() : stop(); });
 
 /* ---------- size, scroll, pointer ---------- */
 const links = $$('#day a'), bar = $('#day');
 let W = 0, H = 0, tops = [], holds = [];
 function size() {
+  const same = W === view.clientWidth && H === view.clientHeight;
   W = view.clientWidth; H = view.clientHeight; const ih = innerHeight, side = sideMq.matches;
   // the part of the window that each stop's text leaves for the phone
   const free = panels.map((p, k) => {
     const h = p.offsetHeight, w = p.offsetWidth;
-    if (!side) { const f = Math.max(150, ih - h - 84 - 64); return { cx: W / 2, cy: 64 + f / 2, w: W, h: f }; }
+    if (!side) { const f = Math.max(150, ih - h - 72 - 64); return { cx: W / 2, cy: 64 + f / 2, w: W, h: f }; }
     const x0 = k % 2 ? 0 : w + 32, fw = W - w - 32; return { cx: x0 + fw / 2, cy: ih / 2, w: fw, h: ih };
   });
   free.forEach((f, k) => { stops[k].style.setProperty('--cx', f.cx + 'px'); });
   const f = free[now]; flat.style.cssText += `;--cx:${f.cx}px;--cy:${f.cy}px;--fw:${f.w}px`;
   view.free = free; tops = stops.map((x) => x.offsetTop); holds = stops.map((x) => Math.max(1, x.offsetHeight - ih));
-  scene?.resize(W, H, side, free);
+  if (same && scene?.fits(W, H)) scene.room(free); else scene?.resize(W, H, side, free);
 }
 // With very large text a panel can be taller than the window: then the page flows normally.
 function fit() {
@@ -195,7 +187,13 @@ function onScroll() {
 }
 addEventListener('scroll', onScroll, { passive: true });
 let sized; const again = () => { fit(); size(); onScroll(); };
-addEventListener('resize', () => { clearTimeout(sized); sized = setTimeout(() => { if (view.clientWidth !== W || view.clientHeight !== H || sized) again(); }, 80); });
+let seen = innerHeight, seenW = innerWidth;
+addEventListener('resize', () => {
+  // an address bar came or went: the text glides to its new place instead of jumping
+  const by = innerHeight - seen, bar = innerWidth === seenW && Math.abs(by) < 160; seen = innerHeight; seenW = innerWidth;
+  if (by && bar && !sideMq.matches && !calm.matches && !root.classList.contains('tall')) panels[now].animate([{ translate: `0 ${-by}px` }, { translate: '0 0' }], { duration: 220, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+  clearTimeout(sized); sized = setTimeout(again, 80);
+});
 const settle = (k, smooth) => scrollTo({ top: tops[k] + (k ? 2 : 0), behavior: smooth && !calm.matches ? 'smooth' : 'instant' });
 links.concat($('.brand'), $('.skip')).forEach((a) => a.addEventListener('click', (e) => {
   const k = stops.findIndex((x) => '#' + x.id === a.hash); if (k < 0) return;
@@ -237,7 +235,6 @@ function news() {
 fetch('whatsnew.json').then((r) => r.json()).then((r) => { notes = r; news(); }).catch(() => {});
 
 /* ---------- go ---------- */
-liveBtn.hidden = !canLive;
 if (store.get('adwam-lang') === 'en') setLang('en'); else { sayAll(); fit(); size(); }
 langBtn.addEventListener('click', () => { const l = lang === 'id' ? 'en' : 'id'; store.set('adwam-lang', l); setLang(l); });
 document.fonts?.ready.then(again);

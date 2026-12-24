@@ -40,17 +40,14 @@ header > * { pointer-events: auto; }
 .chip svg { width: 30px; height: 20px; overflow: visible; }
 [data-time="3"] .chip { --mark: #81d5ce; }
 #mark path:first-child { fill: var(--mark, #1f5f5b); }
-#live i { width: 28px; height: 16px; border-radius: 8px; border: 2px solid currentColor; position: relative; }
-#live i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 8px; height: 8px; border-radius: 50%; background: currentColor; transition: transform .2s; }
-#live[aria-pressed="true"] i { background: currentColor; }
-#live[aria-pressed="true"] i::after { background: rgb(var(--p)); transform: translateX(12px); }
 
 /* Each stop is held in place for half a screen, then moves on with the page. */
 main { position: relative; z-index: 1; pointer-events: none; }
 section { height: 190vh; height: 190lvh; }
 #mulai { height: 130vh; height: 130lvh; }
 section:last-of-type { height: 130vh; height: 130svh; }
-.hold { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: flex-end; padding: 80px 12px calc(84px + env(safe-area-inset-bottom)); }
+/* dvh: the text keeps its place above the day line when a phone's address bar slides away. */
+.hold { position: sticky; top: 0; height: 100vh; height: 100dvh; display: flex; align-items: flex-end; padding: 80px 12px calc(84px + env(safe-area-inset-bottom)); }
 .panel { pointer-events: auto; width: 100%; padding: 20px 20px 18px; border-radius: 28px; }
 h1, h2 { margin: 0; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; text-wrap: balance; font-size: clamp(1.625rem, 1.1rem + 2.3vw, 3.25rem); }
 .panel p { margin: 10px 0 0; color: var(--s); max-width: 34rem; }
@@ -140,6 +137,26 @@ dd { margin: 4px 0 0; }
   .go { display: inline-flex; margin-top: 28px; }
   .more { display: inline-flex; margin: 0 0 0 20px; }
   #day { left: 50%; right: auto; width: 26rem; margin-left: -13rem; bottom: 20px; }
+}
+/* Upright phones: a low card, so the scene stays in view. */
+@media (max-width: 767px) and (max-aspect-ratio: 1/1) {
+  .hold { padding: 72px 8px calc(72px + env(safe-area-inset-bottom)); }
+  .panel { padding: 16px 16px 14px; border-radius: 26px; }
+  h1, h2 { font-size: 1.4375rem; }
+  .panel p { margin-top: 6px; font-size: .9375rem; line-height: 1.4; }
+  .go { margin-top: 12px; min-height: 48px; }
+  small { margin-top: 8px; }
+  .more { margin: 0 0 -8px; }
+  .opts:not(.mode .opts) { flex-wrap: nowrap; gap: 6px; margin: 4px -16px -6px; padding: 6px 16px; overflow-x: auto; scrollbar-width: none; }
+  .opt { flex: none; padding: 0 14px; }
+  .ctl { min-height: 48px; margin-top: 6px; }
+  .sws { margin: 0 -16px; padding: 4px 9px 0; }
+  .mode { flex-wrap: nowrap; gap: 8px; margin-top: 4px; }
+  .mode output { flex: 1 1 0; min-width: 0; line-height: 1.25; }
+  .mode .opts { gap: 6px; }
+  #day { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 56px; border-radius: 28px; }
+  #day a { min-height: 56px; padding-bottom: 9px; }
+  .line { top: 16px; }
 }
 /* Short windows (a phone on its side): let the text take the height it needs. */
 @media (max-height: 560px) and (min-aspect-ratio: 1/1) {
