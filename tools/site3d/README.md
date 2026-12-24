@@ -24,6 +24,12 @@ steps, what's new, the rest of the features, credits, and the privacy policy on 
   its own shader that bends the picture behind it. At a stop the phone is placed in the part of the window the text
   leaves free (`pose`); between stops it steps back, turns and banks while the next screen wipes across. It draws only
   while something moves, and steps down through three quality levels, then to stills, when frames are slow.
+- `worlds.js` (owner chose all five ideas, 24 Dec), fetched after the first view: the masjid of ribbed glass inside the
+  phone (opening to stop 1, the screen shows the same view you land in), the ring of 33 beads (dhikr), the gallery where
+  the slider moves the sun (widgets; starts at the visitor's own time), the corridor that parts and closes in the chosen
+  colour and masjid shape (colours), the courtyard at night (install). `route` in `scene.js` decides which place is behind
+  the phone; between places an arch opens at the far door. If the file fails to load, the paper corridor carries on alone.
+  Fewer arches and no floor reflection at level 0. No reward at 33 beads: the ring is a plain count.
 - Stills show for reduced motion, no WebGL 2, data saver, 2 GB memory or 2 cores or less, or a lost graphics context. There is no
   switch (owner, 24 Dec); nothing moves by itself, only on scroll, touch or a tap. Then a flat phone stands in the still corridor and every control still works. The
   language is remembered.
@@ -39,12 +45,12 @@ Scripts, run from the repo root (`shots.js`, `check.js` and `try.js` need Playwr
 | --- | --- |
 | Bake the light for one time (`fajr`, `day`, `maghrib`, `isha`) | `python tools/site3d/bake.py <time> <samples> <out folder>/` |
 | Pack the bakes into `site3d/light/` | `python tools/site3d/pack.py <bake folder>` |
-| Rebuild three.js after `scene.js` uses a new part of it | `sh tools/site3d/vendor_three.sh` |
+| Rebuild three.js after `scene.js` or `worlds.js` uses a new part of it | `sh tools/site3d/vendor_three.sh` |
 | Cut the app screens into `site3d/screens/` (needs the film's recordings and the 16 colours) | `python3 tools/site3d/screens.py` |
 | Capture the 16 colours with the six masjid shapes (384 shots, about 0.5 GB in `/tmp/site3d-cap`; a full disk breaks it) | copy `ZzSiteThemesTest.kt.txt` to `app/src/test/java/id/haho/muslimdaily/screenshots/ZzSiteThemesTest.kt`, record it, delete the copy |
 | Refresh what's new and the privacy page (every release) | `python3 tools/site3d/build_pages.py` |
 | Redo the stills, after any change to the look | `node tools/site3d/shots.js stills` |
-| Screenshots | `node tools/site3d/shots.js look <folder> p,l,t,w,s,x 0,1,1.5,2 id` (1.5 is halfway to stop 2) |
+| Screenshots | `node tools/site3d/shots.js look <folder> p,l,t,w,s,x 0,1,1.5,2 id` (1.5 is halfway to stop 2); `TAP`, `F`, `SUN` press a button, stop a colour change halfway, move the sun |
 | Contrast, targets, keyboard, 200% text | `node tools/site3d/check.js` |
 | Behaviour: scroll, touch, switches, fallbacks | `node tools/site3d/try.js` |
 
@@ -65,4 +71,4 @@ Scripts, run from the repo root (`shots.js`, `check.js` and `try.js` need Playwr
 - Text is HTML at WCAG AA, 48 px targets, keyboard; the camera follows the scroll only. Religious text only inside
   real app screens, whole, with its source. No figures, no music.
 - Indonesian first with an English switch. The APK stays on GitHub; the current `site/` stays until approval.
-- Order: opening scene live on a test link, then all scenes (both done), then real phones, then launch on Vercel.
+- Order: opening scene live on a test link, then all scenes (both done), then real phones (the five worlds too), then launch on Vercel.
