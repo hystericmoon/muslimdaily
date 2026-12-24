@@ -5,6 +5,14 @@ items and facts that took time to find. Moved here verbatim on 3 Nov 2026 to kee
 short. Read a section when a task touches it (search by row id, PR number or tool name);
 don't read it end to end at session start. Newest first within each section.
 
+## Moved from handover, 24 Dec
+
+- **Promo film, carousel look** (owner approved 23 Dec): 3D phones, arch artwork, real glass; vertical, square and widescreen in Indonesian and English. Replaces every earlier film. **All six done, 24 Dec (WIB)** (#483), stored in `films/` on `promo-assets` (public); the owner has not commented on them yet. Not in git: re-render with `tools/promo_film/README.md`. three.js (MIT) draws the phone; it is not committed. The owner posts with `tools/promo_film/captions.md`; captions keep "Narasi dibuat dengan suara AI".
+  - The source line under the Eid takbir (`eid_01`) stays Indonesian in the English film (owner agreed, 23 Dec).
+- **Feature carousel**: 8 slides, Indonesian and English, 3D phones, on the canvas https://claude.ai/artifact/KWTNEsGBh6LTeMgC9z1KN2 (23 Dec); the owner posts; the 16 PNGs are in `carousel-features/` on `promo-assets`. Scripts: `tools/promo_carousel/README.md`; alt text to paste per slide: `alt-text.md` there.
+- **1.42.1 is the latest release** (versionCode 89): one refused alarm or a damaged silence state no longer stops the reminders after it (#493, `ReminderFailureTest`). 1.42.0 (#492): numbers count up, labels fit 200% text (#491). 1.41.0 (#489): motion on every page (#487), stability fixes and a new startup profile (#488). None since 1.40.0 is checked on the owner's phone yet.
+2. Films: the last English "Adwam" sounded like "Adwan" (owner, 24 Dec); fixed with the clearer take from the first line, new English films on `promo-assets`; the owner accepted them as they are (24 Dec), so do not raise the word again. Sound only: `mix.py`, then swap the audio; picture: README.
+
 ## Moved from handover, 23 Dec
 
 State as of 1.39.0, verbatim; `docs/handover.md` wins where they differ.
