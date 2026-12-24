@@ -7,21 +7,21 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 24 Dec 2026 WIB (3D website: phones without cards, scrolling plays the screens, live, #503).
+Last updated: 24 Dec 2026 WIB (3D website: phone version live, #503; speed-up and carousel plan wait for the owner).
 
 ## In flight
 
-- **3D website**: live at https://adwam-haho.vercel.app (Vercel, the owner's account, root directory `site3d`; every merge to `main` updates it), hidden from search with `noindex` until the owner says launch. Ten stops, plus install, what's new, credits and privacy. All five wilder ideas went live on 24 Dec (#501, `site3d/worlds.js`): dive into the phone, beads that count, a sun you can move, the corridor in your colour and masjid shape, the night courtyard. Checked live in the cloud with no errors; smoothness on a real phone is not measured. `site/` (github.io) stays as it is until launch. No 3D on/off button (owner). `adwam.vercel.app` is someone else's app. How it works, scripts, decisions: `tools/site3d/README.md`. History: "3D website, 24 Dec".
+- **3D website**: live at https://adwam-haho.vercel.app (Vercel, the owner's account, root directory `site3d`; every merge to `main` updates it), hidden from search with `noindex` until the owner says launch; `site/` (github.io) stays until then. No 3D on/off button (owner). The owner finds it "very smooth" on a Samsung A55 (#503). `adwam.vercel.app` is someone else's app. How it works, scripts, decisions: `tools/site3d/README.md`. History: "3D website, 24 Dec".
 - **1.42.1 is the latest release** (versionCode 89, #494): one failing reminder no longer stops the next (#493). 1.42.0: numbers count up (#491). 1.41.0: motion on every page (#487, #488). None since 1.40.0 is checked on the owner's phone yet.
-- **Motion "Numbers arrive" (owner chose B, 24 Dec)**: on every tab change and page opening, cards rise in order and numbers count up from 0 (owner, 24 Dec; replaced the sliding digits of 1.41.0); Back shows everything at once. Code: `design/.../glass/Arrival.kt`; rules and preview: the `motion` skill.
 - **Release check (owner asked, 24 Dec)**: results in history, "Release check, 24 Dec". Open: scrolling and battery on a real phone, a TalkBack pass; the owner turns on secret scanning, push protection and Dependabot alerts in the repository's security settings (blocked from the cloud).
-- **Update notification** (owner chose A, 23 Dec): a background check must not reset the 20 h in-app check. Details: history, "Moved from handover, 24 Dec".
 - **Promo**: six films and 16 carousel slides, done and on `promo-assets` (public); the owner posts them. Captions `tools/promo_film/captions.md` (keep "Narasi dibuat dengan suara AI"), alt text `tools/promo_carousel/alt-text.md`, how to re-render: the READMEs there. Details: history, "Moved from handover, 24 Dec".
 - **Rules that stay**: Ramadan (1 Ramadan is 8 Feb 2027 by the app's calculation; dates are labelled estimates) and the masjid art: history, "Ramadan 1.34.2 to 1.37.0", "Masjid art" and "Moved from handover, 23 Dec". Widgets: "Sekarang" is `TodayStateBuilder`'s `data.current`, never a second rule. minSdk stays 26; do not shrink audio; TalkBack low priority. The assistant checks audio itself. Glass is done (owner); no more tuning unless asked. Next free screenshot number: check `RoutineScreenshotTest`.
 
 ## Next work
 
-0. 3D website (Opus): #503 is live (24 Dec): upright phones have no cards, scrolling plays every screen on phone and desktop, each frame is drawn once instead of twice. The owner tried it on a Samsung A55: "very smooth and it feels lighter". Offered next, waiting for a yes: do not draw the part of the hall, gallery and courtyard the phone hides (no visual change; those places are about 41, 52 and 60% of a frame at their stops, cloud software renderer). Only if weak phones struggle: bake those places in Blender. Test page: https://claude.ai/artifact/UYrkfx8f74VHEwYEevA9RR. On "launch": drop `noindex` in `index.html` and `privasi.html`, then forward github.io. three.js is on the site only, not in the app.
+0. Website speed-up (Opus): built and tested, NOT live; the owner has not answered yet. It is `tools/site3d/speed-up.patch` (scene.js does not colour what the phone hides). Same picture in 25 views (the desktop night courtyard was not compared, the shot timed out); about 16% less drawing time in the gallery, 5% in the hall, nothing measurable elsewhere (cloud software renderer, no real phone). `check.js` and `try.js` pass. The owner tries it on the test page, which already has it: https://claude.ai/artifact/UYrkfx8f74VHEwYEevA9RR. On a yes: `git apply tools/site3d/speed-up.patch`, delete the patch, run both checks, PR, merge (merging updates the live site). On a no: delete the patch. Later, only if weak phones struggle: bake those places in Blender.
+   On "launch": drop `noindex` in `index.html` and `privasi.html`, then forward github.io.
+   **Carousel sets** (owner asked for a plan first, 24 Dec; Sonnet can build): eight sets of eight slides, one topic each. Plan page (private): https://claude.ai/artifact/7SVd7Gei2e4qm9NqfrsQkk, with storyboards for artwork and memorising, outlines for prayer times, dhikr, widgets, Ramadan, qibla and mosques, duas. Waiting for the owner: the look (A a colour per set, recommended; B white like the first carousel; C the website's 3D places) and a yes to build artwork and memorising first. Proposed: one set a week from 31 Dec, Ramadan on 28 Jan. Nothing is built. New captures needed in each set's colour; `Hafalan saya` and `Susun` need a real dua from the app (the plan shows test text). How to render: `tools/promo_carousel/README.md`.
 1. 1.42.1 phone check by the owner: how the motion and the count-up feel (shorter if a half-counted time gets in the way), scrolling, battery over a day; from 1.40.0 the switch in App updates and a shared dua image in English.
 2. Website screenshots in Indonesian: the owner runs `tools/site/capture_phone.py --package id.haho.adwam.debug` with the phone in Indonesian and sends the zip; then `tools/site/build_shots.py`, Indonesian alt text, burgundy dark dzikir banner (Sonnet).
 3. Small: remove `HandoverProvider` after the migration window. Idea: a simple sheet for adding duas (checks stay with Opus).
@@ -32,7 +32,6 @@ Last updated: 24 Dec 2026 WIB (3D website: phones without cards, scrolling plays
 - 1.25.0 phone check: no feedback yet; ask once more.
 - Old promo campaign (34 posts): ended, it shows the old app; media removed from `promo-assets` 24 Dec (owner). The Notion calendar still lists it with dead links: offer to mark those posts "Don't post".
 - IslamHouse licence: reply recorded (`docs/islamhouse-licence-request.md`), credits done.
-- Oppo user's widget feedback via Diagnostics (1.5.0): no reply recorded.
 - Play release on hold (no budget, 1 Nov): "Needs doing" in `docs/play-store.md`. Empty `source_1_no` (5 rows) and widget QA left (5.4c, 5.4 legacy, a third-party launcher): history, "Closed open-work items".
 
 Not to do: the Wear OS app (owner, 31 Oct); an iPhone/iPad version (owner, 22 Dec, after hearing the cost and limits); deleting count notes inside duas (after_salah_01/04, sleep_08, fear_05, news_05).
@@ -44,7 +43,7 @@ Not to do: the Wear OS app (owner, 31 Oct); an iPhone/iPad version (owner, 22 De
 - Work on Adwam only (owner, 31 Oct). Clearing routine: the `session-clear` skill. CI details (#350): history.
 - **Orchestration (owner, 12 Dec)**: the main session only plans, briefs, reviews, merges and reports; Sonnet and Haiku sub-agents execute; Opus steps in only for a bug Sonnet can't solve.
 - **Screenshots**: CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR (`115-whats-new-font200` sometimes records blank, 9 KB: restore the old one). Push nothing to the branch while CI runs (pull first).
-- Last session: cloud, 18 to 24 Dec (session_01W2ZFMsFLyhveJYKUstp4CY): releases 1.34.2 to 1.42.1, the promo film, the masjid art, the widgets, the 3D website; #449 to #501. Older: history, "Sessions (archive)".
+- Last session: cloud, 18 to 24 Dec (session_01W2ZFMsFLyhveJYKUstp4CY): releases 1.34.2 to 1.42.1, the promo film, the masjid art, the widgets, the 3D website; #449 to #505. Older: history, "Sessions (archive)".
 
 ## Session setup (cloud)
 
