@@ -28,6 +28,8 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
@@ -133,11 +135,10 @@ fun ArrivingText(
     style: TextStyle = LocalTextStyle.current,
     fontWeight: FontWeight? = null,
 ) {
-    // Digits of one width: they don't touch while counting, and times in a list line up.
-    val even = style.copy(fontFeatureSettings = "tnum")
+    val even = remember(text) { evenDigits(text) }
     val arrival = joinArrival()
     if (arrival == null) {
-        Text(text, modifier, color = color, style = even, fontWeight = fontWeight)
+        Text(even, modifier, color = color, style = style, fontWeight = fontWeight)
         return
     }
     val startAt = remember(arrival) { Motion.enterDelayMillis(arrival.lastIndex) + Motion.COUNT_START_MILLIS }
@@ -150,10 +151,10 @@ fun ArrivingText(
     val measurer = rememberTextMeasurer()
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val glyphs = remember(layout?.layoutInput?.style) {
-        layout?.let { l -> ('0'..'9').map { measurer.measure(it.toString(), l.layoutInput.style) } }
+        layout?.let { l -> ('0'..'9').map { measurer.measure(evenDigits(it.toString()), l.layoutInput.style) } }
     }
     Text(
-        text,
+        even,
         modifier.drawWithContent {
             val p = progress.value
             val result = layout
@@ -175,7 +176,7 @@ fun ArrivingText(
             }
         },
         color = color,
-        style = even,
+        style = style,
         fontWeight = fontWeight,
         onTextLayout = { layout = it },
     )
@@ -184,6 +185,15 @@ fun ArrivingText(
 private fun isDigit(c: Char) = c in '0'..'9'
 
 private val number = Regex("[0-9]+")
+private val tabular = SpanStyle(fontFeatureSettings = "tnum")
+
+/**
+ * Digits of one width: they don't touch while counting, and times in a list line up. Only the digits:
+ * the font would also widen the spaces and dots, and a sentence would wrap sooner.
+ */
+internal fun evenDigits(text: String): AnnotatedString =
+    AnnotatedString(text, number.findAll(text).map { AnnotatedString.Range(tabular, it.range.first, it.range.last + 1) }.toList())
+
 private val clock = Regex("[0-9]{1,2}[.:][0-9]{2}")
 
 /**

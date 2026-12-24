@@ -21,4 +21,10 @@ class CountedTextTest {
         assertEquals("Subuh", countedText("Subuh", 0f))
         assertEquals("99999999999", countedText("99999999999", 0.5f))
     }
+
+    @Test fun `only the digits get one width, not the spaces and words`() {
+        val spans = evenDigits("2 occasions · 14 duas").spanStyles
+        assertEquals(listOf(0 to 1, 14 to 16), spans.map { it.start to it.end })
+        assertEquals(setOf("tnum"), spans.map { it.item.fontFeatureSettings }.toSet())
+    }
 }
