@@ -7,13 +7,13 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 24 Dec 2026 WIB (motion built, release check started).
+Last updated: 24 Dec 2026 WIB (1.41.0 released).
 
 ## In flight
 
-- **1.40.0 is the latest release** (versionCode 86, #480): update notification, chosen translation in shared images and the routine editor. The first notification users can get is for the version after it. Not yet checked on the owner's phone.
-- **Motion "Numbers arrive" (owner chose B, 24 Dec)**: on every tab change and page opening, cards rise in order and times slide in digit by digit; Back shows everything at once. Code: `design/.../glass/Arrival.kt`; rules and preview: the `motion` skill. Merged (#487), not released yet: propose 1.41.0.
-- **Release check (owner asked, 24 Dec)**: security, speed, size, stability, before going public. Security: updater, permissions, exported parts, release signing and libraries (OSV; only Guava GHSA-xxph-c9ww-hj94, Java deserialization, unused here) need no change. Size: 39 MB, 31 of it audio. Fixed in the "Stability" PR: a failed reminder stopping the next ones, a damaged settings file (resets to defaults), unusable backup values, settings buttons without a fallback. Baseline profile regenerated for the motion (union with the old one). Open: scrolling and battery on a real phone; the owner turns on secret scanning, push protection and Dependabot alerts (blocked from the cloud).
+- **1.41.0 is the latest release** (versionCode 87, #489): motion on every page (#487), stability fixes and a new startup profile (#488). Users of 1.40.0 get their first update notification with it. Neither version is checked on the owner's phone yet.
+- **Motion "Numbers arrive" (owner chose B, 24 Dec)**: on every tab change and page opening, cards rise in order and times slide in digit by digit; Back shows everything at once. Code: `design/.../glass/Arrival.kt`; rules and preview: the `motion` skill.
+- **Release check (owner asked, 24 Dec)**: results in history, "Release check, 24 Dec". Open: scrolling and battery on a real phone, a test for a failing reminder, a TalkBack pass; the owner turns on secret scanning, push protection and Dependabot alerts in the repository's security settings (blocked from the cloud).
 - **Update notification (owner chose A for all, 23 Dec)**: silent, one tap to the update page; once per version; own switch under "Periksa otomatis", on by default. A background check must not reset the 20 h in-app check. Code: `app/.../update/`, `Notifier.kt`.
 - **Promo film, carousel look** (owner approved 23 Dec): 3D phones, arch artwork, real glass; vertical, square and widescreen in Indonesian and English. Replaces every earlier film. **All six done, 24 Dec (WIB)** (#483), stored in `films/` on `promo-assets` (public); the owner has not commented on them yet. Not in git: re-render with `tools/promo_film/README.md`. three.js (MIT) draws the phone; it is not committed. The owner posts with `tools/promo_film/captions.md`; captions keep "Narasi dibuat dengan suara AI".
   - The source line under the Eid takbir (`eid_01`) stays Indonesian in the English film (owner agreed, 23 Dec).
@@ -22,7 +22,7 @@ Last updated: 24 Dec 2026 WIB (motion built, release check started).
 
 ## Next work
 
-1. 1.40.0 phone check by the owner: the switch in App updates, a shared dua image in English.
+1. 1.41.0 phone check by the owner: how the motion feels, scrolling, battery over a day; from 1.40.0 the switch in App updates and a shared dua image in English.
 2. Films: the last English "Adwam" sounded like "Adwan" (owner, 24 Dec); fixed with the clearer take from the first line, new English films on `promo-assets`; the owner accepted them as they are (24 Dec), so do not raise the word again. Sound only: `mix.py`, then swap the audio; picture: README.
 3. Website screenshots in Indonesian: the owner runs `tools/site/capture_phone.py --package id.haho.adwam.debug` with the phone in Indonesian and sends the zip; then `tools/site/build_shots.py`, Indonesian alt text, burgundy dark dzikir banner (Sonnet).
 4. Small: remove `HandoverProvider` after the migration window. Idea: a simple sheet for adding duas (checks stay with Opus).
@@ -45,7 +45,7 @@ Not to do: the Wear OS app (owner, 31 Oct); an iPhone/iPad version (owner, 22 De
 - Work on Adwam only (owner, 31 Oct). Clearing routine: the `session-clear` skill. CI details (#350): history.
 - **Orchestration (owner, 12 Dec)**: the main session only plans, briefs, reviews, merges and reports; Sonnet and Haiku sub-agents execute; Opus steps in only for a bug Sonnet can't solve.
 - **Screenshots**: CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR (`115-whats-new-font200` sometimes records blank, 9 KB: restore the old one). Push nothing to the branch while CI runs (pull first).
-- Last session: cloud, 18 to 24 Dec (session_01W2ZFMsFLyhveJYKUstp4CY): releases 1.34.2, 1.37.0, 1.38.0, 1.39.0 and 1.40.0, #449 to #483, the promo film, the masjid art, the widgets. Before: cloud, 18 Dec: #436-#442 and release 1.34.1;  local Mac, 17-18 Dec, #423-#434 and 1.34.0. Older: history, "Sessions (archive)".
+- Last session: cloud, 18 to 24 Dec (session_01W2ZFMsFLyhveJYKUstp4CY): releases 1.34.2, 1.37.0, 1.38.0, 1.39.0, 1.40.0 and 1.41.0, #449 to #489, the promo film, the masjid art, the widgets. Before: cloud, 18 Dec: #436-#442 and release 1.34.1;  local Mac, 17-18 Dec, #423-#434 and 1.34.0. Older: history, "Sessions (archive)".
 
 ## Session setup (cloud)
 
