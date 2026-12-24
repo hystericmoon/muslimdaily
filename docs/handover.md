@@ -7,7 +7,7 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 24 Dec 2026 WIB (3D website: phones without cards, scrolling plays the screens; waits for the owner's test).
+Last updated: 24 Dec 2026 WIB (3D website: phones without cards, scrolling plays the screens, live, #503).
 
 ## In flight
 
@@ -21,7 +21,7 @@ Last updated: 24 Dec 2026 WIB (3D website: phones without cards, scrolling plays
 
 ## Next work
 
-0. 3D website (Opus): the owner tried it on a Samsung A55 and found it far from desktop. Decided 24 Dec: upright phones lose the cards (whole phone first, then the camera moves in), scrolling plays every screen on phone and desktop, desktop keeps its cards, and each frame is drawn once instead of twice. Built on branch `claude/notion-promo-batch-1-o2p0c4`, on the test page https://claude.ai/artifact/UYrkfx8f74VHEwYEevA9RR. **Do not merge before the owner has tried it on the A55 and said yes** (a merge updates the live site). Still unknown: whether the A55 ran live 3D (beads around the phone at the dhikr stop) or stills. Mockups: https://claude.ai/artifact/U9UXuZ5YdLv3q9Df9DYuEP (no cards), https://claude.ai/artifact/FZExsyLXs5Mg5b8iMRWwJ3 (scrolling). On "launch": drop `noindex` in `index.html` and `privasi.html`, then forward github.io. three.js is on the site only, not in the app.
+0. 3D website (Opus): #503 is live (24 Dec): upright phones have no cards, scrolling plays every screen on phone and desktop, each frame is drawn once instead of twice. The owner tried it on a Samsung A55: "very smooth and it feels lighter". Offered next, waiting for a yes: do not draw the part of the hall, gallery and courtyard the phone hides (no visual change; those places are about 41, 52 and 60% of a frame at their stops, cloud software renderer). Only if weak phones struggle: bake those places in Blender. Test page: https://claude.ai/artifact/UYrkfx8f74VHEwYEevA9RR. On "launch": drop `noindex` in `index.html` and `privasi.html`, then forward github.io. three.js is on the site only, not in the app.
 1. 1.42.1 phone check by the owner: how the motion and the count-up feel (shorter if a half-counted time gets in the way), scrolling, battery over a day; from 1.40.0 the switch in App updates and a shared dua image in English.
 2. Website screenshots in Indonesian: the owner runs `tools/site/capture_phone.py --package id.haho.adwam.debug` with the phone in Indonesian and sends the zip; then `tools/site/build_shots.py`, Indonesian alt text, burgundy dark dzikir banner (Sonnet).
 3. Small: remove `HandoverProvider` after the migration window. Idea: a simple sheet for adding duas (checks stay with Opus).
