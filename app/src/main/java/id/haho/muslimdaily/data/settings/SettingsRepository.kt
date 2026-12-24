@@ -36,9 +36,11 @@ import javax.inject.Singleton
  * the app at every start. It starts again from the defaults instead; duas, notes and progress live in
  * user.db and are untouched. A readable file is never replaced.
  */
+internal val resetDamagedSettings = ReplaceFileCorruptionHandler { emptyPreferences() }
+
 private val Context.settingsStore: DataStore<Preferences> by preferencesDataStore(
     name = "settings",
-    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+    corruptionHandler = resetDamagedSettings,
 )
 
 @Singleton
