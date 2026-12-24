@@ -2,17 +2,18 @@
 
 /* Each time of day has its own paper: --p panel, --i ink, --s softer ink. All pairs are 7:1 or more,
    and stay above 4.5:1 at the panel's 88% opacity over any picture (tools/site3d/check.js). */
-:root, #subuh, [data-time="0"] .chip, [data-time="0"] #day { --p: 238 243 252; --i: #13233f; --s: #33456a; --wall: #5f79b0; }
-#siang, [data-time="1"] .chip, [data-time="1"] #day { --p: 250 253 252; --i: #0d3431; --s: #2e514e; }
-#petang, [data-time="2"] .chip, [data-time="2"] #day { --p: 255 243 238; --i: #471525; --s: #6a3341; }
-#malam, [data-time="3"] .chip, [data-time="3"] #day { --p: 11 35 48; --i: #eaf4f7; --s: #bdd2da; }
+:root, [data-t="0"], [data-time="0"] .chip, [data-time="0"] #day { --p: 238 243 252; --i: #13233f; --s: #33456a; --wall: #5f79b0; }
+[data-t="1"], [data-time="1"] .chip, [data-time="1"] #day { --p: 250 253 252; --i: #0d3431; --s: #2e514e; }
+[data-t="2"], [data-time="2"] .chip, [data-time="2"] #day { --p: 255 243 238; --i: #471525; --s: #6a3341; }
+[data-t="3"], [data-time="3"] .chip, [data-time="3"] #day { --p: 11 35 48; --i: #eaf4f7; --s: #bdd2da; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: var(--wall); }
 body { margin: 0; color: var(--i); font: 500 1rem/1.5 "Plus Jakarta Sans", system-ui, sans-serif; overflow-x: clip; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
-#view { position: fixed; inset: 0; height: 100lvh; overflow: hidden; }
+#view { position: fixed; inset: 0; height: 100lvh; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+#view:active { cursor: grabbing; }
 #view > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 .still { opacity: 0; transition: opacity .5s; }
 .still.on { opacity: 1; }
@@ -46,8 +47,9 @@ header > * { pointer-events: auto; }
 
 /* Each stop is held in place for half a screen, then moves on with the page. */
 main { position: relative; z-index: 1; pointer-events: none; }
-section { height: 150vh; height: 150lvh; }
-section:last-of-type { height: 100vh; height: 100svh; }
+section { height: 190vh; height: 190lvh; }
+#mulai { height: 130vh; height: 130lvh; }
+section:last-of-type { height: 130vh; height: 130svh; }
 .hold { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: flex-end; padding: 80px 12px calc(84px + env(safe-area-inset-bottom)); }
 .panel { pointer-events: auto; width: 100%; padding: 20px 20px 18px; border-radius: 28px; }
 h1, h2 { margin: 0; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; text-wrap: balance; font-size: clamp(1.625rem, 1.1rem + 2.3vw, 3.25rem); }
@@ -56,6 +58,61 @@ h1, h2 { margin: 0; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; 
 .go:hover { text-decoration: underline; text-underline-offset: .25em; }
 .more { display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 4px 0 -8px; color: var(--i); font-weight: 700; text-underline-offset: .25em; }
 small { display: block; margin-top: 12px; font-size: .875rem; color: var(--s); }
+
+/* What each stop can show. All texts of a stop share one cell, so the panel never changes height. */
+.panel, #paper { overflow-wrap: anywhere; }
+.say { display: grid; grid-template-columns: minmax(0, 1fr); }
+.say > p { grid-area: 1 / 1; }
+.off { visibility: hidden; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.opt { min-height: 48px; min-width: 48px; padding: 0 16px; border: 2px solid rgb(from var(--s) r g b / .75); border-radius: 24px; background: transparent; color: var(--i); font: 700 .9375rem/1.1 "Plus Jakarta Sans", system-ui, sans-serif; cursor: pointer; }
+.opt[aria-pressed="true"] { background: var(--i); border-color: var(--i); color: rgb(var(--p)); }
+.opt:hover, .sw:hover { text-decoration: underline; text-underline-offset: .25em; }
+.ctl { display: flex; align-items: center; gap: 16px; min-height: 52px; margin-top: 8px; visibility: hidden; }
+.ctl.on { visibility: visible; }
+.ctl .go { margin: 0; flex: none; }
+.small { min-height: 48px; border: 0; font: 800 1rem/1 "Plus Jakarta Sans", system-ui, sans-serif; cursor: pointer; }
+output { font-weight: 800; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 48px; margin: 0; background: transparent; cursor: pointer; border-radius: 24px; }
+input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--i) calc(var(--v, 0) * 100%), rgb(from var(--s) r g b / .75) 0); }
+input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--i) calc(var(--v, 0) * 100%), rgb(from var(--s) r g b / .75) 0); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: -13px; border-radius: 50%; border: 5px solid var(--i); background: #d9a520; }
+input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; border: 5px solid var(--i); background: #d9a520; }
+.sws { display: flex; margin: 10px -20px 0; padding: 4px 14px; overflow-x: auto; scrollbar-width: none; }
+.sw { flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; display: grid; place-items: center; cursor: pointer; }
+.sw i { width: 30px; height: 30px; border-radius: 50%; background: var(--c); border: 2px solid var(--i); }
+.sw[aria-pressed="true"] i { box-shadow: 0 0 0 3px rgb(var(--p)), 0 0 0 6px var(--i); }
+.mode { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
+.mode .opts { margin: 0; flex-wrap: nowrap; }
+
+/* Without 3D: the same screens on a flat phone, in front of a still of the corridor. */
+#view > #flat { inset: auto; left: var(--cx); top: var(--cy); width: min(calc(var(--fw) * .82), 25rem); height: auto; aspect-ratio: 960 / 2160; padding: 0; transform: translate(-50%, calc(var(--y, .5) * -100%)); border-radius: 13% / 5.8%; overflow: hidden; border: 6px solid #0a0a0b; box-shadow: 0 0 0 2px #aab2b2, 0 40px 70px -20px rgb(0 0 0 / .55); opacity: 0; transition: opacity .4s; }
+#view > #flat.on { opacity: 1; }
+#flat canvas { width: 100%; height: 100%; display: block; }
+.live #flat { visibility: hidden; }
+
+/* After the walk: plain paper. */
+#paper { position: relative; z-index: 2; background: #0b2330; color: #bdd2da; --p: 11 35 48; --i: #eaf4f7; --s: #bdd2da; padding: 72px 0 48px; }
+.wrap { max-width: 72rem; margin: 0 auto; padding-inline: 24px; }
+.wrap + .wrap { margin-top: 72px; }
+#paper h1, #paper h2 { color: var(--i); font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem); scroll-margin-top: 88px; }
+#paper h3 { margin: 20px 0 0; color: var(--i); font-size: 1rem; }
+#paper ol, #paper ul { margin: 16px 0 0; padding-left: 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; max-width: 38rem; overflow-wrap: anywhere; }
+#paper .go { display: inline-flex; margin-top: 24px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
+dl { display: grid; gap: 28px 48px; margin: 28px 0 0; }
+dt { color: var(--i); font-weight: 800; }
+dd { margin: 4px 0 0; }
+.links { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 24px 0 0; }
+.links a { display: inline-flex; align-items: center; min-height: 48px; color: var(--i); font-weight: 700; text-underline-offset: .25em; }
+.doc { background: #0b2330; }
+.doc #paper p { max-width: 42rem; }
+.doc a { color: var(--i); overflow-wrap: anywhere; }
+.past .chip { background: rgb(var(--p)); }
+.past #day { visibility: hidden; opacity: 0; }
+@media (min-width: 768px) { .two { grid-template-columns: 1fr 1fr; } dl { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { dl { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 767px) { .get { display: none; } }
 
 /* The day: the mark's own line, with its gold dot at the present moment. */
 #day { position: fixed; z-index: 3; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: 60px; border-radius: 30px; padding: 0 8px; }
@@ -70,10 +127,13 @@ small { display: block; margin-top: 12px; font-size: .875rem; color: var(--s); }
   header { padding-inline: 32px; padding-top: 24px; }
   .hold { align-items: center; padding: 88px 32px 100px; }
   .panel { width: min(37vw, 31rem); padding: clamp(24px, 2.6vw, 40px); }
+  section:nth-of-type(even) .hold { justify-content: flex-end; }
+  .sws { flex-wrap: wrap; overflow: visible; margin-inline: -9px; padding: 0; }
+  .opts { margin-top: 22px; }
   .panel p { margin-top: 16px; font-size: 1.0625rem; }
   .go { display: inline-flex; margin-top: 28px; }
   .more { display: inline-flex; margin: 0 0 0 20px; }
-  #day { left: 32px; right: auto; width: min(37vw, 31rem); min-width: 20rem; bottom: 24px; }
+  #day { left: 50%; right: auto; width: 26rem; margin-left: -13rem; bottom: 20px; }
 }
 /* Short windows (a phone on its side): let the text take the height it needs. */
 @media (max-height: 560px) and (min-aspect-ratio: 1/1) {
@@ -87,6 +147,6 @@ small { display: block; margin-top: 12px; font-size: .875rem; color: var(--s); }
 /* Large text or a very small screen: no holding, no fixed heights, so nothing is cut off. */
 .tall section { height: auto; min-height: 100vh; }
 .tall .hold { position: static; height: auto; min-height: 100vh; }
-.tall #day { position: static; margin: 0 12px 12px; }
+.tall #day { display: none; }
 
 @media (forced-colors: active) { .chip, .panel, #day, .go { border: 1px solid; } .line { background: CanvasText; } .line i { background: Highlight; } }

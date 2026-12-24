@@ -12,6 +12,7 @@ Sonnet is enough when the contents are known.
 2. Bump `versionCode` and `versionName` in `app/build.gradle.kts`.
 3. Highlights: an entry in `feature/whatsnew/WhatsNew.kt` and a `whats_new_*` string array in
    both `values/strings.xml` (Indonesian) and `values-en/strings.xml`.
+   Then `python3 tools/site3d/build_pages.py`, so the 3D website's What's new follows.
 4. Gate (`docs/release.md`, "Release gate"): content touched → `python3 tools/build_content.py`
    and `python3 -I tools/check_sources.py`; then
    `./gradlew :app:lintDebug :app:testDebugUnitTest`.

@@ -3,21 +3,33 @@
 Plan for a one-page 3D site in paper and glass (owner, 24 Dec 2026), to be hosted on Vercel. Page for the
 owner: https://claude.ai/artifact/HkTVtsQQf3mENS3BZYjDhj (private); its source is `plan.html`, which needs the
 frames beside it as `.webp`. **The owner chose direction A, the paper corridor, on
-24 Dec 2026.** Only the opening scene gets built until the owner approves it.
+24 Dec 2026**, liked the opening scene, and asked for a standalone site: no link to the github.io page, everything on
+it shown here, more to do, the phone much closer at each feature, and a 3D glide between them.
 
-## The opening scene (`site3d/`, built 24 Dec 2026, waiting for the owner's approval)
+## The site (`site3d/`, built 24 Dec 2026, waiting for the owner's approval)
 
 Test page (private, sign in to claude.ai): https://claude.ai/artifact/UYrkfx8f74VHEwYEevA9RR. Plain HTML, CSS and ES modules, no build step;
 serve `site3d/` with any static server. Update the test page with `publish_files` (slug
-`df197648-37cf-4dc4-988c-92fa174e1d40`).
+`df197648-37cf-4dc4-988c-92fa174e1d40`; at most 256 files a call, so the two languages go separately).
 
-- `index.html`, `style.css`, `app.js`: text, languages, the four times, scroll, pointer and touch, live or stills.
+Ten stops in one day: opening, prayer times, dhikr (tap the phone to count), qibla (drag to turn), widgets (slide
+through the hours), memorising, Ramadan and fasting, 16 colours, duas and sources, install. Then plain paper: install
+steps, what's new, the rest of the features, credits, and the privacy policy on its own page.
+
+- `index.html`, `style.css`, `app.js`: text, languages, what each stop can show, scroll, pointer and touch, live or stills.
+  A stop's buttons carry the screen (`data-key`), the part to look at (`data-y`, 0 top to 1 bottom) and how close (`data-z`).
+- `phone.js` paints the app's screens for the live phone and the flat one; `screens/screens.js` says where the moving
+  part of each sequence sits.
 - `scene.js`: the three.js scene. Paper sheets show light baked in Blender and cross-fade between the times; glass is
-  its own shader that bends the picture behind it. It draws only while something moves, and steps down through three
-  quality levels, then to stills, when frames are slow.
+  its own shader that bends the picture behind it. At a stop the phone is placed in the part of the window the text
+  leaves free (`pose`); between stops it steps back, turns and banks while the next screen wipes across. It draws only
+  while something moves, and steps down through three quality levels, then to stills, when frames are slow.
 - Stills show for reduced motion, no WebGL 2, data saver, 2 GB memory or 2 cores or less, a lost graphics context, and
-  when "Gerak 3D" is switched off. The switch and the language are remembered.
-- The four stops are Subuh, Siang, Maghrib, Isya. "Siang", not Dzuhur, so it does not read as the five prayers with one missing.
+  when "Gerak 3D" is switched off. Then a flat phone stands in the still corridor and every control still works. The
+  switch and the language are remembered.
+- The four times are Subuh, Siang, Maghrib, Isya. "Siang", not Dzuhur, so it does not read as the five prayers with one missing.
+- Kept from the owner's notes on the film: nothing covers the Arabic, no parts lifted out of a screen, the phone turns
+  while the screen wipes. The gold dot keeps to the phone's edge.
 - The page is `noindex` until launch.
 
 Scripts, run from the repo root (`shots.js`, `check.js` and `try.js` need Playwright):
@@ -27,8 +39,11 @@ Scripts, run from the repo root (`shots.js`, `check.js` and `try.js` need Playwr
 | Bake the light for one time (`fajr`, `day`, `maghrib`, `isha`) | `python tools/site3d/bake.py <time> <samples> <out folder>/` |
 | Pack the bakes into `site3d/light/` | `python tools/site3d/pack.py <bake folder>` |
 | Rebuild three.js after `scene.js` uses a new part of it | `sh tools/site3d/vendor_three.sh` |
+| Cut the app screens into `site3d/screens/` (needs the film's recordings and the 16 colours) | `python3 tools/site3d/screens.py` |
+| Capture the 16 colours | copy `ZzSiteThemesTest.kt.txt` to `app/src/test/java/id/haho/muslimdaily/screenshots/ZzSiteThemesTest.kt`, record it, delete the copy |
+| Refresh what's new and the privacy page (every release) | `python3 tools/site3d/build_pages.py` |
 | Redo the stills, after any change to the look | `node tools/site3d/shots.js stills` |
-| Screenshots | `node tools/site3d/shots.js look <folder> p,l,t,w,s,x 0,1,2,3 id` |
+| Screenshots | `node tools/site3d/shots.js look <folder> p,l,t,w,s,x 0,1,1.5,2 id` (1.5 is halfway to stop 2) |
 | Contrast, targets, keyboard, 200% text | `node tools/site3d/check.js` |
 | Behaviour: scroll, touch, switches, fallbacks | `node tools/site3d/try.js` |
 
@@ -43,10 +58,10 @@ Scripts, run from the repo root (`shots.js`, `check.js` and `try.js` need Playwr
 
 ## Decided in the plan (direction A chosen by the owner; the rest are recommendations)
 
-- Direction A: a corridor of paper arches; scrolling walks through one day, Subuh to Isya, in seven scenes.
+- Direction A: a corridor of paper arches; scrolling walks through one day, Subuh to Isya, in ten stops.
 - three.js draws it live; light and shadow are baked in Blender for the four times of day; small glass objects,
   not large panes. Three quality levels; reduced motion gets stills. First view under 3 MB.
 - Text is HTML at WCAG AA, 48 px targets, keyboard; the camera follows the scroll only. Religious text only inside
   real app screens, whole, with its source. No figures, no music.
 - Indonesian first with an English switch. The APK stays on GitHub; the current `site/` stays until approval.
-- Order: opening scene live on a test link, then all scenes, then phones and accessibility, then launch.
+- Order: opening scene live on a test link, then all scenes (both done), then real phones, then launch on Vercel.

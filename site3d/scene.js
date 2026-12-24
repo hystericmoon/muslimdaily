@@ -1,5 +1,6 @@
 // The paper corridor, live. Same coordinates as tools/site3d/scene.py: y is up, the floor is at -9.6,
-// the camera looks down -z towards the lit doorway. All colours are display colours (no tone mapping):
+// the camera looks down -z towards the lit doorway. The page is a row of stops: at the first the phone
+// stands in the corridor, at every other it glides up close to the camera, beside that stop's text. All colours are display colours (no tone mapping):
 // the light on the paper is baked in Blender (tools/site3d/bake.py) and only cross-fades here.
 import * as T from './vendor/three.js';
 
@@ -117,9 +118,11 @@ void main(){
 }`;
 
 const SCREEN_F = /* glsl */`
-uniform sampler2D uA,uB; uniform float uF; varying vec3 vN,vW,vL; varying vec2 vUv;${AIR_GLSL}
+uniform sampler2D uA,uB; uniform float uF,uDir; varying vec3 vN,vW,vL; varying vec2 vUv;${AIR_GLSL}
 void main(){
-  vec3 c=mix(texture2D(uA,vUv).rgb,texture2D(uB,vUv).rgb,uF);
+  float k=mix(uDir>0.?vUv.x:1.-vUv.x,1.-vUv.y,.3), e=uF*1.16-.08;      // the next screen wipes across at a slant
+  vec3 c=mix(texture2D(uA,vUv).rgb,texture2D(uB,vUv).rgb,smoothstep(k-.05,k+.05,e));
+  c+=uDoor*.1*exp(-pow((e-k)/.045,2.))*step(.001,uF)*step(uF,.999);
   vec3 I=normalize(vW-cameraPosition);
   float f=.02+.98*pow(1.-clamp(-dot(I,normalize(vN)),0.,1.),5.);
   c=mix(c,air(reflect(I,normalize(vN))),f*.7);
@@ -201,7 +204,7 @@ const atlas = (i, x, y) => {
 
 /* ---------- the scene ---------- */
 
-export async function createScene(canvas, { lang, level, onReady }) {
+export async function createScene(canvas, { level, stops, paint }) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance', stencil: false });
   renderer.outputColorSpace = T.LinearSRGBColorSpace;   // colours pass straight through
   renderer.autoClear = true;
@@ -223,7 +226,7 @@ export async function createScene(canvas, { lang, level, onReady }) {
   const lamp = { value: new T.Vector3(-.5, .52, .69).normalize() };
   const airU = { uDoor: C.uDoor, uKey: C.uKey, uFront: C.uFront, uDeep: C.uDeep, uFloorC: C.uFloorC, uBody: C.uBody, uLamp: lamp };
   const light = { uA: { value: null }, uB: { value: null }, uF: { value: 0 } };
-  const screenU = { uA: { value: null }, uB: { value: null }, uF: { value: 0 } };
+  const screenU = { uA: { value: null }, uB: { value: null }, uF: { value: 0 }, uDir: { value: 1 } };
   const grain = { value: grainTexture() };
 
   /* paper */
@@ -297,14 +300,15 @@ export async function createScene(canvas, { lang, level, onReady }) {
   const markG = new T.Group();
   const mark = thing(markG, [-5.6, -6.9, 5.2], [2, 20, 0], 1);
   markG.add(glass(prism(line[0], line.slice(1), rounded(.2, -.55, .55)), .55));
-  const goldBall = metal(new T.SphereGeometry(34 * S, 48, 32), '#ffc13a', 1.15, .8); goldBall.position.set((484 - 32 - 242) * S, (160 - 288) * S, 0); markG.add(goldBall);
+  const goldBall = metal(new T.SphereGeometry(34 * S, 48, 32), '#ffc13a', 1.15, .8); props.add(goldBall);
+  const dotHome = new T.Vector3((484 - 32 - 242) * S, (160 - 288) * S, 0);   // its place on the mark's line
 
   const card1 = thing(glass(prism(roundRect(4.6, 2.9, .7), [], rounded(.2, -.24, .24)), .22), [-6.6, 2.4, 3.4], [4, 24, -6], 1.5);
   const card2 = thing(glass(prism(roundRect(3.4, 3.4, 1.1), [], rounded(.2, -.24, .24)), .22), [8.9, 2.6, 3.6], [-6, -28, 8], 1.5);
   const ball = thing(glass(new T.SphereGeometry(1.25, 64, 48), 0, 1.25), [9.4, -8.25, 5.5], [0, 0, 0], .4);
 
   const W = 7.14, H = 15.72, phoneG = new T.Group(), pk = 400 / 68 / W;
-  const phone = thing(phoneG, [3.1, -2.5, 2], [-3, -17, 1.5], .35);
+  const phone = thing(phoneG, [3.1, -2.5, 2], [-3, -17, 1.5], .45);
   const ph = new T.Group(); ph.scale.setScalar(pk); phoneG.add(ph);
   ph.add(metal(prism(roundRect(W, H, 1.12, 18), [], rounded(.13, -.41, .41)), '#aab2b2', .8));
   const bezel = metal(prism(roundRect(W - .17, H - .17, 1.035, 18), [], [[0, .38, 1, 0], [0, .42, .9, .4], [.07, .445, 0, 1]]), '#050506', .22); ph.add(bezel);
@@ -315,14 +319,30 @@ export async function createScene(canvas, { lang, level, onReady }) {
   const shPhone = blob(9, 6, .5), shMark = blob(8.6, 3.4, .42), shDot = blob(2, 1.7, .55), shBall = blob(4.2, 3, .42);
   const glowMark = blob(5, 2.6, .12, C.uDoor, true), glowBall = blob(1.6, 2.4, .22, C.uDoor, true);
 
-  /* textures: Subuh first, the rest behind it */
-  const lights = [], screens = {}; let L = lang;
-  const getScreens = async (l) => { screens[l] ||= []; await Promise.all(TIMES.map(async (_, i) => { screens[l][i] ||= await load(`screens/${l}-${i + 1}.webp`, true); })); };
-  screens[L] = [];
-  [lights[0], screens[L][0]] = await Promise.all([load('light/fajr.webp'), load(`screens/${L}-1.webp`, true)]);
+  /* light: Subuh first, the rest behind it */
+  const lights = [await load('light/fajr.webp')];
+
+  /* the phone's screens: five canvases, handed to whichever stops are near */
+  const SW = level > 1 ? 960 : 640, SH = SW * 2.25, slots = [];
+  for (let i = 0; i < 5; i++) {
+    const c = document.createElement('canvas'); c.width = SW; c.height = SH;
+    const t = new T.CanvasTexture(c); t.colorSpace = T.NoColorSpace; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = 8;
+    slots.push({ c: c.getContext('2d', { alpha: false }), t, stop: -1 });
+  }
+  let wipe = null;   // a change of screen at one stop: { stop, from, to, f }
+  const slotOf = (k) => slots.find((x) => x.stop === k && x !== wipe?.from);
+  const spare = (k) => slots.filter((x) => x !== wipe?.from && x !== wipe?.to).sort((a, b) => (b.stop < 0 ? 99 : Math.abs(b.stop - k)) - (a.stop < 0 ? 99 : Math.abs(a.stop - k)))[0];
+  function screen(k, animate) {   // paint stop k's screen as the page has it now
+    let x = slotOf(k); const old = x;
+    if (!x || animate) { if (animate) wipe = null; x = spare(k); if (x === old) x = slots.find((y) => y !== old); }
+    paint(x.c, k, SW, SH); x.t.needsUpdate = true;
+    if (animate && old && x !== old) { old.stop = -1; wipe = { stop: k, from: old, to: x, f: 0 }; }
+    x.stop = k; wake();
+  }
 
   /* state */
-  const st = { p: 0, pGoal: 0, px: 0, py: 0, gx: 0, gy: 0, reveal: 0, w: 1, h: 1, side: true, hold: 0 };
+  const N = stops.length - 1;
+  const st = { s: 0, sGoal: 0, u: 0, uGoal: 0, turn: 0, twist: stops.map(() => 0), twistNow: 0, focus: stops.map(() => ({ y: .5, z: 1 })), fy: .5, fz: 1, box: null, px: 0, py: 0, gx: 0, gy: 0, reveal: 0, w: 1, h: 1, side: true, hold: 0 };
   let dirty = true, last = 0, raf = 0, dead = false, slow = [], lvl = level, onSlow = null;
 
   function shape() {   // composition for this window
@@ -337,12 +357,12 @@ export async function createScene(canvas, { lang, level, onReady }) {
     const wide = n ? Math.max(8.1, 21.5 * a * .82) : Math.max(17.8, 11.2 * a);
     camera.fov = 2 * Math.atan(wide / 43 / a) * 180 / Math.PI;
     st.unit = w / 2 / wide;
-    if (!n) camera.setViewOffset(w, h, -Math.round(w * .165), 0, w, h);
+    st.tan = wide / 43 / a;
     camera.updateProjectionMatrix();
   }
-  // mid: on a tall screen, the height (px) the objects should be centred on at each stop, clear of the text
-  function resize(w, h, side, mid) {
-    Object.assign(st, { w, h, side, mid });
+  // free: for each stop, the part of the window (px) that its text leaves for the phone
+  function resize(w, h, side, free) {
+    Object.assign(st, { w, h, side, free });
     const dpr = Math.min(devicePixelRatio || 1, [1, 1.35, 2][lvl]);
     renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
     const k = dpr * [.6, .75, 1][lvl]; scenePic.setSize(Math.round(w * k), Math.round(h * k));
@@ -354,39 +374,73 @@ export async function createScene(canvas, { lang, level, onReady }) {
     const i = Math.min(2, Math.floor(u)), f = u - i;
     const have = (arr, k) => arr[k] || arr.filter(Boolean).pop();
     light.uA.value = have(lights, i); light.uB.value = have(lights, i + 1); light.uF.value = f;
-    const s = screens[L];
-    screenU.uA.value = have(s, i); screenU.uB.value = have(s, i + 1); screenU.uF.value = smooth(clamp((f - .25) / .5));
     for (const k in names) C[k].value.lerpVectors(airs[i][names[k]], airs[i + 1][names[k]], f);
   }
 
-  const v3 = new T.Vector3();
+  const v3 = new T.Vector3(), eye = new T.Vector3(), fwd = new T.Vector3(), tmp = new T.Vector3(), dot = new T.Vector3();
+  const NEAR = 11, TALL = H * pk, WIDE = W / H;
+  // a point of the window (-1..1), d units in front of the camera
+  const inView = (out, x, y, d) => { out.set(x, y, .5).unproject(camera).sub(eye); return out.multiplyScalar(d / out.dot(fwd)).add(eye); };
+  // where the phone stands at stop k: beside the text, close enough to read, on the part that matters
+  function pose(k, u) {
+    const f = st.free[k], n = st.narrow, dir = f.cx < st.w / 2 ? 1 : -1, last = k === N;
+    let px = n ? f.w * .9 / WIDE : Math.min(f.w * .74 / WIDE, Math.max(st.h * 1.3, 620));
+    if (last) px = n ? f.h * .94 : Math.min(st.h * .8, px);
+    px *= (last ? 1 : st.fz) * mix(1, last ? 1 : 1.07, u);
+    const y = f.cy + (last ? 0 : (.5 - st.fy) * px);
+    return { x: f.cx / st.w * 2 - 1, y: 1 - y / st.h * 2, h: px / st.h, cy: 1 - f.cy / st.h * 2, ry: dir * rad(n ? mix(11, 5, u) : mix(21, 11, u)), rx: rad(-2.5), rz: -dir * rad(n ? 1 : 1.6) };
+  }
   function step(dt) {
     let moving = false;
     const ease = (a, b, k) => { const d = b - a; if (Math.abs(d) < 2e-4) return b; moving = true; return a + d * (1 - Math.exp(-dt * k)); };
-    st.p = ease(st.p, st.pGoal, 9); st.px = ease(st.px, st.gx, 6); st.py = ease(st.py, st.gy, 6);
+    st.s = ease(st.s, st.sGoal, 8); st.u = ease(st.u, st.uGoal, 6); st.px = ease(st.px, st.gx, 6); st.py = ease(st.py, st.gy, 6);
     if (st.reveal < 1) { st.reveal = Math.min(1, st.reveal + dt / 1.5); moving = true; }
     lits.forEach((l, i) => { l.value = mix(.28, 1, smooth(clamp(st.reveal * 2 - (SHEETS - 1 - i) / SHEETS))); });
 
-    const p = st.p, n = st.narrow;
-    camera.position.set(mix(1.2, .4, p) * (n ? .5 : 1) + st.px * .9, .2 + st.py * .5, mix(45, n ? 22 : 18.5, p));
-    camera.lookAt(mix(.2, .1, p) + st.px * .15, -.6, mix(-4, -22, p));
-    if (n) {   // rise as the panel of the next stop is taller
-      const s = p * 3, i = Math.min(2, Math.floor(s)), mid = mix(st.mid[i], st.mid[i + 1], smooth(clamp(s - i)));
-      camera.setViewOffset(st.w, st.h, 0, st.h / 2 + 1.9 * st.unit - mid, st.w, st.h);
-    }
-    camera.updateMatrixWorld();
-    // the phone and the cards walk ahead of you; the mark and the ball stay and are passed
-    const ahead = { phone: n ? -15 : -16.5, card1: -9, card2: -11 };
-    for (const [t, dz, dx, dy] of [[phone, ahead.phone, n ? -1 : -.6, 0], [card1, ahead.card1, n ? 1.2 : 1.9, .6], [card2, ahead.card2, n ? -1.4 : -2.4, 0], [mark, 0, 0, 0], [ball, 0, 0, 0]]) {
-      t.o.position.set(t.home.x + dx * p, t.home.y + dy * p, t.home.z + dz * p);
-    }
+    const s = clamp(st.s, 0, N), n = st.narrow, i = Math.min(N - 1, Math.floor(s)), q = s - i, at0 = Math.round(s), away = smooth(clamp(s));
+    st.fy = ease(st.fy, st.focus[at0].y, 5); st.fz = ease(st.fz, st.focus[at0].z, 5); st.twistNow = ease(st.twistNow, st.twist[at0], 9);
+    // the camera walks the whole corridor, through the first arches
+    const cz = s < 1 ? mix(45, 36, s) : mix(36, -6, (s - 1) / (N - 1));
+    camera.position.set(mix(1.2, .3, away) * (n ? .5 : 1) + st.px * .9 * mix(1, .35, away), .2 + st.py * mix(.5, .2, away), cz);
+    camera.lookAt(mix(.2, .1, away) + st.px * .15, -.6, cz - 49);
+    const fa = st.free[i], fb = st.free[i + 1], g = smooth(q);
+    if (n) camera.setViewOffset(st.w, st.h, 0, st.h / 2 + 1.9 * st.unit - mix(fa.cy, fb.cy, g), st.w, st.h);
+    else { const off = (k) => (k ? (st.free[k].cx - st.w / 2) * .55 : st.w * .165); camera.setViewOffset(st.w, st.h, -mix(off(i), off(i + 1), g), 0, st.w, st.h); }
+    camera.updateMatrixWorld(); eye.copy(camera.position); camera.getWorldDirection(fwd);
+
+    /* the phone glides: a step back, a turn and a bank on the way, then in close again */
+    const A = pose(Math.max(1, i), i ? st.u : 0), B = pose(i + 1, i + 1 === at0 ? st.u : 0), bump = Math.sin(Math.PI * q), swing = Math.sign(B.x - A.x) * (Math.abs(B.x - A.x) > .1 ? 1 : 0) || (i % 2 ? 1 : -1);
+    const m = (k) => mix(A[k], B[k], g), first = i === 0;
+    const P = first ? B : { x: m('x') + (n ? swing * .42 * bump : 0), y: m('y'), h: m('h') * (1 - .3 * bump), cy: m('cy'), ry: m('ry'), rx: m('rx'), rz: m('rz') };
+    const k = P.h * 2 * st.tan * NEAR / TALL, po = phone.o;
+    inView(po.position, P.x, P.y + .05 * bump, NEAR);
+    let size = k;
+    if (first) { po.position.lerpVectors(phone.home, tmp.copy(po.position), g); size = mix(1, k, g); }
+    po.scale.setScalar(size);
+    phone.rot[0] = first ? mix(rad(-3), P.rx, g) : P.rx; phone.rot[2] = (first ? mix(rad(1.5), P.rz, g) : P.rz) - swing * rad(8) * bump + st.twistNow;
+    phone.rot[1] = (first ? mix(rad(-17), P.ry, g) : P.ry) + swing * rad(first ? 26 : 44) * bump;
+
+    /* the two cards and the gold dot travel with it; the mark and the ball stay behind until the end */
+    const hw = P.h * WIDE * st.h / st.w, out = hw + (n ? .22 : .17), lag = smooth(clamp(q * 1.3 - .3)) - g;
+    const follow = (t, x, y, d, sc) => {
+      inView(tmp, P.x + x + lag * (A.x - B.x) * -.6, P.y * 0 + P.cy + y, d);
+      if (first) { t.o.position.lerpVectors(t.home, tmp, g); t.o.scale.setScalar(mix(1, sc, g)); } else { t.o.position.copy(tmp); t.o.scale.setScalar(sc); }
+    };
+    const cs = .3 * (n ? .62 : 1) * st.tan / .26;
+    follow(card1, -out, n ? .3 : .52, 9.7, cs); follow(card2, out, n ? -.22 : -.46, 9.4, cs);
+    mark.o.position.copy(mark.home); mark.o.position.x -= 5 * smooth(clamp(s - .6)); mark.o.scale.setScalar(1);
+    ball.o.position.copy(ball.home); ball.o.position.x += 4 * smooth(clamp(s - .6));
+    const end = smooth(clamp(s - (N - 1)));
+    if (s > N - 1) { const sc = st.tan / .26 * (n ? .105 : .26); inView(mark.o.position, P.x - hw - (n ? .27 : .24), P.cy - mix(1.9, n ? .3 : .52, end), 9.6); mark.o.scale.setScalar(sc); }
+    mark.o.visible = s > N - 1 || cz > mark.home.z + 2; ball.o.visible = cz > ball.home.z + 2;
+
     for (const t of things) {
       v3.copy(t.o.position).project(camera);
       const dx = st.px - v3.x, dy = st.py - v3.y, near = Math.exp(-(dx * dx + dy * dy) * 1.6);
       const on = st.hold ? 1 : 0;
       t.goal[0] = -clamp(dy, -1, 1) * .34 * t.reach * on * (.35 + near);
-      t.goal[1] = clamp(dx, -1, 1) * .5 * t.reach * on * (.35 + near);
-      t.goal[2] = near * .5 * on * t.reach;
+      t.goal[1] = clamp(dx, -1, 1) * .5 * t.reach * on * (.35 + near) + (t === phone ? st.turn : 0);
+      t.goal[2] = near * .5 * on * t.reach * mix(1, .2, away);
       for (let k = 0; k < 3; k++) {
         const acc = (t.goal[k] - t.a[k]) * 46 - t.v[k] * 6.2;
         t.v[k] += acc * dt; t.a[k] += t.v[k] * dt;
@@ -397,13 +451,29 @@ export async function createScene(canvas, { lang, level, onReady }) {
     }
     lamp.value.set(-.5 + st.px * .22, .52 + st.py * .18, .69).normalize();
 
-    const at = (s, x, z) => { s.position.x = x; s.position.z = z; };
-    const m = mark.o.position, b = ball.o.position, f = phone.o.position;
-    at(shPhone, f.x + .3, f.z - .3); at(shMark, m.x + .5, m.z - .4); at(shDot, m.x + 3.6, m.z - 1.2); at(shBall, b.x + .3, b.z - .4);
-    at(glowMark, m.x + .2, m.z + 1); at(glowBall, b.x, b.z + 1.3);
+    /* the gold dot: on the mark's line at the start and the end; between them it keeps to the
+       phone's edge, off the text, and climbs and sinks like the day */
+    markG.updateMatrixWorld(); dot.copy(dotHome).applyMatrix4(markG.matrixWorld);
+    const day = Math.PI * clamp((s - .6) / (N - 1.2)), onMark = first || s > N - 1;
+    inView(tmp, P.x + (n ? -Math.min(hw + .06, .98) : -Math.sign(P.x) * (hw + .07) * Math.min(1, Math.abs(P.x) * 5)), P.cy + (n ? .36 : .5) * Math.sin(day) * 1.3 - (n ? .1 : .2), 9.2);
+    const ds = st.tan / .26 * (n ? .17 : .3), ms = markG.scale.x;
+    if (onMark) { const w = first ? g : 1 - end; goldBall.position.lerpVectors(dot, tmp, w); goldBall.scale.setScalar(mix(ms, ds, w)); } else { goldBall.position.copy(tmp); goldBall.scale.setScalar(ds); }
 
-    const s3 = clamp(p) * 3, i = Math.min(2, Math.floor(s3)), q = s3 - i;
-    setTime(i + smooth(clamp((q - .18) / .64)));
+    const at = (o, x, z) => { o.position.x = x; o.position.z = z; };
+    const mp = mark.o.position, b = ball.o.position, f = phone.o.position;
+    at(shPhone, f.x + .3, f.z - .3); at(shMark, mp.x + .5, mp.z - .4); at(shDot, mp.x + 3.6, mp.z - 1.2); at(shBall, b.x + .3, b.z - .4);
+    at(glowMark, mp.x + .2, mp.z + 1); at(glowBall, b.x, b.z + 1.3);
+    shPhone.material.uniforms.uPow.value = .5 * (1 - away); shDot.material.uniforms.uPow.value = .55 * (1 - away);
+    for (const o of [shMark, glowMark]) o.visible = s < N - 1 && mark.o.visible; shBall.visible = glowBall.visible = ball.o.visible;
+
+    /* screens and light */
+    if (wipe) { wipe.f = Math.min(1, wipe.f + dt / .55); moving = true; if (wipe.f === 1 || Math.abs(s - wipe.stop) > .3) wipe = null; }
+    const any = slotOf(at0) || slots.find((x) => x.stop >= 0) || slots[0];
+    if (first && !wipe) { screenU.uB.value = screenU.uA.value = (slotOf(1) || any).t; screenU.uF.value = 0; }   // the opening already shows the next stop's screen
+    else if (wipe) { screenU.uA.value = wipe.from.t; screenU.uB.value = wipe.to.t; screenU.uF.value = smooth(wipe.f); screenU.uDir.value = 1; }
+    else { screenU.uA.value = (slotOf(i) || any).t; screenU.uB.value = (slotOf(i + 1) || any).t; screenU.uF.value = smooth(clamp((q - .28) / .44)); screenU.uDir.value = -swing; }
+    setTime(mix(stops[i], stops[i + 1], smooth(clamp((q - .15) / .7))));
+    st.box = [P.x, P.y, hw, P.h];
     return moving;
   }
   function draw() {
@@ -423,7 +493,7 @@ export async function createScene(canvas, { lang, level, onReady }) {
   function judge(gap) {
     slow.push(gap); if (slow.length < 40) return;
     const mid = slow.slice(8).sort((a, b) => a - b)[16]; slow = [];
-    if (mid > 25 && lvl > 0) { lvl--; resize(st.w, st.h, st.side, st.mid); canvas.dataset.level = lvl; }
+    if (mid > 25 && lvl > 0) { lvl--; resize(st.w, st.h, st.side, st.free); canvas.dataset.level = lvl; }
     else if (mid > 62 && onSlow) onSlow();
   }
   function wake() { dirty = true; if (!raf && !dead) { last = performance.now() - 16; raf = requestAnimationFrame(frame); } }
@@ -431,15 +501,20 @@ export async function createScene(canvas, { lang, level, onReady }) {
   canvas.dataset.level = lvl;
   const rest = (async () => {
     for (let i = 1; i < 4; i++) { lights[i] = await load(`light/${TIMES[i]}.webp`); renderer.initTexture(lights[i]); }
-    await getScreens(L); screens[L].forEach((t) => renderer.initTexture(t)); wake();
+    wake();
   })();
-  onReady?.();
 
   return {
     resize,
-    state: () => ({ p: st.p, z: camera.position.z, running: !!raf, level: lvl, screen: L, tilt: things.flatMap((t) => t.a.slice(0, 2)) }),
-    rest,
-    scroll(p) { st.pGoal = clamp(p); wake(); },
+    state: () => ({ s: st.s, z: camera.position.z, running: !!raf, level: lvl, tilt: things.flatMap((t) => t.a.slice(0, 2)), box: st.box }),
+    rest, screen,
+    // s: which stop, with the way to the next as a fraction; u: how long the page has stayed at it (0..1)
+    scroll(s, u) { st.sGoal = clamp(s, 0, N); st.uGoal = clamp(u); wake(); },
+    // the part of the screen to look at (0 top, 1 bottom) and how close; a twist for the compass
+    focus(k, y, z) { st.focus[k] = { y, z }; wake(); },
+    twist(k, a) { st.twist[k] = a; wake(); },
+    turn(a) { st.turn = a; wake(); },
+    onPhone(x, y) { const b = st.box; return !!b && Math.abs(x - b[0]) < b[2] && Math.abs(y - b[1]) < b[3]; },
     pointer(x, y, on) { st.gx = x; st.gy = y; st.hold = on; wake(); },
     // a tap or click: the nearest glass takes a small push
     push(x, y) {
@@ -448,10 +523,13 @@ export async function createScene(canvas, { lang, level, onReady }) {
       if (best) { best.v[1] += (x > v3.x ? 1 : -1) * 5 * best.reach; best.v[0] += 2 * best.reach; }
       wake();
     },
-    async lang(l) { await getScreens(l); L = l; wake(); },
     onSlow(fn) { onSlow = fn; },
-    // for the still pictures: jump to a moment and draw it once
-    snap(p) { st.p = st.pGoal = p; st.reveal = 1; st.px = st.py = st.gx = st.gy = 0; things.forEach((t) => { t.a.fill(0); t.v.fill(0); }); step(.001); draw(); },
+    // for the still pictures: jump to a moment and draw it once, with the phone and its glass or without
+    snap(s, u = 0, bare = false) {
+      st.s = st.sGoal = s; st.u = st.uGoal = u; st.reveal = 1; st.px = st.py = st.gx = st.gy = 0; wipe = null; const k = Math.round(s);
+      st.fy = st.focus[k].y; st.fz = st.focus[k].z; st.twistNow = st.twist[k]; things.forEach((t) => { t.a.fill(0); t.v.fill(0); });
+      props.visible = !bare; step(.001); draw();
+    },
     destroy() { dead = true; cancelAnimationFrame(raf); renderer.dispose(); },
   };
 }

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Adwam: jadwal shalat, dzikir, dan doa harian</title>
-<meta name="claude:search" content="Opening scene of the Adwam website: a live 3D corridor of layered paper arches with glass objects and a phone showing the prayer app. Scrolling walks forward from dawn to night. Indonesian with an English switch, and still pictures instead of 3D when preferred.">
+<meta name="claude:search" content="Website of the Adwam prayer app: a live 3D walk through a corridor of paper arches, from dawn to night. The phone glides up close at each feature and can be operated: count dhikr, turn to the qibla, slide through the day, change colours. Indonesian with an English switch, and still pictures instead of 3D when preferred.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Aplikasi Android gratis untuk jadwal shalat, dzikir, dan doa harian. Tanpa internet, tanpa iklan, tanpa akun.">
-<!-- Test version of the opening scene: keep it out of search until the owner approves it. -->
+<!-- Test version: keep it out of search until the owner approves it. -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#4a63a0">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
@@ -14,54 +14,119 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#subuh" data-en="Skip to content">Langsung ke isi</a>
+<a class="skip" href="#mulai" data-en="Skip to content">Langsung ke isi</a>
 
 <!-- The picture: stills first, the live corridor over them when the device can draw it. -->
 <div id="view" role="img" aria-label="Lorong lengkung kertas berlapis dengan cahaya di ujungnya. Di depannya ada lambang Adwam dari kaca dengan titik emas, dua kartu kaca, bola kaca, dan ponsel yang menampilkan aplikasi Adwam. Cahayanya berubah dari Subuh sampai Isya."
   data-en-label="A corridor of layered paper arches with light at the end. In front stand the Adwam mark in glass with a gold dot, two glass cards, a glass ball and a phone showing the Adwam app. The light changes from Fajr to Isha.">
-  <picture class="still on"><source media="(max-width: 767px), (max-aspect-ratio: 1/1)" srcset="still/p-id-1.webp"><img src="still/l-id-1.webp" alt="" fetchpriority="high"></picture>
+  <picture class="still on"><source media="(max-width: 767px), (max-aspect-ratio: 1/1)" srcset="still/p-id.webp"><img src="still/l-id.webp" alt="" fetchpriority="high"></picture>
   <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="flat" aria-hidden="true"><canvas width="960" height="2160"></canvas></div>
 </div>
 
 <header>
-  <a class="brand chip" href="#subuh" aria-label="Adwam, ke awal halaman" data-en-label="Adwam, back to the start">
+  <a class="brand chip" href="#mulai" aria-label="Adwam, ke awal halaman" data-en-label="Adwam, back to the start">
     <svg viewBox="0 0 484 320" aria-hidden="true"><use href="#mark"/></svg><b>Adwam</b>
   </a>
   <div class="tools">
+    <a class="chip apk get" href="https://github.com/hystericmoon/muslimdaily/releases/latest" data-en="Download">Unduh</a>
     <button id="live" class="chip" type="button" aria-pressed="false" hidden><i aria-hidden="true"></i><span data-en="3D motion">Gerak 3D</span></button>
     <button id="lang" class="chip" type="button" lang="en" aria-label="Switch to English">EN</button>
   </div>
 </header>
 
 <main>
-  <section id="subuh"><div class="hold"><div class="panel">
+  <section id="mulai" data-t="0"><div class="hold"><div class="panel">
     <h1 data-en="Prayer, adhkar and duas. A&nbsp;little, every day.">Shalat, dzikir, dan doa. Sedikit, tapi setiap hari.</h1>
     <p data-en="Prayer times, adhkar, and duas with their sources, on your Android phone.">Jadwal, dzikir, dan doa beserta sumbernya, di ponsel Android Anda.</p>
     <a class="go apk" href="https://github.com/hystericmoon/muslimdaily/releases/latest" data-en="Download APK">Unduh APK</a>
     <small data-en="Free. Android 8.0 or later. No ads.">Gratis. Android 8.0 ke atas. Tanpa iklan.</small>
   </div></div></section>
 
-  <section id="siang"><div class="hold"><div class="panel">
-    <h2 data-en="What is due now, and what comes next">Yang sedang tiba, dan yang berikutnya</h2>
-    <p data-en="Today shows the current prayer time, the next one and its iqamah, then the sets of duas you put together yourself.">Hari ini menampilkan waktu shalat sekarang, yang berikutnya beserta iqamahnya, lalu rangkaian doa yang Anda susun sendiri.</p>
+  <section id="jadwal" data-t="0"><div class="hold"><div class="panel">
+    <h2 data-en="Prayer times, and what goes with them">Waktu shalat, dan apa yang mengiringinya</h2>
+    <div class="say" aria-live="polite"><p data-for="salat" data-en="Kemenag RI times with elevation correction, within a minute of the official schedule. With iqamah, qabliyah and ba'diyah.">Jadwal Kemenag RI dengan koreksi ketinggian, selisih paling banyak satu menit dari jadwal resmi. Lengkap dengan iqamah, qabliyah, dan ba'diyah.</p><p data-for="month" class="off" data-en="A whole month in one table, for Ramadan too. You can share it as an image.">Satu bulan dalam satu tabel, juga untuk Ramadan. Bisa dibagikan sebagai gambar.</p><p data-for="remind" class="off" data-en="Sound, silent or off for each prayer, with its iqamah gap and minute offset. All off until you turn them on.">Suara, senyap, atau mati untuk tiap shalat, dengan jarak iqamah dan penyesuaian menit. Semuanya mati sampai Anda menyalakannya.</p></div>
+    <div class="opts" role="group" aria-label="Layar jadwal" data-en-label="Prayer screens"><button type="button" class="opt" aria-pressed="true" data-key="salat" data-y="0.62" data-z="1.0" data-en="Today">Hari ini</button><button type="button" class="opt" aria-pressed="false" data-key="month" data-y="0.42" data-z="1.06" data-en="Month">Sebulan</button><button type="button" class="opt" aria-pressed="false" data-key="remind" data-y="0.68" data-z="1.12" data-en="Reminders">Pengingat</button></div>
   </div></div></section>
 
-  <section id="petang"><div class="hold"><div class="panel">
-    <h2 data-en="In Ramadan, the countdown to iftar">Saat Ramadan, hitung mundur ke berbuka</h2>
-    <p data-en="The end of suhur, Maghrib, and the minutes left until iftar, on the first screen you open.">Akhir sahur, waktu Maghrib, dan sisa menit menuju berbuka, di layar pertama yang Anda buka.</p>
+  <section id="dzikir" data-t="0"><div class="hold"><div class="panel">
+    <h2 data-en="Count, read and listen to your adhkar">Hitung, baca, dan dengarkan dzikir</h2>
+    <div class="say" aria-live="polite"><p data-for="count" data-en="A counter for any dhikr. Tap the phone, or the button below.">Penghitung untuk dzikir apa pun. Ketuk ponselnya, atau tombol di bawah.</p><p data-for="run" class="off" data-en="Read, count, then move on. A count appears only where the Sunnah gives one.">Baca, hitung, lalu lanjut. Hitungan hanya muncul bila sunnah menyebutkannya.</p><p data-for="listen" class="off" data-en="Listen along, with the phrase being recited highlighted.">Dengarkan tilawahnya, dengan frasa yang sedang dibaca disorot.</p></div>
+    <div class="opts" role="group" aria-label="Layar dzikir" data-en-label="Adhkar screens"><button type="button" class="opt" aria-pressed="true" data-key="count" data-y="0.34" data-z="1.0" data-en="Count">Hitung</button><button type="button" class="opt" aria-pressed="false" data-key="run" data-y="0.38" data-z="1.04" data-en="Read">Baca</button><button type="button" class="opt" aria-pressed="false" data-key="listen" data-y="0.33" data-z="1.08" data-en="Listen">Dengarkan</button></div>
+    <div class="ctl on" data-ctl="count"><button type="button" class="go small" id="tap" data-en="Count one">Hitung satu</button><output id="tally" aria-live="polite"></output></div>
   </div></div></section>
 
-  <section id="malam"><div class="hold"><div class="panel">
-    <h2 data-en="Everything works without internet">Semuanya berjalan tanpa internet</h2>
-    <p data-en="Times, qibla, adhkar and duas are kept on your phone. In 16 colours, light or dark.">Jadwal, kiblat, dzikir, dan doa tersimpan di ponsel Anda. Dalam 16 warna, terang atau gelap.</p>
+  <section id="kiblat" data-t="1"><div class="hold"><div class="panel">
+    <h2 data-en="Turn until you face the qibla">Putar sampai menghadap kiblat</h2>
+    <div class="say" aria-live="polite"><p data-for="qibla" data-en="A compass with turn guidance and true-north correction. Drag the phone sideways to try it.">Kompas dengan arahan putar dan koreksi utara sejati. Geser ponselnya ke samping untuk mencoba.</p><p data-for="mosque" class="off" data-en="Nearby masjids are looked up on your phone from bundled OpenStreetMap data. Directions open in your maps app.">Masjid terdekat dicari di ponsel dari data OpenStreetMap yang sudah tersimpan. Rute dibuka di aplikasi peta Anda.</p></div>
+    <div class="opts" role="group" aria-label="Layar arah" data-en-label="Direction screens"><button type="button" class="opt" aria-pressed="true" data-key="qibla" data-y="0.36" data-z="1.0" data-en="Qibla">Kiblat</button><button type="button" class="opt" aria-pressed="false" data-key="mosque" data-y="0.36" data-z="1.04" data-en="Nearby masjid">Masjid terdekat</button></div>
+    <div class="ctl on" data-ctl="qibla"><input type="range" min="0" max="37" value="0" aria-label="Arah ponsel" data-en-label="Phone direction"></div>
+  </div></div></section>
+
+  <section id="widget" data-t="1"><div class="hold"><div class="panel">
+    <h2 data-en="At a glance from the home screen">Sekilas dari layar utama</h2>
+    <div class="say" aria-live="polite"><p data-for="home" data-en="Widgets that follow the day, from 1×1 to 5×3. Slide through the hours and watch the sun move.">Widget yang mengikuti jalannya hari, dari 1×1 sampai 5×3. Geser waktunya dan lihat matahari berjalan.</p></div>
+    <div class="ctl on" data-ctl="home"><input type="range" min="0" max="25" value="6" aria-label="Waktu" data-en-label="Time of day"></div>
+  </div></div></section>
+
+  <section id="hafalan" data-t="2"><div class="hold"><div class="panel">
+    <h2 data-en="Memorise a dua, without scores">Menghafal doa, tanpa skor</h2>
+    <div class="say" aria-live="polite"><p data-for="recall" data-en="Words are hidden little by little, until you recite from memory.">Kata-kata disembunyikan sedikit demi sedikit, sampai Anda membacanya dari ingatan.</p><p data-for="hear" class="off" data-en="Hear the dua first, then build it phrase by phrase. Or just listen, hands-free.">Dengar dulu doanya, lalu bangun per frasa. Atau dengarkan saja tanpa menyentuh layar.</p><p data-for="check" class="off" data-en="Judge it yourself. Reviews come back after 1, 3, 7, 14 and 30 days. No streaks, points or badges.">Nilai sendiri hafalan Anda. Ulangan dijadwalkan 1, 3, 7, 14, dan 30 hari kemudian. Tidak ada streak, poin, atau lencana.</p></div>
+    <div class="opts" role="group" aria-label="Langkah hafalan" data-en-label="Memorising steps"><button type="button" class="opt" aria-pressed="true" data-key="recall" data-y="0.38" data-z="1.06" data-en="Recall">Ingat</button><button type="button" class="opt" aria-pressed="false" data-key="hear" data-y="0.3" data-z="1.0" data-en="Listen">Dengar</button><button type="button" class="opt" aria-pressed="false" data-key="check" data-y="0.42" data-z="1.04" data-en="Check">Cek</button></div>
+    <div class="ctl on" data-ctl="recall"><input type="range" min="0" max="2" value="0" aria-label="Kata yang disembunyikan" data-en-label="Words hidden"></div>
+  </div></div></section>
+
+  <section id="puasa" data-t="2"><div class="hold"><div class="panel">
+    <h2 data-en="Ramadan and sunnah fasts">Ramadan dan puasa sunnah</h2>
+    <div class="say" aria-live="polite"><p data-for="iftar" data-en="The countdown to iftar and the end of suhur, on the first screen you open.">Hitung mundur ke berbuka dan akhir sahur, di layar pertama yang Anda buka.</p><p data-for="nights" class="off" data-en="The last ten nights, the odd nights, and when the last third of the night begins.">Sepuluh malam terakhir, malam ganjil, dan awal sepertiga malam terakhir.</p><p data-for="fasting" class="off" data-en="A Hijri calendar of sunnah fasts and forbidden days, each with its evidence.">Kalender hijriah puasa sunnah dan hari terlarang, masing-masing dengan dalilnya.</p><p data-for="dates" class="off" data-en="The start of Ramadan, both Eids, Arafah and Ashura, with an optional reminder the evening before.">Awal Ramadan, dua Idul, Arafah, dan Asyura, dengan pengingat sehari sebelumnya bila Anda mau.</p></div>
+    <div class="opts" role="group" aria-label="Layar puasa" data-en-label="Fasting screens"><button type="button" class="opt" aria-pressed="true" data-key="iftar" data-y="0.32" data-z="1.06" data-en="Iftar">Berbuka</button><button type="button" class="opt" aria-pressed="false" data-key="nights" data-y="0.42" data-z="1.04" data-en="Last nights">Malam terakhir</button><button type="button" class="opt" aria-pressed="false" data-key="fasting" data-y="0.48" data-z="1.0" data-en="Calendar">Kalender</button><button type="button" class="opt" aria-pressed="false" data-key="dates" data-y="0.32" data-z="1.04" data-en="Dates">Tanggal</button></div>
+  </div></div></section>
+
+  <section id="tema" data-t="3"><div class="hold"><div class="panel">
+    <h2 data-en="16 colours, light or dark">16 warna, terang atau gelap</h2>
+    <p data-en="Or follow your wallpaper. Full liquid glass on Android 13 and newer; turn it off with Reduce transparency.">Atau ikuti warna dinding ponsel. Kaca cair penuh di Android 13 ke atas; matikan lewat Kurangi transparansi.</p>
+    <div class="sws" role="group" aria-label="Warna tema" data-en-label="Theme colour"><button type="button" class="sw" data-c="monochrome" style="--c:#000000" aria-label="Monokrom" data-en-label="Monochrome" aria-pressed="false"><i></i></button><button type="button" class="sw" data-c="green" style="--c:#1B8A4B" aria-label="Hijau" data-en-label="Green" aria-pressed="false"><i></i></button><button type="button" class="sw" data-c="blue" style="--c:#1F5FBF" aria-label="Biru" data-en-label="Blue" aria-pressed="false"><i></i></button><button type="button" class="sw" data-c="purple" style="--c:#6750A4" aria-label="Ungu" data-en-label="Purple" aria-pressed="false"><i></i></button><button type="button" class="sw" data-c="red" style="--c:#C62828" aria-label="Merah" data-en-label="Red" aria-pressed="false"><i></i></button><button type="button" class="sw" data-c="burgundy" style="--c:#7A1F3D" aria-label="Marun" data-en-label="Burgundy" aria-pressed="false"><i></i></button><button type="button" class="sw" data-c="teal" style="--c:#00616E" aria-label="Toska" data-en-label="Teal" aria-pressed="false"><i></i></button><button type="button" class="sw" data-c="mocha" style="--c:#A47864" aria-label="Moka" data-en-label="Mocha" aria-pressed="false"><i></i></button><button type="button" class="sw" data-c="sand" style="--c:#B8892B" aria-label="Emas pasir" data-en-label="Sand gold" aria-pressed="false"><i></i></button><button type="button" class="sw" data-c="indigo" style="--c:#2F2A6B" aria-label="Nila malam" data-en-label="Night indigo" aria-pressed="true"><i></i></button><button type="button" class="sw" data-c="sage" style="--c:#8A9A7B" aria-label="Sage" data-en-label="Sage" aria-pressed="false"><i></i></button><button type="button" class="sw" data-c="rose" style="--c:#B5727E" aria-label="Mawar" data-en-label="Dusty rose" aria-pressed="false"><i></i></button><button type="button" class="sw" data-c="lavender" style="--c:#9C8AC9" aria-label="Lavender" data-en-label="Lavender" aria-pressed="false"><i></i></button><button type="button" class="sw" data-c="peach" style="--c:#F2A07B" aria-label="Persik" data-en-label="Peach" aria-pressed="false"><i></i></button><button type="button" class="sw" data-c="lilac" style="--c:#A07AA0" aria-label="Lila" data-en-label="Lilac" aria-pressed="false"><i></i></button><button type="button" class="sw" data-c="coral" style="--c:#FF6F4A" aria-label="Koral" data-en-label="Coral" aria-pressed="false"><i></i></button></div>
+    <div class="mode"><output id="cname" aria-live="polite"></output><div class="opts" role="group" aria-label="Mode tampilan" data-en-label="Display mode"><button type="button" class="opt" data-mode="light" aria-pressed="false" data-en="Light">Terang</button><button type="button" class="opt" data-mode="dark" aria-pressed="true" data-en="Dark">Gelap</button></div></div>
+  </div></div></section>
+
+  <section id="doa" data-t="3"><div class="hold"><div class="panel">
+    <h2 data-en="Every dua names its source">Setiap doa menyebut sumbernya</h2>
+    <div class="say" aria-live="polite"><p data-for="listen" data-en="All of Hisnul Muslim, 276 duas, plus 31 from the Qur'an, with references and grading. Narrations al-Albani graded weak are left out.">Seluruh Hisnul Muslim, 276 doa, ditambah 31 doa dari Al-Qur'an, dengan rujukan dan derajatnya. Riwayat yang dinilai lemah oleh al-Albani tidak dimuat.</p><p data-for="library" class="off" data-en="55 occasions, from waking up to travelling, in groups that are easy to find.">55 keadaan, dari bangun tidur sampai safar, dalam kelompok yang mudah dicari.</p><p data-for="search" class="off" data-en="Search in Arabic, Indonesian or English. Share a dua as an image that carries its source.">Cari dalam bahasa Arab, Indonesia, atau Inggris. Bagikan satu doa sebagai gambar yang membawa sumbernya.</p><p data-for="routine" class="off" data-en="Put the duas you choose in your own order, then read them one by one with Start.">Susun doa pilihan Anda dalam urutan sendiri, lalu baca satu per satu dengan Mulai.</p></div>
+    <div class="opts" role="group" aria-label="Layar doa" data-en-label="Dua screens"><button type="button" class="opt" aria-pressed="true" data-key="listen" data-y="0.41" data-z="0.72" data-en="Source">Sumber</button><button type="button" class="opt" aria-pressed="false" data-key="library" data-y="0.36" data-z="1.0" data-en="All duas">Semua doa</button><button type="button" class="opt" aria-pressed="false" data-key="search" data-y="0.32" data-z="1.04" data-en="Search">Cari</button><button type="button" class="opt" aria-pressed="false" data-key="routine" data-y="0.3" data-z="1.04" data-en="My sets">Rangkaian</button></div>
+  </div></div></section>
+
+  <section id="pasang" data-t="3"><div class="hold"><div class="panel">
+    <h2 data-en="Everything stays on your phone">Semuanya tetap di ponsel Anda</h2>
+    <p data-en="Works without internet. No account, no ads, no analytics. Your location and notes are never sent anywhere.">Berjalan tanpa internet. Tanpa akun, iklan, atau analitik. Lokasi dan catatan Anda tidak dikirim ke mana pun.</p>
     <a class="go apk" href="https://github.com/hystericmoon/muslimdaily/releases/latest" data-en="Download APK">Unduh APK</a>
-    <a class="more" href="https://hystericmoon.github.io/muslimdaily/" data-en="See every feature">Lihat semua fitur</a>
+    <a class="more" href="#cara" data-en="How to install">Cara memasang</a>
   </div></div></section>
 </main>
 
+<div id="paper">
+  <div class="wrap two" id="cara">
+    <div>
+      <h2 data-en="Install in three steps">Pasang dalam tiga langkah</h2>
+      <ol><li data-en="Download the latest APK.">Unduh APK terbaru.</li><li data-en="Open the file. If Android asks, allow your browser to install apps.">Buka berkasnya. Bila Android meminta, izinkan browser Anda memasang aplikasi.</li><li data-en="Done. Adwam tells you when a new version is out.">Selesai. Adwam memberi tahu Anda bila ada versi baru.</li></ol>
+      <a class="go apk" href="https://github.com/hystericmoon/muslimdaily/releases/latest" data-en="Download APK">Unduh APK</a>
+      <small data-en="Free and open source. Android 8.0 or later.">Gratis dan bersumber terbuka. Android 8.0 ke atas.</small>
+    </div>
+    <div id="news" hidden><h2 data-en="New in the latest version">Baru di versi terakhir</h2><div id="newslist"></div></div>
+  </div>
+  <div class="wrap">
+    <h2 data-en="And also">Dan juga</h2>
+    <dl><div><dt data-en="Adhan reminders per prayer">Pengingat adzan per shalat</dt><dd data-en="Plus morning and evening adhkar, before sleep and Friday. All off until you turn them on.">Ditambah dzikir pagi dan petang, sebelum tidur, dan Jumat. Semuanya mati sampai Anda menyalakannya.</dd></div><div><dt data-en="Phone quiet during prayer">Ponsel hening saat shalat</dt><dd data-en="An option to put the phone in Do Not Disturb for a few minutes from each prayer time, then back as it was. Off by default.">Pilihan agar ponsel masuk mode Jangan Ganggu beberapa menit sejak waktu shalat, lalu kembali seperti semula. Mati secara bawaan.</dd></div><div><dt data-en="Saved places and travel mode">Tempat tersimpan dan mode safar</dt><dd data-en="Save home, work or another place and switch in one tap. Times and qibla follow.">Simpan rumah, kantor, atau tempat lain, lalu pindah dengan satu ketukan. Jadwal dan kiblat mengikuti.</dd></div><div><dt data-en="Searchable settings">Pengaturan yang bisa dicari</dt><dd data-en="Calculation method, location, reminders, text, display and audio, with a search field.">Metode hitung, lokasi, pengingat, huruf, tampilan, dan audio, dengan kolom cari.</dd></div><div><dt data-en="Backup and language">Cadangan dan bahasa</dt><dd data-en="One backup file for settings, sets, memorisation and checklist. In Indonesian or English, on tablets too.">Satu berkas cadangan untuk pengaturan, rangkaian, hafalan, dan centang. Dalam bahasa Indonesia atau Inggris, juga di tablet.</dd></div><div><dt data-en="Readable for everyone">Terbaca untuk semua</dt><dd data-en="WCAG AA contrast, text up to 200%, and TalkBack on every screen.">Kontras WCAG AA, huruf hingga 200%, dan TalkBack di setiap layar.</dd></div></dl>
+  </div>
+  <footer class="wrap">
+    <h2 data-en="Sources and credits">Sumber dan kredit</h2>
+    <ul><li data-en="Hisnul Muslim by Sa'id bin Ali al-Qahtani. Arabic text, English translation and Hamad ad-Duraihim's recitation from hisnmuslim.com, IslamHouse.com.">Hisnul Muslim karya Sa'id bin Ali al-Qahthani. Teks Arab, terjemah bahasa Inggris, dan tilawah Hamad ad-Duraihim dari hisnmuslim.com, IslamHouse.com.</li><li data-en="Qur'an text from Tanzil.net, recitation by Maher al-Muaiqly from the King Fahd Glorious Qur'an Printing Complex. Kemenag RI and Saheeh International translations via QuranEnc.com.">Teks Al-Qur'an dari Tanzil.net, tilawah Maher al-Muaiqly dari Kompleks Percetakan Al-Qur'an Raja Fahd. Terjemah Kementerian Agama RI dan Saheeh International melalui QuranEnc.com.</li><li data-en="Mosque data © OpenStreetMap contributors (ODbL).">Data masjid © kontributor OpenStreetMap (ODbL).</li><li data-en="Plus Jakarta Sans and Noto Naskh Arabic fonts, SIL Open Font License. 3D with three.js, MIT licence.">Huruf Plus Jakarta Sans dan Noto Naskh Arabic, SIL Open Font License. 3D dengan three.js, lisensi MIT.</li></ul>
+    <p class="links"><a href="privasi.html" data-en="Privacy policy">Kebijakan privasi</a><a href="https://github.com/hystericmoon/muslimdaily" data-en="Source code">Kode sumber</a><a href="https://github.com/hystericmoon/muslimdaily/releases" data-en="All releases">Semua rilis</a></p>
+  </footer>
+</div>
+
 <nav id="day" aria-label="Waktu dalam sehari" data-en-label="Time of day">
   <span class="line" aria-hidden="true"><i></i></span>
-  <a href="#subuh" data-en="Fajr" aria-current="true">Subuh</a><a href="#siang" data-en="Midday">Siang</a><a href="#petang" data-en="Maghrib">Maghrib</a><a href="#malam" data-en="Isha">Isya</a>
+  <a href="#mulai" data-en="Fajr" aria-current="true">Subuh</a><a href="#kiblat" data-en="Midday">Siang</a><a href="#hafalan" data-en="Maghrib">Maghrib</a><a href="#tema" data-en="Isha">Isya</a>
 </nav>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="mark"><path d="M32.05,256.00 L28.96,256.15 L25.85,256.60 L22.80,257.35 L20.39,258.18 L17.53,259.46 L14.96,260.91 L12.39,262.72 L10.44,264.35 L8.35,266.44 L6.35,268.86 L4.60,271.47 L3.37,273.70 L2.11,276.57 L1.18,279.37 L0.49,282.44 L0.14,284.96 L0.00,287.91 L0.14,291.04 L0.49,293.56 L1.18,296.62 L2.18,299.60 L3.46,302.47 L4.91,305.04 L6.71,307.61 L8.35,309.56 L10.58,311.77 L12.86,313.65 L15.47,315.40 L17.70,316.62 L20.57,317.89 L23.56,318.86 L26.44,319.51 L28.96,319.85 L32.05,320.00 L356.05,320.00 L360.60,319.67 L364.62,318.81 L368.88,317.29 L372.53,315.40 L376.97,312.17 L379.11,310.13 L381.17,307.76 L382.98,305.20 L384.26,303.00 L386.41,297.95 L387.67,292.60 L387.99,287.12 L387.75,283.99 L387.24,281.08 L385.60,275.84 L383.40,271.47 L380.29,267.17 L376.83,263.71 L372.53,260.60 L368.88,258.71 L364.44,257.13 L360.79,256.36 L355.31,255.88 L352.74,255.31 L350.31,254.30 L347.79,252.66 L345.63,250.57 L343.75,247.76 L342.63,244.97 L342.04,241.64 L342.04,239.76 L342.33,237.53 L342.96,235.36 L343.71,233.64 L344.67,232.02 L351.95,221.65 L357.75,212.03 L363.04,201.63 L367.44,191.15 L370.95,180.69 L373.48,170.99 L375.54,159.94 L376.77,149.25 L377.42,137.41 L377.24,124.55 L376.79,118.26 L376.11,112.08 L374.11,100.37 L371.49,89.91 L369.71,84.29 L367.72,78.81 L365.51,73.46 L363.08,68.26 L357.80,58.64 L354.57,53.62 L350.73,48.25 L347.05,43.64 L342.73,38.76 L338.64,34.60 L333.90,30.23 L329.44,26.54 L324.02,22.51 L318.71,18.99 L313.78,16.07 L307.84,12.95 L302.07,10.31 L296.78,8.19 L290.45,6.01 L284.01,4.17 L277.47,2.66 L270.84,1.49 L264.47,0.69 L258.75,0.23 L251.96,0.01 L245.05,0.11 L238.17,0.54 L231.35,1.29 L224.60,2.35 L217.95,3.71 L211.67,5.30 L205.21,7.25 L198.87,9.48 L192.38,12.11 L186.29,14.91 L180.35,17.97 L174.55,21.29 L168.04,25.46 L162.36,29.49 L156.06,34.46 L150.23,39.57 L145.20,44.43 L139.69,50.32 L134.65,56.29 L130.38,61.91 L125.92,68.40 L122.18,74.47 L118.35,81.44 L115.19,87.92 L112.03,95.34 L109.50,102.20 L107.06,110.02 L105.21,117.20 L103.74,124.24 L102.59,131.40 L101.75,138.56 L101.16,146.58 L100.94,153.18 L101.03,161.39 L101.48,169.08 L102.13,175.47 L103.30,183.33 L104.86,191.04 L106.80,198.59 L109.11,205.97 L111.79,213.16 L114.65,219.78 L118.00,226.58 L122.04,233.85 L123.10,236.66 L123.59,239.61 L123.50,242.61 L122.82,245.53 L121.41,248.59 L119.09,251.54 L116.13,253.83 L112.71,255.34 L109.39,255.96Z M232.25,238.70 L229.72,239.53 L227.10,239.91 L224.44,239.83 L221.84,239.29 L219.72,238.48 L214.72,235.87 L206.28,230.75 L198.48,225.07 L194.22,221.48 L190.79,218.28 L187.08,214.43 L184.11,210.99 L180.93,206.89 L178.41,203.22 L174.17,195.87 L170.77,188.27 L168.30,180.87 L166.34,172.28 L165.27,163.89 L164.93,155.17 L165.35,145.88 L166.55,136.58 L168.37,128.44 L170.94,120.44 L174.42,112.39 L178.32,105.28 L183.11,98.23 L188.17,92.12 L194.19,86.09 L200.73,80.71 L207.73,76.02 L215.13,72.05 L222.88,68.84 L230.78,66.45 L239.05,64.83 L247.52,64.06 L255.72,64.17 L263.37,65.12 L269.94,66.67 L276.13,68.83 L281.91,71.58 L287.41,75.01 L292.34,78.91 L296.83,83.40 L300.89,88.50 L304.39,94.11 L307.28,100.06 L309.64,106.48 L311.46,113.43 L312.66,120.50 L313.33,128.00 L313.43,136.11 L312.92,144.69 L311.88,152.75 L310.48,159.28 L308.60,165.63 L306.25,171.84 L303.42,177.90 L299.63,184.66 L295.80,190.44 L291.40,196.21 L286.64,201.68 L280.63,207.76 L274.93,212.85 L268.80,217.75 L262.28,222.42 L255.27,226.92 L248.02,231.08 L240.43,234.97Z" fill="#1F5F5B" fill-rule="evenodd"/><path d="M484.00,288.00 L483.84,284.86 L483.38,281.76 L482.62,278.71 L481.56,275.75 L480.22,272.91 L478.61,270.22 L476.74,267.70 L474.63,265.37 L472.30,263.26 L469.78,261.39 L467.08,259.78 L464.24,258.44 L461.29,257.38 L458.24,256.61 L455.14,256.15 L452.00,256.00 L448.86,256.15 L445.76,256.61 L442.71,257.38 L439.75,258.44 L436.91,259.78 L434.22,261.39 L431.70,263.26 L429.37,265.37 L427.26,267.70 L425.39,270.22 L423.78,272.91 L422.43,275.75 L421.38,278.71 L420.61,281.76 L420.15,284.86 L420.00,288.00 L420.15,291.14 L420.61,294.24 L421.38,297.29 L422.43,300.25 L423.78,303.08 L425.39,305.78 L427.26,308.30 L429.37,310.63 L431.70,312.74 L434.22,314.61 L436.91,316.22 L439.75,317.56 L442.71,318.62 L445.76,319.38 L448.86,319.85 L452.00,320.00 L455.14,319.85 L458.24,319.38 L461.29,318.62 L464.24,317.56 L467.08,316.22 L469.78,314.61 L472.30,312.74 L474.63,310.63 L476.74,308.30 L478.61,305.78 L480.22,303.08 L481.56,300.25 L482.62,297.29 L483.38,294.24 L483.84,291.14Z" fill="#C9A227"/></g></defs></svg>

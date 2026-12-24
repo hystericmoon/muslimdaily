@@ -16,19 +16,19 @@ const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
     await pg.route('https://**', (r) => r.abort()); await pg.addInitScript((l) => localStorage.setItem('adwam-lang', l), l);
     await pg.goto(url); await pg.waitForTimeout(300);
     ok(!js3d, `${n}: reduced motion still fetched three.js`);
-    for (let i = 0; i < 4; i++) {
-      await pg.evaluate((i) => scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * i / 3), i); await pg.waitForTimeout(120);
+    for (let i = 0; i < 10; i++) {
+      await pg.evaluate((i) => { const x = document.querySelectorAll('main > section')[i]; scrollTo({ top: x.offsetTop + (x.offsetHeight - innerHeight) / 2, behavior: 'instant' }); }, i); await pg.waitForTimeout(120);
       const r = await pg.evaluate((i) => {
         const out = { txt: [], hit: [], wide: document.documentElement.scrollWidth > innerWidth, tall: document.documentElement.classList.contains('tall') };
         const num = (c) => c.match(/[\d.]+/g).map(Number);
-        for (const e of document.querySelectorAll('header *, nav *, section:nth-of-type(' + (i + 1) + ') *')) {
-          if (![...e.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim()) || !e.offsetWidth) continue;
+        for (const e of document.querySelectorAll('header *, nav *, main > section:nth-of-type(' + (i + 1) + ') *' + (i === 9 ? ',#paper *' : ''))) {
+          if (![...e.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim()) || !e.offsetWidth || getComputedStyle(e).visibility === 'hidden') continue;
           let b = e; while (b && num(getComputedStyle(b).backgroundColor)[3] === 0) b = b.parentElement;
           const bg = num(getComputedStyle(b).backgroundColor); out.txt.push([e.textContent.trim().slice(0, 30), num(getComputedStyle(e).color).slice(0, 3), bg.slice(0, 3), bg[3] ?? 1]);
         }
         const p = document.querySelectorAll('.panel')[i].getBoundingClientRect(), d = document.querySelector('#day').getBoundingClientRect(), h = document.querySelector('header .chip').getBoundingClientRect();
         out.clash = !out.tall && (p.bottom > d.top || p.top < h.bottom); out.p = [p.top, p.bottom, d.top, h.bottom].map(Math.round);
-        for (const e of document.querySelectorAll('header a,header button,nav a,.panel a')) { const q = e.getBoundingClientRect(); if (q.width) out.hit.push([e.textContent.trim(), q.width, q.height]); }
+        for (const e of document.querySelectorAll('header a,header button,nav a,#paper a,.panel :is(a,button,input)')) { const q = e.getBoundingClientRect(); if (q.width) out.hit.push([e.textContent.trim(), q.width, q.height]); }
         return out;
       }, i);
       for (const [t, fg, bg, a] of r.txt) for (const under of [0, 255]) { const k = ratio(fg, bg.map((v) => v * a + under * (1 - a))); worst = Math.min(worst, k); ok(k >= 4.5, `${n} stop ${i}: "${t}" ${k.toFixed(2)}:1`); }
@@ -37,10 +37,10 @@ const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
     }
     // keyboard: every control is reached, has a name and shows focus
     await pg.evaluate(() => { scrollTo(0, 0); document.activeElement.blur(); });
-    const seen = [];
-    for (let k = 0; k < 12; k++) { await pg.keyboard.press('Tab'); seen.push(await pg.evaluate(() => { const e = document.activeElement; return e === document.body ? '' : (e.getAttribute('aria-label') || e.textContent.trim()) + (getComputedStyle(e).outlineStyle === 'none' ? ' NOFOCUS' : ''); })); }
-    const got = seen.filter(Boolean), all = await pg.evaluate(() => [...document.querySelectorAll('a,button')].filter((e) => e.offsetWidth).length);
-    ok(got.length >= all, `${n}: keyboard reached ${got.length} of ${all}`); ok(!got.some((x) => /NOFOCUS/.test(x)), `${n}: no visible focus`);
+    const seen = [], total = await pg.evaluate(() => [...document.querySelectorAll('a,button,input')].filter((e) => e.offsetWidth && getComputedStyle(e).visibility !== 'hidden').length);
+    for (let k = 0; k < total + 2; k++) { await pg.keyboard.press('Tab'); seen.push(await pg.evaluate(() => { const e = document.activeElement; return e === document.body ? '' : (e.getAttribute('aria-label') || e.textContent.trim() || 'NONAME') + (getComputedStyle(e).outlineStyle === 'none' ? ' NOFOCUS' : ''); })); }
+    const got = seen.filter(Boolean), all = await pg.evaluate(() => [...document.querySelectorAll('a,button,input')].filter((e) => e.offsetWidth && getComputedStyle(e).visibility !== 'hidden').length);
+    ok(got.length >= all, `${n}: keyboard reached ${got.length} of ${all}`); ok(!got.some((x) => /NOFOCUS|NONAME/.test(x)), `${n}: no visible focus or no name`);
     if (n === '390x844 id') console.log('Tab order:', got.join(' > '));
     // 200% text
     await pg.addStyleTag({ content: 'html{font-size:200%}' }); await pg.evaluate(() => dispatchEvent(new Event('resize'))); await pg.waitForTimeout(250);
