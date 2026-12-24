@@ -7,7 +7,7 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 24 Dec 2026 WIB (3D website: phone version live, #503; speed-up and carousel plan wait for the owner).
+Last updated: 24 Dec 2026 WIB (3D website: phone version live, #503; speed-up waits for the owner; two carousel sets done).
 
 ## In flight
 
@@ -21,10 +21,11 @@ Last updated: 24 Dec 2026 WIB (3D website: phone version live, #503; speed-up an
 
 0. Website speed-up (Opus): built and tested, NOT live; the owner has not answered yet. It is `tools/site3d/speed-up.patch` (scene.js does not colour what the phone hides). Same picture in 25 views (the desktop night courtyard was not compared, the shot timed out); about 16% less drawing time in the gallery, 5% in the hall, nothing measurable elsewhere (cloud software renderer, no real phone). `check.js` and `try.js` pass. The owner tries it on the test page, which already has it: https://claude.ai/artifact/UYrkfx8f74VHEwYEevA9RR. On a yes: `git apply tools/site3d/speed-up.patch`, delete the patch, run both checks, PR, merge (merging updates the live site). On a no: delete the patch. Later, only if weak phones struggle: bake those places in Blender.
    On "launch": drop `noindex` in `index.html` and `privasi.html`, then forward github.io.
-   **Carousel sets** (owner asked for a plan first, 24 Dec; Sonnet can build): eight sets of eight slides, one topic each. Plan page (private): https://claude.ai/artifact/7SVd7Gei2e4qm9NqfrsQkk, with storyboards for artwork and memorising, outlines for prayer times, dhikr, widgets, Ramadan, qibla and mosques, duas. Waiting for the owner: the look (A a colour per set, recommended; B white like the first carousel; C the website's 3D places) and a yes to build artwork and memorising first. Proposed: one set a week from 31 Dec, Ramadan on 28 Jan. Nothing is built. New captures needed in each set's colour; `Hafalan saya` and `Susun` need a real dua from the app (the plan shows test text). How to render: `tools/promo_carousel/README.md`.
+   **Carousel sets**: look A (a colour per set) chosen. Artwork and memorising are done: media on `promo-assets` in `carousel-artwork/` and `carousel-memorising/`, source and how to render in `tools/promo_carousel/`. Next: the owner looks them over and posts, one a week from 31 Dec. Six sets remain (prayer times, dhikr, widgets, Ramadan for 28 Jan, qibla and mosques, duas), made the same way by adding to `sets.json`. Plan (private): https://claude.ai/artifact/7SVd7Gei2e4qm9NqfrsQkk
 1. 1.42.1 phone check by the owner: how the motion and the count-up feel (shorter if a half-counted time gets in the way), scrolling, battery over a day; from 1.40.0 the switch in App updates and a shared dua image in English.
 2. Website screenshots in Indonesian: the owner runs `tools/site/capture_phone.py --package id.haho.adwam.debug` with the phone in Indonesian and sends the zip; then `tools/site/build_shots.py`, Indonesian alt text, burgundy dark dzikir banner (Sonnet).
-3. Small: remove `HandoverProvider` after the migration window. Idea: a simple sheet for adding duas (checks stay with Opus).
+3. Content (Opus): `sleep_12` (`content/source/duas.csv`) is an instruction ("he recites ..."), not a dua the reader says, yet Hafalan accepts it; check whether its kind should change.
+4. Small: remove `HandoverProvider` after the migration window. Idea: a simple sheet for adding duas (checks stay with Opus).
 
 ## Waiting on the owner
 
