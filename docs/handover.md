@@ -7,25 +7,24 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 24 Dec 2026 WIB (1.42.1 released).
+Last updated: 24 Dec 2026 WIB (1.42.1 released, 3D website planned).
 
 ## In flight
 
-- **1.42.1 is the latest release** (versionCode 89): one refused alarm or a damaged silence state no longer stops the reminders after it (#493, `ReminderFailureTest`). 1.42.0 (#492): numbers count up, labels fit 200% text (#491). 1.41.0 (#489): motion on every page (#487), stability fixes and a new startup profile (#488). None since 1.40.0 is checked on the owner's phone yet.
+- **3D website (owner asked, 24 Dec; hosted on Vercel)**: plan sent, **nothing built, waiting for the owner to pick a direction**: A paper corridor (recommended), B glass courtyard, C pop-up book. Plan page https://claude.ai/artifact/HkTVtsQQf3mENS3BZYjDhj; Blender scenes, decisions and order: `tools/site3d/README.md`; frames: `website-concept/` on `promo-assets`.
+- **1.42.1 is the latest release** (versionCode 89, #494): one failing reminder no longer stops the next (#493). 1.42.0: numbers count up (#491). 1.41.0: motion on every page (#487, #488). None since 1.40.0 is checked on the owner's phone yet.
 - **Motion "Numbers arrive" (owner chose B, 24 Dec)**: on every tab change and page opening, cards rise in order and numbers count up from 0 (owner, 24 Dec; replaced the sliding digits of 1.41.0); Back shows everything at once. Code: `design/.../glass/Arrival.kt`; rules and preview: the `motion` skill.
 - **Release check (owner asked, 24 Dec)**: results in history, "Release check, 24 Dec". Open: scrolling and battery on a real phone, a TalkBack pass; the owner turns on secret scanning, push protection and Dependabot alerts in the repository's security settings (blocked from the cloud).
 - **Update notification (owner chose A for all, 23 Dec)**: silent, one tap to the update page; once per version; own switch under "Periksa otomatis", on by default. A background check must not reset the 20 h in-app check. Code: `app/.../update/`, `Notifier.kt`.
-- **Promo film, carousel look** (owner approved 23 Dec): 3D phones, arch artwork, real glass; vertical, square and widescreen in Indonesian and English. Replaces every earlier film. **All six done, 24 Dec (WIB)** (#483), stored in `films/` on `promo-assets` (public); the owner has not commented on them yet. Not in git: re-render with `tools/promo_film/README.md`. three.js (MIT) draws the phone; it is not committed. The owner posts with `tools/promo_film/captions.md`; captions keep "Narasi dibuat dengan suara AI".
-  - The source line under the Eid takbir (`eid_01`) stays Indonesian in the English film (owner agreed, 23 Dec).
-- **Feature carousel**: 8 slides, Indonesian and English, 3D phones, on the canvas https://claude.ai/artifact/KWTNEsGBh6LTeMgC9z1KN2 (23 Dec); the owner posts; the 16 PNGs are in `carousel-features/` on `promo-assets`. Scripts: `tools/promo_carousel/README.md`; alt text to paste per slide: `alt-text.md` there.
+- **Promo**: six films and 16 carousel slides, done and on `promo-assets` (public); the owner posts them. Captions `tools/promo_film/captions.md` (keep "Narasi dibuat dengan suara AI"), alt text `tools/promo_carousel/alt-text.md`, how to re-render: the READMEs there. Details: history, "Moved from handover, 24 Dec".
 - **Rules that stay**: Ramadan (1 Ramadan is 8 Feb 2027 by the app's calculation; dates are labelled estimates) and the masjid art: history, "Ramadan 1.34.2 to 1.37.0", "Masjid art" and "Moved from handover, 23 Dec". Widgets: "Sekarang" is `TodayStateBuilder`'s `data.current`, never a second rule. minSdk stays 26; do not shrink audio; TalkBack low priority. The assistant checks audio itself. Glass is done (owner); no more tuning unless asked. Next free screenshot number: check `RoutineScreenshotTest`.
 
 ## Next work
 
+0. 3D website, once the owner picks: build only the opening scene, live in the browser, for the owner to judge on their phone (Opus). Adds three.js to the site only, not to the app.
 1. 1.42.1 phone check by the owner: how the motion and the count-up feel (shorter if a half-counted time gets in the way), scrolling, battery over a day; from 1.40.0 the switch in App updates and a shared dua image in English.
-2. Films: the last English "Adwam" sounded like "Adwan" (owner, 24 Dec); fixed with the clearer take from the first line, new English films on `promo-assets`; the owner accepted them as they are (24 Dec), so do not raise the word again. Sound only: `mix.py`, then swap the audio; picture: README.
-3. Website screenshots in Indonesian: the owner runs `tools/site/capture_phone.py --package id.haho.adwam.debug` with the phone in Indonesian and sends the zip; then `tools/site/build_shots.py`, Indonesian alt text, burgundy dark dzikir banner (Sonnet).
-4. Small: remove `HandoverProvider` after the migration window. Idea: a simple sheet for adding duas (checks stay with Opus).
+2. Website screenshots in Indonesian: the owner runs `tools/site/capture_phone.py --package id.haho.adwam.debug` with the phone in Indonesian and sends the zip; then `tools/site/build_shots.py`, Indonesian alt text, burgundy dark dzikir banner (Sonnet).
+3. Small: remove `HandoverProvider` after the migration window. Idea: a simple sheet for adding duas (checks stay with Opus).
 
 ## Waiting on the owner
 
@@ -45,7 +44,7 @@ Not to do: the Wear OS app (owner, 31 Oct); an iPhone/iPad version (owner, 22 De
 - Work on Adwam only (owner, 31 Oct). Clearing routine: the `session-clear` skill. CI details (#350): history.
 - **Orchestration (owner, 12 Dec)**: the main session only plans, briefs, reviews, merges and reports; Sonnet and Haiku sub-agents execute; Opus steps in only for a bug Sonnet can't solve.
 - **Screenshots**: CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR (`115-whats-new-font200` sometimes records blank, 9 KB: restore the old one). Push nothing to the branch while CI runs (pull first).
-- Last session: cloud, 18 to 24 Dec (session_01W2ZFMsFLyhveJYKUstp4CY): releases 1.34.2, 1.37.0, 1.38.0, 1.39.0, 1.40.0, 1.41.0, 1.42.0 and 1.42.1, #449 to #493, the promo film, the masjid art, the widgets. Before: cloud, 18 Dec: #436-#442 and release 1.34.1;  local Mac, 17-18 Dec, #423-#434 and 1.34.0. Older: history, "Sessions (archive)".
+- Last session: cloud, 18 to 24 Dec (session_01W2ZFMsFLyhveJYKUstp4CY): releases 1.34.2, 1.37.0, 1.38.0, 1.39.0, 1.40.0, 1.41.0, 1.42.0 and 1.42.1, #449 to #495, the promo film, the masjid art, the widgets, the 3D website plan. Before: cloud, 18 Dec: #436-#442 and release 1.34.1;  local Mac, 17-18 Dec, #423-#434 and 1.34.0. Older: history, "Sessions (archive)".
 
 ## Session setup (cloud)
 

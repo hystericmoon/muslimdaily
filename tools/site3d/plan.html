@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Adwam website plan</title>
+<meta name="claude:search" content="Plan for a one-page 3D website for the Adwam prayer app: three rendered directions in paper and glass with one recommended, a slider that moves the scene through four times of day, a scene-by-scene scroll storyboard, how it is built, comfort and accessibility rules, hosting and the decisions needed.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#0e1f1e);--ink:light-dark(#12302e,#eaf3f1);--soft:light-dark(#46605d,#a9c2be);--deep:#134b47;--field:light-dark(#dcebe8,#17332f);--line:light-dark(#bcd3cf,#2f524d);--gold:#e2b93b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:800}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.025em;font-weight:800;margin-bottom:12px}
+h3{font-size:20px;line-height:1.25;font-weight:700;margin-bottom:6px}
+.lead{max-width:66ch;color:var(--soft);margin-bottom:28px}
+section,header,footer{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+header{background:var(--deep);color:#fff}header p{max-width:60ch;margin-top:14px;color:#d6e9e6}
+.day{padding:0;background:#0d1e28;color:#fff;position:relative}
+.stage{position:relative;aspect-ratio:16/10;max-height:86vh;width:100%;overflow:hidden}
+.stage img{position:absolute;inset:0;height:100%;object-fit:cover}
+.ctl{padding:18px max(5vw,16px) 26px;display:grid;gap:4px}
+.ctl label{font-weight:700}.ctl input{width:100%;height:44px;accent-color:var(--gold);margin:0;cursor:pointer}
+.ctl div{display:flex;justify-content:space-between;font-size:14px;color:#c9dadb}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.pick{display:grid;gap:28px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.pick article{grid-column:span 6}.pick article:first-child{grid-column:span 12;background:var(--field);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1.5fr 1fr;align-items:center}
+.pick article:first-child>div{padding:clamp(20px,3vw,40px)}.pick article:first-child img{height:100%;object-fit:cover}
+.pick article:not(:first-child) img{border-radius:24px;margin-bottom:16px}
+.tag{display:inline-block;background:var(--gold);color:#1c1a05;font-weight:700;font-size:14px;padding:5px 14px;border-radius:99px;margin-bottom:12px}
+dl{margin:12px 0 0;display:grid;gap:8px}dt{font-weight:700;float:left;margin-right:6px}dd{margin:0}
+.story{background:var(--field)}
+.sc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(18px,4vw,56px);align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.sc img{border-radius:20px;aspect-ratio:16/10;object-fit:cover}
+.sc p{max-width:58ch}.sc p+p{margin-top:8px}.sc b{font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.steps div{background:var(--deep);color:#fff;padding:22px;border-radius:6px}.steps div:first-child{border-radius:24px 6px 6px 24px}.steps div:last-child{border-radius:6px 24px 24px 6px;background:var(--gold);color:#1c1a05}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 48px;margin-top:36px}
+.two p{color:var(--soft)}
+.ask{background:var(--deep);color:#fff}.ask .lead{color:#d6e9e6}.ask ol{margin:0;padding:0;list-style:none;display:grid;gap:0}
+.ask li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 40px;padding:18px 0;border-top:1px solid #3a6f6a}.ask li b{font-size:19px}
+@media(max-width:760px){.pick article,.pick article:first-child{grid-column:span 12}.pick article:first-child,.sc,.ask li{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.steps div,.steps div:first-child,.steps div:last-child{border-radius:14px}.stage{aspect-ratio:4/4}}
+</style></head><body>
+<header><div class="in"><h1>Adwam’s website: walk through one day</h1>
+<p>A single page that is one long corridor of paper arches. Scrolling walks you forward and moves the sun from Fajr to Isha, while the app and its features stand along the way in paper, glass and brass.</p></div></header>
+
+<section class="day" aria-label="The opening scene at four times of day">
+<div class="stage" id="stage"><img src="tunnel-fajr.webp" alt="Rendered corridor of layered paper arches with a phone showing Adwam, a clear glass Adwam mark and a glass sphere. Blue dawn light."><img src="tunnel-day.webp" alt=""><img src="tunnel-maghrib.webp" alt=""><img src="tunnel-isha.webp" alt=""></div>
+<div class="ctl"><label for="t">Drag to move through the day. On the site, scrolling does this.</label>
+<input id="t" type="range" min="0" max="3" step="0.01" value="1" aria-valuetext="Dzuhur"><div><span>Subuh</span><span>Dzuhur</span><span>Maghrib</span><span>Isya</span></div></div>
+</section>
+
+<section><div class="in"><h2>Three directions, all rendered in Blender</h2>
+<p class="lead">These are real 3D frames made for this plan with real Adwam screens, not mood images. They are first drafts: materials and lighting get more work in the build.</p>
+<div class="pick">
+<article><img src="tunnel-maghrib.webp" alt="Corridor of paper arches at dusk with the phone, glass cards and glass mark"><div><span class="tag">Recommended</span><h3>A. The paper corridor</h3><p>You move through the arches from the app’s own artwork, towards the light.</p>
+<dl><div><dt>Why:</dt><dd>The depth is real, so parallax comes from the scene itself. The scroll has a meaning: the prayer day, which is what the app is about.</dd></div><div><dt>Risk:</dt><dd>One continuous scene needs careful loading on phones.</dd></div></dl></div></article>
+<article><img src="glass.webp" alt="Phone under a row of thick tinted glass arches"><h3>B. The glass courtyard</h3><p>Thick glass arches on white, with coloured light falling through them.</p><dl><div><dt>Why:</dt><dd>The brightest and closest to the app’s glass cards.</dd></div><div><dt>Risk:</dt><dd>Large glass is the heaviest thing to draw live. Older Android phones would get a much plainer version.</dd></div></dl></article>
+<article><img src="book.webp" alt="Open book with a paper gate and minarets popping up around the phone"><h3>C. The pop-up book</h3><p>Pages turn, and each feature folds up out of the paper.</p><dl><div><dt>Why:</dt><dd>The most playful, with clear chapters.</dd></div><div><dt>Risk:</dt><dd>The mood is closer to a children’s book, and an open book of religious content may be read as a mushaf.</dd></div></dl></article>
+</div></div></section>
+
+<section class="story"><div class="in"><h2>The scroll, scene by scene</h2>
+<p class="lead">Direction A, seven stops. Each has one big 3D moment and one small thing to touch, so the page stays impressive without hiding what the app does.</p><div id="sc"></div></div></section>
+
+<section><div class="in"><h2>How it gets this realistic in a browser</h2>
+<p class="lead">Blender takes seconds to minutes per frame; a browser has 16 milliseconds. So the slow part, light and soft shadow, is calculated once in Blender and saved onto the models. The browser only moves the camera and draws the glass live.</p>
+<div class="steps"><div><h3>Model</h3><p>Paper, glass, brass and phone in Blender</p></div><div><h3>Bake</h3><p>Light and shadow saved for all four times of day</p></div><div><h3>Compress</h3><p>First view under 3 MB, the rest loads as you scroll</p></div><div><h3>Draw live</h3><p>three.js moves the camera, bends light through glass, reacts to touch</p></div></div>
+<div class="two">
+<div><h3>What will differ from these renders</h3><p>Paper should come very close. Live glass is simpler than Blender glass, so it will look a little less rich, mostly on phones. I’d use small glass objects rather than large panes for that reason.</p></div>
+<div><h3>Strong and weak devices</h3><p>The page measures its own speed and picks one of three levels: full 3D, lighter 3D, or these scenes as still images. Target: 60 frames a second on a laptop, 30 or more on a mid-range Android.</p></div>
+<div><h3>Motion comfort</h3><p>Moving through depth can cause dizziness. The camera only follows your scroll, never takes over, and doesn’t roll. With “reduce motion” on, scenes become stills with a soft fade.</p></div>
+<div><h3>Accessibility</h3><p>All text is real HTML over the scene, at WCAG AA contrast, on a paper or glass panel where the background moves. Everything works by keyboard with 48 px targets. The 3D is hidden from screen readers and described once. Download is reachable from the first screen.</p></div>
+<div><h3>Content rules stay</h3><p>Religious text appears only inside real app screens, whole and with its source. No figures of people, no music. Paper sounds could be added, off by default.</p></div>
+<div><h3>Hosting on Vercel</h3><p>The free plan covers personal, non-commercial sites and 100 GB of traffic a month, roughly 10,000 full visits at 10 MB each. The APK keeps downloading from GitHub, so it uses none of that.</p></div>
+</div></div></section>
+
+<section class="ask"><div class="in"><h2>What happens next</h2><p class="lead">One working scene first, so you can judge it on your own phone before the whole page gets built.</p>
+<ol><li><b>1. Opening scene, live</b><span>The corridor, phone and glass mark running in the browser on a test link. This is where we learn if the realism holds.</span></li>
+<li><b>2. All seven scenes</b><span>Models, light for four times of day, touch details, Indonesian and English text.</span></li>
+<li><b>3. Phones and accessibility</b><span>The three quality levels, reduced motion, keyboard, contrast, load time.</span></li>
+<li><b>4. Launch</b><span>You connect Vercel to the repository. The current site stays online until you approve the new one, and its old address then forwards to it.</span></li></ol></div></section>
+
+<section><div class="in"><h2>Decisions I need from you</h2><div class="two">
+<div><h3>Direction</h3><p>A, B or C. I recommend A.</p></div><div><h3>First language</h3><p>I recommend Indonesian first with an English switch, as in the app.</p></div><div><h3>Address</h3><p>A free vercel.app address works for the test. A domain of your own can be added at launch.</p></div></div></div></section>
+<script>{
+const S=[['tunnel-fajr','Subuh: the opening','The corridor lights up arch by arch while the page loads. Headline, download button and phone are there from the first moment.','The glass mark turns towards your pointer, or as you tilt the phone.'],
+['tunnel-day','Pagi: today at a glance','You pass the first arches. The Today cards lift off the phone as thick glass, one behind the other.','Drag the glass cards apart and they settle back in order.'],
+['glass','Dzuhur: duas and adhkar','Arches turn to glass and coloured light crosses the floor. A dua page is shown whole, with its source.','Arabic text stays still. Only the paper around it moves.'],
+['qibla','Ashar: qibla','The camera looks down into a paper rosette with a glass and brass compass on top.','Move the pointer or your finger and the needle swings, then settles.'],
+['tunnel-maghrib','Maghrib: Ramadan and fasting','The corridor turns rose and the lantern light warms. The countdown to breaking the fast stands in front.','The light follows the real countdown on the screen.'],
+['fan','Your colour','Sixteen paper arches open like a fan, one for each theme.','Pick a colour and the whole corridor, phone and page change to it.'],
+['tunnel-isha','Isya: install','Night. Only the doorway glows. Offline, no ads, no account, then download and install steps.','The download button is thick glass that presses in under your finger.']];
+document.getElementById('sc').innerHTML=S.map(([i,t,a,b])=>`<div class="sc"><img src="${i}.webp" loading="lazy" alt=""><div><h3>${t}</h3><p>${a}</p><p><b>To touch:</b> ${b}</p></div></div>`).join('');
+const im=[...document.querySelectorAll('#stage img')],t=document.getElementById('t'),N=['Subuh','Dzuhur','Maghrib','Isya'];
+const go=()=>{const v=+t.value;im.forEach((e,i)=>e.style.opacity=i===0?1:Math.max(0,Math.min(1,v-i+1)));t.setAttribute('aria-valuetext',N[Math.round(v)])};
+t.addEventListener('input',go);go();
+}</script></body></html>
