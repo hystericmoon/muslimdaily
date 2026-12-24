@@ -5,7 +5,15 @@ items and facts that took time to find. Moved here verbatim on 3 Nov 2026 to kee
 short. Read a section when a task touches it (search by row id, PR number or tool name);
 don't read it end to end at session start. Newest first within each section.
 
+## 3D website, 24 Dec
+
+- **3D website (owner chose direction A, the paper corridor, 24 Dec; hosted on Vercel)**: live at https://adwam-haho.vercel.app since 24 Dec (Vercel project in the owner's account, root directory `site3d`; every merge to `main` updates it), still hidden from search with `noindex`. `adwam.vercel.app` is another app with the same name. Built in `site3d/` as a standalone site; private preview https://claude.ai/artifact/UYrkfx8f74VHEwYEevA9RR. The owner liked the opening scene and asked for everything from the github.io page inside it, more to do, a much closer phone and a 3D glide, then (24 Dec) the masjid art at the colour stop, now in all six shapes; ten stops with working controls, then install, what's new, credits and privacy. `site/` stays as it is until launch. Real phone speed is not measured (the cloud has no graphics chip). How it works, scripts, decisions: `tools/site3d/README.md`. Plan page https://claude.ai/artifact/HkTVtsQQf3mENS3BZYjDhj.
+- Order: opening scene (#496 on), all of github.io's content inside, masjid art at the colour stop, Vercel connected, the wilder ideas drawn (https://claude.ai/artifact/2wdeyeLi5fPHLpH7BouZQu; stills in `website-concept/ideas.webp` on `promo-assets`), all five chosen and built (#501).
+- Cloud cost, software renderer only: the new places take about 1.3 times the corridor, up to 2 times while two show.
+
 ## Moved from handover, 24 Dec
+
+- **Update notification (owner chose A for all, 23 Dec)**: silent, one tap to the update page; once per version; own switch under "Periksa otomatis", on by default. A background check must not reset the 20 h in-app check. Code: `app/.../update/`, `Notifier.kt`.
 
 - **Promo film, carousel look** (owner approved 23 Dec): 3D phones, arch artwork, real glass; vertical, square and widescreen in Indonesian and English. Replaces every earlier film. **All six done, 24 Dec (WIB)** (#483), stored in `films/` on `promo-assets` (public); the owner has not commented on them yet. Not in git: re-render with `tools/promo_film/README.md`. three.js (MIT) draws the phone; it is not committed. The owner posts with `tools/promo_film/captions.md`; captions keep "Narasi dibuat dengan suara AI".
   - The source line under the Eid takbir (`eid_01`) stays Indonesian in the English film (owner agreed, 23 Dec).
@@ -657,6 +665,8 @@ imported), microphone in Memorise (no), #107 (disable the old widget).
   `~/Library/Application Support/Claude/side-session-notes/`; this file supersedes both.
 
 ## Sessions (archive)
+
+- Last session: cloud, 18 to 24 Dec (session_01W2ZFMsFLyhveJYKUstp4CY): releases 1.34.2, 1.37.0, 1.38.0, 1.39.0, 1.40.0, 1.41.0, 1.42.0 and 1.42.1, #449 to #495, the promo film, the masjid art, the widgets, the 3D website plan. Before: cloud, 18 Dec: #436-#442 and release 1.34.1;  local Mac, 17-18 Dec, #423-#434 and 1.34.0. Older: history, "Sessions (archive)".
 
 - Local Mac session 17-18 Dec (Opus): #423-#434, 1.34.0. Local folders deleted after; audit CSVs in `docs/dua-audit-2026-12/`.
 - Last session: local Mac, 11 Dec afternoon: #403 measured and finished (one-card groups, cached shadows, look B, smaller switch, squircles), merged; reading bar started. Before: local_e90ddfde-7fb6-4ef0-9920-99d1f20249af (local Mac, 10-11 Dec): dark mode edge fix, no-clip card glass (Settings 16 to ~10%). Before: local_e90ddfde-7fb6-4ef0-9920-99d1f20249af (local Mac, 10 Dec): #403 smoothness measured and full glass cards made faster (46% to 9% janky), travel buttons stacked. Before: session_01W2ZFMsFLyhveJYKUstp4CY (cloud, 9 Dec night): #404 merged, #403 owner notes, softer outline. Before: local Mac, 9 Dec evening: A55 glass round #402, full glass cards PR. Before: local Mac, 9 Dec: glass gaps closed, PRs #390-#401, 1.31.0 shipped. Before: local Mac, 8 Dec evening: What's New on #348, audit, Android 12 check. Before: local_e90ddfde-7fb6-4ef0-9920-99d1f20249af (local Mac, 7-8 Dec): 1.30.0 polish, PRs #372-#379. Before: session_01W2ZFMsFLyhveJYKUstp4CY (5 Nov-7 Dec): 1.14.0 to 1.29.0 (PRs #314-#331). Older ids: history, "Sessions (archive)".
