@@ -8,7 +8,7 @@ import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -58,7 +58,7 @@ private val MarqueeGap = 12.dp
 private const val FADE_EDGE = 0.18f // mask: transparent, #000 18%, #000 82%, transparent
 
 /**
- * A tinted glass drop (Liquid Glass UI's GlassBadge): 22 dp tall pill, 12 sp semibold text,
+ * A tinted glass drop (Liquid Glass UI's GlassBadge): pill of at least 22 dp, 12 sp semibold text,
  * [container] tint at 82% over what is behind (LENS and BLUR; opaque on SOLID), a soft rim and shadow.
  *
  * The library's text marquee runs here only when the text does not fit the width the badge is
@@ -84,7 +84,7 @@ fun GlassBadge(
     val edge = GlassTuning.edge()
     val shadowColor = Color.Black.copy(alpha = 0.10f)
     val base = modifier
-        .height(BadgeHeight)
+        .heightIn(min = BadgeHeight) // grows with large text, or the letters are cut off
         .shadow(2.dp, shape, clip = false, ambientColor = shadowColor, spotColor = shadowColor)
     val tinted = when {
         tier == GlassTier.SOLID -> base.background(container, shape)
@@ -108,7 +108,7 @@ fun GlassBadge(
     val reduced = HahoTheme.motion.reduced
     val velocity = with(density) { (textWidthPx.toFloat().toDp() + MarqueeGap) * MARQUEE_LOOPS_PER_SECOND }
     Row(
-        surfaced.padding(horizontal = HahoTheme.spacing.sm),
+        surfaced.padding(horizontal = HahoTheme.spacing.sm, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(HahoTheme.spacing.xs, Alignment.CenterHorizontally),
     ) {

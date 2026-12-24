@@ -57,9 +57,9 @@ Status of each: `docs/handover.md`. Related decisions: `docs/roadmap-2026-11.md`
 
 ## Numbers arrive (owner, 24 Dec 2026, option B)
 
-On every tab change, and whenever a page opens, its cards rise 14 dp in order (280 ms, 30 ms apart, 12 places,
-at most 8 steps) and the big times and counts slide in digit by digit (300 ms, 22 ms apart). About
-0.6 s in all. Going back shows everything at once. Decision page:
+On every tab change, and whenever a page opens, its cards rise 14 dp in order (280 ms, 30 ms apart,
+at most 12 steps) and the big times and counts count up from 0 (600 ms, easing out; owner, 24 Dec,
+replacing the digits that slid in). About 1 s in all on the longest page. Going back shows everything at once. Decision page:
 https://claude.ai/artifact/JbTk3D7Nv17x47YubzSMic (private). Code: `design/.../glass/Arrival.kt`.
 
 - `ArrivalPage(arrival)` wraps each destination (`page<Route>` in `AppNavHost`). `AppRoot` counts tab
@@ -68,7 +68,8 @@ https://claude.ai/artifact/JbTk3D7Nv17x47YubzSMic (private). Code: `design/.../g
 - `Modifier.enterReveal(rise)` on a card or section; the order is the order of composition, no index.
   Put it before the glass surface. `ListGroup` and `SectionHeader` already have it.
   **Anything holding Arabic: `rise = false`** (it only fades); same for `ListGroup` and `SettingsSection`.
-- `ArrivingText` for a time or a count, never for Arabic. Drawing only: layout and TalkBack get the plain text.
+- `ArrivingText` for a time or a count, never for Arabic, always with equal-width digits (`tnum`).
+  Drawing only: layout and TalkBack get the real number from the first frame.
 - Rows composed later than 0.9 s (scrolling) are simply there, and so is everything with Reduce motion
   on, in a sheet, or in a preview or screenshot test.
 
