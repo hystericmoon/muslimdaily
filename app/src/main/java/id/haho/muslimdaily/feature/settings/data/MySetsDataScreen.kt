@@ -76,7 +76,7 @@ fun MySetsDataRoute(onBack: () -> Unit, viewModel: MySetsDataViewModel = hiltVie
     val openBackup = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) scope.launch {
             runCatching { viewModel.restore(read(context, uri)) }
-                .onSuccess { say(R.string.backup_restored, it.sets, it.reviews) }
+                .onSuccess { say(R.string.backup_restored, it.reviews) }
                 .onFailure { say(if (it is BackupRepository.TooLargeException) R.string.backup_restore_too_large else R.string.backup_restore_failed) }
         }
     }
