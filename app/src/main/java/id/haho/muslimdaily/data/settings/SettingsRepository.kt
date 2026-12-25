@@ -24,6 +24,8 @@ import id.haho.muslimdaily.core.model.Prayer
 import id.haho.muslimdaily.domain.prayer.HijriConfig
 import id.haho.muslimdaily.domain.ramadan.RamadanPrep
 import kotlinx.coroutines.flow.Flow
+import id.haho.muslimdaily.core.ui.AppLanguage
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -49,7 +51,8 @@ class SettingsRepository @Inject constructor(
 ) {
     internal val store = context.settingsStore
 
-    val settings: Flow<AppSettings> = store.data.map { it.toSettings() }.distinctUntilChanged()
+    // The translation follows the app's language until chosen, so a language switch is a change here too.
+    val settings: Flow<AppSettings> = combine(store.data, AppLanguage.applied) { prefs, _ -> prefs.toSettings() }.distinctUntilChanged()
 
     suspend fun current(): AppSettings = settings.first()
 
@@ -226,6 +229,7 @@ class SettingsRepository @Inject constructor(
             widgetBigNumber = enumOr(K.widgetBigNumber, d.widgetBigNumber),
             arabicFont = enumOr(K.arabicFont, d.arabicFont),
             duaLibraryTab = this[K.duaLibraryTab] ?: d.duaLibraryTab,
+            qiblaDial = enumOr(K.qiblaDial, d.qiblaDial),
             onboardingDone = this[K.onboardingDone] ?: d.onboardingDone,
             whatsNewSeen = this[K.whatsNewSeen] ?: d.whatsNewSeen,
             elevationChecked = this[K.elevationChecked] ?: false,
@@ -294,6 +298,7 @@ class SettingsEditor internal constructor(private val p: MutablePreferences) {
     var hideFillWhilePlaying: Boolean by key(K.hideFillWhilePlaying, true)
     var showPhraseTrack: Boolean by key(K.showPhraseTrack, true)
     var duaLibraryTab: String by key(K.duaLibraryTab, "")
+    var qiblaDial: QiblaDialStyle by enumKey(K.qiblaDial, QiblaDialStyle.STAR)
     var onboardingDone: Boolean by key(K.onboardingDone, false)
     var whatsNewSeen: String by key(K.whatsNewSeen, "")
     var elevationChecked: Boolean by key(K.elevationChecked, false)
@@ -423,6 +428,7 @@ internal object K {
     val hideFillWhilePlaying = booleanPreferencesKey("hide_fill_while_playing")
     val showPhraseTrack = booleanPreferencesKey("show_phrase_track")
     val duaLibraryTab = stringPreferencesKey("dua_library_tab")
+    val qiblaDial = stringPreferencesKey("qibla_dial")
     val onboardingDone = booleanPreferencesKey("onboarding_done")
     val whatsNewSeen = stringPreferencesKey("whats_new_seen")
     val elevationChecked = booleanPreferencesKey("elevation_checked")
@@ -478,7 +484,7 @@ internal object K {
         "loc_name", "loc_lat", "loc_lon", "loc_tz", "loc_source", "loc_updated", "loc_elevation",
         "travel_mode", "dhuhr_qabliyah_rakah", "checklist_history", "audio_speed", "reciter", "auto_advance",
         "haptics", "run_from_memory", "widget_opacity", "widget_text_mode", "widget_big_number", "arabic_font", "phrase_layout",
-        "phrase_fill", "hide_fill_while_playing", "show_phrase_track", "dua_library_tab", "onboarding_done",
+        "phrase_fill", "hide_fill_while_playing", "show_phrase_track", "dua_library_tab", "qibla_dial", "onboarding_done",
         "whats_new_seen", "elevation_checked", "dhikr_count", "dhikr_target", "hijri_confirmed_for", "hijri_starts",
         "missed_fasts", "quran_plan_year", "quran_page",
         "widget_alarm_note_dismissed", "dua_toggle_hint_seen", "run_mark_hint_seen", "mem_loops",

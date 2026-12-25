@@ -225,6 +225,7 @@ Channels: Prayer times (with sound), Prayer times (silent), Reminders (no sound)
 
 - Direction from the saved location, shown as degrees from true north ("Qibla %1$d° from true north, from %2$s").
 - Compass guidance: "Facing the qibla", "Turn %d° right", "Turn %d° left".
+- Three looks of the glass compass, switched at the bottom and remembered: Drops, Rings, Star (default).
 - Warnings: low compass accuracy ("Move the phone in a figure 8 a few times."); no compass ("This phone has no compass. Use the angle below with another compass."); note: "Hold the phone flat, away from metal, magnets and electronic devices."
 - States: no location ("Set a location to calculate the qibla direction.").
 

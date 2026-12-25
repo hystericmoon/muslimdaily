@@ -60,6 +60,8 @@ import id.haho.muslimdaily.feature.memorize.session.MemorizeUiState
 import id.haho.muslimdaily.feature.memorize.session.Playing
 import id.haho.muslimdaily.feature.memorize.session.Step
 import org.junit.Rule
+import id.haho.muslimdaily.feature.qibla.QiblaContent
+import id.haho.muslimdaily.feature.qibla.QiblaUiState
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
@@ -89,6 +91,11 @@ class AccessibilityChecksTest {
     @Test fun today() = check { TodayScreen(TodayPreviewData.ready(), TodayActions()) }
 
     @Test fun todayDark() = check(ThemeMode.DARK) { TodayScreen(TodayPreviewData.ready(), TodayActions()) }
+
+    /** The qibla compass with its switcher, turning and facing. */
+    @Test fun qibla() = check { QiblaContent(QiblaUiState.Ready("Jakarta", 295.15, 250.0, reliable = true), {}) }
+
+    @Test fun qiblaFacingDark() = check(ThemeMode.DARK) { QiblaContent(QiblaUiState.Ready("Jakarta", 295.15, 295.0, reliable = true), {}) }
 
     /** The floating dock (icons only): tab targets, names and contrast, over Today, light and dark. */
     @Test fun dock() = check { DockScene(GlassTier.LENS) }

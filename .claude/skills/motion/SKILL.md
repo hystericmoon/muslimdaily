@@ -20,7 +20,7 @@ the owner). At most **one signature motion per screen**.
 
 Curves (Compose `CubicBezierEasing`): arrive `(0.05, 0.7, 0.1, 1.0)`, leave `(0.3, 0.0, 0.8, 0.15)`
 (and shorter than the arrival), move across the screen `(0.2, 0.0, 0.0, 1.0)`. Springs only for
-physical things (sheet, Qibla needle): `spring(dampingRatio = 0.8f, stiffness =
+physical things (sheet, Qibla compass): `spring(dampingRatio = 0.8f, stiffness =
 Spring.StiffnessMediumLow)`. Keep these as shared constants in one file under
 `core/designsystem/` (create it with the first motion change); don't repeat numbers per screen.
 
@@ -48,7 +48,7 @@ Spring.StiffnessMediumLow)`. Keep these as shared constants in one file under
 1. **Today**: a thin ring or line fills between the previous and next prayer; the "Now" highlight
    slides between prayer rows instead of jumping (one shared highlight, transform only).
 2. **Mark as read**: the check draws itself, one soft scale (1.0, 1.08, 1.0), one haptic tap.
-3. **Qibla**: damped needle; pulses once and gives one haptic when aligned, then stays still.
+3. **Qibla**: the glass compass ("Qibla compass", below); turns gold with one ripple and one haptic when facing, then stays still.
 4. **Screens**: a tab change is a 120 ms fade and the page's cards bring the movement ("Numbers arrive", below); other pages keep the short sideways slide.
 5. **Empty states, onboarding**: staggered fade-in, 40 ms apart, top to bottom.
 6. **Listen and Routine**: the gold phrase highlight glides to the next phrase (scroll already follows).
@@ -74,6 +74,21 @@ https://claude.ai/artifact/JbTk3D7Nv17x47YubzSMic (private). Code: `design/.../g
   on, in a sheet, or in a preview or screenshot test.
 
 Preview: `ARRIVAL_STRIP=<dir> ./gradlew :app:testDebugUnitTest --tests '*ArrivalStripPreviewTest' -Proborazzi.test.record=true` (never commit the images). Test: `ArrivalTest`.
+
+## Qibla compass (owner, 25 Dec 2026: all three looks, switcher at the bottom)
+
+Drops, Rings and Star (`QiblaDialStyle`, saved; Star by default) in `feature/qibla/`: `CompassMotion.kt`
+(the springs), `CompassGlass.kt` (the AGSL glass, Android 13+), `QiblaDial.kt` (the drawing, with plain
+rims and drops on lower glass tiers). Decision page (private): https://claude.ai/artifact/337cbMbs5WkGfBfubsA6d9.
+
+- Springs are read only while drawing: a sensor reading never lays the screen out. Each part follows with
+  its own weight through `AdwamMotion.follow`. A turn always goes the short way (`shortWay`; the star's
+  panes modulo 45 degrees). No loop: a phone lying still draws nothing.
+- Gold, ripple and the Ka'bah in the middle only when facing within 3 degrees **and** the compass is reliable.
+- The parts gather once when the page opens or the look changes. "Remove animations": all of it snaps, and
+  the light no longer follows the phone's tilt.
+
+Preview: `QIBLA_STRIP=<dir> ./gradlew :app:testDebugUnitTest --tests '*QiblaStripPreviewTest' -Proborazzi.test.record=true` (never commit the images).
 
 ## Liquid motion (1.30.0, dinggao feel)
 

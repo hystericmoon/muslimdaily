@@ -56,6 +56,7 @@ Leave the phone idle (screen off, unplugged) for at least one full prayer cycle.
 | 4.3 | Rotate to landscape | Pointer stays on the same real-world direction. |
 | 4.4 | Hold near a laptop or speaker | Calibration note appears; figure-8 motion clears it. |
 | 4.5 | Phone without a magnetometer (if available) | "Ponsel ini tidak punya kompas…" note; the bearing in degrees is still shown. |
+| 4.6 | Switch between Drops, Rings and Star while turning the phone, then lie it flat and still | Follows without stutter or lag; facing the qibla turns gold once; the choice is kept after reopening. |
 
 ## 5. Widgets and tiles
 

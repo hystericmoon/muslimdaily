@@ -41,6 +41,11 @@ class MuslimDailyApp : Application(), Configuration.Provider {
         }
     }
 
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        AppLanguage.onConfigurationChanged(this)
+    }
+
     private companion object { const val TAG = "MuslimDailyApp" }
 
     override val workManagerConfiguration: Configuration

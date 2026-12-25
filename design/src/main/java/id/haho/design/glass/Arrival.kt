@@ -100,6 +100,10 @@ private fun joinArrival(): Arrival? {
     return remember(arrival) { arrival?.takeIf { it.open && !still } }
 }
 
+/** Whether the page is opening right now, for a part with its own way in (the qibla compass). */
+@Composable
+fun pageArrives(): Boolean = joinArrival() != null
+
 /**
  * Fades and lifts a card in when its page opens (see [ArrivalPage]). Cards follow each other in the
  * order they are composed, 30 ms apart; [joined] shares the place of the card before it. Anything

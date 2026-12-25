@@ -7,6 +7,9 @@ import android.content.res.Configuration
 import android.os.Build
 import android.os.LocaleList
 import androidx.core.content.edit
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import java.util.Locale
 
 /**
@@ -16,12 +19,21 @@ import java.util.Locale
  *
  * Android 13+ keeps the choice as the per-app language (also visible in system settings);
  * older versions apply it to the process's resources at start and to each activity.
+ *
+ * On every version the process follows the choice too ([apply]). The names in the content, dates, clock
+ * style, widgets and notifications read the process's language, and Android does not reliably change
+ * that one: an app in Indonesian showed its categories and dates in English on an English phone (25 Dec 2026).
  */
 object AppLanguage {
     const val INDONESIAN = "id"
     const val ENGLISH = "en"
     private const val PREFS = "app_language"
     private const val KEY = "tag"
+
+    private val _applied = MutableStateFlow<String?>(null)
+
+    /** The language the process is in; changes after a switch, so text kept outside a screen can be made again. */
+    val applied: StateFlow<String?> = _applied.asStateFlow()
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -38,8 +50,9 @@ object AppLanguage {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             // The system recreates the activity with the new configuration.
             activity.getSystemService(LocaleManager::class.java)?.applicationLocales = LocaleList.forLanguageTags(tag)
+            apply(activity.applicationContext, tag)
         } else {
-            applyToProcess(activity.applicationContext, tag)
+            apply(activity.applicationContext, tag)
             activity.recreate()
         }
     }
@@ -47,16 +60,20 @@ object AppLanguage {
     /** Called once from Application.onCreate. */
     fun onAppStart(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val manager = context.getSystemService(LocaleManager::class.java) ?: return
-            // First start on a non-Indonesian device: pin Indonesian rather than follow it.
-            if (manager.applicationLocales.isEmpty && prefs(context).getString(KEY, null) == null) {
-                prefs(context).edit { putString(KEY, INDONESIAN) }
-                manager.applicationLocales = LocaleList.forLanguageTags(INDONESIAN)
+            // Nothing set in the system: the first start, or a reinstall that brought back only our own
+            // record of the choice. Pin the choice (Indonesian until made) rather than follow the device.
+            val manager = context.getSystemService(LocaleManager::class.java)
+            if (manager != null && manager.applicationLocales.isEmpty) {
+                val tag = current(context)
+                prefs(context).edit { putString(KEY, tag) }
+                manager.applicationLocales = LocaleList.forLanguageTags(tag)
             }
-        } else {
-            applyToProcess(context, current(context))
         }
+        apply(context, current(context))
     }
+
+    /** The system resets the process to its own idea of the language on a configuration change; put ours back. */
+    fun onConfigurationChanged(context: Context) = apply(context, current(context))
 
     /**
      * The activity's base context in the chosen language.
@@ -70,21 +87,21 @@ object AppLanguage {
     fun wrap(base: Context): Context {
         val tag = current(base)
         val locale = Locale.forLanguageTag(tag)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (base.resources.configuration.locales[0].language == locale.language) return base
-        } else {
-            Locale.setDefault(locale)
-        }
+        apply(base.applicationContext ?: base, tag)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && base.resources.configuration.locales[0].language == locale.language) return base
         val config = Configuration(base.resources.configuration).apply { setLocale(locale) }
         return base.createConfigurationContext(config)
     }
 
-    @Suppress("DEPRECATION") // the only process-wide switch before per-app languages
-    private fun applyToProcess(context: Context, tag: String) {
+    /** Puts the whole process in [tag]: [Locale.getDefault] and the resources that widgets and notifications use. */
+    @Suppress("DEPRECATION") // the only process-wide switch
+    private fun apply(context: Context, tag: String) {
         val locale = Locale.forLanguageTag(tag)
-        Locale.setDefault(locale)
+        if (Locale.getDefault().language != locale.language) Locale.setDefault(locale)
         val res = context.resources
-        val config = Configuration(res.configuration).apply { setLocale(locale) }
-        res.updateConfiguration(config, res.displayMetrics)
+        if (res.configuration.locales[0].language != locale.language) {
+            res.updateConfiguration(Configuration(res.configuration).apply { setLocale(locale) }, res.displayMetrics)
+        }
+        _applied.value = tag
     }
 }
