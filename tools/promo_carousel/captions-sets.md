@@ -18,7 +18,7 @@ Your prayer times screen can look the way you like. Adwam has six masjid art sha
 
 ### Instagram (Indonesian)
 
-Ingin menghafal doa tanpa terburu-buru? Di Adwam ada empat langkah: Dengar, Susun, Ingat, lalu Cek. Doa muncul lagi untuk diulang setelah 1, 3, 7, 14, dan 30 hari. Tidak ada runtunan atau skor. Gratis, tanpa iklan, tanpa akun: hystericmoon.github.io/muslimdaily
+Ingin menghafal doa tanpa terburu-buru? Di Adwam ada empat langkah: Dengar, Susun, Ingat, lalu Cek. Doa muncul lagi untuk diulang setelah 1, 3, 7, 14, dan 30 hari. Tidak ada target harian atau skor. Gratis, tanpa iklan, tanpa akun: hystericmoon.github.io/muslimdaily
 
 #Adwam #HafalanDoa #AplikasiMuslim #Android
 

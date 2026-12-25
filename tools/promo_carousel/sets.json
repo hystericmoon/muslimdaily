@@ -5,7 +5,7 @@
   {"pose": "left", "ground": "#fbeed2", "art": "sand-arcade", "screens": ["art-shapes"],
    "id": ["Pilih bentuknya", "Dari lengkung bertingkat sampai Gerbang Makkah."], "en": ["Pick a shape", "From a nested arch to the Makkah gate."]},
   {"pose": "two", "ground": "#ececec", "art": "monochrome-ogee", "screens": ["art-above", "art-behind"],
-   "id": ["Di atas tanggal, atau latar belakang", "Pilih posisinya di Hari ini."], "en": ["Above the date, or behind the cards", "Choose its position on Today."]},
+   "id": ["Di atas tanggal atau di latar belakang", "Pilih posisinya di layar Hari ini."], "en": ["Above the date, or behind the cards", "Choose its position on Today."]},
   {"pose": "hang", "ground": "#ddf1e2", "art": "green-arch", "screens": ["art-colour"],
    "id": ["Ikuti warna aplikasi", "Atau pilih warna sendiri untuk gambarnya."], "en": ["Follows the app colour", "Or pick a colour just for the art."]},
   {"pose": "two", "zoom": 1.08, "art_top": 320, "ground": "#fbdfe3", "art": "rose-star", "screens": ["art-gold", "art-same"],
@@ -32,8 +32,8 @@
    "id": ["4. Cek", "Tandai kata yang terlewat, lalu latih lagi."], "en": ["4. Check", "Mark the words you missed, then practice them."]},
   {"pose": "left", "dy": 150, "ground": "#e2e4fb", "art": "indigo-arch", "chips": [1, 3, 7, 14, 30], "screens": ["mem-rated"],
    "id": ["Muncul lagi pada waktunya", "Jeda pengulangan, dalam hari:"], "en": ["It comes back when it is due", "Review intervals in days:"]},
-  {"pose": "end", "ground": "#e2e4fb", "art": "indigo-ogee", "logo": true, "address": true, "screens": ["mem-home-dark"],
-   "id": ["Tanpa runtunan. Tanpa skor.", "Hanya Anda dan doanya."], "en": ["No streaks. No scores.", "Just you and the dua."]}
+  {"pose": "end", "ground": "#e2e4fb", "art": "indigo-ogee", "logo": true, "address": true, "screens": ["mem-home-dark"], "h1_id": 96,
+   "id": ["Tanpa target harian. Tanpa skor.", "Hanya Anda dan doanya."], "en": ["No streaks. No scores.", "Just you and the dua."]}
  ]},
  "prayer": {"slides": [
   {"pose": "right", "ground": "#dbeafb", "art": "blue-arch", "screens": ["pr-today"], "logo": true, "dy": 110, "id": ["Jadwal shalat, sebulan penuh.", "Dari Subuh sampai Isya, untuk kota Anda."], "en": ["Prayer times, all month long.", "From Fajr to Isha, for your city."]},

@@ -32,7 +32,7 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 
 1. Adwam. Enam gambar. 16 warna. Pasang gambar masjid di layar Hari ini. Tiga ponsel menampilkan halaman Hari ini berwarna ungu, toska, dan koral, masing-masing dengan gambar masjid di belakang kartu tanggal dan waktu shalat.
 2. Pilih bentuknya. Dari lengkung bertingkat sampai Gerbang Makkah. Ponsel menampilkan halaman Gambar masjid bernuansa pasir dengan enam bentuk; Gerbang Makkah sedang dipilih.
-3. Di atas tanggal, atau latar belakang. Pilih posisinya di Hari ini. Dua ponsel monokrom: gambar lengkung runcing di atas tanggal pada yang satu, dan di belakang kartu pada yang lain.
+3. Di atas tanggal atau di latar belakang. Pilih posisinya di layar Hari ini. Dua ponsel monokrom: gambar lengkung runcing di atas tanggal pada yang satu, dan di belakang kartu pada yang lain.
 4. Ikuti warna aplikasi. Atau pilih warna sendiri untuk gambarnya. Ponsel menampilkan pengaturan Gambar masjid berwarna hijau: tempat tampil, sakelar Ikuti warna aplikasi yang dimatikan, dan 16 pilihan warna.
 5. Cahaya di dalam. Emas, atau sewarna gambarnya. Dua ponsel bernuansa mawar menampilkan bintang segi delapan di atas tanggal, satu dengan cahaya emas, satu dengan cahaya merah muda.
 6. Terang dan gelap. Gambarnya ikut menyesuaikan. Dua ponsel menampilkan halaman Hari ini berwarna ungu dengan lengkung runcing di belakang kartu, satu dalam mode terang, satu dalam mode gelap.
@@ -61,7 +61,7 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 5. 3. Ingat. Makin lancar, makin banyak kata yang disembunyikan. Dua ponsel menampilkan teks doa dengan kata ditutup kotak: tahap 1 menyembunyikan 30%, tahap 2 menyembunyikan 60%.
 6. 4. Cek. Tandai kata yang terlewat, lalu latih lagi. Ponsel menampilkan langkah 4 dari 4: dua kata ditandai merah dan tombol Latih 2 kata ini.
 7. Muncul lagi pada waktunya. Jeda pengulangan, dalam hari: 1, 3, 7, 14, 30. Ponsel menampilkan teks doa lengkap, keterangan Diulang pada Kamis, 21 Januari 2027, dan tombol Selesai.
-8. Adwam. Tanpa runtunan. Tanpa skor. Hanya Anda dan doanya. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan halaman Hafalan dalam mode gelap: 1 doa perlu diulang hari ini.
+8. Adwam. Tanpa target harian. Tanpa skor. Hanya Anda dan doanya. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan halaman Hafalan dalam mode gelap: 1 doa perlu diulang hari ini.
 
 ## English
 

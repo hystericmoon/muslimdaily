@@ -28,7 +28,7 @@ def slide(name, n, s, lang):
     last = f'<p class="end">{end[lang]}</p><p class="end url">{end["address"]}</p>' if s.get("address") else ""
     h1, p = s[lang]
     return f"""<section style="background:{s['ground']};color:{ink}"><img class="art" src="{art}" style="top:{top}px;width:{size}px;margin-left:{-size // 2}px;opacity:{.8 if dark else .62}">
-<img class="ph" src="{ph}" style="top:{dy}px;transform:scale({s.get('zoom', 1)})"><div class="t" style="{'top:970px' if hang else 'top:80px'}">{logo}<h1 style="font-size:{108 if s.get('logo') else 100}px">{h1}</h1><p style="color:{sub}">{p}</p>{chips}{last}</div></section>"""
+<img class="ph" src="{ph}" style="top:{dy}px;transform:scale({s.get('zoom', 1)})"><div class="t" style="{'top:970px' if hang else 'top:80px'}">{logo}<h1 style="font-size:{s.get('h1_' + lang) or (108 if s.get('logo') else 100)}px">{h1}</h1><p style="color:{sub}">{p}</p>{chips}{last}</div></section>"""
 CSS = f"""@font-face{{font-family:P;src:url({face('site3d/fonts/plus-jakarta-sans.woff2')});font-weight:200 800}}*{{margin:0;box-sizing:border-box}}body{{font-family:P}}
 section{{position:relative;width:1080px;height:1350px;overflow:hidden}}.art{{position:absolute;left:50%}}.ph{{position:absolute;left:0;width:1080px;height:1350px;transform-origin:50% 100%}}
 .t{{position:absolute;left:80px;width:920px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}}h1{{line-height:1.05;letter-spacing:-.035em;word-spacing:.05em;font-weight:800;text-wrap:balance}}
