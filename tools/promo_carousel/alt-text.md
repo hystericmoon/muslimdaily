@@ -80,12 +80,12 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 
 1. Adwam. Jadwal shalat, sebulan penuh. Dari Subuh sampai Isya, untuk kota Anda. Ponsel menampilkan halaman Hari ini berwarna biru: Kamis, 14 Januari 2027, dan Dzuhur berikutnya pukul 12.05.
 2. Jadwal hari ini. Shalat berikutnya langsung terlihat. Ponsel menampilkan tab Shalat: waktu Subuh sampai Maghrib dalam satu garis waktu, dengan Dzuhur pukul 12.05 bertanda Berikutnya.
-3. Iqamah bisa diatur. Samakan jaraknya dengan masjid Anda. Ponsel menampilkan halaman Jarak iqamah: tombol kurang dan tambah untuk setiap shalat, 10 menit untuk Subuh dan 5 menit untuk Maghrib.
+3. Atur waktu iqamah. Samakan dengan jadwal masjid Anda. Ponsel menampilkan halaman Jarak iqamah: tombol kurang dan tambah untuk setiap shalat, 10 menit untuk Subuh dan 5 menit untuk Maghrib.
 4. Jadwal sebulan. Bagikan sebagai gambar atau PDF. Ponsel menampilkan tabel waktu shalat Januari 2027, satu baris untuk setiap hari.
-5. Waktu terlarang. Ditandai merah di jadwal dan di Hari ini. Dua ponsel pada pukul 16.30: jadwal dengan baris merah Waktu terlarang, dan halaman Hari ini dengan keterangan Waktu terlarang hingga 18.18.
-6. Diingatkan sebelum adzan. 10 menit sebelumnya, atau atur sendiri. Ponsel menampilkan halaman Pengingat: Ingatkan sebelum shalat menyala, dengan tombol untuk mengubah jumlah menitnya.
+5. Waktu terlarang. Ditandai merah di jadwal dan layar Hari ini. Dua ponsel pada pukul 16.30: jadwal dengan baris merah Waktu terlarang, dan halaman Hari ini dengan keterangan Waktu terlarang hingga 18.18.
+6. Pengingat sebelum adzan. 10 menit sebelumnya, atau atur sendiri. Ponsel menampilkan halaman Pengingat: Ingatkan sebelum shalat menyala, dengan tombol untuk mengubah jumlah menitnya.
 7. Tanpa internet. Waktu shalat dihitung di ponsel Anda. Ponsel menampilkan halaman Lokasi: Jakarta sebagai lokasi saat ini, tempat tersimpan, dan kolom Cari kota.
-8. Adwam. Pilih kota, jadwal langsung siap. Bisa disesuaikan kapan saja. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan halaman Hari ini berwarna biru dalam mode gelap.
+8. Adwam. Pilih kota, jadwal langsung siap. Bisa diubah kapan saja. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan halaman Hari ini berwarna biru dalam mode gelap.
 
 ## English
 
@@ -103,11 +103,11 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 ## Indonesian
 
 1. Adwam. Siap untuk Ramadan. Berbuka, sahur, dan sepuluh malam terakhir. Tiga ponsel berwarna ungu: hitung mundur berbuka, Persiapan Ramadan dengan 11 hari lagi, dan sepuluh malam terakhir.
-2. Hitung mundur berbuka. Ada di Hari ini selama Ramadan. Ponsel menampilkan Berbuka dalam 38 menit, Maghrib 18.18, dan garis yang menunjukkan perjalanan hari dari akhir sahur sampai berbuka.
-3. Akhir sahur. Lihat sisa waktunya sebelum Subuh. Ponsel pada pukul 03.30 menampilkan Sahur berakhir dalam 1 jam 12 menit, Subuh 04.42.
+2. Hitung mundur berbuka. Tampil di layar Hari ini selama Ramadan. Ponsel menampilkan Berbuka dalam 38 menit, Maghrib 18.18, dan garis yang menunjukkan perjalanan hari dari akhir sahur sampai berbuka.
+3. Akhir sahur. Lihat berapa lama lagi sampai Subuh. Ponsel pada pukul 03.30 menampilkan Sahur berakhir dalam 1 jam 12 menit, Subuh 04.42.
 4. Doa setelah berbuka. Teks Arab, terjemahan, dan sumbernya. Ponsel menampilkan doa berbuka puasa dalam teks Arab dengan terjemahan dan sumber Abu Dawud 2/306.
-5. Sepuluh malam terakhir. Malam ganjil ditandai, doanya sudah siap. Ponsel menampilkan malam 21 sampai 30 dengan malam ganjil diberi bingkai, lalu Doa malam Lailatul Qadar.
-6. Puasa yang perlu diganti. Catat jumlahnya, kurangi satu per satu. Ponsel menampilkan Persiapan Ramadan: sisa 6 hari, dengan tombol Sudah mengganti 1 hari dan Ubah.
+5. Sepuluh malam terakhir. Malam ganjil ditandai, beserta doanya. Ponsel menampilkan malam 21 sampai 30 dengan malam ganjil diberi bingkai, lalu Doa malam Lailatul Qadar.
+6. Puasa yang perlu diganti. Catat sisanya sampai selesai. Ponsel menampilkan Persiapan Ramadan: sisa 6 hari, dengan tombol Sudah mengganti 1 hari dan Ubah.
 7. Kalender puasa sunnah. Senin, Kamis, Ayyamul Bidh, dan lainnya. Ponsel menampilkan Kalender puasa bulan Syakban 1448 H, dengan tanggal 13 sampai 15 disorot dan titik pada setiap Senin dan Kamis.
 8. Adwam. Pasang sebelum Ramadan. Perkiraan 8 Februari 2027, menunggu sidang isbat. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan hitung mundur berbuka dalam mode gelap.
 

@@ -32,7 +32,7 @@ Memorizing a dua takes time, so Adwam goes step by step. The four steps are List
 
 ### Instagram (Indonesian)
 
-Jadwal shalat sebulan penuh, ada di ponsel Anda. Lihat waktu shalat hari ini, waktu terlarang, dan jadwal bulanan yang bisa dibagikan sebagai gambar atau PDF. Atur jarak iqamah sesuai masjid Anda, dan nyalakan pengingat sebelum adzan bila perlu. Semuanya berjalan tanpa internet. Gratis, tanpa iklan, tanpa akun: hystericmoon.github.io/muslimdaily
+Jadwal shalat sebulan penuh, ada di ponsel Anda. Lihat waktu shalat hari ini, waktu terlarang, dan jadwal bulanan yang bisa dibagikan sebagai gambar atau PDF. Samakan waktu iqamah dengan jadwal masjid Anda, dan nyalakan pengingat sebelum adzan bila perlu. Semuanya berjalan tanpa internet. Gratis, tanpa iklan, tanpa akun: hystericmoon.github.io/muslimdaily
 
 #Adwam #JadwalShalat #WaktuShalat #AplikasiMuslim #Android
 
@@ -46,7 +46,7 @@ A month of prayer times, on your phone and offline. Adwam shows today's times, t
 
 ### Instagram (Indonesian)
 
-Ramadan sebentar lagi. Perkiraan awalnya 8 Februari 2027, menunggu hasil sidang isbat. Adwam menampilkan hitung mundur berbuka dan akhir sahur, doa setelah berbuka, serta sepuluh malam terakhir. Sebelum itu, catat puasa yang perlu diganti dan lihat hari puasa sunnah. Gratis, tanpa iklan, tanpa akun: hystericmoon.github.io/muslimdaily
+Ramadan sebentar lagi. 1 Ramadan diperkirakan jatuh pada 8 Februari 2027, menunggu hasil sidang isbat. Adwam menampilkan hitung mundur berbuka dan akhir sahur, doa setelah berbuka, serta sepuluh malam terakhir. Sebelum itu, catat puasa yang perlu diganti dan lihat jadwal puasa sunnah. Gratis, tanpa iklan, tanpa akun: hystericmoon.github.io/muslimdaily
 
 #Adwam #Ramadan #Ramadan1448H #AplikasiMuslim #Android
 
