@@ -1,5 +1,16 @@
 [
  {
+  "version": "1.43.1",
+  "id": [
+   "Daftar sumber pada 44 doa dan hadis kini hanya memuat nama sumbernya. Sebelumnya, sebagian keterangan ikut tercantum sebagai nama kitab.",
+   "Enam hadis yang menjelaskan keutamaan atau tata cara tidak lagi muncul di hafalan dan rangkaian karena bukan bacaan doa. Anda tetap bisa membacanya di Doa."
+  ],
+  "en": [
+   "The source list on 44 duas and hadith now shows only the names of the sources. Before, some remarks were listed as if they were books.",
+   "Six hadith that explain a virtue or a practice no longer appear in memorizing and routines, because they are not duas to recite. You can still read them in Duas."
+  ]
+ },
+ {
   "version": "1.43.0",
   "id": [
    "Bahasa: nama doa, tanggal, pengingat, dan widget kini mengikuti bahasa yang Anda pilih di aplikasi.",
@@ -10,15 +21,6 @@
    "Language: dua names, dates, reminders and widgets now follow the language you choose in the app.",
    "Qibla direction: three new compass looks, Drops, Rings and Star. Choose one at the bottom of the screen.",
    "Clearer Indonesian text throughout the app, with consistent terms."
-  ]
- },
- {
-  "version": "1.42.1",
-  "id": [
-   "Pengingat lebih andal: jika satu pengingat gagal dipasang, yang lain tetap terpasang."
-  ],
-  "en": [
-   "Reminders are more reliable: if one can’t be set, the others still are."
   ]
  }
 ]

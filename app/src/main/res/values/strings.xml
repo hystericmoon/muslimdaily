@@ -1144,6 +1144,10 @@
     <string name="whats_new_ok">Oke</string>
     <string name="whats_new_settings">Apa yang baru</string>
     <string name="whats_new_settings_summary">Perubahan di versi ini</string>
+    <string-array name="whats_new_1_43_1">
+        <item>Daftar sumber pada 44 doa dan hadis kini hanya memuat nama sumbernya. Sebelumnya, sebagian keterangan ikut tercantum sebagai nama kitab.</item>
+        <item>Enam hadis yang menjelaskan keutamaan atau tata cara tidak lagi muncul di hafalan dan rangkaian karena bukan bacaan doa. Anda tetap bisa membacanya di Doa.</item>
+    </string-array>
     <string-array name="whats_new_1_43_0">
         <item>Bahasa: nama doa, tanggal, pengingat, dan widget kini mengikuti bahasa yang Anda pilih di aplikasi.</item>
         <item>Arah kiblat: tiga tampilan kompas baru, yaitu Tetesan, Cincin, dan Bintang. Pilih di bagian bawah layar.</item>
