@@ -166,6 +166,30 @@ import id.haho.muslimdaily.feature.today.TodayUiState
 import java.time.LocalDateTime
 import java.time.YearMonth
 import java.time.ZoneId
+import androidx.room.Room
+import id.haho.muslimdaily.data.content.AssetContentSource
+import id.haho.muslimdaily.data.content.ContentImporter
+import id.haho.muslimdaily.data.content.ContentRepository
+import id.haho.muslimdaily.data.db.ContentDatabase
+import id.haho.muslimdaily.data.mosque.MosqueRepository
+import id.haho.muslimdaily.data.settings.PhraseLayout
+import id.haho.muslimdaily.domain.prayer.NextPrayer
+import id.haho.muslimdaily.core.designsystem.component.GlassBarHost
+import id.haho.muslimdaily.feature.duas.category.CategoryContent
+import id.haho.muslimdaily.feature.duas.components.PlayerBar
+import id.haho.muslimdaily.feature.duas.library.DuaLibraryContent
+import id.haho.muslimdaily.feature.duas.library.LibraryTab
+import id.haho.muslimdaily.feature.duas.search.SearchContent
+import id.haho.muslimdaily.feature.mosque.MosqueActions
+import id.haho.muslimdaily.feature.mosque.MosqueHeader
+import id.haho.muslimdaily.feature.mosque.MosqueUiState
+import id.haho.muslimdaily.feature.mosque.NearbyMosqueContent
+import id.haho.muslimdaily.feature.mosque.Origin
+import id.haho.muslimdaily.feature.qibla.QiblaContent
+import id.haho.muslimdaily.data.settings.QiblaDialStyle
+import id.haho.muslimdaily.feature.qibla.QiblaUiState
+import id.haho.muslimdaily.feature.settings.MethodologyContent
+import kotlinx.coroutines.runBlocking
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
@@ -375,6 +399,64 @@ abstract class ZzCarouselSets(private val lang: String) {
         ))
     }
 
+    // Qibla and mosques: all sage, on 18 February 2027, the day the set is posted. The mosques are the ones the app's own data gives for this spot.
+    @Test fun qibla() {
+        val s = ColorTheme.SAGE; val post = LocalDate.of(2027, 2, 18)
+        fun compass(heading: Double, dial: QiblaDialStyle = QiblaDialStyle.STAR, reliable: Boolean = true): @Composable () -> Unit = { Page(R.string.qibla_title) { QiblaContent(QiblaUiState.Ready("Jakarta", 295.15, heading, reliable), {}, dial) } }
+        val near = runBlocking { MosqueRepository(ApplicationProvider.getApplicationContext()).nearest(-6.2146, 106.8451) }
+        val noon = PrayerCalculator().schedule(post, -6.2146, 106.8451, zone, CalculationSettings()).dhuhr
+        val header = MosqueHeader(NextPrayer(Prayer.DHUHR, noon, null), zone, post.atTime(11, 40).atZone(zone).toInstant())
+        val remind = TodayPreviewData.settings.copy(reminders = ReminderSettings(mosqueBefore = true))
+        all(listOf(
+            Shot("qi-star", s, body = compass(294.6)), Shot("qi-star-dark", s, true, body = compass(294.6)),
+            Shot("qi-turn", s, body = compass(248.0)),
+            Shot("qi-drops", s, body = compass(294.6, QiblaDialStyle.DROPS)), Shot("qi-rings", s, body = compass(294.6, QiblaDialStyle.RINGS)),
+            Shot("qi-steady", s, body = compass(248.0, reliable = false)),
+            Shot("qi-near", s) { Page(R.string.mosque_title) { NearbyMosqueContent(MosqueUiState.Ready(Origin.Precise(-6.2146, 106.8451, 12), near), header, canOpenMaps = true, actions = MosqueActions()) } },
+            Shot("qi-allow", s) { Page(R.string.mosque_title) { NearbyMosqueContent(MosqueUiState.NeedsPermission("Jakarta"), null, canOpenMaps = true, actions = MosqueActions()) } },
+            Shot("qi-remind", s, scrollTo = 4, drag = 25f) { Page(R.string.settings_reminders) { RemindersContent(remind, PermissionState(notifications = true, exactAlarms = true), {}, {}, update = {}) } },
+        ))
+    }
+
+    // Duas: all sand. Texts, sources and grades are the shipped content's, and the search is the app's own.
+    @Test fun duas() {
+        val s = ColorTheme.SAND
+        val prefs = ReadingPrefs(if (lang == "en") TranslationMode.ENGLISH else TranslationMode.INDONESIAN)
+        val categories = taxonomy.categories.map { c -> DuaCategory(c.id, c.label, c.order, c.events.map { e -> DuaEvent(e.id, c.id, e.label, e.order, duas.count { it.event == e.id }, e.labelEn) }, c.labelEn) }
+        val query = if (lang == "en") "rain" else "hujan"
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val db = Room.inMemoryDatabaseBuilder(context, ContentDatabase::class.java).allowMainThreadQueries().build()
+        val found = runBlocking { ContentRepository(db, ContentImporter(AssetContentSource(context), db)).search(query) }
+        println("$query: ${found.map { it.id }}")
+        val m = dua("rain_01"); val event = categories.flatMap { it.events }.single { it.id == "rain" }
+        fun read(playback: PlaybackState = PlaybackState(), p: ReadingPrefs = prefs): @Composable () -> Unit = {
+            AdwamExpressiveScreen(title = label("rain"), onBack = {}) {
+                GlassBarHost(bar = { PlayerBar(playback.isPlaying, playback.speed, playback.repeat, true, {}, {}, {}, {}, {}, playback.activePhrase > 0, playback.activePhrase < m.phrases.lastIndex, phraseCount = m.phrases.size, activePhrase = playback.activePhrase) }) { bar ->
+                    DuaDetailContent(DuaDetailState(dua = m, event = event, prefs = p, playback = playback), DuaDetailActions(), bottomPadding = bar)
+                }
+            }
+        }
+        val library: @Composable () -> Unit = { Shell(2) { AdwamExpressiveScreen(title = stringResource(R.string.nav_duas), actions = { SettingsGearButton({}) }) { DuaLibraryContent(categories, routines = sets, tab = LibraryTab.ALL, onSearch = {}) {} } } }
+        all(listOf(
+            Shot("du-read", s, body = read()), Shot("du-read-dark", s, true, body = read()),
+            Shot("du-library", s, body = library),
+            Shot("du-category", s) { CategoryContent(categories.single { it.id == "situational" }, onBack = {}, onOpenEvent = {}) },
+            Shot("du-search", s) { AdwamExpressiveScreen(title = stringResource(R.string.search_title), onBack = {}) { SearchContent(query, found, prefs, {}, {}, autoFocus = false) } },
+            Shot("du-source", s) {
+                Box(Modifier.fillMaxSize()) {
+                    read()(); Box(Modifier.fillMaxSize().background(BottomSheetDefaults.ScrimColor))
+                    Surface(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge, color = Glass.colors.sheet, contentColor = MaterialTheme.colorScheme.onSurface) {
+                        androidx.compose.foundation.layout.Column { BottomSheetDefaults.DragHandle(Modifier.align(Alignment.CenterHorizontally)); SourceSheetContent(m) }
+                    }
+                }
+            },
+            Shot("du-grades", s) { Page(R.string.settings_methodology) { MethodologyContent(bundle.contentVersion, initiallyOpen = setOf(2)) } },
+            Shot("du-listen", s, body = read(PlaybackState("rain_01", true, 1, 0, 1, speed = .85f))),
+            Shot("du-large", s) { AdwamTheme(themeMode = ThemeMode.LIGHT, colorTheme = s, arabicScale = 1.4f, translationScale = 1.2f, content = read()) },
+            Shot("du-flow", s, body = read(p = prefs.copy(layout = PhraseLayout.INLINE, transliteration = true))),
+        ))
+    }
+
     // Widgets on 21 January 2027, transparent PNGs: sets_shots.py puts them on a home screen. Rendered through Glance's RemoteViews, as a launcher gets them.
     private class Fake(private val body: @Composable () -> Unit) : GlanceAppWidget() {
         override val sizeMode = SizeMode.Single
@@ -420,7 +502,7 @@ abstract class ZzCarouselSets(private val lang: String) {
 
     /** The art alone, for the ground behind the phones: the same drawing the app uses on shared images. */
     @Test fun backgrounds() {
-        listOf(ColorTheme.TEAL to "arch", ColorTheme.TEAL to "ogee", ColorTheme.SAND to "arcade", ColorTheme.MONOCHROME to "ogee", ColorTheme.GREEN to "arch", ColorTheme.ROSE to "star", ColorTheme.CORAL to "striped").plus(listOf(ColorTheme.INDIGO, ColorTheme.BLUE, ColorTheme.PURPLE, ColorTheme.GREEN, ColorTheme.CORAL).flatMap { c -> MasjidShape.entries.map { c to it.name.lowercase() } }).forEach { (c, s) ->
+        listOf(ColorTheme.TEAL to "arch", ColorTheme.TEAL to "ogee", ColorTheme.SAND to "arcade", ColorTheme.MONOCHROME to "ogee", ColorTheme.GREEN to "arch", ColorTheme.ROSE to "star", ColorTheme.CORAL to "striped").plus(listOf(ColorTheme.INDIGO, ColorTheme.BLUE, ColorTheme.PURPLE, ColorTheme.GREEN, ColorTheme.CORAL, ColorTheme.SAGE, ColorTheme.SAND).flatMap { c -> MasjidShape.entries.map { c to it.name.lowercase() } }).forEach { (c, s) ->
             listOf(false, true).filter { !it || c == ColorTheme.INDIGO || c == ColorTheme.CORAL }.forEach { dark ->
                 val f = File("/tmp/carousel-cap/art/${c.name.lowercase()}-$s${if (dark) "-dark" else ""}.png"); f.parentFile!!.mkdirs()
                 f.outputStream().use { MasjidArt.render(1200, 1260, MasjidShape.valueOf(s.uppercase()), colorSchemeFor(c, dark = false).primary, true, dark = dark)!!.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }

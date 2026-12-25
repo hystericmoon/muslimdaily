@@ -9,7 +9,7 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 1. Adwam. Shalat, dzikir, dan doa. Sedikit, tapi setiap hari. Ponsel menampilkan halaman Hari Ini dengan tanggal, waktu shalat sekarang, dan waktu berikutnya, di depan lengkung masjid berwarna hijau toska.
 2. Jadwal shalat. Dari Subuh sampai Isya, dengan iqamah yang bisa diatur. Ponsel menampilkan halaman Shalat: jadwal bulanan, kiblat, masjid terdekat, puasa, dan daftar waktu shalat.
 3. Lihat jadwal dari layar utama. Pasang widget, tidak perlu buka aplikasi. Layar utama ponsel dengan dua widget Adwam yang menunjukkan Dzuhur pukul 12.06, 3 jam 36 menit lagi.
-4. Lebih dari 300 doa dan dzikir. Setiap doa mencantumkan sumbernya. Ponsel menampilkan kategori doa, antara lain rutinitas harian, shalat, dzikir pagi dan petang, puasa, dan keluarga.
+4. 250+ doa dan dzikir. Setiap doa mencantumkan sumbernya. Ponsel menampilkan kategori doa, antara lain rutinitas harian, shalat, dzikir pagi dan petang, puasa, dan keluarga.
 5. Masjid terdekat dan arah kiblat. 75.000 masjid dan mushalla di Indonesia, tersedia tanpa internet. Dua ponsel: daftar masjid terdekat dengan jaraknya, dan kompas dengan petunjuk putar 74 derajat ke kanan.
 6. Jadwal Ramadan. Hitung mundur berbuka dan batas akhir sahur setiap hari. Ponsel menampilkan 38 menit lagi menuju berbuka, akhir sahur pukul 04.42, dan berbuka pukul 18.18.
 7. 16 pilihan warna, dalam mode terang dan gelap. Deretan 16 contoh warna di atas lima ponsel yang menampilkan halaman Hari Ini dalam warna berbeda, tiga terang dan dua gelap.
@@ -20,7 +20,7 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 1. Adwam. Prayer, adhkar and duas. A little, every day. A phone shows the Today page with the date, the current prayer time and the next one, in front of teal mosque arches.
 2. Prayer times. From Fajr to Isha, with iqamah times you can adjust. A phone shows the Prayer page: monthly timetable, qibla, nearby masjid, fasting and the list of prayer times.
 3. Prayer times on your home screen. Add a widget. No need to open the app. A phone's home screen with two Adwam widgets showing Dhuhr at 12:06, in 3 hours 36 minutes.
-4. More than 300 duas and adhkar. Each one shows its source. A phone shows the dua categories, including daily timeline, prayer, morning and evening adhkar, fasting and family.
+4. 250+ duas and adhkar. Each one shows its source. A phone shows the dua categories, including daily timeline, prayer, morning and evening adhkar, fasting and family.
 5. Nearby mosques and qibla direction. 75,000 mosques and prayer rooms in Indonesia, available offline. Two phones: a list of nearby mosques with distances, and a compass that says turn 74 degrees right.
 6. Ramadan times. An iftar countdown and the end of suhur, every day. A phone shows 38 minutes until iftar, suhur ending at 04:42 and iftar at 18:18.
 7. 16 colour themes, in light and dark mode. A row of 16 colour samples above five phones showing the Today page in different colours, three light and two dark.
@@ -169,3 +169,51 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 6. See-through background. Set the opacity to suit your wallpaper. A phone shows the Horizon and Two cards widgets with the wallpaper visible behind them.
 7. Matches your app colour. Works on Arch and Two cards. Three phones show the same widgets in green, purple and sand.
 8. Adwam. Add a widget. Long-press the home screen, choose Widgets, then Adwam. Free. No ads. No account. hystericmoon.github.io/muslimdaily. A phone shows the Arch and Two cards widgets in dark mode.
+
+# Qibla set
+
+## Indonesian
+
+1. Adwam. Kiblat dan masjid terdekat. Arah dan jaraknya, tanpa internet. Ponsel menampilkan kompas Bintang berwarna emas dengan tulisan Menghadap kiblat, 295° dari utara sejati, dari Jakarta.
+2. Putar sampai berwarna emas. Artinya Anda sudah menghadap kiblat. Dua ponsel menampilkan kompas Bintang: yang satu bertulisan Putar 47° ke kanan, yang lain sudah berwarna emas dengan tulisan Menghadap kiblat.
+3. Tiga tampilan kompas. Tetesan, Bintang, atau Cincin. Tiga ponsel menampilkan ketiga kompas, semuanya berwarna emas dengan gambar Ka’bah di tengah.
+4. Kompas kurang akurat? Gerakkan ponsel membentuk angka 8. Ponsel menampilkan peringatan Kompas kurang akurat di atas kompas.
+5. Masjid di sekitar Anda. Data 75.000 masjid dan mushala di Indonesia. Ponsel menampilkan Masjid terdekat: Dzuhur 12.10, lalu daftar masjid dengan jarak dan lama jalan kaki, mulai dari 90 meter.
+6. Lokasi dipakai sekali. Tidak disimpan atau dikirim ke mana pun. Ponsel menampilkan halaman Cari masjid di sekitar Anda dengan tombol Izinkan lokasi dan Gunakan lokasi tersimpan.
+7. Pengingat sebelum shalat. Ketuk untuk melihat masjid terdekat. Ponsel menampilkan halaman Pengingat: Ingatkan sebelum shalat menyala, 10 menit sebelum adzan.
+8. Adwam. Cek arah kiblat Anda. Buka Shalat, lalu Kiblat. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan kompas Bintang berwarna emas dalam mode gelap.
+
+## English
+
+1. Adwam. Qibla and nearby mosques. The direction and the distance, offline. A phone shows the Star compass in gold with the words Facing the qibla, 295° from true north, from Jakarta.
+2. Turn until it’s gold. That means you’re facing the qibla. Two phones show the Star compass: one says Turn 47° right, the other has turned gold and says Facing the qibla.
+3. Three compass looks. Drops, Star or Rings. Three phones show the three compasses, all in gold with the Ka’bah in the centre.
+4. Compass a little off? Move your phone in a figure 8. A phone shows the warning Compass accuracy is low above the compass.
+5. Mosques near you. 75,000 mosques and prayer rooms in Indonesia. A phone shows Nearby mosques: Dhuhr 12:10, then a list of mosques with the distance and walking time, starting at 90 metres.
+6. Location, used once. Never stored, never sent anywhere. A phone shows Find mosques near you, with the buttons Allow location and Use saved location.
+7. A reminder before prayer. Tap it to see the nearest mosques. A phone shows the Reminders page: Remind before prayer is on, 10 minutes before the adhan.
+8. Adwam. Check your qibla. Open Prayer, then Qibla. Free. No ads. No account. hystericmoon.github.io/muslimdaily. A phone shows the Star compass in gold in dark mode.
+
+# Duas set
+
+## Indonesian
+
+1. Adwam. 250+ doa beserta sumbernya. Dari bangun tidur sampai tidur lagi. Ponsel menampilkan doa Hujan dengan teks Arab, terjemahan, dan sumber Abu Dawud 1/303, sahih menurut al-Albani.
+2. Pilih menurut momen. Safar, hujan, sakit, dan lainnya. Dua ponsel: yang satu menampilkan kategori di layar Doa, yang lain daftar momen dalam kategori Situasional.
+3. Cari dengan satu kata. Ketik “hujan”, atau kitabnya: “Bukhari”. Ponsel menampilkan 7 hasil untuk kata hujan, dengan kata itu disorot di terjemahannya.
+4. Sumbernya bisa Anda cek. Rujukan, takhrij, dan derajat bila disebutkan. Ponsel menampilkan Sumber dan derajat: Abu Dawud 1/303, sahih menurut al-Albani.
+5. Hanya hadis sahih atau hasan. Ditambah doa dari Al-Qur’an. Ponsel menampilkan halaman Metodologi dengan bagian Kebijakan derajat terbuka.
+6. Dengarkan bacaannya. Atur kecepatannya, atau putar berulang. Ponsel menampilkan doa Hujan dengan frasa yang sedang diputar disorot kuning.
+7. Atur tampilan teksnya. Ukuran, tata letak, dan transliterasi Latin. Dua ponsel menampilkan doa yang sama: yang satu dengan teks mengalir dan transliterasi Latin, yang lain dengan teks lebih besar, satu frasa per baris.
+8. Adwam. Bisa dibaca tanpa internet. Teks dan audionya sudah ada di aplikasi. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan doa Hujan dalam mode gelap.
+
+## English
+
+1. Adwam. 250+ duas, each with its source. From waking up to going to sleep. A phone shows a dua for Rain with the Arabic text, its translation and the source, Abu Dawud 1/303, graded sahih by al-Albani.
+2. Browse by occasion. Travel, rain, illness and more. Two phones: one shows the categories on the Duas page, the other the list of occasions under Situational.
+3. Search with one word. Type “rain”, or a book: “Bukhari”. A phone shows 4 results for rain, with the word highlighted in the translations.
+4. Check the source yourself. References, takhrij and the grade, if stated. A phone shows Source and grading: Abu Dawud 1/303, graded sahih by al-Albani.
+5. Only sahih or hasan hadith. Along with duas from the Qur’an. A phone shows the Methodology page with the Grading policy section open.
+6. Listen to the recitation. Change the speed, or play it on repeat. A phone shows the dua for Rain with the phrase being played highlighted in yellow.
+7. Set the text your way. Size, layout and Latin transliteration. Two phones show the same dua: one as flowing text with Latin transliteration, the other in larger text with one phrase per line.
+8. Adwam. Read them offline. Text and audio are already in the app. Free. No ads. No account. hystericmoon.github.io/muslimdaily. A phone shows the dua for Rain in dark mode.

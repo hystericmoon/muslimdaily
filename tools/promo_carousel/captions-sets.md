@@ -83,3 +83,31 @@ Lihat jadwal shalat langsung dari layar utama. Ada tiga widget: Lengkung, Dua ka
 See the next prayer without opening the app. Adwam has three home screen widgets: Arch, Two cards and Horizon. You can resize them and set the background opacity. Arch and Two cards also follow your app colour. It is free, with no ads and no account: hystericmoon.github.io/muslimdaily
 
 #Adwam #Android #Widgets #MuslimApps
+
+## Qibla set
+
+### Instagram (Indonesian)
+
+Mau shalat di tempat baru? Putar ponsel sampai kompasnya berwarna emas, artinya Anda sudah menghadap kiblat. Pilih tampilan yang Anda suka: Tetesan, Cincin, atau Bintang. Adwam juga menampilkan masjid di sekitar Anda, lengkap dengan jarak dan lama jalan kaki, dari data 75.000 masjid dan mushala di Indonesia. Lokasi untuk mencari masjid dipakai sekali, tidak disimpan atau dikirim ke mana pun. Data masjid © kontributor OpenStreetMap dan belum lengkap. Gratis, tanpa iklan, tanpa akun: hystericmoon.github.io/muslimdaily
+
+#Adwam #ArahKiblat #MasjidTerdekat #AplikasiMuslim #Android
+
+### LinkedIn (English)
+
+Praying somewhere new? Turn your phone until the compass is gold, and you are facing the qibla. Choose the look you like: Drops, Rings or Star. In Indonesia, Adwam also lists the mosques around you with the distance and walking time, from 75,000 mosques and prayer rooms stored on your phone. Your location is used once for that search, and is never stored or sent. Mosque data © OpenStreetMap contributors, and not yet complete. It is free, with no ads and no account: hystericmoon.github.io/muslimdaily
+
+#Adwam #Qibla #Android #MuslimApps
+
+## Duas set
+
+### Instagram (Indonesian)
+
+Lebih dari 250 doa ada di Adwam, dan setiap doa disertai sumber. Pilih menurut momen, atau cari dengan satu kata. Ketuk sumbernya untuk melihat rujukannya. Hadis yang dimuat hanya yang sahih atau hasan. Anda juga bisa mendengarkan bacaannya dan mengatur ukuran teksnya. Semuanya tersedia tanpa internet. Gratis, tanpa iklan, tanpa akun: hystericmoon.github.io/muslimdaily
+
+#Adwam #KumpulanDoa #DoaHarian #AplikasiMuslim #Android
+
+### LinkedIn (English)
+
+Adwam has more than 250 duas, and every one names its source. Browse by occasion or search with one word, then tap the source to see the reference. Only hadith graded sahih or hasan are included, along with duas from the Qur’an. You can listen to the recitation, change its speed and set the text size. It all works offline. It is free, with no ads and no account: hystericmoon.github.io/muslimdaily
+
+#Adwam #Dua #Android #MuslimApps
