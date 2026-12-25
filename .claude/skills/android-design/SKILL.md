@@ -9,7 +9,7 @@ metadata:
 
 > **Adwam note (added 9 Dec 2026, not part of the original):** Source: github.com/ehmo/platform-design-skills,
 > `skills/android`, MIT (LICENSE beside this file), copied unchanged below this note (the description above is ours). Adwam's own rules win
-> where they differ: the Liquid Glass look (`docs/liquid-glass-port.md`, `design/.../glass/`), the
+> where they differ: the Liquid Glass look (`docs/archive/liquid-glass-port.md`, `design/.../glass/`), the
 > tokens and accent (`docs/design-tokens.md`, `docs/accent.md`), no dynamic colour unless the owner asks,
 > and WCAG AA. Use this skill for Material 3 structure, components, touch targets and accessibility checks.
 

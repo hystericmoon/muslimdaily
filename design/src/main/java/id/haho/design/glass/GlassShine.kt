@@ -13,7 +13,7 @@ import androidx.compose.ui.graphics.ShaderBrush
  * Glass shine: the light on the edge of Liquid Glass UI (github.com/bilalgursen/liquid-glass, MIT,
  * Copyright (c) 2026 Bilal Abdullah Gursen), ported to AGSL for Android 13+. From its fragment
  * shader (engine.ts, FRAGMENT main()) these parts: "Inner shading", "Rim light + fresnel" and
- * "Caustic". Skipped: pointer light, refraction, frost. See docs/liquid-glass-port.md, "Shine".
+ * "Caustic". Skipped: pointer light, refraction, frost. See docs/archive/liquid-glass-port.md, "Shine".
  */
 
 /** The edge radius the shader may use: the shape's radius, never more than half the short side. */

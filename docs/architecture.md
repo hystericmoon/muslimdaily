@@ -25,7 +25,8 @@ id.haho.muslimdaily   (Kotlin package; the app installs as id.haho.adwam)
 │   └── memorize       Leitner, MemorizePlan (audio sequences), Recall (word fade)
 ├── audio              AudioEngine (shared ExoPlayer), PlaybackService (MediaSession)
 ├── notifications      ReminderPlanner, ReminderScheduler, receivers, Notifier
-├── feature            today, duas (library/event/detail/search), routines, run, memorize, settings
+├── widget             the three home-screen widgets
+├── feature            one package per screen: today, salat, duas, memorize, qibla, fasting, ramadan, settings …
 └── navigation         type-safe routes, 4-tab shell, notification deep links
 ```
 
@@ -63,19 +64,7 @@ APK assets ──ContentImporter (checksum)──▶ Room content.db (+ FTS4) �
   build), and `ContentValidator` at import (defence in depth).
 * Re-import happens when the files' checksum changes (content version bump or new build).
 * `content.db` is disposable and excluded from backup; `user.db` (routines, form choices, sessions, checklist,
-  review boxes) and settings are backed up. User data references content by stable ids.
-
-### Content packs (future)
-
-`ContentSource` is the seam. A signed pack would add `PackContentSource`:
-
-1. Download only on explicit user action (this needs the `INTERNET` permission, which the app
-   does not request today).
-2. Pack = zip of `duas.json`, `rawatib.json`, `taxonomy.json`, `audio/*` plus `manifest.json`
-   (content version, file SHA-256s) and an Ed25519 signature over the manifest.
-3. Verify the signature with a public key compiled into the app, then every file hash, before
-   returning bytes. Reject packs whose version is not newer.
-4. The importer is unchanged; malformed entries are still rejected.
+  review boxes, notes on duas, saved places) and settings are backed up. User data references content by stable ids.
 
 ## Audio
 
@@ -96,7 +85,8 @@ by a 12-hour WorkManager safety net.
 
 ## Privacy and trust rules in code
 
-* No `INTERNET` permission. Location is coarse, one-shot, stored locally.
+* Release builds have no `INTERNET` permission; only the GitHub (debug) build has it, for the updater.
+  Location stays on the device: coarse for prayer times and qibla, fine for nearby mosques while that screen is open.
 * Worship counts (`run_sessions`) are per day and pruned; memorisation loops live only in
   `MemorizePlan`. Memorize opens Guided (one step per screen) unless the learner switched
   that dua to Advanced controls; the switch is the `mem_advanced` string set in the settings

@@ -8,4 +8,3 @@ Since 1.30.0 the accent is `colorScheme.tertiary` of the selected `ColorTheme` (
   prayer). `primary` is for things you tap. Never use it for body or Arabic text, errors or counts.
 - In Monochrome it is a grey, so "now" also uses a filled dot and bold text.
 - Contrast (WCAG AA, 4.5:1) is checked for every theme in `ExtendedColorsContrastTest`.
-- The old per-palette table and `tools/accent_palette.py` are gone (see `docs/history.md`).

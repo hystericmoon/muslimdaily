@@ -90,4 +90,4 @@ Religion- and Adwam-specific parts are deliberately not in this library:
 - Google Sans Flex: SIL Open Font License 1.1 (`res/font/haho_google_sans_flex.ttf`, unmodified).
   Apps that ship it should list the licence in their open-source notices.
 - Bundled icons: Material Symbols (Apache 2.0).
-- Library code: licence not yet chosen (the repo is private).
+- Library code: no licence chosen yet, although the repo is public.

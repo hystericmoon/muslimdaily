@@ -21,8 +21,8 @@ the owner). At most **one signature motion per screen**.
 Curves (Compose `CubicBezierEasing`): arrive `(0.05, 0.7, 0.1, 1.0)`, leave `(0.3, 0.0, 0.8, 0.15)`
 (and shorter than the arrival), move across the screen `(0.2, 0.0, 0.0, 1.0)`. Springs only for
 physical things (sheet, Qibla compass): `spring(dampingRatio = 0.8f, stiffness =
-Spring.StiffnessMediumLow)`. Keep these as shared constants in one file under
-`core/designsystem/` (create it with the first motion change); don't repeat numbers per screen.
+Spring.StiffnessMediumLow)`. They are shared constants in
+`core/designsystem/AdwamMotion.kt`; don't repeat numbers per screen.
 
 ## Rules
 
@@ -42,18 +42,6 @@ Spring.StiffnessMediumLow)`. Keep these as shared constants in one file under
 7. Touch targets stay 48 dp while animating; don't shrink a target as part of an effect.
 8. Check every new motion in a screenshot at 200% font, in light and dark, and with Reduce motion on
    (screenshots show the end state; say what the motion is in the PR).
-
-## Signature moments (the plan, in order; one per release is fine)
-
-1. **Today**: a thin ring or line fills between the previous and next prayer; the "Now" highlight
-   slides between prayer rows instead of jumping (one shared highlight, transform only).
-2. **Mark as read**: the check draws itself, one soft scale (1.0, 1.08, 1.0), one haptic tap.
-3. **Qibla**: the glass compass ("Qibla compass", below); turns gold with one ripple and one haptic when facing, then stays still.
-4. **Screens**: a tab change is a 120 ms fade and the page's cards bring the movement ("Numbers arrive", below); other pages keep the short sideways slide.
-5. **Empty states, onboarding**: staggered fade-in, 40 ms apart, top to bottom.
-6. **Listen and Routine**: the gold phrase highlight glides to the next phrase (scroll already follows).
-
-Status of each: `docs/handover.md`. Related decisions: `docs/archive/roadmap-2026-11.md`.
 
 ## Numbers arrive (owner, 24 Dec 2026, option B)
 

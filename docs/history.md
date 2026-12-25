@@ -15,6 +15,10 @@ don't read it end to end at session start. Newest first within each section.
 
 ## Moved from handover, 25 Dec
 
+- **Qibla compass (1.43.0, #511)**: three glass looks (Drops, Rings, Star), switcher at the bottom. How it works: `motion` skill, "Qibla compass". Owner tried all three on a phone, 25 Dec: all good.
+- **Language and copy (1.43.0, #511)**: names, dates, reminders and widgets follow the chosen language; checked on a phone with English system language (owner, 25 Dec: all good). Settled Indonesian terms: history, "Moved from handover, 25 Dec". Sourced text is never reworded.
+- Website speed-up: dropped (owner, 25 Dec; no difference on a phone). Only if weak phones struggle: bake the heavy scenes in Blender.
+
 As the handover stood before #513 was merged. Since then: the films are posted and stay at "300+" (owner).
 
 - **Language and copy (1.43.0, #511)**: names, dates, reminders and widgets follow the chosen language (`core/ui/AppLanguage.kt`, `AppLanguageTest`); not checked on a real phone. Settled Indonesian terms: hadis, terjemahan, nonaktif (not mati), rangkaian (not set), potongan, terbit, "Ulang hafalan" ("ulangan" reads as a school test). Sourced text is never reworded.
@@ -514,7 +518,7 @@ quran_16/18, dress_04, travel_01, sujud_03 are fine
   HadeethEnc later, or import another licensed Indonesian edition if the owner supplies one.
 - **Mac session** "Sunnah.com hadith lookups" (session_01W2ZFMuts1anPa7PAqpiUjD, on the
   owner's Mac via `claude remote-control`): did #102, the widget pass the evening of 31 Oct
-  (results in `docs/device-qa.md` §5; issues #106, #107) and #116. Stopped 1 Nov. TalkBack was
+  (results in `docs/archive/device-qa-1.9.0.md`; issues #106, #107) and #116. Stopped 1 Nov. TalkBack was
   skipped at the owner's word (31 Oct). It can message cloud sessions; cloud sessions can't
   message it (the platform refuses cloud-to-Mac messages without a trust grant).
 - **Hadith numbers**: 42 of the 58 empty rows filled (#99 dataset, #102 sunnah.com), 10 more on
@@ -559,7 +563,7 @@ quran_16/18, dress_04, travel_01, sujud_03 are fine
    tashahhud_13 have no single hadith (#102); travel_12/13 cite Ibn as-Sunni, not reachable from
    cloud sessions. Reopen only if the owner can look them up on the Mac. sunnah.com and dorar.net answer 403 to
    cloud sessions (also through the web-fetch tool); islamweb.net answers.
-7. Widget pass for 1.9.0 done (31 Oct, `docs/device-qa.md` §5). Left: 5.4c (lock-screen
+7. Widget pass for 1.9.0 done (31 Oct, `docs/archive/device-qa-1.9.0.md`). Left: 5.4c (lock-screen
    widget: the Redmi's PixelOS has none, so it needs a real Pixel), 5.4's legacy-widget half, and a third-party
    launcher. All three can run on emulators on the Mac (an Android 16 QPR2+ Pixel image for
    5.4c; install 1.5.0, place the old widget, upgrade, for 5.4; Lawnchair from its GitHub

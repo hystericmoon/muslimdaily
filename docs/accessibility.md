@@ -1,6 +1,6 @@
 # Accessibility (WCAG 2.2 AA)
 
-Audit of the build on this branch. "Verified" means checked by a test, lint or the screenshot
+How Adwam meets each requirement. "Verified" means checked by a test, lint or the screenshot
 set; "Implemented" means built to the rule but needs a device pass with TalkBack.
 
 | Requirement | How it is met | Status |
@@ -19,7 +19,7 @@ set; "Implemented" means built to the rule but needs a device pass with TalkBack
 | Bidi isolation | City names inside Indonesian sentences wrapped in FSI…PDI | Implemented |
 | Timing adjustable (2.2.1) | Auto-advance toggle (run mode menu and settings); memorize pauses auto or manual; no timeouts | Implemented |
 | Reduced motion | `ANIMATOR_DURATION_SCALE == 0` → all springs snap; only count tap and card advance animate. The Today highlight slide and the mark-as-read check and pulse (1.22.0) also snap: `AdwamMotion` specs take `HahoTheme.motion.reduced`, and the state (the highlight, the check) is correct with motion off | Implemented |
-| Third accent text | The accent carries text only where its contrast was checked: 4.5:1 on the page and on the glass cards, `onAccent` on the accent 4.5:1, `onAccentContainer` on its container 7:1, in every palette and mode (`ExtendedColorsContrastTest`). The countdown also says "dalam …" in words and the current prayer also has the "Sekarang" label, so colour is never the only cue | Verified (unit test) |
+| Third accent text | The accent carries text only where its contrast was checked: 4.5:1 on the page and on the glass cards, `onAccent` on the accent 4.5:1, `onAccentContainer` on its container 7:1, in every seeded theme, light and dark (`ExtendedColorsContrastTest`). The countdown also says "dalam …" in words and the current prayer also has the "Sekarang" label, so colour is never the only cue | Verified (unit test) |
 | Recall without vision | Hidden words are blank boxes of the word's width (never faint text); TalkBack hears one description and uses "Putar dengan jeda" (hidden phrases muted) | Implemented |
 | Drag alternatives (2.5.7) | Routine editor rows have a visible ⋮ menu with "Pindah ke atas / bawah" for everyone (tap, switch access, tremor); TalkBack gets the same as custom actions | Implemented (`RoutineEditUiTest`) |
 | Dock (icons; the selected tab also shows its label) | Each tab is a `Role.Tab` with its label as the description ("Hari ini, tab, dipilih"), the review count read after the label, 56 dp targets (56 dp tall, 64 dp capsule), long-press tooltip with the name, ATF checks in `AccessibilityChecksTest`. Dragging the lens has the same result as tapping a tab, which every user can do | Verified (unit and ATF); TalkBack device pass open |

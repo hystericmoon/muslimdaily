@@ -75,7 +75,7 @@ import kotlin.math.min
  * Ported from Liquid Glass UI (liquidglass.onemorethink.dev, MIT, github.com/bilalgursen/liquid-glass):
  * glass-popover.tsx (layout) and glass-popup.tsx + engine.ts (opening `morph`, from `bottom`).
  * Pixel to dp 1:1; CSS seconds to ms; a spring of angular speed w and damping ratio z is Compose
- * `spring(dampingRatio = z, stiffness = w * w)`. See docs/liquid-glass-port.md.
+ * `spring(dampingRatio = z, stiffness = w * w)`. See docs/archive/liquid-glass-port.md.
  */
 
 /** glass-popover.tsx content: `w-72` (288), `max-w calc(100vw - 1rem)`, `rounded-[26px] p-4`. */

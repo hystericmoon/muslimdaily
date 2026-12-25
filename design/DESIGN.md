@@ -6,7 +6,7 @@ in each app.
 
 Code lives in `design/src/main/java/id/haho/design/`. Token values here are the source of truth
 for designers; the Kotlin files are the source of truth for code. Colours and their
-contrast tests: `docs/design-tokens.md`. The glass itself: `docs/liquid-glass-port.md`.
+contrast tests: `docs/design-tokens.md`. The glass itself: `docs/archive/liquid-glass-port.md`.
 
 ## Principles
 

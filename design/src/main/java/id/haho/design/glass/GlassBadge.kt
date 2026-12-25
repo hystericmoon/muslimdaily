@@ -44,7 +44,7 @@ import id.haho.design.theme.HahoTheme
 
 /*
  * Ported from Liquid Glass UI (liquidglass.onemorethink.dev, MIT): glass-badge.tsx. Pixel to dp 1:1.
- * See docs/liquid-glass-port.md.
+ * See docs/archive/liquid-glass-port.md.
  */
 
 /** The library's own badge colour (`#3291FF`, text white). Callers pass theme colours instead. */

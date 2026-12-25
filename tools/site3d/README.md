@@ -1,12 +1,13 @@
-# 3D website concept
+# 3D website
 
-Plan for a one-page 3D site in paper and glass (owner, 24 Dec 2026), to be hosted on Vercel. Page for the
+One-page 3D site in paper and glass (owner, 24 Dec 2026), live at https://adwam-haho.vercel.app and
+`noindex` until the owner says launch. Every merge to `main` updates it. Plan page for the
 owner: https://claude.ai/artifact/HkTVtsQQf3mENS3BZYjDhj (private); its source is `plan.html`, which needs the
 frames beside it as `.webp`. **The owner chose direction A, the paper corridor, on
 24 Dec 2026**, liked the opening scene, and asked for a standalone site: no link to the github.io page, everything on
 it shown here, more to do, the phone much closer at each feature, and a 3D glide between them.
 
-## The site (`site3d/`, built 24 Dec 2026, waiting for the owner's approval)
+## The site (`site3d/`, built 24 Dec 2026)
 
 Test page (private, sign in to claude.ai): https://claude.ai/artifact/UYrkfx8f74VHEwYEevA9RR. Plain HTML, CSS and ES modules, no build step;
 serve `site3d/` with any static server. Update the test page with `publish_files` (slug
@@ -83,5 +84,5 @@ Scripts, run from the repo root (`shots.js`, `check.js` and `try.js` need Playwr
   not large panes. Three quality levels; reduced motion gets stills. First view under 3 MB.
 - Text is HTML at WCAG AA, 48 px targets, keyboard; the camera follows the scroll only. Religious text only inside
   real app screens, whole, with its source. No figures, no music.
-- Indonesian first with an English switch. The APK stays on GitHub; the current `site/` stays until approval.
-- Order: opening scene live on a test link, then all scenes (both done), then real phones (the five worlds too), then launch on Vercel.
+- Indonesian first with an English switch. The APK stays on GitHub; the current `site/` stays until launch.
+- Order: opening scene live on a test link, then all scenes (both done), the five worlds and Vercel (done), then launch.

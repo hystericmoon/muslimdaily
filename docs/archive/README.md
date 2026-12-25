@@ -13,3 +13,9 @@ Finished plans and descriptions of how the app used to be. Kept for the reasons 
 | `ihrish-integration.md` | Whether to add kajian schedules (not built) | |
 | `widget-design-2026-10.md`, `.json`, `widget-surface-2026-10.md` | The black glass widget, before the arc layout (11 Dec) and the three widgets of 1.39.0 | `app/.../widget/` |
 | `colour-tokens-before-1.30.md`, `colour-tokens-design-module.md` | The eight old palettes and their measured contrast | `docs/design-tokens.md` |
+| `liquid-glass-port.md` | Notes and source values from porting Liquid Glass UI (Dec 2026); look a number up here, the shipped ones are in the code | `design/.../glass/`, `design/DESIGN.md` |
+| `prototype/` | Tappable web prototype of the overhaul, with the eight old palettes | |
+| `motion-plan-2026-11.md` | The six signature moments, in planned order | the `motion` skill |
+| `content-packs-idea.md` | Downloadable signed content packs (never built) | `docs/architecture.md` |
+| `device-qa-1.9.0.md` | Widget results on two devices | `docs/device-qa.md` |
+| `play-store-plan-b.md` | The short time the Play build had its own duas | `docs/play-store.md` |
