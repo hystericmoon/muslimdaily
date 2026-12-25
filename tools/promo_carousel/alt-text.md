@@ -73,3 +73,51 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 6. 4. Check. Mark the words you missed, then practice them. A phone shows step 4 of 4: two words marked in red and a Practice these 2 words button.
 7. It comes back when it is due. Review intervals in days: 1, 3, 7, 14, 30. A phone shows the full text of the dua, the note Review on Thursday, 21 January 2027, and a Done button.
 8. Adwam. No streaks. No scores. Just you and the dua. Free. No ads. No account. hystericmoon.github.io/muslimdaily. A phone shows the Memorize page in dark mode: 1 dua due for review today.
+
+# Prayer set
+
+## Indonesian
+
+1. Adwam. Jadwal shalat, sebulan penuh. Dari Subuh sampai Isya, untuk kota Anda. Ponsel menampilkan halaman Hari ini berwarna biru: Kamis, 14 Januari 2027, dan Dzuhur berikutnya pukul 12.05.
+2. Jadwal hari ini. Shalat berikutnya langsung terlihat. Ponsel menampilkan tab Shalat: waktu Subuh sampai Maghrib dalam satu garis waktu, dengan Dzuhur pukul 12.05 bertanda Berikutnya.
+3. Iqamah bisa diatur. Samakan jaraknya dengan masjid Anda. Ponsel menampilkan halaman Jarak iqamah: tombol kurang dan tambah untuk setiap shalat, 10 menit untuk Subuh dan 5 menit untuk Maghrib.
+4. Jadwal sebulan. Bagikan sebagai gambar atau PDF. Ponsel menampilkan tabel waktu shalat Januari 2027, satu baris untuk setiap hari.
+5. Waktu terlarang. Ditandai merah di jadwal dan di Hari ini. Dua ponsel pada pukul 16.30: jadwal dengan baris merah Waktu terlarang, dan halaman Hari ini dengan keterangan Waktu terlarang hingga 18.18.
+6. Diingatkan sebelum adzan. 10 menit sebelumnya, atau atur sendiri. Ponsel menampilkan halaman Pengingat: Ingatkan sebelum shalat menyala, dengan tombol untuk mengubah jumlah menitnya.
+7. Tanpa internet. Waktu shalat dihitung di ponsel Anda. Ponsel menampilkan halaman Lokasi: Jakarta sebagai lokasi saat ini, tempat tersimpan, dan kolom Cari kota.
+8. Adwam. Pilih kota, jadwal langsung siap. Bisa disesuaikan kapan saja. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan halaman Hari ini berwarna biru dalam mode gelap.
+
+## English
+
+1. Adwam. Prayer times, all month long. From Fajr to Isha, for your city. A phone shows the Today page in blue: Thursday, 14 January 2027, with Dhuhr next at 12:05.
+2. Today's times. See at a glance which prayer is next. A phone shows the Prayer tab: the times from Fajr to Maghrib on one timeline, with Dhuhr at 12:05 marked Next.
+3. Set your iqamah times. Match the delay to your mosque. A phone shows the Iqamah delay page: minus and plus buttons for each prayer, with 10 minutes for Fajr and 5 minutes for Maghrib.
+4. The whole month. Share it as an image or a PDF. A phone shows the prayer timetable for January 2027, one row for each day.
+5. Prohibited times. Marked in red on the schedule and on Today. Two phones at 16:30: the schedule with red Prohibited times rows, and the Today page with the note Prohibited until 18:18.
+6. A reminder before the adhan. 10 minutes ahead, or as you set it. A phone shows the Reminders page: Remind before prayer is on, with buttons to change the number of minutes.
+7. No internet needed. Prayer times are worked out on your phone. A phone shows the Location page: Jakarta as the current location, saved places and a Search city field.
+8. Adwam. Pick your city and you're set. Change it any time. Free. No ads. No account. hystericmoon.github.io/muslimdaily. A phone shows the blue Today page in dark mode.
+
+# Ramadan set
+
+## Indonesian
+
+1. Adwam. Siap untuk Ramadan. Berbuka, sahur, dan sepuluh malam terakhir. Tiga ponsel berwarna ungu: hitung mundur berbuka, Persiapan Ramadan dengan 11 hari lagi, dan sepuluh malam terakhir.
+2. Hitung mundur berbuka. Ada di Hari ini selama Ramadan. Ponsel menampilkan Berbuka dalam 38 menit, Maghrib 18.18, dan garis yang menunjukkan perjalanan hari dari akhir sahur sampai berbuka.
+3. Akhir sahur. Lihat sisa waktunya sebelum Subuh. Ponsel pada pukul 03.30 menampilkan Sahur berakhir dalam 1 jam 12 menit, Subuh 04.42.
+4. Doa setelah berbuka. Teks Arab, terjemahan, dan sumbernya. Ponsel menampilkan doa berbuka puasa dalam teks Arab dengan terjemahan dan sumber Abu Dawud 2/306.
+5. Sepuluh malam terakhir. Malam ganjil ditandai, doanya sudah siap. Ponsel menampilkan malam 21 sampai 30 dengan malam ganjil diberi bingkai, lalu Doa malam Lailatul Qadar.
+6. Puasa yang perlu diganti. Catat jumlahnya, kurangi satu per satu. Ponsel menampilkan Persiapan Ramadan: sisa 6 hari, dengan tombol Sudah mengganti 1 hari dan Ubah.
+7. Kalender puasa sunnah. Senin, Kamis, Ayyamul Bidh, dan lainnya. Ponsel menampilkan Kalender puasa bulan Syakban 1448 H, dengan tanggal 13 sampai 15 disorot dan titik pada setiap Senin dan Kamis.
+8. Adwam. Pasang sebelum Ramadan. Perkiraan 8 Februari 2027, menunggu sidang isbat. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan hitung mundur berbuka dalam mode gelap.
+
+## English
+
+1. Adwam. Ready for Ramadan. Iftar, suhur and the last ten nights. Three purple phones: the iftar countdown, Prepare for Ramadan with 11 days to go, and the last ten nights.
+2. Countdown to iftar. On your Today screen all through Ramadan. A phone shows Iftar in 38 minutes, Maghrib 18:18, and a line that shows how far the day has gone from the end of suhur to iftar.
+3. When suhur ends. See how long is left before Fajr. A phone at 03:30 shows Suhur ends in 1 hour 12 minutes, Fajr 04:42.
+4. Dua after breaking the fast. Arabic text, translation and source. A phone shows the dua in Arabic with its translation and the source, Abu Dawud 2/306.
+5. The last ten nights. Odd nights are marked, with the dua at hand. A phone shows nights 21 to 30 with the odd nights outlined, then the Dua for Laylat al-Qadr.
+6. Fasts to make up. Keep the count and work through it one by one. A phone shows Prepare for Ramadan: 6 days left, with the buttons Made up 1 day and Change.
+7. Sunnah fasting calendar. Mondays, Thursdays and more. A phone shows the Fasting calendar for Sha'ban 1448, with the 13th to the 15th highlighted and a dot on every Monday and Thursday.
+8. Adwam. Install before Ramadan. Estimated 8 February 2027, until announced. Free. No ads. No account. hystericmoon.github.io/muslimdaily. A phone shows the iftar countdown in dark mode.

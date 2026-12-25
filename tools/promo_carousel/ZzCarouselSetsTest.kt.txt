@@ -19,6 +19,8 @@ import id.haho.muslimdaily.core.designsystem.component.SettingsGearButton
 import id.haho.muslimdaily.navigation.TopLevelDestination
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.res.stringResource
 import id.haho.muslimdaily.R
 import id.haho.muslimdaily.audio.PlaybackState
@@ -84,12 +86,47 @@ import id.haho.muslimdaily.feature.today.TodayPreviewData
 import id.haho.muslimdaily.feature.today.TodayScreen
 import id.haho.muslimdaily.navigation.dockItems
 import java.time.LocalDate
+import id.haho.muslimdaily.feature.duas.detail.DuaDetailActions
+import id.haho.muslimdaily.feature.duas.detail.DuaDetailContent
+import id.haho.muslimdaily.feature.duas.detail.DuaDetailState
+import id.haho.muslimdaily.core.model.Prayer
+import id.haho.muslimdaily.core.model.PrayerTimeSlot
+import id.haho.muslimdaily.core.model.DuaCategory
+import id.haho.muslimdaily.core.model.DuaEvent
+import id.haho.muslimdaily.data.location.City
+import id.haho.muslimdaily.data.settings.CalculationSettings
+import id.haho.muslimdaily.data.settings.ReminderSettings
+import id.haho.muslimdaily.domain.fasting.FastingCalendar
+import id.haho.muslimdaily.domain.prayer.HijriConfig
+import id.haho.muslimdaily.domain.prayer.PrayerCalculator
+import id.haho.muslimdaily.domain.prayer.Timetable
+import id.haho.muslimdaily.domain.ramadan.QuranPace
+import id.haho.muslimdaily.domain.ramadan.RamadanCountdown
+import id.haho.muslimdaily.feature.fasting.FastingContent
+import id.haho.muslimdaily.feature.fasting.FastingUiState
+import id.haho.muslimdaily.feature.ramadan.RamadanActions
+import id.haho.muslimdaily.feature.ramadan.RamadanScreen
+import id.haho.muslimdaily.feature.ramadan.RamadanUiState
+import id.haho.muslimdaily.feature.salat.SalatScreen
+import id.haho.muslimdaily.feature.salat.SalatTiles
+import id.haho.muslimdaily.feature.settings.IqamahContent
+import id.haho.muslimdaily.feature.settings.PermissionState
+import id.haho.muslimdaily.feature.settings.RemindersContent
+import id.haho.muslimdaily.feature.settings.location.LocationContent
+import id.haho.muslimdaily.feature.timetable.TimetableContent
+import id.haho.muslimdaily.feature.timetable.TimetableMode
+import id.haho.muslimdaily.feature.timetable.TimetableUiState
+import id.haho.muslimdaily.feature.today.RamadanGuide
+import id.haho.muslimdaily.feature.today.TodayUiState
+import java.time.LocalDateTime
+import java.time.YearMonth
+import java.time.ZoneId
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** The artwork and memorising carousels (tools/promo_carousel/sets.py): /tmp/carousel-cap/<lang>/<name>.png. The dua is morning_15 from the shipped content. */
+/** The carousel sets (tools/promo_carousel/sets.py): /tmp/carousel-cap/<lang>/<name>.png. Duas come from the shipped content, never typed here. */
 abstract class ZzCarouselSets(private val lang: String) {
     private val day = LocalDate.of(2027, 1, 18)
 
@@ -130,7 +167,7 @@ abstract class ZzCarouselSets(private val lang: String) {
         .mapIndexed { i, (name, duas) -> Routine("$i", name, duas) }
 
 
-    private class Shot(val name: String, val theme: ColorTheme, val dark: Boolean = false, val scrollTo: Int? = null, val body: @Composable () -> Unit)
+    private class Shot(val name: String, val theme: ColorTheme, val dark: Boolean = false, val scrollTo: Int? = null, val drag: Float = 0f, val body: @Composable () -> Unit)
 
     @Composable private fun Today(art: MasjidArtSettings) = CompositionLocalProvider(LocalMasjidArt provides art) {
         Shell(0) { TodayScreen(TodayPreviewData.ready(at = day.atTime(19, 40), checked = emptySet(), progress = emptyMap()), TodayActions(), routines = sets) }
@@ -187,9 +224,73 @@ abstract class ZzCarouselSets(private val lang: String) {
         ))
     }
 
+    // Prayer times: all blue, on 14 January 2027, the day the set is posted.
+    private val zone = ZoneId.of("Asia/Jakarta")
+    private val thursday = LocalDate.of(2027, 1, 14)
+    private fun at(time: LocalDateTime) = TodayPreviewData.ready(at = time, checked = emptySet(), progress = emptyMap())
+    private fun fast(d: LocalDate) = FastingCalendar.day(d, HijriConfig())
+
+    @Composable private fun Page(title: Int, body: @Composable () -> Unit) = AdwamExpressiveScreen(title = stringResource(title), onBack = {}) { body() }
+    @Composable private fun TodayAt(time: LocalDateTime, art: MasjidArtSettings = MasjidArtSettings()) = CompositionLocalProvider(LocalMasjidArt provides art) { Shell(0) { TodayScreen(at(time), TodayActions(), routines = if (art.onToday) sets else emptyList()) } }
+    @Composable private fun Salat(hour: Int, minute: Int) =
+        Shell(1) { SalatScreen(at(thursday.atTime(hour, minute)), SalatTiles(thursday, 295, fast(thursday.plusDays(1)).sunnah()), TodayActions()) }
+
+    @Test fun prayer() {
+        val b = ColorTheme.BLUE; val art = MasjidArtSettings(onToday = true, behindToday = true)
+        val calculator = PrayerCalculator()
+        val month = TimetableUiState.Ready(
+            TimetableMode.MONTH, YearMonth.from(thursday), zone, "Jakarta", R.string.method_kemenag,
+            Timetable.month(YearMonth.from(thursday), HijriConfig()) { d: LocalDate -> calculator.schedule(d, -6.2146, 106.8451, zone, CalculationSettings()) }, thursday,
+        )
+        val cities = listOf(
+            City(1, "Jakarta", "DKI Jakarta", "ID", "Indonesia", -6.2, 106.8, "Asia/Jakarta"),
+            City(2, "Surabaya", "Jawa Timur", "ID", "Indonesia", -7.25, 112.75, "Asia/Jakarta"),
+            City(3, "Makassar", "Sulawesi Selatan", "ID", "Indonesia", -5.14, 119.41, "Asia/Makassar"),
+        )
+        val remind = TodayPreviewData.settings.copy(reminders = ReminderSettings(mosqueBefore = true))
+        all(listOf(
+            Shot("pr-today", b) { TodayAt(thursday.atTime(11, 40), art) },
+            Shot("pr-today-dark", b, true) { TodayAt(thursday.atTime(11, 40), art) },
+            Shot("pr-salat", b, drag = 235f) { Salat(11, 40) },
+            Shot("pr-iqamah", b) { Page(R.string.settings_iqamah) { IqamahContent(TodayPreviewData.settings) {} } },
+            Shot("pr-month", b) { Page(R.string.timetable_title) { TimetableContent(month, {}, {}, {}) } },
+            Shot("pr-forbid-today", b) { TodayAt(thursday.atTime(16, 30)) },
+            Shot("pr-forbid-salat", b, drag = 235f) { Salat(16, 30) },
+            Shot("pr-remind", b, scrollTo = 4, drag = -190f) { Page(R.string.settings_reminders) { RemindersContent(remind, PermissionState(notifications = true, exactAlarms = true), {}, {}, update = {}) } },
+            Shot("pr-place", b) { Page(R.string.settings_location) { LocationContent(TodayPreviewData.settings.location, "", cities, false, {}, {}, {}) } },
+        ))
+    }
+
+    // Ramadan: all purple. 1 Ramadan 1448 is 8 February 2027 by the app's calculation, an estimate.
+    @Test fun ramadan() {
+        val p = ColorTheme.PURPLE
+        val night = LocalDateTime.of(2027, 2, 27, 20, 30)
+        val nights = (at(night) as TodayUiState.Ready).data.let { d ->
+            val m = checkNotNull(d.moment); val e = bundle.events.single { it.id == m.eventId }
+            val c = taxonomy.categories.single { it.id == "ramadan" }.events.single { it.id == e.id }
+            TodayUiState.Ready(d.copy(guide = RamadanGuide(m, dua(checkNotNull(m.duaId)), DuaEvent(c.id, "ramadan", c.label, c.order, 1, c.labelEn))))
+        }
+        val iftar = taxonomy.categories.flatMap { c -> c.events.map { c to it } }.single { it.second.id == "iftar" }.let { (c, e) -> DuaEvent(e.id, c.id, e.label, e.order, duas.count { it.event == e.id }, e.labelEn) }
+        val prefs = ReadingPrefs(if (lang == "en") TranslationMode.ENGLISH else TranslationMode.INDONESIAN)
+        val prep = RamadanUiState(RamadanCountdown(1448, LocalDate.of(2027, 2, 8), 11, estimated = true), 6, QuranPace(412, 29), 192)
+        val month = FastingUiState(fast(day), fast(day.plusDays(1)), FastingCalendar.month(day, HijriConfig()), fast(LocalDate.of(2027, 1, 21)), FastingCalendar.upcomingGroups(day, HijriConfig(), limit = 6))
+        all(listOf(
+            Shot("ra-iftar", p) { TodayAt(LocalDateTime.of(2027, 2, 21, 17, 40)) },
+            Shot("ra-iftar-dark", p, true) { TodayAt(LocalDateTime.of(2027, 2, 21, 17, 40)) },
+            Shot("ra-suhur", p) { TodayAt(LocalDateTime.of(2027, 2, 21, 3, 30)) },
+            Shot("ra-dua", p) {
+                AdwamExpressiveScreen(title = if (lang == "en") iftar.labelEn.orEmpty() else iftar.label, onBack = {}) { DuaDetailContent(DuaDetailState(dua = dua("iftar_01"), event = iftar, prefs = prefs, playback = PlaybackState()), DuaDetailActions()) }
+            },
+            Shot("ra-nights", p) { Shell(0) { TodayScreen(nights, TodayActions()) } },
+            Shot("ra-night-dua", p, scrollTo = 6, drag = -165f) { Shell(0) { TodayScreen(nights, TodayActions()) } },
+            Shot("ra-prep", p) { RamadanScreen(prep, RamadanActions(), onBack = {}) },
+            Shot("ra-fasting", p) { Page(R.string.fasting_title) { FastingContent(month, {}, {}, {}) } },
+        ))
+    }
+
     /** The art alone, for the ground behind the phones: the same drawing the app uses on shared images. */
     @Test fun backgrounds() {
-        listOf(ColorTheme.TEAL to "arch", ColorTheme.TEAL to "ogee", ColorTheme.SAND to "arcade", ColorTheme.MONOCHROME to "ogee", ColorTheme.GREEN to "arch", ColorTheme.ROSE to "star", ColorTheme.CORAL to "striped").plus(MasjidShape.entries.map { ColorTheme.INDIGO to it.name.lowercase() }).forEach { (c, s) ->
+        listOf(ColorTheme.TEAL to "arch", ColorTheme.TEAL to "ogee", ColorTheme.SAND to "arcade", ColorTheme.MONOCHROME to "ogee", ColorTheme.GREEN to "arch", ColorTheme.ROSE to "star", ColorTheme.CORAL to "striped").plus(listOf(ColorTheme.INDIGO, ColorTheme.BLUE, ColorTheme.PURPLE).flatMap { c -> MasjidShape.entries.map { c to it.name.lowercase() } }).forEach { (c, s) ->
             listOf(false, true).filter { !it || c == ColorTheme.INDIGO }.forEach { dark ->
                 val f = File("/tmp/carousel-cap/art/${c.name.lowercase()}-$s${if (dark) "-dark" else ""}.png"); f.parentFile!!.mkdirs()
                 f.outputStream().use { MasjidArt.render(1200, 1260, MasjidShape.valueOf(s.uppercase()), colorSchemeFor(c, dark = false).primary, true, dark = dark)!!.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
@@ -212,6 +313,14 @@ abstract class ZzCarouselSets(private val lang: String) {
             repeat(3) { rule.mainClock.advanceTimeByFrame() }
             rule.mainClock.advanceTimeBy(2500)
             s.scrollTo?.let { rule.onNode(hasScrollAction()).performScrollToIndex(it); rule.mainClock.advanceTimeBy(1500) }
+            if (s.drag != 0f) {   // a finger's drag, drawn while it moves: the header only blurs what is behind it once it has been drawn there
+                val px = s.drag * 2.4f + (if (s.drag > 0f) 20f else -20f); val steps = 24
+                rule.onRoot().performTouchInput { down(Offset(12f, if (s.drag > 0f) 1700f else 900f)) }
+                repeat(steps) { rule.onRoot().performTouchInput { moveBy(Offset(0f, -px / steps)) }; rule.mainClock.advanceTimeByFrame(); rule.waitForIdle(); if (it % 6 == 5) rule.onRoot().captureRoboImage("/tmp/carousel-cap/drag.png") }
+                repeat(10) { rule.mainClock.advanceTimeByFrame() }
+                rule.onRoot().performTouchInput { up() }
+                repeat(8) { rule.mainClock.advanceTimeBy(200); rule.waitForIdle(); rule.onRoot().captureRoboImage("/tmp/carousel-cap/drag.png") }
+            }
             rule.waitForIdle()
             rule.onRoot().captureRoboImage("/tmp/carousel-cap/$lang/${s.name}.png")
         }

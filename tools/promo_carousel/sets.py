@@ -1,4 +1,4 @@
-# The finished slides of the artwork and memorising sets: phones + words -> sets/<set>/<language>/*.png (2160x2700)
+# The finished slides of the carousel sets: phones + words -> sets/<set>/<language>/*.png (2160x2700)
 # CAROUSEL_DIR=... python tools/promo_carousel/sets.py [--pre] [artwork-3 ...]   (after sets_shots.py and phone.py)
 import base64, io, json, os, subprocess, sys, tempfile
 from pathlib import Path
@@ -41,7 +41,7 @@ await p.screenshot({path:j.pages[i][1]})}}));await b.close()})()"""
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as t:
         pages = []
-        for name in ("artwork", "memorising"):
+        for name in (k for k in SETS if k != "end"):
             for n, s in enumerate(SETS[name]["slides"], 1):
                 if only and f"{name}-{n}" not in only: continue
                 for lang in LANG:
