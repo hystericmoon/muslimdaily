@@ -1165,6 +1165,10 @@
     <string name="whats_new_ok">OK</string>
     <string name="whats_new_settings">What\'s new</string>
     <string name="whats_new_settings_summary">Changes in this version</string>
+    <string-array name="whats_new_1_43_1">
+        <item>The source list on 44 duas and hadith now shows only the names of the sources. Before, some remarks were listed as if they were books.</item>
+        <item>Six hadith that explain a virtue or a practice no longer appear in memorizing and routines, because they are not duas to recite. You can still read them in Duas.</item>
+    </string-array>
     <string-array name="whats_new_1_43_0">
         <item>Language: dua names, dates, reminders and widgets now follow the language you choose in the app.</item>
         <item>Qibla direction: three new compass looks, Drops, Rings and Star. Choose one at the bottom of the screen.</item>

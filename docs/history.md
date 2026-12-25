@@ -44,7 +44,7 @@ As the handover stood before #513 was merged. Since then: the films are posted a
 
 ## Website speed-up, 24 Dec
 
-`tools/site3d/speed-up.patch`: Same picture in 25 views (the desktop night courtyard was not compared, the shot timed out); about 16% less drawing time in the gallery, 5% in the hall, nothing measurable elsewhere (cloud software renderer, no real phone). `check.js` and `try.js` pass.
+Dropped 25 Dec: the owner tried it on a phone, both versions ran well and felt the same, so the patch was deleted (it is in git history, last in `c23741f8`, `tools/site3d/speed-up.patch`). Same picture in 25 views (the desktop night courtyard was not compared, the shot timed out); about 16% less drawing time in the gallery, 5% in the hall, nothing measurable elsewhere (cloud software renderer, no real phone). `check.js` and `try.js` pass.
 
 ## Moved from handover, 23 Dec
 
@@ -105,6 +105,8 @@ The owner posts; nothing has been posted. Details of batch 2: history, "Promo ba
 - Possible next: a LinkedIn slot after 5 Jan, English versions of the four open-slot stills, a batch 3.
 
 ## Shipped
+
+1.43.1 (versionCode 91, 25 Dec 2026, owner: "Yes, delete the patch and release 1.43.1"): the source list names books only (44 rows) and six instructions became reading cards (#515, "Content fix, 25 Dec"). Content version 66.
 
 1.43.0 (versionCode 90, 25 Dec 2026, release PR #512, owner: "yes, release 1.43.0 once it's merged"): names, dates, reminders and widgets follow the language chosen in the app (they read the process language, and only the resources were switched); every Indonesian string reviewed with `design:ux-copy`; three qibla compasses (Drops, Rings, Star) with a switcher (all #511). No content change.
 

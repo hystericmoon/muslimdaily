@@ -7,26 +7,26 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 25 Dec 2026 WIB (promo done; the content fix PR waits for the owner's yes to merge; 1.43.0 and the website speed-up wait for the owner).
+Last updated: 25 Dec 2026 WIB (promo done; content fix released in 1.43.1; the phone check waits for the owner). No open PR.
 
 ## In flight
 
 - **Qibla compass (1.43.0, #511)**: three glass looks (Drops, Rings, Star), switcher at the bottom. How it works: `motion` skill, "Qibla compass". Smoothness and the light on tilt are not checked on a real phone (`docs/device-qa.md` 4.6).
 - **Language and copy (1.43.0, #511)**: names, dates, reminders and widgets follow the chosen language; not checked on a real phone. Settled Indonesian terms: history, "Moved from handover, 25 Dec". Sourced text is never reworded.
 - **3D website**: live at https://adwam-haho.vercel.app (every merge to `main` updates it), `noindex` until the owner says launch; `site/` (github.io) stays until then. How it works, scripts, decisions: `tools/site3d/README.md`; more in history, "3D website, 24 Dec" and "Moved from handover, 25 Dec".
-- **1.43.0 is the latest release** (versionCode 90). None since 1.40.0 is checked on the owner's phone yet. Earlier: history, "Shipped".
+- **1.43.1 is the latest release** (versionCode 91). None since 1.40.0 is checked on the owner's phone yet. Earlier: history, "Shipped".
 - **Release check (owner asked, 24 Dec)**: results in history, "Release check, 24 Dec". Open: scrolling and battery on a real phone, a TalkBack pass; the owner turns on secret scanning, push protection and Dependabot alerts in the repository's security settings (blocked from the cloud).
 - **Promo**: six films, **all posted (owner, 25 Dec)**. They, their narration and `tools/promo_film/captions.md` say "300+": leave them, do not re-render; new posts say "250+" (298 recitable entries after the content fix). Nine carousels done, on `promo-assets` (public). Captions keep "Narasi dibuat dengan suara AI"; re-rendering: the READMEs in `tools/promo_film/` and `tools/promo_carousel/`. All downloads: https://adwam-haho.vercel.app/promo (public, unlinked) and, with post dates, https://claude.ai/artifact/2SPoxWxEimhhFD7uJRVgWr (private); rebuild both after any change on `promo-assets` (`tools/promo_page/README.md`).
 - **Rules that stay**: Ramadan (1 Ramadan is 8 Feb 2027 by the app's calculation; dates are labelled estimates) and the masjid art: history, "Ramadan 1.34.2 to 1.37.0", "Masjid art" and "Moved from handover, 23 Dec". Widgets: "Sekarang" is `TodayStateBuilder`'s `data.current`, never a second rule. minSdk stays 26; do not shrink audio; TalkBack low priority. The assistant checks audio itself. Glass is done (owner); no more tuning unless asked. Next free screenshot number: check `RoutineScreenshotTest`.
 
 ## Next work
 
-0. Website speed-up (Opus): built and tested, NOT live; the owner answered "Not tried yet" (24 Dec). It is `tools/site3d/speed-up.patch` (scene.js does not colour what the phone hides). Measurements: history, "Website speed-up, 24 Dec". The owner tries it on the test page, which already has it (but not the #507 ring): https://claude.ai/artifact/UYrkfx8f74VHEwYEevA9RR. On a yes: `git apply tools/site3d/speed-up.patch`, delete the patch, run both checks, PR, merge (merging updates the live site). On a no: delete the patch. Later, only if weak phones struggle: bake those places in Blender.
+0. Website speed-up: dropped (owner, 25 Dec; no difference on a phone), the live site stays. Only if weak phones struggle: bake the heavy scenes in Blender.
    On "launch": drop `noindex` in `index.html` and `privasi.html`, then forward github.io.
    **Carousel sets**: the owner posts one a week from 31 Dec; all approved, duas (11 Feb) and qibla (18 Feb) on 25 Dec. Review page (private): https://claude.ai/artifact/YFAPi7hWE967eHzwABpqMB. Offered, no answer yet: redo widgets slide 6 at a higher opacity. Dates and plan: history, "Moved from handover, 25 Dec".
-1. 1.43.0 phone check by the owner: with the phone in English and the app in Indonesian, look at Doa, the widgets and a reminder; the three compasses (smooth, light on tilt); how the motion and count-up feel; scrolling; battery over a day; from 1.40.0 the switch in App updates and a shared dua image in English.
+1. Phone check of 1.43.0 and 1.43.1 by the owner: with the phone in English and the app in Indonesian, look at Doa, the widgets and a reminder; the three compasses (smooth, light on tilt); how the motion and count-up feel; scrolling; battery over a day; from 1.40.0 the switch in App updates and a shared dua image in English.
 2. Website screenshots in Indonesian: the owner runs `tools/site/capture_phone.py --package id.haho.adwam.debug` with the phone in Indonesian and sends the zip; then `tools/site/build_shots.py`, Indonesian alt text, burgundy dark dzikir banner (Sonnet).
-3. Content fix (25 Dec, owner chose A for both): the source list names books only (44 rows, `tools/clean_sources.py`) and six instructions became reading cards. **Merging needs the owner's yes** (shipped content); then propose patch 1.43.1. Details: history, "Content fix, 25 Dec". `sleep_12` was already a reading card: nothing to do.
+3. Content fix: done (#515, 1.43.1); history, "Content fix, 25 Dec".
 4. Small: remove `HandoverProvider` after the migration window. Idea: a simple sheet for adding duas (checks stay with Opus).
 
 ## Waiting on the owner
@@ -46,7 +46,7 @@ Not to do: the Wear OS app (owner, 31 Oct); an iPhone/iPad version (owner, 22 De
 - Work on Adwam only (owner, 31 Oct). Clearing routine: the `session-clear` skill. CI details (#350): history.
 - **Orchestration (owner, 12 Dec)**: the main session only plans, briefs, reviews, merges and reports; Sonnet and Haiku sub-agents execute; Opus steps in only for a bug Sonnet can't solve.
 - **Screenshots**: CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR (`115-whats-new-font200` sometimes records blank, 9 KB: restore the old one). Push nothing to the branch while CI runs (pull first).
-- Last session: cloud, 18 to 25 Dec (session_01W2ZFMsFLyhveJYKUstp4CY): releases 1.34.2 to 1.43.0, the promo film, the masjid art, the widgets, the 3D website; the carousels; #449 to #513. Older: history, "Sessions (archive)".
+- Last session: cloud, 18 to 25 Dec (session_01W2ZFMsFLyhveJYKUstp4CY): releases 1.34.2 to 1.43.1, the promo film, the masjid art, the widgets, the 3D website; the carousels; #449 to #515. Older: history, "Sessions (archive)".
 
 ## Session setup (cloud)
 
