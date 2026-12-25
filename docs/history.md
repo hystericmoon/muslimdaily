@@ -5,6 +5,14 @@ items and facts that took time to find. Moved here verbatim on 3 Nov 2026 to kee
 short. Read a section when a task touches it (search by row id, PR number or tool name);
 don't read it end to end at session start. Newest first within each section.
 
+## Content fix, 25 Dec
+
+- Cause: `split_takhrij()` in `tools/hisnul_muslim/import_hisn.py` split footnotes at every comma and kept three pieces, so remarks ("menurut pendapatnya") were listed as books on the dua page, in Sumber dan derajat and on the shared image. 44 rows, not the 4 first noticed.
+- Owner's choice (A): `tools/clean_sources.py` drops remarks and "imam yang lain", joins "kecuali An-Nasai" to its line and cuts comments after a name. `travel_03` and `night_01` got back books named in their own footnotes. The importer uses the same rules. `reference` is untouched.
+- Left as is: `salam_02` and `funeral_08` (mu'allaq remarks: cutting them would make the source look stronger); the book's spelling ("Musliim", "At-Timidzi", "peenyusun", "Ibnus Sinni").
+- `adhan_05`, `night_04`, `waswas_01`, `waswas_05`, `waswas_06`, `tasbih_11` are now `kind` hadith (reading cards): 298 recitable rows, was 304. They disappear from Hafalan and routines; saved rows stay in the database, but saving an edited routine drops them. `tasbih_12` stays recitable: it gives the words.
+- `sleep_12` was already a reading card; the old handover note was wrong.
+
 ## Moved from handover, 25 Dec
 
 As the handover stood before #513 was merged. Since then: the films are posted and stay at "300+" (owner).

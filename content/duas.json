@@ -1,5 +1,5 @@
 {
-  "content_version": 65,
+  "content_version": 66,
   "duas": [
     {
       "id": "wake_01",
@@ -71,10 +71,6 @@
         {
           "book": "Al-Bukhari",
           "no": "3/39"
-        },
-        {
-          "book": "begitu juga imam hadits yang lain",
-          "no": ""
         }
       ],
       "reference": "Barangsiapa mengucapkan demikian itu, maka dia diampuni. Apabila dia berdoa, akan dikabulkan. Lalu apabila dia berdiri dan berwudhu, kemudian melakukan shalat, maka shalatnya diterima (oleh Allah). HR. Imam Al-Bukhari dalam Fathul Baari 3/39, begitu juga imam hadits yang lain. Dan lafazh hadits tersebut menurut riwayat Ibnu Majah 2/335. (Hisnul Muslim no. 2)",
@@ -373,12 +369,8 @@
       "count": null,
       "sources": [
         {
-          "book": "Seluruh penyusun kitab Sunan",
+          "book": "Seluruh penyusun kitab Sunan, kecuali An-Nasai yang meriwayatkan dalam ‘Amalul Yaumi wal Lailah",
           "no": "Abu Dawud 30; At-Tirmidzi 7; Ibnu Majah 300"
-        },
-        {
-          "book": "kecuali An-Nasai yang meriwayatkan dalam ‘Amalul Yaumi wal Lailah",
-          "no": ""
         }
       ],
       "reference": "HR. Seluruh penyusun kitab Sunan, kecuali An-Nasai yang meriwayatkan dalam ‘Amalul Yaumi wal Lailah, lihat Takhrij Zaadul Ma’aad 2/387. (Hisnul Muslim no. 11)",
@@ -546,10 +538,6 @@
         {
           "book": "An-Nasai dalam ‘Amalul Yaumi wal Lailah",
           "no": "As-Sunanul Kubra 10019"
-        },
-        {
-          "book": "halaman",
-          "no": "173"
         }
       ],
       "reference": "HR. An-Nasai dalam ‘Amalul Yaumi wal Lailah, halaman 173 dan lihat Irwa’ul Ghalil, 1/135 dan 2/94. (Hisnul Muslim no. 15)",
@@ -597,12 +585,8 @@
       "count": null,
       "sources": [
         {
-          "book": "Seluruh penyusun kitab Sunan",
+          "book": "Seluruh penyusun kitab Sunan, kecuali An-Nasai",
           "no": "Abu Dawud 4023"
-        },
-        {
-          "book": "kecuali An-Nasai",
-          "no": ""
         }
       ],
       "reference": "HR. Seluruh penyusun kitab Sunan, kecuali An-Nasai, lihat kitab Irwa’ul Ghalil 7/47. (Hisnul Muslim no. 5)",
@@ -790,10 +774,6 @@
         {
           "book": "At-Tirmidzi",
           "no": "2/505"
-        },
-        {
-          "book": "Imam yang lain",
-          "no": ""
         }
       ],
       "reference": "HR. At-Tirmidzi 2/505 dan Imam yang lain. Lihat Irwa’ul Ghalil, 49 dan Shahihul Jami’ 3/203. (Hisnul Muslim no. 9)",
@@ -1563,7 +1543,8 @@
           7.61
         ]
       },
-      "phrase_breaks": []
+      "phrase_breaks": [],
+      "kind": "hadith"
     },
     {
       "id": "eating_01",
@@ -1767,12 +1748,8 @@
       "count": null,
       "sources": [
         {
-          "book": "Penyusun kitab Sunan",
+          "book": "Penyusun kitab Sunan, kecuali An-Nasai",
           "no": "Abu Dawud 4023; At-Tirmidzi 3458; Ibnu Majah 3285"
-        },
-        {
-          "book": "kecuali An-Nasai",
-          "no": ""
         }
       ],
       "reference": "HR. Penyusun kitab Sunan, kecuali An-Nasai, dan lihat Shahih At-Tirmidzi 3/159. (Hisnul Muslim no. 180)",
@@ -1833,7 +1810,7 @@
           "no": "6/214"
         },
         {
-          "book": "At-Tirmidzi dengan lafazh yang sama",
+          "book": "At-Tirmidzi",
           "no": "5/507"
         }
       ],
@@ -2539,7 +2516,7 @@
           "no": "4/2083"
         },
         {
-          "book": "Ahmad dengan lafazh yang sama",
+          "book": "Ahmad",
           "no": "2/79"
         },
         {
@@ -2605,7 +2582,7 @@
       "count": null,
       "sources": [
         {
-          "book": "Abu Dawud dengan lafazh hadits yang sama",
+          "book": "Abu Dawud",
           "no": "4/311"
         }
       ],
@@ -3170,11 +3147,11 @@
           "no": "2024"
         },
         {
-          "book": "menurut pendapatnya",
+          "book": "An-Nasai dalam ‘Amalul Yaum wal Lailah",
           "no": ""
         },
         {
-          "book": "hadits di atas adalah shahih",
+          "book": "Ibnus Sunni",
           "no": ""
         }
       ],
@@ -3353,7 +3330,8 @@
           4.34
         ]
       },
-      "phrase_breaks": []
+      "phrase_breaks": [],
+      "kind": "hadith"
     },
     {
       "id": "istiftah_01",
@@ -3693,7 +3671,7 @@
           "no": "3/3"
         },
         {
-          "book": "Muslim meriwayatkannya dengan ringkas",
+          "book": "Muslim",
           "no": "1/532"
         }
       ],
@@ -4021,11 +3999,7 @@
           "no": "1/534"
         },
         {
-          "book": "begitu juga empat imam hadis",
-          "no": ""
-        },
-        {
-          "book": "kecuali Ibnu Majah",
+          "book": "begitu juga empat imam hadis, kecuali Ibnu Majah",
           "no": ""
         }
       ],
@@ -4452,10 +4426,6 @@
         {
           "book": "Muslim",
           "no": "1/534"
-        },
-        {
-          "book": "begitu juga imam hadits yang lain",
-          "no": ""
         }
       ],
       "reference": "HR. Muslim 1/534, begitu juga imam hadits yang lain. (Hisnul Muslim no. 44)",
@@ -4723,12 +4693,8 @@
       "count": null,
       "sources": [
         {
-          "book": "Ashhabus Sunan",
+          "book": "Ashhabus Sunan, kecuali An-Nasai",
           "no": "Abu Dawud 850; At-Tirmidzi 284; Ibnu Majah 898"
-        },
-        {
-          "book": "kecuali An-Nasai",
-          "no": ""
         }
       ],
       "reference": "HR. Ashhabus Sunan, kecuali An-Nasai. Lihat Shahih Tirmidzi 1/90 dan Shahih Ibnu Majah 1/148. (Hisnul Muslim no. 49)",
@@ -4935,7 +4901,7 @@
           "no": "6/407"
         },
         {
-          "book": "Imam Muslim meriwayatkannya dalam kitabnya",
+          "book": "Imam Muslim",
           "no": "1/306"
         }
       ],
@@ -5500,10 +5466,6 @@
         {
           "book": "An-Nasai",
           "no": "1301"
-        },
-        {
-          "book": "lafazh hadits menurut riwayatnya",
-          "no": "3/52"
         },
         {
           "book": "Ahmad",
@@ -6327,10 +6289,6 @@
         {
           "book": "Ibnu Majah",
           "no": "925"
-        },
-        {
-          "book": "ahli hadits yang lain",
-          "no": ""
         }
       ],
       "reference": "HR. Ibnu Majah dan ahli hadits yang lain. Lihat kitab Shahih Ibnu Majah 1/152 dan Majma’uz Zawaaid 10/111. (Hisnul Muslim no. 73)",
@@ -6547,10 +6505,6 @@
         {
           "book": "Al-Baihaqi dalam As-Sunanul Kubra",
           "no": "3053"
-        },
-        {
-          "book": "sanadnya menurut pendapat Al-Baihaqi adalah shahih",
-          "no": "2/211"
         }
       ],
       "reference": "HR. Al-Baihaqi dalam As-Sunanul Kubra, sanadnya menurut pendapat Al-Baihaqi adalah shahih 2/211. Syaikh Al-Albani dalam Irwa’ul Ghalil 2/170 berkata: Sanadnya shahih dan mauquf pada Umar. (Hisnul Muslim no. 118)",
@@ -6657,10 +6611,6 @@
         },
         {
           "book": "Ad-Daruquthni",
-          "no": ""
-        },
-        {
-          "book": "beberapa imam hadis yang lain",
           "no": ""
         }
       ],
@@ -7573,14 +7523,6 @@
         {
           "book": "Al-Hakim",
           "no": "2044"
-        },
-        {
-          "book": "menurut pendapatnya",
-          "no": ""
-        },
-        {
-          "book": "hadits tersebut adalah shahih",
-          "no": ""
         }
       ],
       "reference": "HR. Al-Hakim, menurut pendapatnya, hadits tersebut adalah shahih, dan Imam Adz-Dzahabi me-nyetujuinya, lihat kitabnya 1/545, dan Shahih At-Targhib wat Tarhib 1/273. (Hisnul Muslim no. 88)",
@@ -8750,14 +8692,6 @@
         {
           "book": "Al-Hakim",
           "no": "2044"
-        },
-        {
-          "book": "menurut pendapatnya",
-          "no": ""
-        },
-        {
-          "book": "hadits tersebut adalah shahih",
-          "no": ""
         }
       ],
       "reference": "HR. Al-Hakim, menurut pendapatnya, hadits tersebut adalah shahih, dan Imam Adz-Dzahabi me-nyetujuinya, lihat kitabnya 1/545, dan Shahih At-Targhib wat Tarhib 1/273. (Hisnul Muslim no. 88)",
@@ -9308,10 +9242,6 @@
         {
           "book": "At-Tirmidzi",
           "no": "5/551"
-        },
-        {
-          "book": "begitu juga imam hadis yang lain",
-          "no": ""
         }
       ],
       "reference": "HR. At-Tirmidzi 5/551, begitu juga imam hadis yang lain, lihat Shahihul Jami’ 3/25 dan Shahih At-Tirmidzi 3/177. (Hisnul Muslim no. 221)",
@@ -9713,14 +9643,6 @@
         {
           "book": "Muslim",
           "no": "4/2075"
-        },
-        {
-          "book": "Ibnul Atsir berkata: “Maksud Nabi n lupa”",
-          "no": ""
-        },
-        {
-          "book": "karena beliau senantiasa memperbanyak zikir",
-          "no": ""
         }
       ],
       "reference": "HR. Muslim 4/2075, Ibnul Atsir berkata: “Maksud Nabi n lupa”, karena beliau senantiasa memperbanyak zikir, selalu mendekatkan diri kepadaNya dan waspada. Jadi, apabila sebagian waktu yang lewat tidak melakukan dzikir, maka beliau menganggapnya dosa. Kemudian beliau cepat-cepat membaca istighfar. Lihat Jami’ul Ushul 4/386. (Hisnul Muslim no. 253)",
@@ -9818,7 +9740,7 @@
           "no": "7/167"
         },
         {
-          "book": "Muslim dengan lafazh yang sama",
+          "book": "Muslim",
           "no": "4/2071"
         }
       ],
@@ -10292,14 +10214,6 @@
         {
           "book": "Muslim",
           "no": "4/2073"
-        },
-        {
-          "book": "menurut riwayatnya ada ke terangan: Sesungguhnya kalimat-kalimat tersebut akan mencukupi dunia",
-          "no": ""
-        },
-        {
-          "book": "akhiratmu",
-          "no": ""
         }
       ],
       "reference": "HR. Muslim 4/2073, menurut riwayatnya ada ke terangan: Sesungguhnya kalimat-kalimat tersebut akan mencukupi dunia dan akhiratmu. (Hisnul Muslim no. 263)",
@@ -10390,7 +10304,8 @@
       },
       "phrase_breaks": [
         45
-      ]
+      ],
+      "kind": "hadith"
     },
     {
       "id": "tasbih_12",
@@ -10410,10 +10325,6 @@
         {
           "book": "Ahmad",
           "no": "no. 513 menurut penertiban Ahmad Syakir"
-        },
-        {
-          "book": "sanadnya shahih",
-          "no": ""
         }
       ],
       "reference": "HR. Ahmad no. 513 menurut penertiban Ahmad Syakir, sanadnya shahih, lihat Majma’uz Zawa’id 1/297, Ibnu Hajar mencantumkannya di Bulughul Maram dari riwayat Abu Sa’id kepada An-Nasa’i. Ibnu Hajar berkata: “Hadits tersebut adalah shahih menurut pendapat Ibnu Hibban dan Al-Hakim. (Hisnul Muslim no. 265)",
@@ -10527,10 +10438,6 @@
         {
           "book": "Ahmad",
           "no": "19109"
-        },
-        {
-          "book": "imam yang lain",
-          "no": "4/403"
         }
       ],
       "reference": "HR. Ahmad dan imam yang lain 4/403, lihat Shahihul Jami’ 3/233, dan Shahihut Targhrib wat Tarhib oleh Al-Albani 1/19. (Hisnul Muslim no. 203)",
@@ -10777,12 +10684,8 @@
           "no": "2534"
         },
         {
-          "book": "menurut pendapatnya",
-          "no": ""
-        },
-        {
-          "book": "hadits tersebut adalah sahih",
-          "no": ""
+          "book": "Ibnus Sunni",
+          "no": "no. 524"
         }
       ],
       "reference": "HR. Al-Hakim, menurut pendapatnya, hadits tersebut adalah sahih. Imam Adz-Dzahabi menyetujuinya 2/100, Ibnus Sunni, no. 524. Menurut Al-Hafizh Ibnu Hajar dalam Takhrij Adzkar 5/154: “Hadits tersebut ada-lah hasan.” Bin Baz berkata: Hadits itu diriwayatkan pula oleh An-Nasai dengan sanad yang hasan. Lihat Tuhfatul Akhyar, hal. 37. (Hisnul Muslim no. 208)",
@@ -11269,10 +11172,6 @@
         {
           "book": "Al-Hakim",
           "no": "1883"
-        },
-        {
-          "book": "menurut pendapatnya",
-          "no": ""
         }
       ],
       "reference": "HR. Ibnu Sunni dalam kitab ‘AmalulYaumwalLailah, Al-Hakim, menurut pendapatnya, hadits tersebut adalah sahih 1/499. Al-Albani menyatakan, hadits terse-but sahih dalam ShahihulJami’4/201. (Hisnul Muslim no. 218)",
@@ -11319,10 +11218,6 @@
         {
           "book": "Al-Hakim",
           "no": "1883"
-        },
-        {
-          "book": "menurut pendapatnya",
-          "no": ""
         }
       ],
       "reference": "HR. Ibnu Sunni dalam kitab ‘AmalulYaumwalLailah, Al-Hakim, menurut pendapatnya, hadits tersebut adalah sahih 1/499. Al-Albani menyatakan, hadits terse-but sahih dalam ShahihulJami’4/201. (Hisnul Muslim no. 218)",
@@ -11721,10 +11616,6 @@
         {
           "book": "Ibnu Majah",
           "no": "2/1228"
-        },
-        {
-          "book": "lihatlah kitab Shahih Ibnu Majah",
-          "no": "2/305"
         }
       ],
       "reference": "HR. Abu Dawud 4/326, Ibnu Majah 2/1228, dan lihatlah kitab Shahih Ibnu Majah 2/305. (Hisnul Muslim no. 166)",
@@ -11838,7 +11729,7 @@
           "no": "5/504"
         },
         {
-          "book": "Ad-Darimi dengan lafazh hadits yang sama",
+          "book": "Ad-Darimi",
           "no": "1/336"
         }
       ],
@@ -13349,7 +13240,8 @@
           10.45
         ]
       },
-      "phrase_breaks": []
+      "phrase_breaks": [],
+      "kind": "hadith"
     },
     {
       "id": "waswas_02",
@@ -13534,7 +13426,8 @@
       "phrase_breaks": [
         55,
         94
-      ]
+      ],
+      "kind": "hadith"
     },
     {
       "id": "waswas_06",
@@ -13575,7 +13468,8 @@
           7.68
         ]
       },
-      "phrase_breaks": []
+      "phrase_breaks": [],
+      "kind": "hadith"
     },
     {
       "id": "waswas_07",
@@ -13859,10 +13753,6 @@
         {
           "book": "At-Timidzi",
           "no": "5/494"
-        },
-        {
-          "book": "lihatlah Shahih At-Tirmidzi",
-          "no": "3/153"
         }
       ],
       "reference": "HR. At-Timidzi 5/494, 5/493, dan lihatlah Shahih At-Tirmidzi 3/153 (Hisnul Muslim no. 194)",
@@ -13909,12 +13799,8 @@
       "count": null,
       "sources": [
         {
-          "book": "Ashhabus Sunan",
+          "book": "Ashhabus Sunan, kecuali An-Nasai",
           "no": "Abu Dawud 2774; At-Tirmidzi 1578; Ibnu Majah 1394"
-        },
-        {
-          "book": "kecuali An-Nasai",
-          "no": ""
         }
       ],
       "reference": "HR. Ashhabus Sunan, kecuali An-Nasai, lihat Shahih Ibnu Majah 1/233 dan Irwa’ul Ghalil 2/226. (Hisnul Muslim no. 242)",
@@ -14249,10 +14135,6 @@
         {
           "book": "Abu Dawud",
           "no": "2/306"
-        },
-        {
-          "book": "begitu juga imam hadits yang lain",
-          "no": ""
         }
       ],
       "reference": "HR. Abu Dawud 2/306, begitu juga imam hadits yang lain. Dan lihat Shahihul Jami’ 4/209. (Hisnul Muslim no. 176)",
@@ -14463,12 +14345,8 @@
       "count": null,
       "sources": [
         {
-          "book": "Penyusun-penyusun kitab Sunan",
+          "book": "Penyusun-penyusun kitab Sunan, kecuali An-Nasai",
           "no": "Abu Dawud 2130; At-Tirmidzi 1091; Ibnu Majah 1905"
-        },
-        {
-          "book": "kecuali An-Nasai",
-          "no": ""
         }
       ],
       "reference": "HR. Penyusun-penyusun kitab Sunan, kecuali An-Nasai dan lihat Shahih At-Tirmidzi 1/316. (Hisnul Muslim no. 190)",
@@ -14531,10 +14409,6 @@
         {
           "book": "Ibnu Majah",
           "no": "1/617"
-        },
-        {
-          "book": "lihatlah Shahih Ibnu Majah",
-          "no": "1/324"
         }
       ],
       "reference": "HR. Abu Dawud 2/248, Ibnu Majah 1/617 dan lihatlah Shahih Ibnu Majah 1/324. (Hisnul Muslim no. 191)",
@@ -14819,10 +14693,6 @@
         {
           "book": "Muslim",
           "no": "1/74"
-        },
-        {
-          "book": "begitu juga imam yang lain",
-          "no": ""
         }
       ],
       "reference": "HR. Muslim 1/74, begitu juga imam yang lain. (Hisnul Muslim no. 224)",
@@ -15063,10 +14933,6 @@
         {
           "book": "At-Tirmidzi",
           "no": "3434"
-        },
-        {
-          "book": "Imam hadis lain",
-          "no": ""
         }
       ],
       "reference": "HR. At-Tirmidzi dan Imam hadis lain, lihat pula di Shahih At-Tirmidzi 3/153, Shahih Ibnu Majah 2/321, dan lafazh hadis tersebut menurut riwayat At-Tirmidzi. (Hisnul Muslim no. 195)",
@@ -15289,10 +15155,6 @@
           "no": "As-Sunanul Kubra 10312"
         },
         {
-          "book": "hal.",
-          "no": "300"
-        },
-        {
           "book": "Ibnu Majah",
           "no": "2/809"
         }
@@ -15388,10 +15250,6 @@
         {
           "book": "Muslim",
           "no": "4/2007"
-        },
-        {
-          "book": "kalimatnya: “Jadikanlah sebagai pembersih",
-          "no": ""
         }
       ],
       "reference": "HR. Al-Bukhari dengan Fathul Bari 11/171, Muslim 4/2007, dan kalimatnya: “Jadikanlah sebagai pembersih dan rahmat.” (Hisnul Muslim no. 230)",
@@ -16293,10 +16151,6 @@
         {
           "book": "Al-Hakim",
           "no": ""
-        },
-        {
-          "book": "ia menshahihkannya",
-          "no": ""
         }
       ],
       "reference": "Adalah Nabi Shallallahu'alaihi wasallam apabila selesai memakamkan mayat, beliau berdiri di atasnya lalu bersabda: “Mintalah ampun kepada Allah untuk saudaramu, dan mohonkan agar dia teguh dan tahan hati (ketika ditanya oleh dua malaikat), sesungguhnya dia sekarang ditanya.” HR. Abu Dawud 3/315 dan Al-Hakim, ia menshahihkannya dan disepakati oleh Adz-Dzahabi 1/370. (Hisnul Muslim no. 164)",
@@ -16464,10 +16318,6 @@
         {
           "book": "Al-Bukhari",
           "no": "3/476"
-        },
-        {
-          "book": "maksud “sesuatu” adalah tongkat",
-          "no": ""
         }
       ],
       "reference": "HR. Al-Bukhari dengan Fathul Bari 3/476, maksud “sesuatu” adalah tongkat. Lihat Al-Bukhari dengan Fathul Bari 3/472. (Hisnul Muslim no. 234)",
@@ -16929,10 +16779,6 @@
         {
           "book": "Al-Baihaqi",
           "no": "9/287"
-        },
-        {
-          "book": "sedangkan kalimat di antara dua kurung",
-          "no": ""
         }
       ],
       "reference": "HR. Muslim 3/1557, Al-Baihaqi 9/287, sedangkan kalimat di antara dua kurung, menurut riwayat Al-Baihaqi 9/287. Sedangkan yang terakhir, kami ambilkan dari riwayat Muslim. (Hisnul Muslim no. 246)",
