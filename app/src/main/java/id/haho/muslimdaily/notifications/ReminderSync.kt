@@ -6,6 +6,8 @@ import id.haho.muslimdaily.widget.GlanceRefresher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import id.haho.muslimdaily.core.ui.AppLanguage
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -27,6 +29,8 @@ class ReminderSync @Inject constructor(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     fun start() {
+        // Again after a language switch: the channels' names in the system settings follow it.
+        scope.launch { AppLanguage.applied.collect { logCatching("ReminderSync") { notifier.createChannels() } } }
         notifier.createChannels()
         scope.launch {
             settings.settings
@@ -36,8 +40,9 @@ class ReminderSync @Inject constructor(
         }
         scope.launch {
             // Everything the widgets and the lock-screen notification draw.
-            settings.settings
-                .map { listOf(it.location, it.calculation, it.iqamahOffsets, it.colorTheme, it.themeMode, it.reminders.nextPrayerOngoing, it.hijri, it.widgetOpacity, it.widgetTextMode, it.widgetBigNumber, it.masjidArt) }
+            combine(settings.settings, AppLanguage.applied) { it, language ->
+                listOf(language, it.location, it.calculation, it.iqamahOffsets, it.colorTheme, it.themeMode, it.reminders.nextPrayerOngoing, it.hijri, it.widgetOpacity, it.widgetTextMode, it.widgetBigNumber, it.masjidArt)
+            }
                 .distinctUntilChanged()
                 .collect { logCatching("ReminderSync") { glance.refresh() } }
         }
