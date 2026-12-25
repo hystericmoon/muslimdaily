@@ -1,4 +1,4 @@
-# Captions for the artwork and memorising carousels
+# Captions for the carousel sets
 
 ## Artwork set
 
@@ -18,7 +18,7 @@ Your prayer times screen can look the way you like. Adwam has six masjid art sha
 
 ### Instagram (Indonesian)
 
-Ingin menghafal doa tanpa terburu-buru? Di Adwam ada empat langkah: Dengar, Susun, Ingat, lalu Cek. Doa muncul lagi untuk diulang setelah 1, 3, 7, 14, dan 30 hari. Tidak ada runtunan atau skor. Gratis, tanpa iklan, tanpa akun: hystericmoon.github.io/muslimdaily
+Ingin menghafal doa tanpa terburu-buru? Di Adwam ada empat langkah: Dengar, Susun, Ingat, lalu Cek. Doa muncul lagi untuk diulang setelah 1, 3, 7, 14, dan 30 hari. Tidak ada target harian atau skor. Gratis, tanpa iklan, tanpa akun: hystericmoon.github.io/muslimdaily
 
 #Adwam #HafalanDoa #AplikasiMuslim #Android
 
@@ -27,3 +27,31 @@ Ingin menghafal doa tanpa terburu-buru? Di Adwam ada empat langkah: Dengar, Susu
 Memorizing a dua takes time, so Adwam goes step by step. The four steps are Listen, Build, Recall and Check. Reviews come back after 1, 3, 7, 14 and 30 days. There are no streaks or scores. It is free, with no ads and no account: hystericmoon.github.io/muslimdaily
 
 #Adwam #Android #Memorization #MuslimApps
+
+## Prayer set
+
+### Instagram (Indonesian)
+
+Jadwal shalat sebulan penuh, ada di ponsel Anda. Lihat waktu shalat hari ini, waktu terlarang, dan jadwal bulanan yang bisa dibagikan sebagai gambar atau PDF. Samakan waktu iqamah dengan jadwal masjid Anda, dan nyalakan pengingat sebelum adzan bila perlu. Semuanya berjalan tanpa internet. Gratis, tanpa iklan, tanpa akun: hystericmoon.github.io/muslimdaily
+
+#Adwam #JadwalShalat #WaktuShalat #AplikasiMuslim #Android
+
+### LinkedIn (English)
+
+A month of prayer times, on your phone and offline. Adwam shows today's times, the prohibited times and a monthly timetable you can share as an image or a PDF. Set the iqamah delay to match your mosque, and turn on a reminder before the adhan if you want one. It is free, with no ads and no account: hystericmoon.github.io/muslimdaily
+
+#Adwam #PrayerTimes #Android #MuslimApps
+
+## Ramadan set
+
+### Instagram (Indonesian)
+
+Ramadan sebentar lagi. 1 Ramadan diperkirakan jatuh pada 8 Februari 2027, menunggu hasil sidang isbat. Adwam menampilkan hitung mundur berbuka dan akhir sahur, doa setelah berbuka, serta sepuluh malam terakhir. Sebelum itu, catat puasa yang perlu diganti dan lihat jadwal puasa sunnah. Gratis, tanpa iklan, tanpa akun: hystericmoon.github.io/muslimdaily
+
+#Adwam #Ramadan #Ramadan1448H #AplikasiMuslim #Android
+
+### LinkedIn (English)
+
+Ramadan is close. It is estimated to start on 8 February 2027, until the official announcement. Adwam counts down to iftar and to the end of suhur, and has the dua after breaking the fast and a view of the last ten nights. Before then, keep count of the fasts you still need to make up and see the Sunnah fasting days. It is free, with no ads and no account: hystericmoon.github.io/muslimdaily
+
+#Adwam #Ramadan #Android #MuslimApps

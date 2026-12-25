@@ -32,7 +32,7 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 
 1. Adwam. Enam gambar. 16 warna. Pasang gambar masjid di layar Hari ini. Tiga ponsel menampilkan halaman Hari ini berwarna ungu, toska, dan koral, masing-masing dengan gambar masjid di belakang kartu tanggal dan waktu shalat.
 2. Pilih bentuknya. Dari lengkung bertingkat sampai Gerbang Makkah. Ponsel menampilkan halaman Gambar masjid bernuansa pasir dengan enam bentuk; Gerbang Makkah sedang dipilih.
-3. Di atas tanggal, atau latar belakang. Pilih posisinya di Hari ini. Dua ponsel monokrom: gambar lengkung runcing di atas tanggal pada yang satu, dan di belakang kartu pada yang lain.
+3. Di atas tanggal atau di latar belakang. Pilih posisinya di layar Hari ini. Dua ponsel monokrom: gambar lengkung runcing di atas tanggal pada yang satu, dan di belakang kartu pada yang lain.
 4. Ikuti warna aplikasi. Atau pilih warna sendiri untuk gambarnya. Ponsel menampilkan pengaturan Gambar masjid berwarna hijau: tempat tampil, sakelar Ikuti warna aplikasi yang dimatikan, dan 16 pilihan warna.
 5. Cahaya di dalam. Emas, atau sewarna gambarnya. Dua ponsel bernuansa mawar menampilkan bintang segi delapan di atas tanggal, satu dengan cahaya emas, satu dengan cahaya merah muda.
 6. Terang dan gelap. Gambarnya ikut menyesuaikan. Dua ponsel menampilkan halaman Hari ini berwarna ungu dengan lengkung runcing di belakang kartu, satu dalam mode terang, satu dalam mode gelap.
@@ -61,7 +61,7 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 5. 3. Ingat. Makin lancar, makin banyak kata yang disembunyikan. Dua ponsel menampilkan teks doa dengan kata ditutup kotak: tahap 1 menyembunyikan 30%, tahap 2 menyembunyikan 60%.
 6. 4. Cek. Tandai kata yang terlewat, lalu latih lagi. Ponsel menampilkan langkah 4 dari 4: dua kata ditandai merah dan tombol Latih 2 kata ini.
 7. Muncul lagi pada waktunya. Jeda pengulangan, dalam hari: 1, 3, 7, 14, 30. Ponsel menampilkan teks doa lengkap, keterangan Diulang pada Kamis, 21 Januari 2027, dan tombol Selesai.
-8. Adwam. Tanpa runtunan. Tanpa skor. Hanya Anda dan doanya. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan halaman Hafalan dalam mode gelap: 1 doa perlu diulang hari ini.
+8. Adwam. Tanpa target harian. Tanpa skor. Hanya Anda dan doanya. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan halaman Hafalan dalam mode gelap: 1 doa perlu diulang hari ini.
 
 ## English
 
@@ -73,3 +73,51 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 6. 4. Check. Mark the words you missed, then practice them. A phone shows step 4 of 4: two words marked in red and a Practice these 2 words button.
 7. It comes back when it is due. Review intervals in days: 1, 3, 7, 14, 30. A phone shows the full text of the dua, the note Review on Thursday, 21 January 2027, and a Done button.
 8. Adwam. No streaks. No scores. Just you and the dua. Free. No ads. No account. hystericmoon.github.io/muslimdaily. A phone shows the Memorize page in dark mode: 1 dua due for review today.
+
+# Prayer set
+
+## Indonesian
+
+1. Adwam. Jadwal shalat, sebulan penuh. Dari Subuh sampai Isya, untuk kota Anda. Ponsel menampilkan halaman Hari ini berwarna biru: Kamis, 14 Januari 2027, dan Dzuhur berikutnya pukul 12.05.
+2. Jadwal hari ini. Shalat berikutnya langsung terlihat. Ponsel menampilkan tab Shalat: waktu Subuh sampai Maghrib dalam satu garis waktu, dengan Dzuhur pukul 12.05 bertanda Berikutnya.
+3. Atur waktu iqamah. Samakan dengan jadwal masjid Anda. Ponsel menampilkan halaman Jarak iqamah: tombol kurang dan tambah untuk setiap shalat, 10 menit untuk Subuh dan 5 menit untuk Maghrib.
+4. Jadwal sebulan. Bagikan sebagai gambar atau PDF. Ponsel menampilkan tabel waktu shalat Januari 2027, satu baris untuk setiap hari.
+5. Waktu terlarang. Ditandai merah di jadwal dan layar Hari ini. Dua ponsel pada pukul 16.30: jadwal dengan baris merah Waktu terlarang, dan halaman Hari ini dengan keterangan Waktu terlarang hingga 18.18.
+6. Pengingat sebelum adzan. 10 menit sebelumnya, atau atur sendiri. Ponsel menampilkan halaman Pengingat: Ingatkan sebelum shalat menyala, dengan tombol untuk mengubah jumlah menitnya.
+7. Tanpa internet. Waktu shalat dihitung di ponsel Anda. Ponsel menampilkan halaman Lokasi: Jakarta sebagai lokasi saat ini, tempat tersimpan, dan kolom Cari kota.
+8. Adwam. Pilih kota, jadwal langsung siap. Bisa diubah kapan saja. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan halaman Hari ini berwarna biru dalam mode gelap.
+
+## English
+
+1. Adwam. Prayer times, all month long. From Fajr to Isha, for your city. A phone shows the Today page in blue: Thursday, 14 January 2027, with Dhuhr next at 12:05.
+2. Today's times. See at a glance which prayer is next. A phone shows the Prayer tab: the times from Fajr to Maghrib on one timeline, with Dhuhr at 12:05 marked Next.
+3. Set your iqamah times. Match the delay to your mosque. A phone shows the Iqamah delay page: minus and plus buttons for each prayer, with 10 minutes for Fajr and 5 minutes for Maghrib.
+4. The whole month. Share it as an image or a PDF. A phone shows the prayer timetable for January 2027, one row for each day.
+5. Prohibited times. Marked in red on the schedule and on Today. Two phones at 16:30: the schedule with red Prohibited times rows, and the Today page with the note Prohibited until 18:18.
+6. A reminder before the adhan. 10 minutes ahead, or as you set it. A phone shows the Reminders page: Remind before prayer is on, with buttons to change the number of minutes.
+7. No internet needed. Prayer times are worked out on your phone. A phone shows the Location page: Jakarta as the current location, saved places and a Search city field.
+8. Adwam. Pick your city and you're set. Change it any time. Free. No ads. No account. hystericmoon.github.io/muslimdaily. A phone shows the blue Today page in dark mode.
+
+# Ramadan set
+
+## Indonesian
+
+1. Adwam. Siap untuk Ramadan. Berbuka, sahur, dan sepuluh malam terakhir. Tiga ponsel berwarna ungu: hitung mundur berbuka, Persiapan Ramadan dengan 11 hari lagi, dan sepuluh malam terakhir.
+2. Hitung mundur berbuka. Tampil di layar Hari ini selama Ramadan. Ponsel menampilkan Berbuka dalam 38 menit, Maghrib 18.18, dan garis yang menunjukkan perjalanan hari dari akhir sahur sampai berbuka.
+3. Akhir sahur. Lihat berapa lama lagi sampai Subuh. Ponsel pada pukul 03.30 menampilkan Sahur berakhir dalam 1 jam 12 menit, Subuh 04.42.
+4. Doa setelah berbuka. Teks Arab, terjemahan, dan sumbernya. Ponsel menampilkan doa berbuka puasa dalam teks Arab dengan terjemahan dan sumber Abu Dawud 2/306.
+5. Sepuluh malam terakhir. Malam ganjil ditandai, beserta doanya. Ponsel menampilkan malam 21 sampai 30 dengan malam ganjil diberi bingkai, lalu Doa malam Lailatul Qadar.
+6. Puasa yang perlu diganti. Catat sisanya sampai selesai. Ponsel menampilkan Persiapan Ramadan: sisa 6 hari, dengan tombol Sudah mengganti 1 hari dan Ubah.
+7. Kalender puasa sunnah. Senin, Kamis, Ayyamul Bidh, dan lainnya. Ponsel menampilkan Kalender puasa bulan Syakban 1448 H, dengan tanggal 13 sampai 15 disorot dan titik pada setiap Senin dan Kamis.
+8. Adwam. Pasang sebelum Ramadan. Perkiraan 8 Februari 2027, menunggu sidang isbat. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan hitung mundur berbuka dalam mode gelap.
+
+## English
+
+1. Adwam. Ready for Ramadan. Iftar, suhur and the last ten nights. Three purple phones: the iftar countdown, Prepare for Ramadan with 11 days to go, and the last ten nights.
+2. Countdown to iftar. On your Today screen all through Ramadan. A phone shows Iftar in 38 minutes, Maghrib 18:18, and a line that shows how far the day has gone from the end of suhur to iftar.
+3. When suhur ends. See how long is left before Fajr. A phone at 03:30 shows Suhur ends in 1 hour 12 minutes, Fajr 04:42.
+4. Dua after breaking the fast. Arabic text, translation and source. A phone shows the dua in Arabic with its translation and the source, Abu Dawud 2/306.
+5. The last ten nights. Odd nights are marked, with the dua at hand. A phone shows nights 21 to 30 with the odd nights outlined, then the Dua for Laylat al-Qadr.
+6. Fasts to make up. Keep the count and work through it one by one. A phone shows Prepare for Ramadan: 6 days left, with the buttons Made up 1 day and Change.
+7. Sunnah fasting calendar. Mondays, Thursdays and more. A phone shows the Fasting calendar for Sha'ban 1448, with the 13th to the 15th highlighted and a dot on every Monday and Thursday.
+8. Adwam. Install before Ramadan. Estimated 8 February 2027, until announced. Free. No ads. No account. hystericmoon.github.io/muslimdaily. A phone shows the iftar countdown in dark mode.

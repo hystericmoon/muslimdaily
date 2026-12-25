@@ -23,10 +23,10 @@ Alt text for every slide, both languages: `alt-text.md`. Update it when a slide 
 
 Copy rules: same terms as the app, no religious text, no claim the app does not back.
 
-## Artwork and memorising sets
+## Sets: artwork, memorising, prayer times, Ramadan
 
-Two sets of eight slides, both languages. Look: a colour for each set. Artwork uses each slide's
-own app colour; memorising is all indigo (owner's choice, 24 Dec 2026). Use its own `CAROUSEL_DIR`
+Eight slides each, both languages. Look: a colour for each set (owner's choice, 24 Dec 2026). Artwork
+uses each slide's own app colour; memorising is indigo, prayer times blue, Ramadan purple. Use its own `CAROUSEL_DIR`
 (`shots.json` is overwritten). `pip install bpy` needs about 1.5 GB of free disk.
 
 1. Capture: copy `ZzCarouselSetsTest.kt.txt` to
@@ -38,6 +38,15 @@ own app colour; memorising is all indigo (owner's choice, 24 Dec 2026). Use its 
    every slide and language (about 2 min each).
 4. `phone.py --scr <lang>-<set>-<n>`: the screens of each slide (about 10 s each).
 5. `sets.py`: 2160x2700 PNGs in `$CAROUSEL_DIR/sets/`. It checks text contrast and width.
+6. `pdf.py <promo-assets checkout> [set ...]`: one PDF per set from the English PNGs, for a LinkedIn document
+   post. The alt text is in the PDF as invisible text, because LinkedIn has no alt text field for documents.
+
+A new screen: add it to the test and its time to `CLOCK` in `sets_shots.py`, so the status bar matches.
+On a screen with a glass header, scroll by `drag`, not `scrollTo`: after a jump the header shows sharp text behind it.
+
+Not true of the app, so not in any slide or caption: imsak times, tarawih, itikaf, make-up prayers, an
+iqamah countdown or reminder, a daily fasting log, an adhan recording, "official Kemenag times" (it uses the
+Kemenag method). Reminders and iqamah are off by default. The start of Ramadan (8 Feb 2027) is an estimate.
 
 All words are in `sets.json`; if the renders still exist, a wording change only needs step 5.
 Captions: `captions-sets.md`.

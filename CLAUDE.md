@@ -85,6 +85,14 @@ and the owner starts and clears them. Don't start or archive sessions yourself.
 
 More: `docs/architecture.md`, `docs/design-tokens.md`, `docs/accent.md`, `docs/accessibility.md`, `docs/fonts.md`, `docs/roadmap-2026-11.md` (decisions and build order for the free features, motion and the third accent).
 
+## Indonesian copy
+
+Standing instruction from the owner (25 Dec 2026): Indonesian is not the assistant's native language, so run the
+`design:ux-copy` skill on all Indonesian you write or change, every time and before showing it: app strings,
+What's New, website, slides, captions, alt text. Check each line on its own for a second meaning, a literal
+translation from English and the app's own terms (`values/strings.xml`). Name the Hari ini screen "layar Hari ini".
+If the skill is missing, say so. Religious text stays as sourced and is never reworded.
+
 ## Assets
 
 Standing instruction from the owner (24 Dec 2026): never leave an asset only in the chat. Every finished
