@@ -26,6 +26,9 @@ enum class WidgetTextMode { LIGHT, DARK }
 /** What Cakrawala sets large in its centre: the current time, or the next prayer's. */
 enum class WidgetBigNumber { CLOCK, NEXT_PRAYER }
 
+/** The look of the qibla compass. The names are stored, so they never change. */
+enum class QiblaDialStyle { DROPS, RINGS, STAR }
+
 enum class PhraseLayout { LINES, INLINE, FOCUS }
 
 /**
@@ -178,6 +181,7 @@ data class AppSettings(
     val widgetBigNumber: WidgetBigNumber = WidgetBigNumber.CLOCK,
     /** The Duas page's last tab, "mine" or "all"; blank until one is chosen (see DuaLibraryRoute). */
     val duaLibraryTab: String = "",
+    val qiblaDial: QiblaDialStyle = QiblaDialStyle.STAR,
     /** The first-launch setup was finished or skipped. */
     val onboardingDone: Boolean = false,
     /** The app version whose "what's new" the reader has seen; blank on a fresh install. */

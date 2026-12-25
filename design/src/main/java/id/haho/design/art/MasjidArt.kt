@@ -133,7 +133,7 @@ private val GateOutline = floatArrayOf(
 )
 
 /** An OKLCH colour, clipped to sRGB. Even steps of lightness look even, which the soft layers rely on. */
-internal fun oklch(l: Float, c: Float, hueDegrees: Float, alpha: Float = 1f): Int {
+fun oklch(l: Float, c: Float, hueDegrees: Float, alpha: Float = 1f): Int {
     val h = hueDegrees * PI.toFloat() / 180
     val a = max(0f, c) * cos(h)
     val b = max(0f, c) * sin(h)
@@ -155,7 +155,7 @@ internal fun oklch(l: Float, c: Float, hueDegrees: Float, alpha: Float = 1f): In
 private fun Float.pow3() = this * this * this
 
 /** Chroma and hue in degrees of [color] in OKLCH. */
-internal fun chromaAndHue(color: Color): Pair<Float, Float> {
+fun chromaAndHue(color: Color): Pair<Float, Float> {
     fun linear(v: Float) = if (v <= 0.04045f) v / 12.92f else ((v + 0.055f) / 1.055f).pow(2.4f)
     val r = linear(color.red)
     val g = linear(color.green)

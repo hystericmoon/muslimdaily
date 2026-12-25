@@ -835,6 +835,10 @@
     <string name="qibla_no_sensor">Ponsel ini tidak punya kompas. Gunakan sudut di bawah dengan kompas lain.</string>
     <string name="qibla_calibrate">Kompas kurang akurat. Gerakkan ponsel membentuk angka 8 beberapa kali.</string>
     <string name="qibla_note">Letakkan ponsel mendatar, jauh dari logam, magnet, dan perangkat elektronik. Arah dihitung dari lokasi tersimpan.</string>
+    <string name="qibla_dial_title">Tampilan kompas</string>
+    <string name="qibla_dial_drops">Tetesan</string>
+    <string name="qibla_dial_rings">Cincin</string>
+    <string name="qibla_dial_star">Bintang</string>
     <string name="qibla_no_location">Atur lokasi untuk menghitung arah kiblat.</string>
 
     <!-- Sunnah fasting -->

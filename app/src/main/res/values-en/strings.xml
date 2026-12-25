@@ -852,6 +852,10 @@
     <string name="qibla_no_sensor">This phone has no compass. Use the angle below with another compass.</string>
     <string name="qibla_calibrate">Compass accuracy is low. Move the phone in a figure 8 a few times.</string>
     <string name="qibla_note">Hold the phone flat, away from metal, magnets and electronic devices. The direction is calculated from the saved location.</string>
+    <string name="qibla_dial_title">Compass look</string>
+    <string name="qibla_dial_drops">Drops</string>
+    <string name="qibla_dial_rings">Rings</string>
+    <string name="qibla_dial_star">Star</string>
     <string name="qibla_no_location">Set a location to calculate the qibla direction.</string>
 
     <!-- Sunnah fasting -->

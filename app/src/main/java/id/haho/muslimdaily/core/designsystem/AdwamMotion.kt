@@ -54,6 +54,10 @@ object AdwamMotion {
     fun <T> pulseDown(reduced: Boolean): FiniteAnimationSpec<T> =
         if (reduced) snap() else tween(QUICK, easing = Arrive)
 
+    /** The qibla compass: each part follows the phone with its own weight ([damping], [stiffness]). */
+    fun follow(reduced: Boolean, damping: Float, stiffness: Float): FiniteAnimationSpec<Float> =
+        if (reduced) snap() else spring(dampingRatio = damping, stiffness = stiffness, visibilityThreshold = 0.001f)
+
     /** Physical things only (sheets, the Qibla needle): damped, no bounce for reward. */
     fun <T> physical(reduced: Boolean): FiniteAnimationSpec<T> =
         if (reduced) snap() else spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessMediumLow)

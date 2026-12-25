@@ -226,6 +226,7 @@ class SettingsRepository @Inject constructor(
             widgetBigNumber = enumOr(K.widgetBigNumber, d.widgetBigNumber),
             arabicFont = enumOr(K.arabicFont, d.arabicFont),
             duaLibraryTab = this[K.duaLibraryTab] ?: d.duaLibraryTab,
+            qiblaDial = enumOr(K.qiblaDial, d.qiblaDial),
             onboardingDone = this[K.onboardingDone] ?: d.onboardingDone,
             whatsNewSeen = this[K.whatsNewSeen] ?: d.whatsNewSeen,
             elevationChecked = this[K.elevationChecked] ?: false,
@@ -294,6 +295,7 @@ class SettingsEditor internal constructor(private val p: MutablePreferences) {
     var hideFillWhilePlaying: Boolean by key(K.hideFillWhilePlaying, true)
     var showPhraseTrack: Boolean by key(K.showPhraseTrack, true)
     var duaLibraryTab: String by key(K.duaLibraryTab, "")
+    var qiblaDial: QiblaDialStyle by enumKey(K.qiblaDial, QiblaDialStyle.STAR)
     var onboardingDone: Boolean by key(K.onboardingDone, false)
     var whatsNewSeen: String by key(K.whatsNewSeen, "")
     var elevationChecked: Boolean by key(K.elevationChecked, false)
@@ -423,6 +425,7 @@ internal object K {
     val hideFillWhilePlaying = booleanPreferencesKey("hide_fill_while_playing")
     val showPhraseTrack = booleanPreferencesKey("show_phrase_track")
     val duaLibraryTab = stringPreferencesKey("dua_library_tab")
+    val qiblaDial = stringPreferencesKey("qibla_dial")
     val onboardingDone = booleanPreferencesKey("onboarding_done")
     val whatsNewSeen = stringPreferencesKey("whats_new_seen")
     val elevationChecked = booleanPreferencesKey("elevation_checked")
