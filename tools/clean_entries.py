@@ -289,6 +289,11 @@ KINDS = {rid: "hadith" for rid in [
     # instructions and practices, with no words given to recite:
     "adhan_03", "sleep_12", "fear_09", "waswas_07", "waswas_08", "news_04", "funeral_01", "fasting_01",
     "protection_01", "salam_02", "animals_01", "animals_02", "hajj_02", "hajj_06", "hajj_07",
+    # found in the check of 25 Dec 2026 (owner's decision):
+    "adhan_05", "night_04",  # when to make dua; "he gets up and prays"
+    "waswas_01", "waswas_06",  # "he seeks refuge"; waswas_06's words to say are waswas_04's
+    "waswas_05",  # the virtue of wudu, two rakaat and istighfar
+    "tasbih_11",  # which dua and which dhikr are best
 ]}
 
 # Evening wording given by the book as a note (rule 5): verbatim runs of the entry.

@@ -37,6 +37,16 @@ class TakhrijTest(unittest.TestCase):
         self.assertEqual(import_hisn.split_takhrij("HR. Al-Bukhari 7/71 dengan Fathul Baari dan Muslim 4/2091."),
                          [("Al-Bukhari", "7/71"), ("Muslim", "4/2091")])
 
+    def test_remarks_between_books_are_not_sources(self):
+        self.assertEqual(
+            import_hisn.split_takhrij("HR. Al-Hakim, menurut pendapatnya, hadits tersebut adalah shahih, Ahmad 1/2 dan Ibnus Sunni."),
+            [("Al-Hakim", ""), ("Ahmad", "1/2"), ("Ibnus Sunni", "")],
+        )
+        self.assertEqual(import_hisn.split_takhrij("HR. Seluruh penyusun kitab Sunan, kecuali An-Nasai, lihat kitab X 7/47."),
+                         [("Seluruh penyusun kitab Sunan, kecuali An-Nasai", "")])
+        self.assertEqual(import_hisn.split_takhrij("HR. Abu Dawud 4/326, lihatlah kitab Shahih Ibnu Majah 2/305."),
+                         [("Abu Dawud", "4/326")])
+
     def test_no_takhrij(self):
         self.assertEqual(import_hisn.split_takhrij("Lihat Zadul Ma'ad."), [])
 

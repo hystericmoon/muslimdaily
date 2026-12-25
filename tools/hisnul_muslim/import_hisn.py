@@ -29,6 +29,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))
+import clean_sources  # noqa: E402
 import weak_appendix  # noqa: E402
 
 ROOT = HERE.parent.parent
@@ -182,14 +184,14 @@ REF_NO = re.compile(r"\s*((?:no\.\s*)?\d+(?:\s*/\s*\d+)?(?:-\d+)?)\s*$", re.I)
 def split_takhrij(footnote: str) -> list[tuple[str, str]]:
     """'HR. Al-Bukhari 7/162, Muslim 4/2083.' -> [('Al-Bukhari', '7/162'), ('Muslim', '4/2083')].
 
-    The full footnote is kept in `reference`.
+    Remarks between the books are not sources (tools/clean_sources.py). The full footnote is kept in `reference`.
     """
     m = TAKHRIJ.search(footnote)
     if not m:
         b = BOOK_FIRST.match(footnote.strip())
         return [(b.group(1).strip(), b.group(2))] if b else []
     # Stop at grading or cross-reference remarks ("dinyatakan shahih oleh Al-Albani ...").
-    body = re.split(r"\b(?:dinyatakan|dishahihkan|menshahihkan|dihasankan|lihat|Al-?\s?Albani)\b", m.group(1), flags=re.I)[0]
+    body = re.split(r"\b(?:dinyatakan|dishahihkan|menshahihkan|dihasankan|lihat(?:lah)?|Al-?\s?Albani)\b", m.group(1), flags=re.I)[0]
     out: list[tuple[str, str]] = []
     for part in re.split(r"[,;]|\bdan\b", body):
         # "Al-Bukhari dengan Fathul Baari 7/71" names the commentary edition; keep the collection.
@@ -204,7 +206,7 @@ def split_takhrij(footnote: str) -> list[tuple[str, str]]:
             out.append((book, no))
         elif no and out and not out[-1][1]:
             out[-1] = (out[-1][0], no)  # "HR. Al-Hakim, 1/562"
-    return out[:3]
+    return clean_sources.clean(out)[:3]
 
 
 def albani_grade(footnote: str) -> str:
