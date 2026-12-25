@@ -6,7 +6,7 @@ Finished files only; the source is on `main`. This orphan branch is never merged
   1080x1920, 1080x1080 and 1920x1080. Captions: `tools/promo_film/captions.md`; keep the line that says the
   narration was made with an AI voice. Source: `tools/promo_film/`.
 - `carousel-features/`: 8 slides in Indonesian and 8 in English, 2160x2700 PNG. Source: `tools/promo_carousel/`.
-- `carousel-artwork/`, `carousel-memorising/`, `carousel-prayer/`, `carousel-ramadan/`, `carousel-dhikr/` and `carousel-widgets/`: 8 slides each in Indonesian and in English, 2160x2700 PNG. On `main`:
+- `carousel-artwork/`, `carousel-memorising/`, `carousel-prayer/`, `carousel-ramadan/`, `carousel-dhikr/`, `carousel-widgets/`, `carousel-qibla/` and `carousel-duas/`: 8 slides each in Indonesian and in English, 2160x2700 PNG. On `main`:
   source `tools/promo_carousel/`, captions `captions-sets.md` and alt text `alt-text.md` in the same folder.
 - `carousel-*/adwam-<set>-linkedin.pdf`: the English slides as one PDF per set, for a LinkedIn document post. Source:
   `tools/promo_carousel/pdf.py`.
