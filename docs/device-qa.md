@@ -1,7 +1,7 @@
 # Device QA script
 
 Robolectric covers layout, strings and logic. What it cannot cover is real hardware: sensors,
-alarms under Doze, OEM battery managers, launchers, TalkBack and the watch. Run this pass before
+alarms under Doze, OEM battery managers, launchers and TalkBack. Run this pass before
 each minor release (0.x.0) on at least:
 
 - one Pixel or Android One phone on the latest Android,
@@ -88,21 +88,13 @@ Launcher, exact alarms allowed. Emulator: `qa_api26_widget` (Android 8.0, Pixel 
 Found on the way: on a fresh install the city list is blank for about 35 s while it imports,
 and a search typed meanwhile says "Kota tidak ditemukan" (#106).
 
-## 6. Watch
-
-| # | Step | Expected |
-|---|---|---|
-| 6.1 | Install the phone and watch APKs from the same release | Tile shows the next prayer within a minute of opening the phone app. |
-| 6.2 | Put the phone in another room for an evening | Tile keeps advancing through the prayers it already has; after the last known one it asks for the phone. |
-| 6.3 | Midnight with the phone away | Header changes from "Besok" to "Berikutnya" at midnight. |
-
 ## 7. Language, tablet, backup
 
 | # | Step | Expected |
 |---|---|---|
 | 7.1 | Phone set to English, fresh install | Setup and app are in Indonesian; the setup offers "English". |
 | 7.1b | Settings → Tampilan → Bahasa aplikasi → English (Android 12 and 14) | App switches at once; dates read "Wednesday, 21 October"; times use 04:32; notifications follow after the next reminder. |
-| 7.2 | English, open a Hisn dua | Indonesian translation is shown (no English yet); Qur'anic duas show English. |
+| 7.2 | English, open a Hisn dua and a Qur'anic dua | Both show the English translation. |
 | 7.3 | Tablet or unfolded foldable | Navigation rail at the side; Today in two columns at ≥ 840dp; dua library list-detail. |
 | 7.4 | Fold/unfold while on a dua occasion | No crash; state kept. |
 | 7.5 | Export a backup, clear data, restore | Settings, routines, memorization and checklist return. |

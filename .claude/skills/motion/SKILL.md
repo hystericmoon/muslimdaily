@@ -53,7 +53,7 @@ Spring.StiffnessMediumLow)`. Keep these as shared constants in one file under
 5. **Empty states, onboarding**: staggered fade-in, 40 ms apart, top to bottom.
 6. **Listen and Routine**: the gold phrase highlight glides to the next phrase (scroll already follows).
 
-Status of each: `docs/handover.md`. Related decisions: `docs/roadmap-2026-11.md`.
+Status of each: `docs/handover.md`. Related decisions: `docs/archive/roadmap-2026-11.md`.
 
 ## Numbers arrive (owner, 24 Dec 2026, option B)
 

@@ -8,7 +8,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 
 /**
- * Adwam's motion numbers, in one place (skill `motion`, `docs/roadmap-2026-11.md`). Screens use
+ * Adwam's motion numbers, in one place (skill `motion`, `docs/archive/roadmap-2026-11.md`). Screens use
  * these and never repeat a number. Everything animates a graphics-layer transform or alpha, never
  * layout size, and snaps when [reduced] is true (the system's remove-animations setting, which
  * `HahoTheme.motion.reduced` reports).

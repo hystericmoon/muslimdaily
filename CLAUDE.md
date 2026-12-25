@@ -20,13 +20,14 @@ Compose, Hilt, Room, DataStore, Glance. Sideloaded through GitHub Releases.
 ## Build and test
 
 ```
-export ANDROID_HOME=/opt/android-sdk
-python -m unittest discover -s tools          # content pipeline
+export ANDROID_HOME=/opt/android-sdk          # missing? bash tools/cloud_setup.sh (~2 min)
+python3 -m unittest discover -s tools          # content pipeline
 ./gradlew :design:testDebugUnitTest :app:lintDebug :app:testDebugUnitTest
 ```
 
-- Screenshots in `docs/screenshots` are recorded on CI's Linux runner. CI records the screenshots on same-repo PRs and commits them to the branch; review the PNG diff in the PR. Push nothing to the branch while CI runs (pull first). Shots recorded locally (`recordRoborazziDebug`) differ in fonts and
-  anti-aliasing, so use them to preview only and never commit them.
+- Screenshots in `docs/screenshots` come from CI only: on same-repo PRs it records them and commits them to
+  the branch; review the PNG diff in the PR. Push nothing to the branch while CI runs (pull first). Shots
+  recorded locally (`recordRoborazziDebug`) differ in fonts and anti-aliasing: preview only, never commit.
 - Screenshot tests run on Robolectric pinned to Indonesian (`id-rID`); new shots are
   numbered 100+ in `RoutineScreenshotTest`.
 - Every new string goes in both `values/strings.xml` (Indonesian, default) and
@@ -61,7 +62,7 @@ is mergeable, without asking. Ask first only when the PR carries a risk:
 
 ## Sessions
 
-One session at a time. Start by reading `docs/handover.md` (short by design; the archive is
+One session at a time, on Adwam only (owner, 31 Oct). Give the owner every time in WIB (UTC+7). Start by reading `docs/handover.md` (short by design; the archive is
 `docs/history.md`, searched, not read whole). Before you stop, or when the conversation is
 getting long, update it and merge it with your PR or on its own. The handover is the only
 backup: the owner clears each session, and anything not merged to main is lost.
@@ -83,7 +84,8 @@ and the owner starts and clears them. Don't start or archive sessions yourself.
 - The test: if a wrong call could put wrong religious content in front of users or lose their
   data, Opus; if it is specified and a mistake shows in review or screenshots, Sonnet.
 
-More: `docs/architecture.md`, `docs/design-tokens.md`, `docs/accent.md`, `docs/accessibility.md`, `docs/fonts.md`, `docs/roadmap-2026-11.md` (decisions and build order for the free features, motion and the third accent).
+More: `docs/architecture.md`, `design/DESIGN.md` (rules for app screens), `docs/design-tokens.md`, `docs/accent.md`,
+`docs/accessibility.md`, `docs/fonts.md`. `docs/archive/` describes how things were, never how they are now.
 
 ## Indonesian copy
 
@@ -106,7 +108,7 @@ Never put media in a GitHub Release (the app reads releases for updates).
 - Be concise. Lead with the answer; no restating the question, no recap of what was just done.
 - The main session is an orchestrator (owner, 27 Nov 2026): it plans, writes briefs, decides, reviews diffs and screenshots, merges and reports. Doing the work itself is the exception.
 - `model: "haiku"` gathers facts: reading code to write a brief, inspecting logs and CI output, searches, summaries, scraping, renames, formatting, bulk find-and-replace.
-- `model: "sonnet"` builds from a written brief: UI polish, copy and strings, tests, docs and the handover, screenshot re-records.
+- `model: "sonnet"` builds from a written brief: UI polish, copy and strings, tests, docs and the handover, screenshot re-records. Opus builds only when Sonnet cannot solve a bug.
 - Religious content and user data never go to a sub-agent: imports, grades, translations, sources, audio cuts, `UserDatabase` and `BackupRepository` work stay in an Opus main session (see "Sessions").
 - Run independent sub-agents in parallel. Every brief states the goal, the files, the decided design, how to verify, and a short report format.
 - Never suggest `/compact` as a cost-saving measure. Suggest `/clear` between unrelated jobs instead.

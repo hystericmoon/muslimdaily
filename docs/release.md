@@ -151,9 +151,6 @@ adb install -r /tmp/adwam.apk
 
 ## Website
 
-`site/` is the landing page, published to GitHub Pages by `.github/workflows/pages.yml` on every
-merge that touches it (Settings → Pages → Source must be "GitHub Actions"). It is plain HTML with
-no build step and no third-party requests: the font is subset into `site/fonts/`, the lockup is
-inlined from `docs/brand/adwam-lockup-latin.svg`, and the download buttons ask the GitHub API for
-the latest release's APK, falling back to the Releases page. After UI changes, refresh its phone
-shots from `docs/screenshots` with `python tools/site/build_shots.py`.
+The site is `site3d/`, live at https://adwam-haho.vercel.app: every merge to `main` updates it. How it
+works and its scripts: `tools/site3d/README.md`. The old page, `site/`, stays on GitHub Pages
+(`.github/workflows/pages.yml`) until the owner says "launch"; then it only forwards to the new site.

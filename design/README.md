@@ -1,8 +1,8 @@
 # :design module (formerly haho-design)
 
-A Jetpack Compose design system for haho apps: frosted "liquid glass" surfaces over a soft
-aurora backdrop, eight seed palettes in light and dark (or your own seed colour), Google Sans
-Flex, pill buttons, outlined chips, large rounded cards, and a "glass off" mode where every
+A Jetpack Compose design system for haho apps: liquid glass over a flat background with a
+soft glow, 16 seed colour themes in light and dark plus the phone's wallpaper colours, Google Sans
+Flex, pill buttons, outlined chips, large rounded cards, and "Reduce transparency", where every
 surface is opaque. Every text pairing is tested to WCAG 2.2 AA.
 
 This is the `:design` module of Adwam. It started as the shared haho-design library (v0.2.0, also used
@@ -13,13 +13,13 @@ screens with it are in [DESIGN.md](DESIGN.md).
 - Package `id.haho.design`, Android library, Kotlin, Compose, Material 3.
 - minSdk 26, compileSdk 37. AGP 9.4.1, Kotlin 2.3.21, Compose BOM 2026.09.00 (from `gradle/libs.versions.toml`).
 - One runtime dependency besides Compose: `com.materialkolor:material-color-utilities` 4.1.1,
-  used to generate schemes from custom seed colours.
+  used to build each theme's scheme from its seed.
 
 ## What's inside
 
 | Package | Contents |
 |---|---|
-| `theme` | `HahoTheme`, `ThemeMode`, `HahoPalette` (8 palettes), `StatusColors` (`HahoTheme.status`), `paletteSwatch`, `colorSchemeFor`, `seedColorScheme`, `HahoTypography` / `hahoTypography`, `GoogleSansFlex`, `HahoShapes`, `Spacing`, `Dimens`, `Motion` |
+| `theme` | `HahoTheme`, `ThemeMode`, `ColorTheme` (16 seeds and Wallpaper), `StatusColors` (`HahoTheme.status`), `WaslColors` (`HahoTheme.wasl`), `colorSchemeFor`, `HahoTypography` / `hahoTypography`, `GoogleSansFlex`, `HahoShapes`, `Spacing`, `Dimens`, `Motion` |
 | `glass` | `GlassColors` / `Glass.colors` / `glassColors`, `GlassBackdrop`, `GlassCard`, glass buttons (incl. `GlassOutlinedIconButton`), FAB, bottom sheet, dialog, `DockedBar`, segmented colours, press/enter/pop motion modifiers |
 | `component` | `ExpressiveScreen`, `ExpressiveTopBar`, `SectionHeader`, `EmptyState`, `ListGroup` / `ListGroupItem`, `ListRow`, settings rows (navigation, info, switch, radio, stepper, segmented), `CheckRow`, `HahoFilterChip`, `HahoAssistChip`, `HahoOptionChip`, `HahoSegmentTrack` / `HahoSegment`, `HahoTextField`, `OpenSourceNoticesDialog`, `Badge`, `InfoNote`, previews |
 
@@ -32,11 +32,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             HahoTheme(
-                palette = HahoPalette.TEAL,
+                colorTheme = ColorTheme.MONOCHROME,
                 themeMode = ThemeMode.SYSTEM,
                 glass = true,
-                // Or bring your own accent (palette is then ignored):
-                // seedColor = Color(0xFF6750A4), greySurfaces = true,
             ) {
                 GlassBackdrop {
                     ExpressiveScreen(title = "Settings", onBack = ::finish) {
@@ -67,19 +65,13 @@ class MainActivity : ComponentActivity() {
 ./gradlew :design:testDebugUnitTest :design:lintDebug
 ```
 
-- `GlassContrastTest`: every glass role, every palette, light and dark, glass on and off, grey
-  surfaces, and sample custom seeds, at 4.5:1 over the worst point of the backdrop.
-- `PaletteContrastTest`: the opaque pairings from the palette generator, for the same set.
-- `SeedSchemeTest`: the runtime seed pipeline reproduces the eight generated palettes.
-- `StatusContrastTest`: success, warning and error as text on every surface, card, chrome and
-  sheet, for the same set.
-- `TokensTest`: motion stagger, type-scale scaling, glass-off opacity.
+- `ColorThemeContrastTest`, `GlassContrastTest`, `GlowContrastTest`, `StatusContrastTest`,
+  `WaslContrastTest`: contrast in every seeded theme, light and dark (what each checks:
+  `docs/design-tokens.md`).
+- `ColorThemeTest`: theme order, names and fallbacks. `TokensTest`: motion stagger, type scale,
+  opaque base roles. The rest cover shapes, the dock, sliders and liquid motion.
 
-Palettes are generated, not hand-edited:
-
-```
-cd design/tools/color && npm ci && node generate_scheme.mjs   # writes Palettes.kt and design-tokens.md
-```
+A theme is one seed in `ColorTheme` (`theme/ColorSchemes.kt`); schemes are built at run time.
 
 ## Stays in Adwam
 

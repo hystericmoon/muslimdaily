@@ -33,9 +33,9 @@ every dua with its source), fully offline, with no account, ads, analytics or ga
 
 ## Operating Context
 
-- Sideloaded through GitHub Releases (`id.haho.muslimdaily.debug`, moving to `id.haho.adwam`);
+- Sideloaded through GitHub Releases (`id.haho.adwam`);
   an in-app updater checks once a day.
-- The widget is one Glance widget that resizes from 1×1 to 5×3 on any launcher, and can sit on
+- Three Glance widgets (Cakrawala, Lengkung, Dua kartu) resize from 1×1 to 5×3 on any launcher, and can sit on
   the lock screen where the phone allows it (Pixel-style lock-screen hubs; Samsung's One UI lock
   screen does not list third-party widgets).
 - Widgets are drawn by the launcher from RemoteViews: no custom fonts from the app, no live

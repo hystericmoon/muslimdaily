@@ -5,9 +5,9 @@ set; "Implemented" means built to the rule but needs a device pass with TalkBack
 
 | Requirement | How it is met | Status |
 |---|---|---|
-| Text contrast ≥ 4.5:1 | All text roles measured in `docs/design-tokens.md` (lowest 6.09:1 light, 7.19:1 dark) | Verified |
-| Non-text ≥ 3:1 | Outlines 4.23:1 / 5.84:1; active-phrase underline 6.09:1 (teal, light) / 7.65:1 (gold, dark); check glyph on gold 7.10:1. Known gap, owner's choice (9 Dec 2026): an empty glass radio or checkbox has no ring, as in Liquid Glass UI (only a 5-6% well under the cap), so it is below 3:1; its row label and checked state still say it | Verified, one known gap |
-| Gold never as text on light | Gold only as fills; in light mode the underline is teal because raw gold is 2.28:1 on parchment | Verified |
+| Text contrast ≥ 4.5:1 | Every text role is tested in every seeded colour theme, light and dark (tests: `docs/design-tokens.md`) | Verified |
+| Non-text ≥ 3:1 | Outlines, the active-phrase underline and the check on gold are tested at 3:1 in every theme. Known gap, owner's choice (9 Dec 2026): an empty glass radio or checkbox has no ring, as in Liquid Glass UI (only a 5-6% well under the cap), so it is below 3:1; its row label and checked state still say it | Verified, one known gap |
+| Gold never as text on light | Gold only as fills; in light mode the underline is `primary` because raw gold is 2.28:1 on parchment | Verified |
 | State not by colour alone | Grading chip has a text label; active phrase = fill + underline; completion = gold disc + check + "Selesai"; current prayer = "Sekarang" badge; prohibited = icon + text | Verified (screenshots) |
 | Touch targets ≥ 48dp | Rows ≥ 64dp; player main button 72dp; run card is the whole card; checklist rows are whole-row toggles | Verified (screenshots) |
 | 200% font, no clipping | Arabic leading 1.9× with `LineHeightStyle.Trim.None`; steppers stack and segmented choices become radio lists at ≥ 150%; button labels wrap; nav labels capped at 1.5× and step down to fit; the sources sheet scrolls; the Quran reference chip wraps and its toggles stack at ≥ 130%; the Run card footer shrinks to one line at ≥ 150%; fasting calendar cells grow with the text and weekdays shrink to one letter at ≥ 150% | Partly verified (`*-font200.png`). Run recall answers are pinned below the card's scroll at ≥ 150%. Open from the 15 Nov audit: Today next-prayer time (T3). Remove each from this list as its fix lands |
