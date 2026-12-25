@@ -1,24 +1,24 @@
 [
  {
+  "version": "1.43.0",
+  "id": [
+   "Bahasa: nama doa, tanggal, pengingat, dan widget kini mengikuti bahasa yang Anda pilih di aplikasi.",
+   "Arah kiblat: tiga tampilan kompas baru, yaitu Tetesan, Cincin, dan Bintang. Pilih di bagian bawah layar.",
+   "Teks bahasa Indonesia di seluruh aplikasi kini lebih jelas, dengan istilah yang seragam."
+  ],
+  "en": [
+   "Language: dua names, dates, reminders and widgets now follow the language you choose in the app.",
+   "Qibla direction: three new compass looks, Drops, Rings and Star. Choose one at the bottom of the screen.",
+   "Clearer Indonesian text throughout the app, with consistent terms."
+  ]
+ },
+ {
   "version": "1.42.1",
   "id": [
    "Pengingat lebih andal: jika satu pengingat gagal dipasang, yang lain tetap terpasang."
   ],
   "en": [
    "Reminders are more reliable: if one can’t be set, the others still are."
-  ]
- },
- {
-  "version": "1.42.0",
-  "id": [
-   "Waktu shalat dan angka besar lainnya kini menghitung naik saat halaman dibuka. Jika animasi dimatikan di ponsel Anda, angkanya langsung tampil.",
-   "Jam di daftar shalat kini tersusun lurus.",
-   "Label kecil seperti Sekarang tidak lagi terpotong saat Anda memakai teks besar."
-  ],
-  "en": [
-   "Prayer times and other big numbers now count up when a page opens. If animations are turned off on your phone, they simply appear.",
-   "Times in the prayer list line up neatly.",
-   "Small labels such as Now are no longer cut off when you use large text."
   ]
  }
 ]
