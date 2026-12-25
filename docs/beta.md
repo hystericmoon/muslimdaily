@@ -6,8 +6,8 @@ For the maintainer: how to run a small beta. Testers get the Indonesian section 
 
 - **Who.** 5–8 testers across: one older user at a large font size, one budget Xiaomi/Oppo/Vivo
   phone, one regular masjid-goer, one English user if possible.
-- **Install.** Send them the latest `muslimdaily-<version>.apk` from GitHub Releases, and ask them
-  to turn on **Settings → Pembaruan → Ikut uji coba (beta)**. Updates then arrive in the app.
+- **Install.** Send them the latest `adwam-<version>.apk` from GitHub Releases, and ask them
+  to turn on **Pengaturan → Pembaruan aplikasi → Ikut uji coba (beta)**. Updates then arrive in the app.
 - **Publish a beta.** Set `versionName` to a suffixed version, e.g. `0.6.1-beta.1` (and raise
   `versionCode` as usual). The release workflow publishes it as a GitHub pre-release: only phones
   with the beta switch on are offered it. The final `0.6.1` later supersedes every `0.6.1-beta.N`
@@ -46,10 +46,10 @@ diminta.
 **Biarkan pengingat menyala** setidaknya seminggu, dan perhatikan apakah adzan berbunyi tepat
 waktu.
 
-**Nyalakan beta** di Pengaturan → Pembaruan → Ikut uji coba (beta), supaya versi uji coba
+**Nyalakan beta** di Pengaturan → Pembaruan aplikasi → Ikut uji coba (beta), supaya versi uji coba
 berikutnya langsung muncul di aplikasi.
 
-**Kirim masukan** kapan saja lewat Pengaturan → Masukan dan diagnosa → Kirim masukan. Email akan
+**Kirim masukan** kapan saja lewat Pengaturan → Kirim masukan atau cek pengingat → Kirim masukan. Email akan
 terbuka dengan data teknis di bawahnya; Anda bisa membaca dan menghapus bagian mana pun sebelum
 mengirim. Bila aplikasi pernah berhenti mendadak, aplikasi akan menawarkan untuk mengirim laporan
 saat dibuka lagi.

@@ -32,7 +32,7 @@ Every screen is captured in light, dark and 200% font in [docs/screenshots](docs
   result and adjusts the Hijri date.
 * **Duas**: categories → events → duas, FTS search across Arabic (tashkeel-insensitive),
   Indonesian and English, source and grading sheet, virtue, audio with phrase highlighting.
-* **Routines** ("Doa saya"): the reader's own ordered lists, read through with Mulai. A
+* **Routines** ("Rangkaian saya"): the reader's own ordered lists, read through with Mulai. A
   bookmark on any dua adds it; each occasion always shows its full set, in the forms chosen.
 * **Run mode**: one card at a time, tap anywhere to count, haptics, optional auto-advance,
   resumes after interruption.
@@ -50,16 +50,16 @@ Every screen is captured in light, dark and 200% font in [docs/screenshots](docs
 * **Nearby mosques**: an optional reminder before each prayer opens a list of mosques and
   mushalla around you from a bundled OpenStreetMap extract (75k places in Indonesia), looked
   up on the device; directions open in your maps app.
-* **Qibla**: compass with turn guidance, true-north correction and a calibration hint.
+* **Qibla**: three glass compasses with turn guidance, true-north correction and a calibration hint.
 * **Fasting**: Hijri calendar of sunnah fasts (Monday/Thursday, the white days, Arafah,
   Tasu'a/Asyura, Syawal) and forbidden days, each with its evidence, plus an evening-before
   reminder; a Ramadan card on Today with suhur end, iftar and the iftar duas.
 * **Share and backup**: share any dua as an image that carries its source; one-file backup
   and restore of settings, sets, memorisation and checklist.
-* **Colour themes**: eight palettes, all keeping the glass look and AA contrast.
+* **Colour themes**: 16 themes plus the phone's wallpaper colours, and six masjid shapes for the
+  background art.
 * **Languages**: Indonesian UI by default, also on phones set to English; English can be
-  chosen in setup or Settings → Tampilan (kept as the per-app language on Android 13+). Hisn al-Muslim
-  entries keep their Indonesian translation in English until a licensed English text is added.
+  chosen in setup or Settings → Tampilan (kept as the per-app language on Android 13+).
 * **Tablets and foldables**: navigation rail from 600dp; Today in two columns and the dua
   library as list-detail from 840dp.
 * **Accessibility**: WCAG 2.2 AA colours, ≥ 48dp targets, TalkBack labels and live regions,
@@ -73,7 +73,7 @@ Requirements: JDK 21, Android SDK with platform 37 and build-tools 37.0.0, Pytho
 ```bash
 ./gradlew :app:assembleDebug          # debug (sideload) APK with the in-app updater
 ./gradlew :app:testDebugUnitTest      # unit, Robolectric UI and screenshot tests
-./gradlew :app:recordRoborazziDebug   # regenerate docs/screenshots
+./gradlew :app:recordRoborazziDebug   # preview the screenshots; CI records the committed ones
 ./gradlew :app:lintDebug
 ./gradlew :app:assembleRelease        # minified store build, no INTERNET permission
 python3 -m unittest discover -s tools # content validator tests
@@ -90,18 +90,18 @@ Stack: Kotlin 2.3, Jetpack Compose (BOM 2026.09), Material 3, Hilt, Navigation C
 | Document | For |
 |---|---|
 | [content-guide.md](docs/content-guide.md) | Where the content comes from and how to edit the spreadsheets |
-| [design-tokens.md](docs/design-tokens.md) | Colour roles and measured contrast |
+| [design-tokens.md](docs/design-tokens.md) | Colour roles and their contrast tests |
 | [accessibility.md](docs/accessibility.md) | WCAG 2.2 AA audit and how each rule is met |
 | [architecture.md](docs/architecture.md) | Code structure, data flow, content packs |
 | [fonts.md](docs/fonts.md) | Typefaces and licences (why not KFGQPC) |
 | [release.md](docs/release.md) | Signing, release gate, store listing notes |
-| [ihrish-integration.md](docs/ihrish-integration.md) | Assessment of adding kajian schedules |
 | [beta.md](docs/beta.md) | Running the beta, reading diagnostics, tester instructions |
-| [device-qa.md](docs/device-qa.md) | Manual test pass on real phones, a watch and a tablet |
+| [device-qa.md](docs/device-qa.md) | Manual test pass on real phones and a tablet |
 | [talkback-checklist.md](docs/talkback-checklist.md) | Task-based TalkBack test |
 | [privacy-policy.md](docs/privacy-policy.md) | Privacy policy (Indonesian and English) |
 | [play-store.md](docs/play-store.md) | What a Play Store release would need |
-| [islamhouse-licence-request.md](docs/islamhouse-licence-request.md) | Draft licence confirmation for the Hisn audio and English text |
+| [islamhouse-licence-request.md](docs/islamhouse-licence-request.md) | IslamHouse's licence for the Hisn audio and English text: request and reply |
+| [archive/](docs/archive/README.md) | Finished plans and audits; not the app today |
 
 ## Licences
 

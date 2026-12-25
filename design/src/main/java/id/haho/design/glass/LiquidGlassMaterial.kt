@@ -42,7 +42,7 @@ import kotlin.coroutines.resume
  * a share of the sharp bend shows through, then saturation, tint and the rim line. Card and
  * Dialog have `light: 0`, so the engine's rim light, fresnel, inner shading, top reflection and
  * caustic are zero there and are not ported here. The rim mirror and the dark outline are (8 Dec
- * 2026). See docs/liquid-glass-port.md.
+ * 2026). See docs/archive/liquid-glass-port.md.
  */
 
 /**

@@ -15,6 +15,10 @@ don't read it end to end at session start. Newest first within each section.
 
 ## Moved from handover, 25 Dec
 
+- **Qibla compass (1.43.0, #511)**: three glass looks (Drops, Rings, Star), switcher at the bottom. How it works: `motion` skill, "Qibla compass". Owner tried all three on a phone, 25 Dec: all good.
+- **Language and copy (1.43.0, #511)**: names, dates, reminders and widgets follow the chosen language; checked on a phone with English system language (owner, 25 Dec: all good). Settled Indonesian terms: history, "Moved from handover, 25 Dec". Sourced text is never reworded.
+- Website speed-up: dropped (owner, 25 Dec; no difference on a phone). Only if weak phones struggle: bake the heavy scenes in Blender.
+
 As the handover stood before #513 was merged. Since then: the films are posted and stay at "300+" (owner).
 
 - **Language and copy (1.43.0, #511)**: names, dates, reminders and widgets follow the chosen language (`core/ui/AppLanguage.kt`, `AppLanguageTest`); not checked on a real phone. Settled Indonesian terms: hadis, terjemahan, nonaktif (not mati), rangkaian (not set), potongan, terbit, "Ulang hafalan" ("ulangan" reads as a school test). Sourced text is never reworded.
@@ -132,7 +136,7 @@ The owner posts; nothing has been posted. Details of batch 2: history, "Promo ba
 
 A55 scroll test of the shine (18 Dec, owner-signed 1.33.0 build with #423, `tools/measure_scroll.sh`, Settings screen): base 3.32% / 2.67% janky, p95 16-17 ms; shine 2.52%, 8.29% (one-off), 2.26%, 2.61%, p95 16 ms. No slowdown. The A55 now runs that test build (id.haho.adwam.debug 1.33.0 code 79, data kept).
 
-Design module, no release (24 Nov, PR #309, merged on green CI under the standing approval; the owner chose option B on the decision page https://claude.ai/artifact/NqQUUPugBmdymGfFmDEZJd): haho-design v0.2.0 (commit ea9a6c1, also used by Smol) copied into the `:design` module (same package `id.haho.design`, resource prefix `haho_`, sources, tests, font, licence, palette generator `design/tools/color`, rules `design/DESIGN.md`, tokens `design/design-tokens.md`). Removed: `hahoDesign` and the `haho-design` library in `libs.versions.toml`, `mavenLocal` in `settings.gradle.kts`, the `haho-design-key` input and the checkout/publish/cache steps in `android-setup`, `release.yml` and the workflows, the haho step in `tools/cloud_setup.sh`. Added: `material-color-utilities` 4.1.1 declared directly (approved 28 Oct), `android-library` plugin alias, `:design:testDebugUnitTest :design:lintDebug` in the Android workflow and in CLAUDE.md. All 418 screenshots matched on CI, so the copy is exact. `HAHO_DESIGN_DEPLOY_KEY` is now unused; the owner can delete the secret and the deploy key on the haho-design repo. Same day: UX audit `docs/ux-audit-2026-11.md` (8 findings, test plan; heuristic, no usage data).
+Design module, no release (24 Nov, PR #309, merged on green CI under the standing approval; the owner chose option B on the decision page https://claude.ai/artifact/NqQUUPugBmdymGfFmDEZJd): haho-design v0.2.0 (commit ea9a6c1, also used by Smol) copied into the `:design` module (same package `id.haho.design`, resource prefix `haho_`, sources, tests, font, licence, palette generator `design/tools/color`, rules `design/DESIGN.md`, tokens `design/design-tokens.md`). Removed: `hahoDesign` and the `haho-design` library in `libs.versions.toml`, `mavenLocal` in `settings.gradle.kts`, the `haho-design-key` input and the checkout/publish/cache steps in `android-setup`, `release.yml` and the workflows, the haho step in `tools/cloud_setup.sh`. Added: `material-color-utilities` 4.1.1 declared directly (approved 28 Oct), `android-library` plugin alias, `:design:testDebugUnitTest :design:lintDebug` in the Android workflow and in CLAUDE.md. All 418 screenshots matched on CI, so the copy is exact. `HAHO_DESIGN_DEPLOY_KEY` is now unused; the owner can delete the secret and the deploy key on the haho-design repo. Same day: UX audit `docs/archive/ux-audit-2026-11.md` (8 findings, test plan; heuristic, no usage data).
 
 Dua text cleanup, no release (17 Dec 2026, PR #424, content_version 56): stray marks in dua texts are cleaned at build time by `tools/text_marks.py` (called from `tools/build_content.py`; the build fails if a word changes). 260 duas / 468 texts changed, no words changed, CSV source untouched. Same day: full audit of 329 duas for splits (253 none, 36 split ready, 36 pause points researched, 4 two-in-one entries: children_01, condolence_01, funeral_07, travel_02); none applied in #424; #425 (merged 18 Dec) cut 10 entries to the dua and split 54 long duas, cuts checked with Whisper. Audit files: `~/Documents/Claude/adwam/dua-audit-2026-12/` on the owner's Mac.
 
@@ -356,7 +360,7 @@ Security: updater, permissions, exported parts, backup restore and release signi
 - Merged: #359 details, #360 chrome (one date card, mark top-left, place chip and gear apart, one-row top bar), #361 soft glow and fine grain background, #362 faster CI (PRs build sideload only; test forks only on CI), #363 dock single label, pill lens, subtle current-card border, stronger glow with per-theme contrast cap, #365 GlassSwitch/GlassCheckbox/GlassSlider, #367 Liquid Glass material (AGSL, Android 13+) + GlassDialog + MIT credit in About + `docs/liquid-glass-port.md`, #368 top bar back/action buttons on the 16dp gutter, #370 GlassMenu 1:1.
 - Merged: #369 dock/tabs LiquidLens motion (56dp tabs, 64dp capsule). Its lens once stuck swollen on the A55: a snap from appear()/reset() interrupted the open/close driver's animation and the uncaught interruption ended the driver. Fixed: each open/close runs in its own child coroutine, plus a kick counter. Owner has not yet confirmed the fix on device.
 - Last to merge: #364 buttons (sizes, press grow, press light, badge, GlassActionButton droplet/pending/success, GlassButtonGroup) now also carries #366 GlassToast 1:1 + partial input/search/accordion, so both land in one merge.
-- **1.30.0 contents (7 Dec)**: plan in `docs/plan-1.30.0.md`. All steps merged: 1-3 (#334-#336), dock #337, Shalat tab #338, quieter Today #339, floating pieces #340, Expressive 8a #342, 8c #343, 8b #345, 8d #346, tab speed #344.
+- **1.30.0 contents (7 Dec)**: plan in `docs/archive/plan-1.30.0.md`. All steps merged: 1-3 (#334-#336), dock #337, Shalat tab #338, quieter Today #339, floating pieces #340, Expressive 8a #342, 8c #343, 8b #345, 8d #346, tab speed #344.
 - More merged after the plan (7 Dec): Google Sans Flex font #349 (OFL, file unmodified), CI fix #350, island removed #351 (replaced by the separate app Ufuq; old `island_*` keys dropped on write and skipped on restore), Duas #352, Today bento #353, Prayer tab #354, dock grey-square fix #355 (no ripple on dock slots), squircle corners and glass buttons #356, glass on every remaining button incl. dialogs and tips #357.
 - Tab speed cause (fixed in #344): the baseline profile was from 28 Oct and its tab taps looked for text the icon dock no longer has. New profile (emulator `qa_api37_profile`, about 20 min): Shalat slowest frame 150 ms to under 40 ms, Doa 85 to 40-57 ms (Redmi, sideload, speed-profile). Measure with the gfxinfo histogram per tab tap (dock y=2196, x=276/452/628/804). A "What's New" dialog appears on a fresh emulator; the generator does not dismiss it yet.
 - Material3 in our BOM is 1.4.0: the Expressive flexible top bars and ButtonGroup are internal or missing. 8a built `ExpressiveTopBar`/`ExpressiveScreen`, `ListGroup`, `ActionButtonGroup` in `design/.../component/` from public parts.
@@ -514,7 +518,7 @@ quran_16/18, dress_04, travel_01, sujud_03 are fine
   HadeethEnc later, or import another licensed Indonesian edition if the owner supplies one.
 - **Mac session** "Sunnah.com hadith lookups" (session_01W2ZFMuts1anPa7PAqpiUjD, on the
   owner's Mac via `claude remote-control`): did #102, the widget pass the evening of 31 Oct
-  (results in `docs/device-qa.md` §5; issues #106, #107) and #116. Stopped 1 Nov. TalkBack was
+  (results in `docs/archive/device-qa-1.9.0.md`; issues #106, #107) and #116. Stopped 1 Nov. TalkBack was
   skipped at the owner's word (31 Oct). It can message cloud sessions; cloud sessions can't
   message it (the platform refuses cloud-to-Mac messages without a trust grant).
 - **Hadith numbers**: 42 of the 58 empty rows filled (#99 dataset, #102 sunnah.com), 10 more on
@@ -559,7 +563,7 @@ quran_16/18, dress_04, travel_01, sujud_03 are fine
    tashahhud_13 have no single hadith (#102); travel_12/13 cite Ibn as-Sunni, not reachable from
    cloud sessions. Reopen only if the owner can look them up on the Mac. sunnah.com and dorar.net answer 403 to
    cloud sessions (also through the web-fetch tool); islamweb.net answers.
-7. Widget pass for 1.9.0 done (31 Oct, `docs/device-qa.md` §5). Left: 5.4c (lock-screen
+7. Widget pass for 1.9.0 done (31 Oct, `docs/archive/device-qa-1.9.0.md`). Left: 5.4c (lock-screen
    widget: the Redmi's PixelOS has none, so it needs a real Pixel), 5.4's legacy-widget half, and a third-party
    launcher. All three can run on emulators on the Mac (an Android 16 QPR2+ Pixel image for
    5.4c; install 1.5.0, place the old widget, upgrade, for 5.4; Lawnchair from its GitHub
@@ -702,7 +706,7 @@ imported), microphone in Memorise (no), #107 (disable the old widget).
 
 - session_01W2ZFMsFLyhveJYKUstp4CY (5 Nov-7 Dec, Sonnet then Opus): 1.14.0 to 1.29.0, the `:design` detach, the UX audit, the Wasl prototype, palettes and overhaul (PRs #314-#331). Overnight run lost ~3 h (01:10-04:30 WIB, 4 Dec) to a usage limit. Ended with the Salat-tab/colour decision and the Material 3 + dinggao-feel idea open (handover).
 
-- session_01W2ZFMsFLyhveJYKUstp4CY (5-24 Nov, Sonnet; last: 1.25.0, then the `:design` detach #309 and the UX audit): Memorize revamp, 1.14.0 to 1.17.0, audit fixes #216-#272, widget text mode #276, Memorize review fixes #278, s3 review #282-#284 (child Opus sessions archived: Guided #202, #209, #210); 1.18.0 to 1.20.0, the island #295-#298; decision pages for prayer-time accuracy, island, free features, motion and the third accent (saved in `docs/roadmap-2026-11.md`, `docs/accent.md`, `.claude/skills/motion/`). session_01W2ZFMu64SGUJb7ZB37ryAj (3-6 Nov): promo batch 1.
+- session_01W2ZFMsFLyhveJYKUstp4CY (5-24 Nov, Sonnet; last: 1.25.0, then the `:design` detach #309 and the UX audit): Memorize revamp, 1.14.0 to 1.17.0, audit fixes #216-#272, widget text mode #276, Memorize review fixes #278, s3 review #282-#284 (child Opus sessions archived: Guided #202, #209, #210); 1.18.0 to 1.20.0, the island #295-#298; decision pages for prayer-time accuracy, island, free features, motion and the third accent (saved in `docs/archive/roadmap-2026-11.md`, `docs/accent.md`, `.claude/skills/motion/`). session_01W2ZFMu64SGUJb7ZB37ryAj (3-6 Nov): promo batch 1.
   owner says they're clearing: update this file, merge it, then reply "Safe to clear" with the
   next model, a one-line reason and the prompt ("Continue from docs/handover.md." + task).
 

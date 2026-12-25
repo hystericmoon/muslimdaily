@@ -1,4 +1,7 @@
-# Phone screenshots for the website
+# Phone screenshots for the old website
+
+Only for `site/` (github.io), which goes away at launch. The new site (`site3d/`) makes its screens without
+a phone: `tools/site3d/README.md`.
 
 `capture_phone.py` drives the Adwam app on a real phone over USB and takes the website screenshots:
 the main screens in light and dark, and every colour theme in light and dark. It switches the app's

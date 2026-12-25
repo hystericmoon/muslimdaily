@@ -58,5 +58,5 @@ dark, WCAG AA.
 | Prayer times without internet; location never sent | Onboarding: "Lokasi tidak pernah dikirim ke mana pun" |
 | Large text (200 %) | `font200` screenshot set |
 | Tablet two columns | `102-today-tablet` |
-| WCAG AA contrast | `docs/accessibility.md`, `docs/design-tokens.md` |
+| WCAG AA contrast | `docs/accessibility.md`, `docs/archive/colour-tokens-before-1.30.md` |
 | Free, no ads, no tracking, open source | GitHub repo, privacy policy |

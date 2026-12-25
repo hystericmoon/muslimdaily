@@ -95,4 +95,4 @@ standard Unicode, and can be bundled without permission.
 
 If written approval is obtained: add the TTF as `res/font/kfgqpc_hafs.ttf` and change
 `AmiriQuran` in `core/designsystem/theme/ArabicTypography.kt` to point at it. Nothing else
-references the Qur'an face directly (`AppTheme.arabic.large(isQuran)` / `body(isQuran)`).
+references the Qur'an face directly (`AdwamTheme.arabic.large(isQuran)` / `body(isQuran)`).

@@ -99,7 +99,8 @@ from the product spec. Evidence columns are still empty.
   IslamHouse.com, whose FAQ allows republishing unchanged with the source credited). Run
   `python3 -I tools/hisnul_muslim/fetch_audio.py` after importing new Hisn rows; it downloads the
   matching MP3 from hisnmuslim.com, transcodes it to `content/audio/hisn_NNN.opus` without editing,
-  and fills `audio_file`. These files have no phrase segments, so playback has no highlighting.
+  and fills `audio_file`. A new row has no phrase segments, so nothing is highlighted until the helpers
+  below set them.
 * Duas without `audio_file` simply have no player.
 
 ### Phrase segments helper

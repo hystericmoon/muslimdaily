@@ -9,7 +9,7 @@ import com.kyant.backdrop.highlight.Highlight
 
 /**
  * The live glass values of the Android 13+ glass (tier LENS), mirrored on the reference
- * (liquidglass.onemorethink.dev, docs/liquid-glass-port.md). The defaults are the shipped look,
+ * (liquidglass.onemorethink.dev, docs/archive/liquid-glass-port.md). The defaults are the shipped look,
  * chosen by the owner in the Glass lab on the A55 (8 Dec 2026).
  * The Glass lab (sideload builds only) changes them at run time so the owner can tune on a phone;
  * nothing is saved, a restart brings the defaults back.
