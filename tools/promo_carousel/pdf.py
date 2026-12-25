@@ -10,7 +10,8 @@ from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfgen.canvas import Canvas
 HERE = Path(__file__).parent; ALT = (HERE / "alt-text.md").read_text()
 TITLE = {"features": "Adwam: prayer, adhkar and duas", "artwork": "Adwam: masjid art for your Today screen", "memorising": "Adwam: memorize duas, step by step",
-         "prayer": "Adwam: prayer times, all month long", "ramadan": "Adwam: ready for Ramadan"}
+         "prayer": "Adwam: prayer times, all month long", "ramadan": "Adwam: ready for Ramadan",
+         "dhikr": "Adwam: morning and evening adhkar", "widgets": "Adwam: prayer times on your home screen"}
 def alts(name):
     head = "# Alt text for the feature carousel" if name == "features" else f"# {name.capitalize()} set"
     a = re.findall(r"^\d\. (.*)$", ALT.split(head)[1].split("## English")[1], re.M)[:8]; assert len(a) == 8, name; return a

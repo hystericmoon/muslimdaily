@@ -55,5 +55,41 @@
   {"pose": "right", "ground": "#e9e1f8", "art": "purple-arch", "screens": ["ra-fasting"], "id": ["Kalender puasa sunnah", "Senin, Kamis, Ayyamul Bidh, dan lainnya."], "en": ["Sunnah fasting calendar", "Mondays, Thursdays and more."]},
   {"pose": "end", "ground": "#e9e1f8", "art": "purple-ogee", "screens": ["ra-iftar-dark"], "logo": true, "address": true, "id": ["Pasang sebelum Ramadan", "Perkiraan 8 Februari 2027, menunggu sidang isbat."], "en": ["Install before Ramadan", "Estimated 8 February 2027, until announced."]}
  ]},
+ "dhikr": {"slides": [
+  {"pose": "right", "ground": "#ddf1e2", "art": "green-arch", "screens": ["dh-run"], "logo": true, "dy": 110,
+   "id": ["Dzikir pagi dan petang.", "Baca sambil dihitung, atau dengarkan audionya."], "en": ["Morning and evening adhkar.", "Read and count, or listen to the audio."]},
+  {"pose": "two", "ground": "#ddf1e2", "art": "green-ogee", "screens": ["dh-morning", "dh-evening"],
+   "id": ["Muncul pada waktunya", "Di layar Hari ini, pagi dan petang."], "en": ["There when it’s time", "On your Today screen, morning and evening."]},
+  {"pose": "whole", "ground": "#ddf1e2", "art": "green-star", "screens": ["dh-count"],
+   "id": ["Ketuk untuk menghitung", "Bisa dilanjutkan pada hari yang sama."], "en": ["Tap to count", "If you stop, pick it up again the same day."]},
+  {"pose": "left", "ground": "#ddf1e2", "art": "green-arcade", "screens": ["dh-listen"],
+   "id": ["Dengarkan sambil membaca", "Frasa yang sedang diputar akan disorot."], "en": ["Listen while you read", "The phrase being recited is highlighted."]},
+  {"pose": "right", "ground": "#ddf1e2", "art": "green-gate", "screens": ["dh-only"],
+   "id": ["Layar boleh dimatikan", "“Dengar saja” di Hafalan tetap memutar doanya."], "en": ["You can turn off the screen", "“Listen only” in Memorize keeps playing."]},
+  {"pose": "left", "ground": "#ddf1e2", "art": "green-striped", "screens": ["dh-routine"],
+   "id": ["Susun rangkaian sendiri", "Pilih doanya, lalu atur urutannya."], "en": ["Build your own routine", "Choose the duas, then set the order."]},
+  {"pose": "hang", "ground": "#ddf1e2", "art": "green-ogee", "screens": ["dh-source"], "dy": -34,
+   "id": ["Setiap doa disertai sumber", "Ketuk sumbernya untuk melihat rujukan lengkap."], "en": ["Every dua names its source", "Tap the source for the full reference."]},
+  {"pose": "end", "ground": "#ddf1e2", "art": "green-arch", "screens": ["dh-run-dark"], "dy": 48, "logo": true, "address": true,
+   "id": ["Mulai besok pagi", "Setiap dzikir dilengkapi audio."], "en": ["Start tomorrow morning", "Every dhikr comes with audio."]}
+ ]},
+ "widgets": {"slides": [
+  {"pose": "right", "ground": "#fbe3d9", "art": "coral-arch", "screens": ["wi-home"], "logo": true, "dy": 110, "h1_en": 96,
+   "id": ["Jadwal shalat di layar utama.", "Ada tiga widget yang bisa dipilih."], "en": ["Prayer times on your home screen.", "Three widgets to choose from."]},
+  {"pose": "left", "ground": "#fbe3d9", "art": "coral-ogee", "screens": ["wi-arch"],
+   "id": ["Lengkung", "Matahari atau bulan mengitari lengkung masjid."], "en": ["Arch", "The sun or moon travels round a masjid arch."]},
+  {"pose": "right", "ground": "#fbe3d9", "art": "coral-star", "screens": ["wi-cards"],
+   "id": ["Dua kartu", "Waktu yang sedang berjalan dan shalat berikutnya."], "en": ["Two cards", "The time running now and the next prayer."]},
+  {"pose": "left", "ground": "#fbe3d9", "art": "coral-gate", "screens": ["wi-horizon"],
+   "id": ["Cakrawala", "Jam, shalat berikutnya, dan jadwal hari ini."], "en": ["Horizon", "The clock, the next prayer and today’s times."]},
+  {"pose": "two", "ground": "#fbe3d9", "art": "coral-arcade", "screens": ["wi-clock", "wi-next"],
+   "id": ["Jam atau shalat berikutnya", "Pilih angka besar di Cakrawala."], "en": ["Clock or next prayer", "Choose the big number on Horizon."]},
+  {"pose": "hang", "ground": "#fbe3d9", "art": "coral-striped", "screens": ["wi-clear"],
+   "id": ["Latar tembus pandang", "Atur kepekatannya sesuai wallpaper Anda."], "en": ["See-through background", "Set the opacity to suit your wallpaper."]},
+  {"pose": "three", "ground": "#fbe3d9", "art": "coral-star", "screens": ["wi-green", "wi-purple", "wi-sand"],
+   "id": ["Mengikuti warna aplikasi", "Berlaku untuk Lengkung dan Dua kartu."], "en": ["Matches your app colour", "Works on Arch and Two cards."]},
+  {"pose": "end", "ground": "#fbe3d9", "art": "coral-arch", "screens": ["wi-dark"], "logo": true, "address": true,
+   "id": ["Pasang widgetnya", "Tekan lama layar utama → Widget → Adwam"], "en": ["Add a widget", "Long-press the home screen → Widgets → Adwam"]}
+ ]},
  "end": {"id": "Gratis. Tanpa iklan. Tanpa akun.", "en": "Free. No ads. No account.", "address": "hystericmoon.github.io/muslimdaily"}
 }

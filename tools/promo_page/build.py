@@ -3,12 +3,14 @@ import base64, html, io, re, subprocess, sys, tempfile
 from pathlib import Path
 from PIL import Image
 
-HERE = Path(__file__).parent; ROOT = HERE.parent.parent; OUT = Path(sys.argv[1]); (OUT / "img").mkdir(parents=True, exist_ok=True)
+HERE = Path(__file__).parent; ROOT = HERE.parent.parent; SITE = "--site" in sys.argv   # --site: the public page at /promo on the website
+OUT = ROOT / "site3d/promo" if SITE else Path(sys.argv[1]); (OUT / "img").mkdir(parents=True, exist_ok=True)
 REF = "origin/promo-assets"; WEB = "https://github.com/hystericmoon/muslimdaily"; RAW = WEB + "/raw/promo-assets/"
 LANGS = (("id", "Indonesian"), ("en", "English"))
-SETS = (("features", "Features", "The whole app in eight slides"), ("prayer", "Prayer times", "Planned for 14 January"),
-        ("ramadan", "Ramadan", "Planned for 28 January"), ("artwork", "Artwork", "Masjid art, shapes and colours"),
-        ("memorising", "Memorising", "The four steps for learning a dua"))
+SETS = (("features", "Features", "The whole app in eight slides", ""), ("prayer", "Prayer times", "Daily times, the month and reminders", "14 January"),
+        ("widgets", "Widgets", "Three home screen widgets", "21 January"), ("ramadan", "Ramadan", "Iftar, suhur and the last ten nights", "28 January"),
+        ("dhikr", "Dhikr", "Morning and evening adhkar", "4 February"), ("artwork", "Artwork", "Masjid art, shapes and colours", ""),
+        ("memorising", "Memorising", "The four steps for learning a dua", ""))
 FILMS = (("vertical", "Vertical", "Reels, TikTok, Shorts · 1080 × 1920"), ("square", "Square", "Feed posts · 1080 × 1080"),
          ("widescreen", "Widescreen", "YouTube, LinkedIn · 1920 × 1080"))
 
@@ -44,7 +46,8 @@ with tempfile.TemporaryDirectory() as tmp:
         films += f'<article class="film {key}"><img src="img/film-{key}.webp" alt="" width="{im.width}" height="{im.height}"><div><h3>{title}</h3><p>{use}</p><div class="gets">{links}</div></div></article>'
 
 out = ""
-for key, title, note in SETS:
+for key, title, note, date in SETS:
+    if date and not SITE: note += f" · planned for {date}"   # the posting plan stays off the public page
     rows = ""
     for code, lang in LANGS:
         d = f"carousel-{key}/{lang.lower()}"; files = [f"{d}/adwam-{'' if key == 'features' else key + '-'}{code}-{i}.png" for i in range(1, 9)]
@@ -62,5 +65,10 @@ page = (HERE / "page.html").read_text()
 for k, v in {"FILMS": films, "FILMTEXT": text("Caption for Reels, TikTok and Shorts", section(film, "Reels, TikTok, Shorts (vertical)")) + text("YouTube title, description and chapters", film.split("## YouTube (widescreen)")[1].split("\n## ")[0].strip().replace(" (YouTube needs at least 10 seconds each)", "")),
              "SETS": out, "LOGO": re.sub(r"<\?xml.*?\?>", "", (ROOT / "docs/brand/adwam-lockup-latin.svg").read_text()),
              "NAV": "".join(f'<a href="#{k}">{t}</a>' for k, t in (("films", "Film"), *((s[0], s[1]) for s in SETS)))}.items(): page = page.replace(f"<!--{k}-->", v)
-page = re.sub(r'src="(img/[^"]+)"', lambda m: 'src="data:image/webp;base64,' + base64.b64encode((OUT / m[1]).read_bytes()).decode() + '"', page)   # one file to publish
+if SITE:   # its own files instead of inlined ones; absolute, because the host serves /promo without a trailing slash
+    page = page.replace('src="img/', 'src="/promo/img/')
+    page = re.sub(r'<meta name="claude:search".*?>', '<meta name="robots" content="noindex">\n<link rel="icon" href="/mark.svg" type="image/svg+xml">', page)
+    page = re.sub(r'<link rel="stylesheet" href="https://fonts.*?>', '<style>@font-face{font-family:"Plus Jakarta Sans";src:url(/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-display:swap}</style>', page)
+    page = re.sub(r"(<svg.*?</svg>)", r'<a class="home" href="/" aria-label="Adwam website">\1</a>', page, count=1, flags=re.S)
+else: page = re.sub(r'src="(img/[^"]+)"', lambda m: 'src="data:image/webp;base64,' + base64.b64encode((OUT / m[1]).read_bytes()).decode() + '"', page)   # one file to publish
 (OUT / "index.html").write_text(page); print("ok", len(size), "files on", REF)

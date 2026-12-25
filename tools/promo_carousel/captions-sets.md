@@ -55,3 +55,31 @@ Ramadan sebentar lagi. 1 Ramadan diperkirakan jatuh pada 8 Februari 2027, menung
 Ramadan is close. It is estimated to start on 8 February 2027, until the official announcement. Adwam counts down to iftar and to the end of suhur, and has the dua after breaking the fast and a view of the last ten nights. Before then, keep count of the fasts you still need to make up and see the Sunnah fasting days. It is free, with no ads and no account: hystericmoon.github.io/muslimdaily
 
 #Adwam #Ramadan #Android #MuslimApps
+
+## Dhikr set
+
+### Instagram (Indonesian)
+
+Dzikir pagi dan petang muncul di layar Hari ini pada waktunya. Baca satu per satu, ketuk untuk menghitung, atau dengarkan audionya. Setiap doa disertai sumber. Anda juga bisa menyusun rangkaian sendiri. Gratis, tanpa iklan, tanpa akun: hystericmoon.github.io/muslimdaily
+
+#Adwam #DzikirPagiPetang #AplikasiMuslim #Android
+
+### LinkedIn (English)
+
+Adwam shows the morning and evening adhkar on your Today screen when it is time for them. Read one at a time, tap to count, or listen with the current phrase highlighted. Every dua names its source, and you can build routines of your own. It is free, with no ads and no account: hystericmoon.github.io/muslimdaily
+
+#Adwam #Android #Adhkar #MuslimApps
+
+## Widgets set
+
+### Instagram (Indonesian)
+
+Lihat jadwal shalat langsung dari layar utama. Ada tiga widget: Lengkung, Dua kartu, dan Cakrawala. Ukuran widget dan kepekatan latarnya bisa diatur. Untuk memasangnya, tekan lama layar utama, pilih Widget, lalu Adwam. Gratis, tanpa iklan, tanpa akun: hystericmoon.github.io/muslimdaily
+
+#Adwam #JadwalShalat #WidgetAndroid #Android
+
+### LinkedIn (English)
+
+See the next prayer without opening the app. Adwam has three home screen widgets: Arch, Two cards and Horizon. You can resize them and set the background opacity. Arch and Two cards also follow your app colour. It is free, with no ads and no account: hystericmoon.github.io/muslimdaily
+
+#Adwam #Android #Widgets #MuslimApps

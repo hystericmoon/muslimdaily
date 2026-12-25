@@ -1,6 +1,51 @@
 package id.haho.muslimdaily.screenshots
 
 import android.content.Context
+import android.content.res.Configuration
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Path
+import android.graphics.RectF
+import android.view.View
+import android.widget.FrameLayout
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.BottomSheetDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.DpSize
+import androidx.glance.GlanceId
+import androidx.glance.ExperimentalGlanceApi
+import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.SizeMode
+import androidx.glance.appwidget.compose
+import androidx.glance.appwidget.provideContent
+import id.haho.muslimdaily.core.ui.TimeFormatter
+import id.haho.muslimdaily.data.settings.WIDGET_OPACITY_DEFAULT
+import id.haho.muslimdaily.data.settings.WidgetBigNumber
+import id.haho.muslimdaily.data.settings.WidgetTextMode
+import id.haho.muslimdaily.feature.duas.components.SourceSheetContent
+import id.haho.muslimdaily.feature.memorize.ListenOnlyContent
+import id.haho.muslimdaily.feature.memorize.ListenOnlyState
+import id.haho.muslimdaily.feature.routines.RoutineEditActions
+import id.haho.muslimdaily.feature.routines.RoutineEditScreen
+import id.haho.muslimdaily.feature.routines.RoutineEditState
+import id.haho.muslimdaily.feature.run.RunActions
+import id.haho.muslimdaily.feature.run.RunScreen
+import id.haho.muslimdaily.feature.run.RunUiState
+import id.haho.muslimdaily.data.run.RunItem
+import id.haho.muslimdaily.widget.ArchArt
+import id.haho.muslimdaily.widget.ArchArtSize
+import id.haho.muslimdaily.widget.ArchData
+import id.haho.muslimdaily.widget.ArchWidgetContent
+import id.haho.muslimdaily.widget.CardsData
+import id.haho.muslimdaily.widget.CardsWidgetContent
+import id.haho.muslimdaily.widget.PrayerWidgetContent
+import id.haho.muslimdaily.widget.WidgetData
+import id.haho.muslimdaily.widget.WidgetModels
+import id.haho.muslimdaily.widget.WidgetTestFont
+import java.util.Locale
+import kotlinx.coroutines.test.runTest
 import android.provider.Settings
 import androidx.compose.foundation.background
 import androidx.compose.runtime.getValue
@@ -288,10 +333,95 @@ abstract class ZzCarouselSets(private val lang: String) {
         ))
     }
 
+    // Dhikr: all green, on 4 February 2027, the day the set is posted. Counts, order and texts are the shipped content's.
+    @Test fun dhikr() {
+        val g = ColorTheme.GREEN; val post = LocalDate.of(2027, 2, 4)
+        val morning = duas.filter { it.event == "morning" && it.isRecitable }
+        val prefs = ReadingPrefs(if (lang == "en") TranslationMode.ENGLISH else TranslationMode.INDONESIAN)
+        val read = AppSettings(translationMode = prefs.translation)
+        // The session as it stands on dua [id]: everything before it is read, [n] taps on it so far.
+        fun run(id: String, n: Int, playback: PlaybackState = PlaybackState(), phrases: Boolean = true): @Composable () -> Unit = {
+            val i = morning.indexOfFirst { it.id == id }; val items = morning.map { RunItem(it.id, it.count) }
+            RunScreen(RunUiState(label("morning"), morning, items, items.mapIndexed { k, it -> if (k < i) it.taps else if (k == i) n else 0 }, i, false, prefs, autoAdvance = true, haptics = true, playback = playback, appSettings = read), RunActions())
+        }
+        val done: @Composable () -> Unit = {
+            val items = morning.map { RunItem(it.id, it.count) }
+            RunScreen(RunUiState(label("morning"), morning, items, items.map { it.taps }, items.size, true, prefs, autoAdvance = true, haptics = true, appSettings = read), RunActions())
+        }
+        val m = dua("morning_15"); val e = bundle.events.first { it.id == "morning" }
+        val event = DuaEvent("morning", "adhkar", e.label, 1, morning.size, e.labelEn)
+        val categories = taxonomy.categories.map { c -> DuaCategory(c.id, c.label, c.order, c.events.map { DuaEvent(it.id, c.id, it.label, it.order, duas.count { d -> d.event == it.id }, it.labelEn) }, c.labelEn) }
+        val mine = listOf("leave_home_01", "travel_01", "morning_12", "morning_10").map(::dua)
+        val detail: @Composable () -> Unit = { AdwamExpressiveScreen(title = label("morning"), onBack = {}) { DuaDetailContent(DuaDetailState(dua = m, event = event, prefs = prefs, playback = PlaybackState()), DuaDetailActions()) } }
+        all(listOf(
+            Shot("dh-run", g, body = run("morning_15", 1)),
+            Shot("dh-run-dark", g, true, body = run("morning_15", 1)),
+            Shot("dh-morning", g, drag = 150f) { TodayAt(post.atTime(5, 10)) },
+            Shot("dh-evening", g, drag = 150f) { TodayAt(post.atTime(16, 10)) },
+            Shot("dh-count", g, body = run("morning_12", 32)),
+            Shot("dh-listen", g, body = run("morning_15", 1, PlaybackState("morning_15", true, 2, 0, 1))),
+            Shot("dh-only", g, true) { ListenOnlyContent(ListenOnlyState(m, PlaybackState("morning_15", true, 1, 1, 30), AppSettings(), canPrevious = true, canNext = true), {}, {}, {}) },
+            Shot("dh-routine", g) { RoutineEditScreen(RoutineEditState(isNew = true, name = if (lang == "en") "Before work" else "Berangkat kerja", items = mine, categories = categories, prefs = prefs), onBack = {}, actions = RoutineEditActions()) },
+            Shot("dh-source", g) {
+                // The source sheet as GlassBottomSheet draws it; the real one opens in its own window, which a capture leaves out.
+                Box(Modifier.fillMaxSize()) {
+                    detail(); Box(Modifier.fillMaxSize().background(BottomSheetDefaults.ScrimColor))
+                    Surface(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge, color = Glass.colors.sheet, contentColor = MaterialTheme.colorScheme.onSurface) {
+                        androidx.compose.foundation.layout.Column { BottomSheetDefaults.DragHandle(Modifier.align(Alignment.CenterHorizontally)); SourceSheetContent(m) }
+                    }
+                }
+            },
+            Shot("dh-done", g, body = done), Shot("dh-done-dark", g, true, body = done),
+        ))
+    }
+
+    // Widgets on 21 January 2027, transparent PNGs: sets_shots.py puts them on a home screen. Rendered through Glance's RemoteViews, as a launcher gets them.
+    private class Fake(private val body: @Composable () -> Unit) : GlanceAppWidget() {
+        override val sizeMode = SizeMode.Single
+        override suspend fun provideGlance(context: Context, id: GlanceId) = provideContent { body() }
+    }
+
+    @OptIn(ExperimentalGlanceApi::class)
+    @Test fun widgets() = runTest {
+        val base = ApplicationProvider.getApplicationContext<Context>(); WidgetTestFont.install(base)
+        Settings.System.putString(base.contentResolver, Settings.System.TIME_12_24, "24")
+        val default = Locale.getDefault(); val locale = Locale.forLanguageTag(if (lang == "en") "en" else "id-ID")
+        try {
+            Locale.setDefault(locale)
+            val context = base.createConfigurationContext(Configuration(base.resources.configuration).apply { setLocale(locale); densityDpi = 768 })
+            suspend fun shot(name: String, kind: String, h: Int, time: Pair<Int, Int>, theme: ColorTheme = ColorTheme.CORAL, dark: Boolean = false, opacity: Float = WIDGET_OPACITY_DEFAULT, big: WidgetBigNumber = WidgetBigNumber.CLOCK, shape: MasjidShape = MasjidShape.ARCH) {
+                val now = LocalDate.of(2027, 1, 21).atTime(time.first, time.second).atZone(zone).toInstant()
+                val mode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT
+                val set = TodayPreviewData.settings.copy(colorTheme = theme, themeMode = mode)
+                val d0 = WidgetData(WidgetModels.at(now, set, PrayerCalculator()), TimeFormatter(true), now, liveClock = false, opacity = opacity, textMode = WidgetTextMode.LIGHT, bigNumber = big)
+                val data = when (kind) {
+                    "arch" -> d0.with(ArchData(theme, mode, ArchArt(MasjidArt.render(ArchArtSize.WIDTH, ArchArtSize.HEIGHT, shape, colorSchemeFor(theme, dark).primary, true, dark), shape)))
+                    "cards" -> d0.with(CardsData.of(now, set, PrayerCalculator())!!)
+                    else -> d0
+                }
+                val views = Fake { when (kind) { "arch" -> ArchWidgetContent(data); "cards" -> CardsWidgetContent(data); else -> PrayerWidgetContent(data) } }.compose(context, size = DpSize(360.dp, h.dp))
+                val density = context.resources.displayMetrics.density; val w = (360 * density).toInt(); val px = (h * density).toInt()
+                val host = FrameLayout(context); host.addView(views.apply(context, host), FrameLayout.LayoutParams(w, px))
+                host.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(px, View.MeasureSpec.EXACTLY)); host.layout(0, 0, w, px)
+                val b = Bitmap.createBitmap(w, px, Bitmap.Config.ARGB_8888); val c = Canvas(b)
+                c.clipPath(Path().apply { addRoundRect(RectF(0f, 0f, w.toFloat(), px.toFloat()), 24 * density, 24 * density, Path.Direction.CW) }); host.draw(c)
+                File("/tmp/carousel-cap/widget/$lang-$name.png").apply { parentFile!!.mkdirs() }.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            }
+            val day = 8 to 30; val late = 16 to 10; val night = 20 to 30
+            shot("arch", "arch", 176, day); shot("cards", "cards", 176, day)
+            shot("arch-tall", "arch", 270, late); shot("cards-late", "cards", 176, late); shot("cards-tall", "cards", 270, late)
+            shot("horizon", "horizon", 176, late); shot("horizon-tall", "horizon", 270, late)
+            shot("horizon-next", "horizon", 176, late, big = WidgetBigNumber.NEXT_PRAYER)
+            shot("clear-horizon", "horizon", 176, night, opacity = .5f); shot("clear-arch", "arch", 176, night, dark = true, opacity = .5f); shot("clear-cards", "cards", 176, night, dark = true, opacity = .5f)
+            shot("arch-dark", "arch", 176, night, dark = true); shot("cards-dark", "cards", 176, night, dark = true)
+            for (t in listOf(ColorTheme.GREEN, ColorTheme.PURPLE, ColorTheme.SAND, ColorTheme.BLUE)) { shot("arch-${t.name.lowercase()}", "arch", 176, day, t); shot("cards-${t.name.lowercase()}", "cards", 176, day, t) }
+        } finally { Locale.setDefault(default) }
+    }
+
     /** The art alone, for the ground behind the phones: the same drawing the app uses on shared images. */
     @Test fun backgrounds() {
-        listOf(ColorTheme.TEAL to "arch", ColorTheme.TEAL to "ogee", ColorTheme.SAND to "arcade", ColorTheme.MONOCHROME to "ogee", ColorTheme.GREEN to "arch", ColorTheme.ROSE to "star", ColorTheme.CORAL to "striped").plus(listOf(ColorTheme.INDIGO, ColorTheme.BLUE, ColorTheme.PURPLE).flatMap { c -> MasjidShape.entries.map { c to it.name.lowercase() } }).forEach { (c, s) ->
-            listOf(false, true).filter { !it || c == ColorTheme.INDIGO }.forEach { dark ->
+        listOf(ColorTheme.TEAL to "arch", ColorTheme.TEAL to "ogee", ColorTheme.SAND to "arcade", ColorTheme.MONOCHROME to "ogee", ColorTheme.GREEN to "arch", ColorTheme.ROSE to "star", ColorTheme.CORAL to "striped").plus(listOf(ColorTheme.INDIGO, ColorTheme.BLUE, ColorTheme.PURPLE, ColorTheme.GREEN, ColorTheme.CORAL).flatMap { c -> MasjidShape.entries.map { c to it.name.lowercase() } }).forEach { (c, s) ->
+            listOf(false, true).filter { !it || c == ColorTheme.INDIGO || c == ColorTheme.CORAL }.forEach { dark ->
                 val f = File("/tmp/carousel-cap/art/${c.name.lowercase()}-$s${if (dark) "-dark" else ""}.png"); f.parentFile!!.mkdirs()
                 f.outputStream().use { MasjidArt.render(1200, 1260, MasjidShape.valueOf(s.uppercase()), colorSchemeFor(c, dark = false).primary, true, dark = dark)!!.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
             }

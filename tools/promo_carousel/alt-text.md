@@ -121,3 +121,51 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 6. Fasts to make up. Keep the count and work through it one by one. A phone shows Prepare for Ramadan: 6 days left, with the buttons Made up 1 day and Change.
 7. Sunnah fasting calendar. Mondays, Thursdays and more. A phone shows the Fasting calendar for Sha'ban 1448, with the 13th to the 15th highlighted and a dot on every Monday and Thursday.
 8. Adwam. Install before Ramadan. Estimated 8 February 2027, until announced. Free. No ads. No account. hystericmoon.github.io/muslimdaily. A phone shows the iftar countdown in dark mode.
+
+# Dhikr set
+
+## Indonesian
+
+1. Adwam. Dzikir pagi dan petang. Baca sambil dihitung, atau dengarkan audionya. Ponsel menampilkan Dzikir pagi, doa 15 dari 17, dengan teks Arab, terjemahan, dan jumlah bacaan 3 kali.
+2. Muncul pada waktunya. Di layar Hari ini, pagi dan petang. Dua ponsel menampilkan layar Hari ini: pukul 05.10 dengan kartu Dzikir pagi, dan pukul 16.10 dengan kartu Dzikir petang.
+3. Ketuk untuk menghitung. Bisa dilanjutkan pada hari yang sama. Ponsel menampilkan doa 12 dari 17 dengan tombol Hitung, 32 dari 100.
+4. Dengarkan sambil membaca. Frasa yang sedang diputar akan disorot. Ponsel menampilkan satu frasa teks Arab yang disorot kuning.
+5. Layar boleh dimatikan. “Dengar saja” di Hafalan tetap memutar doanya. Ponsel dalam mode gelap menampilkan Dengar saja, dengan satu frasa yang disorot.
+6. Susun rangkaian sendiri. Pilih doanya, lalu atur urutannya. Ponsel menampilkan Rangkaian baru bernama Berangkat kerja, berisi empat doa.
+7. Setiap doa disertai sumber. Ketuk sumbernya untuk melihat rujukan lengkap. Ponsel menampilkan Sumber dan derajat, dengan rujukan Muslim 4/2090.
+8. Adwam. Mulai besok pagi. Setiap dzikir dilengkapi audio. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan Dzikir pagi dalam mode gelap.
+
+## English
+
+1. Adwam. Morning and evening adhkar. Read and count, or listen to the audio. A phone shows Morning adhkar, dua 15 of 17, with the Arabic text, its translation and a count of 3.
+2. There when it’s time. On your Today screen, morning and evening. Two phones show the Today screen: at 05:10 with the Morning adhkar card, and at 16:10 with the Evening adhkar card.
+3. Tap to count. If you stop, pick it up again the same day. A phone shows dua 12 of 17 with the Count button at 32 of 100.
+4. Listen while you read. The phrase being recited is highlighted. A phone shows one phrase of the Arabic text highlighted in yellow.
+5. You can turn off the screen. “Listen only” in Memorize keeps playing. A phone in dark mode shows Listen only, with one phrase highlighted.
+6. Build your own routine. Choose the duas, then set the order. A phone shows a New routine named Before work, with four duas.
+7. Every dua names its source. Tap the source for the full reference. A phone shows Source and grading, with the reference Muslim 4/2090.
+8. Adwam. Start tomorrow morning. Every dhikr comes with audio. Free. No ads. No account. hystericmoon.github.io/muslimdaily. A phone shows Morning adhkar in dark mode.
+
+# Widgets set
+
+## Indonesian
+
+1. Adwam. Jadwal shalat di layar utama. Ada tiga widget yang bisa dipilih. Ponsel menampilkan widget Lengkung dan Dua kartu di layar utama, dengan Dzuhur 12.07 sebagai shalat berikutnya.
+2. Lengkung. Matahari atau bulan mengitari lengkung masjid. Ponsel menampilkan widget Lengkung: Maghrib 18.20, 2 jam 10 menit lagi, dan lima waktu shalat hari ini.
+3. Dua kartu. Waktu yang sedang berjalan dan shalat berikutnya. Ponsel menampilkan widget Dua kartu: sekarang Ashar 15.30, berikutnya Maghrib 18.20.
+4. Cakrawala. Jam, shalat berikutnya, dan jadwal hari ini. Ponsel menampilkan widget Cakrawala berwarna gelap: pukul 16.10, 2 jam 10 menit menuju Maghrib.
+5. Jam atau shalat berikutnya. Pilih angka besar di Cakrawala. Dua ponsel menampilkan widget Cakrawala: yang satu dengan jam 16.10, yang lain dengan Maghrib 18.20.
+6. Latar tembus pandang. Atur kepekatannya sesuai wallpaper Anda. Ponsel menampilkan widget Cakrawala dan Dua kartu dengan wallpaper yang terlihat di baliknya.
+7. Mengikuti warna aplikasi. Berlaku untuk Lengkung dan Dua kartu. Tiga ponsel menampilkan widget yang sama dalam warna hijau, ungu, dan pasir.
+8. Adwam. Pasang widgetnya. Tekan lama layar utama, pilih Widget, lalu Adwam. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan widget Lengkung dan Dua kartu dalam mode gelap.
+
+## English
+
+1. Adwam. Prayer times on your home screen. Three widgets to choose from. A phone shows the Arch and Two cards widgets on the home screen, with Dhuhr 12:07 as the next prayer.
+2. Arch. The sun or moon travels round a masjid arch. A phone shows the Arch widget: Maghrib 18:20, in 2 hours 10 minutes, and today’s five prayer times.
+3. Two cards. The time running now and the next prayer. A phone shows the Two cards widget: now Asr 15:30, next Maghrib 18:20.
+4. Horizon. The clock, the next prayer and today’s times. A phone shows the dark Horizon widget: 16:10, 2 hours 10 minutes until Maghrib.
+5. Clock or next prayer. Choose the big number on Horizon. Two phones show the Horizon widget: one with the clock at 16:10, the other with Maghrib 18:20.
+6. See-through background. Set the opacity to suit your wallpaper. A phone shows the Horizon and Two cards widgets with the wallpaper visible behind them.
+7. Matches your app colour. Works on Arch and Two cards. Three phones show the same widgets in green, purple and sand.
+8. Adwam. Add a widget. Long-press the home screen, choose Widgets, then Adwam. Free. No ads. No account. hystericmoon.github.io/muslimdaily. A phone shows the Arch and Two cards widgets in dark mode.
