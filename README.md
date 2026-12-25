@@ -8,6 +8,8 @@ Finished files only; the source is on `main`. This orphan branch is never merged
 - `carousel-features/`: 8 slides in Indonesian and 8 in English, 2160x2700 PNG. Source: `tools/promo_carousel/`.
 - `carousel-artwork/` and `carousel-memorising/`: 8 slides each in Indonesian and in English, 2160x2700 PNG. On `main`:
   source `tools/promo_carousel/`, captions `captions-sets.md` and alt text `alt-text.md` in the same folder.
+- `carousel-*/adwam-<set>-linkedin.pdf`: the English slides as one PDF per set, for a LinkedIn document post. Source:
+  `tools/promo_carousel/pdf.py`.
 - `captions.md`: the story post for LinkedIn (English) and Instagram (Indonesian), with the lines to swap for the film.
 - `website-concept/`: Blender frames for the 3D website (24 Dec 2026, drafts; the `tunnel-*` look was chosen) and, in
   `screens/`, the app screens they use. Source: `tools/site3d/`.
