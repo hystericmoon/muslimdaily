@@ -106,7 +106,7 @@ The owner posts; nothing has been posted. Details of batch 2: history, "Promo ba
 
 ## Shipped
 
-1.43.1 (versionCode 91, 25 Dec 2026, owner: "Yes, delete the patch and release 1.43.1"): the source list names books only (44 rows) and six instructions became reading cards (#515, "Content fix, 25 Dec"). Content version 66.
+1.43.1 (versionCode 91, 25 Dec 2026, release PR #516, owner: "Yes, delete the patch and release 1.43.1"): the source list names books only (44 rows) and six instructions became reading cards (#515, "Content fix, 25 Dec"). Content version 66.
 
 1.43.0 (versionCode 90, 25 Dec 2026, release PR #512, owner: "yes, release 1.43.0 once it's merged"): names, dates, reminders and widgets follow the language chosen in the app (they read the process language, and only the resources were switched); every Indonesian string reviewed with `design:ux-copy`; three qibla compasses (Drops, Rings, Star) with a switcher (all #511). No content change.
 
