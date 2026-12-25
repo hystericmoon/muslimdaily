@@ -16,7 +16,7 @@ POSES = {
 }
 # the status bar shows the time each screen was captured at; anything else was at 16.10
 CLOCK = {"art": "19.40", "pr": "11.40", "pr-forbid": "16.30", "ra": "17.40", "ra-suhur": "03.30", "ra-night": "20.30", "ra-prep": "16.10", "ra-fasting": "16.10",
-         "dh": "05.10", "dh-evening": "16.10", "dh-only": "20.30"}
+         "dh": "05.10", "dh-evening": "16.10", "dh-only": "20.30", "qi": "11.40", "qi-star-dark": "18.40", "du": "16.10", "du-read-dark": "18.40"}
 def clock(n): return next((CLOCK[k] for k in sorted(CLOCK, key=len, reverse=True) if n.startswith(k)), "16.10")
 def today(lang, colour, mode, shape):   # the website's capture with another shape put into its art area
     im = Image.open(SITE / lang / f"c-{colour}-{mode}.webp").convert("RGB")

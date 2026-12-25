@@ -91,5 +91,25 @@
   {"pose": "end", "ground": "#fbe3d9", "art": "coral-arch", "screens": ["wi-dark"], "logo": true, "address": true,
    "id": ["Pasang widgetnya", "Tekan lama layar utama → Widget → Adwam"], "en": ["Add a widget", "Long-press the home screen → Widgets → Adwam"]}
  ]},
+ "qibla": {"slides": [
+  {"pose": "right", "ground": "#e6eddf", "art": "sage-arch", "screens": ["qi-star"], "logo": true, "dy": 110, "id": ["Kiblat dan masjid terdekat.", "Arah dan jaraknya, tanpa internet."], "en": ["Qibla and nearby mosques.", "The direction and the distance, offline."]},
+  {"pose": "two", "ground": "#e6eddf", "art": "sage-ogee", "screens": ["qi-turn", "qi-star"], "id": ["Putar sampai berwarna emas", "Artinya Anda sudah menghadap kiblat."], "en": ["Turn until it’s gold", "That means you’re facing the qibla."]},
+  {"pose": "three", "ground": "#e6eddf", "art": "sage-star", "screens": ["qi-drops", "qi-star", "qi-rings"], "id": ["Tiga tampilan kompas", "Tetesan, Bintang, atau Cincin."], "en": ["Three compass looks", "Drops, Star or Rings."]},
+  {"pose": "right", "ground": "#e6eddf", "art": "sage-arcade", "screens": ["qi-steady"], "id": ["Kompas kurang akurat?", "Gerakkan ponsel membentuk angka 8."], "en": ["Compass a little off?", "Move your phone in a figure 8."]},
+  {"pose": "left", "ground": "#e6eddf", "art": "sage-gate", "dy": 40, "screens": ["qi-near"], "id": ["Masjid di sekitar Anda", "Data 75.000 masjid dan mushala di Indonesia."], "en": ["Mosques near you", "75,000 mosques and prayer rooms in Indonesia."]},
+  {"pose": "right", "ground": "#e6eddf", "art": "sage-striped", "screens": ["qi-allow"], "id": ["Lokasi dipakai sekali", "Tidak disimpan atau dikirim ke mana pun."], "en": ["Location, used once", "Never stored, never sent anywhere."]},
+  {"pose": "left", "ground": "#e6eddf", "art": "sage-ogee", "screens": ["qi-remind"], "id": ["Pengingat sebelum shalat", "Ketuk untuk melihat masjid terdekat."], "en": ["A reminder before prayer", "Tap it to see the nearest mosques."]},
+  {"pose": "end", "ground": "#e6eddf", "art": "sage-arch", "screens": ["qi-star-dark"], "logo": true, "address": true, "id": ["Cek arah kiblat Anda", "Buka Shalat, lalu Kiblat."], "en": ["Check your qibla", "Open Prayer, then Qibla."]}
+ ]},
+ "duas": {"slides": [
+  {"pose": "right", "ground": "#fbeed2", "art": "sand-arch", "screens": ["du-read"], "logo": true, "dy": 110, "id": ["250+ doa beserta sumbernya.", "Dari bangun tidur sampai tidur lagi."], "en": ["250+ duas, each with its source.", "From waking up to going to sleep."]},
+  {"pose": "two", "ground": "#fbeed2", "art": "sand-ogee", "screens": ["du-library", "du-category"], "id": ["Pilih menurut momen", "Safar, hujan, sakit, dan lainnya."], "en": ["Browse by occasion", "Travel, rain, illness and more."]},
+  {"pose": "left", "ground": "#fbeed2", "art": "sand-star", "screens": ["du-search"], "id": ["Cari dengan satu kata", "Ketik “hujan”, atau kitabnya: “Bukhari”."], "en": ["Search with one word", "Type “rain”, or a book: “Bukhari”."]},
+  {"pose": "hang", "ground": "#fbeed2", "art": "sand-arcade", "screens": ["du-source"], "dy": -34, "id": ["Sumbernya bisa Anda cek", "Rujukan, takhrij, dan derajat bila disebutkan."], "en": ["Check the source yourself", "References, takhrij and the grade, if stated."]},
+  {"pose": "right", "ground": "#fbeed2", "art": "sand-gate", "screens": ["du-grades"], "id": ["Hanya hadis sahih atau hasan", "Ditambah doa dari Al-Qur’an."], "en": ["Only sahih or hasan hadith", "Along with duas from the Qur’an."]},
+  {"pose": "left", "ground": "#fbeed2", "art": "sand-striped", "screens": ["du-listen"], "id": ["Dengarkan bacaannya", "Atur kecepatannya, atau putar berulang."], "en": ["Listen to the recitation", "Change the speed, or play it on repeat."]},
+  {"pose": "two", "ground": "#fbeed2", "art": "sand-ogee", "screens": ["du-flow", "du-large"], "id": ["Atur tampilan teksnya", "Ukuran, tata letak, dan transliterasi Latin."], "en": ["Set the text your way", "Size, layout and Latin transliteration."]},
+  {"pose": "end", "ground": "#fbeed2", "art": "sand-arch", "screens": ["du-read-dark"], "logo": true, "address": true, "id": ["Bisa dibaca tanpa internet", "Teks dan audionya sudah ada di aplikasi."], "en": ["Read them offline", "Text and audio are already in the app."]}
+ ]},
  "end": {"id": "Gratis. Tanpa iklan. Tanpa akun.", "en": "Free. No ads. No account.", "address": "hystericmoon.github.io/muslimdaily"}
 }

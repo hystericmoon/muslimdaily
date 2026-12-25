@@ -23,11 +23,11 @@ Alt text for every slide, both languages: `alt-text.md`. Update it when a slide 
 
 Copy rules: same terms as the app, no religious text, no claim the app does not back.
 
-## Sets: artwork, memorising, prayer times, Ramadan, dhikr, widgets
+## Sets: artwork, memorising, prayer times, Ramadan, dhikr, widgets, qibla, duas
 
 Eight slides each, both languages. Look: a colour for each set (owner's choice, 24 Dec 2026). Artwork
 uses each slide's own app colour; memorising is indigo, prayer times blue, Ramadan purple,
-dhikr green, widgets coral (`sets_shots.py` builds the widget home screens). Use its own `CAROUSEL_DIR`
+dhikr green, qibla sage, duas sand, widgets coral (`sets_shots.py` builds the widget home screens). Use its own `CAROUSEL_DIR`
 (`shots.json` is overwritten). `pip install bpy` needs about 1.5 GB of free disk.
 
 1. Capture: copy `ZzCarouselSetsTest.kt.txt` to

@@ -9,7 +9,8 @@ REF = "origin/promo-assets"; WEB = "https://github.com/hystericmoon/muslimdaily"
 LANGS = (("id", "Indonesian"), ("en", "English"))
 SETS = (("features", "Features", "The whole app in eight slides", ""), ("prayer", "Prayer times", "Daily times, the month and reminders", "14 January"),
         ("widgets", "Widgets", "Three home screen widgets", "21 January"), ("ramadan", "Ramadan", "Iftar, suhur and the last ten nights", "28 January"),
-        ("dhikr", "Dhikr", "Morning and evening adhkar", "4 February"), ("artwork", "Artwork", "Masjid art, shapes and colours", ""),
+        ("dhikr", "Dhikr", "Morning and evening adhkar", "4 February"), ("duas", "Duas", "250+ duas with their sources", "11 February"),
+        ("qibla", "Qibla and mosques", "The compass and nearby mosques", "18 February"), ("artwork", "Artwork", "Masjid art, shapes and colours", ""),
         ("memorising", "Memorising", "The four steps for learning a dua", ""))
 FILMS = (("vertical", "Vertical", "Reels, TikTok, Shorts · 1080 × 1920"), ("square", "Square", "Feed posts · 1080 × 1080"),
          ("widescreen", "Widescreen", "YouTube, LinkedIn · 1920 × 1080"))
