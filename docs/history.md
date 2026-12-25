@@ -25,6 +25,10 @@ don't read it end to end at session start. Newest first within each section.
 - **1.42.1 is the latest release** (versionCode 89): one refused alarm or a damaged silence state no longer stops the reminders after it (#493, `ReminderFailureTest`). 1.42.0 (#492): numbers count up, labels fit 200% text (#491). 1.41.0 (#489): motion on every page (#487), stability fixes and a new startup profile (#488). None since 1.40.0 is checked on the owner's phone yet.
 2. Films: the last English "Adwam" sounded like "Adwan" (owner, 24 Dec); fixed with the clearer take from the first line, new English films on `promo-assets`; the owner accepted them as they are (24 Dec), so do not raise the word again. Sound only: `mix.py`, then swap the audio; picture: README.
 
+## Website speed-up, 24 Dec
+
+`tools/site3d/speed-up.patch`: Same picture in 25 views (the desktop night courtyard was not compared, the shot timed out); about 16% less drawing time in the gallery, 5% in the hall, nothing measurable elsewhere (cloud software renderer, no real phone). `check.js` and `try.js` pass.
+
 ## Moved from handover, 23 Dec
 
 State as of 1.39.0, verbatim; `docs/handover.md` wins where they differ.
@@ -84,6 +88,8 @@ The owner posts; nothing has been posted. Details of batch 2: history, "Promo ba
 - Possible next: a LinkedIn slot after 5 Jan, English versions of the four open-slot stills, a batch 3.
 
 ## Shipped
+
+1.43.0 (versionCode 90, 25 Dec 2026, release PR #512, owner: "yes, release 1.43.0 once it's merged"): names, dates, reminders and widgets follow the language chosen in the app (they read the process language, and only the resources were switched); every Indonesian string reviewed with `design:ux-copy`; three qibla compasses (Drops, Rings, Star) with a switcher (all #511). No content change.
 
 1.42.1 (versionCode 89, 24 Dec 2026, release PR #494, owner: "yes, release 1.42.1"): each reminder alarm is set on its own, so one the system refuses, or a damaged silence state, no longer stops the ones after it (#493). No content change.
 

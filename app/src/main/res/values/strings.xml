@@ -1144,6 +1144,11 @@
     <string name="whats_new_ok">Oke</string>
     <string name="whats_new_settings">Apa yang baru</string>
     <string name="whats_new_settings_summary">Perubahan di versi ini</string>
+    <string-array name="whats_new_1_43_0">
+        <item>Bahasa: nama doa, tanggal, pengingat, dan widget kini mengikuti bahasa yang Anda pilih di aplikasi.</item>
+        <item>Arah kiblat: tiga tampilan kompas baru, yaitu Tetesan, Cincin, dan Bintang. Pilih di bagian bawah layar.</item>
+        <item>Teks bahasa Indonesia di seluruh aplikasi kini lebih jelas, dengan istilah yang seragam.</item>
+    </string-array>
     <string-array name="whats_new_1_42_1">
         <item>Pengingat lebih andal: jika satu pengingat gagal dipasang, yang lain tetap terpasang.</item>
     </string-array>
