@@ -7,26 +7,26 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 26 Dec 2026 WIB (new website launched; new duas imported).
+Last updated: 26 Dec 2026 WIB (1.44.0 released; voice kit ready, waiting for the owner's samples).
 
 ## In flight
 
 - **3D website**: live at https://adwam-haho.vercel.app (every merge to `main` updates it), launched 26 Dec: open to search engines (`robots.txt`, `sitemap.xml`, share picture `og.jpg`); only `/promo` stays `noindex`. `site/` (github.io) only forwards there: keep it, the app's shared duas (up to 1.43.1) and old posts link to it. Its old pictures and fonts are unused and can go. Not done: Google Search Console (needs the owner's Google account). Shared duas use the new address since 1.44.0. Its pictures show the app in English; the retake was dropped (owner, 25 Dec), the new site has both languages. How it works, scripts, decisions: `tools/site3d/README.md`; more in history, "3D website, 24 Dec" and "Moved from handover, 25 Dec".
-- **1.44.0 is the latest release** (versionCode 92, new duas). Owner's phone check 25 Dec: Doa, widgets, a reminder and the compasses are all good. Earlier: history, "Shipped".
+- **1.44.0 is the latest release** (versionCode 92, new duas, 26 Dec 21:47 WIB), not tried on a phone yet. Owner's phone check 25 Dec: Doa, widgets, a reminder and the compasses are all good. Earlier: history, "Shipped".
 - **Release check (owner asked, 24 Dec)**: results in history, "Release check, 24 Dec". Open: scrolling and battery on a real phone, a TalkBack pass. Secret scanning and push protection are on (checked 25 Dec); Dependabot alerts on, says the owner (not readable from the cloud). GitHub's dependency graph lists only the build actions and one icon package, not the app's Gradle libraries: covering them needs dependency submission from the build (offered, no answer).
 - **Promo**: six films, **all posted (owner, 25 Dec)**. They, their narration and `tools/promo_film/captions.md` say "300+": leave them, do not re-render; new posts say "250+" (336 recitable entries in 1.44.0). Nine carousels done, on `promo-assets` (public). Captions keep "Narasi dibuat dengan suara AI"; re-rendering: the READMEs in `tools/promo_film/` and `tools/promo_carousel/`. All downloads: https://adwam-haho.vercel.app/promo (public, unlinked) and, with post dates, https://claude.ai/artifact/2SPoxWxEimhhFD7uJRVgWr (private); both also have pictures, logos and one ZIP of everything since 26 Dec; rebuild both after any change on `promo-assets` (`tools/promo_page/README.md`).
-- **Docs clean-up (owner asked, 25 Dec)**: old plans, audits, port notes, the prototype and the old palettes and widget rules are in `docs/archive/` (its README says what replaced each); `design/DESIGN.md` and `docs/design-tokens.md` now match the code. Branches that stay: main, `promo-assets`, `release-1.10.2`.
 - **Rules that stay**: Ramadan (1 Ramadan is 8 Feb 2027 by the app's calculation; dates are labelled estimates) and the masjid art: history, "Ramadan 1.34.2 to 1.37.0", "Masjid art" and "Moved from handover, 23 Dec". Widgets: "Sekarang" is `TodayStateBuilder`'s `data.current`, never a second rule. minSdk stays 26; do not shrink audio; TalkBack low priority. The assistant checks audio itself. Glass is done (owner); no more tuning unless asked. Next free screenshot number: check `RoutineScreenshotTest`.
 
 ## Next work
 
-0. **AI voice for the 44 duas without a recording** (sunnah_01 to 20, 22 qahtani rows, lastten_01, eid_01). The owner makes the clips by hand in Google AI Studio (chosen 26 Dec: no API key, no separate cloud environment) from the voice kit, https://claude.ai/artifact/QsicEs7pN1g6GywQUDSirA (private; built by `tools/voice_kit/build_kit.py`). Waiting for 3 samples: sunnah_01, qahtani_109, sunnah_06; then the voice is agreed and the other 41 are made. For each clip: speech-model check, vowels by ear, trim, loudness as the other clips, name `<id>.wav` as sent. Ten have no Latin line because the source leaves vowel marks out: extra care, and leave a clip out if the vowels can't be confirmed. Label them as an AI voice on the player and in About. Never for Qur'an. Ships after 1.44.0.
-1. **Carousel sets**: the owner posts one a week from 31 Dec; all approved, duas (11 Feb) and qibla (18 Feb) on 25 Dec. Review page (private): https://claude.ai/artifact/YFAPi7hWE967eHzwABpqMB. Widgets slide 6 redone 26 Dec (widget background 75% instead of 50%). Dates and plan: history, "Moved from handover, 25 Dec".
+0. (Opus) **AI voice for the 44 duas without a recording** (sunnah_01 to 20, 22 qahtani rows, lastten_01, eid_01). The owner makes the clips by hand in Google AI Studio (chosen 26 Dec: no API key, no separate cloud environment) from the voice kit, https://claude.ai/artifact/QsicEs7pN1g6GywQUDSirA (private; built by `tools/voice_kit/build_kit.py`). Waiting for 3 samples: sunnah_01, qahtani_109, sunnah_06; then the voice is agreed and the other 41 are made. Steps: the `audio-recut` skill. For each clip: speech-model check (settings: history, "AI voice, facts"), vowels by ear, trim, loudness as the other clips, name `<id>.wav` as sent. Ten have no Latin line because the source leaves vowel marks out: extra care, and leave a clip out if the vowels can't be confirmed. Label them as an AI voice on the player and in About. Never for Qur'an. Ships after 1.44.0.
+1. (Sonnet) **Carousel sets**: the owner posts one a week from 31 Dec; all approved, duas (11 Feb) and qibla (18 Feb) on 25 Dec. Review page (private): https://claude.ai/artifact/YFAPi7hWE967eHzwABpqMB. Widgets slide 6 redone 26 Dec (widget background 75% instead of 50%). Dates and plan: history, "Moved from handover, 25 Dec".
 2. Phone check: main items done (25 Dec). Not reported yet: scrolling, battery over a day, the App updates switch and a shared dua image in English (1.40.0).
 3. Small: remove `HandoverProvider` after the migration window. Idea: a simple sheet for adding duas (checks stay with Opus).
 
 ## Waiting on the owner
 
+- The 3 voice samples (next work 0). TestMyBuild listing: fix "Web App" and "Free trial". Google Search Console: its HTML tag. App updates: a try of 1.44.0 on the phone (a new Qur'an dua's audio, a shared dua's link).
 - Old promo campaign (34 posts): ended, it shows the old app; media removed from `promo-assets` 24 Dec (owner). The Notion calendar still lists it with dead links: offer to mark those posts "Don't post".
 - IslamHouse licence: reply recorded (`docs/islamhouse-licence-request.md`), credits done.
 - Play release on hold (no budget, 1 Nov): "Needs doing" in `docs/play-store.md`. Empty `source_1_no` (5 rows) and widget QA left (5.4c, 5.4 legacy, a third-party launcher): history, "Closed open-work items".
@@ -36,7 +36,7 @@ Not to do: the Wear OS app (owner, 31 Oct); an iPhone/iPad version (owner, 22 De
 ## Sessions
 
 - Clearing routine: the `session-clear` skill. CI details (#350): history. `115-whats-new-font200` sometimes records blank (9 KB): restore the old one.
-- Last session: cloud, 18 to 25 Dec (session_01W2ZFMsFLyhveJYKUstp4CY): releases 1.34.2 to 1.43.1, the promo film, the masjid art, the widgets, the 3D website; the carousels; #449 to #518. Older: history, "Sessions (archive)".
+- Last session: cloud, 18 to 26 Dec (session_01W2ZFMsFLyhveJYKUstp4CY): releases 1.34.2 to 1.44.0, the promo film, the masjid art, the widgets, the 3D website; the carousels; #449 to #524. Older: history, "Sessions (archive)".
 
 ## Session setup (cloud)
 

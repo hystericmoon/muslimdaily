@@ -5,6 +5,14 @@ items and facts that took time to find. Moved here verbatim on 3 Nov 2026 to kee
 short. Read a section when a task touches it (search by row id, PR number or tool name);
 don't read it end to end at session start. Newest first within each section.
 
+## AI voice, facts (26 Dec 2026)
+
+- Gemini 3.8 Flash TTS reads the text field word for word, lists Standard Arabic, and gives WAV (24 kHz, mono, 16-bit). Style goes in its own field, kept short ("slow, calm, clear"); Google recommends Flash over Flash-Lite for difficult pronunciation. Voice suggested: Schedar ("even"), not heard in Arabic yet; then Charon or a Standard Arabic library voice.
+- Google's terms (23 Mar 2026): it claims no ownership of the output; on free AI Studio it may use texts and clips to improve its products.
+- The owner declined a separate cloud environment for the key and chose to make the clips by hand rather than save an API key.
+- The kit's texts come from `content/duas.json` unchanged; two (qahtani_109, qahtani_111) get line breaks at phrase ends the source prints no punctuation for. No Latin line: sunnah_06, 14 to 20 and qahtani_081, 097.
+- Whisper (settings: next section) can miss a wrong vowel. Loudness of the 15 new Qur'an clips: -15.8 to -16.8 LUFS; older clips -16.8 to -18.
+
 ## New duas imported, 26 Dec 2026
 
 Owner chose the full set from the options page. 38 new recitable entries (298 to 336), 3 translations filled.
@@ -38,6 +46,7 @@ Owner asked for more sahih duas. Options page (private): https://claude.ai/artif
 
 ## Moved from handover, 25 Dec
 
+- **Docs clean-up (owner asked, 25 Dec)**: old plans, audits, port notes, the prototype and the old palettes and widget rules are in `docs/archive/` (its README says what replaced each); `design/DESIGN.md` and `docs/design-tokens.md` now match the code. Branches that stay: main, `promo-assets`, `release-1.10.2`.
 - **Qibla compass (1.43.0, #511)**: three glass looks (Drops, Rings, Star), switcher at the bottom. How it works: `motion` skill, "Qibla compass". Owner tried all three on a phone, 25 Dec: all good.
 - **Language and copy (1.43.0, #511)**: names, dates, reminders and widgets follow the chosen language; checked on a phone with English system language (owner, 25 Dec: all good). Settled Indonesian terms: history, "Moved from handover, 25 Dec". Sourced text is never reworded.
 - Website speed-up: dropped (owner, 25 Dec; no difference on a phone). Only if weak phones struggle: bake the heavy scenes in Blender.
