@@ -5,6 +5,18 @@ items and facts that took time to find. Moved here verbatim on 3 Nov 2026 to kee
 short. Read a section when a task touches it (search by row id, PR number or tool name);
 don't read it end to end at session start. Newest first within each section.
 
+## Dua sources research, 26 Dec 2026
+
+Owner asked for more sahih duas. Options page (private): https://claude.ai/artifact/5KnWtEUSgLh7f4o5ys8k2h. Nothing imported yet.
+
+- **Al-Qahtani, "Ad-Du'a min al-Kitab was-Sunnah"** (author of Hisnul Muslim; publisher risala.prh.gov.sa): Indonesian https://islamhouse.com/id/books/2842520, Arabic https://islamhouse.com/ar/books/2842390. 149 numbered duas with source and grade: 71 already in the app, 15 new from the Qur'an, 32 new from the Sunnah, 31 left out. No English edition or audio found. `pdftotext` breaks the Arabic: the same book as clean text for matching only is at `https://backend.ketabonline.com/api/v2/books/3879/pages/<1-69>`.
+- New Sunnah items by book number (first check only; the four row checks still to do): 55 56 63 75 79 81 82 89 90 91 93 94 95 96 97 101 109 111 115 117 119 122 124 125 130 132 135 136 137 138 139 145. 89 and 137 are graded by the Musnad editors, not Al-Albani; 119 and 136 "good chain". 55 is the long form of sunnah_15.
+- New Qur'an duas: 3:53, 5:83, 7:47, 7:155-156, 9:129, 10:85-86, 11:47, 12:101, 14:35, 23:109, 26:87-89, 28:21, 28:22, 29:30, 60:4.
+- Left out: reworded by the author (50-53 57 71 88 98 99 110 113 131 133 134 141 142 143 147), joined (64), weak or disputed (74 87 112), no grade beyond one other grader (72 108 116 118 126 129), Companions' words (121 148), battle prayer (127). The ruqyah part of the same book is treatment advice and passages the app has.
+- **HadeethEnc** is used up: all 2,260 hadiths with Indonesian scanned, two left: 10545 (hasbunallah... tawakkalna) and 10905 (ta'awwudh before reciting).
+- **New Indonesian Hisnul Muslim** (https://islamhouse.com/id/books/2846946, risala edition) has the Indonesian for tasbih_03, tasbih_06 and salam_04, the last English-only rows.
+- Not used: dua data sets on GitHub (no clear origin or grades). dorar.net, sunnah.com: 403.
+
 ## Content fix, 25 Dec
 
 - Cause: `split_takhrij()` in `tools/hisnul_muslim/import_hisn.py` split footnotes at every comma and kept three pieces, so remarks ("menurut pendapatnya") were listed as books on the dua page, in Sumber dan derajat and on the shared image. 44 rows, not the 4 first noticed.

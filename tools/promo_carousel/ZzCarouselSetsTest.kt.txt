@@ -494,7 +494,7 @@ abstract class ZzCarouselSets(private val lang: String) {
             shot("arch-tall", "arch", 270, late); shot("cards-late", "cards", 176, late); shot("cards-tall", "cards", 270, late)
             shot("horizon", "horizon", 176, late); shot("horizon-tall", "horizon", 270, late)
             shot("horizon-next", "horizon", 176, late, big = WidgetBigNumber.NEXT_PRAYER)
-            shot("clear-horizon", "horizon", 176, night, opacity = .5f); shot("clear-arch", "arch", 176, night, dark = true, opacity = .5f); shot("clear-cards", "cards", 176, night, dark = true, opacity = .5f)
+            shot("clear-horizon", "horizon", 176, night, opacity = .75f); shot("clear-arch", "arch", 176, night, dark = true, opacity = .5f); shot("clear-cards", "cards", 176, night, dark = true, opacity = .75f)
             shot("arch-dark", "arch", 176, night, dark = true); shot("cards-dark", "cards", 176, night, dark = true)
             for (t in listOf(ColorTheme.GREEN, ColorTheme.PURPLE, ColorTheme.SAND, ColorTheme.BLUE)) { shot("arch-${t.name.lowercase()}", "arch", 176, day, t); shot("cards-${t.name.lowercase()}", "cards", 176, day, t) }
         } finally { Locale.setDefault(default) }
