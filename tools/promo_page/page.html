@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Adwam promo downloads</title>
-<meta name="claude:search" content="Download page for the Adwam promo assets, a media kit. It links to the launch film in three shapes and two languages, and seven carousels as image ZIPs, single PNG slides and LinkedIn PDFs, with captions and alt text to copy. Teal film band on top, then rows of slide thumbnails.">
+<meta name="claude:search" content="Download page for the Adwam promo assets, a media kit. It links to the launch film in three shapes and two languages, nine carousels as image ZIPs, single PNG slides and LinkedIn PDFs, with captions and alt text to copy, then 3D pictures, app screens and logos. Teal film band on top, then rows of slide thumbnails.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1716);--ink:light-dark(#12211f,#eaf3f1);--sub:light-dark(#4a5a57,#a9bbb7);--line:light-dark(#d5dfdd,#2a3b39);--band:light-dark(#d3e6e4,#143331);--btn:light-dark(#175e5b,#8fd3cd);--on:light-dark(#fff,#0c1716)}
@@ -23,12 +23,16 @@ nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin:12px 0 28px}nav a{display:fl
 .set{border-top:1px solid var(--line)}.set:first-of-type{border:0}.set header{margin-bottom:24px}.row+.row{margin-top:36px}
 .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin-bottom:14px}
 .thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}.thumbs a{display:block;border-radius:8px}.thumbs img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 0 0 1px var(--line)}
+.named a{color:var(--ink);font-size:14px;font-weight:600;text-underline-offset:4px}.named img,.logo{margin-bottom:8px}.wide{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.logo{display:grid;place-items:center;height:140px;padding:20px;border-radius:8px;background:#fbf8f1;box-shadow:0 0 0 1px var(--line)}.logo img{width:auto;height:100px;max-width:100%;margin:0;border-radius:0;box-shadow:none;object-fit:contain}.logo.dark{background:#121412}.logo.teal{background:#1f5f5b}
+.all{margin-top:24px}#films .hint{margin-top:8px;font-size:14px}
 .texts{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:8px}#films .texts{margin-top:20px}details[open]{flex-basis:100%}summary{min-height:44px;padding:10px 0;font-weight:600;cursor:pointer}
 pre{margin:12px 0 20px;max-width:70ch;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
 button{min-height:44px;padding:8px 20px;border:2px solid var(--btn);border-radius:22px;background:none;color:var(--btn);font:inherit;font-weight:700;cursor:pointer}
-@media(max-width:760px){.films{grid-template-columns:1fr}.film{grid-template-columns:38% 1fr;align-items:center}.film .gets{flex-direction:column}.thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}.row .gets{width:100%}.row .get{flex:1 0 auto}}
+@media(max-width:760px){.films{grid-template-columns:1fr}.film{grid-template-columns:38% 1fr;align-items:center}.film .gets{flex-direction:column}.thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}.wide{grid-template-columns:repeat(2,minmax(0,1fr))}.row .gets{width:100%}.row .get{flex:1 0 auto}}
 </style></head><body>
-<main><section class="band" id="films"><!--LOGO--><h1>Promo downloads</h1><p>Everything finished so far. Files download from GitHub. Tap a slide to open that one image at full size.</p>
+<main><section class="band" id="films"><!--LOGO--><h1>Promo downloads</h1><p>Films, carousels, pictures and logos. Files download from GitHub. Tap any image to open it at full size.</p>
+<div class="gets all"><!--ALL--></div><p class="hint">Films, carousels and pictures in one file. Logos have their own ZIP below.</p>
 <nav aria-label="Jump to"><!--NAV--></nav>
 <div class="films"><!--FILMS--></div><div class="texts"><!--FILMTEXT--></div></section>
 <!--SETS--></main>
