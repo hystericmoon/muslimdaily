@@ -133,6 +133,8 @@ The owner posts; nothing has been posted. Details of batch 2: history, "Promo ba
 
 ## Shipped
 
+1.44.0 (versionCode 92, 26 Dec 2026, owner: "yes, merge the new duas and release 1.44.0"): 38 new duas (15 from the Qur'an with audio, 23 from the Sunnah), three filled Indonesian translations, corrected Latin in 13 entries, a note where a source has no English (all #522), and the new website address in shared duas (#520/#521). 22 of the new duas have Indonesian only. Source check before the release: no changes.
+
 1.43.1 (versionCode 91, 25 Dec 2026, release PR #516, owner: "Yes, delete the patch and release 1.43.1"): the source list names books only (44 rows) and six instructions became reading cards (#515, "Content fix, 25 Dec"). Content version 66.
 
 1.43.0 (versionCode 90, 25 Dec 2026, release PR #512, owner: "yes, release 1.43.0 once it's merged"): names, dates, reminders and widgets follow the language chosen in the app (they read the process language, and only the resources were switched); every Indonesian string reviewed with `design:ux-copy`; three qibla compasses (Drops, Rings, Star) with a switcher (all #511). No content change.

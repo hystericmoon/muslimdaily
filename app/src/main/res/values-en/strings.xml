@@ -1166,6 +1166,12 @@
     <string name="whats_new_ok">OK</string>
     <string name="whats_new_settings">What\'s new</string>
     <string name="whats_new_settings_summary">Changes in this version</string>
+    <string-array name="whats_new_1_44_0">
+        <item>38 new duas: 15 from the Qur\'an, with audio, and 23 from the Sunnah. 22 of them have a translation in Indonesian only.</item>
+        <item>Three duas and dhikr that only had an English translation now have an Indonesian one too.</item>
+        <item>Latin transliteration corrected in 13 duas and hadith.</item>
+        <item>When you share a dua, the link to get Adwam now opens the new website: adwam-haho.vercel.app. Old links still work.</item>
+    </string-array>
     <string-array name="whats_new_1_43_1">
         <item>The source list on 44 duas and hadith now shows only the names of the sources. Before, some remarks were listed as if they were books.</item>
         <item>Six hadith that explain a virtue or a practice no longer appear in memorizing and routines, because they are not duas to recite. You can still read them in Duas.</item>

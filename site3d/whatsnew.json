@@ -1,5 +1,20 @@
 [
  {
+  "version": "1.44.0",
+  "id": [
+   "38 doa baru: 15 dari Al-Qur'an, lengkap dengan audio, dan 23 dari As-Sunnah.",
+   "Tiga doa dan dzikir yang sebelumnya hanya memiliki terjemahan bahasa Inggris kini juga memiliki terjemahan bahasa Indonesia.",
+   "Transliterasi Latin pada 13 doa dan hadis diperbaiki.",
+   "Saat Anda membagikan doa, tautan unduhan Adwam kini menuju situs yang baru: adwam-haho.vercel.app. Tautan lama tetap bisa dibuka."
+  ],
+  "en": [
+   "38 new duas: 15 from the Qur'an, with audio, and 23 from the Sunnah. 22 of them have a translation in Indonesian only.",
+   "Three duas and dhikr that only had an English translation now have an Indonesian one too.",
+   "Latin transliteration corrected in 13 duas and hadith.",
+   "When you share a dua, the link to get Adwam now opens the new website: adwam-haho.vercel.app. Old links still work."
+  ]
+ },
+ {
   "version": "1.43.1",
   "id": [
    "Daftar sumber pada 44 doa dan hadis kini hanya memuat nama sumbernya. Sebelumnya, sebagian keterangan ikut tercantum sebagai nama kitab.",
@@ -8,19 +23,6 @@
   "en": [
    "The source list on 44 duas and hadith now shows only the names of the sources. Before, some remarks were listed as if they were books.",
    "Six hadith that explain a virtue or a practice no longer appear in memorizing and routines, because they are not duas to recite. You can still read them in Duas."
-  ]
- },
- {
-  "version": "1.43.0",
-  "id": [
-   "Bahasa: nama doa, tanggal, pengingat, dan widget kini mengikuti bahasa yang Anda pilih di aplikasi.",
-   "Arah kiblat: tiga tampilan kompas baru, yaitu Tetesan, Cincin, dan Bintang. Pilih di bagian bawah layar.",
-   "Teks bahasa Indonesia di seluruh aplikasi kini lebih jelas, dengan istilah yang seragam."
-  ],
-  "en": [
-   "Language: dua names, dates, reminders and widgets now follow the language you choose in the app.",
-   "Qibla direction: three new compass looks, Drops, Rings and Star. Choose one at the bottom of the screen.",
-   "Clearer Indonesian text throughout the app, with consistent terms."
   ]
  }
 ]

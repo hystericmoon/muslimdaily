@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Adwam voice kit</title>
+<meta name="claude:search" content="Working checklist for making AI voice clips of {{N}} duas in Google AI Studio. Shows the settings, then each dua in Arabic with buttons to copy the text and the file name, and a box to tick when the clip is made. Teal and gold, large Arabic type. Also a recording list or script sheet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1716);--ink:light-dark(#14211f,#e2e8e5);--mute:light-dark(#4a5a57,#a9b8b4);--band:light-dark(#1f5f5b,#16403d);--on:#fff;--gold:#c9a227;--line:light-dark(#cbd6d3,#33433f);--key:light-dark(#1f5f5b,#81d5ce);--onkey:light-dark(#fff,#0b2321);--tint:light-dark(#fbf4dc,#2e2811)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band,main{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.band{background:var(--band);color:var(--on)}
+.in{max-width:1080px;margin:auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:600;margin:0 0 12px;text-wrap:balance}
+h2{font-size:26px;line-height:1.15;font-weight:600;margin:0 0 6px}
+p{margin:0 0 12px;max-width:66ch}
+.band a{color:#fff}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px 28px;margin:26px 0 0}
+dt{font-size:14px;color:#d5e6e3}dd{margin:0;font-weight:600;font-size:18px;line-height:1.35}dd small{display:block;font-weight:400;font-size:14px;color:#d5e6e3}
+button{font:600 15px/1.2 inherit;font-family:inherit;min-height:44px;padding:10px 16px;border-radius:22px;border:1.5px solid var(--key);background:none;color:var(--key);cursor:pointer}
+button.go{background:var(--key);color:var(--onkey)}
+.band button{border-color:#fff;color:#fff;margin-top:8px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+section{margin-bottom:44px}
+ol.rows{list-style:none;margin:18px 0 0;padding:0}
+ol.rows li{border-top:1px solid var(--line);padding:22px 0}
+.ar{font:500 28px/2 "Noto Naskh Arabic",serif;margin:0;max-width:none;white-space:pre-line}
+.la{font-style:italic;margin:6px 0 2px}.tr{color:var(--mute);font-size:15px}
+.few{background:var(--tint);border-radius:10px;padding:8px 12px;font-size:15px}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500;cursor:pointer;margin-left:auto}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--key)}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:var(--gold)}
+ul{padding-left:20px;margin:8px 0;max-width:66ch}li{margin:4px 0}
+</style></head><body>
+<header class="band"><div class="in">
+<h1>Make 3 samples first, then the other clips</h1>
+<p>Open <a href="https://aistudio.google.com/generate-speech">Google AI Studio, Generate speech</a>, set it up once as below, then paste one dua at a time. Paste the Arabic only. Use the same settings for every clip.</p>
+<dl class="set">
+<div><dt>Model</dt><dd>Gemini 3.8 Flash TTS<small>Not Flash-Lite. Google recommends this one for difficult pronunciation.</small></dd></div>
+<div><dt>Mode</dt><dd>One speaker</dd></div>
+<div><dt>Voice</dt><dd>Schedar<small>Google calls it “even”. Also try Charon, or a Standard Arabic voice from the voice library.</small></dd></div>
+<div><dt>Style</dt><dd>slow, calm, clear<br><button data-copy="slow, calm, clear">Copy style</button></dd></div>
+</dl></div></header>
+<main><div class="in">
+<section><h2>The 3 samples</h2>
+<p>A short dua, a long one with pauses, and the hardest one: its source prints few vowel marks. Send me these before you make the rest.</p>
+<ol class="rows" id="s"></ol></section>
+<section><h2>What to listen for</h2>
+<ul><li>Every word is there, up to the last one. Long texts can lose a phrase.</li>
+<li>The vowels match the Latin line, where there is one. A wrong vowel can change the meaning, and my speech check can miss it.</li>
+<li>It sounds like calm speech, not a melody like Qur’an recitation.</li>
+<li>If a clip is wrong, generate it again. Don’t change the Arabic.</li></ul></section>
+<section><h2>The rest, shortest first</h2>
+<p>Start these once we agree on the voice.</p>
+<div class="bar" aria-hidden="true"><i id="b"></i></div><p id="n" role="status"></p>
+<ol class="rows" id="r"></ol></section>
+<section><h2>Sending the clips</h2>
+<p>Save each clip as WAV under the file name shown, zip them, and attach the zip in our chat. I check each one, trim it and match its loudness to the clips already in Adwam. They will be labelled as an AI voice.</p>
+<p>On free AI Studio, Google may use what you paste and generate to improve its products. These duas are already public, so that is low risk here.</p></section>
+</div></main>
+<script>{
+const D=/*DATA*/[],K='adwam-voice-kit',$=i=>document.getElementById(i);
+let done={};try{done=JSON.parse(localStorage.getItem(K))||{}}catch{}
+const e=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const row=d=>`<li id="${d.id}"><p class="ar" lang="ar" dir="rtl">${e(d.ar)}</p>${d.la?`<p class="la">${e(d.la)}</p>`:""}<p class="tr" lang="${d.lang}">${e(d.tr)}</p>${d.few?`<p class="few">${d.la?'Few vowel marks in the source, so the voice has to guess. Compare it closely with the Latin line.':'The source lacks some vowel marks, so there is no Latin line and the voice has to guess. This one needs an ear that knows the dua.'}</p>`:''}<div class="act"><button class="go" data-copy="${e(d.ar)}" aria-label="Copy Arabic, ${d.id}">Copy Arabic</button><button data-copy="${d.id}.wav" aria-label="Copy file name ${d.id}.wav">${d.id}.wav</button><label><input type="checkbox" id="c-${d.id}" data-id="${d.id}">Clip made</label></div></li>`;
+$('s').innerHTML=D.slice(0,3).map(row).join('');$('r').innerHTML=D.slice(3).map(row).join('');
+const show=()=>{let n=0;for(const d of D){const on=!!done[d.id];n+=on;$('c-'+d.id).checked=on}
+$('b').style.width=n/D.length*100+'%';$('n').textContent=`${n} of ${D.length} clips made`};show();
+addEventListener('change',v=>{const i=v.target.dataset.id;if(!i)return;done[i]=v.target.checked;try{localStorage.setItem(K,JSON.stringify(done))}catch{}show()});
+addEventListener('click',async v=>{const b=v.target.closest('[data-copy]');if(!b||b.dataset.t)return;const t=b.textContent;b.dataset.t=1;
+try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch{b.textContent='Copy failed, select the text'}
+setTimeout(()=>{b.textContent=t;delete b.dataset.t},1400)});
+}</script></body></html>
