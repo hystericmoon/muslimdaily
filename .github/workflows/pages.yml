@@ -1,17 +1,12 @@
 name: Site
 
-# Publishes site/ (the Adwam landing page) to GitHub Pages.
+# Publishes site/ to GitHub Pages: the old address, which only forwards to the new site (site3d/).
 on:
   push:
     branches: [main]
     paths:
       - "site/**"
       - ".github/workflows/pages.yml"
-      - "tools/site/build_whatsnew.py"
-      # What's new on the site comes from the app's release notes.
-      - "app/src/main/java/id/haho/muslimdaily/feature/whatsnew/WhatsNew.kt"
-      - "app/src/main/res/values/strings.xml"
-      - "app/src/main/res/values-en/strings.xml"
   workflow_dispatch:
 
 permissions:
@@ -31,7 +26,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - run: python3 -I tools/site/build_whatsnew.py site/whatsnew.json
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:

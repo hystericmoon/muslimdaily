@@ -7,11 +7,11 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 25 Dec 2026 WIB (promo done; content fix released in 1.43.1; checked on the owner's phone, all good). No open PR.
+Last updated: 26 Dec 2026 WIB (new website launched, github.io forwards to it). No open PR.
 
 ## In flight
 
-- **3D website**: live at https://adwam-haho.vercel.app (every merge to `main` updates it), `noindex` until the owner says launch; `site/` (github.io) stays until then. Its pictures show the app in English; the retake was dropped (owner, 25 Dec), the new site has both languages. How it works, scripts, decisions: `tools/site3d/README.md`; more in history, "3D website, 24 Dec" and "Moved from handover, 25 Dec".
+- **3D website**: live at https://adwam-haho.vercel.app (every merge to `main` updates it), launched 26 Dec: open to search engines (`robots.txt`, `sitemap.xml`, share picture `og.jpg`); only `/promo` stays `noindex`. `site/` (github.io) only forwards there: keep it, the app's shared duas (`DuaShareCard.DOWNLOAD_URL`) and old posts link to it. Its old pictures and fonts are unused and can go. Not done: Google Search Console (needs the owner's Google account), the new address in the app. Its pictures show the app in English; the retake was dropped (owner, 25 Dec), the new site has both languages. How it works, scripts, decisions: `tools/site3d/README.md`; more in history, "3D website, 24 Dec" and "Moved from handover, 25 Dec".
 - **1.43.1 is the latest release** (versionCode 91). Owner's phone check 25 Dec: Doa, widgets, a reminder and the compasses are all good. Earlier: history, "Shipped".
 - **Release check (owner asked, 24 Dec)**: results in history, "Release check, 24 Dec". Open: scrolling and battery on a real phone, a TalkBack pass. Secret scanning and push protection are on (checked 25 Dec); Dependabot alerts on, says the owner (not readable from the cloud). GitHub's dependency graph lists only the build actions and one icon package, not the app's Gradle libraries: covering them needs dependency submission from the build (offered, no answer).
 - **Promo**: six films, **all posted (owner, 25 Dec)**. They, their narration and `tools/promo_film/captions.md` say "300+": leave them, do not re-render; new posts say "250+" (298 recitable entries after the content fix). Nine carousels done, on `promo-assets` (public). Captions keep "Narasi dibuat dengan suara AI"; re-rendering: the READMEs in `tools/promo_film/` and `tools/promo_carousel/`. All downloads: https://adwam-haho.vercel.app/promo (public, unlinked) and, with post dates, https://claude.ai/artifact/2SPoxWxEimhhFD7uJRVgWr (private); rebuild both after any change on `promo-assets` (`tools/promo_page/README.md`).
@@ -20,8 +20,7 @@ Last updated: 25 Dec 2026 WIB (promo done; content fix released in 1.43.1; check
 
 ## Next work
 
-0. Website: on "launch": drop `noindex` in `index.html` and `privasi.html`, then forward github.io.
-   **Carousel sets**: the owner posts one a week from 31 Dec; all approved, duas (11 Feb) and qibla (18 Feb) on 25 Dec. Review page (private): https://claude.ai/artifact/YFAPi7hWE967eHzwABpqMB. Offered, no answer yet: redo widgets slide 6 at a higher opacity. Dates and plan: history, "Moved from handover, 25 Dec".
+0. **Carousel sets**: the owner posts one a week from 31 Dec; all approved, duas (11 Feb) and qibla (18 Feb) on 25 Dec. Review page (private): https://claude.ai/artifact/YFAPi7hWE967eHzwABpqMB. Offered, no answer yet: redo widgets slide 6 at a higher opacity. Dates and plan: history, "Moved from handover, 25 Dec".
 1. Phone check: main items done (25 Dec). Not reported yet: scrolling, battery over a day, the App updates switch and a shared dua image in English (1.40.0).
 2. Small: remove `HandoverProvider` after the migration window. Idea: a simple sheet for adding duas (checks stay with Opus).
 

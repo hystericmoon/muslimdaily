@@ -1,7 +1,7 @@
 # 3D website
 
 One-page 3D site in paper and glass (owner, 24 Dec 2026), live at https://adwam-haho.vercel.app and
-`noindex` until the owner says launch. Every merge to `main` updates it. Plan page for the
+launched on 26 Dec 2026 (open to search engines). Every merge to `main` updates it. Plan page for the
 owner: https://claude.ai/artifact/HkTVtsQQf3mENS3BZYjDhj (private); its source is `plan.html`, which needs the
 frames beside it as `.webp`. **The owner chose direction A, the paper corridor, on
 24 Dec 2026**, liked the opening scene, and asked for a standalone site: no link to the github.io page, everything on
@@ -50,7 +50,7 @@ steps, what's new, the rest of the features, credits, and the privacy policy on 
 - The four times are Subuh, Siang, Maghrib, Isya. "Siang", not Dzuhur, so it does not read as the five prayers with one missing.
 - Kept from the owner's notes on the film: nothing covers the Arabic, no parts lifted out of a screen, the phone turns
   while the screen wipes. The gold dot keeps to the phone's edge.
-- The page is `noindex` until launch.
+- Search and sharing: `robots.txt`, `sitemap.xml`, canonical links and the share picture `og.jpg` (1200×630, the still opening). `/promo` stays `noindex`. The old github.io page (`site/`) forwards here.
 
 Scripts, run from the repo root (`shots.js`, `check.js` and `try.js` need Playwright):
 
@@ -84,5 +84,5 @@ Scripts, run from the repo root (`shots.js`, `check.js` and `try.js` need Playwr
   not large panes. Three quality levels; reduced motion gets stills. First view under 3 MB.
 - Text is HTML at WCAG AA, 48 px targets, keyboard; the camera follows the scroll only. Religious text only inside
   real app screens, whole, with its source. No figures, no music.
-- Indonesian first with an English switch. The APK stays on GitHub; the current `site/` stays until launch.
-- Order: opening scene live on a test link, then all scenes (both done), the five worlds and Vercel (done), then launch.
+- Indonesian first with an English switch. The APK stays on GitHub; `site/` forwards here since launch.
+- Order: opening scene live on a test link, then all scenes (both done), the five worlds and Vercel, launch (all done).

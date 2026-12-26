@@ -24,8 +24,6 @@ keystore.properties
 !.impeccable/questions/seeds/
 .deps/
 
-# Generated at deploy by tools/site/build_whatsnew.py
-site/whatsnew.json
 .venv-fonts/
 
 # Promo film: recorded frames and renders
