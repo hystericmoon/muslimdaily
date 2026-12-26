@@ -638,6 +638,50 @@
     "grade": "Authentic hadith"
    }
   },
+  "10545": {
+   "ar": {
+    "title": "كيف أنعم وقد التقم صاحب القرن القرن وحنى جبهته وأصغى سمعه ينتظر أن يؤمر أن ينفخ فينفخ",
+    "hadeeth": "عن أبي سعيد الخدري رضي الله عنه ، قال: قال رسول الله صلى الله عليه وسلم : «كيف أَنْعَمُ وقدِ الْتَقَمَ صاحبُ القَرْنِ القَرْنَ وحَنَى جَبهتَه وأَصْغَى سمعَه ينتظرُ أنْ يُؤمَرَ أنْ يَنْفُخَ فينفخُ» قال المسلمون: فكيف نقولُ يا رسولَ الله؟ قال: «قولوا: حسبُنا اللهُ ونِعْمَ الوَكيلُ توكَّلنا على اللهِ ربِّنا» وربما قال سفيان: على الله توكَّلنا.",
+    "attribution": "رواه الترمذي وأحمد",
+    "grade": "صحيح",
+    "reference": "- مسند الإمام أحمد بن حنبل، تحقيق: شعيب الأرنؤوط - عادل مرشد، وآخرون، نشر: مؤسسة الرسالة، الطبعة: الأولى، 1421هـ - 2001م.\n- سنن الترمذي، نشر: شركة مكتبة ومطبعة مصطفى البابي الحلبي – مصر، الطبعة: الثانية، 1395هـ - 1975م.\nدليل الفالحين لطرق رياض الصالحين، لابن علان، نشر دار الكتاب العربي.\n- معجم اللغة العربية المعاصرة، للدكتور أحمد مختار عبد الحميد عمر بمساعدة فريق عمل، الناشر: عالم الكتب، الطبعة: الأولى، 1429 هـ - 2008 م.\n- سلسلة الأحاديث الصحيحة وشيء من فقهها وفوائدها، تأليف محمد ناصر الدين الألباني، الناشر: مكتبة المعارف للنشر والتوزيع، الرياض، الطبعة: الأولى، لمكتبة المعارف.\n- شرح العقيدة الواسطية, محمد بن صالح بن محمد العثيمين, خرج أحاديثه واعتنى به: سعد بن فواز الصميل, دار ابن الجوزي للنشر والتوزيع، المملكة العربية السعودية, الطبعة: السادسة، 1421 هـ.\n- تطريز رياض الصالحين, فيصل بن عبد العزيز بن فيصل المبارك النجدي, المحقق: د. عبد العزيز بن عبد الله آل حمد, دار العاصمة للنشر والتوزيع، الرياض, الطبعة: الأولى، 1423 هـ - 2002 م.\n- النهاية في غريب الحديث والأثر, مجد الدين أبو السعادات المبارك بن محمد ابن الأثير , الناشر: المكتبة العلمية - بيروت، 1399هـ - 1979م, تحقيق: طاهر أحمد الزاوى - محمود محمد الطناحي.\n- نزهة المتقين شرح رياض الصالحين, مصطفى سعيد الخن، مصطفى البغا، محي الدين مستو، علي الشربجي، محمد أمين لطفي, مؤسسة الرسالة, سنة النشر: 1407 – 1987, رقم الطبعة: 14."
+   },
+   "id": {
+    "title": "Bagaimana mungkin aku bersenang-senang, sementara malaikat peniup sangkakala telah meletakkan sangkakala di mulutnya, menundukkan dahinya, dan menyiapkan pendengarannya menanti perintah untuk meniup agar ia segera meniup.",
+    "hadeeth": "Dari Abu Sa'īd Al-Khudri -raḍiyyallāhu 'anhu-, ia berkata, \"Rasulullah -ṣallallāhu 'alaihi wa sallam- bersabda, \"Bagaimana mungkin aku bersenang-senang, sementara malaikat peniup sangkakala telah meletakkan sangkakala di mulutnya, menundukkan dahinya, dan menyiapkan pendengarannya menanti perintah untuk meniup agar ia segera meniup.\" Kaum muslimin bertanya, \"Apa yang harus kami ucapkan, wahai Rasulullah?\" Beliau bersabda, \"Ucapkanlah, \"Ḥasbunallāhu wa ni'mal-wakīl. Tawakkalnā 'alallāhi rabbinā\" (Cukuplah Allah bagi kami dan sebaik-baik penolong. Kami bertawakal kepada Allah, Rabb kami). Mungkin saja Sufyan mengatakan, \"Alallāhi tawakkalnā\" (Kepada Allah kami bertawakal).\"",
+    "attribution": "Diriwayatkan oleh Tirmiżi - Diriwayatkan oleh Ahmad",
+    "grade": "Hadis sahih"
+   },
+   "en": {
+    "title": "How can I feel pleasure when the one (angel) in charge of the Trumpet is holding it to his lips and his forehead is leaning forward, waiting to be given permission to blow?",
+    "hadeeth": "Abu Sa‘īd al-Khudri (may Allah be pleased with him) reported that the Messenger of Allah (may Allah’s peace and blessings be upon him) said: \"How can I feel pleasure when the one (angel) in charge of the Trumpet is holding it to his lips and his forehead is leaning forward, waiting to be given permission to blow?\" The Muslims said: \"So, what should we say, O Messenger of Allah?\" He said: \"Say: Allah is sufficient for us, and He is the best Disposer of affairs. We relied upon Allah, our Lord.\" Sufyān, one of the narrators of this Hadīth, might have added this statement: \"We relied upon Allah.\"",
+    "attribution": "Narrated by At-Termedhy - Narrated by Ahmad",
+    "grade": "Authentic hadith"
+   },
+   "fetched": "2026-12-26"
+  },
+  "10905": {
+   "ar": {
+    "title": "كان رسول الله صلى الله عليه وسلم إذا قام من الليل كبر، ثم يقول: سبحانك اللهم وبحمدك وتبارك اسمك، وتعالى جدك، ولا إله غيرك",
+    "hadeeth": "عن أبي سعيد الخُدْرِي رضي الله عنه قال: كان رسول الله صلى الله عليه وسلم إذا قام من الليل كَبَّر، ثم يقول: «سُبْحَانك اللَّهم وبحَمْدِك وتبارك اسْمُك، وتعالى جَدُّك، ولا إله غَيْرك»، ثم يقول: «لا إله إلا الله» ثلاثا، ثم يقول: «الله أكبر كبيرا» ثلاثا، «أعُوذُ بالله السَّميع العليم من الشَّيطان الرَّجيم من هَمْزِه، ونَفْخِه، ونَفْثِه»، ثم يقرأ.",
+    "attribution": "رواه أبو داود وابن ماجه والنسائي وأحمد",
+    "grade": "صحيح",
+    "reference": "صحيح مسلم، تأليف: مسلم بن الحجاج النيسابوري، تحقيق: محمد فؤاد عبد الباقي الناشر: دار إحياء التراث العربي - بيروت.\nالفتاوى الكبرى لابن تيمية، تأليف: أحمد بن عبد الحليم بن عبد السلام ابن تيمية، الناشر: دار الكتب العلمية الطبعة: الأولى، 1408هـ - 1987م.\nمجموع الفتاوى، تأليف: أحمد بن عبد الحليم بن تيمية الحراني، تحقيق: عبد الرحمن بن محمد بن قاسم، الناشر: مجمع الملك فهد لطباعة المصحف الشريف، المدينة النبوية، المملكة العربية السعودية.\nشرح الطيبي على مشكاة المصابيح، تأليف: شرف الدين الحسين بن عبد الله الطيبي، تحقيق: د. عبد الحميد هنداوي، الناشر: مكتبة نزار مصطفى الباز - مكة المكرمة - الرياض - الطبعة: الأولى، 1417 هـ - 1997م.\nمرقاة المفاتيح شرح مشكاة المصابيح، تأليف: علي بن سلطان القاري، الناشر: دار الفكر، الطبعة: الأولى، 1422هـ.\nتوضيح الأحكام مِن بلوغ المرام، تأليف: عبد الله بن عبد الرحمن بن صالح البسام، الناشر: مكتبة الأسدي، مكة المكرّمة الطبعة: الخامِسَة، 1423 هـ - 2003 م.\nتسهيل الإلمام بفقه الأحاديث من بلوغ المرام، تأليف: صالح بن فوزان بن عبد الله الفوزان، الطبعة: الأولى، 1427هـ 2006 م.\nفتح ذي الجلال والإكرام، شرح بلوغ المرام، تأليف: محمد بن صالح بن محمد العثيمين، الناشر: المكتبة الإسلامية، تحقيق: صبحي بن محمد رمضان، وأُم إسراء بنت عرفة.\nمشكاة المصابيح، للتبريزي. تحقيق الألباني، الناشر: المكتب الإسلامي - بيروت، الطبعة : الثالثة - 1405 – 1985.\nسنن أبي داود، للإمام أبي داود تحقيق: محمد محيي الدين عبد الحميد، الناشر: المكتبة العصرية، صيدا - بيروت.\nمطالع الأنوار على صحاح الآثار، لابن قرقول، تحقيق: دار الفلاح للبحث العلمي وتحقيق التراث، الناشر: وزارة الأوقاف والشؤون الإسلامية - دولة قطر، الطبعة: الأولى، 1433هـ - 2012 م."
+   },
+   "id": {
+    "title": "Rasulullah -ṣallallāhu 'alaihi wa sallam- apabila berdiri salat di malam hari beliau bertakbir, lalu mengucapkan, \"Subḥānakallāhumma wa biḥamdika, wa tabāraka ismuka, wa ta'ālā jadduka, wa lā ilāha gairuka (Maha Suci Engkau ya Allah dan dengan memuji-Mu, Maha berkah nama-Mu, Maha tinggi kemuliaan-Mu, dan tidak ada Ilah selain Engkau).\"",
+    "hadeeth": "Dari Abu Sa'īd Al-Khudri -raḍiyallāhu 'anhu- ia berkata, \"Rasulullah -ṣallallāhu 'alaihi wa sallam- apabila berdiri salat di malam hari beliau bertakbir, lalu mengucapkan, \"Subḥānakallāhumma wa biḥamdika, wa tabāraka ismuka, wa ta'ālā jadduka, wa lā ilāha gairuka (Maha Suci Engkau ya Allah dan dengan memuji-Mu, Maha berkah nama-Mu, Maha tinggi kemuliaan-Mu, dan tidak ada Ilah selain Engkau).\" Kemudian beliau mengucapkan, \"Lā ilāha ilallāh (tiada Ilah selain Allah).\" 3 kali. Kemudian mengucapkan, \"Allāhu Akbar (Allah Maha besar).\" 3 kali. \"A'ūżu billāhi as-samī'i al-'alīm min asy-syaithāni ar-rajīm min hamżihi wa nafkhihi wa nafaṡihi (Aku berlindung kepada Allah yang Maha mendengar lagi Maha mengetahui dari setan yang terkutuk, dari umpatannya, tiupannya dan hembusannya).\" Selanjutnya beliau membaca (Al-Qur`ān).",
+    "attribution": "Diriwayatkan oleh Ibnu Mājah - Diriwayatkan oleh Nasā`i - Diriwayatkan oleh Abu Daud - Diriwayatkan oleh Ahmad",
+    "grade": "Hadis sahih"
+   },
+   "en": {
+    "title": "When the Messenger of Allah (may Allah's peace and blessings be upon him) got up to pray at night, he would make Takbīr and then say: Glory be to You, O Allah, and praise. Blessed is Your name, exalted is Your greatness, and there is nothing worthy of worship but You",
+    "hadeeth": "Abu Sa‘īd al-Khudri (may Allah be pleased with him) reported: When the Messenger of Allah (may Allah's peace and blessings be upon him) got up to pray at night, he would make Takbīr and then say: \"Glory be to You, O Allah, and praise. Blessed is Your name, exalted is Your greatness, and there is nothing worthy of worship but You,\" three times. Thereafter, he would say: \"Allah is the absolute Greatest,\" three times, and: \"I seek refuge in Allah, the All-Hearing and All-Knowing, from the accursed Devil, from his evil suggestions, blowing, and spitting.\" After that, he would recite.",
+    "attribution": "Narrated by Ibn Majah - An-Nasaa’i - Narrated by Abu Daoud - Narrated by Ahmad",
+    "grade": "Authentic hadith"
+   },
+   "fetched": "2026-12-26"
+  },
   "10969": {
    "ar": {
     "title": "حج النبي صلى الله عليه وسلم على رحلٍ رثٍّ، وقطيفة تساوي أربعة دراهم أو لا تساوي، ثم قال: «اللهم حجة لا رياء فيها، ولا سمعة»",

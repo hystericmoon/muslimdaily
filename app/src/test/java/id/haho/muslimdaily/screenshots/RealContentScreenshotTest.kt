@@ -83,6 +83,20 @@ class RealContentScreenshotTest {
         )
     }
 
+    /** A dua from al-Qahtani's dua book: Indonesian only, with the note a reader of English gets. */
+    @Test
+    @Config(qualifiers = "en-w400dp-h900dp-xhdpi")
+    fun noEnglishAtTheSource() = captureVariants("459-dua-no-english") {
+        val d = dua("qahtani_094")
+        DuaDetailContent(
+            DuaDetailState(
+                d, event(d.event),
+                ReadingPrefs(id.haho.muslimdaily.data.settings.TranslationMode.ENGLISH, transliteration = true), PlaybackState(),
+            ),
+            DuaDetailActions(),
+        )
+    }
+
     private fun sources(name: String, id: String) = captureVariants(name) {
         GlassCard(Modifier.padding(16.dp), shape = MaterialTheme.shapes.extraLarge) {
             SourceDetails(dua(id), Modifier.padding(24.dp))

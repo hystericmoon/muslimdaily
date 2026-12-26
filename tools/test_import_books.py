@@ -41,6 +41,8 @@ class ImportBooksTest(unittest.TestCase):
 
     def test_a_book_of_another_size_is_reported(self):
         sizes = {b["url"]: b["bytes"] for b in self.snapshot["books"].values()}
+        dua_book = json.loads(check_sources.DUA_BOOK.read_text("utf-8"))["books"]["dua"]
+        sizes[dua_book["url"]] = dua_book["bytes"]
         self.assertEqual(check_sources.check_books(sizes.get), [])
         self.assertEqual(len(check_sources.check_books(lambda url: 1)), len(sizes))
 

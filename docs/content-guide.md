@@ -51,7 +51,7 @@ incomplete it prints the problem and writes nothing. App builds run the same gat
 | `audio_range` | no | Start-end seconds of the dua in the audio file, e.g. `3.20-9.80`, when the recording also reads the context. Playback and memorisation cover only this part; the file is not edited. Segments must lie inside it. |
 | `kind` | no | `hadith` for an entry with nothing to recite (a virtue hadith, an instruction): the app shows it as a reading card, without counter, memorisation or routines. Blank for a dua. Set by `tools/clean_entries.py`. |
 | `footnote` | no | Another wording the book gives as a note (the evening form of a morning dhikr), cut verbatim from `arabic_full`; shown under the dua as "Catatan kitab". |
-| `translation_id_from`, `translation_en_from` | no | Where the translation was taken from when it is not the entry's own: `row:<id>` (the same Arabic translated elsewhere in the same book) or `hadeethenc:<id>` (a hadith in the HadeethEnc snapshot), checked as words of that source in order; or, for the Indonesian only, `islamhouse:<no>` (the book's entry no. N in IslamHouse's Indonesian PDF, Mahrus Ali's translation, 2010; snapshot `content/source/import/islamhouse_hisn_id.json` by `tools/hisnul_muslim/fetch_islamhouse_id.py chapter:entry`), which must be the row's own Hisnul Muslim number and cut verbatim; the build adds the translator and edition to the reference, as IslamHouse's licence asks. Used for eating_08 and eating_09 (owner, 3 Nov 2026). `none` for the Indonesian means no source has it: the row has only English, which the app shows. |
+| `translation_id_from`, `translation_en_from` | no | Where the translation was taken from when it is not the entry's own: `row:<id>` (the same Arabic translated elsewhere in the same book) or `hadeethenc:<id>` (a hadith in the HadeethEnc snapshot), checked as words of that source in order; or, for the Indonesian only, `islamhouse:<no>` (the book's entry no. N in IslamHouse's Indonesian PDF, Mahrus Ali's translation, 2010; snapshot `content/source/import/islamhouse_hisn_id.json` by `tools/hisnul_muslim/fetch_islamhouse_id.py chapter:entry`), which must be the row's own Hisnul Muslim number and cut verbatim; the build adds the translator and edition to the reference, as IslamHouse's licence asks. Used for eating_08 and eating_09 (owner, 3 Nov 2026). `islamhouse2026:<no>` is the same for IslamHouse's 2026 edition (snapshot `islamhouse_hisn_id_2026.json` by `fetch_islamhouse_2026.py`), used for salam_04, tasbih_03 and tasbih_06 (owner, 26 Dec 2026). `none` for the Indonesian means no source has it: the row has only English, which the app shows. |
 
 ### Event codes
 
@@ -101,6 +101,9 @@ from the product spec. Evidence columns are still empty.
   matching MP3 from hisnmuslim.com, transcodes it to `content/audio/hisn_NNN.opus` without editing,
   and fills `audio_file`. A new row has no phrase segments, so nothing is highlighted until the helpers
   below set them.
+* Qur'an rows use Sheikh Maher al-Muaiqly's recitation (King Fahd Complex). `quran_01` to `quran_31` came
+  from the Complex's per-ayah files (`tools/quran_duas/fetch_audio.py`), which are no longer online;
+  `quran_32` to `quran_46` are cut from the same recording as whole surahs (`cut_audio.py`).
 * Duas without `audio_file` simply have no player.
 
 ### Phrase segments helper
@@ -206,6 +209,16 @@ them from the books' PDFs and the hadith collections into
 Its header explains how the takbir got its vowel marks and which scan misreadings are corrected.
 The takbir is Ibn Mas'ud's, not a hadith of the Prophet ﷺ: the source line on every card says so,
 and a test keeps it.
+
+## Imported content: al-Qahtani's dua book (26 Dec 2026)
+
+`qahtani_NNN` rows (NNN is the book's number) come from "Ad-Du'a min al-Kitab was-Sunnah" by the
+author of Hisnul Muslim. `tools/islamhouse/import_dua_book.py` cuts the Indonesian from IslamHouse's
+PDF and the Arabic from the digital edition of the same book, because the PDF's Arabic text layer is
+broken; every dua was compared with the printed page. The snapshot is
+`content/source/import/dua_book.json`. The grade is the one in the book's footnote. 22 of the 32
+candidates passed; the reasons for the other 10 are in `LEFT_OUT`. There is no English edition, so
+an English reader gets the Indonesian.
 
 ## Only what the reader says (31 Oct 2026)
 

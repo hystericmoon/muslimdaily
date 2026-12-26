@@ -9,8 +9,9 @@ reuse only:
   * Translations: QuranEnc.com, "no modification, addition, or deletion", publisher, source and
     version credited. Indonesian: Kemenag RI (indonesian_affairs); English: Saheeh International
     (english_saheeh). Footnotes are kept, after the translation.
-Quran text needs no grading. Rows are written as `quran_NN`; existing quran_ rows are replaced,
-everything else in the CSV is left as it is. Downloads are cached in build/quran/.
+Quran text needs no grading. Rows are written as `quran_NN`, numbered by their place in DUAS, so new
+ones go last. A row that already holds the same words is kept as it is (its audio and moved notes
+stay); everything else in the CSV is left as it is. Downloads are cached in build/quran/.
 """
 import csv
 import io
@@ -29,9 +30,9 @@ ID_KEY, ID_VERSION, ID_NAME = "indonesian_affairs", "1.0.1", "Kementerian Agama 
 EN_KEY, EN_NAME = "english_saheeh", "Saheeh International"
 
 SURAH = {
-    2: "Al-Baqarah", 3: "Ali 'Imran", 7: "Al-A'raf", 14: "Ibrahim", 17: "Al-Isra'", 18: "Al-Kahf",
+    2: "Al-Baqarah", 3: "Ali 'Imran", 5: "Al-Ma'idah", 7: "Al-A'raf", 9: "At-Taubah", 10: "Yunus", 11: "Hud", 12: "Yusuf", 14: "Ibrahim", 17: "Al-Isra'", 18: "Al-Kahf",
     20: "Taha", 21: "Al-Anbiya'", 23: "Al-Mu'minun", 25: "Al-Furqan", 26: "Asy-Syu'ara'",
-    27: "An-Naml", 28: "Al-Qasas", 37: "As-Saffat", 46: "Al-Ahqaf", 59: "Al-Hasyr",
+    27: "An-Naml", 28: "Al-Qasas", 29: "Al-'Ankabut", 37: "As-Saffat", 46: "Al-Ahqaf", 59: "Al-Hasyr",
     60: "Al-Mumtahanah", 66: "At-Tahrim", 71: "Nuh",
 }
 
@@ -68,6 +69,24 @@ DUAS = [
     ("quran_family", 37, 100, 100),       # Ibrahim
     ("quran_family", 27, 19, 19),         # Sulaiman
     ("quran_family", 46, 15, 15),
+    # Added 26 Dec 2026 (owner's yes), found by comparing the first 50 numbers of al-Qahtani's
+    # "ad-Du'a' minal-Kitab was-Sunnah" with the list above. New ones go last: ids are numbered in
+    # this order and what the reader saved is kept by id.
+    ("quran_forgiveness", 7, 155, 156),   # Musa
+    ("quran_forgiveness", 11, 47, 47),    # Nuh
+    ("quran_forgiveness", 23, 109, 109),
+    ("quran_goodness", 3, 53, 53),        # the disciples of 'Isa
+    ("quran_goodness", 5, 83, 83),
+    ("quran_goodness", 12, 101, 101),     # Yusuf
+    ("quran_goodness", 26, 87, 89),       # Ibrahim
+    ("quran_ease", 7, 47, 47),
+    ("quran_ease", 9, 129, 129),
+    ("quran_ease", 10, 85, 86),           # the people of Musa
+    ("quran_ease", 28, 21, 21),           # Musa
+    ("quran_ease", 28, 22, 22),           # Musa
+    ("quran_ease", 29, 30, 30),           # Lut
+    ("quran_ease", 60, 4, 4),             # Ibrahim
+    ("quran_family", 14, 35, 35),         # Ibrahim
 ]
 
 
@@ -116,11 +135,21 @@ def arabic_digits(n: int) -> str:
     return str(n).translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
 
 
+def keep(new: dict, old: dict | None) -> dict:
+    """[old] when it holds the same words: audio, phrase marks and moved notes were added since."""
+    def words(r: dict) -> list[str]:
+        ar = r["arabic"].replace("|", "")
+        return [r["event"], r["source_1_no"], "".join(ar.split())]
+    return old if old and words(new) == words(old) else new
+
+
 def main():
     verses = tanzil()
     raw = CSV_PATH.read_text("utf-8")
-    rows = [r for r in csv.DictReader(io.StringIO(raw)) if not r["id"].startswith("quran_")]
     fields = list(csv.DictReader(io.StringIO(raw)).fieldnames)
+    old = list(csv.DictReader(io.StringIO(raw)))
+    before = {r["id"]: r for r in old if r["id"].startswith("quran_")}
+    new = {}
     order = {}
     for i, (event, sura, first, last) in enumerate(DUAS, start=1):
         ayat = range(first, last + 1)
@@ -146,7 +175,9 @@ def main():
                           f"via QuranEnc.com ({ID_KEY} v{ID_VERSION}); English: {EN_NAME} via QuranEnc.com."),
             "notes": f"QS {sura}:{span}. Ayat utuh, tanpa dipotong (syarat lisensi Tanzil dan QuranEnc).",
         })
-        rows.append(r)
+        new[r["id"]] = keep(r, before.get(r["id"]))
+    rows = [new.get(r["id"], r) for r in old if r["id"] in new or r["id"] not in before]
+    rows += [r for rid, r in new.items() if rid not in before]
     out = io.StringIO()
     w = csv.DictWriter(out, fieldnames=fields, lineterminator="\r\n" if "\r\n" in raw else "\n")
     w.writeheader()

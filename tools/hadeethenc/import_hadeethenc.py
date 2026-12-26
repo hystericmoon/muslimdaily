@@ -94,6 +94,9 @@ SELECTED = [
      ("O Allah, make the distance", "easy for him."), [("At-Tirmidzi", "3445")]),
     (6113, "illness", 0, ("", ""), ("Dengan nama Allah", "Tuhan kita."),
      ("In the name of Allah", "our Lord."), [("Muslim", "2194"), ("Al-Bukhari", "5745")]),
+    # Trust in Allah (owner's yes of 26 Dec 2026).
+    (10545, "sunnah_heart", 1, ("قولوا", ""), ("Cukuplah Allah bagi kami", "Rabb kami"),
+     ("Allah is sufficient for us", "Allah, our Lord."), [("At-Tirmidzi", "3243"), ("Ahmad", "")]),
 ]
 
 # Occasions outside the category `sunnah`: (category, the last order its other rows use).
@@ -111,6 +114,7 @@ EXCLUDED = {
     6332: "The Indonesian of the narration has a misprint and mistranslates a phrase; the dua itself is fine.",
     10969: "The Indonesian and the English say different things.",
     5976: "The same meaning as the two wind duas from Hisnul Muslim.",
+    10905: "The English narration leaves out 'la ilaha illallah' and moves 'three times' to another phrase.",
     5914: "Close to debt_02 from Hisnul Muslim; 5878 is imported for the refuge from weakness and laziness.",
 }
 

@@ -199,6 +199,8 @@ def render(word: list[Token], at_pause: bool, joined: bool) -> str:
     sk = skeleton(word)
     for pattern, offset in LONG_IN.items():
         for m in re.finditer(re.escape(pattern), sk):
+            if pattern == "رحمن" and (m.end() < len(sk) or sk[:m.start()][-1:] in ("ت", "ي", "ن")):
+                continue  # the verb with -nī (تَرْحَمَنِي), not the name ar-Rahman
             long_at.add(m.start() + offset)
 
     out: list[str] = []
@@ -239,8 +241,8 @@ def render(word: list[Token], at_pause: bool, joined: bool) -> str:
                 and (word[i + 1].has(SUKUN) or not word[i + 1].vowel) and not t.marks):
             i += 1
             continue
-        # ى reads ā (or ī after a kasra); with a shadda it is the consonant y.
-        if t.letter == "ى" and not t.has(SHADDA):
+        # ى reads ā (or ī after a kasra); with a shadda or a vowel (إِيَّـٰىَ) it is the consonant y.
+        if t.letter == "ى" and not t.has(SHADDA) and t.vowel in ("", "an"):
             before = out[-1] if out else ""
             if before.endswith("i") and not t.has(DAGGER_ALIF):
                 out[-1] = before[:-1] + "ī"
@@ -307,7 +309,7 @@ def render(word: list[Token], at_pause: bool, joined: bool) -> str:
         # Hamza: an apostrophe inside a word, nothing at its start; after a one-letter prefix
         # (wa-, fa-, bi-) the hamza starts a new word in Latin.
         if t.letter in HAMZAS:
-            v = t.vowel or ("i" if t.letter == "إ" else "a" if t.letter == "أ" else "")
+            v = t.vowel or ("" if t.has(SUKUN) and i else "i" if t.letter == "إ" else "a" if t.letter == "أ" else "")
             if t.has(DAGGER_ALIF) or t.has(MADDAH):
                 v = "ā"
             if last and at_pause and v in ("a", "i", "u", "an", "in", "un"):

@@ -45,7 +45,9 @@ BASELINE = ROOT / "tools" / "sources_baseline.json"
 CSV_PATH = ROOT / "content" / "source" / "duas.csv"
 HADEETHENC = [ROOT / "content" / "source" / "import" / f for f in ("hadeethenc.json", "hadeethenc_ramadan.json")]
 BOOKS = ROOT / "content" / "source" / "import" / "ramadan_books.json"
+DUA_BOOK = BOOKS.with_name("dua_book.json")
 ISLAMHOUSE_ID = ROOT / "content" / "source" / "import" / "islamhouse_hisn_id.json"
+ISLAMHOUSE_ID_2026 = ISLAMHOUSE_ID.with_name("islamhouse_hisn_id_2026.json")
 EN_PDF = "https://d1.islamhouse.com/data/en/ih_books/single/en-fortress-of-the-muslim.pdf"
 HISN_NO = re.compile(r"Hisnul Muslim no\. (\d+)")
 
@@ -94,11 +96,13 @@ def compare(old: dict, new: dict) -> list[str]:
 
 
 def check_islamhouse_id() -> list[str]:
-    snap = json.loads(ISLAMHOUSE_ID.read_text(encoding="utf-8"))
-    if pdf_sha256(snap["source"]) != snap["sha256"]:
-        return [f"IslamHouse Indonesian PDF changed: {snap['source']} "
-                "(re-run tools/hisnul_muslim/fetch_islamhouse_id.py and review the diff)"]
-    return []
+    out = []
+    for path, tool in ((ISLAMHOUSE_ID, "fetch_islamhouse_id.py"), (ISLAMHOUSE_ID_2026, "fetch_islamhouse_2026.py")):
+        snap = json.loads(path.read_text(encoding="utf-8"))
+        if pdf_sha256(snap["source"]) != snap["sha256"]:
+            out.append(f"IslamHouse Indonesian PDF changed: {snap['source']} "
+                       f"(re-run tools/hisnul_muslim/{tool} and review the diff)")
+    return out
 
 
 def remote_size(url: str) -> int:
@@ -108,9 +112,9 @@ def remote_size(url: str) -> int:
 
 
 def check_books(size=remote_size) -> list[str]:
-    books = json.loads(BOOKS.read_text(encoding="utf-8"))["books"].values()
-    return [f"IslamHouse book changed: {b['url']} (re-run tools/islamhouse/import_books.py --fetch and review the diff)"
-            for b in books if size(b["url"]) != b["bytes"]]
+    return [f"IslamHouse book changed: {b['url']} (re-run tools/islamhouse/{tool} --fetch and review the diff)"
+            for path, tool in ((BOOKS, "import_books.py"), (DUA_BOOK, "import_dua_book.py"))
+            for b in json.loads(path.read_text(encoding="utf-8"))["books"].values() if size(b["url"]) != b["bytes"]]
 
 
 def check_hadeethenc() -> list[str]:

@@ -92,6 +92,20 @@ class BuildContentTest(unittest.TestCase):
         self.assertEqual(entry["translations_from"], {"id": "islamhouse:7"})
         self.assertTrue(entry["reference"].endswith(bc.ISLAMHOUSE_NOTE))
 
+    def test_indonesian_from_the_2026_edition_is_checked_and_credited(self):
+        snapshot = self.tmp / "islamhouse_hisn_id_2026.json"
+        snapshot.write_text(json.dumps({"entries": {"7": {"page": 3, "text": "teks uji edisi baru."}}}), encoding="utf-8")
+        old, bc.ISLAMHOUSE_ID_2026 = bc.ISLAMHOUSE_ID_2026, snapshot
+        try:
+            report = self.run_build_islamhouse(translation_id="teks uji edisi baru.", translation_id_from="islamhouse2026:7")
+            self.assertTrue(report.ok, report.errors)
+            entry = json.loads((self.tmp / "duas.json").read_text(encoding="utf-8"))["duas"][0]
+            self.assertTrue(entry["reference"].endswith(bc.ISLAMHOUSE_NOTES["islamhouse2026"]))
+            report = self.run_build_islamhouse(translation_id_from="islamhouse2026:7")
+            self.assertTrue(any("verbatim" in e for e in report.errors), report.errors)
+        finally:
+            bc.ISLAMHOUSE_ID_2026 = old
+
     def test_indonesian_from_islamhouse_must_be_verbatim(self):
         report = self.run_build_islamhouse(translation_id="teks uji dua.")
         self.assertFalse(report.ok)

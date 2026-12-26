@@ -96,6 +96,18 @@ class TransliterateTest(unittest.TestCase):
         self.check("رَضِيتُ بِاللَّهِ رَبَّاً", "Radhītu billāhi rabbā")
         self.check("حَنِيفاً مُسْلِماً", "Hanīfan muslimā")
 
+    def test_hamza_with_sukun_has_no_vowel(self):
+        self.check("لَا تَأْخُذُهُ سِنَةٌ", "Lā ta'khudzuhu sinah")
+        self.check("مِن تَأْوِيلِ", "Min ta'wīl")
+
+    def test_alif_maqsura_with_a_vowel_is_a_consonant(self):
+        self.check("مِّن قَبْلُ وَإِيَّـٰىَ أَنتَ", "Min qablu wa iyyāya ant")
+        self.check("حَسْبِىَ ٱللَّهُ", "Hasbiyallāh")
+
+    def test_the_verb_rahima_is_not_the_name_ar_rahman(self):
+        self.check("وَتَرْحَمَنِي", "Watarhamanī")
+        self.check("بِرَحْمَنِ", "Birahmān")
+
 
 if __name__ == "__main__":
     unittest.main()
