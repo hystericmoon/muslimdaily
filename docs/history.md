@@ -5,9 +5,20 @@ items and facts that took time to find. Moved here verbatim on 3 Nov 2026 to kee
 short. Read a section when a task touches it (search by row id, PR number or tool name);
 don't read it end to end at session start. Newest first within each section.
 
+## New duas imported, 26 Dec 2026
+
+Owner chose the full set from the options page. 38 new recitable entries (298 to 336), 3 translations filled.
+
+- **Qur'an**: quran_32 to quran_46, with audio. **HadeethEnc**: sunnah_20 (10545); 10905 left out (reason in the importer). **Al-Qahtani's book**: 22 rows `qahtani_NNN` (8 heart, 8 goodness, 6 refuge), 10 left out (reasons in `LEFT_OUT`, `tools/islamhouse/import_dua_book.py`). **Indonesian filled**: salam_04, tasbih_03, tasbih_06 (`islamhouse2026:<no>`).
+- Every book dua was compared by eye with the printed page (its Arabic text layer is broken; the digital edition differs in a few vowels: `SCAN`). 109 and 111 use Sunan an-Nasa'i, the book misprints a vowel there.
+- **Audio**: the Complex's per-ayah zip is gone (404, site rebuilt). Same recording as whole surahs: `https://download.quranicaudio.com/quran/maher_almu3aiqly/year1440/NNN.mp3` (correlation 0.82 to 0.96 with our clips; everyayah's "MaherAlMuaiqly128kbps" is another recording). That site says "personal use, not commercial"; the recording's own terms are the Complex's (free in apps). Verse timings from quran.com do not fit: the times in `tools/quran_duas/cut_audio.py` come from the Qur'an speech model, and every phrase of 14 clips was heard back as exactly its words. quran_45 repeats words after each breath, so no phrases.
+- Whisper on CPU: call `model.generate(..., use_cache=True, num_beams=1)` directly (this model's config has the cache off): about 2 s a clip instead of minutes.
+- **Latin rules corrected** (`tools/transliterate.py`): hamza with sukun has no vowel (ta'khudzuhu, was ta'akhudzuhu), a vowelled alif maqsura is a consonant (hasbiyallah, was hasbillah), the verb "tarhamani" is short. 13 existing rows changed: sleep_02, sleep_13, tashahhud_05, morning_01, morning_10, evening_01, evening_10, distress_01, distress_04, quran_08, quran_22, ramadan_4527, eid_02. No Latin for qahtani_081, qahtani_097, sunnah_20: not fully vowelled at the source.
+- A reader of English sees "The source has no English translation." above the Indonesian on the dua page (`dua_no_english`).
+
 ## Dua sources research, 26 Dec 2026
 
-Owner asked for more sahih duas. Options page (private): https://claude.ai/artifact/5KnWtEUSgLh7f4o5ys8k2h. Nothing imported yet.
+Owner asked for more sahih duas. Options page (private): https://claude.ai/artifact/5KnWtEUSgLh7f4o5ys8k2h. Imported the same day: section above.
 
 - **Al-Qahtani, "Ad-Du'a min al-Kitab was-Sunnah"** (author of Hisnul Muslim; publisher risala.prh.gov.sa): Indonesian https://islamhouse.com/id/books/2842520, Arabic https://islamhouse.com/ar/books/2842390. 149 numbered duas with source and grade: 71 already in the app, 15 new from the Qur'an, 32 new from the Sunnah, 31 left out. No English edition or audio found. `pdftotext` breaks the Arabic: the same book as clean text for matching only is at `https://backend.ketabonline.com/api/v2/books/3879/pages/<1-69>`.
 - New Sunnah items by book number (first check only; the four row checks still to do): 55 56 63 75 79 81 82 89 90 91 93 94 95 96 97 101 109 111 115 117 119 122 124 125 130 132 135 136 137 138 139 145. 89 and 137 are graded by the Musnad editors, not Al-Albani; 119 and 136 "good chain". 55 is the long form of sunnah_15.

@@ -13,6 +13,9 @@ directory with HTTP range requests and fetches just the ayat it needs (cached in
 build/quran_audio/). Each row is one or more whole ayat (see import_quran_duas.py): their files
 are joined in order, without trimming or editing, and transcoded to mono Opus (speech-tuned,
 ~32 kbps) as content/audio/quran_NN.opus. Rows whose `audio_file` is already set are left alone.
+
+The zip is gone since the Complex rebuilt its site (checked 26 Dec 2026): newer rows get theirs from
+cut_audio.py, which has the same recording.
 """
 import argparse
 import csv

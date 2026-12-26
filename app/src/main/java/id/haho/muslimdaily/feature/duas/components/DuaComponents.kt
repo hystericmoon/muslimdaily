@@ -142,6 +142,14 @@ fun DuaTranslations(
             )
         }
         val (showId, showEn) = shownTranslations(dua.translationId, dua.translationEn, prefs.translation)
+        // The reader chose English and gets the Indonesian: say why. Not in lists, where the preview is short.
+        if (showId && !showEn && prefs.translation == TranslationMode.ENGLISH && maxLines == Int.MAX_VALUE) {
+            Text(
+                stringResource(R.string.dua_no_english),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         if (showId) {
             // Tagged as Indonesian so TalkBack keeps the Indonesian voice in the English UI.
             WordClampedText(
