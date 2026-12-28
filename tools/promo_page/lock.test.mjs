@@ -7,13 +7,13 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import * as api from '../../site3d/api/promo.mjs'
 
-const dir = mkdtempSync(join(tmpdir(), 'promo-')), key = randomBytes(32), ME = 'me@example.com', U = 'https://adwam.hahostudio.id/promo'
+const dir = mkdtempSync(join(tmpdir(), 'promo-')), key = randomBytes(32), ME = 'me@example.com', CLIENT = '1-a.apps.googleusercontent.com', U = 'https://adwam.hahostudio.id/promo'
 mkdirSync(join(dir, 'promo-locked')); process.chdir(dir); console.error = () => {}
 for (const [n, t] of [['index.html', 'SECRET PAGE'], ['a-1.webp', 'SECRET PICTURE']]) {
   const nonce = randomBytes(12), c = createCipheriv('aes-256-gcm', key, nonce).setAAD(Buffer.from(n)), b = Buffer.concat([c.update(t), c.final()])
   writeFileSync(join(dir, 'promo-locked', n + '.enc'), Buffer.concat([nonce, c.getAuthTag(), b]))
 }
-const env = (o = {}) => Object.assign(process.env, { GOOGLE_CLIENT_ID: 'client', GOOGLE_CLIENT_SECRET: 'secret', PROMO_EMAILS: `${ME}, Other@Example.com`, PROMO_KEY: key.toString('hex') }, o)
+const env = (o = {}) => Object.assign(process.env, { GOOGLE_CLIENT_ID: CLIENT, GOOGLE_CLIENT_SECRET: 'secret', PROMO_EMAILS: `${ME}, Other@Example.com`, PROMO_KEY: key.toString('hex') }, o)
 const get = (cookie, path = '') => api.GET(new Request(U + path, { headers: cookie ? { cookie } : {} }))
 const cookieOf = (r, name) => r.headers.getSetCookie().find(c => c.startsWith(name + '='))?.split(';')[0]
 const isGate = async r => { const t = await r.text(); assert.match(t, /Continue with Google/); assert.doesNotMatch(t, /SECRET/); return t }
@@ -25,7 +25,7 @@ async function signIn(claims = {}, use = {}) {
   globalThis.fetch = async (url, o) => {
     asked = { url, ...Object.fromEntries(o.body) }
     if (use.refused) return Response.json({ error: 'invalid_client' }, { status: 401 })
-    const body = { iss: 'https://accounts.google.com', aud: 'client', exp: Date.now() / 1000 + 3600, nonce: to.searchParams.get('nonce'), email: ME, email_verified: true, ...claims }
+    const body = { iss: 'https://accounts.google.com', aud: CLIENT, exp: Date.now() / 1000 + 3600, nonce: to.searchParams.get('nonce'), email: ME, email_verified: true, ...claims }
     return Response.json({ id_token: `x.${Buffer.from(JSON.stringify(body)).toString('base64url')}.x` })
   }
   const back = new URLSearchParams(use.query ?? { code: 'abc', state: to.searchParams.get('state') })
@@ -78,4 +78,13 @@ test('off the list means out, and so does signing out', async () => {
 })
 test('closed until every setting is there', async () => {
   for (const n of ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'PROMO_EMAILS', 'PROMO_KEY']) for (const p of ['', '/login', '/callback', '?file=a-1.webp']) { env({ [n]: '' }); assert.equal((await get('', p)).status, 503) }
+})
+test('it names the setting that is wrong, never its value', async () => {
+  const says = async o => { env(o); return (await (await get()).text()).match(/<li>.*?<\/li>/g).join() }
+  assert.equal(await says({ PROMO_KEY: '' }), '<li>PROMO_KEY is missing</li>')
+  for (const [n, v] of [['PROMO_KEY', 'hunter2'], ['PROMO_EMAILS', 'hunter2'], ['GOOGLE_CLIENT_ID', 'hunter2']]) { const t = await says({ [n]: v }); assert.match(t, new RegExp(`^<li>${n} (is not|has no|does not)`)); assert.doesNotMatch(t, /hunter2/) }
+})
+test('quotes, spaces and NAME= around a pasted value are fine', async () => {
+  env({ PROMO_KEY: ` PROMO_KEY="${key.toString('hex').toUpperCase()}"\n`, PROMO_EMAILS: `"${ME}"`, GOOGLE_CLIENT_ID: `GOOGLE_CLIENT_ID=${CLIENT} ` })
+  assert.equal(await (await get(cookieOf((await signIn()).r, 'promo'))).text(), 'SECRET PAGE')
 })

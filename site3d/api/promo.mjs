@@ -9,10 +9,17 @@ const DAYS = 30, BACK = 'https://adwam.hahostudio.id/promo/callback'
 const PRIVATE = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' }
 const mac = (key, text) => createHmac('sha256', key).update(text).digest()
 const hex = (key, text) => mac(key, text).toString('hex')
-function setup() {
-  const get = n => (process.env[n] || '').trim(), key = get('PROMO_KEY'), id = get('GOOGLE_CLIENT_ID'), secret = get('GOOGLE_CLIENT_SECRET')
+function setup() {   // forgiving about how a value was pasted: quotes, spaces and NAME= in front are dropped
+  const get = n => (process.env[n] || '').trim().replace(new RegExp(`^${n}\\s*=\\s*`), '').replace(/^["']|["']$/g, '').trim()
+  const key = get('PROMO_KEY').toLowerCase(), id = get('GOOGLE_CLIENT_ID'), secret = get('GOOGLE_CLIENT_SECRET')
   const emails = get('PROMO_EMAILS').toLowerCase().split(/[\s,;]+/).filter(e => /^[^@]+@[^@]+$/.test(e))
-  return id && secret && emails.length && /^[0-9a-f]{64}$/.test(key) ? { id, secret, emails, key: Buffer.from(key, 'hex') } : null
+  const wrong = Object.entries({
+    GOOGLE_CLIENT_ID: [id, /^[\w.-]+\.apps\.googleusercontent\.com$/.test(id), 'does not end in .apps.googleusercontent.com'],
+    GOOGLE_CLIENT_SECRET: [secret, true],
+    PROMO_EMAILS: [get('PROMO_EMAILS'), emails.length, 'has no email address in it'],
+    PROMO_KEY: [key, /^[0-9a-f]{64}$/.test(key), 'is not the 64 characters from PROMO_KEY.txt'],
+  }).filter(([, [value, ok]]) => !value || !ok).map(([n, [value, , why]]) => `${n} ${value ? why : 'is missing'}`)
+  return { id, secret, emails, wrong, key: Buffer.from(key, 'hex') }
 }
 const same = (s, a, b) => timingSafeEqual(mac(s.key, a), mac(s.key, b))   // equal lengths, so the time tells nothing
 const cookie = (request, name) => (request.headers.get('cookie') || '').split(/;\s*/).find(c => c.startsWith(name + '='))?.slice(name.length + 1) || ''
@@ -45,7 +52,7 @@ const page = (title, body) => `<!DOCTYPE html>
 *{box-sizing:border-box;min-width:0}body{margin:0;min-height:100svh;display:grid;align-content:center;justify-content:center;grid-template-columns:minmax(0,400px);padding:32px 20px;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
 .home{display:inline-flex;align-items:center;min-height:44px;margin-bottom:12px;color:inherit;font-weight:600;text-underline-offset:5px}
 h1{margin:0 0 24px;font-size:clamp(32px,8vw,44px);line-height:1.05;letter-spacing:-.03em}p{margin:0}
-a{color:inherit}p+p,:is(p,div)+.google{margin-top:16px}.who{overflow-wrap:anywhere;font-weight:700}
+a{color:inherit}p+p,:is(p,div)+.google{margin-top:16px}.who,li{overflow-wrap:anywhere;font-weight:700}ul{margin:12px 0 0;padding-left:20px}
 .google{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;padding:8px 20px;border:1px solid light-dark(#747775,#8e918f);border-radius:24px;background:light-dark(#fff,#131314);color:light-dark(#1f1f1f,#e3e3e3);font-weight:600;text-decoration:none}
 .google svg{width:20px;height:20px;flex:none}.google:hover{text-decoration:underline}:focus-visible{outline:3px solid var(--btn);outline-offset:3px}.bad{color:var(--bad);font-weight:600}
 </style></head><body><main><a class="home" href="/">Adwam website</a><h1>Promo downloads</h1>${body}</main></body></html>`
@@ -55,7 +62,8 @@ const safe = t => t.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
 const gate = (problem = '', status = 200) => html(page(problem ? 'Not signed in, Adwam promo downloads' : 'Adwam promo downloads',
   `${problem ? `<div role="alert">${problem}</div>` : '<p>For invited Google accounts.</p>'}<a class="google" href="/promo/login">${G}Continue with Google</a>`), status, problem ? { 'Set-Cookie': keep('promo_try', '', 0) } : {})
 const failed = (text, status = 400) => gate(`<p class="bad">${text}</p>`, status)
-const notReady = () => html(page('Adwam promo downloads', '<p>This page is not set up yet. It needs its settings in Vercel, then a new deployment.</p>'), 503)
+// Says which setting is wrong, never its value; the names are public in this repo.
+const notReady = s => html(page('Adwam promo downloads', `<p>This page is not set up yet. Fix this in Vercel for Production, then redeploy:</p><ul>${s.wrong.map(w => `<li>${w}</li>`).join('')}</ul>`), 503)
 
 function login(s) {   // one random value in a cookie; the state, nonce and PKCE verifier are made from it
   const r = randomBytes(32).toString('hex')
@@ -85,7 +93,7 @@ async function callback(request, s, q) {
 }
 
 export async function GET(request) {
-  const s = setup(); if (!s) return notReady()
+  const s = setup(); if (s.wrong.length) return notReady(s)
   const url = new URL(request.url, BACK), q = url.searchParams, step = q.get('step') || url.pathname.match(/^\/promo\/(login|callback|logout)$/)?.[1]
   if (step === 'login') return login(s)
   if (step === 'callback') return callback(request, s, q)
