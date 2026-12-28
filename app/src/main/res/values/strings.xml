@@ -1145,6 +1145,10 @@
     <string name="whats_new_ok">Oke</string>
     <string name="whats_new_settings">Apa yang baru</string>
     <string name="whats_new_settings_summary">Perubahan di versi ini</string>
+    <string-array name="whats_new_1_44_1">
+        <item>Alamat email kami yang baru: mail@hahostudio.id. Saat Anda mengirim masukan atau laporan dari aplikasi, alamat ini terisi otomatis.</item>
+        <item>Doa yang Anda bagikan kini menyertakan tautan ke situs baru Adwam: adwam.hahostudio.id. Tautan lama tetap bisa dibuka.</item>
+    </string-array>
     <string-array name="whats_new_1_44_0">
         <item>38 doa baru: 15 dari Al-Qur\'an, lengkap dengan audio, dan 23 dari As-Sunnah.</item>
         <item>Tiga doa dan dzikir yang sebelumnya hanya memiliki terjemahan bahasa Inggris kini juga memiliki terjemahan bahasa Indonesia.</item>
