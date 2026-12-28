@@ -7,15 +7,15 @@ work, release details and hard-won facts go to `docs/history.md` (search it by r
 tool when a task touches them; don't read it end to end). Repeated procedures live in project
 skills (`.claude/skills/`): `content-import`, `audio-recut`, `release`, `session-clear`, `motion`.
 
-Last updated: 28 Dec 2026 WIB (1.44.1 shipped; promo and website with the new address, email and Star compass, #527).
+Last updated: 28 Dec 2026 WIB (1.44.1 shipped; promo files in Drive, `/promo` back behind Google sign-in, #533 to #537).
 
 ## In flight
 
 - **3D website**: live at https://adwam.hahostudio.id (every merge to `main` updates it), open to search engines. Security headers (`site3d/vercel.json`), `WebSite` data and the new addresses: #525, checked live 28 Dec. `site/` (github.io) only forwards there: keep it, old posts and shared duas link to it. Its old pictures and fonts are unused and can go. How it works: `tools/site3d/README.md`; more in history, "Website domain and headers, 28 Dec".
 - **1.44.1 is the latest release** (versionCode 93, 28 Dec 2026: new report email and share link), not tried on a phone yet; nor is 1.44.0 (new duas, 26 Dec). Owner's phone check 25 Dec: Doa, widgets, a reminder and the compasses are all good. Earlier: history, "Shipped".
 - **Release check (owner asked, 24 Dec)**: results in history, "Release check, 24 Dec". Open: scrolling and battery on a real phone, a TalkBack pass. Secret scanning and push protection are on (checked 25 Dec); Dependabot alerts on, says the owner (not readable from the cloud). Offered, no answer: Gradle libraries in GitHub's dependency graph (history, 28 Dec).
-- **Promo**: six films, **all posted (owner, 25 Dec)**. Since 28 Dec the files (in Drive, next line) show the Star compass and end on `adwam.hahostudio.id` and `mail@hahostudio.id` (the posted copies keep the old ones). Still old, on purpose or small: "Bagikan sebagai gambar" in the films shows github.io in the card's fine print (it forwards), and the carousel review page has the old slide 8. They, their narration and `tools/promo_film/captions.md` still say "300+": leave that; new posts say "250+" (336 recitable entries in 1.44.0). Nine carousels done, slide 8 with the new address and email. Captions keep "Narasi dibuat dengan suara AI"; re-rendering: the READMEs in `tools/promo_film/` and `tools/promo_carousel/`. All downloads, with post dates: https://claude.ai/artifact/2SPoxWxEimhhFD7uJRVgWr (private; `tools/promo_page/README.md`). `/promo` on the website is back behind Google sign-in (28 Dec; the owner first chose a password, then found it hard to remember). The Drive folder stays private. Google client and the four Vercel values are set (28 Dec); setup in `tools/promo_page/README.md`. The privacy policy covers this sign-in. The owner signed in and downloaded a file (28 Dec); nothing open. Updating the page needs the owner's `PROMO_KEY` file, or a new key.
-- **Promo files are in Google Drive (28 Dec)**: private folder "Adwam Promo" (find it by name; its link stays out of this public repo), owner only, 180 files. The downloads artifact links there and the owner tried it. The owner deleted the public `promo-assets` branch; its links give 404. GitHub still serves the old commits to anyone with a commit code: only GitHub Support can clear them (told the owner). The Notion calendar's media links are dead: offer to point them to the folder.
+- **Promo**: six films (all posted) and nine carousels are done, with the new address, email and Star compass; what stays old on purpose: history, "Moved from handover, 28 Dec". Captions keep "Narasi dibuat dengan suara AI"; new posts say "250+". Downloads, two doors to the same files: https://adwam.hahostudio.id/promo (Google sign-in, tried by the owner 28 Dec) and https://claude.ai/artifact/2SPoxWxEimhhFD7uJRVgWr (private). Nothing open. Changing the page or inviting someone: `tools/promo_page/README.md`; it needs the owner's `PROMO_KEY.txt` (told to keep it), or a new key.
+- **Promo files are in Google Drive**: private folder "Adwam Promo" (find it by name; its link stays out of this public repo), 180 files. Old public copies: only GitHub Support can clear the old commits (told the owner). The Notion calendar's media links are dead: offer to point them to the folder.
 - **Rules that stay**: Ramadan (1 Ramadan is 8 Feb 2027 by the app's calculation; dates are labelled estimates) and the masjid art: history, "Ramadan 1.34.2 to 1.37.0", "Masjid art" and "Moved from handover, 23 Dec". Widgets: "Sekarang" is `TodayStateBuilder`'s `data.current`, never a second rule. minSdk stays 26; do not shrink audio; TalkBack low priority. The assistant checks audio itself. Glass is done (owner); no more tuning unless asked. Next free screenshot number: check `RoutineScreenshotTest`.
 
 ## Next work
@@ -37,7 +37,7 @@ Not to do: the Wear OS app (owner, 31 Oct); an iPhone/iPad version (owner, 22 De
 ## Sessions
 
 - Clearing routine: the `session-clear` skill. CI details (#350): history. `115-whats-new-font200` and `115-whats-new-dark` sometimes record blank (9 KB): restore the old one.
-- Last session: cloud, 18 to 28 Dec (session_01W2ZFMsFLyhveJYKUstp4CY): releases 1.34.2 to 1.44.0, the promo film, the masjid art, the widgets, the 3D website; the carousels; #449 to #525. Older: history, "Sessions (archive)".
+- Last session: cloud, 18 to 28 Dec (session_01W2ZFMsFLyhveJYKUstp4CY): releases 1.34.2 to 1.44.1, promo, masjid art, widgets, the 3D website, `/promo` sign-in; #449 to #537. Older: history, "Sessions (archive)".
 
 ## Session setup (cloud)
 

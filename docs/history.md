@@ -5,6 +5,16 @@ items and facts that took time to find. Moved here verbatim on 3 Nov 2026 to kee
 short. Read a section when a task touches it (search by row id, PR number or tool name);
 don't read it end to end at session start. Newest first within each section.
 
+## Moved from handover, 28 Dec
+
+- **Promo, what stays old on purpose**: the posted films keep the old address and compass. "Bagikan sebagai gambar" in the films
+  shows github.io in the card's fine print (it forwards), and the carousel review page has the old slide 8. Films, narration and
+  `tools/promo_film/captions.md` still say "300+" (336 recitable entries in 1.44.0). Re-rendering: the READMEs in
+  `tools/promo_film/` and `tools/promo_carousel/`.
+- **`/promo` on Vercel, facts**: read bundled files relative to `import.meta.url`, never `process.cwd()`: Vercel starts the function
+  above `site3d`, which gave "Internal Server Error" after sign-in (#535; the test now runs from that layout). A 503 page names the
+  setting that is missing. The policy page had no side margin on phones: `.doc #paper` (#536).
+
 ## Promo with the new address, compass and email, 28 Dec
 
 - Owner asked for the promo to show https://adwam.hahostudio.id, `mail@hahostudio.id` and the new compass. Done: slide 8 of all nine
