@@ -11,6 +11,7 @@ don't read it end to end at session start. Newest first within each section.
   carousels in both languages, slide 5 of the features carousel (Star compass), nine LinkedIn PDFs, captions and alt text, the six
   films (compass scene and end card only, spliced with `tools/promo_film/splice.py`), the website's qibla stop, footer and privacy
   policy, `/promo` and the README. Not changed: "300+" in the films and their narration, copies already posted.
+- **Public `/promo` page removed (28 Dec, owner)**: finished files move to a private Google Drive folder; the private artifact stays. `build.py --site` is gone with it.
 - **Promo downloads page, lightbox (28 Dec)**: pictures open in a pop-up with next, previous and swipe instead of a new page.
 - Splicing: a raw H.264 stream loses the display order of the pictures; use MPEG-TS pieces. Checked by cutting an old film and joining it
   again: same times, picture data and sound.

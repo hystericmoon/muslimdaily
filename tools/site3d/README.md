@@ -50,7 +50,7 @@ steps, what's new, the rest of the features, credits, and the privacy policy on 
 - The four times are Subuh, Siang, Maghrib, Isya. "Siang", not Dzuhur, so it does not read as the five prayers with one missing.
 - Kept from the owner's notes on the film: nothing covers the Arabic, no parts lifted out of a screen, the phone turns
   while the screen wipes. The gold dot keeps to the phone's edge.
-- Search and sharing: `robots.txt`, `sitemap.xml`, canonical links and the share picture `og.jpg` (1200×630, the still opening). `/promo` stays `noindex`. The old github.io page (`site/`) forwards here.
+- Search and sharing: `robots.txt`, `sitemap.xml`, canonical links and the share picture `og.jpg` (1200×630, the still opening). The old github.io page (`site/`) forwards here.
 
 Scripts, run from the repo root (`shots.js`, `check.js` and `try.js` need Playwright):
 
