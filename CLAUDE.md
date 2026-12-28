@@ -97,10 +97,12 @@ If the skill is missing, say so. Religious text stays as sourced and is never re
 
 ## Assets
 
-Standing instruction from the owner (24 Dec 2026): never leave an asset only in the chat. Every finished
-file you send (film, image, carousel, audio, PDF) also goes to GitHub in the same step, with its source:
-media to the orphan branch `promo-assets` (never merged; add it to that branch's README), source to `main`.
-Then give the GitHub link. The repo is public: ask first about anything private or not ready to be seen.
+Standing instruction from the owner (24 Dec 2026, place changed 28 Dec): never leave an asset only in the chat. Every
+finished file you send (film, image, carousel, audio, PDF) also goes to the owner's private Google Drive folder "Adwam Promo"
+in the same step (find it by name with the Drive connector; keep its link out of this public repo), and its source to `main`. Then give the Drive link.
+The Drive connector takes small files only; for a film or a big ZIP, send it in the chat, ask the owner to put it in that
+folder, then check that it arrived. No promo media on public GitHub or the website: `promo-assets` gets no new files.
+The repo is public: ask first about anything private or not ready to be seen.
 Never put media in a GitHub Release (the app reads releases for updates).
 
 ## Token guard
