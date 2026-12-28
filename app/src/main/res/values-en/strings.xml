@@ -1166,6 +1166,10 @@
     <string name="whats_new_ok">OK</string>
     <string name="whats_new_settings">What\'s new</string>
     <string name="whats_new_settings_summary">Changes in this version</string>
+    <string-array name="whats_new_1_44_1">
+        <item>Our new email address: mail@hahostudio.id. It is filled in for you when you send feedback or a report from the app.</item>
+        <item>Duas you share now link to Adwam\'s new website: adwam.hahostudio.id. Old links still work.</item>
+    </string-array>
     <string-array name="whats_new_1_44_0">
         <item>38 new duas: 15 from the Qur\'an, with audio, and 23 from the Sunnah. 22 of them have a translation in Indonesian only.</item>
         <item>Three duas and dhikr that only had an English translation now have an Indonesian one too.</item>
