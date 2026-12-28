@@ -7,7 +7,7 @@ ZIP of the whole branch. The files stay on `promo-assets` (logos on `main`); the
 `python3 tools/promo_page/build.py <empty folder>` writes `index.html`, with the previews inside it. It needs `ffmpeg` and Pillow.
 Then update the artifact with that file. The page's address is in `docs/handover.md`.
 
-`python3 tools/promo_page/build.py --site` writes the public copy to `site3d/promo/`: https://adwam-haho.vercel.app/promo,
+`python3 tools/promo_page/build.py --site` writes the public copy to `site3d/promo/`: https://adwam.hahostudio.id/promo,
 live once it is merged to `main`. It leaves out the planned post dates, is hidden from search engines (`noindex`) and
 the website does not link to it, but anyone with the address can open it. Its paths are absolute because Vercel serves
 `/promo` without a trailing slash.

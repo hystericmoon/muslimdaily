@@ -47,7 +47,7 @@ import kotlinx.coroutines.withContext
  */
 object DuaShareCard {
     /** The download page; shared as text and printed small under the card. Not translated. */
-    const val DOWNLOAD_URL = "https://adwam-haho.vercel.app/"
+    const val DOWNLOAD_URL = "https://adwam.hahostudio.id/"
     private const val WIDTH = 1080
     // Footer mark: 20 dp at the card's 3x scale, with a 10 dp gap to the name.
     private const val LOGO = 60

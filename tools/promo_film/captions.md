@@ -11,7 +11,7 @@ Ada waktu shalat dan iqamah, arah kiblat, masjid terdekat, 300 lebih doa dan dzi
 sumbernya, dan panduan Ramadan. Gratis, tanpa iklan, tidak perlu daftar, dan bisa dipakai tanpa
 internet.
 
-Unduh untuk Android: hystericmoon.github.io/muslimdaily
+Unduh untuk Android: adwam.hahostudio.id
 
 Narasi dibuat dengan suara AI.
 
@@ -27,7 +27,7 @@ masjid terdekat, doa dan dzikir dengan sumbernya, hafalan, kalender puasa, dan p
 
 Gratis. Tanpa iklan. Tidak perlu daftar. Bisa tanpa internet.
 
-Unduh: https://hystericmoon.github.io/muslimdaily
+Unduh: https://adwam.hahostudio.id
 
 Narasi dibuat dengan suara AI.
 
