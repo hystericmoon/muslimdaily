@@ -5,6 +5,13 @@ items and facts that took time to find. Moved here verbatim on 3 Nov 2026 to kee
 short. Read a section when a task touches it (search by row id, PR number or tool name);
 don't read it end to end at session start. Newest first within each section.
 
+## Website domain and headers, 28 Dec
+
+- Own domain https://adwam.hahostudio.id since 27 Dec; adwam-haho.vercel.app still answers without redirecting, and 1.44.0 shares that link. The site launched on 26 Dec. Its pictures show the app in English; the retake was dropped (owner, 25 Dec), the site has both languages. Google Search Console still needs the owner's account.
+- #525: `site3d/vercel.json` (Vercel's root directory is `site3d`) sends nosniff, frame DENY, referrer and permissions policy on every path; `WebSite` JSON-LD in `site3d/index.html`. Right after a deploy one path can answer from the old version for some seconds: check again before looking for a fault. Vercel previews need a sign-in, so headers can only be checked live.
+- Left on purpose: carousel alt text keeps github.io while the pictures show it; `marketing/` (old campaign). The owner's old Gmail address remains in the public Git history.
+- GitHub's dependency graph lists only the build actions and one icon package, not the app's Gradle libraries: covering them needs dependency submission from the build.
+
 ## AI voice, facts (26 Dec 2026)
 
 - Gemini 3.8 Flash TTS reads the text field word for word, lists Standard Arabic, and gives WAV (24 kHz, mono, 16-bit). Style goes in its own field, kept short ("slow, calm, clear"); Google recommends Flash over Flash-Lite for difficult pronunciation. Voice suggested: Schedar ("even"), not heard in Arabic yet; then Charon or a Standard Arabic library voice.
