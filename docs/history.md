@@ -5,6 +5,18 @@ items and facts that took time to find. Moved here verbatim on 3 Nov 2026 to kee
 short. Read a section when a task touches it (search by row id, PR number or tool name);
 don't read it end to end at session start. Newest first within each section.
 
+## Promo with the new address, compass and email, 28 Dec
+
+- Owner asked for the promo to show https://adwam.hahostudio.id, `mail@hahostudio.id` and the new compass. Done: slide 8 of all nine
+  carousels in both languages, slide 5 of the features carousel (Star compass), nine LinkedIn PDFs, captions and alt text, the six
+  films (compass scene and end card only, spliced with `tools/promo_film/splice.py`), the website's qibla stop, footer and privacy
+  policy, `/promo` and the README. Not changed: "300+" in the films and their narration, copies already posted.
+- **Promo downloads page, lightbox (28 Dec)**: pictures open in a pop-up with next, previous and swipe instead of a new page.
+- Splicing: a raw H.264 stream loses the display order of the pictures; use MPEG-TS pieces. Checked by cutting an old film and joining it
+  again: same times, picture data and sound.
+- Website cards: on a landscape phone (844x390) the Indonesian qibla text can have three lines, no more; one more turned the whole page
+  into its large-text layout. `check.js` finds it.
+
 ## Website domain and headers, 28 Dec
 
 - Own domain https://adwam.hahostudio.id since 27 Dec; adwam-haho.vercel.app still answers without redirecting, and 1.44.0 shares that link. The site launched on 26 Dec. Its pictures show the app in English; the retake was dropped (owner, 25 Dec), the site has both languages. Google Search Console still needs the owner's account.

@@ -43,10 +43,14 @@ must be true of the released app. On-screen text says "shalat", the narrator say
   the new screen wipes across; what does not follow another phone fades in and out where it stands.
   Nothing flies up or in from the side. No lifted or invented parts inside a screen. Two layers of
   Arabic are never see-through over each other: fade a group as one.
+- `splice.py`: puts newly rendered frames into a finished film and encodes only the stretches around them; the rest and
+  the sound are copied. For a changed scene: `RANGES=... render.js run`, then `python3 splice.py old.mp4 fv new.mp4`. Start
+  from the films on `promo-assets` (their sound is the final one). A turn inside the stretch also needs `blur.js`.
 - `sfx.py`: taps and whooshes from `snd.json` into `s2.wav`. `encode.sh`: frames to MP4.
 - `voice/`: the narrator.
 
-The recordings match 1.38.0 (23 Dec 2026): "Jadwal shalat", "Susun", and the masjid art on the Ramadan
+The qibla recording matches 1.43.0 (Star compass, 28 Dec 2026); the end card has the website and the email.
+The other recordings match 1.38.0 (23 Dec 2026): "Jadwal shalat", "Susun", and the masjid art on the Ramadan
 card, the month poster and shared duas. The light and dark scene turns on the art behind the cards,
 a setting that is off by default.
 

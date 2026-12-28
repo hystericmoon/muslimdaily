@@ -54,7 +54,7 @@ def slides(l):
      (t['h7'], art('striped',540,330,1080)+p3(6,a[9])+head(t['h7'],t['s7'])),
      (t['h8'], p3(7,a[10])+head(t['h8'],t['s8'])+c8()),
      (t['cta'], lock(88,88,232)+head(t['h9'],t['s9'],top=184,size=100)
-       +f'<div style="position: absolute; left: 88px; top: 650px; width: 904px; display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-size: 44px; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em; color: {INK}">{t["cta"]}</p><p style="margin: 0; font-size: 42px; line-height: 1.25; font-weight: 600; color: {TEAL}">hystericmoon.github.io/muslimdaily</p></div>'+art('arcade',540,800,960)),
+       +f'<div style="position: absolute; left: 88px; top: 650px; width: 904px; display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-size: 44px; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em; color: {INK}">{t["cta"]}</p><p style="margin: 0; font-size: 42px; line-height: 1.25; font-weight: 600; color: {TEAL}">adwam.hahostudio.id</p><p style="margin: 0; font-size: 42px; line-height: 1.25; font-weight: 500; color: {SUB}">mail@hahostudio.id</p></div>'+art('arcade',540,850,960)),
     ]
 def doc(l,title,body):
     return f'''<!doctype html>

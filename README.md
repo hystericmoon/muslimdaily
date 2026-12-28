@@ -1,5 +1,7 @@
 # Adwam
 
+**Website and download:** https://adwam.hahostudio.id · **Contact:** mail@hahostudio.id
+
 Adwam (أدوم, formerly Muslim Daily) is a native Android daily Muslim guide upon the manhaj salaf: prayer times, sunnah rawatib,
 morning and evening adhkar, and authentic duas from waking to sleeping, with Arabic text,
 translation, audio and a memorisation mode. Works fully offline. No account, no ads, no analytics. The GitHub (sideload) build connects only to GitHub, to check for and download updates: about once a day, also in the background while the app is closed, so it can notify you of a new version (both can be turned off). The store build makes no connections.

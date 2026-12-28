@@ -12,6 +12,7 @@ def body(t):
     for p in re.split(r"\n\s*\n", t.strip()):
         p = html.escape(" ".join(p.split()), quote=False)
         p = re.sub(r"https://[\w./-]+[\w/]", lambda m: f'<a href="{m[0]}">{m[0]}</a>', p)
+        p = p.replace("mail@hahostudio.id", '<a href="mailto:mail@hahostudio.id">mail@hahostudio.id</a>')
         out.append("<p>" + re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", p) + "</p>")
     return "\n".join(out)
 (R / "site3d/privasi.html").write_text(f"""<!doctype html>

@@ -40,7 +40,8 @@ peta pilihan Anda.
 
 **Anak-anak.** Aplikasi tidak mengumpulkan data dari siapa pun, termasuk anak-anak.
 
-**Kontak.** Laporkan masalah lewat Pengaturan → Laporkan kesalahan (membuka aplikasi email Anda), atau di
+**Kontak.** Laporkan masalah lewat Pengaturan → Laporkan kesalahan (membuka aplikasi email Anda), kirim email ke
+mail@hahostudio.id, atau buka
 https://github.com/hystericmoon/muslimdaily/issues.
 
 ## English
@@ -80,5 +81,6 @@ you choose.
 
 **Children.** The app collects no data from anyone, including children.
 
-**Contact.** Report problems via Settings → Report an error (opens your email app), or at
+**Contact.** Report problems via Settings → Report an error (opens your email app), write to
+mail@hahostudio.id, or go to
 https://github.com/hystericmoon/muslimdaily/issues.

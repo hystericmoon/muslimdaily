@@ -25,7 +25,7 @@ def slide(name, n, s, lang):
     top, size = {"end": (760, 1000), "hang": (-330, 1130), "three": (560, 1060)}.get(s["pose"], (430 + dy, 1130)); top = s.get("art_top", top); end = SETS["end"]
     logo = f'<img src="data:image/svg+xml;base64,{base64.b64encode((ROOT / "docs/brand/adwam-lockup-latin.svg").read_bytes()).decode()}" style="width:232px;margin-bottom:12px">' if s.get("logo") else ""
     chips = '<div class="chips">' + "".join(f"<b>{c}</b>" for c in s["chips"]) + "</div>" if s.get("chips") else ""
-    last = f'<p class="end">{end[lang]}</p><p class="end url">{end["address"]}</p>' if s.get("address") else ""
+    last = f'<p class="end">{end[lang]}</p><p class="end url">{end["address"]}</p><p class="end url mail">{end["email"]}</p>' if s.get("address") else ""
     h1, p = s[lang]
     return f"""<section style="background:{s['ground']};color:{ink}"><img class="art" src="{art}" style="top:{top}px;width:{size}px;margin-left:{-size // 2}px;opacity:{.8 if dark else .62}">
 <img class="ph" src="{ph}" style="top:{dy}px;transform:scale({s.get('zoom', 1)})"><div class="t" style="{'top:970px' if hang else 'top:80px'}">{logo}<h1 style="font-size:{s.get('h1_' + lang) or (108 if s.get('logo') else 100)}px">{h1}</h1><p style="color:{sub}">{p}</p>{chips}{last}</div></section>"""
@@ -33,7 +33,7 @@ CSS = f"""@font-face{{font-family:P;src:url({face('site3d/fonts/plus-jakarta-san
 section{{position:relative;width:1080px;height:1350px;overflow:hidden}}.art{{position:absolute;left:50%}}.ph{{position:absolute;left:0;width:1080px;height:1350px;transform-origin:50% 100%}}
 .t{{position:absolute;left:80px;width:920px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}}h1{{line-height:1.05;letter-spacing:-.035em;word-spacing:.05em;font-weight:800;text-wrap:balance}}
 p{{font-size:48px;line-height:1.28;font-weight:500;text-wrap:balance;letter-spacing:-.01em}}.chips{{display:flex;gap:18px}}.chips b{{min-width:112px;height:112px;border-radius:56px;background:{INK};color:#fff;font-size:52px;font-weight:700;display:grid;place-items:center}}
-.end{{font-weight:700}}.url{{margin-top:-18px;font-weight:600}}"""
+.end{{font-weight:700}}.url{{margin-top:-18px;font-weight:700}}.mail{{font-weight:500}}"""
 SHOT = """const{chromium}=require('playwright'),fs=require('fs');(async()=>{const j=JSON.parse(fs.readFileSync(process.argv[2]));const b=await chromium.launch();
 await Promise.all([0,1].map(async k=>{const p=await b.newPage({viewport:{width:1080,height:1350},deviceScaleFactor:j.scale});for(let i=k;i<j.pages.length;i+=2){await p.goto('file://'+j.pages[i][0]);await p.evaluate(()=>document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode()))));
 const bad=await p.evaluate(()=>{const t=document.querySelector('.t');const r=[];for(const e of t.children)if(e.scrollWidth>t.clientWidth+1||e.getBoundingClientRect().right>1010)r.push(e.textContent);return r});if(bad.length)console.log('TOO WIDE',j.pages[i][1],bad);

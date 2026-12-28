@@ -1,6 +1,6 @@
 # Captions for the film
 
-The film shows 1.38.0, which is released (23 Dec 2026). Each caption keeps the
+The film shows 1.38.0 (23 Dec 2026), with the compass of 1.43.0 and the new address since 28 Dec. Each caption keeps the
 line about the AI voice. Every claim below is shown in the film.
 
 ## Reels, TikTok, Shorts (vertical)
@@ -12,6 +12,8 @@ sumbernya, dan panduan Ramadan. Gratis, tanpa iklan, tidak perlu daftar, dan bis
 internet.
 
 Unduh untuk Android: adwam.hahostudio.id
+
+Ada pertanyaan atau saran? Kirim email ke mail@hahostudio.id.
 
 Narasi dibuat dengan suara AI.
 
@@ -28,6 +30,7 @@ masjid terdekat, doa dan dzikir dengan sumbernya, hafalan, kalender puasa, dan p
 Gratis. Tanpa iklan. Tidak perlu daftar. Bisa tanpa internet.
 
 Unduh: https://adwam.hahostudio.id
+Ada pertanyaan atau saran? Kirim email ke mail@hahostudio.id.
 
 Narasi dibuat dengan suara AI.
 

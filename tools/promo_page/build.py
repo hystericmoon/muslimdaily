@@ -35,6 +35,10 @@ def caption(key, app, lang):
     if key == "features": return story.split(f"## {app} ({lang})")[1].split("```")[1].strip()
     return caps.split(f"## {key.capitalize()} set")[1].split(f"### {app} ({lang})")[1].split("\n## ")[0].split("\n### ")[0].strip()
 def section(text, head): return re.sub(r"(?<!\n)\n(?!\n)", " ", text.split(f"## {head}")[1].split("\n## ")[0].strip())
+def big(im, name):   # the artifact cannot load GitHub's images, so it carries its own large ones; the website shows the original
+    if SITE: return ""
+    (OUT / "large").mkdir(exist_ok=True); im = im.copy(); im.thumbnail((1600, 1600), Image.LANCZOS); im.save(OUT / "large" / f"{name}.webp", quality=84)
+    return f' data-big="large/{name}.webp"'
 n = 0
 def text(label, body):   # the words stay selectable, so a blocked copy button is not a dead end
     global n; n += 1
@@ -60,8 +64,8 @@ for key, title, note, date in SETS:
         d = f"carousel-{key}/{lang.lower()}"; files = [f"{d}/adwam-{'' if key == 'features' else key + '-'}{code}-{i}.png" for i in range(1, 9)]
         tree = git("rev-parse", f"{REF}:{d}").decode().strip(); a = alts(key, lang); thumbs = ""
         for i, p in enumerate(files):
-            w = f"img/{key}-{code}-{i + 1}.webp"; Image.open(io.BytesIO(git("show", f"{REF}:{p}"))).convert("RGB").resize((288, 360), Image.LANCZOS).save(OUT / w, quality=84)
-            thumbs += f'<a href="{RAW + p}" aria-label="Open {title} slide {i + 1}, {lang}, full size"><img src="{w}" alt="" width="288" height="360" loading="lazy"></a>'
+            w = f"img/{key}-{code}-{i + 1}.webp"; im = Image.open(io.BytesIO(git("show", f"{REF}:{p}"))).convert("RGB"); im.resize((288, 360), Image.LANCZOS).save(OUT / w, quality=84)
+            thumbs += f'<a href="{RAW + p}" data-view="{title}, {lang}" data-alt="{e(a[i])}" data-lang="{code}"{big(im, f"{key}-{code}-{i + 1}")} aria-label="View {title} slide {i + 1}, {lang}"><img src="{w}" alt="" width="288" height="360" loading="lazy"></a>'
         gets = get(f"{WEB}/archive/{tree}.zip", "Images (ZIP)", sum(size[p] for p in files), f"{title} images, {lang}, ZIP")
         if code == "en": p = f"carousel-{key}/adwam-{key}-linkedin.pdf"; gets += get(RAW + p, "LinkedIn PDF", size[p], f"{title} LinkedIn PDF, English", "pdf")
         app = "Instagram" if code == "id" else "LinkedIn"
@@ -72,8 +76,8 @@ def zip_of(ref, path): return f'{WEB}/archive/{git("rev-parse", f"{ref}:{path}")
 def tiles(items, folder, cls, width):
     got = ""
     for name, label in items:
-        im = Image.open(io.BytesIO(git("show", f"{REF}:{folder}/{name}.png"))).convert("RGB"); im.thumbnail((width, 2000), Image.LANCZOS); im.save(OUT / "img" / f"{name}.webp", quality=84)
-        got += f'<a href="{RAW}{folder}/{name}.png"><img src="img/{name}.webp" alt="" width="{im.width}" height="{im.height}" loading="lazy">{label}</a>'
+        im = Image.open(io.BytesIO(git("show", f"{REF}:{folder}/{name}.png"))).convert("RGB"); large = big(im, name); im.thumbnail((width, 2000), Image.LANCZOS); im.save(OUT / "img" / f"{name}.webp", quality=84)
+        got += f'<a href="{RAW}{folder}/{name}.png" data-view="{label}"{large}><img src="img/{name}.webp" alt="" width="{im.width}" height="{im.height}" loading="lazy">{label}</a>'
     return f'<div class="thumbs named {cls}">{got}</div>'
 concept = sum(v for k, v in size.items() if k.startswith("website-concept/"))
 out += f'''<section class="set band" id="pictures"><header><h2>Pictures</h2><p>3D scenes and app screens for your own posts and slides</p></header>
@@ -82,7 +86,7 @@ out += f'''<section class="set band" id="pictures"><header><h2>Pictures</h2><p>3
 brand = ""
 for name, label, ground in LOGOS:
     (OUT / "img" / name).write_bytes((ROOT / "docs/brand" / name).read_bytes())
-    brand += f'<a href="{WEB}/raw/main/docs/brand/{name}"><span class="logo {ground}"><img src="img/{name}" alt="" loading="lazy"></span>{label}</a>'
+    brand += f'<a href="{WEB}/raw/main/docs/brand/{name}" data-view="{label}" data-ground="{ground}"><span class="logo {ground}"><img src="img/{name}" alt="" loading="lazy"></span>{label}</a>'
 out += f'''<section class="set band" id="logos"><header><h2>Logos</h2><p>SVG for design tools, PNG for profile pictures and store listings</p></header>
 <div class="bar"><h3>Logo files</h3><div class="gets"><a class="get" href="{zip_of("origin/main", "docs/brand")}" aria-label="Download all logos, ZIP">All logos (ZIP)</a></div></div><div class="thumbs named wide">{brand}</div></section>'''
 

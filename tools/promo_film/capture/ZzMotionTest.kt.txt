@@ -445,7 +445,7 @@ class ZzMotionBTest : ZzMotion() {
         var heading by mutableStateOf(295.15 - 74)
         fun io(x: Double) = if (x < .5) 8 * x * x * x * x else 1 - (-2 * x + 2).let { it * it * it * it } / 2
         record("qibla", 21.4, 25.0, false, events = { t, _ -> heading = 295.15 - 74 * (1 - io(((t - 22.4) / 1.95).coerceIn(0.0, 1.0))) }) {
-            AdwamExpressiveScreen(title = stringResource(R.string.qibla_title), onBack = {}) { QiblaContent(QiblaUiState.Ready("Jakarta", 295.15, heading, reliable = true)) {} }
+            AdwamExpressiveScreen(title = stringResource(R.string.qibla_title), onBack = {}) { QiblaContent(QiblaUiState.Ready("Jakarta", 295.15, heading, reliable = true), {}) }
         }
     }
 
