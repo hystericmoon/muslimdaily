@@ -1,6 +1,6 @@
 // Runs the live site at phone size (Indonesian) and laptop size (English): places, links, errors, screenshots.
 // node tools/site3d/live.js [output folder]
-const { chromium } = require('playwright'); const U=process.env.URL||'https://adwam-haho.vercel.app/', D=(process.argv[2]||'/tmp/adwam-live')+'/';
+const { chromium } = require('playwright'); const U=process.env.URL||'https://adwam.hahostudio.id/', D=(process.argv[2]||'/tmp/adwam-live')+'/';
 require('fs').mkdirSync(D,{recursive:true});
 (async()=>{const br=await chromium.launch({proxy:process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY}:undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const T={p:[390,844,'id',true],l:[1440,900,'en',false]};

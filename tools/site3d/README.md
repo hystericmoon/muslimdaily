@@ -1,6 +1,6 @@
 # 3D website
 
-One-page 3D site in paper and glass (owner, 24 Dec 2026), live at https://adwam-haho.vercel.app and
+One-page 3D site in paper and glass (owner, 24 Dec 2026), live at https://adwam.hahostudio.id and
 launched on 26 Dec 2026 (open to search engines). Every merge to `main` updates it. Plan page for the
 owner: https://claude.ai/artifact/HkTVtsQQf3mENS3BZYjDhj (private); its source is `plan.html`, which needs the
 frames beside it as `.webp`. **The owner chose direction A, the paper corridor, on

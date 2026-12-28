@@ -151,6 +151,6 @@ adb install -r /tmp/adwam.apk
 
 ## Website
 
-The site is `site3d/`, live at https://adwam-haho.vercel.app: every merge to `main` updates it. How it
+The site is `site3d/`, live at https://adwam.hahostudio.id: every merge to `main` updates it. How it
 works and its scripts: `tools/site3d/README.md`. The old address, `site/` on GitHub Pages
 (`.github/workflows/pages.yml`), only forwards to it; keep it, shared duas and old posts link there.

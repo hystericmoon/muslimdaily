@@ -1149,7 +1149,7 @@
         <item>38 doa baru: 15 dari Al-Qur\'an, lengkap dengan audio, dan 23 dari As-Sunnah.</item>
         <item>Tiga doa dan dzikir yang sebelumnya hanya memiliki terjemahan bahasa Inggris kini juga memiliki terjemahan bahasa Indonesia.</item>
         <item>Transliterasi Latin pada 13 doa dan hadis diperbaiki.</item>
-        <item>Saat Anda membagikan doa, tautan unduhan Adwam kini menuju situs yang baru: adwam-haho.vercel.app. Tautan lama tetap bisa dibuka.</item>
+        <item>Saat Anda membagikan doa, tautan unduhan Adwam kini menuju situs yang baru. Tautan lama tetap bisa dibuka.</item>
     </string-array>
     <string-array name="whats_new_1_43_1">
         <item>Daftar sumber pada 44 doa dan hadis kini hanya memuat nama sumbernya. Sebelumnya, sebagian keterangan ikut tercantum sebagai nama kitab.</item>
