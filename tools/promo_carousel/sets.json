@@ -111,5 +111,5 @@
   {"pose": "two", "ground": "#fbeed2", "art": "sand-ogee", "screens": ["du-flow", "du-large"], "id": ["Atur tampilan teksnya", "Ukuran, tata letak, dan transliterasi Latin."], "en": ["Set the text your way", "Size, layout and Latin transliteration."]},
   {"pose": "end", "ground": "#fbeed2", "art": "sand-arch", "screens": ["du-read-dark"], "logo": true, "address": true, "id": ["Bisa dibaca tanpa internet", "Teks dan audionya sudah ada di aplikasi."], "en": ["Read them offline", "Text and audio are already in the app."]}
  ]},
- "end": {"id": "Gratis. Tanpa iklan. Tanpa akun.", "en": "Free. No ads. No account.", "address": "hystericmoon.github.io/muslimdaily"}
+ "end": {"id": "Gratis. Tanpa iklan. Tanpa akun.", "en": "Free. No ads. No account.", "address": "adwam.hahostudio.id", "email": "mail@hahostudio.id"}
 }

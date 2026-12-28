@@ -70,7 +70,7 @@ const EN={
 'Bagikan sebagai gambar':'Share as an image','Sumbernya ikut tercantum':'The source comes with it',
 'Bahasa Indonesia dan Inggris':'English and Indonesian','Di ponsel dan tablet':'On phones and tablets',
 'Gratis.':'Free.','Tanpa iklan.':'No ads.','Tidak perlu daftar.':'No sign-up.','Bisa tanpa internet.':'Works offline.',
-'Unduh untuk Android':'Download for Android','hystericmoon.github.io/muslimdaily':'hystericmoon.github.io/muslimdaily'};
+'Unduh untuk Android':'Download for Android','adwam.hahostudio.id':'adwam.hahostudio.id','mail@hahostudio.id':'mail@hahostudio.id'};
 // ---------- words
 const TX=[];
 function text(lines,a,b,o={}){a+=Q;b+=Q; // o.side: L R C ; lines: [str,size,color]
@@ -142,9 +142,9 @@ SC.push(t=>{const on=t>19.6&&t<22.2;PO.style.visibility=on?'visible':'hidden';co
 text([['Jadwal sebulan',V?112:100],['Bisa dikirim ke grup keluarga',58,INK2]],18.7,21.6,{side:'L',w:640});
 // 5 qibla
 GR.push([21.75,artG('striped:C')]);
-const P3=phone([],'11.50',false),halo=el(P3,'abs','left:45px;top:255px;width:810px;height:810px;border-radius:50%');rec(P3,'qibla',21.4);snd(21.5,'whd');snd(22.4,'qib');snd(24.35,'lock');
-SC.push(t=>{const on=t>21.4&&t<25.95;P3.o.style.visibility=on?'visible':'hidden';halo.style.visibility='hidden';if(!on)return;const[op,z]=fade(t,21.72,25.1);P3.o.style.opacity=op;const dg=74*(1-E.io(seg(t,22.4,24.35))),i=E.o(seg(t,21.6,22.6));
- P3.set(0,(V?720:SQ?390:560)-seg(t,22,25.5)*25,seg(t,22,25.5)*50,lp(28,22,i)-seg(t,22,25.5)*7,0,-dg,(V?1.02:SQ?lp(.5,.74,E.io(seg(t,22.4,24.35))):.8)*z);const h=Math.sin(Math.PI*cl(seg(t,24.3,25.2)*.75));if(h>0.01){halo.style.visibility='visible';halo.style.boxShadow=`0 0 ${90*h}px ${22*h}px rgba(129,213,206,.75)`}});
+const P3=phone([],'11.50',false);rec(P3,'qibla',21.4);snd(21.5,'whd');snd(22.4,'qib');snd(24.35,'lock');
+SC.push(t=>{const on=t>21.4&&t<25.95;P3.o.style.visibility=on?'visible':'hidden';if(!on)return;const[op,z]=fade(t,21.72,25.1);P3.o.style.opacity=op;const dg=74*(1-E.io(seg(t,22.4,24.35))),i=E.o(seg(t,21.6,22.6));
+ P3.set(0,(V?720:SQ?390:560)-seg(t,22,25.5)*25,seg(t,22,25.5)*50,lp(28,22,i)-seg(t,22,25.5)*7,0,-dg,(V?1.02:SQ?lp(.5,.74,E.io(seg(t,22.4,24.35))):.8)*z);});
 text([['Arah kiblat',V?108:92]],22,25.4);
 // 6 mosque
 GR.push([25.5,artG('arch:R')]);
@@ -236,7 +236,7 @@ text([['Bahasa Indonesia dan Inggris',V?108:88],['Di ponsel dan tablet',V?58:50,
 GRP([80.45,artG('arch:E')]);GRP([85.1,artG('arcade:W')]);const fz=V?100:SQ?98:104;[['Gratis.',80.6],['Tanpa iklan.',81.15],['Tidak perlu daftar.',81.7],['Bisa tanpa internet.',82.25]].forEach(([s,t],i)=>{snd(t,'thud2');const y=V?300+i*150:SQ?90+i*126:236+i*152;const d=[[s,fz]];text(d,t,85,V||SQ?{y,vy:y,sy:y}:{y,left:1,w:1300,fix:1})});
 // 20 end
 const LK=el(S,'full','',`<img src="adwam-lockup.svg" style="position:absolute;left:${(CW-(V?800:SQ?780:860))/2}px;top:${V?560:SQ?190:130}px;width:${V?800:SQ?780:860}px">`);snd(84.7,'wh');snd(85.7,'end');
-text([['Unduh untuk Android',V?64:58,INK2],['hystericmoon.github.io/muslimdaily',V?46:40,'#1f5f5b']],85.8,199,{y:380,vy:820,sy:430});
+text([['Unduh untuk Android',V?64:58,INK2],['adwam.hahostudio.id',V?52:46,'#1f5f5b'],['mail@hahostudio.id',V?42:36,INK2]],85.8,199,{y:335,vy:820,sy:430});
 Q=0;
 const DF=document.createElement('i');DF.style.webkitMaskImage='linear-gradient(180deg,transparent 84%,#000 100%)';
 SC.forEach(f=>f);[...S.children].forEach(c=>{if(c.classList.contains('w'))c.style.zIndex=2});DF.style.zIndex=3;PO.style.zIndex=3;LA.style.zIndex=2;LK.style.zIndex=5;

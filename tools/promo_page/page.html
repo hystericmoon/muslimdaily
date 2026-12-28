@@ -15,6 +15,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}:focus-visible{outline:
 :root[data-theme=dark] #films svg{filter:brightness(0) invert(1)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) #films svg{filter:brightness(0) invert(1)}}
 h1+p{margin-top:12px;max-width:60ch}
+.own{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:4px}.own a{display:flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-underline-offset:5px}
 nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin:12px 0 28px}nav a{display:flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-underline-offset:5px}
 .films{display:grid;grid-template-columns:9fr 16fr 28fr;gap:24px;align-items:end}.film{display:grid;gap:14px}.film img{display:block;width:100%;height:auto;border-radius:14px}
 .gets{display:flex;flex-wrap:wrap;gap:8px}.film .gets{margin-top:12px}
@@ -32,6 +33,7 @@ button{min-height:44px;padding:8px 20px;border:2px solid var(--btn);border-radiu
 @media(max-width:760px){.films{grid-template-columns:1fr}.film{grid-template-columns:38% 1fr;align-items:center}.film .gets{flex-direction:column}.thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}.wide{grid-template-columns:repeat(2,minmax(0,1fr))}.row .gets{width:100%}.row .get{flex:1 0 auto}}
 </style></head><body>
 <main><section class="band" id="films"><!--LOGO--><h1>Promo downloads</h1><p>Films, carousels, pictures and logos. Files download from GitHub. Tap any image to open it at full size.</p>
+<p class="own"><a href="https://adwam.hahostudio.id/">adwam.hahostudio.id</a><a href="mailto:mail@hahostudio.id">mail@hahostudio.id</a></p>
 <div class="gets all"><!--ALL--></div><p class="hint">Films, carousels and pictures in one file. Logos have their own ZIP below.</p>
 <nav aria-label="Jump to"><!--NAV--></nav>
 <div class="films"><!--FILMS--></div><div class="texts"><!--FILMTEXT--></div></section>

@@ -10,10 +10,10 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 2. Jadwal shalat. Dari Subuh sampai Isya, dengan iqamah yang bisa diatur. Ponsel menampilkan halaman Shalat: jadwal bulanan, kiblat, masjid terdekat, puasa, dan daftar waktu shalat.
 3. Lihat jadwal dari layar utama. Pasang widget, tidak perlu buka aplikasi. Layar utama ponsel dengan dua widget Adwam yang menunjukkan Dzuhur pukul 12.06, 3 jam 36 menit lagi.
 4. 250+ doa dan dzikir. Setiap doa mencantumkan sumbernya. Ponsel menampilkan kategori doa, antara lain rutinitas harian, shalat, dzikir pagi dan petang, puasa, dan keluarga.
-5. Masjid terdekat dan arah kiblat. 75.000 masjid dan mushalla di Indonesia, tersedia tanpa internet. Dua ponsel: daftar masjid terdekat dengan jaraknya, dan kompas dengan petunjuk putar 74 derajat ke kanan.
+5. Masjid terdekat dan arah kiblat. 75.000 masjid dan mushalla di Indonesia, tersedia tanpa internet. Dua ponsel: daftar masjid terdekat dengan jaraknya, dan kompas Bintang berwarna emas dengan tulisan Menghadap kiblat.
 6. Jadwal Ramadan. Hitung mundur berbuka dan batas akhir sahur setiap hari. Ponsel menampilkan 38 menit lagi menuju berbuka, akhir sahur pukul 04.42, dan berbuka pukul 18.18.
 7. 16 pilihan warna, dalam mode terang dan gelap. Deretan 16 contoh warna di atas lima ponsel yang menampilkan halaman Hari Ini dalam warna berbeda, tiga terang dan dua gelap.
-8. Adwam. Gratis. Tanpa iklan. Tanpa akun. Bisa dipakai tanpa internet. Unduh untuk Android di hystericmoon.github.io/muslimdaily. Gambar tiga lengkung masjid dengan cahaya hangat di dalamnya.
+8. Adwam. Gratis. Tanpa iklan. Tanpa akun. Bisa dipakai tanpa internet. Unduh untuk Android di adwam.hahostudio.id, mail@hahostudio.id. Gambar tiga lengkung masjid dengan cahaya hangat di dalamnya.
 
 ## English
 
@@ -21,10 +21,10 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 2. Prayer times. From Fajr to Isha, with iqamah times you can adjust. A phone shows the Prayer page: monthly timetable, qibla, nearby masjid, fasting and the list of prayer times.
 3. Prayer times on your home screen. Add a widget. No need to open the app. A phone's home screen with two Adwam widgets showing Dhuhr at 12:06, in 3 hours 36 minutes.
 4. 250+ duas and adhkar. Each one shows its source. A phone shows the dua categories, including daily timeline, prayer, morning and evening adhkar, fasting and family.
-5. Nearby mosques and qibla direction. 75,000 mosques and prayer rooms in Indonesia, available offline. Two phones: a list of nearby mosques with distances, and a compass that says turn 74 degrees right.
+5. Nearby mosques and qibla direction. 75,000 mosques and prayer rooms in Indonesia, available offline. Two phones: a list of nearby mosques with distances, and the Star compass in gold with the words Facing the qibla.
 6. Ramadan times. An iftar countdown and the end of suhur, every day. A phone shows 38 minutes until iftar, suhur ending at 04:42 and iftar at 18:18.
 7. 16 colour themes, in light and dark mode. A row of 16 colour samples above five phones showing the Today page in different colours, three light and two dark.
-8. Adwam. Free. No ads. No account. Works offline. Download for Android at hystericmoon.github.io/muslimdaily. Three mosque arches with warm light inside.
+8. Adwam. Free. No ads. No account. Works offline. Download for Android at adwam.hahostudio.id, mail@hahostudio.id. Three mosque arches with warm light inside.
 
 # Artwork set
 
@@ -37,7 +37,7 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 5. Cahaya di dalam. Emas, atau sewarna gambarnya. Dua ponsel bernuansa mawar menampilkan bintang segi delapan di atas tanggal, satu dengan cahaya emas, satu dengan cahaya merah muda.
 6. Terang dan gelap. Gambarnya ikut menyesuaikan. Dua ponsel menampilkan halaman Hari ini berwarna ungu dengan lengkung runcing di belakang kartu, satu dalam mode terang, satu dalam mode gelap.
 7. Juga di kartu Ramadan. Di samping hitung mundur berbuka. Ponsel menampilkan halaman Hari ini berwarna toska: Berbuka dalam 38 menit, dengan gambar lengkung di sisi kartu.
-8. Adwam. Atur sekarang. Pengaturan → Tampilan → Gambar masjid. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan halaman Hari ini berwarna koral dengan lengkung Madinah.
+8. Adwam. Atur sekarang. Pengaturan → Tampilan → Gambar masjid. Gratis. Tanpa iklan. Tanpa akun. adwam.hahostudio.id, mail@hahostudio.id. Ponsel menampilkan halaman Hari ini berwarna koral dengan lengkung Madinah.
 
 ## English
 
@@ -48,7 +48,7 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 5. Light inside. Gold, or the same colour as the art. Two rose-pink phones show an eight-point star above the date, one with a gold light inside and one with a pink light.
 6. Light and dark. The art adapts to both. Two phones show the purple Today page with a pointed arch behind the cards, one in light mode and one in dark mode.
 7. On the Ramadan card too. Beside the iftar countdown. A phone shows the teal Today page: Iftar in 38 minutes, with the arch art on the side of the card.
-8. Adwam. Set it up now. Settings → Display → Masjid art. Free. No ads. No account. hystericmoon.github.io/muslimdaily. A phone shows the coral Today page with the Madinah arch.
+8. Adwam. Set it up now. Settings → Display → Masjid art. Free. No ads. No account. adwam.hahostudio.id, mail@hahostudio.id. A phone shows the coral Today page with the Madinah arch.
 
 # Memorising set
 
@@ -61,7 +61,7 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 5. 3. Ingat. Makin lancar, makin banyak kata yang disembunyikan. Dua ponsel menampilkan teks doa dengan kata ditutup kotak: tahap 1 menyembunyikan 30%, tahap 2 menyembunyikan 60%.
 6. 4. Cek. Tandai kata yang terlewat, lalu latih lagi. Ponsel menampilkan langkah 4 dari 4: dua kata ditandai merah dan tombol Latih 2 kata ini.
 7. Muncul lagi pada waktunya. Jeda pengulangan, dalam hari: 1, 3, 7, 14, 30. Ponsel menampilkan teks doa lengkap, keterangan Diulang pada Kamis, 21 Januari 2027, dan tombol Selesai.
-8. Adwam. Tanpa target harian. Tanpa skor. Hanya Anda dan doanya. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan halaman Hafalan dalam mode gelap: 1 doa perlu diulang hari ini.
+8. Adwam. Tanpa target harian. Tanpa skor. Hanya Anda dan doanya. Gratis. Tanpa iklan. Tanpa akun. adwam.hahostudio.id, mail@hahostudio.id. Ponsel menampilkan halaman Hafalan dalam mode gelap: 1 doa perlu diulang hari ini.
 
 ## English
 
@@ -72,7 +72,7 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 5. 3. Recall. The better you know it, the more words are hidden. Two phones show the dua's text with words covered by boxes: stage 1 hides 30%, stage 2 hides 60%.
 6. 4. Check. Mark the words you missed, then practice them. A phone shows step 4 of 4: two words marked in red and a Practice these 2 words button.
 7. It comes back when it is due. Review intervals in days: 1, 3, 7, 14, 30. A phone shows the full text of the dua, the note Review on Thursday, 21 January 2027, and a Done button.
-8. Adwam. No streaks. No scores. Just you and the dua. Free. No ads. No account. hystericmoon.github.io/muslimdaily. A phone shows the Memorize page in dark mode: 1 dua due for review today.
+8. Adwam. No streaks. No scores. Just you and the dua. Free. No ads. No account. adwam.hahostudio.id, mail@hahostudio.id. A phone shows the Memorize page in dark mode: 1 dua due for review today.
 
 # Prayer set
 
@@ -85,7 +85,7 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 5. Waktu terlarang. Ditandai merah di jadwal dan layar Hari ini. Dua ponsel pada pukul 16.30: jadwal dengan baris merah Waktu terlarang, dan halaman Hari ini dengan keterangan Waktu terlarang hingga 18.18.
 6. Pengingat sebelum adzan. 10 menit sebelumnya, atau atur sendiri. Ponsel menampilkan halaman Pengingat: Ingatkan sebelum shalat menyala, dengan tombol untuk mengubah jumlah menitnya.
 7. Tanpa internet. Waktu shalat dihitung di ponsel Anda. Ponsel menampilkan halaman Lokasi: Jakarta sebagai lokasi saat ini, tempat tersimpan, dan kolom Cari kota.
-8. Adwam. Pilih kota, jadwal langsung siap. Bisa diubah kapan saja. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan halaman Hari ini berwarna biru dalam mode gelap.
+8. Adwam. Pilih kota, jadwal langsung siap. Bisa diubah kapan saja. Gratis. Tanpa iklan. Tanpa akun. adwam.hahostudio.id, mail@hahostudio.id. Ponsel menampilkan halaman Hari ini berwarna biru dalam mode gelap.
 
 ## English
 
@@ -96,7 +96,7 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 5. Prohibited times. Marked in red on the schedule and on Today. Two phones at 16:30: the schedule with red Prohibited times rows, and the Today page with the note Prohibited until 18:18.
 6. A reminder before the adhan. 10 minutes ahead, or as you set it. A phone shows the Reminders page: Remind before prayer is on, with buttons to change the number of minutes.
 7. No internet needed. Prayer times are worked out on your phone. A phone shows the Location page: Jakarta as the current location, saved places and a Search city field.
-8. Adwam. Pick your city and you're set. Change it any time. Free. No ads. No account. hystericmoon.github.io/muslimdaily. A phone shows the blue Today page in dark mode.
+8. Adwam. Pick your city and you're set. Change it any time. Free. No ads. No account. adwam.hahostudio.id, mail@hahostudio.id. A phone shows the blue Today page in dark mode.
 
 # Ramadan set
 
@@ -109,7 +109,7 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 5. Sepuluh malam terakhir. Malam ganjil ditandai, beserta doanya. Ponsel menampilkan malam 21 sampai 30 dengan malam ganjil diberi bingkai, lalu Doa malam Lailatul Qadar.
 6. Puasa yang perlu diganti. Catat sisanya sampai selesai. Ponsel menampilkan Persiapan Ramadan: sisa 6 hari, dengan tombol Sudah mengganti 1 hari dan Ubah.
 7. Kalender puasa sunnah. Senin, Kamis, Ayyamul Bidh, dan lainnya. Ponsel menampilkan Kalender puasa bulan Syakban 1448 H, dengan tanggal 13 sampai 15 disorot dan titik pada setiap Senin dan Kamis.
-8. Adwam. Pasang sebelum Ramadan. Perkiraan 8 Februari 2027, menunggu sidang isbat. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan hitung mundur berbuka dalam mode gelap.
+8. Adwam. Pasang sebelum Ramadan. Perkiraan 8 Februari 2027, menunggu sidang isbat. Gratis. Tanpa iklan. Tanpa akun. adwam.hahostudio.id, mail@hahostudio.id. Ponsel menampilkan hitung mundur berbuka dalam mode gelap.
 
 ## English
 
@@ -120,7 +120,7 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 5. The last ten nights. Odd nights are marked, with the dua at hand. A phone shows nights 21 to 30 with the odd nights outlined, then the Dua for Laylat al-Qadr.
 6. Fasts to make up. Keep the count and work through it one by one. A phone shows Prepare for Ramadan: 6 days left, with the buttons Made up 1 day and Change.
 7. Sunnah fasting calendar. Mondays, Thursdays and more. A phone shows the Fasting calendar for Sha'ban 1448, with the 13th to the 15th highlighted and a dot on every Monday and Thursday.
-8. Adwam. Install before Ramadan. Estimated 8 February 2027, until announced. Free. No ads. No account. hystericmoon.github.io/muslimdaily. A phone shows the iftar countdown in dark mode.
+8. Adwam. Install before Ramadan. Estimated 8 February 2027, until announced. Free. No ads. No account. adwam.hahostudio.id, mail@hahostudio.id. A phone shows the iftar countdown in dark mode.
 
 # Dhikr set
 
@@ -133,7 +133,7 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 5. Layar boleh dimatikan. “Dengar saja” di Hafalan tetap memutar doanya. Ponsel dalam mode gelap menampilkan Dengar saja, dengan satu frasa yang disorot.
 6. Susun rangkaian sendiri. Pilih doanya, lalu atur urutannya. Ponsel menampilkan Rangkaian baru bernama Berangkat kerja, berisi empat doa.
 7. Setiap doa disertai sumber. Ketuk sumbernya untuk melihat rujukan lengkap. Ponsel menampilkan Sumber dan derajat, dengan rujukan Muslim 4/2090.
-8. Adwam. Mulai besok pagi. Setiap dzikir dilengkapi audio. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan Dzikir pagi dalam mode gelap.
+8. Adwam. Mulai besok pagi. Setiap dzikir dilengkapi audio. Gratis. Tanpa iklan. Tanpa akun. adwam.hahostudio.id, mail@hahostudio.id. Ponsel menampilkan Dzikir pagi dalam mode gelap.
 
 ## English
 
@@ -144,7 +144,7 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 5. You can turn off the screen. “Listen only” in Memorize keeps playing. A phone in dark mode shows Listen only, with one phrase highlighted.
 6. Build your own routine. Choose the duas, then set the order. A phone shows a New routine named Before work, with four duas.
 7. Every dua names its source. Tap the source for the full reference. A phone shows Source and grading, with the reference Muslim 4/2090.
-8. Adwam. Start tomorrow morning. Every dhikr comes with audio. Free. No ads. No account. hystericmoon.github.io/muslimdaily. A phone shows Morning adhkar in dark mode.
+8. Adwam. Start tomorrow morning. Every dhikr comes with audio. Free. No ads. No account. adwam.hahostudio.id, mail@hahostudio.id. A phone shows Morning adhkar in dark mode.
 
 # Widgets set
 
@@ -157,7 +157,7 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 5. Jam atau shalat berikutnya. Pilih angka besar di Cakrawala. Dua ponsel menampilkan widget Cakrawala: yang satu dengan jam 16.10, yang lain dengan Maghrib 18.20.
 6. Latar tembus pandang. Atur kepekatannya sesuai wallpaper Anda. Ponsel menampilkan widget Cakrawala dan Dua kartu dengan wallpaper yang terlihat di baliknya.
 7. Mengikuti warna aplikasi. Berlaku untuk Lengkung dan Dua kartu. Tiga ponsel menampilkan widget yang sama dalam warna hijau, ungu, dan pasir.
-8. Adwam. Pasang widgetnya. Tekan lama layar utama, pilih Widget, lalu Adwam. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan widget Lengkung dan Dua kartu dalam mode gelap.
+8. Adwam. Pasang widgetnya. Tekan lama layar utama, pilih Widget, lalu Adwam. Gratis. Tanpa iklan. Tanpa akun. adwam.hahostudio.id, mail@hahostudio.id. Ponsel menampilkan widget Lengkung dan Dua kartu dalam mode gelap.
 
 ## English
 
@@ -168,7 +168,7 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 5. Clock or next prayer. Choose the big number on Horizon. Two phones show the Horizon widget: one with the clock at 16:10, the other with Maghrib 18:20.
 6. See-through background. Set the opacity to suit your wallpaper. A phone shows the Horizon and Two cards widgets with the wallpaper visible behind them.
 7. Matches your app colour. Works on Arch and Two cards. Three phones show the same widgets in green, purple and sand.
-8. Adwam. Add a widget. Long-press the home screen, choose Widgets, then Adwam. Free. No ads. No account. hystericmoon.github.io/muslimdaily. A phone shows the Arch and Two cards widgets in dark mode.
+8. Adwam. Add a widget. Long-press the home screen, choose Widgets, then Adwam. Free. No ads. No account. adwam.hahostudio.id, mail@hahostudio.id. A phone shows the Arch and Two cards widgets in dark mode.
 
 # Qibla set
 
@@ -181,7 +181,7 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 5. Masjid di sekitar Anda. Data 75.000 masjid dan mushala di Indonesia. Ponsel menampilkan Masjid terdekat: Dzuhur 12.10, lalu daftar masjid dengan jarak dan lama jalan kaki, mulai dari 90 meter.
 6. Lokasi dipakai sekali. Tidak disimpan atau dikirim ke mana pun. Ponsel menampilkan halaman Cari masjid di sekitar Anda dengan tombol Izinkan lokasi dan Gunakan lokasi tersimpan.
 7. Pengingat sebelum shalat. Ketuk untuk melihat masjid terdekat. Ponsel menampilkan halaman Pengingat: Ingatkan sebelum shalat menyala, 10 menit sebelum adzan.
-8. Adwam. Cek arah kiblat Anda. Buka Shalat, lalu Kiblat. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan kompas Bintang berwarna emas dalam mode gelap.
+8. Adwam. Cek arah kiblat Anda. Buka Shalat, lalu Kiblat. Gratis. Tanpa iklan. Tanpa akun. adwam.hahostudio.id, mail@hahostudio.id. Ponsel menampilkan kompas Bintang berwarna emas dalam mode gelap.
 
 ## English
 
@@ -192,7 +192,7 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 5. Mosques near you. 75,000 mosques and prayer rooms in Indonesia. A phone shows Nearby mosques: Dhuhr 12:10, then a list of mosques with the distance and walking time, starting at 90 metres.
 6. Location, used once. Never stored, never sent anywhere. A phone shows Find mosques near you, with the buttons Allow location and Use saved location.
 7. A reminder before prayer. Tap it to see the nearest mosques. A phone shows the Reminders page: Remind before prayer is on, 10 minutes before the adhan.
-8. Adwam. Check your qibla. Open Prayer, then Qibla. Free. No ads. No account. hystericmoon.github.io/muslimdaily. A phone shows the Star compass in gold in dark mode.
+8. Adwam. Check your qibla. Open Prayer, then Qibla. Free. No ads. No account. adwam.hahostudio.id, mail@hahostudio.id. A phone shows the Star compass in gold in dark mode.
 
 # Duas set
 
@@ -205,7 +205,7 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 5. Hanya hadis sahih atau hasan. Ditambah doa dari Al-Qur’an. Ponsel menampilkan halaman Metodologi dengan bagian Kebijakan derajat terbuka.
 6. Dengarkan bacaannya. Atur kecepatannya, atau putar berulang. Ponsel menampilkan doa Hujan dengan frasa yang sedang diputar disorot kuning.
 7. Atur tampilan teksnya. Ukuran, tata letak, dan transliterasi Latin. Dua ponsel menampilkan doa yang sama: yang satu dengan teks mengalir dan transliterasi Latin, yang lain dengan teks lebih besar, satu frasa per baris.
-8. Adwam. Bisa dibaca tanpa internet. Teks dan audionya sudah ada di aplikasi. Gratis. Tanpa iklan. Tanpa akun. hystericmoon.github.io/muslimdaily. Ponsel menampilkan doa Hujan dalam mode gelap.
+8. Adwam. Bisa dibaca tanpa internet. Teks dan audionya sudah ada di aplikasi. Gratis. Tanpa iklan. Tanpa akun. adwam.hahostudio.id, mail@hahostudio.id. Ponsel menampilkan doa Hujan dalam mode gelap.
 
 ## English
 
@@ -216,4 +216,4 @@ text first, then what the picture shows. Slides: `carousel-features/` on the `pr
 5. Only sahih or hasan hadith. Along with duas from the Qur’an. A phone shows the Methodology page with the Grading policy section open.
 6. Listen to the recitation. Change the speed, or play it on repeat. A phone shows the dua for Rain with the phrase being played highlighted in yellow.
 7. Set the text your way. Size, layout and Latin transliteration. Two phones show the same dua: one as flowing text with Latin transliteration, the other in larger text with one phrase per line.
-8. Adwam. Read them offline. Text and audio are already in the app. Free. No ads. No account. hystericmoon.github.io/muslimdaily. A phone shows the dua for Rain in dark mode.
+8. Adwam. Read them offline. Text and audio are already in the app. Free. No ads. No account. adwam.hahostudio.id, mail@hahostudio.id. A phone shows the dua for Rain in dark mode.
