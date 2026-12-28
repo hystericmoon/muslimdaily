@@ -2,7 +2,7 @@
 
 One line per slide, for screen readers. Instagram (Indonesian): Advanced settings, Write alt text, one
 field per slide. LinkedIn (English): the "ALT" button on each image. Each line holds the slide's own
-text first, then what the picture shows. Slides: `carousel-features/` on the `promo-assets` branch.
+text first, then what the picture shows. Slides: `carousel-features/` in the owner's private Drive folder "Adwam Promo".
 
 ## Indonesian
 

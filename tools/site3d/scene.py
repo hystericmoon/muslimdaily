@@ -4,7 +4,7 @@ ROOT=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../..')+'/'
 src=open(ROOT+'tools/promo_carousel/phone.py').read()
 exec(src.split('PX=68.')[0]); from mathutils import Vector
 PX=68.; SCR=True
-SC=os.environ['SCREENS'].rstrip('/')+'/'  # app screens: website-concept/screens on promo-assets
+SC=os.environ['SCREENS'].rstrip('/')+'/'  # app screens: website-concept/screens in the private Drive folder "Adwam Promo"
 name=sys.argv[1]; pct=int(sys.argv[2]); smp=int(sys.argv[3])
 rnd=math.radians
 def lin(h,k=1): return tuple((((int(h[i:i+2],16)/255)+.055)/1.055)**2.4*k for i in(1,3,5))
