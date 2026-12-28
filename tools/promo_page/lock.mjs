@@ -18,7 +18,10 @@ const put = (name, data) => {   // the nonce comes from the content, so an uncha
   writeFileSync(join(to, name + '.enc'), Buffer.concat([nonce, c.getAuthTag(), body]))
 }
 const large = readdirSync(join(from, 'large'))
+const mail = '<a href="mailto:mail@hahostudio.id">mail@hahostudio.id</a></p>'
 const page = readFileSync(join(from, 'index.html'), 'utf8').replaceAll('data-big="large/', 'data-big="/promo/large/').replace('<meta name="viewport"', '<meta name="robots" content="noindex,nofollow"><meta name="viewport"')
+  .replace(mail, mail.replace('</p>', '<a href="/promo/logout">Sign out</a></p>'))
+if (!page.includes('/promo/logout')) throw new Error('no place for Sign out')
 if (page.split('/promo/large/').length - 1 !== large.length) throw new Error('large pictures and links do not match')
 if (Buffer.byteLength(page) > 4.4e6) throw new Error('Vercel sends at most 4.5 MB')
 put('index.html', Buffer.from(page)); for (const f of large) put(f, readFileSync(join(from, 'large', f)))

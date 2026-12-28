@@ -3,6 +3,7 @@
   "functions": { "api/promo.mjs": { "includeFiles": "promo-locked/**" } },
   "rewrites": [
     { "source": "/promo", "destination": "/api/promo" },
+    { "source": "/promo/:step(login|callback|logout)", "destination": "/api/promo?step=:step" },
     { "source": "/promo/large/:file", "destination": "/api/promo?file=:file" }
   ],
   "headers": [
