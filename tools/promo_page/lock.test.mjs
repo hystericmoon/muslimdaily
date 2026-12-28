@@ -2,16 +2,19 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createCipheriv, createHash, randomBytes } from 'node:crypto'
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import * as api from '../../site3d/api/promo.mjs'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const dir = mkdtempSync(join(tmpdir(), 'promo-')), key = randomBytes(32), ME = 'me@example.com', CLIENT = '1-a.apps.googleusercontent.com', U = 'https://adwam.hahostudio.id/promo'
-mkdirSync(join(dir, 'promo-locked')); process.chdir(dir); console.error = () => {}
+// Laid out as on Vercel: the function runs from the folder above site3d.
+for (const d of ['api', 'promo-locked']) mkdirSync(join(dir, 'site3d', d), { recursive: true })
+copyFileSync(fileURLToPath(new URL('../../site3d/api/promo.mjs', import.meta.url)), join(dir, 'site3d/api/promo.mjs')); process.chdir(dir)
+const api = await import(pathToFileURL(join(dir, 'site3d/api/promo.mjs'))); console.error = () => {}
 for (const [n, t] of [['index.html', 'SECRET PAGE'], ['a-1.webp', 'SECRET PICTURE']]) {
   const nonce = randomBytes(12), c = createCipheriv('aes-256-gcm', key, nonce).setAAD(Buffer.from(n)), b = Buffer.concat([c.update(t), c.final()])
-  writeFileSync(join(dir, 'promo-locked', n + '.enc'), Buffer.concat([nonce, c.getAuthTag(), b]))
+  writeFileSync(join(dir, 'site3d/promo-locked', n + '.enc'), Buffer.concat([nonce, c.getAuthTag(), b]))
 }
 const env = (o = {}) => Object.assign(process.env, { GOOGLE_CLIENT_ID: CLIENT, GOOGLE_CLIENT_SECRET: 'secret', PROMO_EMAILS: `${ME}, Other@Example.com`, PROMO_KEY: key.toString('hex') }, o)
 const get = (cookie, path = '') => api.GET(new Request(U + path, { headers: cookie ? { cookie } : {} }))
