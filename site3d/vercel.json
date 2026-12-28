@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": { "api/promo.mjs": { "includeFiles": "promo-locked/**" } },
+  "rewrites": [
+    { "source": "/promo", "destination": "/api/promo" },
+    { "source": "/promo/large/:file", "destination": "/api/promo?file=:file" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -13,8 +13,22 @@ Selecting a picture opens it in a lightbox: arrow keys, swipe or the buttons mov
 the picture closes it, and slides carry their alt text. The artifact cannot load
 pictures from Drive, so it shows its own copies from `large/` (never committed).
 
-Private only: the public copy at `/promo` on the website was removed on 28 Dec 2026 (owner). Do not bring it back.
+## On the website, behind a password
 
-A film or PDF link downloads the file; a picture or folder link opens Drive. They work only for an account that can open the folder.
+https://adwam.hahostudio.id/promo asks for one shared password (owner, 28 Dec 2026), then shows the same page. `site3d/api/promo.mjs`
+checks it on Vercel. This repo is public, so the page and its pictures are committed only encrypted, in `site3d/promo-locked/`.
+
+1. Build the page as above.
+2. `node tools/promo_page/lock.mjs <page folder> <key file>` encrypts it. It makes the key file if there is none; never commit it.
+3. `node --test tools/promo_page/lock.test.mjs` checks the lock.
+
+Vercel, project `adwam`, Settings, Environment Variables: `PROMO_PASSWORD` (12 characters or more, only the owner knows it) and
+`PROMO_KEY` (the key file's content). Both apply from the next deployment. A new password signs everyone out. Lost the key? Lock again with a
+new one and have the owner replace `PROMO_KEY`. The Drive folder is shared as "Anyone with the link, Viewer", so a copied Drive link
+works without the password (owner's choice).
+
+## Links
+
+A film or PDF link downloads the file; a picture or folder link opens Drive. They work for whoever the folder is shared with.
 Moving or renaming files in Drive keeps the links; deleting a file and uploading it again gives it a new id, so rebuild then,
 and after every change in `docs/brand/`.
