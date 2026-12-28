@@ -3,7 +3,6 @@
 // PROMO_EMAILS (who may enter) and PROMO_KEY (from lock.mjs). Setup: tools/promo_page/README.md.
 import { createDecipheriv, createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
-import { join } from 'node:path'
 
 const DAYS = 30, BACK = 'https://adwam.hahostudio.id/promo/callback'
 const PRIVATE = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' }
@@ -33,7 +32,7 @@ function signedIn(request, s) {
   return s.emails.includes(email) && same(s, m[0], session(s, m[1], email))
 }
 async function open(name, s) {
-  const b = await readFile(join(process.cwd(), 'promo-locked', `${name}.enc`))
+  const b = await readFile(new URL(`../promo-locked/${name}.enc`, import.meta.url))   // not from the working folder: Vercel starts one level up
   const d = createDecipheriv('aes-256-gcm', s.key, b.subarray(0, 12)).setAAD(Buffer.from(name)).setAuthTag(b.subarray(12, 28))
   return Buffer.concat([d.update(b.subarray(28)), d.final()])
 }
