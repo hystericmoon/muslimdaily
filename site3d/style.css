@@ -118,6 +118,7 @@ dd { margin: 4px 0 0; }
 .links { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 24px 0 0; }
 .links a { display: inline-flex; align-items: center; min-height: 48px; color: var(--i); font-weight: 700; text-underline-offset: .25em; }
 .doc { background: #0b2330; }
+.doc #paper { padding-inline: 24px; }
 .doc #paper p { max-width: 42rem; }
 .doc a { color: var(--i); overflow-wrap: anywhere; }
 .past .chip { background: rgb(var(--p)); }
