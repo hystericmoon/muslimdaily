@@ -1,7 +1,7 @@
 # Promo film
 
 Source of the 99.5 s Adwam film (Dec 2026): vertical 1080x1920, widescreen 1920x1080 and square
-1080x1080 (`#s`), 60 fps, Indonesian; English is the same timeline with `-en`. The finished MP4s are in `films/` on the `promo-assets` branch (public, never merged).
+1080x1080 (`#s`), 60 fps, Indonesian; English is the same timeline with `-en`. The finished MP4s are in `films/` in the owner's private Drive folder "Adwam Promo".
 
 Rules the owner set: a real MP4, not a Motion page; every screen is a real capture; no music and
 no figures of people; religious text only as the app shows it, whole and with its source; claims
@@ -45,7 +45,7 @@ must be true of the released app. On-screen text says "shalat", the narrator say
   Arabic are never see-through over each other: fade a group as one.
 - `splice.py`: puts newly rendered frames into a finished film and encodes only the stretches around them; the rest and
   the sound are copied. For a changed scene: `RANGES=... render.js run`, then `python3 splice.py old.mp4 fv new.mp4`. Start
-  from the films on `promo-assets` (their sound is the final one). A turn inside the stretch also needs `blur.js`.
+  from the films in that folder (their sound is the final one). A turn inside the stretch also needs `blur.js`.
 - `sfx.py`: taps and whooshes from `snd.json` into `s2.wav`. `encode.sh`: frames to MP4.
 - `voice/`: the narrator.
 

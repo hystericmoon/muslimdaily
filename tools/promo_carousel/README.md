@@ -39,7 +39,7 @@ dhikr green, qibla sage, duas sand, widgets coral (`sets_shots.py` builds the wi
    every slide and language (about 2 min each).
 4. `phone.py --scr <lang>-<set>-<n>`: the screens of each slide (about 10 s each).
 5. `sets.py`: 2160x2700 PNGs in `$CAROUSEL_DIR/sets/`. It checks text contrast and width.
-6. `pdf.py <promo-assets checkout> [set ...]`: one PDF per set from the English PNGs, for a LinkedIn document
+6. `pdf.py <copy of the Drive folder "Adwam Promo"> [set ...]`: one PDF per set from the English PNGs, for a LinkedIn document
    post. The alt text is in the PDF as invisible text, because LinkedIn has no alt text field for documents.
 
 A new screen: add it to the test and its time to `CLOCK` in `sets_shots.py`, so the status bar matches.

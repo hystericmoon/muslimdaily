@@ -75,7 +75,7 @@ Scripts, run from the repo root (`shots.js`, `check.js` and `try.js` need Playwr
   Names: `tunnel-fajr`, `tunnel-day`, `tunnel-maghrib`, `tunnel-isha` (direction A), `glass` (B), `book` (C),
   `qibla`, `fan`. Try 30 14 for a draft (about 10 s), 95 32 for a final (about 3 min). Run two at once at most.
 - It reuses the phone from `tools/promo_carousel/phone.py` and the mark from `docs/brand/`.
-- Frames and the app screens they use: `website-concept/` on the `promo-assets` branch.
+- Frames and the app screens they use: `website-concept/` in the owner's private Drive folder "Adwam Promo".
 
 ## Decided in the plan (direction A chosen by the owner; the rest are recommendations)
 

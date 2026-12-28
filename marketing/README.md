@@ -2,8 +2,8 @@
 
 Promo material for Adwam. Not part of the app build (nothing here is referenced by Gradle).
 
-**Ended (24 Dec 2026):** this campaign shows the old app design. Do not post it; its media was removed from
-`promo-assets` (still in that branch's history, commit `e8a6596e`). Use the films and the feature carousel there.
+**Ended (24 Dec 2026):** this campaign shows the old app design. Do not post it; its media is
+deleted. Use the films and the feature carousel in the owner's private Drive folder "Adwam Promo".
 
 - `brief.md`: idea, look, motion rules, claims and where the app proves each one.
 - `copy.md`, `alt-text.md`: post captions (Instagram in Indonesian, LinkedIn in English), video
@@ -19,7 +19,7 @@ Promo material for Adwam. Not part of the app build (nothing here is referenced 
   centreline and outlined wordmark for the end card.
 - `fonts/`: Plus Jakarta Sans (SIL OFL 1.1), downloaded from Google Fonts.
 - `out/` (ignored): rendered videos (`.mp4` + `.srt`), images, carousel PDFs. Finished media is
-  kept off `main` on the orphan branch `promo-assets` so the repo history stays small.
+  never committed; it goes to the owner's private Drive folder "Adwam Promo".
   `build/` is generated and ignored.
 
 ## Render
