@@ -38,6 +38,12 @@ Versi Play Store tidak memiliki izin internet sama sekali.
 services, yang tunduk pada kebijakan privasi Google. Petunjuk arah ke masjid dibuka di aplikasi
 peta pilihan Anda.
 
+**Halaman unduhan promo (hanya di situs web).** Halaman adwam.hahostudio.id/promo khusus untuk orang
+yang diundang. Untuk membukanya, Anda perlu masuk dengan akun Google. Google memberi kami alamat email
+Anda, yang hanya kami pakai untuk memeriksa apakah Anda diundang. Cookie di browser Anda menyimpan
+alamat email itu agar Anda tetap masuk selama 30 hari atau sampai Anda keluar. Aplikasi Adwam sendiri
+tidak meminta Anda masuk dengan akun apa pun.
+
 **Anak-anak.** Aplikasi tidak mengumpulkan data dari siapa pun, termasuk anak-anak.
 
 **Kontak.** Laporkan masalah lewat Pengaturan → Laporkan kesalahan (membuka aplikasi email Anda), kirim email ke
@@ -78,6 +84,11 @@ permission at all.
 **Third-party services.** GPS location is read through Google Play services' Fused Location
 Provider, which is subject to Google's privacy policy. Directions to a mosque open in the maps app
 you choose.
+
+**Promo downloads page (website only).** The page at adwam.hahostudio.id/promo is for invited people,
+who sign in with a Google account. Google gives us your email address, which we use only to check that
+you are invited. A cookie in your browser holds that address to keep you signed in for 30 days or until
+you sign out. The Adwam app itself never asks you to sign in.
 
 **Children.** The app collects no data from anyone, including children.
 
