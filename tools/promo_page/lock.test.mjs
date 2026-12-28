@@ -1,46 +1,81 @@
-// The lock on /promo, with a throwaway key and page: node --test tools/promo_page/lock.test.mjs
+// The Google sign-in on /promo, with a throwaway key and page and a stand-in for Google: node --test tools/promo_page/lock.test.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createCipheriv, randomBytes } from 'node:crypto'
+import { createCipheriv, createHash, randomBytes } from 'node:crypto'
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { GET, POST } from '../../site3d/api/promo.mjs'
+import * as api from '../../site3d/api/promo.mjs'
 
-const dir = mkdtempSync(join(tmpdir(), 'promo-')), key = randomBytes(32), PASS = 'correct horse battery'
-mkdirSync(join(dir, 'promo-locked')); process.chdir(dir)
+const dir = mkdtempSync(join(tmpdir(), 'promo-')), key = randomBytes(32), ME = 'me@example.com', U = 'https://adwam.hahostudio.id/promo'
+mkdirSync(join(dir, 'promo-locked')); process.chdir(dir); console.error = () => {}
 for (const [n, t] of [['index.html', 'SECRET PAGE'], ['a-1.webp', 'SECRET PICTURE']]) {
   const nonce = randomBytes(12), c = createCipheriv('aes-256-gcm', key, nonce).setAAD(Buffer.from(n)), b = Buffer.concat([c.update(t), c.final()])
   writeFileSync(join(dir, 'promo-locked', n + '.enc'), Buffer.concat([nonce, c.getAuthTag(), b]))
 }
-const U = 'https://x.test/promo'
-const env = (p = PASS, k = key.toString('hex')) => { process.env.PROMO_PASSWORD = p; process.env.PROMO_KEY = k }
-const get = (cookie, path = '') => GET(new Request(U + path, { headers: cookie ? { cookie } : {} }))
-const post = password => POST(new Request(U, { method: 'POST', body: new URLSearchParams({ password }) }))
-const login = async () => (await post(PASS)).headers.get('set-cookie').split(';')[0]
+const env = (o = {}) => Object.assign(process.env, { GOOGLE_CLIENT_ID: 'client', GOOGLE_CLIENT_SECRET: 'secret', PROMO_EMAILS: `${ME}, Other@Example.com`, PROMO_KEY: key.toString('hex') }, o)
+const get = (cookie, path = '') => api.GET(new Request(U + path, { headers: cookie ? { cookie } : {} }))
+const cookieOf = (r, name) => r.headers.getSetCookie().find(c => c.startsWith(name + '='))?.split(';')[0]
+const isGate = async r => { const t = await r.text(); assert.match(t, /Continue with Google/); assert.doesNotMatch(t, /SECRET/); return t }
 
-test('no password, no content', async () => {
-  env(); const r = await get(), t = await r.text()
-  assert.match(t, /type="password"/); assert.doesNotMatch(t, /SECRET/)
+// Signs in as `claims`; Google's answer is made here. `use` changes the way back from Google.
+async function signIn(claims = {}, use = {}) {
+  const start = await get('', '/login'), to = new URL(start.headers.get('location')), trying = cookieOf(start, 'promo_try')
+  let asked
+  globalThis.fetch = async (url, o) => {
+    asked = { url, ...Object.fromEntries(o.body) }
+    if (use.refused) return Response.json({ error: 'invalid_client' }, { status: 401 })
+    const body = { iss: 'https://accounts.google.com', aud: 'client', exp: Date.now() / 1000 + 3600, nonce: to.searchParams.get('nonce'), email: ME, email_verified: true, ...claims }
+    return Response.json({ id_token: `x.${Buffer.from(JSON.stringify(body)).toString('base64url')}.x` })
+  }
+  const back = new URLSearchParams(use.query ?? { code: 'abc', state: to.searchParams.get('state') })
+  return { to, asked: () => asked, r: await get(use.cookie ?? trying, '/callback?' + back) }
+}
+
+test('signed out: no content', async () => {
+  env(); await isGate(await get())
   for (const p of ['/large/a-1.webp', '?file=a-1.webp', '?file=index.html']) assert.equal((await get('', p)).status, 401)
 })
-test('a wrong or missing password is refused', async () => {
-  env(); for (const p of ['', 'wrong', PASS + ' ', PASS.toUpperCase()]) { const r = await post(p); assert.equal(r.status, 401); assert.equal(r.headers.get('set-cookie'), null) }
-  assert.equal((await POST(new Request(U, { method: 'POST', body: 'x' }))).status, 401)
-})
-test('the right password opens the page and its pictures', async () => {
-  env(); const r = await post(PASS); assert.equal(r.status, 303)
-  for (const f of ['HttpOnly', 'Secure', 'SameSite=Lax', 'Path=/promo']) assert.ok(r.headers.get('set-cookie').includes(f))
-  const c = await login(), p = await get(c); assert.equal(await p.text(), 'SECRET PAGE'); assert.match(p.headers.get('cache-control'), /no-store/)
+test('an account on the list gets the page and its pictures', async () => {
+  env(); const { to, asked, r } = await signIn({ email: 'ME@Example.com' })
+  assert.equal(to.origin, 'https://accounts.google.com'); assert.equal(to.searchParams.get('scope'), 'openid email'); assert.equal(to.searchParams.get('redirect_uri'), U + '/callback')
+  assert.equal(asked().url, 'https://oauth2.googleapis.com/token')
+  assert.equal(createHash('sha256').update(asked().code_verifier).digest('base64url'), to.searchParams.get('code_challenge'))
+  assert.equal(r.status, 303); assert.equal(r.headers.get('location'), '/promo')
+  for (const c of r.headers.getSetCookie()) for (const f of ['HttpOnly', 'Secure', 'SameSite=Lax', 'Path=/promo']) assert.ok(c.includes(f))
+  const c = cookieOf(r, 'promo'), p = await get(c); assert.equal(await p.text(), 'SECRET PAGE'); assert.match(p.headers.get('cache-control'), /no-store/)
   for (const u of ['/large/a-1.webp', '?file=a-1.webp']) assert.equal(await (await get(c, u)).text(), 'SECRET PICTURE')
   for (const u of ['?file=../vercel.json', '?file=index.html', '?file=no-1.webp']) assert.equal((await get(c, u)).status, 404)
 })
-test('a forged, changed or expired session is refused', async () => {
-  env(); const c = await login(), [until, sig] = c.slice(6).split('.')
-  for (const bad of [`promo=${Number(until) + 1}.${sig}`, `promo=${until}.${'0'.repeat(64)}`, `promo=1.${sig}`]) assert.match(await (await get(bad)).text(), /type="password"/)
-  const now = Date.now; Date.now = () => now() + 31 * 864e5; assert.match(await (await get(c)).text(), /type="password"/); Date.now = now
+test('the rewritten address works too', async () => { env(); assert.equal((await get('', '?step=login')).status, 303); assert.equal((await get('', '?step=callback')).status, 400) })
+test('an account off the list, or not verified, is refused', async () => {
+  env(); for (const c of [{ email: 'x@example.com' }, { email: undefined }, { email_verified: false }, { email_verified: undefined }]) {
+    const { r } = await signIn(c); assert.equal(r.status, 403); assert.equal(cookieOf(r, 'promo'), undefined); assert.match(await isGate(r), /not on the list/)
+  }
+  assert.doesNotMatch(await (await signIn({ email: '<img src=x>@x' })).r.text(), /<img/)
 })
-test('a new password signs everyone out', async () => { env(); const c = await login(); env('another long password'); assert.match(await (await get(c)).text(), /type="password"/) })
-test('closed until it is set up, and with a short password', async () => {
-  for (const a of [['', key.toString('hex')], ['short', key.toString('hex')], [PASS, ''], [PASS, 'zz']]) { env(...a); assert.equal((await get()).status, 503); assert.equal((await post(a[0])).status, 503) }
+test("a token that is not this sign-in's is refused", async () => {
+  env(); for (const c of [{ aud: 'other' }, { iss: 'https://evil.test' }, { nonce: 'old' }, { exp: 1 }, { exp: undefined }]) assert.equal((await signIn(c)).r.status, 502)
+  assert.equal((await signIn({}, { refused: true })).r.status, 502)
+})
+test('a way back without its own start is refused before Google is asked', async () => {
+  env(); for (const use of [{ cookie: 'x=1' }, { cookie: `promo_try=${'0'.repeat(64)}` }, { query: { code: 'abc' } }, { query: { code: 'abc', state: 'no' } }]) {
+    const { r, asked } = await signIn({}, use); assert.equal(r.status, 400); assert.equal(asked(), undefined); await isGate(r)
+  }
+})
+test('cancelling at Google says so', async () => {
+  env(); const start = await get('', '/login'), state = new URL(start.headers.get('location')).searchParams.get('state')
+  assert.match(await isGate(await get(cookieOf(start, 'promo_try'), `/callback?error=access_denied&state=${state}`)), /cancelled/)
+})
+test('a forged, changed or expired session is refused', async () => {
+  env(); const c = cookieOf((await signIn()).r, 'promo'), [until, mail, sig] = c.slice(6).split('.'), other = Buffer.from('other@example.com').toString('base64url')
+  for (const bad of [`${Number(until) + 1}.${mail}.${sig}`, `${until}.${other}.${sig}`, `${until}.${mail}.${'0'.repeat(64)}`, `1.${mail}.${sig}`]) await isGate(await get('promo=' + bad))
+  const now = Date.now; Date.now = () => now() + 31 * 864e5; await isGate(await get(c)); Date.now = now
+})
+test('off the list means out, and so does signing out', async () => {
+  env(); const c = cookieOf((await signIn()).r, 'promo'); env({ PROMO_EMAILS: 'other@example.com' }); await isGate(await get(c))
+  env(); assert.match((await get(c, '/logout')).headers.get('set-cookie'), /^promo=; .*Max-Age=0/)
+})
+test('closed until every setting is there', async () => {
+  for (const n of ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'PROMO_EMAILS', 'PROMO_KEY']) for (const p of ['', '/login', '/callback', '?file=a-1.webp']) { env({ [n]: '' }); assert.equal((await get('', p)).status, 503) }
 })

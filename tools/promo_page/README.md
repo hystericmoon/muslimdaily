@@ -13,19 +13,27 @@ Selecting a picture opens it in a lightbox: arrow keys, swipe or the buttons mov
 the picture closes it, and slides carry their alt text. The artifact cannot load
 pictures from Drive, so it shows its own copies from `large/` (never committed).
 
-## On the website, behind a password
+## On the website, with Google sign-in
 
-https://adwam.hahostudio.id/promo asks for one shared password (owner, 28 Dec 2026), then shows the same page. `site3d/api/promo.mjs`
-checks it on Vercel. This repo is public, so the page and its pictures are committed only encrypted, in `site3d/promo-locked/`.
+https://adwam.hahostudio.id/promo shows the same page to the Google accounts on a list (owner, 28 Dec 2026). `site3d/api/promo.mjs` checks
+them on Vercel. This repo is public, so the page and its pictures are committed only encrypted, in `site3d/promo-locked/`.
 
 1. Build the page as above.
 2. `node tools/promo_page/lock.mjs <page folder> <key file>` encrypts it. It makes the key file if there is none; never commit it.
-3. `node --test tools/promo_page/lock.test.mjs` checks the lock.
+3. `node --test tools/promo_page/lock.test.mjs` checks the sign-in.
 
-Vercel, project `adwam`, Settings, Environment Variables: `PROMO_PASSWORD` (12 characters or more, only the owner knows it) and
-`PROMO_KEY` (the key file's content). Both apply from the next deployment. A new password signs everyone out. Lost the key? Lock again with a
-new one and have the owner replace `PROMO_KEY`. The Drive folder is shared as "Anyone with the link, Viewer", so a copied Drive link
-works without the password (owner's choice).
+Google Cloud, Google Auth Platform: audience External, published ("In production"); a client of type Web application with the redirect
+address `https://adwam.hahostudio.id/promo/callback`. It asks only for the email address, so Google needs no app review.
+
+Vercel, project `adwam`, Settings, Environment Variables. Changes apply from the next deployment.
+
+| Name | Value |
+|---|---|
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | from that client; Google shows the secret once |
+| `PROMO_EMAILS` | who may enter, separated by commas |
+| `PROMO_KEY` | the key file's content. Lost? Lock again with a new key and have the owner replace it; it signs everyone out |
+
+A new person needs both: their email in `PROMO_EMAILS`, and the Drive folder shared with them. The folder stays private.
 
 ## Links
 
